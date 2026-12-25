@@ -1,0 +1,33 @@
+/* Simulation controls share the surrounding theme. Keep positive and negative
+   signs legible even with colors disabled. */
+.sq #sq-progress{font-size:.83rem;padding-top:.7rem;line-height:1.5}
+.sq [hidden]{display:none!important}
+.sq button:disabled{cursor:default;opacity:.6}
+.sq .actions{flex-wrap:wrap}
+.sq-risk,.sq-controls{display:grid;align-items:center;gap:1rem}
+.sq-risk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:.85rem 0 1.25rem}
+.sq-hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
+.sq-hist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.815rem;font-variant-numeric:tabular-nums}
+.sq-hist i{display:block;width:86%;max-width:64px;border-radius:4px 4px 0 0;margin:4px auto;background:var(--teal,#178f82)}
+.sq-match{border:1px solid var(--line);border-radius:10px;padding:1rem;font-variant-numeric:tabular-nums}
+.sq-match .hh-head:last-child{margin:0}
+.sq-match #sq-score{font-size:1.2rem}
+.sq-board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.sq-board>div{display:grid;gap:.2rem;align-items:center;padding:.52rem 0;text-align:center;border-radius:6px;border-bottom:3px solid var(--line);background:color-mix(in srgb,currentColor 5%,transparent)}
+.sq-board [data-side="1"]{background:color-mix(in srgb,#19b68f 17%,transparent);border-color:#16a086}
+.sq-board [data-side="-1"]{background:color-mix(in srgb,#ef865f 16%,transparent);border-color:#de7846}
+.sq-board [aria-current]{outline:2px solid;outline-offset:1px}
+.sq-board b{font-size:1rem}
+.sq-controls{margin:1rem 0;grid-template-columns:auto minmax(0,1fr) auto}
+.sq-controls input[type=range]{padding:0;margin:0;border:none}
+.hh-bars button[aria-pressed=true]{font-weight:700;background:color-mix(in srgb,#19b68f 12%,transparent)}
+.hh-bars button[aria-pressed=true] span:first-child{text-decoration:underline}
+@media(max-width:740px){
+ .sq-risk{grid-template-columns:minmax(0,1fr)}
+ .sq-board{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sq-hist{gap:2px}
+ .sq-match{padding:10px}
+ .sq-controls{gap:.5rem}
+ .sq-hist span{font-size:.75rem}
+ .sq .hh-head .actions{max-width:100%}
+}

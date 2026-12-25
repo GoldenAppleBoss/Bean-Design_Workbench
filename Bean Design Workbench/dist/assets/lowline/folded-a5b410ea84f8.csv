@@ -1,0 +1,380 @@
+A,B,A name,B name,common cm3,smaller part %,A role,B role
+f000,f155,R 2x1 perimeter tube,R sill return -6.55,0.245,0.63,frame,frame
+f000,f157,R 2x1 perimeter tube,R sill return 6.55,0.245,0.63,frame,frame
+d006,d012,RR module top,RR bearing,0.889,2.63,drive,drive
+d007,d012,RR tread,RR bearing,3.648,10.8,drive,drive
+d009,d010,RR axle,RR fork -1,0.708,10.0,drive,drive
+d009,d011,RR axle,RR fork 1,0.708,10.0,drive,drive
+d010,d012,RR fork -1,RR bearing,0.475,3.63,drive,drive
+d011,d012,RR fork 1,RR bearing,0.475,3.63,drive,drive
+d020,d026,RF module top,RF bearing,0.889,2.63,drive,drive
+d021,d026,RF tread,RF bearing,3.648,10.8,drive,drive
+d023,d024,RF axle,RF fork -1,0.708,10.0,drive,drive
+d023,d025,RF axle,RF fork 1,0.708,10.0,drive,drive
+d024,d026,RF fork -1,RF bearing,0.475,3.63,drive,drive
+d025,d026,RF fork 1,RF bearing,0.475,3.63,drive,drive
+f034,f180,L 2x1 perimeter tube,L sill return -6.55,0.245,0.63,frame,frame
+f034,f182,L 2x1 perimeter tube,L sill return 6.55,0.245,0.63,frame,frame
+d040,d046,LR module top,LR bearing,0.889,2.63,drive,drive
+d041,d046,LR tread,LR bearing,3.648,10.8,drive,drive
+d043,d044,LR axle,LR fork -1,0.708,10.0,drive,drive
+d043,d045,LR axle,LR fork 1,0.708,10.0,drive,drive
+d044,d046,LR fork -1,LR bearing,0.475,3.63,drive,drive
+d045,d046,LR fork 1,LR bearing,0.475,3.63,drive,drive
+d054,d060,LF module top,LF bearing,0.889,2.63,drive,drive
+d055,d060,LF tread,LF bearing,3.648,10.8,drive,drive
+d057,d058,LF axle,LF fork -1,0.708,10.0,drive,drive
+d057,d059,LF axle,LF fork 1,0.708,10.0,drive,drive
+d058,d060,LF fork -1,LF bearing,0.475,3.63,drive,drive
+d059,d060,LF fork 1,LF bearing,0.475,3.63,drive,drive
+p070,tray,Tray pin R-1,Drop tray,0.148,31.58,power,power
+p070,p078,Tray pin R-1,Battery rail R,0.039,8.29,power,power
+p071,tray,Tray pin R1,Drop tray,0.148,31.58,power,power
+p071,p082,Tray pin R1,Battery rail L,0.039,8.29,power,power
+p074,tray,Tray pin L-1,Drop tray,0.148,31.58,power,power
+p074,p078,Tray pin L-1,Battery rail R,0.039,8.29,power,power
+p075,tray,Tray pin L1,Drop tray,0.148,31.58,power,power
+p075,p082,Tray pin L1,Battery rail L,0.039,8.29,power,power
+p079,p081,Battery hold down R,Terminal cover R,0.504,7.68,power,power
+p083,p085,Battery hold down L,Terminal cover L,0.504,7.68,power,power
+apron,tie,Folding bumper apron,Apron torque shaft,3.374,15.67,intake,intake
+apron,s159,Folding bumper apron,R inlet bracket,0.146,0.56,intake,structure
+apron,i161,Folding bumper apron,R apron journal,0.03,2.6,intake,intake
+apron,s184,Folding bumper apron,L inlet bracket,0.146,0.56,intake,structure
+apron,i186,Folding bumper apron,L apron journal,0.03,2.6,intake,intake
+tie,s159,Apron torque shaft,R inlet bracket,0.165,0.77,intake,structure
+tie,i161,Apron torque shaft,R apron journal,0.209,18.17,intake,intake
+tie,s184,Apron torque shaft,L inlet bracket,0.165,0.77,intake,structure
+tie,i186,Apron torque shaft,L apron journal,0.209,18.17,intake,intake
+i099,i104,Nose live hex shaft,Nose tread marker 1.9 -1,0.611,6.89,intake,intake
+i099,i105,Nose live hex shaft,Nose tread marker 6.6 -1,0.611,6.89,intake,intake
+i099,i106,Nose live hex shaft,Nose tread marker 9.55 -1,0.611,6.89,intake,intake
+i099,i110,Nose live hex shaft,Nose tread marker 1.9 1,0.611,6.89,intake,intake
+i099,i111,Nose live hex shaft,Nose tread marker 6.6 1,0.611,6.89,intake,intake
+i099,i112,Nose live hex shaft,Nose tread marker 9.55 1,0.611,6.89,intake,intake
+i099,i165,Nose live hex shaft,R flex plate 0,0.772,1.25,intake,intake
+i099,i166,Nose live hex shaft,R flex plate 1,0.772,3.15,intake,intake
+i099,i170,Nose live hex shaft,R nose skid,0.769,18.74,intake,intake
+i099,i178,Nose live hex shaft,R eccentric retainer,0.45,16.26,intake,intake
+i099,i190,Nose live hex shaft,L flex plate 0,0.772,1.25,intake,intake
+i099,i191,Nose live hex shaft,L flex plate 1,0.772,3.15,intake,intake
+i099,i195,Nose live hex shaft,L nose skid,0.769,18.74,intake,intake
+i099,i203,Nose live hex shaft,L eccentric retainer,0.45,16.26,intake,intake
+nose,i104,Nose grip tube,Nose tread marker 1.9 -1,1.844,20.77,intake,intake
+nose,i105,Nose grip tube,Nose tread marker 6.6 -1,1.844,20.77,intake,intake
+nose,i106,Nose grip tube,Nose tread marker 9.55 -1,1.844,20.77,intake,intake
+nose,i110,Nose grip tube,Nose tread marker 1.9 1,1.844,20.77,intake,intake
+nose,i111,Nose grip tube,Nose tread marker 6.6 1,1.844,20.77,intake,intake
+nose,i112,Nose grip tube,Nose tread marker 9.55 1,1.844,20.77,intake,intake
+i102,i165,Nose bearing flange -1,R flex plate 0,2.491,62.91,intake,intake
+i102,i166,Nose bearing flange -1,R flex plate 1,2.492,62.91,intake,intake
+i102,i170,Nose bearing flange -1,R nose skid,1.207,30.47,intake,intake
+i108,i190,Nose bearing flange 1,L flex plate 0,2.491,62.91,intake,intake
+i108,i191,Nose bearing flange 1,L flex plate 1,2.492,62.91,intake,intake
+i108,i195,Nose bearing flange 1,L nose skid,1.207,30.47,intake,intake
+i117,i122,Corner live hex shaft,Corner tread marker 1.9 -1,0.611,6.89,intake,intake
+i117,i123,Corner live hex shaft,Corner tread marker 6.6 -1,0.611,6.89,intake,intake
+i117,i124,Corner live hex shaft,Corner tread marker 9.55 -1,0.611,6.89,intake,intake
+i117,i128,Corner live hex shaft,Corner tread marker 1.9 1,0.611,6.89,intake,intake
+i117,i129,Corner live hex shaft,Corner tread marker 6.6 1,0.611,6.89,intake,intake
+i117,i130,Corner live hex shaft,Corner tread marker 9.55 1,0.611,6.89,intake,intake
+i117,i166,Corner live hex shaft,R flex plate 1,0.772,3.15,intake,intake
+i117,i167,Corner live hex shaft,R flex plate 2,0.772,2.97,intake,intake
+i117,i169,Corner live hex shaft,R brace lug,0.772,10.01,intake,intake
+i117,i191,Corner live hex shaft,L flex plate 1,0.772,3.15,intake,intake
+i117,i192,Corner live hex shaft,L flex plate 2,0.772,2.97,intake,intake
+i117,i194,Corner live hex shaft,L brace lug,0.772,10.01,intake,intake
+bend,i122,Corner grip tube,Corner tread marker 1.9 -1,1.844,20.77,intake,intake
+bend,i123,Corner grip tube,Corner tread marker 6.6 -1,1.844,20.77,intake,intake
+bend,i124,Corner grip tube,Corner tread marker 9.55 -1,1.844,20.77,intake,intake
+bend,i128,Corner grip tube,Corner tread marker 1.9 1,1.844,20.77,intake,intake
+bend,i129,Corner grip tube,Corner tread marker 6.6 1,1.844,20.77,intake,intake
+bend,i130,Corner grip tube,Corner tread marker 9.55 1,1.844,20.77,intake,intake
+i120,i166,Corner bearing flange -1,R flex plate 1,2.491,62.91,intake,intake
+i120,i167,Corner bearing flange -1,R flex plate 2,2.491,62.91,intake,intake
+i120,i169,Corner bearing flange -1,R brace lug,2.078,52.47,intake,intake
+i126,i191,Corner bearing flange 1,L flex plate 1,2.491,62.91,intake,intake
+i126,i192,Corner bearing flange 1,L flex plate 2,2.491,62.91,intake,intake
+i126,i194,Corner bearing flange 1,L brace lug,2.078,52.47,intake,intake
+i135,i137,Crest live hex shaft,Crest keyed plug -1,0.169,4.08,intake,intake
+i135,i140,Crest live hex shaft,Crest tread marker 1.9 -1,0.611,6.89,intake,intake
+i135,i141,Crest live hex shaft,Crest tread marker 6.6 -1,0.611,6.89,intake,intake
+i135,i142,Crest live hex shaft,Crest tread marker 9.55 -1,0.611,6.89,intake,intake
+i135,i143,Crest live hex shaft,Crest keyed plug 1,0.169,4.08,intake,intake
+i135,i146,Crest live hex shaft,Crest tread marker 1.9 1,0.611,6.89,intake,intake
+i135,i147,Crest live hex shaft,Crest tread marker 6.6 1,0.611,6.89,intake,intake
+i135,i148,Crest live hex shaft,Crest tread marker 9.55 1,0.611,6.89,intake,intake
+i135,i167,Crest live hex shaft,R flex plate 2,0.772,2.97,intake,intake
+i135,i168,Crest live hex shaft,R upper chord,0.772,2.61,intake,intake
+i135,i192,Crest live hex shaft,L flex plate 2,0.772,2.97,intake,intake
+i135,i193,Crest live hex shaft,L upper chord,0.772,2.61,intake,intake
+crest,i140,Crest grip tube,Crest tread marker 1.9 -1,1.844,20.77,intake,intake
+crest,i141,Crest grip tube,Crest tread marker 6.6 -1,1.844,20.77,intake,intake
+crest,i142,Crest grip tube,Crest tread marker 9.55 -1,1.844,20.77,intake,intake
+crest,i146,Crest grip tube,Crest tread marker 1.9 1,1.844,20.77,intake,intake
+crest,i147,Crest grip tube,Crest tread marker 6.6 1,1.844,20.77,intake,intake
+crest,i148,Crest grip tube,Crest tread marker 9.55 1,1.844,20.77,intake,intake
+i138,i167,Crest bearing flange -1,R flex plate 2,2.492,62.91,intake,intake
+i138,i168,Crest bearing flange -1,R upper chord,1.283,32.41,intake,intake
+i144,i192,Crest bearing flange 1,L flex plate 2,2.492,62.91,intake,intake
+i144,i193,Crest bearing flange 1,L upper chord,1.283,32.41,intake,intake
+brace,i169,Torque bridge,R brace lug,1.395,18.07,intake,intake
+brace,i194,Torque bridge,L brace lug,1.395,18.07,intake,intake
+s154,f155,R frame riser -6.55,R sill return -6.55,1.467,3.76,structure,frame
+s154,s158,R frame riser -6.55,R upper beam,0.617,1.4,structure,structure
+s156,f157,R frame riser 6.55,R sill return 6.55,1.467,3.76,structure,frame
+s156,s158,R frame riser 6.55,R upper beam,0.617,1.4,structure,structure
+s156,i177,R frame riser 6.55,R stowed stop ear,0.127,1.26,structure,intake
+s158,s159,R upper beam,R inlet bracket,0.345,1.33,structure,structure
+s158,i174,R upper beam,R deployed stop ear,0.077,4.16,structure,intake
+s158,i177,R upper beam,R stowed stop ear,0.124,1.23,structure,intake
+s158,s296,R upper beam,R rear mast,0.334,0.76,structure,structure
+s158,s299,R upper beam,R rear brace,0.17,0.44,structure,structure
+s158,s361,R upper beam,Bed cross tie -4.89,0.3,0.68,structure,structure
+s158,s362,R upper beam,Bed cross tie 5.1,0.3,0.68,structure,structure
+s159,i160,R inlet bracket,R pivot bearing,5.052,80.43,structure,intake
+s159,i161,R inlet bracket,R apron journal,0.813,70.7,structure,intake
+s159,i173,R inlet bracket,R deployed stop spindle,0.02,0.44,structure,intake
+s159,t204,R inlet bracket,R belt cheek -1,3.078,11.86,structure,transfer
+s159,t210,R inlet bracket,R tracking bearing 9.52 -1,1.481,52.08,structure,transfer
+s159,t225,R inlet bracket,R idler shaft,0.344,2.37,structure,transfer
+i160,pickup,R pivot bearing,R traction electric motor,0.546,8.7,intake,intake
+i161,i174,R apron journal,R deployed stop ear,0.024,2.07,intake,intake
+i163,i164,R reducer cartridge,R output axle,0.208,5.83,intake,intake
+i164,i165,R output axle,R flex plate 0,0.712,20.0,intake,intake
+i164,i168,R output axle,R upper chord,0.712,20.0,intake,intake
+i165,i166,R flex plate 0,R flex plate 1,4.818,19.65,intake,intake
+i165,i168,R flex plate 0,R upper chord,3.432,11.58,intake,intake
+i165,i170,R flex plate 0,R nose skid,1.94,47.28,intake,intake
+i166,i167,R flex plate 1,R flex plate 2,4.565,18.62,intake,intake
+i166,i169,R flex plate 1,R brace lug,3.554,46.05,intake,intake
+i166,i170,R flex plate 1,R nose skid,2.394,58.37,intake,intake
+i167,i168,R flex plate 2,R upper chord,2.53,9.72,intake,intake
+i167,i169,R flex plate 2,R brace lug,3.34,43.27,intake,intake
+i172,i173,R deployed stop shoulder,R deployed stop spindle,0.211,7.87,intake,intake
+i173,i174,R deployed stop spindle,R deployed stop ear,0.224,12.11,intake,intake
+i175,i176,R stowed stop shoulder,R stowed stop spindle,0.211,7.87,intake,intake
+i176,i177,R stowed stop spindle,R stowed stop ear,0.224,4.97,intake,intake
+s179,f180,L frame riser -6.55,L sill return -6.55,1.467,3.76,structure,frame
+s179,s183,L frame riser -6.55,L upper beam,0.617,1.4,structure,structure
+s181,f182,L frame riser 6.55,L sill return 6.55,1.467,3.76,structure,frame
+s181,s183,L frame riser 6.55,L upper beam,0.617,1.4,structure,structure
+s181,i202,L frame riser 6.55,L stowed stop ear,0.127,1.26,structure,intake
+s183,s184,L upper beam,L inlet bracket,0.345,1.33,structure,structure
+s183,i199,L upper beam,L deployed stop ear,0.077,4.16,structure,intake
+s183,i202,L upper beam,L stowed stop ear,0.124,1.23,structure,intake
+s183,s308,L upper beam,L rear mast,0.334,0.76,structure,structure
+s183,s311,L upper beam,L rear brace,0.17,0.44,structure,structure
+s183,s361,L upper beam,Bed cross tie -4.89,0.3,0.68,structure,structure
+s183,s362,L upper beam,Bed cross tie 5.1,0.3,0.68,structure,structure
+s184,i185,L inlet bracket,L pivot bearing,5.052,80.43,structure,intake
+s184,i186,L inlet bracket,L apron journal,0.813,70.7,structure,intake
+s184,i198,L inlet bracket,L deployed stop spindle,0.02,0.44,structure,intake
+s184,t260,L inlet bracket,L belt cheek 1,3.078,11.86,structure,transfer
+s184,t266,L inlet bracket,L tracking bearing 9.52 1,1.481,52.08,structure,transfer
+s184,t271,L inlet bracket,L idler shaft,0.344,2.37,structure,transfer
+i185,fold,L pivot bearing,L fold electric motor,0.546,8.7,intake,intake
+i186,i199,L apron journal,L deployed stop ear,0.024,2.07,intake,intake
+i188,i189,L reducer cartridge,L output axle,0.208,5.83,intake,intake
+i189,i190,L output axle,L flex plate 0,0.712,20.0,intake,intake
+i189,i193,L output axle,L upper chord,0.712,20.0,intake,intake
+i190,i191,L flex plate 0,L flex plate 1,4.818,19.65,intake,intake
+i190,i193,L flex plate 0,L upper chord,3.432,11.58,intake,intake
+i190,i195,L flex plate 0,L nose skid,1.94,47.28,intake,intake
+i191,i192,L flex plate 1,L flex plate 2,4.565,18.62,intake,intake
+i191,i194,L flex plate 1,L brace lug,3.554,46.05,intake,intake
+i191,i195,L flex plate 1,L nose skid,2.394,58.37,intake,intake
+i192,i193,L flex plate 2,L upper chord,2.53,9.72,intake,intake
+i192,i194,L flex plate 2,L brace lug,3.34,43.27,intake,intake
+i197,i198,L deployed stop shoulder,L deployed stop spindle,0.211,7.87,intake,intake
+i198,i199,L deployed stop spindle,L deployed stop ear,0.224,12.11,intake,intake
+i200,i201,L stowed stop shoulder,L stowed stop spindle,0.211,7.87,intake,intake
+i201,i202,L stowed stop spindle,L stowed stop ear,0.224,4.97,intake,intake
+t204,t210,R belt cheek -1,R tracking bearing 9.52 -1,1.658,58.33,transfer,transfer
+t204,t211,R belt cheek -1,R tracking bearing -6.1 -1,1.658,58.33,transfer,transfer
+t204,t225,R belt cheek -1,R idler shaft,0.253,1.74,transfer,transfer
+t204,t229,R belt cheek -1,R drive shaft,0.253,1.74,transfer,transfer
+t204,t240,R belt cheek -1,R belt coupler,0.506,20.9,transfer,transfer
+t204,s361,R belt cheek -1,Bed cross tie -4.89,0.167,0.21,transfer,structure
+t204,s362,R belt cheek -1,Bed cross tie 5.1,0.167,0.21,transfer,structure
+t205,t206,R side fence -1,R lip -1,0.292,3.07,transfer,transfer
+t205,c207,R side fence -1,R eye 0 -1,0.195,37.5,transfer,control
+t205,c208,R side fence -1,R eye 1 -1,0.195,37.5,transfer,control
+t205,c209,R side fence -1,R eye 2 -1,0.195,37.5,transfer,control
+t205,t212,R side fence -1,R kicker stanchion -1,1.394,7.8,transfer,transfer
+t206,t212,R lip -1,R kicker stanchion -1,0.796,8.38,transfer,transfer
+t211,t240,R tracking bearing -6.1 -1,R belt coupler,0.388,16.02,transfer,transfer
+t212,t213,R kicker stanchion -1,R kicker bearing -1,2.869,54.55,transfer,transfer
+t212,t244,R kicker stanchion -1,R feed coupler,0.651,26.87,transfer,transfer
+t212,t245,R kicker stanchion -1,R feed shaft,0.579,3.24,transfer,transfer
+t213,t244,R kicker bearing -1,R feed coupler,0.103,4.27,transfer,transfer
+t214,t220,R belt cheek 1,R tracking bearing 9.52 1,1.658,58.33,transfer,transfer
+t214,t221,R belt cheek 1,R tracking bearing -6.1 1,1.658,58.33,transfer,transfer
+t214,t225,R belt cheek 1,R idler shaft,0.253,1.74,transfer,transfer
+t214,t229,R belt cheek 1,R drive shaft,0.253,1.74,transfer,transfer
+t214,s361,R belt cheek 1,Bed cross tie -4.89,0.167,0.21,transfer,structure
+t214,s362,R belt cheek 1,Bed cross tie 5.1,0.167,0.21,transfer,structure
+t215,t216,R side fence 1,R lip 1,0.292,3.07,transfer,transfer
+t215,c217,R side fence 1,R eye 0 1,0.195,37.5,transfer,control
+t215,c218,R side fence 1,R eye 1 1,0.195,37.5,transfer,control
+t215,c219,R side fence 1,R eye 2 1,0.195,37.5,transfer,control
+t215,t222,R side fence 1,R kicker stanchion 1,1.394,7.8,transfer,transfer
+t216,t222,R lip 1,R kicker stanchion 1,0.796,8.38,transfer,transfer
+t222,t223,R kicker stanchion 1,R kicker bearing 1,2.869,54.55,transfer,transfer
+t222,t245,R kicker stanchion 1,R feed shaft,0.579,3.24,transfer,transfer
+Ridler,t233,R idler drum,R belt carrying -1,0.062,0.1,transfer,transfer
+Ridler,t235,R idler drum,R belt carrying 1,0.062,0.1,transfer,transfer
+t229,t240,R drive shaft,R belt coupler,0.525,21.67,transfer,transfer
+Rdrive,t233,R drive drum,R belt carrying -1,0.062,0.1,transfer,transfer
+Rdrive,t235,R drive drum,R belt carrying 1,0.062,0.1,transfer,transfer
+t237,t240,R belt reducer,R belt coupler,1.283,52.99,transfer,transfer
+t241,t244,R feed reducer,R feed coupler,1.283,52.99,transfer,transfer
+t241,t245,R feed reducer,R feed shaft,0.113,0.43,transfer,transfer
+t244,t245,R feed coupler,R feed shaft,1.126,46.49,transfer,transfer
+t247,t248,R pitch ramp,R launch lip -1,1.26,47.73,transfer,transfer
+t247,t249,R pitch ramp,R launch lip 1,1.26,47.73,transfer,transfer
+t250,t256,L belt cheek -1,L tracking bearing 9.52 -1,1.658,58.33,transfer,transfer
+t250,t257,L belt cheek -1,L tracking bearing -6.1 -1,1.658,58.33,transfer,transfer
+t250,t271,L belt cheek -1,L idler shaft,0.253,1.74,transfer,transfer
+t250,t275,L belt cheek -1,L drive shaft,0.253,1.74,transfer,transfer
+t250,s361,L belt cheek -1,Bed cross tie -4.89,0.167,0.21,transfer,structure
+t250,s362,L belt cheek -1,Bed cross tie 5.1,0.167,0.21,transfer,structure
+t251,t252,L side fence -1,L lip -1,0.292,3.07,transfer,transfer
+t251,c253,L side fence -1,L eye 0 -1,0.195,37.5,transfer,control
+t251,c254,L side fence -1,L eye 1 -1,0.195,37.5,transfer,control
+t251,c255,L side fence -1,L eye 2 -1,0.195,37.5,transfer,control
+t251,t258,L side fence -1,L kicker stanchion -1,1.394,7.8,transfer,transfer
+t252,t258,L lip -1,L kicker stanchion -1,0.796,8.38,transfer,transfer
+t258,t259,L kicker stanchion -1,L kicker bearing -1,2.869,54.55,transfer,transfer
+t258,t291,L kicker stanchion -1,L feed shaft,0.579,3.24,transfer,transfer
+t260,t266,L belt cheek 1,L tracking bearing 9.52 1,1.658,58.33,transfer,transfer
+t260,t267,L belt cheek 1,L tracking bearing -6.1 1,1.658,58.33,transfer,transfer
+t260,t271,L belt cheek 1,L idler shaft,0.253,1.74,transfer,transfer
+t260,t275,L belt cheek 1,L drive shaft,0.253,1.74,transfer,transfer
+t260,t286,L belt cheek 1,L belt coupler,0.506,20.9,transfer,transfer
+t260,s361,L belt cheek 1,Bed cross tie -4.89,0.167,0.21,transfer,structure
+t260,s362,L belt cheek 1,Bed cross tie 5.1,0.167,0.21,transfer,structure
+t261,t262,L side fence 1,L lip 1,0.292,3.07,transfer,transfer
+t261,c263,L side fence 1,L eye 0 1,0.195,37.5,transfer,control
+t261,c264,L side fence 1,L eye 1 1,0.195,37.5,transfer,control
+t261,c265,L side fence 1,L eye 2 1,0.195,37.5,transfer,control
+t261,t268,L side fence 1,L kicker stanchion 1,1.394,7.8,transfer,transfer
+t262,t268,L lip 1,L kicker stanchion 1,0.796,8.38,transfer,transfer
+t267,t286,L tracking bearing -6.1 1,L belt coupler,0.388,16.02,transfer,transfer
+t268,t269,L kicker stanchion 1,L kicker bearing 1,2.869,54.55,transfer,transfer
+t268,t290,L kicker stanchion 1,L feed coupler,0.651,26.87,transfer,transfer
+t268,t291,L kicker stanchion 1,L feed shaft,0.579,3.24,transfer,transfer
+t269,t290,L kicker bearing 1,L feed coupler,0.103,4.27,transfer,transfer
+Lidler,t279,L idler drum,L belt carrying -1,0.062,0.1,transfer,transfer
+Lidler,t281,L idler drum,L belt carrying 1,0.062,0.1,transfer,transfer
+t275,t286,L drive shaft,L belt coupler,0.525,21.67,transfer,transfer
+Ldrive,t279,L drive drum,L belt carrying -1,0.062,0.1,transfer,transfer
+Ldrive,t281,L drive drum,L belt carrying 1,0.062,0.1,transfer,transfer
+t283,t286,L belt reducer,L belt coupler,1.283,52.99,transfer,transfer
+t287,t290,L feed reducer,L feed coupler,1.283,52.99,transfer,transfer
+t287,t291,L feed reducer,L feed shaft,0.113,0.43,transfer,transfer
+t290,t291,L feed coupler,L feed shaft,1.126,46.49,transfer,transfer
+t293,t294,L pitch ramp,L launch lip -1,1.26,47.73,transfer,transfer
+t293,t295,L pitch ramp,L launch lip 1,1.26,47.73,transfer,transfer
+s296,s297,R rear mast,R rear bearing spine,12.511,26.87,structure,structure
+s296,s298,R rear mast,R sight window,1.086,5.79,structure,structure
+s296,s300,R rear mast,R bearing round 0,14.155,83.08,structure,structure
+s296,s301,R rear mast,R bearing race 0,6.296,68.42,structure,structure
+s296,s302,R rear mast,R retainer -1 0,0.027,16.74,structure,structure
+s296,s303,R rear mast,R retainer 1 0,0.027,16.74,structure,structure
+s296,Lowershaft,R rear mast,Lower shooter axle,1.307,2.81,structure,score
+s296,s326,R rear mast,Lower R flange,0.818,26.0,structure,score
+s297,s298,R rear bearing spine,R sight window,12.496,66.64,structure,structure
+s297,s299,R rear bearing spine,R rear brace,7.391,18.89,structure,structure
+s297,s300,R rear bearing spine,R bearing round 0,6.894,40.46,structure,structure
+s297,s301,R rear bearing spine,R bearing race 0,3.027,32.89,structure,structure
+s297,s302,R rear bearing spine,R retainer -1 0,0.003,2.12,structure,structure
+s297,s303,R rear bearing spine,R retainer 1 0,0.003,2.12,structure,structure
+s297,s304,R rear bearing spine,R bearing round 1,6.894,40.46,structure,structure
+s297,s305,R rear bearing spine,R bearing race 1,3.027,32.89,structure,structure
+s297,s306,R rear bearing spine,R retainer -1 1,0.003,2.12,structure,structure
+s297,s307,R rear bearing spine,R retainer 1 1,0.003,2.12,structure,structure
+s297,Lowershaft,R rear bearing spine,Lower shooter axle,0.628,0.9,structure,score
+s297,s326,R rear bearing spine,Lower R flange,0.378,12.0,structure,score
+s297,Uppershaft,R rear bearing spine,Upper shooter axle,0.628,0.9,structure,score
+s297,s345,R rear bearing spine,Upper R flange,0.378,12.0,structure,score
+s298,s299,R sight window,R rear brace,1.787,9.53,structure,structure
+s298,s304,R sight window,R bearing round 1,2.463,14.46,structure,structure
+s298,s305,R sight window,R bearing race 1,1.416,15.39,structure,structure
+s298,Uppershaft,R sight window,Upper shooter axle,0.527,2.81,structure,score
+s298,s345,R sight window,Upper R flange,0.16,5.08,structure,score
+s299,s304,R rear brace,R bearing round 1,3.275,19.22,structure,structure
+s299,s305,R rear brace,R bearing race 1,1.884,20.47,structure,structure
+s299,Uppershaft,R rear brace,Upper shooter axle,0.602,1.54,structure,score
+s299,s345,R rear brace,Upper R flange,0.263,8.35,structure,score
+s300,s301,R bearing round 0,R bearing race 0,6.539,71.05,structure,structure
+s300,s302,R bearing round 0,R retainer -1 0,0.038,23.81,structure,structure
+s300,s303,R bearing round 0,R retainer 1 0,0.038,23.81,structure,structure
+s300,Lowershaft,R bearing round 0,Lower shooter axle,0.489,2.87,structure,score
+s300,s326,R bearing round 0,Lower R flange,0.881,28.0,structure,score
+s301,Lowershaft,R bearing race 0,Lower shooter axle,0.688,7.47,structure,score
+s301,s326,R bearing race 0,Lower R flange,1.574,50.0,structure,score
+s302,s337,R retainer -1 0,Lower spacer -1,0.084,52.38,structure,score
+s303,s338,R retainer 1 0,Lower spacer 1,0.084,52.38,structure,score
+s304,s305,R bearing round 1,R bearing race 1,6.539,71.05,structure,structure
+s304,s306,R bearing round 1,R retainer -1 1,0.038,23.81,structure,structure
+s304,s307,R bearing round 1,R retainer 1 1,0.038,23.81,structure,structure
+s304,Uppershaft,R bearing round 1,Upper shooter axle,0.489,2.87,structure,score
+s304,s345,R bearing round 1,Upper R flange,0.881,28.0,structure,score
+s305,Uppershaft,R bearing race 1,Upper shooter axle,0.688,7.47,structure,score
+s305,s345,R bearing race 1,Upper R flange,1.574,50.0,structure,score
+s308,s309,L rear mast,L rear bearing spine,12.511,26.87,structure,structure
+s308,s310,L rear mast,L sight window,1.086,5.79,structure,structure
+s308,s312,L rear mast,L bearing round 0,14.155,83.08,structure,structure
+s308,s313,L rear mast,L bearing race 0,6.296,68.42,structure,structure
+s308,s314,L rear mast,L retainer -1 0,0.027,16.74,structure,structure
+s308,s315,L rear mast,L retainer 1 0,0.027,16.74,structure,structure
+s308,Lowershaft,L rear mast,Lower shooter axle,1.307,2.81,structure,score
+s308,s331,L rear mast,Lower L flange,0.818,26.0,structure,score
+s309,s310,L rear bearing spine,L sight window,12.496,66.64,structure,structure
+s309,s311,L rear bearing spine,L rear brace,7.391,18.89,structure,structure
+s309,s312,L rear bearing spine,L bearing round 0,6.894,40.46,structure,structure
+s309,s313,L rear bearing spine,L bearing race 0,3.027,32.89,structure,structure
+s309,s314,L rear bearing spine,L retainer -1 0,0.003,2.12,structure,structure
+s309,s315,L rear bearing spine,L retainer 1 0,0.003,2.12,structure,structure
+s309,s316,L rear bearing spine,L bearing round 1,6.894,40.46,structure,structure
+s309,s317,L rear bearing spine,L bearing race 1,3.027,32.89,structure,structure
+s309,s318,L rear bearing spine,L retainer -1 1,0.003,2.12,structure,structure
+s309,s319,L rear bearing spine,L retainer 1 1,0.003,2.12,structure,structure
+s309,Lowershaft,L rear bearing spine,Lower shooter axle,0.628,0.9,structure,score
+s309,s331,L rear bearing spine,Lower L flange,0.378,12.0,structure,score
+s309,Uppershaft,L rear bearing spine,Upper shooter axle,0.628,0.9,structure,score
+s309,s350,L rear bearing spine,Upper L flange,0.378,12.0,structure,score
+s310,s311,L sight window,L rear brace,1.787,9.53,structure,structure
+s310,s316,L sight window,L bearing round 1,2.463,14.46,structure,structure
+s310,s317,L sight window,L bearing race 1,1.416,15.39,structure,structure
+s310,Uppershaft,L sight window,Upper shooter axle,0.527,2.81,structure,score
+s310,s350,L sight window,Upper L flange,0.16,5.08,structure,score
+s311,s316,L rear brace,L bearing round 1,3.275,19.22,structure,structure
+s311,s317,L rear brace,L bearing race 1,1.884,20.47,structure,structure
+s311,Uppershaft,L rear brace,Upper shooter axle,0.602,1.54,structure,score
+s311,s350,L rear brace,Upper L flange,0.263,8.35,structure,score
+s312,s313,L bearing round 0,L bearing race 0,6.539,71.05,structure,structure
+s312,s314,L bearing round 0,L retainer -1 0,0.038,23.81,structure,structure
+s312,s315,L bearing round 0,L retainer 1 0,0.038,23.81,structure,structure
+s312,Lowershaft,L bearing round 0,Lower shooter axle,0.489,2.87,structure,score
+s312,s331,L bearing round 0,Lower L flange,0.881,28.0,structure,score
+s313,Lowershaft,L bearing race 0,Lower shooter axle,0.688,7.47,structure,score
+s313,s331,L bearing race 0,Lower L flange,1.574,50.0,structure,score
+s316,s317,L bearing round 1,L bearing race 1,6.539,71.05,structure,structure
+s316,s318,L bearing round 1,L retainer -1 1,0.038,23.81,structure,structure
+s316,s319,L bearing round 1,L retainer 1 1,0.038,23.81,structure,structure
+s316,Uppershaft,L bearing round 1,Upper shooter axle,0.489,2.87,structure,score
+s316,s350,L bearing round 1,Upper L flange,0.881,28.0,structure,score
+s317,Uppershaft,L bearing race 1,Upper shooter axle,0.688,7.47,structure,score
+s317,s350,L bearing race 1,Upper L flange,1.574,50.0,structure,score
+s318,s356,L retainer -1 1,Upper spacer -1,0.084,52.38,structure,score
+s319,s357,L retainer 1 1,Upper spacer 1,0.084,52.38,structure,score
+Lowershaft,s333,Lower shooter axle,Lower dog coupler,2.187,22.96,score,score
+s333,s336,Lower dog coupler,Lower motor flange,1.292,13.56,score,score
+s336,s337,Lower motor flange,Lower spacer -1,0.056,9.52,score,score
+s336,s338,Lower motor flange,Lower spacer 1,0.056,9.52,score,score
+Uppershaft,s352,Upper shooter axle,Upper dog coupler,2.187,22.96,score,score
+s352,s355,Upper dog coupler,Upper motor flange,1.292,13.56,score,score
+s355,s356,Upper motor flange,Upper spacer -1,0.056,9.52,score,score
+s355,s357,Upper motor flange,Upper spacer 1,0.056,9.52,score,score

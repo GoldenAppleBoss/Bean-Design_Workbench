@@ -1,0 +1,528 @@
+[
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      5.36,
+      6.12,
+      6.75,
+      7.13
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. RRrun represents four modules, 42.04 kg laden at 3 m/s² divided by four wheels × 0.0508 m. Per-wheel linear proxy over 3 m in two seconds. Test current and speed before release.",
+    "travel_mm": 3000,
+    "spool_mm": 101.6,
+    "time_s": 2,
+    "angle_deg": 0,
+    "load_kg": 10.51
+  },
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      5.36,
+      6.12,
+      6.75,
+      7.13
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. RRrun represents four modules, 42.04 kg laden at 3 m/s² divided by four wheels × 0.0508 m. Per-wheel linear proxy over 3 m in two seconds. Test current and speed before release.",
+    "travel_mm": 3000,
+    "spool_mm": 101.6,
+    "time_s": 2,
+    "angle_deg": 0,
+    "load_kg": 15
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      8,
+      12.8,
+      15,
+      18
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Test current and speed before release.",
+    "length_mm": 40,
+    "load_kg": 0.7,
+    "min_deg": 0,
+    "max_deg": 90,
+    "time_s": 0.18
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      8,
+      12.8,
+      15,
+      18
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Test current and speed before release.",
+    "length_mm": 40,
+    "load_kg": 1.25,
+    "min_deg": 0,
+    "max_deg": 90,
+    "time_s": 0.18
+  },
+  {
+    "body": "fold",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      32,
+      40,
+      48,
+      56,
+      64,
+      80
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Arm and linked apron. Approximate 3.1 kg at 0.31 m. Torque 3.1 × (9.81 × .31 + .31² × 4 × 1.806/.68²). Verify backdrive and positive stops. Test current and speed before release.",
+    "length_mm": 310,
+    "load_kg": 3.1,
+    "min_deg": -10,
+    "max_deg": 93.5,
+    "time_s": 0.68
+  },
+  {
+    "body": "fold",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      32,
+      40,
+      48,
+      56,
+      64,
+      80
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Arm and linked apron. Approximate 3.1 kg at 0.31 m. Torque 3.1 × (9.81 × .31 + .31² × 4 × 1.806/.68²). Verify backdrive and positive stops. Test current and speed before release.",
+    "length_mm": 310,
+    "load_kg": 3.65,
+    "min_deg": -10,
+    "max_deg": 93.5,
+    "time_s": 0.68
+  },
+  {
+    "body": "nose",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Pickup through three rollers, total drag 30 N × 0.02413 m. Target 3 m/s relative to 1.8 m/s approach, verify float and coast. Test current and speed before release.",
+    "travel_mm": 540,
+    "drive_m_s": 1.8,
+    "target_m_s": 3,
+    "drag_N": 30
+  },
+  {
+    "body": "nose",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Pickup through three rollers, total drag 30 N × 0.02413 m. Target 3 m/s relative to 1.8 m/s approach, verify float and coast. Test current and speed before release.",
+    "travel_mm": 540,
+    "drive_m_s": 1.8,
+    "target_m_s": 3,
+    "drag_N": 48
+  },
+  {
+    "body": "Ldrive",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+    "travel_mm": 397,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 12
+  },
+  {
+    "body": "Ldrive",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+    "travel_mm": 397,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 24
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+    "travel_mm": 182.88,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.8,
+    "drag_N": 20
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+    "travel_mm": 182.88,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.8,
+    "drag_N": 35
+  },
+  {
+    "body": "Rdrive",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Rbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+    "travel_mm": 397,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 12
+  },
+  {
+    "body": "Rdrive",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Rbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+    "travel_mm": 397,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 24
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Rfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+    "travel_mm": 182.88,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.8,
+    "drag_N": 20
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Rfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+    "travel_mm": 182.88,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.8,
+    "drag_N": 35
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.5
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "travel_mm": 182.88,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.139238246920435,
+    "drag_N": 8,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Uppermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.5
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "travel_mm": 182.88,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.139238246920435,
+    "drag_N": 10,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Uppermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.5
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "travel_mm": 182.88,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.139238246920435,
+    "drag_N": 8,
+    "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lowermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.5
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "travel_mm": 182.88,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.139238246920435,
+    "drag_N": 10,
+    "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lowermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+  }
+]

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightning · 2056 · BEAN Design Workbench</title>
+<style>
+:root{--bg:#f3f4f5;--panel:#fbfbfc;--ink:#1b2026;--mute:#5d6671;--line:#d6dade;--hover:#e9ecef;--accent:#155ea7;--accent-bg:#e4effc;--ok:#1f7a45;--bad:#b3261e;--blue:#1f5fa8;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template:auto minmax(0,1fr)/300px minmax(0,1fr) 330px;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--hover)}
+button[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:#13477e}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:7px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:14px;margin:0;font-weight:600}
+.set{display:flex;gap:4px;align-items:center}
+.set label{color:var(--mute)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:4px 6px}
+aside{min-width:0;background:var(--panel);min-height:0;display:flex;flex-direction:column}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line);overflow-y:auto}
+.pad{padding:10px 12px}
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line)}
+.find input{width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.find .set select{flex:1;min-width:0}
+#prog{color:var(--mute);font-variant-numeric:tabular-nums}
+#tree{overflow-y:auto;flex:1;min-height:0;padding-bottom:20px}
+.grp{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;gap:4px;padding:3px 8px 3px 4px;border-bottom:1px solid var(--line);z-index:1}
+.grp button.name{flex:1;text-align:left;font-weight:600;border:0;background:none;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:6px;padding:0 8px 0 14px}
+.row:hover{background:var(--hover)}
+.row.on{background:var(--accent-bg)}
+.row.off .pick{opacity:.45}
+.row .pick{flex:1;min-width:0;display:flex;gap:6px;align-items:baseline;border:0;background:none;padding:3px 0;text-align:left}
+.row .pick b{font-weight:500}
+.row .pick span{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;align-self:center}
+.mk{flex:none;width:14px;text-align:center;font-weight:700}
+.mk.ok{color:var(--ok)}.mk.issue{color:var(--bad)}
+.eye{border:0;background:none;padding:2px 4px;color:var(--mute);font-size:12px}
+#view{position:relative;min-width:0;min-height:0;display:flex}
+#stage{position:relative;flex:1;min-width:0;min-height:0;background:linear-gradient(#dfe4e8,#c3cad1)}
+#stage canvas{position:absolute;inset:0;display:block;touch-action:none}
+#sheet{display:none;flex:1;min-width:0;flex-direction:column;border-left:1px solid var(--line);background:#fff}
+#sheet.on{display:flex}
+#sheet .bar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+#sheet .bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheetBox{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none}
+#sheetBox img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+#sheetErr{position:absolute;inset:0;display:none;place-content:center;color:var(--mute);padding:20px;text-align:center}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#dfe4e8;z-index:3}
+#load progress{width:260px}
+#tip{position:absolute;pointer-events:none;background:#12304f;color:#fff;border-radius:4px;padding:2px 7px;font-variant-numeric:tabular-nums;transform:translate(-50%,-140%);display:none;white-space:nowrap}
+#legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:3px 12px;background:#fbfbfce0;border-radius:5px;padding:4px 9px;max-width:calc(100% - 20px)}
+#legend:empty{display:none}
+#legend span{display:flex;gap:5px;align-items:center}
+#msg{position:absolute;left:10px;top:10px;background:#fbfbfcee;border-radius:5px;padding:5px 10px;max-width:calc(100% - 20px)}
+#msg:empty{display:none}
+#gone{position:absolute;left:10px;bottom:10px;background:#fbfbfcee;border-radius:5px;padding:5px 6px 5px 10px;display:flex;gap:10px;align-items:center;max-width:calc(100% - 20px)}
+#gone[hidden]{display:none}
+#legend:not(:empty)~#gone{bottom:auto;top:44px}
+button:disabled{opacity:.45;cursor:default}
+#hint{position:absolute;left:10px;top:10px;background:#fbfbfcee;border-radius:5px;padding:5px 10px;max-width:calc(100% - 20px);pointer-events:none}
+section{border-bottom:1px solid var(--line)}
+section h2{font-size:13px;margin:0 0 6px;font-weight:600}
+#right h3{font-size:17px;margin:0;font-weight:600;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.sub{color:var(--mute)}
+.wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.note{margin:6px 0 0;padding-left:9px;border-left:2px solid var(--line)}
+textarea{width:100%;min-height:62px;margin-top:7px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;resize:vertical;background:#fff}
+.v[aria-pressed=true][data-v=ok]{background:#e2f2e8;border-color:var(--ok);color:var(--ok)}
+.v[aria-pressed=true][data-v=issue]{background:#fbe6e4;border-color:var(--bad);color:var(--bad)}
+.sl{display:grid;grid-template-columns:74px 1fr 58px;gap:8px;align-items:center;margin:2px 0}
+.sl input{width:100%;accent-color:var(--accent)}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.sg{display:grid;grid-template-columns:82px 1fr;gap:8px;align-items:center;margin-top:7px}
+.sg .set{flex-wrap:wrap}
+#steps{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+#steps li{border-bottom:1px solid var(--line)}
+#steps button{width:100%;text-align:left;border:0;background:none;padding:4px 6px;white-space:normal;border-radius:0}
+#steps .on button{font-weight:600;background:var(--accent-bg)}
+#steps .more{display:none;padding:2px 8px 8px}
+#steps .on .more{display:block}
+#steps p{margin:4px 0 0}
+#deck[hidden]{display:none}
+.holes{display:flex;flex-wrap:wrap;gap:4px}
+.holes button{padding:2px 7px;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0}
+kbd{font:12px Consolas,monospace;border:1px solid var(--line);border-radius:3px;padding:0 4px;background:#fff}
+@media(max-width:1000px){body{grid-template-columns:220px minmax(0,1fr) 270px}}
+@media(max-width:760px){html,body{height:auto}body{display:block;overflow:auto}#view{height:62vh;height:62svh;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}header .set{flex-wrap:wrap}button{min-height:36px}#right{border:0;overflow:visible}#left{border:0;border-top:1px solid var(--line)}#tree{max-height:60vh;flex:none}#q,select{font-size:16px}body{display:flex;flex-direction:column}#view{order:1}header{order:2}#right{order:3}#left{order:4}}
+</style>
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<header>
+  <nav><a href="../../#projects/models" class="home">BEAN <span>/</span> Workbench</a><h1>2056 &nbsp; Lightning <small>2025</small></h1><a href="../inspect.html?inspect=op25&amp;lite=1">BOM &amp; lightweight view</a></nav>
+  <div class="set" id="views"></div>
+  <div class="set">
+    <select id="quality" aria-label="CAD detail" title="Use motion detail for faster playback. Full detail restores fine surfaces and edge lines."><option value="auto">Auto detail</option><option value="fast">Motion detail</option><option value="full">Full detail</option></select>
+    <button onclick="window.open('../inspect.html?inspect=op25&lite=1&exportStep=1','_blank','noopener')" title="Open the lightweight model and export its faceted STEP">Lite STEP</button>
+    <button id="bEdges" aria-pressed="true" title="E">Edges</button>
+    <button id="bOrtho" aria-pressed="false" title="O">Parallel view</button>
+    <button id="bGrab" aria-pressed="true" title="V">Grab to move</button>
+    <button id="bMeasure" aria-pressed="false" title="M">Measure</button>
+    <button id="bUndo" title="Ctrl+Z" disabled>Undo</button>
+    <button id="bRedo" title="Ctrl+Y" disabled>Redo</button>
+    <button id="bAll" title="A">Show everything</button>
+  </div>
+  <div class="set"><label for="colour">Colour by</label><select id="colour"><option value="mat">Material</option><option value="src">Where the shape came from</option><option value="weight">Weight against the sheet</option><option value="group">Assembly</option></select></div>
+</header>
+<aside id="left">
+  <div class="pad find">
+    <input id="q" type="search" placeholder="Find a part number or title" aria-label="Find a part">
+    <div class="set"><select id="filter" aria-label="Filter parts"><option value="custom">2056 custom parts</option><option value="all">All parts</option><option value="bought">Bought parts</option><option value="inferred">No drawing, shape inferred</option><option value="weight">Weight disagrees by over 3%</option></select></div>
+  </div>
+  <div id="tree"></div>
+</aside>
+<main id="view">
+  <button id="expand" aria-pressed="false" title="Toggle the review panels">Model only</button>
+  <div id="stage"><div id="load"><div id="loadT">Loading the model</div><div class="sub">Loading the full assembly · 26 MB</div><progress id="loadP" max="1" value="0"></progress></div><div id="tip"></div><div id="hint">Drag the elevator, arm, intake or climber to move it. Drag anything else to look around.</div><div id="msg" role="status"></div><div id="legend"></div><div id="gone" hidden><span id="goneT"></span><button id="goneB">Show everything</button></div></div>
+  <div id="sheet"><div class="bar"><b id="sheetT"></b><button id="sheetFit">Fit</button><button id="sheetX">Close</button></div><div id="sheetBox"><img id="sheetI" alt=""><div id="sheetErr">This page image is missing. It should be in render\drawings, next to the viewer folder.</div></div></div>
+</main>
+<aside id="right">
+  <section class="pad" id="info"></section>
+  <section class="pad" id="meas"></section>
+  <section class="pad" id="run"></section>
+  <section class="pad" id="cut"><h2>Section cut</h2>
+    <div class="set" id="axes"></div>
+    <div class="sl"><label for="cutPos">Position</label><input id="cutPos" type="range" min="0" max="1" step="0.001" value="0.5"><output id="cutO"></output></div>
+  </section>
+
+  <section class="pad"><h2>Move the robot</h2><div id="joints"></div><div class="wrap" id="poses"></div><p class="sub" id="jointNote" style="margin:8px 0 0"></p></section>
+  <section class="pad"><details><summary>Mouse and keys</summary><p>Drag a moving part to move it, or drag anything else to orbit. Right-drag to pan. Scroll to zoom at the cursor. Double-click sets the centre of rotation.</p><p>On a touch screen, drag with one finger to orbit and pinch to zoom.</p><p><kbd>F</kbd> fit, <kbd>I</kbd> isolate, <kbd>G</kbd> ghost the rest, <kbd>H</kbd> hide, <kbd>A</kbd> show everything, <kbd>Ctrl+Z</kbd> undo, <kbd>Ctrl+Y</kbd> redo, <kbd>V</kbd> grab on or off, <kbd>M</kbd> measure, <kbd>E</kbd> edges, <kbd>O</kbd> parallel view, <kbd>Esc</kbd> clear</p></details></section>
+  <div class="pad sub">An unofficial recreation of Team 2056 OP Robotics' 2025 robot, made from their public drawing package. Some parts had no drawing, so their shapes are inferred.</div>
+  <div class="pad sub" id="built"></div>
+</aside>
+<script>window.LX_SHARE=true</script>
+<script src="review.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

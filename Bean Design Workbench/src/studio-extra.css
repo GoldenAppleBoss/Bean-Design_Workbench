@@ -1,0 +1,44 @@
+/* Motion inspector. Keep values legible at narrow inspector widths. */
+#studio .st-sweep-title {
+ display:flex;align-items:baseline;justify-content:space-between;gap:.35rem;
+ color:var(--ink);font-size:.91rem;
+}
+#studio .st-sweep-title strong {color:var(--green);font-variant-numeric:tabular-nums}
+#studio .st-sweep-chart {
+ display:grid;grid-template-columns:1fr auto;gap:.24rem;padding:.65rem .75rem;
+ color:var(--ink);font-size:.84rem;line-height:1.4;background:var(--bg);
+ border:1px solid var(--line);border-radius:8px
+}
+#studio .st-sweep-chart svg {grid-column:1/-1;width:100%;height:auto;color:var(--green)}
+#studio .st-sweep-chart b,#studio .st-sweep-chart small:last-child {text-align:right}
+#studio .st-limits {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem
+}
+#studio .st-extremes,#studio .st-candidates {
+ display:flex;flex-direction:column;gap:1px;background:var(--line);
+ border-radius:8px;border:1px solid var(--line);overflow:hidden
+}
+#studio .st-candidates:empty {display:none}
+#studio .st-extremes .st-btn,#studio .st-candidates .st-btn {
+ display:grid;grid-template-columns:1fr auto 2.6rem;align-items:center;
+ color:var(--ink);background:var(--paper);border:none;border-radius:0;
+ font-weight:500;text-align:left;text-wrap:pretty;gap:.3rem
+}
+#studio .st-extremes .st-btn small {text-align:right}
+#studio .st-candidates .st-btn {display:flex;flex-direction:column;align-items:start;gap:.14rem;padding-block:.62rem}
+#studio .st-extremes .st-btn:hover,#studio .st-candidates .st-btn:hover {background:var(--light);color:var(--green)}
+#studio .st-extremes .st-btn:focus-visible,#studio .st-candidates .st-btn:focus-visible {outline:2px solid var(--green);outline-offset:-2px}
+#studio .st-status #st-save-state {font:inherit;color:var(--green);padding:0;text-decoration:underline;text-underline-offset:3px}
+#studio #st-measured {margin-bottom:.4rem;line-height:1.6}
+#studio #st-measured .st-pair:first-child {border-bottom:1px solid var(--line);padding-bottom:.25rem;margin-bottom:.25rem}
+#studio #st-save-state[data-alert] {color:var(--red)}
+#studio .st-stage canvas {touch-action:none}
+#studio .st-stage canvas:focus-visible {outline:2px solid var(--green);outline-offset:-3px}
+#studio #st-right .st-switch {position:sticky;top:0;z-index:2}
+#studio .st-switch .st-btn {min-width:0}
+#studio #st-pop .st-triple input {
+ width:100%;min-width:0;padding:.56rem .48rem;
+ border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)
+}
+#studio #st-pop [role=alert] {color:var(--red)}
+#studio #st-pop [role=alert]:empty {display:none}

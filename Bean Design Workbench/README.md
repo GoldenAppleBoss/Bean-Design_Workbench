@@ -1,0 +1,94 @@
+# Team BEAN Design Workbench
+
+This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.
+
+The asset index in src/assets.json points to content-addressed assets. The library is gzip-compressed UTF-8 JSON. It includes the active and legacy reference assemblies, a map of WebP assets and gzip-compressed drawing URLs. The research packet, Python and PDF engines and original STEP bundle are separate archives. After changing assets update their hashed filenames and references and rebuild. Preserve the Studio board migration logic and browser storage keys on updates. Automatic Codex CLI mode is specific to the separate desktop build.
+
+Run node test-motion.mjs after changing the reference or flow code. It checks the 55 arm stations, fixed-height guides, delayed wall travel, speed bounds, and 51 paired flow seeds. The downloadable assembly includes the generator, constraints, OpenCascade check, and STEP data. Geometry is a packaging study. The slotted drive, elastic preload and fabric tension are design proposals.
+
+## Library and agent decisions
+
+Open `#tree` to explore the linked catalog and `#matrix` for design gates and task lookup. A node can be shared as `#tree/2025-2481` or `#tree/rule/orient`. Download the agent map or extract the vault into a folder and open Start.md in Obsidian. The vault contains the historical packets and references. Actual figures remain in the hosted reader and relevant task exports. It excludes private run state.
+
+The browser and vault compiler share src/library.js, src/matrix.js and src/evidence.js. Update the lookup rules with catalog record IDs, a counterexample and a reversal test. Build with node build.mjs. The compiler emits a content-addressed ZIP and Markdown guide. The original research ZIP is an input and stays unchanged. Run node test-library.mjs and node test-evidence.mjs to check reachability, source membership, paired wiki links, blind separation, lookup precedence and focused exports.
+
+Pass one remains independent. Passes two through five link map/NEXT.json to current.json, AGENT_MAP.md, matrix.json, nodes.jsonl and edges.jsonl under map/. Find a precedent and Evidence.rank share a local search index built from the current library. Describe an action, piece shape and constraint in plain language. For example, try “set a lopsided object down on a target” or “slide a hollow cylinder onto a post”. Use a season filter to narrow the results or More like this to compare other robots with a selected mechanism. The search combines physical cues, field-weighted term similarity and details shared by high-ranking teams. Simple known tasks retain the matrix reference pair. In research/task-N.json, inspect interpretation, exclusions (exclude), per-result signals and unconfirmed cues, then verify transfer against the linked records. Search cues and exclusions are approximate. Search leads are conditional. Matrix.compare shows qualification dominance only on matched scenario vectors. It never chooses a design or supersedes manual review. Previously saved runs retain their original contracts.
+
+## Task research and CAD handoff
+
+After changes to selection, prompts, guide contents or packaging run `node build.mjs` and `node test-evidence.mjs`. The private hosted build embeds the supplied guide from src/FRC_BEST_PRACTICES.md. BP numbers refer to source line numbers in that edition. Update the lookup tables and replay the tests if the document changes. Explicitly keep the edition stable for previous runs.
+
+New handoff runs use evidence_contract 1 in the saved brief. The independent pass omits the guide, historical corpus, team concepts and revision history. In pass two the browser adds research/START.json with a file per approved action, a source catalogue, version context, the guide, figure manifest and robot packets. The preview uses weighted word matching, mechanism families, piece cues and curated contrasts. It cannot determine compatibility by itself. A completed research reply must provide evidence_checks alongside result and concepts. The browser validates the crosswalk, appends it to the pass notebook and forwards the existing result format to the local Python engine. Existing briefs and requests for clarification remain compatible. Later passes keep selected robots and the relevant challenger records. The Onshape page and Review export a local ZIP for a native builder. It does not contact Slack, run an LLM or operate Onshape.
+
+## Strategy checkpoints and Hero Heist
+
+Open #heist under Analysis. Run `node test-heist.mjs` for scoring and checkpoint tests and `node test-evidence.mjs` for blind-brief separation, catalog integrity and packet integration.
+
+New manual handoffs use checkpoint_contract 1. The blind pass receives no rubric or archived records. The browser checks structured results, records a checkpoint in the saved notebook, and generates map/NEXT.json, a queue, separate context cards and source edges for later passes. The card cap measures encoded bytes only. Prior run state, full manual and available originals remain separately accessible. Related records are candidate connections. Only accepted designs, shared part assignments and validated source IDs provide explicit links. Suggestions and matching text cannot validate engineering claims. The flywheel solver supports inflow_pps during a burst, with legacy supply behavior on older records. Set inflow to zero at a disconnected target.
+
+The WCP source links are in src/heist.js. Robot figures, times, game policy and steering thresholds are design assumptions. Replay uses one active robot per side, shared district states, individual piece arrivals and finite resupply. No fine-tuning, live telemetry, external model calls or Slack posting are performed.
+
+## Captaincy
+
+The #squad link opens the six-robot view. Its common seeds and clock-based district ledger are in src/squad.js. Only the manual's scoring and class rules are normative. Station times, district access, route decisions, cycle pace, reliability, shared access and no-contact travel are assumptions. The separate 1v1 tab preserves earlier design checks.
+
+Run node study-squad.mjs --save after a model change to rebuild the fixed qualification study. Run node build.mjs, node test-squad.mjs, node test-evidence.mjs and node test-heist.mjs before deployment. The live comparison uses the selected inputs. The fixed study uses 128 seeds per lineup and starts each class at a hypothetical 12 seconds per cycle.
+
+New browser runs include captain_contract 1. Only the capability profile reaches the independent pass alongside the normal restricted brief. The owner can attach the current matchup study for later review. In the first two passes the browser checks the outcome arithmetic, lineup consistency, known bonus IDs, independent credit and no-BEAN counterfactuals. Physical feasibility, correct rule interpretation, and the quality of assumptions require human review. The remaining passes must record a numeric impact and fallback. Existing archived runs retain their original validation rules.
+
+## Current application
+
+Start at `#process`. The workbench presents the active Studio concept, five inspection steps, an orbitable assembly and linked deployment plots. `#examples` opens completed, read-only studies on a separate route. Open as branch copies the geometry and inputs into the active board. A study is an isolated model experiment. The manual-based workflow and its five gated design passes remain separate.
+
+The application shell, hash routing, keyboard palette and theme switch are in `src/workbench.js`. The setting persists in `bean.theme.v2`. The first paint reads it before loading styles. The build emits content-addressed JavaScript, CSS, font, logo, examples and worker assets. Keep the bundled Inter license in `dist/Inter-OFL.txt`. Theme tokens live in `src/theme.css` and legacy CSS conversion lives in `theme.mjs`.
+
+`src/study-model.js` defines settings, case selection, evidence lookup and decisions. `src/study-worker.js` reuses the shipped mechanical and six-robot solvers. `src/studies.js` handles interactive views, cancellation and branching. `src/study-store.js` persists individual results in IndexedDB and exports Markdown, JSON, detailed CSVs and an importable board. The history view displays the newest 60 studies. If saving fails, keep the page open and download the report. Reloading a tab interrupts its worker. The site does not synchronize designs between browsers.
+
+## Reproducing the worked studies
+
+Use Node 22 or newer and Python 3.10 or newer. Run `node verify.mjs` from this directory. It builds once and checks every test module. It exits unsuccessfully if any suite fails. The manual tests supply synthetic replies to the shipped Python kernel. The CAD tests exercise local packages and simulated builder returns. Neither test proves live model output or physical feasibility.
+
+- Dumper F compares five compression plans under nominal feed, uneven feed and higher load. The extended study uses the same 20 seeds for every case, 300 trials total. The score is the smallest condition mean for successful hub entries by the selected time. The slider counts arrivals at intervals of 0.1 seconds. Compare nominal exit BPS and unfed pieces before choosing hardware.
+- The pivot study evaluates 55 poses at three allowances. Its extension peak occurs partway through deployment. The Studio sweep also checks potential contact pairs. Bounds use inches and exclude bumpers. Clearance between stations, flexible materials and real assembled tolerances need physical or detailed CAD inspection.
+
+The source fixtures live in `src/study-examples.json`. The release check compares them to the actual compiled worker, ignoring only creation times. After an intentional solver revision, rebuild, inspect the changed outcomes, run `node test-studies.mjs --save` and repeat `node verify.mjs`. Keep `src/squad-study.json` separate from these worked studies. Its fixed captaincy scenarios use a different seed count.
+
+## Onshape
+
+The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
+
+## BioBean v1 · beforeCore
+
+The Workbench routes are #biobean, #cad-biobean, #bio-intake, #bio-score, #bio-door, #bio-climb and #beforecore. All four clips use the same assembly with individually selectable solids. The project archive includes the original uploaded AP242 field and the stowed assembly in dist/play. Neither download is rescaled.
+
+The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. src/bio/pack.py repacks the robot mesh via CadQuery, checking the STEP digest before applying joint identities. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
+
+Rebuild Playground from src/play with npm run build, run npm test, then run node verify.mjs from the Site root. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
+
+### BioBean v1 Rev G
+
+Hold F or LT in beforeCore to run the intake at the selected driving speed. The 1 m/s trials in the design archive use a reference throttle. In Playground, a Seed already at the roller can enter from rest against a rail, ramp, Silo or Door. A simplified pinch model covers contact inside the normal approach path. Teammates reserve pickup space and yield to the driver. One drive couples both sides to the lift roller through a reversing gear pair. Five compliant sleeves with angled ribs initiate yaw. No vision, split drive or automatic steering is used for orientation. Simulated angle and contact data are diagnostic. The robot would have only the existing position and occupancy checks.
+
+The front guides raise stowed height to 28.78 in. The 1,183-solid STEP and viewer share one mechanism model. Use #bio-intake for two pickups, #bio-score and #bio-door for the two releases and #bio-climb for driven tracks. In the standalone viewer #orient opens the passive contact study and #transfer follows the guided handoff. Foam grip, flex, centering and turn behavior require physical testing.
+
+The source archives in src/bio/archive retain revisions B through F. The robot page publishes Rev G.
+
+### Playground contact tests
+
+In src/play, run `node edge-checks.mjs` for beforeCore wall, corner, late deployment and clustered Seed pickups. Run `node bump-checks.mjs` for REBUILT ramp traversal and flight. The four wheel contacts use an estimated spring and damper model with a 15° slope and 165.4 mm crown. Rapier handles horizontal collision and yaw. The separate vertical, pitch and roll integrator updates the CAD, intake and release point. Bumper clearance, mass distribution and tire stiffness are estimates. Full chassis rollover and structural damage are outside this model.
+
+### Robot management
+
+Open #projects to browse by family. Built-in CAD and animation routes keep their original identifiers. #projects/rosters controls availability per version and game for all six stations. Scheduled season fixtures retain their own lineups.
+
+The robot manager stores original uploads, part geometry, joint data, metadata and visibility choices in the browser's IndexedDB on the Workbench origin. Save separate copies of the original files before clearing site storage. A new version is independent. Editing a saved version updates its settings in place. Separate parts must share a datum. Identify the chassis, assign moving solids, set an axis and pivot or slide, and preview motion. Match behavior comes from the selected simulation profile. These settings do not infer the actual robot's inertia or validate clearances.
+
+From src/play run npm run build before running node build.mjs from the root. Test the manager with node garage-checks.mjs and the complete STEP round trip with npm run test:step. The main viewer uses the current model. The six historical BioBean viewers are self-contained archival HTML, compressed with gzip, checked against the original release hashes and opened in sandboxed frames. The original releases and catalog metadata can be recovered using src/bio/history.py in a full checkout with ImageMagick and the historical commits. Replaced research and database bundles are preserved in src/legacy. The live versions remain defined by src/assets.json.
+
+### Roster measurements and motion
+
+Open Robots & projects → Playground models, then choose the team and Try in Playground. For 254 CHOPSHOP use #playground/heist/chopshop. A three-bubble preload shares the chassis with one panel. Once clear, X or RB switches intake modes. Panels enter at the station.
+
+In src/play, node bench.mjs rebuilds readings.mjs with the actual controller, contacts and flywheel recovery. Straight runs start with zero cargo. The firing run starts 2026 team studies with 24 fuel and other shooters with the normal preload. It reports releases after the first volley divided by the interval from first to last volley. The burst uses the first three four-wide volleys. Peak BPS in match results uses a separate moving one-second window. No fitted acceleration or BPS is a measured match result. Use node evidence-checks.mjs and node chop-checks.mjs to validate the source links, benchmark ranges, dual preload and suction contact. To rebuild only selected gallery images use node render-roster.mjs chopshop reblitz (ImageMagick required).
+
+The source map in interviews.mjs distinguishes team documents, public interview links and descriptions. Full video review and joint travel measurements are outstanding. CHOPSHOP is a reconstruction from the public render, assembly tree and design packet. The old Windham Alpha geometry is retained as source material. Its roster ID now loads the later drum rebuild.

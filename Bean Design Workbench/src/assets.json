@@ -1,0 +1,10 @@
+{
+  "assembly": "assets/dumper-f-f629f1df82ef.zip",
+  "local-python": "assets/local-python-81d219b35693.zip",
+  "local-pdf": "assets/local-pdf-2e4d829c6b54.zip",
+  "local-worker": "assets/local-worker-95f31386f850.js",
+  "licenses": "assets/licenses-a575cececc99.txt",
+  "corpus": "assets/research-5f98c20a3a68.zip",
+  "database": "assets/library-68cdc0ae9cfb.bin",
+  "fflate": "assets/fflate-c3b34f2e9f5e.js"
+}

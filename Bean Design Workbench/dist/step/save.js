@@ -1,0 +1,71 @@
+;(()=>{
+ const root=new URL('.',document.currentScript.src)
+ async function run(kind,path,button,model){
+  const full=kind==='full',name=model?model.name+'-faceted.step':full?'1833-26o-0000 Onyx R14.step':'1833-Onyx-R14-faceted.step'
+  let output
+  const initial=button?.textContent
+  if(button){button.disabled=true;button.textContent='Preparing…'}
+  try{
+   if(kind!=='legacy'&&window.showSaveFilePicker&&window.top===window.self){
+    try{const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'STEP model',accept:{'application/octet-stream':['.step']}}]})
+     output=await handle.createWritable()
+    }catch(e){if(e.name==='AbortError')return;if(e.name!=='SecurityError'&&e.name!=='NotAllowedError')throw e}
+   }
+   const w=new Worker(new URL('worker.mjs',root),{type:'module'})
+   const chunks=[]
+   try{
+    await new Promise((resolve,reject)=>{
+     w.onerror=e=>reject(Error(e.message||'STEP worker unavailable'))
+     w.onmessage=async({data:d})=>{
+      try{
+       if(d.error)throw Error(d.error)
+       if(d.done){resolve();return}
+       if(button)button.textContent='Exporting '+d.percent+'%'
+       if(output)await output.write(d.bytes)
+       else chunks.push(kind==='legacy'?d.bytes:new Blob([d.bytes]))
+       w.postMessage('next')
+      }catch(e){reject(e)}
+     }
+     w.postMessage({kind,path,model})
+    })
+   }finally{w.terminate()}
+   if(kind==='legacy')return chunks[0]
+   if(output){await output.close();output=null;return}
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob(chunks,{type:'application/step'}));a.download=name
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
+  }catch(e){
+   if(output)await output.abort().catch(()=>{})
+   if(kind==='legacy')throw e
+   alert('STEP export failed. '+e.message)
+  }finally{if(button){button.textContent=initial;button.disabled=false}}
+ }
+
+ async function project(id,button){
+  const label=button.textContent
+  button.disabled=true;button.textContent='Preparing...'
+  try{
+   const [name,path]=(await (await fetch(new URL('projects.json',root))).json())[id]
+   let bytes
+   if(id==='reference'||id==='biobean'){
+    const r=await fetch(new URL('../'+path,root))
+    if(!r.ok)throw Error('Missing model')
+    bytes=new Uint8Array(await r.arrayBuffer())
+    if(id==='reference'){
+     const w=new Worker(new URL('dumper.js',root))
+     try{bytes=await new Promise((resolve,reject)=>{
+      w.onerror=e=>reject(Error(e.message))
+      w.onmessage=e=>resolve(e.data)
+      w.postMessage(bytes,[bytes.buffer])
+     })}finally{w.terminate()}
+    }
+   }else bytes=await run('legacy',path)
+   if(!new TextDecoder().decode(bytes.subarray(0,64)).includes('ISO-10303-21;'))throw Error('Invalid STEP')
+   const a=document.createElement('a')
+   a.download=name+'.step';a.href=URL.createObjectURL(new Blob([bytes],{type:'application/step'}))
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }catch(e){alert('STEP export failed. '+e.message)}
+  finally{button.textContent=label;button.disabled=false}
+ }
+ window.BeanStep={project,mesh:(model,b)=>run('facet','',b,model),full:b=>run('full','',b),facet:b=>run('facet','',b),read:path=>run('legacy',path)}
+})()

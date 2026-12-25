@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD inspector · BEAN</title><link rel="stylesheet" href="inspect.css"><script src="../step/save.js"></script></head>
+<body><header><a href="../#projects/models" title="Return to robots">‹ Robots</a><select id="robot" aria-label="Robot"></select><div id="views"></div><div id="tools"></div><select aria-label="Colour by" id="colour"><option>Material</option><option>Shape source</option><option>Weight vs sheet</option><option>Assembly</option></select></header>
+<nav><button id="left">Parts</button><button id="mobileReview" hidden>Motion review</button><button id="right">Inspect & move</button></nav>
+<section><aside id="tree"><div class="bar"><strong>Assembly</strong><small id="count"></small></div>
+<input type="search" id="find" placeholder="Find a part number or title" aria-label="Find a part">
+<select id="filter" aria-label="Filter parts"><option>All model parts</option><option>2056 custom parts</option><option>Bought parts</option><option>Inferred geometry</option><option>Weight differs by over 3%</option><option>Drawing register</option><option>Assembly BOM by sheet</option></select>
+<div id="list"></div></aside>
+<main><div id="notice">Opening robot…</div><div id="badge"></div><div id="readout"></div></main>
+<aside id="panel"><div id="review" hidden></div><div id="selected"></div><div id="face"></div>
+<h2>Section cut</h2><div id="cuts"></div><label><input type="range" id="plane" aria-label="Cut position" min="0" max="1" step=".001" value=".5"><output id="slice"></output></label>
+<h2 id="jointsTitle">Move the robot</h2><div id="motions"></div><div id="poses"></div><p id="line"></p>
+<details><summary>Mouse and keys</summary><p>Drag a joint to move it. Drag elsewhere to orbit. Right drag or two fingers pan. Pinch or scroll to zoom at the cursor. Double-click a point to orbit around it.</p><p>F fit · I isolate · G ghost · H hide · A show all · V grab · M measure · E edges · O parallel · Esc clear · Ctrl Z undo · Ctrl Y redo</p></details>
+<div id="sources"></div></aside></section><script type="module" src="play.js"></script></body></html>

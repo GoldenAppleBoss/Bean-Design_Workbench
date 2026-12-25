@@ -1,0 +1,2908 @@
+[
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "inputs": {
+      "body": "RRrun",
+      "kind": "linear",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        5.36,
+        6.12,
+        6.75,
+        7.13
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. RRrun represents four modules, 42.04 kg laden at 3 m/s² divided by four wheels × 0.0508 m. Per-wheel linear proxy over 3 m in two seconds. Test current and speed before release.",
+      "travel_mm": 3000,
+      "spool_mm": 101.6,
+      "time_s": 2,
+      "angle_deg": 0,
+      "load_kg": 10.51
+    },
+    "variants": [
+      {
+        "reduction": 5.36,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 31.53,
+        "margin_N": 50.03071590384371,
+        "electrical": {
+          "available_Nm": 4.1432843679152604,
+          "mechanical_W": 244.68214771153114,
+          "supply_A": 34.99999999986984,
+          "total_A": 94.99999999986984,
+          "bus_V": 11.175000000001951,
+          "stator_per_motor_A": 51.54772080721159,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A5.36%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 6.12,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 31.53,
+        "margin_N": 53.25403140947728,
+        "electrical": {
+          "available_Nm": 4.307028795601446,
+          "mechanical_W": 254.35209422843187,
+          "supply_A": 34.999999999830905,
+          "total_A": 94.9999999998309,
+          "bus_V": 11.175000000002536,
+          "stator_per_motor_A": 47.18405836865713,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6.12%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 6.75,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 31.53,
+        "margin_N": 55.30746465467951,
+        "electrical": {
+          "available_Nm": 4.411343204457719,
+          "mechanical_W": 260.5123939640385,
+          "supply_A": 34.99999999982139,
+          "total_A": 94.9999999998214,
+          "bus_V": 11.17500000000268,
+          "stator_per_motor_A": 44.01832064730115,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6.75%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 7.13,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 31.53,
+        "margin_N": 56.32707361125583,
+        "electrical": {
+          "available_Nm": 4.4631393394517955,
+          "mechanical_W": 263.5712208337675,
+          "supply_A": 34.99999999981705,
+          "total_A": 94.99999999981705,
+          "bus_V": 11.175000000002743,
+          "stator_per_motor_A": 42.28099184445455,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      }
+    ],
+    "pick": {
+      "reduction": 7.13,
+      "motors": 1,
+      "peak_m_s": 3,
+      "force_N": 31.53,
+      "margin_N": 56.32707361125583,
+      "electrical": {
+        "available_Nm": 4.4631393394517955,
+        "mechanical_W": 263.5712208337675,
+        "supply_A": 34.99999999981705,
+        "total_A": 94.99999999981705,
+        "bus_V": 11.175000000002743,
+        "stator_per_motor_A": 42.28099184445455,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+    },
+    "compare": {
+      "reduction": 7.13,
+      "motors": 1,
+      "peak_m_s": 3,
+      "force_N": 31.53,
+      "margin_N": 56.32707361125583,
+      "electrical": {
+        "available_Nm": 4.4631393394517955,
+        "mechanical_W": 263.5712208337675,
+        "supply_A": 34.99999999981705,
+        "total_A": 94.99999999981705,
+        "bus_V": 11.175000000002743,
+        "stator_per_motor_A": 42.28099184445455,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A23.17058375563063%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "inputs": {
+      "body": "RRrun",
+      "kind": "linear",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        5.36,
+        6.12,
+        6.75,
+        7.13
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. RRrun represents four modules, 42.04 kg laden at 3 m/s² divided by four wheels × 0.0508 m. Per-wheel linear proxy over 3 m in two seconds. Test current and speed before release.",
+      "travel_mm": 3000,
+      "spool_mm": 101.6,
+      "time_s": 2,
+      "angle_deg": 0,
+      "load_kg": 15
+    },
+    "variants": [
+      {
+        "reduction": 5.36,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 45,
+        "margin_N": 13.968091498906908,
+        "electrical": {
+          "available_Nm": 2.995579048144471,
+          "mechanical_W": 176.90427449672072,
+          "supply_A": 34.99999999993734,
+          "total_A": 144.99999999993733,
+          "bus_V": 8.955000000001316,
+          "stator_per_motor_A": 42.87776071629196,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A5.36%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 6.12,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 45,
+        "margin_N": 15.877086402388514,
+        "electrical": {
+          "available_Nm": 3.0925559892413363,
+          "mechanical_W": 182.63125920716553,
+          "supply_A": 34.99999999983775,
+          "total_A": 144.99999999983774,
+          "bus_V": 8.955000000003407,
+          "stator_per_motor_A": 39.03998889581999,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6.12%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 6.75,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 45,
+        "margin_N": 17.036916370011888,
+        "electrical": {
+          "available_Nm": 3.151475351596604,
+          "mechanical_W": 186.11074911003567,
+          "supply_A": 34.999999999976936,
+          "total_A": 144.99999999997692,
+          "bus_V": 8.955000000000485,
+          "stator_per_motor_A": 36.28587436884118,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6.75%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      },
+      {
+        "reduction": 7.13,
+        "motors": 1,
+        "peak_m_s": 3,
+        "force_N": 45,
+        "margin_N": 15.713060043389618,
+        "electrical": {
+          "available_Nm": 3.0842234502041923,
+          "mechanical_W": 182.13918013016885,
+          "supply_A": 33.82692038069944,
+          "total_A": 143.82692038069945,
+          "bus_V": 8.97963467200531,
+          "stator_per_motor_A": 33.826920380743104,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+      }
+    ],
+    "pick": {
+      "reduction": 7.13,
+      "motors": 1,
+      "peak_m_s": 3,
+      "force_N": 45,
+      "margin_N": 15.713060043389618,
+      "electrical": {
+        "available_Nm": 3.0842234502041923,
+        "mechanical_W": 182.13918013016885,
+        "supply_A": 33.82692038069944,
+        "total_A": 143.82692038069945,
+        "bus_V": 8.97963467200531,
+        "stator_per_motor_A": 33.826920380743104,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+    },
+    "compare": {
+      "reduction": 7.13,
+      "motors": 1,
+      "peak_m_s": 3,
+      "force_N": 45,
+      "margin_N": 15.713060043389618,
+      "electrical": {
+        "available_Nm": 3.0842234502041923,
+        "mechanical_W": 182.13918013016885,
+        "supply_A": 33.82692038069944,
+        "total_A": 143.82692038069945,
+        "bus_V": 8.97963467200531,
+        "stator_per_motor_A": 33.826920380743104,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/linear?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A7.13%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A33.06933932773163%2C%22u%22%3A%22lb%22%7D&travelDistance=%7B%22s%22%3A118.11023622047244%2C%22u%22%3A%22in%22%7D&spoolDiameter=%7B%22s%22%3A4.0%2C%22u%22%3A%22in%22%7D&angle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&spoolType=custom&cascade=false"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "inputs": {
+      "body": "RRturn",
+      "kind": "arm",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        8,
+        12.8,
+        15,
+        18
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Test current and speed before release.",
+      "length_mm": 40,
+      "load_kg": 0.7,
+      "min_deg": 0,
+      "max_deg": 90,
+      "time_s": 0.18
+    },
+    "variants": [
+      {
+        "reduction": 8,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.4917827291370721,
+        "margin_Nm": 5.070501012739606,
+        "electrical": {
+          "available_Nm": 5.562283741876678,
+          "mechanical_W": 97.08016522589844,
+          "supply_A": 24.454154778071718,
+          "total_A": 84.45415477807171,
+          "bus_V": 11.333187678328922,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 12.8,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.4917827291370721,
+        "margin_Nm": 8.407871257865613,
+        "electrical": {
+          "available_Nm": 8.899653987002685,
+          "mechanical_W": 155.3282643614375,
+          "supply_A": 31.21123848382282,
+          "total_A": 91.21123848382283,
+          "bus_V": 11.231831422742657,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12.8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 15,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.4917827291370721,
+        "margin_Nm": 9.9374992868817,
+        "electrical": {
+          "available_Nm": 10.429282016018771,
+          "mechanical_W": 182.02530979855956,
+          "supply_A": 34.351137349411275,
+          "total_A": 94.35113734941127,
+          "bus_V": 11.184732939758831,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A15%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 18,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.4917827291370721,
+        "margin_Nm": 11.127131814472621,
+        "electrical": {
+          "available_Nm": 11.618914543609693,
+          "mechanical_W": 202.78831429384343,
+          "supply_A": 34.99999999988486,
+          "total_A": 94.99999999988486,
+          "bus_V": 11.175000000001727,
+          "stator_per_motor_A": 55.92933387699304,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A18%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 8,
+      "motors": 1,
+      "peak_rad_s": 17.453292519943297,
+      "torque_Nm": 0.4917827291370721,
+      "margin_Nm": 5.070501012739606,
+      "electrical": {
+        "available_Nm": 5.562283741876678,
+        "mechanical_W": 97.08016522589844,
+        "supply_A": 24.454154778071718,
+        "total_A": 84.45415477807171,
+        "bus_V": 11.333187678328922,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "compare": {
+      "reduction": 8,
+      "motors": 1,
+      "peak_rad_s": 17.453292519943297,
+      "torque_Nm": 0.4917827291370721,
+      "margin_Nm": 5.070501012739606,
+      "electrical": {
+        "available_Nm": 5.562283741876678,
+        "mechanical_W": 97.08016522589844,
+        "supply_A": 24.454154778071718,
+        "total_A": 84.45415477807171,
+        "bus_V": 11.333187678328922,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A1.5432358352941429%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "inputs": {
+      "body": "RRturn",
+      "kind": "arm",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        8,
+        12.8,
+        15,
+        18
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Test current and speed before release.",
+      "length_mm": 40,
+      "load_kg": 1.25,
+      "min_deg": 0,
+      "max_deg": 90,
+      "time_s": 0.18
+    },
+    "variants": [
+      {
+        "reduction": 8,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.8781834448876289,
+        "margin_Nm": 4.0139456292930635,
+        "electrical": {
+          "available_Nm": 4.892129074180692,
+          "mechanical_W": 85.383759776995,
+          "supply_A": 30.634874257005592,
+          "total_A": 140.6348742570056,
+          "bus_V": 9.046667640602882,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 12.8,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.8781834448876289,
+        "margin_Nm": 6.327786725344188,
+        "electrical": {
+          "available_Nm": 7.205970170231817,
+          "mechanical_W": 125.7679052710415,
+          "supply_A": 34.999999999924874,
+          "total_A": 144.99999999992488,
+          "bus_V": 8.955000000001577,
+          "stator_per_motor_A": 55.487020163200214,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12.8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 15,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.8781834448876289,
+        "margin_Nm": 6.971114555741497,
+        "electrical": {
+          "available_Nm": 7.849298000629126,
+          "mechanical_W": 136.99609408118621,
+          "supply_A": 34.99999999990802,
+          "total_A": 144.99999999990803,
+          "bus_V": 8.955000000001931,
+          "stator_per_motor_A": 51.79854274902027,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A15%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 18,
+        "motors": 1,
+        "peak_rad_s": 17.453292519943297,
+        "torque_Nm": 0.8781834448876289,
+        "margin_Nm": 7.674259536620502,
+        "electrical": {
+          "available_Nm": 8.55244298150813,
+          "mechanical_W": 149.2682891163974,
+          "supply_A": 34.9999999999713,
+          "total_A": 144.9999999999713,
+          "bus_V": 8.955000000000602,
+          "stator_per_motor_A": 47.32264323603886,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A18%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 8,
+      "motors": 1,
+      "peak_rad_s": 17.453292519943297,
+      "torque_Nm": 0.8781834448876289,
+      "margin_Nm": 4.0139456292930635,
+      "electrical": {
+        "available_Nm": 4.892129074180692,
+        "mechanical_W": 85.383759776995,
+        "supply_A": 30.634874257005592,
+        "total_A": 140.6348742570056,
+        "bus_V": 9.046667640602882,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "compare": {
+      "reduction": 8,
+      "motors": 1,
+      "peak_rad_s": 17.453292519943297,
+      "torque_Nm": 0.8781834448876289,
+      "margin_Nm": 4.0139456292930635,
+      "electrical": {
+        "available_Nm": 4.892129074180692,
+        "mechanical_W": 85.383759776995,
+        "supply_A": 30.634874257005592,
+        "total_A": 140.6348742570056,
+        "bus_V": 9.046667640602882,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A2.7557782773109696%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A1.5748031496062993%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A0%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A90%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "fold",
+    "kind": "arm",
+    "inputs": {
+      "body": "fold",
+      "kind": "arm",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        32,
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Arm and linked apron. Approximate 3.1 kg at 0.31 m. Torque 3.1 × (9.81 × .31 + .31² × 4 × 1.806/.68²). Verify backdrive and positive stops. Test current and speed before release.",
+      "length_mm": 310,
+      "load_kg": 3.1,
+      "min_deg": -10,
+      "max_deg": 93.5,
+      "time_s": 0.68
+    },
+    "variants": [
+      {
+        "reduction": 32,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 8.169673350614087,
+        "electrical": {
+          "available_Nm": 22.249134967506713,
+          "mechanical_W": 118.20937765741749,
+          "supply_A": 26.890720119860962,
+          "total_A": 86.89072011986096,
+          "bus_V": 11.296639198202085,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 40,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 13.731957092490763,
+        "electrical": {
+          "available_Nm": 27.81141870938339,
+          "mechanical_W": 147.76172207177186,
+          "supply_A": 30.326305949227212,
+          "total_A": 90.32630594922722,
+          "bus_V": 11.24510541076159,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A40%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 48,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 19.29424083436744,
+        "electrical": {
+          "available_Nm": 33.373702451260066,
+          "mechanical_W": 177.31406648612622,
+          "supply_A": 33.79502635535159,
+          "total_A": 93.79502635535158,
+          "bus_V": 11.193074604669725,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A48%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 56,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 23.077795128776,
+        "electrical": {
+          "available_Nm": 37.157256745668626,
+          "mechanical_W": 197.41604344515247,
+          "supply_A": 34.99999999981541,
+          "total_A": 94.9999999998154,
+          "bus_V": 11.175000000002768,
+          "stator_per_motor_A": 57.40317103518464,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A56%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 64,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 25.52345883333685,
+        "electrical": {
+          "available_Nm": 39.602920450229476,
+          "mechanical_W": 210.40982432237232,
+          "supply_A": 34.999999999931525,
+          "total_A": 94.99999999993153,
+          "bus_V": 11.175000000001027,
+          "stator_per_motor_A": 53.74647044642188,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A64%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 80,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 14.079461616892626,
+        "margin_Nm": 29.239484894996178,
+        "electrical": {
+          "available_Nm": 43.318946511888804,
+          "mechanical_W": 230.1530246197778,
+          "supply_A": 34.99999999982213,
+          "total_A": 94.99999999982214,
+          "bus_V": 11.175000000002667,
+          "stator_per_motor_A": 47.425985311492695,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A80%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 32,
+      "motors": 1,
+      "peak_rad_s": 5.3129875759239145,
+      "torque_Nm": 14.079461616892626,
+      "margin_Nm": 8.169673350614087,
+      "electrical": {
+        "available_Nm": 22.249134967506713,
+        "mechanical_W": 118.20937765741749,
+        "supply_A": 26.890720119860962,
+        "total_A": 86.89072011986096,
+        "bus_V": 11.296639198202085,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "compare": {
+      "reduction": 32,
+      "motors": 1,
+      "peak_rad_s": 5.3129875759239145,
+      "torque_Nm": 14.079461616892626,
+      "margin_Nm": 8.169673350614087,
+      "electrical": {
+        "available_Nm": 22.249134967506713,
+        "mechanical_W": 118.20937765741749,
+        "supply_A": 26.890720119860962,
+        "total_A": 86.89072011986096,
+        "bus_V": 11.296639198202085,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12.6%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.015%2C%22u%22%3A%22Ohm%22%7D&efficiency=83.0&load=%7B%22s%22%3A6.834330127731205%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "fold",
+    "kind": "arm",
+    "inputs": {
+      "body": "fold",
+      "kind": "arm",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        32,
+        40,
+        48,
+        56,
+        64,
+        80
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Arm and linked apron. Approximate 3.1 kg at 0.31 m. Torque 3.1 × (9.81 × .31 + .31² × 4 × 1.806/.68²). Verify backdrive and positive stops. Test current and speed before release.",
+      "length_mm": 310,
+      "load_kg": 3.65,
+      "min_deg": -10,
+      "max_deg": 93.5,
+      "time_s": 0.68
+    },
+    "variants": [
+      {
+        "reduction": 32,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 2.991085683284677,
+        "electrical": {
+          "available_Nm": 19.56851629672277,
+          "mechanical_W": 103.96728396375272,
+          "supply_A": 33.82950537529181,
+          "total_A": 143.8295053752918,
+          "bus_V": 8.979580387118872,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 40,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 6.420216899915314,
+        "electrical": {
+          "available_Nm": 22.997647513353407,
+          "mechanical_W": 122.18621551392415,
+          "supply_A": 34.99999999990383,
+          "total_A": 144.99999999990382,
+          "bus_V": 8.95500000000202,
+          "stator_per_motor_A": 56.60014488748857,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A40%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 48,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 8.862913209856043,
+        "electrical": {
+          "available_Nm": 25.440343823294135,
+          "mechanical_W": 135.16423066039445,
+          "supply_A": 34.999999999945665,
+          "total_A": 144.99999999994566,
+          "bus_V": 8.95500000000114,
+          "stator_per_motor_A": 52.423264564422425,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A48%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 56,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 10.84749530046917,
+        "electrical": {
+          "available_Nm": 27.424925913907263,
+          "mechanical_W": 145.70829065122308,
+          "supply_A": 34.99999999994831,
+          "total_A": 144.9999999999483,
+          "bus_V": 8.955000000001085,
+          "stator_per_motor_A": 48.67934299225453,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A56%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 64,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 12.45560277901643,
+        "electrical": {
+          "available_Nm": 29.033033392454524,
+          "mechanical_W": 154.25214570549502,
+          "supply_A": 34.999999999881304,
+          "total_A": 144.9999999998813,
+          "bus_V": 8.955000000002492,
+          "stator_per_motor_A": 45.324596870850655,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A64%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      },
+      {
+        "reduction": 80,
+        "motors": 1,
+        "peak_rad_s": 5.3129875759239145,
+        "torque_Nm": 16.577430613438093,
+        "margin_Nm": 14.802004091267289,
+        "electrical": {
+          "available_Nm": 31.379434704705382,
+          "mechanical_W": 166.7185467256154,
+          "supply_A": 34.99999999998565,
+          "total_A": 144.99999999998565,
+          "bus_V": 8.9550000000003,
+          "stator_per_motor_A": 39.61727400361269,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A80%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 32,
+      "motors": 1,
+      "peak_rad_s": 5.3129875759239145,
+      "torque_Nm": 16.577430613438093,
+      "margin_Nm": 2.991085683284677,
+      "electrical": {
+        "available_Nm": 19.56851629672277,
+        "mechanical_W": 103.96728396375272,
+        "supply_A": 33.82950537529181,
+        "total_A": 143.8295053752918,
+        "bus_V": 8.979580387118872,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "compare": {
+      "reduction": 32,
+      "motors": 1,
+      "peak_rad_s": 5.3129875759239145,
+      "torque_Nm": 16.577430613438093,
+      "margin_Nm": 2.991085683284677,
+      "electrical": {
+        "available_Nm": 19.56851629672277,
+        "mechanical_W": 103.96728396375272,
+        "supply_A": 33.82950537529181,
+        "total_A": 143.8295053752918,
+        "bus_V": 8.979580387118872,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/arm?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A32%2C%22ratioType%22%3A%22Reduction%22%7D&statorLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D&supplyLimit=%7B%22s%22%3A35%2C%22u%22%3A%22A%22%7D&supplyVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D&batteryResistance=%7B%22s%22%3A0.021%2C%22u%22%3A%22Ohm%22%7D&efficiency=73.0&load=%7B%22s%22%3A8.04687256974803%2C%22u%22%3A%22lb%22%7D&armLength=%7B%22s%22%3A12.20472440944882%2C%22u%22%3A%22in%22%7D&minAngle=%7B%22s%22%3A-10%2C%22u%22%3A%22deg%22%7D&maxAngle=%7B%22s%22%3A93.5%2C%22u%22%3A%22deg%22%7D&statorVoltage=%7B%22s%22%3A12%2C%22u%22%3A%22V%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "nose",
+    "kind": "intake",
+    "inputs": {
+      "body": "nose",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Pickup through three rollers, total drag 30 N × 0.02413 m. Target 3 m/s relative to 1.8 m/s approach, verify float and coast. Test current and speed before release.",
+      "travel_mm": 540,
+      "drive_m_s": 1.8,
+      "target_m_s": 3,
+      "drag_N": 30
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 6.5336892731256775,
+        "recalc_free_travel_s": 0.08264855848304939,
+        "margin_N": 42.98278353092539,
+        "surface_to_drive": 3.6298273739587095,
+        "electrical": {
+          "available_Nm": 1.7610745666012295,
+          "mechanical_W": 218.94835059277617,
+          "supply_A": 34.99999999982216,
+          "total_A": 94.99999999982217,
+          "bus_V": 11.175000000002667,
+          "stator_per_motor_A": 51.14900781671167,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 4.900266954844258,
+        "recalc_free_travel_s": 0.1101980779773992,
+        "margin_N": 50.65747641759255,
+        "surface_to_drive": 2.7223705304690324,
+        "electrical": {
+          "available_Nm": 1.946264905956508,
+          "mechanical_W": 241.97242925277763,
+          "supply_A": 34.999999999776136,
+          "total_A": 94.99999999977614,
+          "bus_V": 11.175000000003358,
+          "stator_per_motor_A": 42.93587727624981,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 5,
+        "motors": 1,
+        "recalc_free_m_s": 3.9202135638754063,
+        "recalc_free_travel_s": 0.137747597471749,
+        "margin_N": 55.017743823116604,
+        "surface_to_drive": 2.1778964243752257,
+        "electrical": {
+          "available_Nm": 2.0514781584518036,
+          "mechanical_W": 255.0532314693498,
+          "supply_A": 34.99999999979675,
+          "total_A": 94.99999999979676,
+          "bus_V": 11.175000000003049,
+          "stator_per_motor_A": 36.70027205807855,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.2668446365628387,
+        "recalc_free_travel_s": 0.16529711696609878,
+        "margin_N": 2.606696885369999,
+        "surface_to_drive": 1.8149136869793547,
+        "electrical": {
+          "available_Nm": 0.7867995958439781,
+          "mechanical_W": 97.82009065611,
+          "supply_A": 13.876976802920584,
+          "total_A": 73.87697680292058,
+          "bus_V": 11.49184534795619,
+          "stator_per_motor_A": 13.876976802930585,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 3,
+      "motors": 1,
+      "recalc_free_m_s": 6.5336892731256775,
+      "recalc_free_travel_s": 0.08264855848304939,
+      "margin_N": 42.98278353092539,
+      "surface_to_drive": 3.6298273739587095,
+      "electrical": {
+        "available_Nm": 1.7610745666012295,
+        "mechanical_W": 218.94835059277617,
+        "supply_A": 34.99999999982216,
+        "total_A": 94.99999999982217,
+        "bus_V": 11.175000000002667,
+        "stator_per_motor_A": 51.14900781671167,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 3,
+      "motors": 1,
+      "recalc_free_m_s": 6.5336892731256775,
+      "recalc_free_travel_s": 0.08264855848304939,
+      "margin_N": 42.98278353092539,
+      "surface_to_drive": 3.6298273739587095,
+      "electrical": {
+        "available_Nm": 1.7610745666012295,
+        "mechanical_W": 218.94835059277617,
+        "supply_A": 34.99999999982216,
+        "total_A": 94.99999999982217,
+        "bus_V": 11.175000000002667,
+        "stator_per_motor_A": 51.14900781671167,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "nose",
+    "kind": "intake",
+    "inputs": {
+      "body": "nose",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Pickup through three rollers, total drag 30 N × 0.02413 m. Target 3 m/s relative to 1.8 m/s approach, verify float and coast. Test current and speed before release.",
+      "travel_mm": 540,
+      "drive_m_s": 1.8,
+      "target_m_s": 3,
+      "drag_N": 48
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 6.5336892731256775,
+        "recalc_free_travel_s": 0.08264855848304939,
+        "margin_N": 5.243674188119897,
+        "surface_to_drive": 3.6298273739587095,
+        "electrical": {
+          "available_Nm": 1.284769858159333,
+          "mechanical_W": 159.73102256435968,
+          "supply_A": 34.99999999989386,
+          "total_A": 144.99999999989387,
+          "bus_V": 8.95500000000223,
+          "stator_per_motor_A": 42.96495663737005,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 4.900266954844258,
+        "recalc_free_travel_s": 0.1101980779773992,
+        "margin_N": 9.918875772796255,
+        "surface_to_drive": 2.7223705304690324,
+        "electrical": {
+          "available_Nm": 1.3975824723975736,
+          "mechanical_W": 173.75662731838878,
+          "supply_A": 34.99999999992283,
+          "total_A": 144.99999999992284,
+          "bus_V": 8.95500000000162,
+          "stator_per_motor_A": 35.63436549527978,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 5,
+        "motors": 1,
+        "recalc_free_m_s": 3.9202135638754063,
+        "recalc_free_travel_s": 0.137747597471749,
+        "margin_N": -33.763940561894586,
+        "surface_to_drive": 2.1778964243752257,
+        "electrical": {
+          "available_Nm": 0.34351611424148354,
+          "mechanical_W": 42.70817831431623,
+          "supply_A": 9.542366247256826,
+          "total_A": 119.54236624725682,
+          "bus_V": 9.489610308807606,
+          "stator_per_motor_A": 9.542366247260361,
+          "reachable": true
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.2668446365628387,
+        "recalc_free_travel_s": 0.16529711696609878,
+        "margin_N": -48,
+        "surface_to_drive": 1.8149136869793547,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 0,
+          "total_A": 110,
+          "bus_V": 9.69,
+          "stator_per_motor_A": 0,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 3,
+      "motors": 1,
+      "recalc_free_m_s": 6.5336892731256775,
+      "recalc_free_travel_s": 0.08264855848304939,
+      "margin_N": 5.243674188119897,
+      "surface_to_drive": 3.6298273739587095,
+      "electrical": {
+        "available_Nm": 1.284769858159333,
+        "mechanical_W": 159.73102256435968,
+        "supply_A": 34.99999999989386,
+        "total_A": 144.99999999989387,
+        "bus_V": 8.95500000000223,
+        "stator_per_motor_A": 42.96495663737005,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 3,
+      "motors": 1,
+      "recalc_free_m_s": 6.5336892731256775,
+      "recalc_free_travel_s": 0.08264855848304939,
+      "margin_N": 5.243674188119897,
+      "surface_to_drive": 3.6298273739587095,
+      "electrical": {
+        "available_Nm": 1.284769858159333,
+        "mechanical_W": 159.73102256435968,
+        "supply_A": 34.99999999989386,
+        "total_A": 144.99999999989387,
+        "bus_V": 8.95500000000223,
+        "stator_per_motor_A": 42.96495663737005,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.9000000000000001%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A21.25984251968504%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A5.905511811023622%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Ldrive",
+    "kind": "intake",
+    "inputs": {
+      "body": "Ldrive",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+      "travel_mm": 397,
+      "drive_m_s": 0.55,
+      "target_m_s": 0.85,
+      "drag_N": 12
+    },
+    "variants": [
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 2.1148520541959432,
+        "recalc_free_travel_s": 0.18771998694298148,
+        "margin_N": 230.97188211818758,
+        "surface_to_drive": 3.845185553083533,
+        "electrical": {
+          "available_Nm": 3.7954637705682086,
+          "mechanical_W": 206.52609980045943,
+          "supply_A": 34.99999999981057,
+          "total_A": 94.99999999981057,
+          "bus_V": 11.175000000002841,
+          "stator_per_motor_A": 54.87320887448732,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 1.5861390406469575,
+        "recalc_free_travel_s": 0.2502933159239753,
+        "margin_N": 261.02921073482565,
+        "surface_to_drive": 2.8838891648126497,
+        "electrical": {
+          "available_Nm": 4.264989300888712,
+          "mechanical_W": 232.07482912460182,
+          "supply_A": 34.99999999984102,
+          "total_A": 94.99999999984102,
+          "bus_V": 11.175000000002385,
+          "stator_per_motor_A": 46.74224318165216,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 10,
+        "motors": 1,
+        "recalc_free_m_s": 1.268911232517566,
+        "recalc_free_travel_s": 0.3128666449049691,
+        "margin_N": 279.5372953368596,
+        "surface_to_drive": 2.3071113318501197,
+        "electrical": {
+          "available_Nm": 4.554104090457084,
+          "mechanical_W": 247.80670103633065,
+          "supply_A": 34.9999999997881,
+          "total_A": 94.9999999997881,
+          "bus_V": 11.175000000003177,
+          "stator_per_motor_A": 40.38869145268109,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 12,
+        "motors": 1,
+        "recalc_free_m_s": 1.0574260270979716,
+        "recalc_free_travel_s": 0.37543997388596295,
+        "margin_N": 290.6977933025407,
+        "surface_to_drive": 1.9225927765417665,
+        "electrical": {
+          "available_Nm": 4.728442229178988,
+          "mechanical_W": 257.29312430715953,
+          "supply_A": 34.999999999744716,
+          "total_A": 94.99999999974472,
+          "bus_V": 11.175000000003829,
+          "stator_per_motor_A": 35.37101365836861,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 16,
+        "motors": 1,
+        "recalc_free_m_s": 0.7930695203234788,
+        "recalc_free_travel_s": 0.5005866318479506,
+        "margin_N": -12,
+        "surface_to_drive": 1.4419445824063248,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 0,
+          "total_A": 60,
+          "bus_V": 11.7,
+          "stator_per_motor_A": 0,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A16%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 279.5372953368596,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 4.554104090457084,
+        "mechanical_W": 247.80670103633065,
+        "supply_A": 34.9999999997881,
+        "total_A": 94.9999999997881,
+        "bus_V": 11.175000000003177,
+        "stator_per_motor_A": 40.38869145268109,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 279.5372953368596,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 4.554104090457084,
+        "mechanical_W": 247.80670103633065,
+        "supply_A": 34.9999999997881,
+        "total_A": 94.9999999997881,
+        "bus_V": 11.175000000003177,
+        "stator_per_motor_A": 40.38869145268109,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Ldrive",
+    "kind": "intake",
+    "inputs": {
+      "body": "Ldrive",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+      "travel_mm": 397,
+      "drive_m_s": 0.55,
+      "target_m_s": 0.85,
+      "drag_N": 24
+    },
+    "variants": [
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 2.1148520541959432,
+        "recalc_free_travel_s": 0.18771998694298148,
+        "margin_N": 154.4973314825414,
+        "surface_to_drive": 3.845185553083533,
+        "electrical": {
+          "available_Nm": 2.7883068150887795,
+          "mechanical_W": 151.7227317601602,
+          "supply_A": 34.99999999995576,
+          "total_A": 144.99999999995578,
+          "bus_V": 8.955000000000929,
+          "stator_per_motor_A": 46.35423678482766,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 1.5861390406469575,
+        "recalc_free_travel_s": 0.2502933159239753,
+        "margin_N": 173.5170834889148,
+        "surface_to_drive": 2.8838891648126497,
+        "electrical": {
+          "available_Nm": 3.0854143611803386,
+          "mechanical_W": 167.8895209655776,
+          "supply_A": 34.99999999998929,
+          "total_A": 144.99999999998929,
+          "bus_V": 8.955000000000226,
+          "stator_per_motor_A": 39.006913025150425,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 10,
+        "motors": 1,
+        "recalc_free_m_s": 1.268911232517566,
+        "recalc_free_travel_s": 0.3128666449049691,
+        "margin_N": 141.78219068893443,
+        "surface_to_drive": 2.3071113318501197,
+        "electrical": {
+          "available_Nm": 2.589683600751845,
+          "mechanical_W": 140.91486208559428,
+          "supply_A": 27.228623165646987,
+          "total_A": 137.22862316564698,
+          "bus_V": 9.118198913521413,
+          "stator_per_motor_A": 27.22862316564715,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 12,
+        "motors": 1,
+        "recalc_free_m_s": 1.0574260270979716,
+        "recalc_free_travel_s": 0.37543997388596295,
+        "margin_N": -24,
+        "surface_to_drive": 1.9225927765417665,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 2.390966710588008,
+          "total_A": 112.390966710588,
+          "bus_V": 9.639789699077651,
+          "stator_per_motor_A": 2.390966710590874,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 16,
+        "motors": 1,
+        "recalc_free_m_s": 0.7930695203234788,
+        "recalc_free_travel_s": 0.5005866318479506,
+        "margin_N": -24,
+        "surface_to_drive": 1.4419445824063248,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 0,
+          "total_A": 110,
+          "bus_V": 9.69,
+          "stator_per_motor_A": 0,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A16%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 141.78219068893443,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 2.589683600751845,
+        "mechanical_W": 140.91486208559428,
+        "supply_A": 27.228623165646987,
+        "total_A": 137.22862316564698,
+        "bus_V": 9.118198913521413,
+        "stator_per_motor_A": 27.22862316564715,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 141.78219068893443,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 2.589683600751845,
+        "mechanical_W": 140.91486208559428,
+        "supply_A": 27.228623165646987,
+        "total_A": 137.22862316564698,
+        "bus_V": 9.118198913521413,
+        "stator_per_motor_A": 27.22862316564715,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "inputs": {
+      "body": "Lkick",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+      "travel_mm": 182.88,
+      "drive_m_s": 0.55,
+      "target_m_s": 1.8,
+      "drag_N": 20
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 7.771651451191597,
+        "recalc_free_travel_s": 0.023531678067209218,
+        "margin_N": 52.67285914583492,
+        "surface_to_drive": 14.130275365802904,
+        "electrical": {
+          "available_Nm": 2.085856403203754,
+          "mechanical_W": 130.81114646250288,
+          "supply_A": 28.351738034586166,
+          "total_A": 88.35173803458616,
+          "bus_V": 11.274723929481208,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 5.828738588393698,
+        "recalc_free_travel_s": 0.031375570756278955,
+        "margin_N": 76.89714552777991,
+        "surface_to_drive": 10.597706524352176,
+        "electrical": {
+          "available_Nm": 2.781141870938339,
+          "mechanical_W": 174.41486195000385,
+          "supply_A": 33.4532379319798,
+          "total_A": 93.4532379319798,
+          "bus_V": 11.198201431020301,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.8858257255957986,
+        "recalc_free_travel_s": 0.047063356134418435,
+        "margin_N": 102.07648392881559,
+        "surface_to_drive": 7.065137682901452,
+        "electrical": {
+          "available_Nm": 3.503839241724865,
+          "mechanical_W": 219.73767107186808,
+          "supply_A": 34.99999999999628,
+          "total_A": 94.99999999999628,
+          "bus_V": 11.175000000000056,
+          "stator_per_motor_A": 50.89951617635961,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 2.914369294196849,
+        "recalc_free_travel_s": 0.06275114151255791,
+        "margin_N": 114.76410893039912,
+        "surface_to_drive": 5.298853262176088,
+        "electrical": {
+          "available_Nm": 3.8679994545203153,
+          "mechanical_W": 242.5753960747184,
+          "supply_A": 34.999999999987295,
+          "total_A": 94.9999999999873,
+          "bus_V": 11.175000000000189,
+          "stator_per_motor_A": 42.685188224713784,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 76.89714552777991,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.781141870938339,
+        "mechanical_W": 174.41486195000385,
+        "supply_A": 33.4532379319798,
+        "total_A": 93.4532379319798,
+        "bus_V": 11.198201431020301,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 76.89714552777991,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.781141870938339,
+        "mechanical_W": 174.41486195000385,
+        "supply_A": 33.4532379319798,
+        "total_A": 93.4532379319798,
+        "bus_V": 11.198201431020301,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "inputs": {
+      "body": "Lkick",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+      "travel_mm": 182.88,
+      "drive_m_s": 0.55,
+      "target_m_s": 1.8,
+      "drag_N": 35
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 7.771651451191597,
+        "recalc_free_travel_s": 0.023531678067209218,
+        "margin_N": 28.0269236130588,
+        "surface_to_drive": 14.130275365802904,
+        "electrical": {
+          "available_Nm": 1.8089987615420138,
+          "mechanical_W": 113.44846250350585,
+          "supply_A": 34.9999999999778,
+          "total_A": 144.9999999999778,
+          "bus_V": 8.955000000000465,
+          "stator_per_motor_A": 59.20833715434128,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 5.828738588393698,
+        "recalc_free_travel_s": 0.031375570756278955,
+        "margin_N": 39.44799874509056,
+        "surface_to_drive": 10.597706524352176,
+        "electrical": {
+          "available_Nm": 2.1368064599815892,
+          "mechanical_W": 134.006397741163,
+          "supply_A": 34.99999999995097,
+          "total_A": 144.99999999995097,
+          "bus_V": 8.955000000001029,
+          "stator_per_motor_A": 52.813163402242935,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.8858257255957986,
+        "recalc_free_travel_s": 0.047063356134418435,
+        "margin_N": 54.01738893764217,
+        "surface_to_drive": 7.065137682901452,
+        "electrical": {
+          "available_Nm": 2.5549770972882055,
+          "mechanical_W": 160.2313000877559,
+          "supply_A": 34.999999999763915,
+          "total_A": 144.99999999976393,
+          "bus_V": 8.955000000004958,
+          "stator_per_motor_A": 42.73934320714034,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 2.914369294196849,
+        "recalc_free_travel_s": 0.06275114151255791,
+        "margin_N": 61.72421411076796,
+        "surface_to_drive": 5.298853262176088,
+        "electrical": {
+          "available_Nm": 2.776178393407262,
+          "mechanical_W": 174.10358539938233,
+          "supply_A": 34.999999999826095,
+          "total_A": 144.9999999998261,
+          "bus_V": 8.95500000000365,
+          "stator_per_motor_A": 35.413751625383156,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 39.44799874509056,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.1368064599815892,
+        "mechanical_W": 134.006397741163,
+        "supply_A": 34.99999999995097,
+        "total_A": 144.99999999995097,
+        "bus_V": 8.955000000001029,
+        "stator_per_motor_A": 52.813163402242935,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 39.44799874509056,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.1368064599815892,
+        "mechanical_W": 134.006397741163,
+        "supply_A": 34.99999999995097,
+        "total_A": 144.99999999995097,
+        "bus_V": 8.955000000001029,
+        "stator_per_motor_A": 52.813163402242935,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Rdrive",
+    "kind": "intake",
+    "inputs": {
+      "body": "Rdrive",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Rbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+      "travel_mm": 397,
+      "drive_m_s": 0.55,
+      "target_m_s": 0.85,
+      "drag_N": 12
+    },
+    "variants": [
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 2.1148520541959432,
+        "recalc_free_travel_s": 0.18771998694298148,
+        "margin_N": 230.97188211818758,
+        "surface_to_drive": 3.845185553083533,
+        "electrical": {
+          "available_Nm": 3.7954637705682086,
+          "mechanical_W": 206.52609980045943,
+          "supply_A": 34.99999999981057,
+          "total_A": 94.99999999981057,
+          "bus_V": 11.175000000002841,
+          "stator_per_motor_A": 54.87320887448732,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 1.5861390406469575,
+        "recalc_free_travel_s": 0.2502933159239753,
+        "margin_N": 261.02921073482565,
+        "surface_to_drive": 2.8838891648126497,
+        "electrical": {
+          "available_Nm": 4.264989300888712,
+          "mechanical_W": 232.07482912460182,
+          "supply_A": 34.99999999984102,
+          "total_A": 94.99999999984102,
+          "bus_V": 11.175000000002385,
+          "stator_per_motor_A": 46.74224318165216,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 10,
+        "motors": 1,
+        "recalc_free_m_s": 1.268911232517566,
+        "recalc_free_travel_s": 0.3128666449049691,
+        "margin_N": 279.5372953368596,
+        "surface_to_drive": 2.3071113318501197,
+        "electrical": {
+          "available_Nm": 4.554104090457084,
+          "mechanical_W": 247.80670103633065,
+          "supply_A": 34.9999999997881,
+          "total_A": 94.9999999997881,
+          "bus_V": 11.175000000003177,
+          "stator_per_motor_A": 40.38869145268109,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 12,
+        "motors": 1,
+        "recalc_free_m_s": 1.0574260270979716,
+        "recalc_free_travel_s": 0.37543997388596295,
+        "margin_N": 290.6977933025407,
+        "surface_to_drive": 1.9225927765417665,
+        "electrical": {
+          "available_Nm": 4.728442229178988,
+          "mechanical_W": 257.29312430715953,
+          "supply_A": 34.999999999744716,
+          "total_A": 94.99999999974472,
+          "bus_V": 11.175000000003829,
+          "stator_per_motor_A": 35.37101365836861,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 16,
+        "motors": 1,
+        "recalc_free_m_s": 0.7930695203234788,
+        "recalc_free_travel_s": 0.5005866318479506,
+        "margin_N": -12,
+        "surface_to_drive": 1.4419445824063248,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 0,
+          "total_A": 60,
+          "bus_V": 11.7,
+          "stator_per_motor_A": 0,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A16%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 279.5372953368596,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 4.554104090457084,
+        "mechanical_W": 247.80670103633065,
+        "supply_A": 34.9999999997881,
+        "total_A": 94.9999999997881,
+        "bus_V": 11.175000000003177,
+        "stator_per_motor_A": 40.38869145268109,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 279.5372953368596,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 4.554104090457084,
+        "mechanical_W": 247.80670103633065,
+        "supply_A": 34.9999999997881,
+        "total_A": 94.9999999997881,
+        "bus_V": 11.175000000003177,
+        "stator_per_motor_A": 40.38869145268109,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Rdrive",
+    "kind": "intake",
+    "inputs": {
+      "body": "Rdrive",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Rbelt at 12 N drag × 0.01562 m bare pulley. Level bed, 397 mm shaft spacing. Verify grip and effective belt thickness. Test current and speed before release.",
+      "travel_mm": 397,
+      "drive_m_s": 0.55,
+      "target_m_s": 0.85,
+      "drag_N": 24
+    },
+    "variants": [
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 2.1148520541959432,
+        "recalc_free_travel_s": 0.18771998694298148,
+        "margin_N": 154.4973314825414,
+        "surface_to_drive": 3.845185553083533,
+        "electrical": {
+          "available_Nm": 2.7883068150887795,
+          "mechanical_W": 151.7227317601602,
+          "supply_A": 34.99999999995576,
+          "total_A": 144.99999999995578,
+          "bus_V": 8.955000000000929,
+          "stator_per_motor_A": 46.35423678482766,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 1.5861390406469575,
+        "recalc_free_travel_s": 0.2502933159239753,
+        "margin_N": 173.5170834889148,
+        "surface_to_drive": 2.8838891648126497,
+        "electrical": {
+          "available_Nm": 3.0854143611803386,
+          "mechanical_W": 167.8895209655776,
+          "supply_A": 34.99999999998929,
+          "total_A": 144.99999999998929,
+          "bus_V": 8.955000000000226,
+          "stator_per_motor_A": 39.006913025150425,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 10,
+        "motors": 1,
+        "recalc_free_m_s": 1.268911232517566,
+        "recalc_free_travel_s": 0.3128666449049691,
+        "margin_N": 141.78219068893443,
+        "surface_to_drive": 2.3071113318501197,
+        "electrical": {
+          "available_Nm": 2.589683600751845,
+          "mechanical_W": 140.91486208559428,
+          "supply_A": 27.228623165646987,
+          "total_A": 137.22862316564698,
+          "bus_V": 9.118198913521413,
+          "stator_per_motor_A": 27.22862316564715,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 12,
+        "motors": 1,
+        "recalc_free_m_s": 1.0574260270979716,
+        "recalc_free_travel_s": 0.37543997388596295,
+        "margin_N": -24,
+        "surface_to_drive": 1.9225927765417665,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 2.390966710588008,
+          "total_A": 112.390966710588,
+          "bus_V": 9.639789699077651,
+          "stator_per_motor_A": 2.390966710590874,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A12%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 16,
+        "motors": 1,
+        "recalc_free_m_s": 0.7930695203234788,
+        "recalc_free_travel_s": 0.5005866318479506,
+        "margin_N": -24,
+        "surface_to_drive": 1.4419445824063248,
+        "electrical": {
+          "available_Nm": 0,
+          "mechanical_W": 0,
+          "supply_A": 0,
+          "total_A": 110,
+          "bus_V": 9.69,
+          "stator_per_motor_A": 0,
+          "reachable": false
+        },
+        "passes": false,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A16%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 141.78219068893443,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 2.589683600751845,
+        "mechanical_W": 140.91486208559428,
+        "supply_A": 27.228623165646987,
+        "total_A": 137.22862316564698,
+        "bus_V": 9.118198913521413,
+        "stator_per_motor_A": 27.22862316564715,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 10,
+      "motors": 1,
+      "recalc_free_m_s": 1.268911232517566,
+      "recalc_free_travel_s": 0.3128666449049691,
+      "margin_N": 141.78219068893443,
+      "surface_to_drive": 2.3071113318501197,
+      "electrical": {
+        "available_Nm": 2.589683600751845,
+        "mechanical_W": 140.91486208559428,
+        "supply_A": 27.228623165646987,
+        "total_A": 137.22862316564698,
+        "bus_V": 9.118198913521413,
+        "stator_per_motor_A": 27.22862316564715,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A10%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A1.2300000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A15.62992125984252%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "inputs": {
+      "body": "Rkick",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Rfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+      "travel_mm": 182.88,
+      "drive_m_s": 0.55,
+      "target_m_s": 1.8,
+      "drag_N": 20
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 7.771651451191597,
+        "recalc_free_travel_s": 0.023531678067209218,
+        "margin_N": 52.67285914583492,
+        "surface_to_drive": 14.130275365802904,
+        "electrical": {
+          "available_Nm": 2.085856403203754,
+          "mechanical_W": 130.81114646250288,
+          "supply_A": 28.351738034586166,
+          "total_A": 88.35173803458616,
+          "bus_V": 11.274723929481208,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 5.828738588393698,
+        "recalc_free_travel_s": 0.031375570756278955,
+        "margin_N": 76.89714552777991,
+        "surface_to_drive": 10.597706524352176,
+        "electrical": {
+          "available_Nm": 2.781141870938339,
+          "mechanical_W": 174.41486195000385,
+          "supply_A": 33.4532379319798,
+          "total_A": 93.4532379319798,
+          "bus_V": 11.198201431020301,
+          "stator_per_motor_A": 59.99999999978172,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.8858257255957986,
+        "recalc_free_travel_s": 0.047063356134418435,
+        "margin_N": 102.07648392881559,
+        "surface_to_drive": 7.065137682901452,
+        "electrical": {
+          "available_Nm": 3.503839241724865,
+          "mechanical_W": 219.73767107186808,
+          "supply_A": 34.99999999999628,
+          "total_A": 94.99999999999628,
+          "bus_V": 11.175000000000056,
+          "stator_per_motor_A": 50.89951617635961,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 2.914369294196849,
+        "recalc_free_travel_s": 0.06275114151255791,
+        "margin_N": 114.76410893039912,
+        "surface_to_drive": 5.298853262176088,
+        "electrical": {
+          "available_Nm": 3.8679994545203153,
+          "mechanical_W": 242.5753960747184,
+          "supply_A": 34.999999999987295,
+          "total_A": 94.9999999999873,
+          "bus_V": 11.175000000000189,
+          "stator_per_motor_A": 42.685188224713784,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 76.89714552777991,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.781141870938339,
+        "mechanical_W": 174.41486195000385,
+        "supply_A": 33.4532379319798,
+        "total_A": 93.4532379319798,
+        "bus_V": 11.198201431020301,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 76.89714552777991,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.781141870938339,
+        "mechanical_W": 174.41486195000385,
+        "supply_A": 33.4532379319798,
+        "total_A": 93.4532379319798,
+        "bus_V": 11.198201431020301,
+        "stator_per_motor_A": 59.99999999978172,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "inputs": {
+      "body": "Rkick",
+      "kind": "intake",
+      "motor": "Kraken X44",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Rfeed at 20 N × 0.02870 m. Advance 182.88 mm within 500 ms, accelerating into the local rise. A 1.4 m/s ball entering the drums is a measured requirement to test independently of surface speed. Test current and speed before release.",
+      "travel_mm": 182.88,
+      "drive_m_s": 0.55,
+      "target_m_s": 1.8,
+      "drag_N": 35
+    },
+    "variants": [
+      {
+        "reduction": 3,
+        "motors": 1,
+        "recalc_free_m_s": 7.771651451191597,
+        "recalc_free_travel_s": 0.023531678067209218,
+        "margin_N": 28.0269236130588,
+        "surface_to_drive": 14.130275365802904,
+        "electrical": {
+          "available_Nm": 1.8089987615420138,
+          "mechanical_W": 113.44846250350585,
+          "supply_A": 34.9999999999778,
+          "total_A": 144.9999999999778,
+          "bus_V": 8.955000000000465,
+          "stator_per_motor_A": 59.20833715434128,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A3%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 4,
+        "motors": 1,
+        "recalc_free_m_s": 5.828738588393698,
+        "recalc_free_travel_s": 0.031375570756278955,
+        "margin_N": 39.44799874509056,
+        "surface_to_drive": 10.597706524352176,
+        "electrical": {
+          "available_Nm": 2.1368064599815892,
+          "mechanical_W": 134.006397741163,
+          "supply_A": 34.99999999995097,
+          "total_A": 144.99999999995097,
+          "bus_V": 8.955000000001029,
+          "stator_per_motor_A": 52.813163402242935,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 6,
+        "motors": 1,
+        "recalc_free_m_s": 3.8858257255957986,
+        "recalc_free_travel_s": 0.047063356134418435,
+        "margin_N": 54.01738893764217,
+        "surface_to_drive": 7.065137682901452,
+        "electrical": {
+          "available_Nm": 2.5549770972882055,
+          "mechanical_W": 160.2313000877559,
+          "supply_A": 34.999999999763915,
+          "total_A": 144.99999999976393,
+          "bus_V": 8.955000000004958,
+          "stator_per_motor_A": 42.73934320714034,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A6%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 8,
+        "motors": 1,
+        "recalc_free_m_s": 2.914369294196849,
+        "recalc_free_travel_s": 0.06275114151255791,
+        "margin_N": 61.72421411076796,
+        "surface_to_drive": 5.298853262176088,
+        "electrical": {
+          "available_Nm": 2.776178393407262,
+          "mechanical_W": 174.10358539938233,
+          "supply_A": 34.999999999826095,
+          "total_A": 144.9999999998261,
+          "bus_V": 8.95500000000365,
+          "stator_per_motor_A": 35.413751625383156,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A8%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 39.44799874509056,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.1368064599815892,
+        "mechanical_W": 134.006397741163,
+        "supply_A": 34.99999999995097,
+        "total_A": 144.99999999995097,
+        "bus_V": 8.955000000001029,
+        "stator_per_motor_A": 52.813163402242935,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 4,
+      "motors": 1,
+      "recalc_free_m_s": 5.828738588393698,
+      "recalc_free_travel_s": 0.031375570756278955,
+      "margin_N": 39.44799874509056,
+      "surface_to_drive": 10.597706524352176,
+      "electrical": {
+        "available_Nm": 2.1368064599815892,
+        "mechanical_W": 134.006397741163,
+        "supply_A": 34.99999999995097,
+        "total_A": 144.99999999995097,
+        "bus_V": 8.955000000001029,
+        "stator_per_motor_A": 52.813163402242935,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X44%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A4%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.2600000000000002%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A1.804461942257218%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "inputs": {
+      "body": "Upperdrum",
+      "kind": "intake",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        1,
+        1.5
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "travel_mm": 182.88,
+      "drive_m_s": 1.4,
+      "target_m_s": 8.139238246920435,
+      "drag_N": 8,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Uppermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+    },
+    "variants": [
+      {
+        "reduction": 1,
+        "motors": 1,
+        "recalc_free_m_s": 20.56853331982185,
+        "recalc_free_travel_s": 0.00889125136714337,
+        "margin_N": 19.60691233637693,
+        "surface_to_drive": 14.691809514158464,
+        "electrical": {
+          "available_Nm": 0.8940498560135668,
+          "mechanical_W": 224.6992367676187,
+          "supply_A": 34.99999999993979,
+          "total_A": 94.99999999993979,
+          "bus_V": 11.175000000000903,
+          "stator_per_motor_A": 59.17673396572354,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 1.5,
+        "motors": 1,
+        "recalc_free_m_s": 13.712355546547899,
+        "recalc_free_travel_s": 0.013336877050715056,
+        "margin_N": 23.58908048894748,
+        "surface_to_drive": 9.794539676105643,
+        "electrical": {
+          "available_Nm": 1.023012371634564,
+          "mechanical_W": 257.1110521006894,
+          "supply_A": 34.99999999990739,
+          "total_A": 94.99999999990739,
+          "bus_V": 11.175000000001388,
+          "stator_per_motor_A": 45.81299142970238,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1.5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 19.60691233637693,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.8940498560135668,
+        "mechanical_W": 224.6992367676187,
+        "supply_A": 34.99999999993979,
+        "total_A": 94.99999999993979,
+        "bus_V": 11.175000000000903,
+        "stator_per_motor_A": 59.17673396572354,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 19.60691233637693,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.8940498560135668,
+        "mechanical_W": 224.6992367676187,
+        "supply_A": 34.99999999993979,
+        "total_A": 94.99999999993979,
+        "bus_V": 11.175000000000903,
+        "stator_per_motor_A": 59.17673396572354,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "inputs": {
+      "body": "Upperdrum",
+      "kind": "intake",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        1,
+        1.5
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "travel_mm": 182.88,
+      "drive_m_s": 1.4,
+      "target_m_s": 8.139238246920435,
+      "drag_N": 10,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Uppermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+    },
+    "variants": [
+      {
+        "reduction": 1,
+        "motors": 1,
+        "recalc_free_m_s": 20.56853331982185,
+        "recalc_free_travel_s": 0.00889125136714337,
+        "margin_N": 10.198865041592033,
+        "surface_to_drive": 14.691809514158464,
+        "electrical": {
+          "available_Nm": 0.654140244371958,
+          "mechanical_W": 164.40337489091002,
+          "supply_A": 34.99999999987145,
+          "total_A": 144.99999999987145,
+          "bus_V": 8.955000000002698,
+          "stator_per_motor_A": 49.704118280351395,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 1.5,
+        "motors": 1,
+        "recalc_free_m_s": 13.712355546547899,
+        "recalc_free_travel_s": 0.013336877050715056,
+        "margin_N": 12.632277666808669,
+        "surface_to_drive": 9.794539676105643,
+        "electrical": {
+          "available_Nm": 0.7329463122395987,
+          "mechanical_W": 184.2095000006123,
+          "supply_A": 34.999999999954476,
+          "total_A": 144.99999999995447,
+          "bus_V": 8.955000000000956,
+          "stator_per_motor_A": 37.844114510007785,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1.5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 10.198865041592033,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.654140244371958,
+        "mechanical_W": 164.40337489091002,
+        "supply_A": 34.99999999987145,
+        "total_A": 144.99999999987145,
+        "bus_V": 8.955000000002698,
+        "stator_per_motor_A": 49.704118280351395,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 10.198865041592033,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.654140244371958,
+        "mechanical_W": 164.40337489091002,
+        "supply_A": 34.99999999987145,
+        "total_A": 144.99999999987145,
+        "bus_V": 8.955000000002698,
+        "stator_per_motor_A": 49.704118280351395,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "inputs": {
+      "body": "Lowerdrum",
+      "kind": "intake",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        1,
+        1.5
+      ],
+      "voltage": 12.6,
+      "resistance_ohm": 0.015,
+      "other_A": 60,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.83,
+      "travel_mm": 182.88,
+      "drive_m_s": 1.4,
+      "target_m_s": 8.139238246920435,
+      "drag_N": 8,
+      "basis": "Nominal. 60 A concurrent, 15 mΩ pack. Lowermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+    },
+    "variants": [
+      {
+        "reduction": 1,
+        "motors": 1,
+        "recalc_free_m_s": 20.56853331982185,
+        "recalc_free_travel_s": 0.00889125136714337,
+        "margin_N": 19.60691233637693,
+        "surface_to_drive": 14.691809514158464,
+        "electrical": {
+          "available_Nm": 0.8940498560135668,
+          "mechanical_W": 224.6992367676187,
+          "supply_A": 34.99999999993979,
+          "total_A": 94.99999999993979,
+          "bus_V": 11.175000000000903,
+          "stator_per_motor_A": 59.17673396572354,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 1.5,
+        "motors": 1,
+        "recalc_free_m_s": 13.712355546547899,
+        "recalc_free_travel_s": 0.013336877050715056,
+        "margin_N": 23.58908048894748,
+        "surface_to_drive": 9.794539676105643,
+        "electrical": {
+          "available_Nm": 1.023012371634564,
+          "mechanical_W": 257.1110521006894,
+          "supply_A": 34.99999999990739,
+          "total_A": 94.99999999990739,
+          "bus_V": 11.175000000001388,
+          "stator_per_motor_A": 45.81299142970238,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1.5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 19.60691233637693,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.8940498560135668,
+        "mechanical_W": 224.6992367676187,
+        "supply_A": 34.99999999993979,
+        "total_A": 94.99999999993979,
+        "bus_V": 11.175000000000903,
+        "stator_per_motor_A": 59.17673396572354,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 19.60691233637693,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.8940498560135668,
+        "mechanical_W": 224.6992367676187,
+        "supply_A": 34.99999999993979,
+        "total_A": 94.99999999993979,
+        "bus_V": 11.175000000000903,
+        "stator_per_motor_A": 59.17673396572354,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "inputs": {
+      "body": "Lowerdrum",
+      "kind": "intake",
+      "motor": "Kraken X60",
+      "counts": [
+        1
+      ],
+      "reductions": [
+        1,
+        1.5
+      ],
+      "voltage": 12,
+      "resistance_ohm": 0.021,
+      "other_A": 110,
+      "min_bus_V": 8,
+      "stator_A": 60,
+      "supply_A": 35,
+      "efficiency": 0.73,
+      "travel_mm": 182.88,
+      "drive_m_s": 1.4,
+      "target_m_s": 8.139238246920435,
+      "drag_N": 10,
+      "basis": "Adverse. 110 A concurrent, 21 mΩ pack. Lowermotor drives one 64.77 mm core and 76.2 mm tires. At 2400 rpm its core runs 8.14 m/s. Use 8 to 10 N equivalent tangential load at core radius for recovery torque only. Ball translation 0.5 × .142 × 8.076² = 4.63 J shared across both drums. Test actual inertia and slip. Test current and speed before release."
+    },
+    "variants": [
+      {
+        "reduction": 1,
+        "motors": 1,
+        "recalc_free_m_s": 20.56853331982185,
+        "recalc_free_travel_s": 0.00889125136714337,
+        "margin_N": 10.198865041592033,
+        "surface_to_drive": 14.691809514158464,
+        "electrical": {
+          "available_Nm": 0.654140244371958,
+          "mechanical_W": 164.40337489091002,
+          "supply_A": 34.99999999987145,
+          "total_A": 144.99999999987145,
+          "bus_V": 8.955000000002698,
+          "stator_per_motor_A": 49.704118280351395,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      },
+      {
+        "reduction": 1.5,
+        "motors": 1,
+        "recalc_free_m_s": 13.712355546547899,
+        "recalc_free_travel_s": 0.013336877050715056,
+        "margin_N": 12.632277666808669,
+        "surface_to_drive": 9.794539676105643,
+        "electrical": {
+          "available_Nm": 0.7329463122395987,
+          "mechanical_W": 184.2095000006123,
+          "supply_A": 34.999999999954476,
+          "total_A": 144.99999999995447,
+          "bus_V": 8.955000000000956,
+          "stator_per_motor_A": 37.844114510007785,
+          "reachable": true
+        },
+        "passes": true,
+        "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1.5%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+      }
+    ],
+    "pick": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 10.198865041592033,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.654140244371958,
+        "mechanical_W": 164.40337489091002,
+        "supply_A": 34.99999999987145,
+        "total_A": 144.99999999987145,
+        "bus_V": 8.955000000002698,
+        "stator_per_motor_A": 49.704118280351395,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "compare": {
+      "reduction": 1,
+      "motors": 1,
+      "recalc_free_m_s": 20.56853331982185,
+      "recalc_free_travel_s": 0.00889125136714337,
+      "margin_N": 10.198865041592033,
+      "surface_to_drive": 14.691809514158464,
+      "electrical": {
+        "available_Nm": 0.654140244371958,
+        "mechanical_W": 164.40337489091002,
+        "supply_A": 34.99999999987145,
+        "total_A": 144.99999999987145,
+        "bus_V": 8.955000000002698,
+        "stator_per_motor_A": 49.704118280351395,
+        "reachable": true
+      },
+      "passes": true,
+      "url": "https://reca.lc/intake?motor=%7B%22name%22%3A%22Kraken+X60%22%2C%22quantity%22%3A1%7D&ratio=%7B%22magnitude%22%3A1%2C%22ratioType%22%3A%22Reduction%22%7D&rollerDiameter=%7B%22s%22%3A2.55%2C%22u%22%3A%22in%22%7D&travelDistance=%7B%22s%22%3A7.2%2C%22u%22%3A%22in%22%7D&drivetrainSpeed=%7B%22s%22%3A4.593175853018372%2C%22u%22%3A%22ft%2Fs%22%7D&statorCurrentLimit=%7B%22s%22%3A60%2C%22u%22%3A%22A%22%7D"
+    },
+    "objective": "Common drive across all cases. Fewest motors, then lowest worst-case modeled supply current at target speed."
+  }
+]

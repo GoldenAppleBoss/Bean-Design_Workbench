@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict'
+import {Match} from './engine.mjs'
+import {bioLayout} from './beforecore.mjs'
+import {seated,rail} from './bio-pick.mjs'
+import {inputs} from './input.mjs'
+const {PI,cos,sin,abs,hypot}=Math
+const cases=[]
+const template=new Match('beforecore')
+for(const s of [-1,1]){
+ cases.push(['rail',0,s*template.g.y,-s*PI/2],['ramp',s*bioLayout.toe(s),0,s>0?PI:0])
+ const silo=template.faces.find(w=>s*w.x>0&&w.u>.99&&w.u<1.04)
+ cases.push(['Silo face',silo.x,silo.y-s*silo.v,-s*PI/2])
+ for(const dir of [-1,1])cases.push(['Silo side',silo.x+dir*silo.u,silo.y,dir===1?0:PI])
+}
+for(const d of bioLayout.doors)cases.push(['Door',d.x,d.y,d.normal])
+template.dispose()
+const failures=[]
+function isolated(){
+ const m=new Match('beforecore'),b=m.bots[1]
+ m.ticks=1080;m.t=15;m.human=()=>{}
+ const drive=m.drive.bind(m)
+ m.drive=(o,u)=>{if(o===b)drive(o,u)}
+ for(const o of m.bots)if(o!==b)o.body.setEnabled(false)
+ return {m,b}
+}
+function place(b,x,y,a){
+ b.x=x;b.y=y;b.a=a
+ b.body.setTranslation({x,y,z:.134},true);b.body.setRotation({x:0,y:0,z:sin(a/2),w:cos(a/2)},true)
+}
+function drop(m,x,y,a){
+ const p=m.drop(x,y,.07366);m.supply[0]--
+ p.q={x:0,y:0,z:sin(a/2),w:cos(a/2)};p.body.setRotation(p.q,true);return p
+}
+function trial([tag,x,y,a],range,yaw,shift=0,delay=0){
+ const {m,b}=isolated(),r=.074+.05334*abs(sin(yaw))
+ const px=x+r*cos(a),py=y+r*sin(a)
+ place(b,px+range*cos(a)-shift*sin(a),py+range*sin(a)+shift*cos(a),a+PI)
+ const p=drop(m,px,py,b.a-yaw)
+ const moving=range>.75
+ let seen,fail,arc=0
+ for(let tick=0;tick<180;tick++){
+  m.step(1,{x:moving?-cos(a):0,y:moving?-sin(a):0,intake:tick>=delay})
+  assert.equal(m.inventory(),60)
+  assert.equal(b.seedCenters[0],rail.rear)
+  if(b.action==='Clear intake arc')arc++
+  if(b.acquiring){seen??=b.acquiring.initial;fail||=b.acquiring.fault}
+  if(b.load===2&&seated(b))break
+ }
+ if(b.load!==2||!seated(b))failures.push([tag,x.toFixed(2),range,yaw.toFixed(2),b.action,arc,fail,seen&&[seen.speed,seen.forward],p.z.toFixed(3),hypot(p.x-b.x,p.y-b.y).toFixed(3)])
+ m.dispose()
+}
+for(const c of cases)for(const d of [.54,.64,.71,1.2,1.8,3.2])for(const yaw of [0,PI/4,PI/2])trial(c,d,yaw)
+console.log(cases.length*18,'boundary starts, failures',failures.length,JSON.stringify(failures.slice(0,18)))
+assert.equal(failures.length,0)
+for(const gear of [.42,.74,1])for(const controller of [false,true]){
+ const {m,b}=isolated()
+ const u=inputs('beforecore',new Set(controller?[]:['KeyW','KeyF']),controller?{axes:[0,-1,0,0],buttons:Array.from({length:17},(_,i)=>({value:+(i===6)}))}:null,-PI/2)
+ place(b,-4,0,0)
+ for(let i=0;i<68;i++){
+  m.step(1,{...u,speed:gear})
+  assert(abs(b.requestX-b.speed*gear)<1e-6&&abs(b.requestY)<1e-6)
+ }
+ assert(b.mouth===1&&b.vx>b.speed*gear*.96)
+ m.dispose()
+}
+console.log('Keyboard and controller keep all three drive speeds with intake held.')
+// Late activation with a wall already supporting the Seed. Include a
+// short run-up, both offsets and pieces lying obliquely against a rail.
+for(const side of [-.035,0,.035])for(let yaw=-90;yaw<=90;yaw+=15){
+ for(const range of [1.2,1.8])trial(cases[0],range,yaw*PI/180,side,60)
+}
+for(const c of cases)for(const a of [0,PI/2])trial(c,1.8,a,0,55)
+console.log('Late intake failures',failures.length,JSON.stringify(failures.slice(0,5)))
+assert.equal(failures.length,0)
+{
+ const {m,b}=isolated()
+ const p=drop(m,0,m.g.y-.074,PI/2)
+ place(b,0,p.y-.518,PI/2)
+ for(let i=0;i<12;i++)m.step(b.i,{y:1})
+ assert(p.pinned)
+ for(let i=0;i<40;i++)m.step(b.i,{y:-1})
+ assert(!p.pinned&&p.body.isDynamic()&&m.pieces.includes(p))
+ assert(hypot(p.x,p.y-(m.g.y-.074))<.01&&p.z>.07&&p.z<.08)
+ assert.equal(m.inventory(),60)
+ m.dispose()
+}
+{
+ const {m,b}=isolated()
+ b.mouth=1;b.vx=1
+ place(b,-.73,0,0)
+ b.vx=1
+ const q=drop(m,0,0,0)
+ m.faces.push({x:-.15,y:0,u:.025,v:1,c:1,s:0})
+ m.pickup(b)
+ assert(!b.acquiring&&q.body,'Solid wall must prevent pickup across it')
+ m.dispose()
+}
+// A nearer object outside the mouth cannot mask the one in front of
+// the roller. Include both the standard bubble intake and fuel sweep.
+for(const [game,type,r] of [['heist','bubble',.0889],['rebuilt','fuel',.075]]){
+ const m=new Match(game),b=m.bots[0]
+ for(const p of m.pieces)m.physics.remove(p)
+ m.pieces=[];m.t=35;m.ticks=38*60
+ b.load=0;b.cargo=[];b.deploy=1;b.live=true;b.fold=false
+ place(b,1.4,m.g.y-r-.62,PI/2)
+ const behind=m.drop(b.x,b.y-.53,type,b.team)
+ const edge=m.drop(b.x,m.g.y-r,type,b.team)
+ m.player(b,{intake:true})
+ assert(b.load===1&&!m.pieces.includes(edge)&&m.pieces.includes(behind),game+' reachable wall pickup')
+ m.dispose()
+}
+console.log('The closest unreachable piece does not mask a wall pickup in Heist or Rebuilt.')

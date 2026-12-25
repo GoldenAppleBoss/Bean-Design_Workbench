@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEAN Design Workbench · 1833</title><meta name="description" content="Team 1833 FRC robot design, CAD comparison, research and fuel flow studies.">
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
+</script>
+<link rel="icon" href="TEAM_MARK">
+<link rel="preload" href="INTER_FILE" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="STYLE_FILE">
+<script src="step/save.js"></script></head>
+<body>
+<aside class="bean-sidebar" id="rail">
+<a class="bean-brand" href="#projects" aria-label="BEAN Design Workbench" onclick="tab('projects');return false"><img src="TEAM_MARK" alt=""><span><b>BEAN</b><small>Team 1833</small></span></a>
+<button type="button" id="rail-close" aria-label="Close navigation" onclick="Workbench.menu()">×</button>
+<nav id="tabs" aria-label="Main navigation"></nav>
+<div class="rail-foot"><button id="runner-badge" class="runner-badge" onclick="showSetup()">ChatGPT handoff</button><button id="wb-help" onclick="Workbench.help()">Quick guide</button></div>
+</aside>
+<button id="rail-dismiss" aria-label="Dismiss navigation" onclick="Workbench.menu()"></button>
+<div class="bean-shell">
+<div class="bean-topbar">
+<div class="crumb"><button id="rail-toggle" aria-label="Toggle navigation" aria-controls="rail" onclick="Workbench.menu()"></button><button id="crumb-link">Workbench</button><i>/</i><strong id="bean-page-name">Robots &amp; projects</strong></div>
+<nav id="mini-nav" aria-label="Workspace"></nav><div class="topbar-right">
+<button id="wb-search" onclick="Workbench.search()" aria-label="Search workbench"></button>
+<button id="wb-theme" onclick="Workbench.theme()" aria-label="Toggle dark mode"></button>
+
+</div>
+</div>
+<main class="bean-main" id="main">
+<section id="view"><div class="wb-loader"><img src="TEAM_MARK" alt=""><b>Opening workbench</b><progress></progress></div></section>
+</main></div>
+<dialog id="wb-palette" aria-label="Search workbench"></dialog>
+<dialog id="wb-guide" aria-labelledby="wb-guide-title"></dialog>
+<div id="toast" role="status"></div>
+<dialog id="setup-dialog" class="setup-dialog" aria-labelledby="setup-title"><button class="setup-close" onclick="closeSetup()" aria-label="Close">×</button>
+<div class="eyebrow">BEAN 1833 &nbsp; / &nbsp; DESIGN ASSISTANT</div><h2 id="setup-title">Use your ChatGPT plan</h2>
+<p id="setup-status" class="callout"></p>
+<h3>Work in this browser</h3><p>Start a game brief. Download the task, attach it in ChatGPT, then import the reply here. Each review prepares the next task. Python runs in this tab. Your manual stays here until you share it. Boards and runs stay in this browser. Bring a previous board into Studio with Import, or open Saved runs to restore a run backup. Only import backups you trust.</p>
+<div class="actions"><button class="btn primary" onclick="closeSetup();if(state.tab!=='create')tab('create')">Game brief</button><button class="btn" onclick="closeSetup();tab('runs')">Saved runs</button></div>
+<details id="plan-advanced"><summary>Optional desktop workflow</summary>
+<p>Install <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 3.10+</a> and the <a href="https://developers.openai.com/codex/cli/" target="_blank" rel="noopener noreferrer">Codex CLI</a> once. Run <code>codex login</code> and choose <b>Sign in with ChatGPT</b>. Check the correct Pro account is active with <code>codex login status</code>.</p>
+<p>Automatic Codex runs require the separate desktop HTML file. If you already have that file, run this command in its folder. Keep the terminal open and use the local tab. This site uses the ChatGPT handoff.</p>
+<div class="actions"><input id="plan-launch" aria-label="Launch command" readonly><button class="btn small" onclick="Plan.copy('plan-launch')">Copy command</button></div>
+<p>The first launch extracts the library under <code>~/.bean-studio</code>. Automatic runs are stored there separately. Use Export brief to transfer a prepared manual. The local runner sends context to ChatGPT-authenticated Codex. API-key sessions are blocked. Account usage limits and any additional ChatGPT credits apply.</p>
+<div class="actions"><button class="btn" onclick="refreshConnection()">Refresh status</button><button class="btn" onclick="exportBriefBundle()">Export brief</button></div></details>
+<button class="text-link" onclick="Plan.license()">Software notices</button> · <a href="Inter-OFL.txt" target="_blank" rel="noopener">Inter font license</a></dialog>
+<dialog class="research-drawer" id="research-drawer" aria-label="Complete robot research"><button class="btn small" onclick="document.getElementById('research-drawer').close()">Close</button><div id="research-drawer-body"></div></dialog><dialog id="image-dialog" aria-labelledby="image-description"><div class="image-dialog-tools"><button data-close-image>Close</button><button id="image-download">Download displayed image</button><a id="image-original" target="_blank" rel="noopener">Original source</a></div><p id="image-description"></p><div class="image-scroll"><img id="full-image" alt=""></div></dialog>

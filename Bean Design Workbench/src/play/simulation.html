@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEAN · Simulation</title>
+<link rel="stylesheet" href="season.css"></head><body>
+<header>
+<div class="headline"><div><span class="kicker">BEAN 1833 &nbsp; / &nbsp; PEACHTREE DISTRICT</span><h1>Season simulation</h1></div>
+<div class="actions"><button id="export">Export results</button><button id="fresh">New schedule</button></div></div>
+<form id="tools">
+<label>Game<select id="game"><option value="rebuilt">2026 · REBUILT</option><option value="reef">2025 · REEFSCAPE</option><option value="heist">Hero Heist</option><option value="beforecore">beforeCore</option></select></label>
+<label class="wide">BEAN design<select id="design"></select></label>
+<label>Visit 1<select id="first"></select></label><label>Visit 2<select id="second"></select></label>
+<label>Seed<input id="seed" type="number" min="1" max="4294967295" value="1833" required></label>
+<label>Quals / team<select id="rounds"><option>6</option><option>8</option><option>10</option><option selected>12</option></select></label>
+<label>Driver<select id="skill"><option value="0.2">Rookie</option><option value="0.5">Regular</option><option value="0.75" selected>Expert</option><option value="0.95">Elite</option></select></label>
+<button class="primary">Project season</button></form></header>
+<main>
+<div id="notice" role="status">Loading district data…</div>
+<div id="weeks" class="actions"></div>
+<div class="row runbar"><div><strong id="event"></strong><small id="source"></small></div>
+<div class="actions"><button data-run="bean">Run BEAN quals</button><button data-run="event">Run event</button><button class="primary" data-run="season">Run season in Playground</button><button id="stop" hidden>Pause</button></div></div>
+<progress id="progress" hidden></progress>
+<nav id="tabs" aria-label="Season views"></nav>
+<section id="page"></section>
+</main>
+<dialog id="watch"><div class="row"><strong id="watchTitle"></strong><button id="close">Close replay</button></div><div id="screen"></div></dialog>
+<script type="module" src="season.js"></script></body></html>

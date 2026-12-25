@@ -1,0 +1,18 @@
+{
+  "name": "bean-playground",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "pack:crystal": "node pack-crystal.cjs",
+    "test:step": "node check-import.mjs",
+    "test": "node crystal-checks.mjs && node cavern-match-checks.mjs && node keystone-pickup-checks.mjs && node evidence-checks.mjs && node chop-checks.mjs && node chop-motion-checks.mjs && node garage-checks.mjs && node handling-checks.mjs && node swerve-checks.mjs && node response-checks.mjs && node cut-checks.mjs && node reef-checks.mjs && node reef-live-checks.mjs && node cyclone-checks.mjs && node midfield-checks.mjs && node impact-checks.mjs && node extension-checks.mjs && node double-sweep-checks.mjs && node contact-checks.mjs && node ferry-checks.mjs && node season-checks.mjs && node calibration-checks.mjs && node pch-checks.mjs && node dynamics-checks.mjs && node referee-checks.mjs && node rig-checks.mjs && node fleet-checks.mjs && node roster-motion-checks.mjs && node driver-checks.mjs && node advantage-checks.mjs && node camera-checks.mjs && node scoreboard-checks.mjs && node intake-checks.mjs && node physics-checks.mjs && node hopper-checks.mjs && node rebuilt-checks.mjs && node autocheck.mjs && node checks.mjs && node biobean-checks.mjs && node approach-checks.mjs && node transfer-checks.mjs && node passive-checks.mjs && node boundary-checks.mjs && node traffic-checks.mjs && node edge-checks.mjs && node bump-checks.mjs",
+    "test:routes": "node route-checks.mjs && node autocheck.mjs 19",
+    "benchmark": "node perf.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.160.0",
+    "occt-import-js": "0.0.23"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

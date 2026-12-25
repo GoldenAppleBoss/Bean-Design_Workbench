@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import vm from 'node:vm'
+const read=n=>fs.readFileSync('src/'+n,'utf8'),asset=n=>JSON.parse(read(n+'.json'))
+const main={},nodes={'#view':main},ctx={LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
+vm.runInNewContext(read('organize.js')+';this.hub=Hub',ctx)
+const hub=ctx.hub
+assert.equal(hub.clips.length,29)
+assert.equal(hub.projects.length,11)
+for(const [route,name,game,descr,img] of hub.projects){
+ hub.screens['cad-'+route]()
+ const src='assets/robots/cad-'+route+'.html'
+ assert(main.innerHTML.includes(src))
+ const data=fs.readFileSync('dist/'+src,'utf8')
+ if(route==='strata')assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/strata-parts.json.gz'))).length,2656)
+ else assert.equal(route==='biobean'?JSON.parse(data.split('const DATA=')[1].split(';</script>')[0]).master.parts.length:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
+ for(let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
+ assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
+ assert(typeof hub.screens[route]==='function'||read('workbench.js').includes(route+':'))
+}
+for(const [key,name,title,img,target,file] of hub.clips){
+ assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
+ assert(hub.projects.find(p=>p[0]===target))
+ if(!file)continue
+ hub.screens[key]()
+ assert(main.innerHTML.includes('src="'+file.url+'"'))
+ if(target==='biobean'||target==='strata')assert(fs.existsSync('dist/'+file.url.split('#')[0]))
+ else assert.equal(fs.statSync('dist/'+file.url).size,file.size)
+}
+nodes['#st-partners']={value:1};nodes['#st-cycle']={value:6.3};nodes['#st-coop']={checked:true};nodes['#st-hang']={checked:true}
+for(const [key,value] of Object.entries({value:4,cycle:5.3,time:6.5,rate:90}))nodes['#exit-'+key]={value}
+nodes['#exit-loaded']={checked:false}
+hub.screens.strata()
+assert.match(nodes['#exit-pick'].textContent,/Climb · \+14.0/)
+assert.match(nodes['#exit-cost'].textContent,/2 rings if you cycle, 1 before the climb.*20%/)
+nodes['#exit-time'].value=12;nodes['#exit-time'].oninput()
+assert.match(nodes['#exit-cost'].textContent,/40%/)
+nodes['#exit-rate'].value=35;nodes['#exit-rate'].oninput()
+assert.match(nodes['#exit-pick'].textContent,/Keep cycling/)
+nodes['#exit-loaded'].checked=true;nodes['#exit-loaded'].oninput()
+assert.match(nodes['#exit-cost'].textContent,/3 rings if you cycle, 1 before the climb/)
+nodes['#exit-cycle'].value=29;nodes['#exit-cycle'].oninput()
+assert.match(nodes['#exit-cost'].textContent,/give up 0 points/)
+assert.match(nodes['#st-score'].textContent,/79–75  ·  3 RP/)
+nodes['#st-partners'].value=0;nodes['#st-partners'].oninput()
+assert.match(nodes['#st-score'].textContent,/71–75  ·  2 RP/)
+nodes['#st-cycle'].value=6.5;nodes['#st-cycle'].oninput()
+assert.match(nodes['#st-score'].textContent,/1 RP  ·  Coopertition/)
+hub.screens.projects()
+assert(main.innerHTML.includes('BEAN Onyx V3'))
+assert(nodes['#hub-projects'].innerHTML.includes('BioBean v1'))
+assert(nodes['#hub-projects'].innerHTML.includes('Lowline Summit'))
+assert(nodes['#hub-projects'].innerHTML.includes('Lowline C2'))
+const game=nodes['#game-filter'];game.value='REBUILT';game.onchange()
+assert(!nodes['#hub-projects'].innerHTML.includes('Lowline'))
+assert(nodes['#hub-projects'].innerHTML.includes('Dumper F'))
+hub.screens.animations()
+const filter=nodes['#motion-filter']
+filter.value='Lowline C2';filter.onchange()
+assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,3)
+hub.screens.runs()
+assert(main.innerHTML.includes('Plan.restore')&&main.innerHTML.includes('plan-runs'))
+hub.screens.park()
+const h=fs.readFileSync('dist/assets/robots/park.html','utf8')
+for(let s of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
+assert(h.includes(fs.readFileSync('dist/'+ctx.SECURE.files['Park.json'].url,'utf8')))
+console.log('Verified project catalog, assembly viewer, animation targets, filters and run import controls.')
+nodes['#h2-p']={value:80};nodes['#h2-loss']={value:16.2};nodes['#h2-partners']={value:25}
+hub.screens.h2()
+assert.match(nodes['#h2-call'].innerHTML,/Climb leads · 6.8/)
+assert.match(nodes['#h2-call'].innerHTML,/60.6%/)
+assert.match(nodes['#h2-call'].innerHTML,/climb 80% · park 0%/)
+nodes['#h2-p'].value=55;nodes['#h2-partners'].value=55;nodes['#h2-p'].oninput()
+assert.match(nodes['#h2-call'].innerHTML,/Park leads/)
+assert.match(nodes['#h2-call'].innerHTML,/climb 55% · park 100%/)
+const model=JSON.parse(fs.readFileSync('dist/assets/robots/h2-master.json','utf8'))
+for(let k of ['h2-climb','h2-shot','cad-h2']){
+ const s=fs.readFileSync('dist/assets/robots/'+k+'.html','utf8')
+ assert(s.includes(JSON.stringify(model)))
+ if(k==='h2-climb'){
+  const prof=vm.runInNewContext(s.slice(s.indexOf('function trapezoid'),s.indexOf('function hoistDemand'))+';liftProfile')
+  assert.equal(prof(4.45,true).lift,38);assert.equal(prof(4.45,false).lift,0)
+ }
+}
+console.log('Verified H2 scenarios, assembly identity and grip interlock.')
+const summit=fs.readFileSync('dist/assets/robots/summit-climb.html','utf8')
+const motion=vm.runInNewContext(summit.slice(summit.indexOf('function trapezoid('),summit.indexOf('const master='))+summit.slice(summit.indexOf('function towerMotion('),summit.indexOf('function move(){'))+';towerMotion')
+assert.equal(motion(5.56,true,true).up,47)
+assert.equal(motion(5.24,false,true).up,38)
+for(let i=0;i<=556;i++){
+ const t=i/100,q=motion(t,true,true)
+ assert.equal(motion(t,true,false).up,0)
+ if(t<3.24)assert.equal(q.up,0)
+ if(t<.65)assert.equal(q.rise,0)
+ assert(q.up<=q.rise+.00001)
+ if(t<.78)assert.equal(q.unfold,0)
+ if(t>1.36)assert.equal(q.unfold,1)
+ if(t>3.01)assert.equal(q.jaw,0)
+}
+nodes['#sum-roll']={value:0};nodes['#sum-x']={value:0};hub.screens.summit()
+assert.match(nodes['#sum-viz'].innerHTML,/High fits/)
+nodes['#sum-x'].value=.4;nodes['#sum-x'].oninput()
+assert.match(nodes['#sum-viz'].innerHTML,/Realign/)
+for(const pose of ['Stowed','Intake','Feed','Medium','High']){
+ const step=gunzipSync(fs.readFileSync('dist/assets/robots/summit-'+pose+'.step.gz'))
+ assert(step.subarray(0,13).toString()==='ISO-10303-21;')
+}
+console.log('Summit motion, stops, grip inhibits, fit study and five STEP files verified.')

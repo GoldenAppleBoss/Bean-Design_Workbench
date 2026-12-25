@@ -1,0 +1,532 @@
+[
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      5.36,
+      6.12,
+      6.75,
+      7.13
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. RRrun representative of four independent modules. 40 kg at 3 m/s² shared by four wheels = 30 N each times 0.0508 m. Wheel circumference is equivalent to a 101.6 mm spool over 3 m in 2 seconds. Per corner linear proxy. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 3000,
+    "spool_mm": 101.6,
+    "time_s": 2,
+    "angle_deg": 0,
+    "load_kg": 10
+  },
+  {
+    "body": "RRrun",
+    "kind": "linear",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      5.36,
+      6.12,
+      6.75,
+      7.13
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. RRrun representative of four independent modules. 40 kg at 3 m/s² shared by four wheels = 30 N each times 0.0508 m. Wheel circumference is equivalent to a 101.6 mm spool over 3 m in 2 seconds. Per corner linear proxy. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 3000,
+    "spool_mm": 101.6,
+    "time_s": 2,
+    "angle_deg": 0,
+    "load_kg": 15
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      8,
+      12.8,
+      15,
+      18
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "length_mm": 40,
+    "load_kg": 0.7,
+    "min_deg": 0,
+    "max_deg": 90,
+    "time_s": 0.18
+  },
+  {
+    "body": "RRturn",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      8,
+      12.8,
+      15,
+      18
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "length_mm": 40,
+    "load_kg": 1.25,
+    "min_deg": 0,
+    "max_deg": 90,
+    "time_s": 0.18
+  },
+  {
+    "body": "i159",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      32,
+      40,
+      48,
+      56,
+      64,
+      80
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Fold cartridge and linked apron: upper point approximation 3.2 kg at 0.27 m, 2.227 rad in 0.68 s. 3.2 × (9.81 × .27 + .27² × 4 × 2.227/.68²). Verify deploy stop impact and backdrive. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "length_mm": 270,
+    "load_kg": 3.2,
+    "min_deg": -41.7,
+    "max_deg": 85.9,
+    "time_s": 0.68
+  },
+  {
+    "body": "i159",
+    "kind": "arm",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      32,
+      40,
+      48,
+      56,
+      64,
+      80
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Fold cartridge and linked apron: upper point approximation 3.2 kg at 0.27 m, 2.227 rad in 0.68 s. 3.2 × (9.81 × .27 + .27² × 4 × 2.227/.68²). Verify deploy stop impact and backdrive. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "length_mm": 270,
+    "load_kg": 3.8,
+    "min_deg": -41.7,
+    "max_deg": 85.9,
+    "time_s": 0.68
+  },
+  {
+    "body": "i233",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. i120 through six rollers at 30 N combined drag times 0.02921 m. 3 m/s surface versus 1.8 m/s chassis. Arm lift must yield before peak pinch. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 760,
+    "drive_m_s": 1.8,
+    "target_m_s": 3,
+    "drag_N": 30
+  },
+  {
+    "body": "i233",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. i120 through six rollers at 30 N combined drag times 0.02921 m. 3 m/s surface versus 1.8 m/s chassis. Arm lift must yield before peak pinch. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 760,
+    "drive_m_s": 1.8,
+    "target_m_s": 3,
+    "drag_N": 48
+  },
+  {
+    "body": "t303",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Lbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 394,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 12
+  },
+  {
+    "body": "t303",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Lbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 394,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 24
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Lfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 188,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.4,
+    "drag_N": 20
+  },
+  {
+    "body": "Lkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Lfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 188,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.4,
+    "drag_N": 35
+  },
+  {
+    "body": "t258",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Rbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 394,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 12
+  },
+  {
+    "body": "t258",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Rbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 394,
+    "drive_m_s": 0.55,
+    "target_m_s": 0.85,
+    "drag_N": 24
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "basis": "Nominal. 60 A concurrent, buffered supply. Rfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 188,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.4,
+    "drag_N": 20
+  },
+  {
+    "body": "Rkick",
+    "kind": "intake",
+    "motor": "Kraken X44",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Rfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+    "travel_mm": 188,
+    "drive_m_s": 0.55,
+    "target_m_s": 1.4,
+    "drag_N": 35
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.25,
+      1.5
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "travel_mm": 187.96,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.817508100830471,
+    "drag_N": 8,
+    "basis": "Nominal roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+    "body": "Upperdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.25,
+      1.5
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "travel_mm": 187.96,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.817508100830471,
+    "drag_N": 10,
+    "basis": "Adverse roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.25,
+      1.5
+    ],
+    "voltage": 12.6,
+    "resistance_ohm": 0.015,
+    "other_A": 60,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.83,
+    "travel_mm": 187.96,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.817508100830471,
+    "drag_N": 8,
+    "basis": "Nominal roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+    "body": "Lowerdrum",
+    "kind": "intake",
+    "motor": "Kraken X60",
+    "counts": [
+      1
+    ],
+    "reductions": [
+      1,
+      1.25,
+      1.5
+    ],
+    "voltage": 12,
+    "resistance_ohm": 0.021,
+    "other_A": 110,
+    "min_bus_V": 8,
+    "stator_A": 60,
+    "supply_A": 35,
+    "efficiency": 0.73,
+    "travel_mm": 187.96,
+    "drive_m_s": 1.4,
+    "target_m_s": 8.817508100830471,
+    "drag_N": 10,
+    "basis": "Adverse roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  }
+]

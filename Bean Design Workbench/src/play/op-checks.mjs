@@ -1,0 +1,37 @@
+import {robot,chassis} from './models.mjs'
+import {Match,lineup,library} from './engine.mjs'
+import {Box3,Vector3} from 'three'
+import assert from 'node:assert/strict'
+for(const id of ['op25','op26']){
+ const g=library[id].game,s=lineup(g);s[0].id=id
+ const b=new Match(g,s).bots[0]
+ chassis.inspect=true
+ const root=await robot(b)
+ let previous=Infinity
+ for(const f of [0,.25,.5,.75,1]){
+ Object.assign(b,{inspector:{climber:32+64*f,height:.39+1.33*f,intake:125*f,float:0},deploy:id==="op25"?1-f:f,roller:f,rotor:f,belt:f,wristAngle:.25-f,elevator:.49+f*1.32,turretYaw:f*6.4-3.2,hoodAngle:.29+.59*f})
+ root.tick(b);root.updateMatrixWorld(true)
+ if(id==='op25'){
+  const hand=root.getObjectByName('Lightning gripper')
+  const wheelCenters=hand.children.filter(o=>o.name==='grip').map(o=>o.getWorldPosition(new Vector3()))
+  assert.equal(wheelCenters.length,2)
+  assert(Math.abs(wheelCenters[0].distanceTo(wheelCenters[1])-.184)<1e-6)
+  assert(Math.abs(hand.getWorldPosition(new Vector3()).x-(.195+.362*Math.cos(b.wristAngle)))<1e-6)
+  const rear=root.getObjectByName('Lightning pickup')
+  const mouth=new Box3().setFromObject(rear,true)
+  if(f===0)assert(mouth.min.x<-.62&&mouth.min.z<.015&&mouth.min.z>=0)
+  if(f===1)assert(mouth.min.x>-b.hx&&mouth.max.z<.59,JSON.stringify(mouth))
+  const [span,lever]=root.children[0].userData.line
+  assert(span<previous&&lever>.01)
+  previous=span
+ }else{
+  assert(Math.abs(b.teamFuel.assembly.pivotY+7.25*.0254)<1e-8)
+  assert(Math.abs(b.teamFuel.x+5.25*.0254)<1e-8)
+ }
+ const size=new Box3().setFromObject(root).getSize(new Vector3())
+ let pieces=0
+ root.traverse(o=>{assert(o.matrixWorld.elements.every(Number.isFinite),o.name+' matrix invalid');if(o.isMesh){pieces+=o.userData.records?.length||1;assert(o.geometry.attributes.position.array.every(Number.isFinite),o.name)}})
+ assert(pieces>500&&size.z>0&&size.z<3)
+ console.log(id,f,pieces,size.toArray().map(v=>v.toFixed(2)),root.children[0].userData.line)
+ }
+}

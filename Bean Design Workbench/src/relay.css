@@ -1,0 +1,32 @@
+.rl-tabs,.rl-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px}
+.rl-tabs button{color:var(--muted);font:inherit;font-size:13px;font-weight:600;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 12px;cursor:pointer}
+.rl-tabs button:hover{background:var(--hover)}
+.rl-tabs button[aria-pressed=true]{color:var(--aqua);background:var(--light)}
+#rl-panel{font-size:14px;line-height:1.55;min-width:0}
+#rl-panel iframe{width:100%;height:clamp(430px,calc(100dvh - 295px),800px);border:1px solid var(--line);border-radius:var(--rad);display:block;background:#eef2f5}
+#rl-panel p{color:var(--muted);margin:.65em 0}
+#rl-panel h3{font-size:16px;margin:1em 0 .3em}
+#rl-panel article h3{margin-top:0}
+#rl-panel .rl-row{justify-content:space-between;margin:8px 0 12px}
+.rl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+.rl-grid img{width:100%;align-self:center;border-radius:var(--rad);border:1px solid var(--line)}
+#rl-panel article,#rl-panel details{padding:16px 19px;background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);min-width:0;overflow-wrap:anywhere}
+#rl-panel details{margin-bottom:7px;padding:11px 16px}
+#rl-panel summary{font-weight:600;cursor:pointer}
+#rl-panel .btn{white-space:normal;height:auto;text-align:left}
+#rl-panel .rl-design{margin:5px 0;display:block}
+#rl-panel table{width:100%;background:var(--paper);white-space:nowrap}
+#rl-panel td,#rl-panel th{text-align:left;padding:9px}
+@media(max-width:700px){.rl-tabs{gap:4px}.rl-tabs button{font-size:12px;padding:6px}#rl-panel iframe{height:515px}}
+.packaging-help{padding:10px 13px;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:13px;line-height:1.55;color:var(--muted)}
+.packaging-help summary{font-weight:650;cursor:pointer;color:var(--aqua)}
+.arch-inputs{margin:0 0 14px}
+.arch-inputs label,.arch-key{color:var(--series,var(--muted));font-size:12px;font-weight:650;letter-spacing:.03em}
+.arch-inputs select{width:100%;margin-top:5px;max-width:100%;font:inherit;font-size:14px;letter-spacing:normal}
+#arch-result .arch-stats{display:flex;justify-content:space-between;gap:4px;margin:16px 0;font-size:12px;color:var(--muted)}
+.arch-stats b{display:block;font-size:clamp(16px,2vw,24px);color:var(--ink);font-weight:620;font-variant-numeric:tabular-nums}
+#arch-result .rl-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#arch-result h3{margin:6px 0}
+#arch-result svg{max-height:230px}
+#rl-panel .rl-row p{flex:1;min-width:190px}
+

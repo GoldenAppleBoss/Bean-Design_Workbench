@@ -1,0 +1,713 @@
+{
+  "packaging": [
+    {
+      "option_id": "HH-M6",
+      "name": "1833 LOWLINE | Hero Heist Mystic",
+      "route": "low-direct",
+      "stowed_in": 23.99,
+      "working_in": 21.35,
+      "storage_center_in": 13.8,
+      "release_in": 15.68,
+      "handoffs": 3,
+      "packaging": "Level queues, 30° last 3.75 in. Front below 24 in folded, separate service by dropping battery tray. Bumper demands lift before storage.",
+      "cost": "One local bend, lower carried center and fewer bearings. Match nominal raised cadence pending worn-ball tests.",
+      "flip": "Change if high alone clears 98/100 transfers or eight targets at 23/25."
+    },
+    {
+      "option_id": "HH-M3",
+      "name": "Relay | Raised six",
+      "route": "raised",
+      "stowed_in": 37.96,
+      "working_in": 29.84,
+      "storage_center_in": 17.13,
+      "release_in": 22.03,
+      "handoffs": 3,
+      "packaging": "Three centers 14–20.26 on 25° incline, taller front fold. Battery drops below, clear six roller shafts through side plates.",
+      "cost": "More tipping moment and arm inertia buy a continuous slope and higher release. Same cycle budget.",
+      "flip": "Keep low unless the 22 in exit alone makes eight legal targets or eliminates feed stalls."
+    },
+    {
+      "option_id": "commander",
+      "name": "Commander | Three indexed panel trays",
+      "route": "other",
+      "stowed_in": 42,
+      "working_in": 42,
+      "storage_center_in": 11,
+      "release_in": 23,
+      "handoffs": 2,
+      "packaging": "Flat 24 in trays centered at 11/17/23, station feed. First shelf rises to 23, top loaded shelf to 35. Service via side panels.",
+      "cost": "Elevator mass and station trips buy durable territory if uncontested.",
+      "flip": "Prefer if nine reachable slots and over 80% common survival at six equal trips."
+    },
+    {
+      "option_id": "gadgeteer",
+      "name": "Gadgeteer | Panel shelf and bubble lane",
+      "route": "raised",
+      "stowed_in": 28,
+      "working_in": 42.73,
+      "storage_center_in": 20.11,
+      "release_in": 37.08,
+      "handoffs": 3,
+      "packaging": "Panel below raised bubble belt. Pitch 8° to 32°. Side service and turning clearance required.",
+      "cost": "Two alignments cost time and lift moves loaded CG. Mixed auto can capture a full.",
+      "flip": "Choose if 15 s mixed auto and retained margin beat LOWLINE in traffic."
+    }
+  ],
+  "architectures": [
+    {
+      "id": "HH-M6",
+      "family": "Mystic paired lanes",
+      "piece_path": "Six shots on a flat 2 × 3 bed. Short arm with three contacts clears the bumper. Only the final 3.75 inches rise at 30°. Fewer shafts than raised Relay and a lower stow. One reversible feed per lane.",
+      "useful_advantage": "Six attempts per trip and permanent points",
+      "cost_and_limit": "Retarget across lanes, never full alone",
+      "rejection_condition": "Fewer than eight legal targets or over 18 s defended"
+    },
+    {
+      "id": "HH-M3",
+      "family": "Mystic raised six",
+      "piece_path": "Control with the same six bubbles and two aiming offsets. The continuous 25° climb avoids a kick into a bend and raises release to 22.03 in. Six pickup rolls and high folded steel add load at the top.",
+      "useful_advantage": "Higher exit and one continuous conveyor slope",
+      "cost_and_limit": "Longer arm and six roller shafts, raised inventory",
+      "rejection_condition": "Same coverage and feed reliability as low deck in an identical route test"
+    },
+    {
+      "id": "commander",
+      "family": "Commander indexed shelves",
+      "piece_path": "Station slots to three flat shelves, then feed the rim into horizontal slots under control. Reverse a refused tray.",
+      "useful_advantage": "Flip enemy full in one visit",
+      "cost_and_limit": "No banked points and vulnerable to resets",
+      "rejection_condition": "Less than five reachable slots or poor recirculation"
+    },
+    {
+      "id": "gadgeteer",
+      "family": "Gadgeteer layered",
+      "piece_path": "One flat panel below a row of three station bubbles. Fire two, turn and insert the panel, turn again to fire one.",
+      "useful_advantage": "Own a full in autonomous",
+      "cost_and_limit": "Two interfaces under 30 in",
+      "rejection_condition": "Cannot reach both targets within 15 s"
+    }
+  ],
+  "alliances": {
+    "size": 3,
+    "rule": "T01 p23. 3/1/0 plus exit, control and tower.",
+    "win": 3,
+    "tie": 1,
+    "loss": 0,
+    "bonuses": [
+      {
+        "id": "exit",
+        "points": 1,
+        "solo": false,
+        "requires": "All three exit, individual ceiling one"
+      },
+      {
+        "id": "control",
+        "points": 1,
+        "solo": true,
+        "requires": "Eight different partials or five different fulls over the match"
+      },
+      {
+        "id": "tower",
+        "points": 1,
+        "solo": false,
+        "requires": "60 tower points combined. Solo ceiling 50."
+      }
+    ],
+    "endgame": "Low earns 15 over park, less than one retained six-hit owned trip worth 18 in 12 s. High plus two parks earns the bonus but a failed pad grip loses scoring time. No partner finish assumed.",
+    "capacity": "Test full six, seventh rejection and blocked supply over ten routes.",
+    "decision": "Keep independent control via HH-M6. Passive partners still permit eight captures. Winning remains opponent-dependent. Compare retained playoff margin with Commander above 80% survival only if nine legal districts are available.",
+    "cases": [
+      {
+        "option_id": "HH-M6",
+        "case": "normal",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          233,
+          200
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 5,
+        "without": {
+          "score": [
+            122,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 10 owned hits. Other attempts uncredited. 46 direct + 60 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+      },
+      {
+        "option_id": "HH-M6",
+        "case": "weak",
+        "partners": [
+          "Mystic 8 owned hits",
+          "Commander two partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          159,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            54,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 8 owned hits. Other attempts uncredited. 40 direct + 60 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "HH-M6",
+        "case": "offline",
+        "partners": [
+          "Offline",
+          "Offline"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          99,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            0,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 60 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "HH-M6",
+        "case": "counter",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Commander resets",
+          "Commander contests",
+          "Mystic farms"
+        ],
+        "score": [
+          171,
+          185
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 2,
+        "without": {
+          "score": [
+            102,
+            185
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 18 s incl. return, queue and correction. 30 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 30 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 2."
+      },
+      {
+        "option_id": "HH-M3",
+        "case": "normal",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          233,
+          200
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 5,
+        "without": {
+          "score": [
+            122,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 10 owned hits. Other attempts uncredited. 46 direct + 60 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+      },
+      {
+        "option_id": "HH-M3",
+        "case": "weak",
+        "partners": [
+          "Mystic 8 owned hits",
+          "Commander two partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          159,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            54,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 8 owned hits. Other attempts uncredited. 40 direct + 60 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "HH-M3",
+        "case": "offline",
+        "partners": [
+          "Offline",
+          "Offline"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          99,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            0,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 60 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "HH-M3",
+        "case": "counter",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Commander resets",
+          "Commander contests",
+          "Mystic farms"
+        ],
+        "score": [
+          171,
+          185
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 2,
+        "without": {
+          "score": [
+            102,
+            185
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 18 s incl. return, queue and correction. 30 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 30 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 2."
+      },
+      {
+        "option_id": "commander",
+        "case": "normal",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          227,
+          200
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 5,
+        "without": {
+          "score": [
+            122,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 100 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+      },
+      {
+        "option_id": "commander",
+        "case": "weak",
+        "partners": [
+          "Mystic 8 owned hits",
+          "Commander two partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          134,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            54,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 75 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "commander",
+        "case": "offline",
+        "partners": [
+          "Offline",
+          "Offline"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          80,
+          200
+        ],
+        "awards": [
+          "control"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            0,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 75 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      },
+      {
+        "option_id": "commander",
+        "case": "counter",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Commander resets",
+          "Commander contests",
+          "Mystic farms"
+        ],
+        "score": [
+          132,
+          185
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 2,
+        "without": {
+          "score": [
+            102,
+            185
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 4 × 22.5 s incl. return, queue and correction. 12 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 25 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 2."
+      },
+      {
+        "option_id": "gadgeteer",
+        "case": "normal",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          227,
+          200
+        ],
+        "awards": [
+          "exit",
+          "control"
+        ],
+        "rp": 5,
+        "without": {
+          "score": [
+            122,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 25 direct + 75 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+      },
+      {
+        "option_id": "gadgeteer",
+        "case": "weak",
+        "partners": [
+          "Mystic 8 owned hits",
+          "Commander two partials"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          129,
+          200
+        ],
+        "awards": [],
+        "rp": 0,
+        "without": {
+          "score": [
+            54,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 20 direct + 50 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 0."
+      },
+      {
+        "option_id": "gadgeteer",
+        "case": "offline",
+        "partners": [
+          "Offline",
+          "Offline"
+        ],
+        "rivals": [
+          "Mystic banks",
+          "Gadgeteer seeds",
+          "Commander upgrades"
+        ],
+        "score": [
+          75,
+          200
+        ],
+        "awards": [],
+        "rp": 0,
+        "without": {
+          "score": [
+            0,
+            200
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 20 direct + 50 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 0."
+      },
+      {
+        "option_id": "gadgeteer",
+        "case": "counter",
+        "partners": [
+          "Mystic 24 owned hits",
+          "Commander four partials"
+        ],
+        "rivals": [
+          "Commander resets",
+          "Commander contests",
+          "Mystic farms"
+        ],
+        "score": [
+          153,
+          185
+        ],
+        "awards": [
+          "exit"
+        ],
+        "rp": 1,
+        "without": {
+          "score": [
+            102,
+            185
+          ],
+          "awards": [],
+          "rp": 0
+        },
+        "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 4 × 22 s incl. return, queue and correction. 16 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 36 direct + 10 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "option_id": "HH-M6",
+      "nominal": 216,
+      "adverse": 70,
+      "basis": "M4–5,17–18. Assumed 100 s, all hits, neutral targets held nominally and fully reset after each defended visit. 6 × 16.5 s. Each six-hit spread makes 6 direct + 30 held. Under defense choose 5 × 18 s concentrated, resetting to zero each visit. Each gives 2 + 4×3 banked.",
+      "uncertainty": "Off-axis loading, second-lane yaw and return queues.",
+      "flip_test": "Favor three trays above 80% common retention with equal six-trip completions.",
+      "metric": "Teleop direct plus retained district value in 100 seconds",
+      "unit": "Fame",
+      "direction": "higher"
+    },
+    {
+      "option_id": "HH-M3",
+      "nominal": 216,
+      "adverse": 70,
+      "basis": "M4–5,17–18. Assumed 100 s, all hits, neutral targets held nominally and fully reset after each defended visit. 6 × 16.5 s. Each six-hit spread makes 6 direct + 30 held. Under defense choose 5 × 18 s concentrated, resetting to zero each visit. Each gives 2 + 4×3 banked.",
+      "uncertainty": "Same trip times and inventory as low six. Extra arm inertia and higher release are competing influences. No measured bonus.",
+      "flip_test": "Choose high if only high reaches eight legal targets at 23/25 or the low bend misses 98/100 clean feeds.",
+      "metric": "Teleop direct plus retained district value in 100 seconds",
+      "unit": "Fame",
+      "direction": "higher"
+    },
+    {
+      "option_id": "commander",
+      "nominal": 225,
+      "adverse": 0,
+      "basis": "M4–5,17–18. Assumed 100 s, all hits, neutral targets held nominally and fully reset after each defended visit. 6 × 16.5 s. Deliver 18 panels in pairs for nine full districts. Defense permits four 22.5 s triples, all ownership later erased.",
+      "uncertainty": "All 18 require return support. No unpriced transfer into upper mailboxes.",
+      "flip_test": "Needs nine accessible goals for 225. Downtown-only six fulls cap value at 150 before contests.",
+      "metric": "Teleop direct plus retained district value in 100 seconds",
+      "unit": "Fame",
+      "direction": "higher"
+    },
+    {
+      "option_id": "gadgeteer",
+      "nominal": 150,
+      "adverse": 36,
+      "basis": "M4–5,17–18. Assumed 100 s, all hits, neutral targets held nominally and fully reset after each defended visit. 5 × 19 s. Two neutral hits, one panel and one friendly hit give 5 direct + 25 held. Defense shifts to four 22 s panel-first loads of nine direct.",
+      "uncertainty": "Turning twice and loading both interfaces can wipe out the auto advantage.",
+      "flip_test": "Reopen if mixed auto is repeatable within 15 seconds and full-trip margin beats Relay.",
+      "metric": "Teleop direct plus retained district value in 100 seconds",
+      "unit": "Fame",
+      "direction": "higher"
+    }
+  ],
+  "choices": [
+    {
+      "task_id": "exit",
+      "robot_id": "2022-254",
+      "mechanism": "Low swerve and central battery",
+      "version": "SIDEWAYS, 2022 technical binder",
+      "transferred_feature": "Clear the tower on a dedicated line. Reuse sideways translation to align the active exit.",
+      "adaptation": "Two second exit with pickup stowed. Abort the shot if the route is blocked.",
+      "rival_and_tradeoff": "971 2022 six-wheel drive reduces commissioning but loses lateral movement.",
+      "source_id": "tech-f93f8ab32955ff8090-81:construction"
+    },
+    {
+      "task_id": "acquire",
+      "robot_id": "2022-254",
+      "mechanism": "Over-bumper powered pickup",
+      "version": "SIDEWAYS, 2022 technical binder",
+      "transferred_feature": "Large entry roller followed by smaller contacts and yielding side plates.",
+      "adaptation": "G15–16. One electric folding pickup for floor and chute runout. Meter six in three seconds. Stop early if the seventh approaches.",
+      "rival_and_tradeoff": "2046 Chezy single tube and sacrificial joint reduce parts. Multiple contacts keep drive around the bumper corner.",
+      "source_id": "tech-f93f8ab32955ff8090-77:construction"
+    },
+    {
+      "task_id": "meter",
+      "robot_id": "2026-5687",
+      "mechanism": "Spaced powered floor belts",
+      "version": "Glenn, belt floor after URI before UVM",
+      "transferred_feature": "Replace a rolling floor that let pieces spin in place with belts that encourage parallel queues.",
+      "adaptation": "Class limit six. Two reversible three-slot rows stop independently at the launcher. Verify gate and count after reversing.",
+      "rival_and_tradeoff": "1678 2022 slot-tracked single ejector eases color rejection but creates one shared stoppage.",
+      "source_id": "study6-2026-5687:construction"
+    },
+    {
+      "task_id": "score",
+      "robot_id": "2022-254",
+      "mechanism": "Powered opposing launch surfaces",
+      "version": "SIDEWAYS, 2022 technical binder",
+      "transferred_feature": "Control spin using both driven surfaces and wait for measured recovery.",
+      "adaptation": "G21 and p4. Lock fixed pitch, turn chassis from the active lane offset and require the complete robot in the launch polygon.",
+      "rival_and_tradeoff": "2046 fixed launcher saves mass and accepts fewer poses. Reject fixed pitch if eight useful legal districts disappear under defense.",
+      "source_id": "tech-f93f8ab32955ff8090-79:construction"
+    },
+    {
+      "task_id": "deny",
+      "robot_id": "2022-254",
+      "mechanism": "Powered opposing launch surfaces",
+      "version": "SIDEWAYS, 2022 technical binder",
+      "transferred_feature": "Control spin using both driven surfaces and wait for measured recovery.",
+      "adaptation": "Confirm enemy full LEDs. One hit strips 15 current points. Recheck before spending another.",
+      "rival_and_tradeoff": "2046 fixed launcher saves mass and accepts fewer poses. Reject fixed pitch if eight useful legal districts disappear under defense.",
+      "source_id": "tech-f93f8ab32955ff8090-79:construction"
+    },
+    {
+      "task_id": "park",
+      "robot_id": "2022-254",
+      "mechanism": "Low swerve and central battery",
+      "version": "SIDEWAYS, 2022 technical binder",
+      "transferred_feature": "Clear the tower on a dedicated line. Reuse sideways translation to align the active exit.",
+      "adaptation": "Stay stowed. Reserve a clear five-second tower approach for five points if the last scoring action is weaker.",
+      "rival_and_tradeoff": "971 2022 six-wheel drive reduces commissioning but loses lateral movement.",
+      "source_id": "tech-f93f8ab32955ff8090-81:construction"
+    }
+  ]
+}

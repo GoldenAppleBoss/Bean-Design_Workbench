@@ -1,0 +1,9955 @@
+{
+ "files": {
+  "shot": {
+   "url": "assets/relay/shot-5fc4b3d7d304.html",
+   "name": "Shot.html",
+   "size": 944102
+  },
+  "cad": {
+   "url": "assets/relay/cad-d36d25200e04.html",
+   "name": "Relay.html",
+   "size": 940051
+  },
+  "run": {
+   "url": "assets/relay/inputs-293a550b2fe3.zip",
+   "name": "1833 Relay.bean",
+   "size": 123400,
+   "manual": "assets/hh-manual-213937c9df47.bin",
+   "checksums": [
+    "293a550b2fe3ba8288fb9be1a6a0eed87ea4075f1c41a1e261da7b91d03c9e7e",
+    "ad0384fa58f9b23604504f4085f195807233c09ef59a18cc4e5b184914eec5d5",
+    "213937c9df472732e373e57b14951ea6486c5b441768d9702e585d100b3e79b3"
+   ]
+  },
+  "study": {
+   "url": "assets/relay/study-ad0384fa58f9.zip",
+   "name": "Workbench.zip",
+   "size": 7852347
+  },
+  "working": {
+   "url": "assets/relay/working-772d7922c2ea.step",
+   "name": "Working.step",
+   "size": 5228590
+  },
+  "stowed": {
+   "url": "assets/relay/stowed-d19d274fd597.step",
+   "name": "Stowed.step",
+   "size": 5246340
+  },
+  "layout": {
+   "url": "assets/relay/layout-96cc9c72e810.zip",
+   "name": "Hero Heist CrayolaCAD.zip",
+   "size": 76859
+  },
+  "sweep": {
+   "url": "assets/relay/sweep-7ea68efa9dbb.csv",
+   "name": "Sweep.csv",
+   "size": 6316
+  },
+  "contacts": {
+   "url": "assets/relay/contacts-2d4a6e281619.csv",
+   "name": "Working contacts.csv",
+   "size": 26445
+  },
+  "folded": {
+   "url": "assets/relay/folded-5a979a5bfb81.csv",
+   "name": "Stowed contacts.csv",
+   "size": 26446
+  },
+  "master": {
+   "url": "assets/relay/master-5c8e51db60c8.json",
+   "name": "master.json",
+   "size": 257568
+  },
+  "hinges": {
+   "url": "assets/relay/hinges-265066736e2a.json",
+   "name": "hinges.json",
+   "size": 2063
+  },
+  "section": {
+   "url": "assets/relay/section-258096a73e29.png",
+   "name": "Section.png",
+   "size": 162362
+  },
+  "drives": {
+   "url": "assets/relay/drives-724f27c1ca07.json",
+   "name": "studies.json",
+   "size": 14897
+  },
+  "rollers": {
+   "url": "assets/relay/rollers-97f3237d25d2.json",
+   "name": "Paired roller check.json",
+   "size": 1388
+  }
+ },
+ "designs": [
+  {
+   "option": "HH-M6",
+   "name": "Hero Heist · Mystic Six",
+   "risk": "Measure pickup over the bumper, seventh-ball exclusion and six-shot recovery. Reject if fewer than eight districts are reachable from legal poses or two-lane alignment costs the extra load.",
+   "reason": "Six bubbles without a merge. Group three per lane and aim the chassis from each exit. 254 (2022) opposed rollers and 7769 (2026) divider lessons. Remove the center guide if it traps foam.",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 16,
+   "dof": 8,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      18
+     ],
+     "start": [
+      -8.5,
+      -8.85,
+      13
+     ],
+     "end": [
+      -8.5,
+      -8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      15
+     ],
+     "start": [
+      9,
+      -8.85,
+      11.5
+     ],
+     "end": [
+      9,
+      -8.85,
+      11.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      -10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      -10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -9.7,
+      18
+     ],
+     "end": [
+      10,
+      -9.7,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      18
+     ],
+     "start": [
+      -8.5,
+      8.85,
+      13
+     ],
+     "end": [
+      -8.5,
+      8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      15
+     ],
+     "start": [
+      9,
+      8.85,
+      11.5
+     ],
+     "end": [
+      9,
+      8.85,
+      11.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      9.7,
+      18
+     ],
+     "end": [
+      10,
+      9.7,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.4,
+      0,
+      7.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      11.5,
+      0,
+      29
+     ],
+     "end": [
+      18.55,
+      0,
+      15.12
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      19.6,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      17,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Rounded divider allowance",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      16,
+      0.35,
+      3
+     ],
+     "start": [
+      1.803,
+      0,
+      17.17
+     ],
+     "end": [
+      1.803,
+      0,
+      17.17
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     4.25,
+     3.5
+    ],
+    [
+     22.4,
+     4.25,
+     3.5
+    ],
+    [
+     20,
+     4.25,
+     6.6
+    ],
+    [
+     19.9,
+     4.25,
+     8.5
+    ],
+    [
+     18.3,
+     4.25,
+     10.6
+    ],
+    [
+     15.3,
+     4.25,
+     11.95
+    ],
+    [
+     12.5,
+     4.25,
+     13.55
+    ],
+    [
+     8.6,
+     4.25,
+     14
+    ],
+    [
+     1.893,
+     4.25,
+     17.127
+    ],
+    [
+     -4.813,
+     4.25,
+     20.255
+    ],
+    [
+     -8.62,
+     4.25,
+     22.03
+    ],
+    [
+     -13.151,
+     4.25,
+     24.143
+    ],
+    [
+     -20.402,
+     4.25,
+     27.524
+    ]
+   ],
+   "id": "r-mxwfdsnt-u8xmt8",
+   "note": ""
+  },
+  {
+   "option": "HH-M3",
+   "name": "Mystic Sprint · single file",
+   "risk": "Reject if off-center pickup misses the narrow entrance or the extra reloads prevent eight partials in traffic. Check three-hit cadence at low battery.",
+   "reason": "Minimum-motion counterproposal. One straight conveyor, centered fixed drums and no lane changes. Saves two axes but requires twice the trips for the same volume.",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 14,
+   "dof": 6,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      18
+     ],
+     "start": [
+      -8.5,
+      -4.6,
+      13
+     ],
+     "end": [
+      -8.5,
+      -4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      15
+     ],
+     "start": [
+      9,
+      -4.6,
+      11.5
+     ],
+     "end": [
+      9,
+      -4.6,
+      11.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      -10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      -10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -9.7,
+      18
+     ],
+     "end": [
+      10,
+      -9.7,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      18
+     ],
+     "start": [
+      -8.5,
+      4.6,
+      13
+     ],
+     "end": [
+      -8.5,
+      4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      15
+     ],
+     "start": [
+      9,
+      4.6,
+      11.5
+     ],
+     "end": [
+      9,
+      4.6,
+      11.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      9.7,
+      18
+     ],
+     "end": [
+      10,
+      9.7,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.4,
+      0,
+      7.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      11.5,
+      0,
+      29
+     ],
+     "end": [
+      18.55,
+      0,
+      15.12
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      19.6,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      8.5,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Center conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      0,
+      13.925
+     ],
+     "end": [
+      0.29,
+      0,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      0,
+      13.499
+     ],
+     "end": [
+      0.091,
+      0,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      0,
+      9.596
+     ],
+     "end": [
+      7.871,
+      0,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     0,
+     3.5
+    ],
+    [
+     22.4,
+     0,
+     3.5
+    ],
+    [
+     20,
+     0,
+     6.6
+    ],
+    [
+     19.9,
+     0,
+     8.5
+    ],
+    [
+     18.3,
+     0,
+     10.6
+    ],
+    [
+     15.3,
+     0,
+     11.95
+    ],
+    [
+     12.5,
+     0,
+     13.55
+    ],
+    [
+     8.6,
+     0,
+     14
+    ],
+    [
+     1.893,
+     0,
+     17.127
+    ],
+    [
+     -4.813,
+     0,
+     20.255
+    ],
+    [
+     -8.62,
+     0,
+     22.03
+    ],
+    [
+     -13.151,
+     0,
+     24.143
+    ],
+    [
+     -20.402,
+     0,
+     27.524
+    ]
+   ],
+   "id": "r-mxwfdsnt-zwdmsx",
+   "note": ""
+  },
+  {
+   "option": "commander",
+   "name": "Commander | Three indexed panel trays",
+   "risk": "Trace follows the bottom panel. With a wall 18.875 in from center, a 24 in ring centered at x15 enters 8.125 in. Confirm field rollers pull before belt grip ends. Check 6 in pitch, knob height, station handoff, loaded tip and mailbox alignment. Reject if three-panel cycle time or opponent resets erase the advantage.",
+   "reason": "Three independent reversible rim belts share one lift and 3 in nose slide. Load flat through the station slots and index one shelf at a time. Three panels can flip hostile full to own full. Omit the wrist and target horizontal Downtown slots for five full districts. No floor pickup or banked bubble points.",
+   "frame": [
+    30,
+    30,
+    5
+   ],
+   "motors": 14,
+   "dof": 5,
+   "parts": [
+    {
+     "name": "Right lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      37
+     ],
+     "start": [
+      0,
+      -14.1,
+      23.5
+     ],
+     "end": [
+      0,
+      -14.1,
+      23.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      15
+     ],
+     "start": [
+      0,
+      -13.18,
+      17
+     ],
+     "end": [
+      0,
+      -13.18,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      14
+     ],
+     "start": [
+      0,
+      -12.78,
+      17
+     ],
+     "end": [
+      3,
+      -12.78,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      37
+     ],
+     "start": [
+      0,
+      14.1,
+      23.5
+     ],
+     "end": [
+      0,
+      14.1,
+      23.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      15
+     ],
+     "start": [
+      0,
+      13.18,
+      17
+     ],
+     "end": [
+      0,
+      13.18,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      14
+     ],
+     "start": [
+      0,
+      12.78,
+      17
+     ],
+     "end": [
+      3,
+      12.78,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Lift motor and synchronized shaft housing",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      2,
+      26.5,
+      1.75
+     ],
+     "start": [
+      0,
+      0,
+      6.25
+     ],
+     "end": [
+      0,
+      0,
+      6.25
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      10.59
+     ],
+     "end": [
+      3.25,
+      0,
+      22.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      11.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      23.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      11.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      23.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      11.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      23.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 2 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      16.59
+     ],
+     "end": [
+      3.25,
+      0,
+      28.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 2",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      17.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      29.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 2",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      17.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      29.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 2 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      17.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      29.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 3 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      22.59
+     ],
+     "end": [
+      3.25,
+      0,
+      34.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 3",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      23.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      35.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 3",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      23.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      35.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 3 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      23.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      35.2
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     24,
+     0,
+     11
+    ],
+    [
+     17,
+     0,
+     11
+    ],
+    [
+     11,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     23
+    ],
+    [
+     3,
+     0,
+     23
+    ],
+    [
+     9,
+     0,
+     23
+    ],
+    [
+     15,
+     0,
+     23
+    ]
+   ],
+   "id": "r-mxwfdsnt-u1p33k",
+   "note": ""
+  },
+  {
+   "option": "gadgeteer",
+   "name": "Gadgeteer | Panel shelf and bubble lane",
+   "risk": "The line traces the bubble lane. The panel moves along +X from x3 to x15 at z18 on the lower shelf. Check station feed and knob clearance, 30 in start, 100 lb and independent shots inside the launch zone. Reject if two loading heights or the turn to the mailbox erase the mixed opening.",
+   "reason": "Load one panel and three bubbles via station slots. Feed bubbles rearward over the shelf. Raise the shared lift, pitch the lane and turn the chassis to aim. Extend the lower shelf to place the panel. Two bubbles, panel, last bubble can yield 45 in auto. Drop the pitch axis only if fixed shots cover enough goals.",
+   "frame": [
+    30,
+    30,
+    5
+   ],
+   "motors": 16,
+   "dof": 7,
+   "parts": [
+    {
+     "name": "Right lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      23
+     ],
+     "start": [
+      0,
+      -14.1,
+      16.5
+     ],
+     "end": [
+      0,
+      -14.1,
+      16.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      8.9
+     ],
+     "start": [
+      0,
+      -13.18,
+      13.5
+     ],
+     "end": [
+      0,
+      -13.18,
+      21.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      1.5
+     ],
+     "start": [
+      0,
+      -12.78,
+      10
+     ],
+     "end": [
+      3,
+      -12.78,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      23
+     ],
+     "start": [
+      0,
+      14.1,
+      16.5
+     ],
+     "end": [
+      0,
+      14.1,
+      16.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      8.9
+     ],
+     "start": [
+      0,
+      13.18,
+      13.5
+     ],
+     "end": [
+      0,
+      13.18,
+      21.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      1.5
+     ],
+     "start": [
+      0,
+      12.78,
+      10
+     ],
+     "end": [
+      3,
+      12.78,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Lift motor and synchronized shaft housing",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      2,
+      26.5,
+      1.75
+     ],
+     "start": [
+      0,
+      0,
+      6.25
+     ],
+     "end": [
+      0,
+      0,
+      6.25
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      9.59
+     ],
+     "end": [
+      3.25,
+      0,
+      17.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      10.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      18.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      10.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      18.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      10.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      18.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lift bracket for bubble pivot",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      12,
+      0.45,
+      1.2
+     ],
+     "start": [
+      5.5,
+      -13.18,
+      18.75
+     ],
+     "end": [
+      5.5,
+      -13.18,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right split pivot outside bubble path",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      1.2,
+      8.4,
+      1.2
+     ],
+     "start": [
+      10,
+      -8.75,
+      18.75
+     ],
+     "end": [
+      10,
+      -8.75,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.33,
+      10.5
+     ],
+     "start": [
+      0.345,
+      -4.38,
+      20.107
+     ],
+     "end": [
+      1.732,
+      -4.38,
+      31.917
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Left lift bracket for bubble pivot",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      12,
+      0.45,
+      1.2
+     ],
+     "start": [
+      5.5,
+      13.18,
+      18.75
+     ],
+     "end": [
+      5.5,
+      13.18,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left split pivot outside bubble path",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      1.2,
+      8.4,
+      1.2
+     ],
+     "start": [
+      10,
+      8.75,
+      18.75
+     ],
+     "end": [
+      10,
+      8.75,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.33,
+      10.5
+     ],
+     "start": [
+      0.345,
+      4.38,
+      20.107
+     ],
+     "end": [
+      1.732,
+      4.38,
+      31.917
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Station capture roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      1.7,
+      8.55,
+      1.7
+     ],
+     "start": [
+      11.561,
+      0,
+      22.671
+     ],
+     "end": [
+      13.021,
+      0,
+      29.697
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Three-pocket bubble belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      19.5,
+      8,
+      0.55
+     ],
+     "start": [
+      2.047,
+      0,
+      16.051
+     ],
+     "end": [
+      1.637,
+      0,
+      27.519
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Upper bubble restraint",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      14,
+      7.9,
+      0.25
+     ],
+     "start": [
+      2.587,
+      0,
+      23.488
+     ],
+     "end": [
+      5.155,
+      0,
+      34.093
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Lower launch roller",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.5,
+      8.55,
+      2.5
+     ],
+     "start": [
+      -9.943,
+      0,
+      16.958
+     ],
+     "end": [
+      -8.948,
+      0,
+      33.225
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Upper launch roller",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.5,
+      8.55,
+      2.5
+     ],
+     "start": [
+      -8.677,
+      0,
+      25.97
+     ],
+     "end": [
+      -4.126,
+      0,
+      40.942
+     ],
+     "a": 8,
+     "b": 32
+    }
+   ],
+   "path": [
+    [
+     15.088,
+     0,
+     23.57
+    ],
+    [
+     11.696,
+     0,
+     25.69
+    ],
+    [
+     10,
+     0,
+     26.75
+    ],
+    [
+     7.456,
+     0,
+     28.34
+    ],
+    [
+     3.724,
+     0,
+     30.671
+    ],
+    [
+     0.671,
+     0,
+     32.579
+    ],
+    [
+     -2.551,
+     0,
+     34.593
+    ],
+    [
+     -4.417,
+     0,
+     35.759
+    ],
+    [
+     -6.537,
+     0,
+     37.083
+    ],
+    [
+     -9.505,
+     0,
+     38.938
+    ],
+    [
+     -13.745,
+     0,
+     41.588
+    ]
+   ],
+   "id": "r-mxwfdsnt-9g85m6",
+   "note": ""
+  },
+  {
+   "option": "HH-M6B",
+   "name": "Hero Heist · Mystic Six R2",
+   "risk": "Measure pickup over the bumper, seventh-ball exclusion and six-shot recovery. Reject if fewer than eight districts are reachable from legal poses or two-lane alignment costs the extra load.",
+   "reason": "Six bubbles without a merge. Group three per lane and aim the chassis from each exit. 254 (2022) opposed rollers and 7769 (2026) divider lessons. Remove the center guide if it traps foam.",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 16,
+   "dof": 8,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      -8.85,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      -8.85,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      -8.85,
+      13
+     ],
+     "end": [
+      9,
+      -8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      -8.85,
+      7.1
+     ],
+     "end": [
+      0.25,
+      -8.85,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      -5.8,
+      -10.625,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      -10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      -8.85,
+      6
+     ],
+     "end": [
+      -5.8,
+      -8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      5.8,
+      -10.625,
+      4.5
+     ],
+     "end": [
+      5.8,
+      -10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      -8.85,
+      6
+     ],
+     "end": [
+      5.8,
+      -8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.70018364550463,
+      -10.4,
+      13.374836195673673
+     ],
+     "a": -90,
+     "b": 36.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      -10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      8.85,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      8.85,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      8.85,
+      13
+     ],
+     "end": [
+      9,
+      8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      8.85,
+      7.1
+     ],
+     "end": [
+      0.25,
+      8.85,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      -5.8,
+      10.625,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      8.85,
+      6
+     ],
+     "end": [
+      -5.8,
+      8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      5.8,
+      10.625,
+      4.5
+     ],
+     "end": [
+      5.8,
+      10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      8.85,
+      6
+     ],
+     "end": [
+      5.8,
+      8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.70018364550463,
+      10.4,
+      13.374836195673673
+     ],
+     "a": -90,
+     "b": 36.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.40036729100926,
+      0,
+      7.749672391347344
+     ],
+     "a": 0,
+     "b": 126.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      6.5,
+      0,
+      29
+     ],
+     "end": [
+      18.54957487058118,
+      0,
+      15.119842813600911
+     ],
+     "a": 0,
+     "b": 126.149,
+     "hinge": [
+      9,
+      19,
+      126.149
+     ]
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      18.4,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      17,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Rounded divider allowance",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      16,
+      0.35,
+      3
+     ],
+     "start": [
+      1.803,
+      0,
+      17.17
+     ],
+     "end": [
+      1.803,
+      0,
+      17.17
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     4.25,
+     3.5
+    ],
+    [
+     22.4,
+     4.25,
+     3.5
+    ],
+    [
+     20,
+     4.25,
+     6.6
+    ],
+    [
+     19.9,
+     4.25,
+     8.5
+    ],
+    [
+     18.3,
+     4.25,
+     10.6
+    ],
+    [
+     15.3,
+     4.25,
+     11.95
+    ],
+    [
+     12.5,
+     4.25,
+     13.55
+    ],
+    [
+     8.6,
+     4.25,
+     14
+    ],
+    [
+     1.893,
+     4.25,
+     17.127
+    ],
+    [
+     -4.813,
+     4.25,
+     20.255
+    ],
+    [
+     -8.62,
+     4.25,
+     22.03
+    ],
+    [
+     -13.151,
+     4.25,
+     24.143
+    ],
+    [
+     -20.402,
+     4.25,
+     27.524
+    ]
+   ],
+   "id": "r-mxwff599-778go3",
+   "note": "",
+   "checkLimits": [
+    42,
+    18
+   ]
+  },
+  {
+   "option": "HH-M3B",
+   "name": "Mystic Sprint R2 · single file",
+   "risk": "Reject if off-center pickup misses the narrow entrance or the extra reloads prevent eight partials in traffic. Check three-hit cadence at low battery.",
+   "reason": "Minimum-motion counterproposal. One straight conveyor, centered fixed drums and no lane changes. Saves two axes but requires twice the trips for the same volume.",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 14,
+   "dof": 6,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      -4.6,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      -4.6,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      -4.6,
+      13
+     ],
+     "end": [
+      9,
+      -4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      -4.6,
+      7.1
+     ],
+     "end": [
+      0.25,
+      -4.6,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      -5.8,
+      -8.5,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      -8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      -4.6,
+      6
+     ],
+     "end": [
+      -5.8,
+      -4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      5.8,
+      -8.5,
+      4.5
+     ],
+     "end": [
+      5.8,
+      -8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      -4.6,
+      6
+     ],
+     "end": [
+      5.8,
+      -4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      -10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      -10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -10.5,
+      17.9
+     ],
+     "end": [
+      10,
+      -10.5,
+      17.9
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      4.6,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      4.6,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      4.6,
+      13
+     ],
+     "end": [
+      9,
+      4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      4.6,
+      7.1
+     ],
+     "end": [
+      0.25,
+      4.6,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      -5.8,
+      8.5,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      4.6,
+      6
+     ],
+     "end": [
+      -5.8,
+      4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      5.8,
+      8.5,
+      4.5
+     ],
+     "end": [
+      5.8,
+      8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      4.6,
+      6
+     ],
+     "end": [
+      5.8,
+      4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      10.25,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812,
+      10.4,
+      14.11
+     ],
+     "a": 0,
+     "b": -53.851
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      10.5,
+      17.9
+     ],
+     "end": [
+      10,
+      10.5,
+      17.9
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.4,
+      0,
+      7.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      11.5,
+      0,
+      29
+     ],
+     "end": [
+      18.55,
+      0,
+      15.12
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      18.4,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      8.5,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Center conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      0,
+      13.925
+     ],
+     "end": [
+      0.29,
+      0,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      0,
+      13.499
+     ],
+     "end": [
+      0.091,
+      0,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      0,
+      9.596
+     ],
+     "end": [
+      7.871,
+      0,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     0,
+     3.5
+    ],
+    [
+     22.4,
+     0,
+     3.5
+    ],
+    [
+     20,
+     0,
+     6.6
+    ],
+    [
+     19.9,
+     0,
+     8.5
+    ],
+    [
+     18.3,
+     0,
+     10.6
+    ],
+    [
+     15.3,
+     0,
+     11.95
+    ],
+    [
+     12.5,
+     0,
+     13.55
+    ],
+    [
+     8.6,
+     0,
+     14
+    ],
+    [
+     1.893,
+     0,
+     17.127
+    ],
+    [
+     -4.813,
+     0,
+     20.255
+    ],
+    [
+     -8.62,
+     0,
+     22.03
+    ],
+    [
+     -13.151,
+     0,
+     24.143
+    ],
+    [
+     -20.402,
+     0,
+     27.524
+    ]
+   ],
+   "id": "r-mxwff59a-hf9f6d",
+   "note": ""
+  },
+  {
+   "option": "HH-M6",
+   "name": "1833 Relay",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 16,
+   "dof": 8,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      -8.85,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      -8.85,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      -8.85,
+      13
+     ],
+     "end": [
+      9,
+      -8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      -8.85,
+      7.1
+     ],
+     "end": [
+      0.25,
+      -8.85,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      -5.8,
+      -10.625,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      -10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      -8.85,
+      6
+     ],
+     "end": [
+      -5.8,
+      -8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      5.8,
+      -10.625,
+      4.5
+     ],
+     "end": [
+      5.8,
+      -10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      -8.85,
+      6
+     ],
+     "end": [
+      5.8,
+      -8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      -8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      -8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      -10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      -10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      8.85,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      8.85,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      8.85,
+      13
+     ],
+     "end": [
+      9,
+      8.85,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      8.85,
+      7.1
+     ],
+     "end": [
+      0.25,
+      8.85,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      -5.8,
+      10.625,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      8.85,
+      6
+     ],
+     "end": [
+      -5.8,
+      8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      3.55,
+      1
+     ],
+     "start": [
+      5.8,
+      10.625,
+      4.5
+     ],
+     "end": [
+      5.8,
+      10.625,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      8.85,
+      6
+     ],
+     "end": [
+      5.8,
+      8.85,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      8.85,
+      12
+     ],
+     "end": [
+      0.5,
+      8.85,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "end": [
+      -8.2,
+      8.85,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "end": [
+      1.35,
+      8.85,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.4,
+      0,
+      7.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      6.5,
+      0,
+      29
+     ],
+     "end": [
+      18.54957487058118,
+      0,
+      15.119842813600911
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      18.4,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      17,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Rounded divider allowance",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      16,
+      0.35,
+      3
+     ],
+     "start": [
+      1.803,
+      0,
+      17.17
+     ],
+     "end": [
+      1.803,
+      0,
+      17.17
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      -4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      -4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      -4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      -4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "R return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      -4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "R brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      -4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "end": [
+      0.29,
+      4.25,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "end": [
+      0.091,
+      4.25,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "end": [
+      7.871,
+      4.25,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      4.25,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "L return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      4.25,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "L brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      4.25,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -10.4,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      17,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      19.3,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      10.4,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     4.25,
+     3.5
+    ],
+    [
+     22.4,
+     4.25,
+     3.5
+    ],
+    [
+     20,
+     4.25,
+     6.6
+    ],
+    [
+     19.9,
+     4.25,
+     8.5
+    ],
+    [
+     18.3,
+     4.25,
+     10.6
+    ],
+    [
+     15.3,
+     4.25,
+     11.95
+    ],
+    [
+     12.5,
+     4.25,
+     13.55
+    ],
+    [
+     8.6,
+     4.25,
+     14
+    ],
+    [
+     1.893,
+     4.25,
+     17.127
+    ],
+    [
+     -4.813,
+     4.25,
+     20.255
+    ],
+    [
+     -8.62,
+     4.25,
+     22.03
+    ],
+    [
+     -13.151,
+     4.25,
+     24.143
+    ],
+    [
+     -20.402,
+     4.25,
+     27.524
+    ]
+   ],
+   "reason": "Six bubbles without a merge. Group three per lane and aim the chassis from each exit. 254 (2022) opposed rollers and 7769 (2026) divider lessons. Remove the center guide if it traps foam.",
+   "risk": "Measure pickup over the bumper, seventh-ball exclusion and six-shot recovery. Reject if fewer than eight districts are reachable from legal poses or two-lane alignment costs the extra load."
+  },
+  {
+   "option": "HH-M3",
+   "name": "Mystic Sprint | Direct",
+   "frame": [
+    25.75,
+    25.75,
+    4
+   ],
+   "motors": 14,
+   "dof": 6,
+   "parts": [
+    {
+     "name": "Right mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      -4.6,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      -4.6,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      -4.6,
+      13
+     ],
+     "end": [
+      9,
+      -4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      -4.6,
+      7.1
+     ],
+     "end": [
+      0.25,
+      -4.6,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      -5.8,
+      -8.5,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      -8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      -4.6,
+      6
+     ],
+     "end": [
+      -5.8,
+      -4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      5.8,
+      -8.5,
+      4.5
+     ],
+     "end": [
+      5.8,
+      -8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      -4.6,
+      6
+     ],
+     "end": [
+      5.8,
+      -4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      -4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      -4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      -4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Right pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      -10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      -10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Right upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      -10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      -10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Right pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      -10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      -10,
+      19
+     ],
+     "end": [
+      9,
+      -10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left mast",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.6,
+      15
+     ],
+     "start": [
+      -8.5,
+      4.6,
+      14.5
+     ],
+     "end": [
+      -8.5,
+      4.6,
+      14.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left front upright",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.25,
+      0.55,
+      12
+     ],
+     "start": [
+      9,
+      4.6,
+      13
+     ],
+     "end": [
+      9,
+      4.6,
+      13
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left raised bridge",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      20,
+      0.75,
+      0.75
+     ],
+     "start": [
+      0.25,
+      4.6,
+      7.1
+     ],
+     "end": [
+      0.25,
+      4.6,
+      7.1
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      -5.8,
+      8.5,
+      4.5
+     ],
+     "end": [
+      -5.8,
+      8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser -5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      -5.8,
+      4.6,
+      6
+     ],
+     "end": [
+      -5.8,
+      4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left outrigger 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      7.8,
+      1
+     ],
+     "start": [
+      5.8,
+      8.5,
+      4.5
+     ],
+     "end": [
+      5.8,
+      8.5,
+      4.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left riser 5.8",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1,
+      0.75,
+      2.1
+     ],
+     "start": [
+      5.8,
+      4.6,
+      6
+     ],
+     "end": [
+      5.8,
+      4.6,
+      6
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left diagonal brace",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      21,
+      0.45,
+      1.1
+     ],
+     "start": [
+      0.5,
+      4.6,
+      12
+     ],
+     "end": [
+      0.5,
+      4.6,
+      12
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left launcher bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      6.5,
+      0.35,
+      13
+     ],
+     "start": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "end": [
+      -8.2,
+      4.6,
+      22
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lane guide",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      18.6,
+      0.25,
+      3.5
+     ],
+     "start": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "end": [
+      1.35,
+      4.6,
+      17.381
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Left pickup arm",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      19.072,
+      0.45,
+      1.35
+     ],
+     "start": [
+      9,
+      10.4,
+      28.536
+     ],
+     "end": [
+      16.7,
+      10.4,
+      13.375
+     ],
+     "a": -90,
+     "b": 36.149
+    },
+    {
+     "name": "Left upper roller cheek",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      3.2,
+      0.4,
+      1.1
+     ],
+     "start": [
+      7.75,
+      10.4,
+      29
+     ],
+     "end": [
+      17.812215940693605,
+      10.4,
+      14.110485687250158
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Left pivot stop",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "start": [
+      10,
+      10.5,
+      16.28
+     ],
+     "end": [
+      10,
+      10.5,
+      16.28
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left pivot hub",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.1,
+      1.5,
+      2.1
+     ],
+     "start": [
+      9,
+      10,
+      19
+     ],
+     "end": [
+      9,
+      10,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Replaceable pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.5,
+      20,
+      2.5
+     ],
+     "start": [
+      9,
+      0,
+      38.072
+     ],
+     "end": [
+      24.4,
+      0,
+      7.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Upper pickup roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2.25,
+      20,
+      2.25
+     ],
+     "start": [
+      6.5,
+      0,
+      29
+     ],
+     "end": [
+      18.54957487058118,
+      0,
+      15.119842813600911
+     ],
+     "a": 0,
+     "b": 126.149
+    },
+    {
+     "name": "Crest roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      2,
+      18.4,
+      2
+     ],
+     "start": [
+      9,
+      0,
+      19
+     ],
+     "end": [
+      9,
+      0,
+      19
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bumper transfer lip",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      3.2,
+      8.5,
+      0.36
+     ],
+     "start": [
+      10.7,
+      0,
+      9.8
+     ],
+     "end": [
+      10.7,
+      0,
+      9.8
+     ],
+     "a": 15,
+     "b": 15
+    },
+    {
+     "name": "Center conveyor top run",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.6,
+      6,
+      0.28
+     ],
+     "start": [
+      0.29,
+      0,
+      13.925
+     ],
+     "end": [
+      0.29,
+      0,
+      13.925
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center backing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15.6,
+      6,
+      0.3
+     ],
+     "start": [
+      0.091,
+      0,
+      13.499
+     ],
+     "end": [
+      0.091,
+      0,
+      13.499
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center tail pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      7.871,
+      0,
+      9.596
+     ],
+     "end": [
+      7.871,
+      0,
+      9.596
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center drive pulley",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      1.4,
+      6.4,
+      1.4
+     ],
+     "start": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "end": [
+      -7.899,
+      0,
+      16.949
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Center return belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      17.4,
+      6,
+      0.15
+     ],
+     "start": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "end": [
+      -0.327,
+      0,
+      12.602
+     ],
+     "a": 25,
+     "b": 25
+    },
+    {
+     "name": "Center brake and feed wheel",
+     "role": "transfer",
+     "shape": "roller",
+     "size": [
+      2.25,
+      3,
+      2.25
+     ],
+     "start": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "end": [
+      -2.911,
+      0,
+      24.333
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      0,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Bottom motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "end": [
+      -10.657,
+      -6.15,
+      17.662
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top traction drum",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      3,
+      8.5,
+      3
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top shaft",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      0.5,
+      10.8,
+      0.5
+     ],
+     "start": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      0,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Top motor envelope",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.35,
+      2.5,
+      2.35
+     ],
+     "start": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "end": [
+      -6.583,
+      6.15,
+      26.398
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Battery allowance",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      7.3,
+      6.8,
+      5.2
+     ],
+     "start": [
+      0.7,
+      0,
+      5.05
+     ],
+     "end": [
+      0.7,
+      0,
+      5.05
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Electronics deck",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      15,
+      16,
+      0.25
+     ],
+     "start": [
+      0,
+      0,
+      2.3
+     ],
+     "end": [
+      0,
+      0,
+      2.3
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     26,
+     0,
+     3.5
+    ],
+    [
+     22.4,
+     0,
+     3.5
+    ],
+    [
+     20,
+     0,
+     6.6
+    ],
+    [
+     19.9,
+     0,
+     8.5
+    ],
+    [
+     18.3,
+     0,
+     10.6
+    ],
+    [
+     15.3,
+     0,
+     11.95
+    ],
+    [
+     12.5,
+     0,
+     13.55
+    ],
+    [
+     8.6,
+     0,
+     14
+    ],
+    [
+     1.893,
+     0,
+     17.127
+    ],
+    [
+     -4.813,
+     0,
+     20.255
+    ],
+    [
+     -8.62,
+     0,
+     22.03
+    ],
+    [
+     -13.151,
+     0,
+     24.143
+    ],
+    [
+     -20.402,
+     0,
+     27.524
+    ]
+   ],
+   "reason": "Minimum-motion counterproposal. One straight conveyor, centered fixed drums and no lane changes. Saves two axes but requires twice the trips for the same volume.",
+   "risk": "Reject if off-center pickup misses the narrow entrance or the extra reloads prevent eight partials in traffic. Check three-hit cadence at low battery."
+  },
+  {
+   "option": "commander",
+   "name": "Commander | Three indexed panel trays",
+   "motors": 14,
+   "dof": 5,
+   "reason": "Three independent reversible rim belts share one lift and 3 in nose slide. Load flat through the station slots and index one shelf at a time. Three panels can flip hostile full to own full. Omit the wrist and target horizontal Downtown slots for five full districts. No floor pickup or banked bubble points.",
+   "risk": "Trace follows the bottom panel. With a wall 18.875 in from center, a 24 in ring centered at x15 enters 8.125 in. Confirm field rollers pull before belt grip ends. Check 6 in pitch, knob height, station handoff, loaded tip and mailbox alignment. Reject if three-panel cycle time or opponent resets erase the advantage.",
+   "frame": [
+    30,
+    30,
+    5
+   ],
+   "parts": [
+    {
+     "name": "Right lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      37
+     ],
+     "start": [
+      0,
+      -14.1,
+      23.5
+     ],
+     "end": [
+      0,
+      -14.1,
+      23.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      15
+     ],
+     "start": [
+      0,
+      -13.18,
+      17
+     ],
+     "end": [
+      0,
+      -13.18,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      14
+     ],
+     "start": [
+      0,
+      -12.78,
+      17
+     ],
+     "end": [
+      3,
+      -12.78,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      37
+     ],
+     "start": [
+      0,
+      14.1,
+      23.5
+     ],
+     "end": [
+      0,
+      14.1,
+      23.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      15
+     ],
+     "start": [
+      0,
+      13.18,
+      17
+     ],
+     "end": [
+      0,
+      13.18,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      14
+     ],
+     "start": [
+      0,
+      12.78,
+      17
+     ],
+     "end": [
+      3,
+      12.78,
+      29
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Lift motor and synchronized shaft housing",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      2,
+      26.5,
+      1.75
+     ],
+     "start": [
+      0,
+      0,
+      6.25
+     ],
+     "end": [
+      0,
+      0,
+      6.25
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      10.59
+     ],
+     "end": [
+      3.25,
+      0,
+      22.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      11.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      23.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      11.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      23.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      11.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      23.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 2 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      16.59
+     ],
+     "end": [
+      3.25,
+      0,
+      28.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 2",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      17.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      29.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 2",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      17.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      29.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 2 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      17.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      29.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 3 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      22.59
+     ],
+     "end": [
+      3.25,
+      0,
+      34.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 3",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      23.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      35.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 3",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      23.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      35.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 3 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      23.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      35.2
+     ],
+     "a": 0,
+     "b": 0
+    }
+   ],
+   "path": [
+    [
+     24,
+     0,
+     11
+    ],
+    [
+     17,
+     0,
+     11
+    ],
+    [
+     11,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     11
+    ],
+    [
+     0,
+     0,
+     23
+    ],
+    [
+     3,
+     0,
+     23
+    ],
+    [
+     9,
+     0,
+     23
+    ],
+    [
+     15,
+     0,
+     23
+    ]
+   ]
+  },
+  {
+   "option": "gadgeteer",
+   "name": "Gadgeteer | Panel shelf and bubble lane",
+   "motors": 16,
+   "dof": 7,
+   "reason": "Load one panel and three bubbles via station slots. Feed bubbles rearward over the shelf. Raise the shared lift, pitch the lane and turn the chassis to aim. Extend the lower shelf to place the panel. Two bubbles, panel, last bubble can yield 45 in auto. Drop the pitch axis only if fixed shots cover enough goals.",
+   "risk": "The line traces the bubble lane. The panel moves along +X from x3 to x15 at z18 on the lower shelf. Check station feed and knob clearance, 30 in start, 100 lb and independent shots inside the launch zone. Reject if two loading heights or the turn to the mailbox erase the mixed opening.",
+   "frame": [
+    30,
+    30,
+    5
+   ],
+   "parts": [
+    {
+     "name": "Right lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      23
+     ],
+     "start": [
+      0,
+      -14.1,
+      16.5
+     ],
+     "end": [
+      0,
+      -14.1,
+      16.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      8.9
+     ],
+     "start": [
+      0,
+      -13.18,
+      13.5
+     ],
+     "end": [
+      0,
+      -13.18,
+      21.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      1.5
+     ],
+     "start": [
+      0,
+      -12.78,
+      10
+     ],
+     "end": [
+      3,
+      -12.78,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left lift column",
+     "role": "structure",
+     "shape": "post",
+     "size": [
+      1.4,
+      1.4,
+      23
+     ],
+     "start": [
+      0,
+      14.1,
+      16.5
+     ],
+     "end": [
+      0,
+      14.1,
+      16.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left carriage and slide bearings",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      10,
+      0.45,
+      8.9
+     ],
+     "start": [
+      0,
+      13.18,
+      13.5
+     ],
+     "end": [
+      0,
+      13.18,
+      21.5
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left moving tray rail",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.35,
+      1.5
+     ],
+     "start": [
+      0,
+      12.78,
+      10
+     ],
+     "end": [
+      3,
+      12.78,
+      18
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Lift motor and synchronized shaft housing",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      2,
+      26.5,
+      1.75
+     ],
+     "start": [
+      0,
+      0,
+      6.25
+     ],
+     "end": [
+      0,
+      0,
+      6.25
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 low-friction support",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      27.5,
+      25.3,
+      0.32
+     ],
+     "start": [
+      0.25,
+      0,
+      9.59
+     ],
+     "end": [
+      3.25,
+      0,
+      17.59
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      -12.25,
+      10.075
+     ],
+     "end": [
+      3.25,
+      -12.25,
+      18.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left reversible rim belt 1",
+     "role": "intake",
+     "shape": "box",
+     "size": [
+      27,
+      0.7,
+      0.65
+     ],
+     "start": [
+      0.25,
+      12.25,
+      10.075
+     ],
+     "end": [
+      3.25,
+      12.25,
+      18.075
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Panel 1 rear locator and belt coupling",
+     "role": "score",
+     "shape": "box",
+     "size": [
+      0.85,
+      25.15,
+      0.87
+     ],
+     "start": [
+      -12.55,
+      0,
+      10.2
+     ],
+     "end": [
+      -9.55,
+      0,
+      18.2
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right lift bracket for bubble pivot",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      12,
+      0.45,
+      1.2
+     ],
+     "start": [
+      5.5,
+      -13.18,
+      18.75
+     ],
+     "end": [
+      5.5,
+      -13.18,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right split pivot outside bubble path",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      1.2,
+      8.4,
+      1.2
+     ],
+     "start": [
+      10,
+      -8.75,
+      18.75
+     ],
+     "end": [
+      10,
+      -8.75,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Right bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.33,
+      10.5
+     ],
+     "start": [
+      0.345,
+      -4.38,
+      20.107
+     ],
+     "end": [
+      1.732,
+      -4.38,
+      31.917
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Left lift bracket for bubble pivot",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      12,
+      0.45,
+      1.2
+     ],
+     "start": [
+      5.5,
+      13.18,
+      18.75
+     ],
+     "end": [
+      5.5,
+      13.18,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left split pivot outside bubble path",
+     "role": "structure",
+     "shape": "roller",
+     "size": [
+      1.2,
+      8.4,
+      1.2
+     ],
+     "start": [
+      10,
+      8.75,
+      18.75
+     ],
+     "end": [
+      10,
+      8.75,
+      26.75
+     ],
+     "a": 0,
+     "b": 0
+    },
+    {
+     "name": "Left bearing plate",
+     "role": "structure",
+     "shape": "box",
+     "size": [
+      24,
+      0.33,
+      10.5
+     ],
+     "start": [
+      0.345,
+      4.38,
+      20.107
+     ],
+     "end": [
+      1.732,
+      4.38,
+      31.917
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Station capture roller",
+     "role": "intake",
+     "shape": "roller",
+     "size": [
+      1.7,
+      8.55,
+      1.7
+     ],
+     "start": [
+      11.561,
+      0,
+      22.671
+     ],
+     "end": [
+      13.021,
+      0,
+      29.697
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Three-pocket bubble belt",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      19.5,
+      8,
+      0.55
+     ],
+     "start": [
+      2.047,
+      0,
+      16.051
+     ],
+     "end": [
+      1.637,
+      0,
+      27.519
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Upper bubble restraint",
+     "role": "transfer",
+     "shape": "box",
+     "size": [
+      14,
+      7.9,
+      0.25
+     ],
+     "start": [
+      2.587,
+      0,
+      23.488
+     ],
+     "end": [
+      5.155,
+      0,
+      34.093
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Lower launch roller",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.5,
+      8.55,
+      2.5
+     ],
+     "start": [
+      -9.943,
+      0,
+      16.958
+     ],
+     "end": [
+      -8.948,
+      0,
+      33.225
+     ],
+     "a": 8,
+     "b": 32
+    },
+    {
+     "name": "Upper launch roller",
+     "role": "score",
+     "shape": "roller",
+     "size": [
+      2.5,
+      8.55,
+      2.5
+     ],
+     "start": [
+      -8.677,
+      0,
+      25.97
+     ],
+     "end": [
+      -4.126,
+      0,
+      40.942
+     ],
+     "a": 8,
+     "b": 32
+    }
+   ],
+   "path": [
+    [
+     15.088,
+     0,
+     23.57
+    ],
+    [
+     11.696,
+     0,
+     25.69
+    ],
+    [
+     10,
+     0,
+     26.75
+    ],
+    [
+     7.456,
+     0,
+     28.34
+    ],
+    [
+     3.724,
+     0,
+     30.671
+    ],
+    [
+     0.671,
+     0,
+     32.579
+    ],
+    [
+     -2.551,
+     0,
+     34.593
+    ],
+    [
+     -4.417,
+     0,
+     35.759
+    ],
+    [
+     -6.537,
+     0,
+     37.083
+    ],
+    [
+     -9.505,
+     0,
+     38.938
+    ],
+    [
+     -13.745,
+     0,
+     41.588
+    ]
+   ]
+  }
+ ],
+ "options": [
+  {
+   "id": "HH-M6",
+   "family": "Mystic paired lanes",
+   "piece_path": "Front roller over bumper to independent two-by-three queues. Release one at a time through a common rear pair. Reverse the affected row only.",
+   "useful_advantage": "Six attempts per trip and permanent points",
+   "cost_and_limit": "Retarget across lanes, never full alone",
+   "rejection_condition": "Fewer than eight legal targets or over 18 s defended"
+  },
+  {
+   "id": "HH-M3",
+   "family": "Mystic direct",
+   "piece_path": "One floor pickup to a single centered three-bubble belt. No lane offset. Purge back through the inlet if blocked.",
+   "useful_advantage": "No lane switch",
+   "cost_and_limit": "Twice as many reloads",
+   "rejection_condition": "Three shots take over half the paired trip"
+  },
+  {
+   "id": "commander",
+   "family": "Commander indexed shelves",
+   "piece_path": "Station slots to three flat shelves, then feed the rim into horizontal slots under control. Reverse a refused tray.",
+   "useful_advantage": "Flip enemy full in one visit",
+   "cost_and_limit": "No banked points and vulnerable to resets",
+   "rejection_condition": "Less than five reachable slots or poor recirculation"
+  },
+  {
+   "id": "gadgeteer",
+   "family": "Gadgeteer layered",
+   "piece_path": "One flat panel below a row of three station bubbles. Fire two, turn and insert the panel, turn again to fire one.",
+   "useful_advantage": "Own a full in autonomous",
+   "cost_and_limit": "Two interfaces under 30 in",
+   "rejection_condition": "Cannot reach both targets within 15 s"
+  }
+ ],
+ "cases": [
+  {
+   "option_id": "HH-M6",
+   "case": "normal",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    233,
+    200
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 5,
+   "without": {
+    "score": [
+     122,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 10 owned hits. Other attempts uncredited. 46 direct + 60 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+  },
+  {
+   "option_id": "HH-M6",
+   "case": "weak",
+   "partners": [
+    "Mystic 8 owned hits",
+    "Commander two partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    159,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     54,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 8 owned hits. Other attempts uncredited. 40 direct + 60 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "HH-M6",
+   "case": "offline",
+   "partners": [
+    "Offline",
+    "Offline"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    99,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     0,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 36 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 60 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "HH-M6",
+   "case": "counter",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Commander resets",
+    "Commander contests",
+    "Mystic farms"
+   ],
+   "score": [
+    171,
+    185
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 2,
+   "without": {
+    "score": [
+     102,
+     185
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 18 s incl. return, queue and correction. 30 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 30 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 2."
+  },
+  {
+   "option_id": "HH-M3",
+   "case": "normal",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    207,
+    200
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 5,
+   "without": {
+    "score": [
+     122,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 11 × 9 s incl. return, queue and correction. 33 pieces need circulating returns. Eight neutral pairs then 8 owned hits. Other attempts uncredited. 40 direct + 40 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+  },
+  {
+   "option_id": "HH-M3",
+   "case": "weak",
+   "partners": [
+    "Mystic 8 owned hits",
+    "Commander two partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    123,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     54,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 11 × 9 s incl. return, queue and correction. 33 pieces need circulating returns. Eight neutral pairs then 6 owned hits. Other attempts uncredited. 34 direct + 30 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "HH-M3",
+   "case": "offline",
+   "partners": [
+    "Offline",
+    "Offline"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    63,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     0,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 11 × 9 s incl. return, queue and correction. 33 pieces need circulating returns. Eight neutral pairs then 4 owned hits. Other attempts uncredited. 28 direct + 30 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "HH-M3",
+   "case": "counter",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Commander resets",
+    "Commander contests",
+    "Mystic farms"
+   ],
+   "score": [
+    147,
+    185
+   ],
+   "awards": [
+    "exit"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     102,
+     185
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 15 s incl. return, queue and correction. 18 pieces need circulating returns. Six distinct pair-plus-one visits. Other attempts uncredited. 30 direct + 10 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "commander",
+   "case": "normal",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    227,
+    200
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 5,
+   "without": {
+    "score": [
+     122,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 100 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+  },
+  {
+   "option_id": "commander",
+   "case": "weak",
+   "partners": [
+    "Mystic 8 owned hits",
+    "Commander two partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    134,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     54,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 75 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "commander",
+   "case": "offline",
+   "partners": [
+    "Offline",
+    "Offline"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    80,
+    200
+   ],
+   "awards": [
+    "control"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     0,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 6 × 16.5 s incl. return, queue and correction. 18 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 75 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  },
+  {
+   "option_id": "commander",
+   "case": "counter",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Commander resets",
+    "Commander contests",
+    "Mystic farms"
+   ],
+   "score": [
+    132,
+    185
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 2,
+   "without": {
+    "score": [
+     102,
+     185
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 4 × 22.5 s incl. return, queue and correction. 12 pieces need circulating returns. Two panels per full, target five distinct fulls on six horizontal slots. Other attempts uncredited. 0 direct + 25 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 2."
+  },
+  {
+   "option_id": "gadgeteer",
+   "case": "normal",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    227,
+    200
+   ],
+   "awards": [
+    "exit",
+    "control"
+   ],
+   "rp": 5,
+   "without": {
+    "score": [
+     122,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 25 direct + 75 retained + 5 park. Partners net 122 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 5."
+  },
+  {
+   "option_id": "gadgeteer",
+   "case": "weak",
+   "partners": [
+    "Mystic 8 owned hits",
+    "Commander two partials"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    129,
+    200
+   ],
+   "awards": [],
+   "rp": 0,
+   "without": {
+    "score": [
+     54,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 20 direct + 50 retained + 5 park. Partners net 54 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 0."
+  },
+  {
+   "option_id": "gadgeteer",
+   "case": "offline",
+   "partners": [
+    "Offline",
+    "Offline"
+   ],
+   "rivals": [
+    "Mystic banks",
+    "Gadgeteer seeds",
+    "Commander upgrades"
+   ],
+   "score": [
+    75,
+    200
+   ],
+   "awards": [],
+   "rp": 0,
+   "without": {
+    "score": [
+     0,
+     200
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 5 × 19 s incl. return, queue and correction. 20 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 20 direct + 50 retained + 5 park. Partners net 0 after replies. Rivals 15 tower + 80 held + 105 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 0."
+  },
+  {
+   "option_id": "gadgeteer",
+   "case": "counter",
+   "partners": [
+    "Mystic 24 owned hits",
+    "Commander four partials"
+   ],
+   "rivals": [
+    "Commander resets",
+    "Commander contests",
+    "Mystic farms"
+   ],
+   "score": [
+    153,
+    185
+   ],
+   "awards": [
+    "exit"
+   ],
+   "rp": 1,
+   "without": {
+    "score": [
+     102,
+     185
+    ],
+    "awards": [],
+    "rp": 0
+   },
+   "basis": "Unmeasured case. Auto exit only, 100 s work, reserve 20 s including 5 s park. 4 × 22 s incl. return, queue and correction. 16 pieces need circulating returns. Two neutral bubbles then panel then friendly bubble on clean visits. Four 9-point panel-first visits under counter. Other attempts uncredited. 36 direct + 10 retained + 5 park. Partners net 102 after replies. Rivals 15 tower + 80 held + 90 direct. No tower RP. Without BEAN partners retain their points but cannot earn exit. Marginal RP 1."
+  }
+ ],
+ "choices": [
+  {
+   "task_id": "exit",
+   "robot_id": "2022-254",
+   "mechanism": "Low swerve and central battery",
+   "version": "SIDEWAYS, 2022 technical binder",
+   "transferred_feature": "Clear the tower on a dedicated line. Reuse sideways translation to align the active exit.",
+   "adaptation": "Two second exit with pickup stowed. Abort the shot if the route is blocked.",
+   "rival_and_tradeoff": "971 2022 six-wheel drive reduces commissioning but loses lateral movement.",
+   "source_id": "tech-f93f8ab32955ff8090-81:construction"
+  },
+  {
+   "task_id": "acquire",
+   "robot_id": "2022-254",
+   "mechanism": "Over-bumper powered pickup",
+   "version": "SIDEWAYS, 2022 technical binder",
+   "transferred_feature": "Large entry roller followed by smaller contacts and yielding side plates.",
+   "adaptation": "G15–16. One electric folding pickup for floor and chute runout. Meter six in three seconds. Stop early if the seventh approaches.",
+   "rival_and_tradeoff": "2046 Chezy single tube and sacrificial joint reduce parts. Multiple contacts keep drive around the bumper corner.",
+   "source_id": "tech-f93f8ab32955ff8090-77:construction"
+  },
+  {
+   "task_id": "meter",
+   "robot_id": "2026-5687",
+   "mechanism": "Spaced powered floor belts",
+   "version": "Glenn, belt floor after URI before UVM",
+   "transferred_feature": "Replace a rolling floor that let pieces spin in place with belts that encourage parallel queues.",
+   "adaptation": "Class limit six. Two reversible three-slot rows stop independently at the launcher. Verify gate and count after reversing.",
+   "rival_and_tradeoff": "1678 2022 slot-tracked single ejector eases color rejection but creates one shared stoppage.",
+   "source_id": "study6-2026-5687:construction"
+  },
+  {
+   "task_id": "score",
+   "robot_id": "2022-254",
+   "mechanism": "Powered opposing launch surfaces",
+   "version": "SIDEWAYS, 2022 technical binder",
+   "transferred_feature": "Control spin using both driven surfaces and wait for measured recovery.",
+   "adaptation": "G21 and p4. Lock fixed pitch, turn chassis from the active lane offset and require the complete robot in the launch polygon.",
+   "rival_and_tradeoff": "2046 fixed launcher saves mass and accepts fewer poses. Reject fixed pitch if eight useful legal districts disappear under defense.",
+   "source_id": "tech-f93f8ab32955ff8090-79:construction"
+  },
+  {
+   "task_id": "deny",
+   "robot_id": "2022-254",
+   "mechanism": "Powered opposing launch surfaces",
+   "version": "SIDEWAYS, 2022 technical binder",
+   "transferred_feature": "Control spin using both driven surfaces and wait for measured recovery.",
+   "adaptation": "Confirm enemy full LEDs. One hit strips 15 current points. Recheck before spending another.",
+   "rival_and_tradeoff": "2046 fixed launcher saves mass and accepts fewer poses. Reject fixed pitch if eight useful legal districts disappear under defense.",
+   "source_id": "tech-f93f8ab32955ff8090-79:construction"
+  },
+  {
+   "task_id": "park",
+   "robot_id": "2022-254",
+   "mechanism": "Low swerve and central battery",
+   "version": "SIDEWAYS, 2022 technical binder",
+   "transferred_feature": "Clear the tower on a dedicated line. Reuse sideways translation to align the active exit.",
+   "adaptation": "Stay stowed. Reserve a clear five-second tower approach for five points if the last scoring action is weaker.",
+   "rival_and_tradeoff": "971 2022 six-wheel drive reduces commissioning but loses lateral movement.",
+   "source_id": "tech-f93f8ab32955ff8090-81:construction"
+  }
+ ],
+ "drives": [
+  {
+   "body": "RRrun",
+   "kind": "linear",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    5.36,
+    6.12,
+    6.75,
+    7.13
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. RRrun representative of four independent modules. 40 kg at 3 m/s² shared by four wheels = 30 N each times 0.0508 m. Wheel circumference is equivalent to a 101.6 mm spool over 3 m in 2 seconds. Per corner linear proxy. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 3000,
+   "spool_mm": 101.6,
+   "time_s": 2,
+   "angle_deg": 0,
+   "load_kg": 10
+  },
+  {
+   "body": "RRrun",
+   "kind": "linear",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    5.36,
+    6.12,
+    6.75,
+    7.13
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. RRrun representative of four independent modules. 40 kg at 3 m/s² shared by four wheels = 30 N each times 0.0508 m. Wheel circumference is equivalent to a 101.6 mm spool over 3 m in 2 seconds. Per corner linear proxy. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 3000,
+   "spool_mm": 101.6,
+   "time_s": 2,
+   "angle_deg": 0,
+   "load_kg": 15
+  },
+  {
+   "body": "RRturn",
+   "kind": "arm",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    8,
+    12.8,
+    15,
+    18
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "length_mm": 40,
+   "load_kg": 0.7,
+   "min_deg": 0,
+   "max_deg": 90,
+   "time_s": 0.18
+  },
+  {
+   "body": "RRturn",
+   "kind": "arm",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    8,
+    12.8,
+    15,
+    18
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Four matching azimuth units. Approximate 0.7 kg at 0.04 m through pi/2 in 0.18 s gives I × 4θ/t² = 0.217 N m. Vertical-axis steering has no gravity, so the arm adds conservative gravity but omits scrub. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "length_mm": 40,
+   "load_kg": 1.25,
+   "min_deg": 0,
+   "max_deg": 90,
+   "time_s": 0.18
+  },
+  {
+   "body": "i159",
+   "kind": "arm",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    32,
+    40,
+    48,
+    56,
+    64,
+    80
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Fold cartridge and linked apron: upper point approximation 3.2 kg at 0.27 m, 2.227 rad in 0.68 s. 3.2 × (9.81 × .27 + .27² × 4 × 2.227/.68²). Verify deploy stop impact and backdrive. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "length_mm": 270,
+   "load_kg": 3.2,
+   "min_deg": -41.7,
+   "max_deg": 85.9,
+   "time_s": 0.68
+  },
+  {
+   "body": "i159",
+   "kind": "arm",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    32,
+    40,
+    48,
+    56,
+    64,
+    80
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Fold cartridge and linked apron: upper point approximation 3.2 kg at 0.27 m, 2.227 rad in 0.68 s. 3.2 × (9.81 × .27 + .27² × 4 × 2.227/.68²). Verify deploy stop impact and backdrive. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "length_mm": 270,
+   "load_kg": 3.8,
+   "min_deg": -41.7,
+   "max_deg": 85.9,
+   "time_s": 0.68
+  },
+  {
+   "body": "i233",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. i120 through six rollers at 30 N combined drag times 0.02921 m. 3 m/s surface versus 1.8 m/s chassis. Arm lift must yield before peak pinch. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 760,
+   "drive_m_s": 1.8,
+   "target_m_s": 3,
+   "drag_N": 30
+  },
+  {
+   "body": "i233",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. i120 through six rollers at 30 N combined drag times 0.02921 m. 3 m/s surface versus 1.8 m/s chassis. Arm lift must yield before peak pinch. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 760,
+   "drive_m_s": 1.8,
+   "target_m_s": 3,
+   "drag_N": 48
+  },
+  {
+   "body": "t303",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Lbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 394,
+   "drive_m_s": 0.55,
+   "target_m_s": 0.85,
+   "drag_N": 12
+  },
+  {
+   "body": "t303",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Lbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 394,
+   "drive_m_s": 0.55,
+   "target_m_s": 0.85,
+   "drag_N": 24
+  },
+  {
+   "body": "Lkick",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Lfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 188,
+   "drive_m_s": 0.55,
+   "target_m_s": 1.4,
+   "drag_N": 20
+  },
+  {
+   "body": "Lkick",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Lfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 188,
+   "drive_m_s": 0.55,
+   "target_m_s": 1.4,
+   "drag_N": 35
+  },
+  {
+   "body": "t258",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Rbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 394,
+   "drive_m_s": 0.55,
+   "target_m_s": 0.85,
+   "drag_N": 12
+  },
+  {
+   "body": "t258",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Rbelt at 12 N design drag times 0.02045 m. Three 0.142 kg balls on 25 degrees need 1.77 N just to hold. Allow for drag and accelerate at transfer. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 394,
+   "drive_m_s": 0.55,
+   "target_m_s": 0.85,
+   "drag_N": 24
+  },
+  {
+   "body": "Rkick",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "basis": "Nominal. 60 A concurrent, buffered supply. Rfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 188,
+   "drive_m_s": 0.55,
+   "target_m_s": 1.4,
+   "drag_N": 20
+  },
+  {
+   "body": "Rkick",
+   "kind": "intake",
+   "motor": "Kraken X44",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    3,
+    4,
+    6,
+    8
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "basis": "Adverse. 110 A concurrent, worn contact and weaker pack. Rfeed kicker at 20 N × 0.0287 m. Advance 188 mm in under 0.5 s with a 1.4 m/s surface and gated dwell. Layout estimate; measure current, rpm and slip before selecting hardware.",
+   "travel_mm": 188,
+   "drive_m_s": 0.55,
+   "target_m_s": 1.4,
+   "drag_N": 35
+  },
+  {
+   "body": "Upperdrum",
+   "kind": "intake",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    1,
+    1.25,
+    1.5
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "travel_mm": 187.96,
+   "drive_m_s": 1.4,
+   "target_m_s": 8.817508100830471,
+   "drag_N": 8,
+   "basis": "Nominal roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+   "body": "Upperdrum",
+   "kind": "intake",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    1,
+    1.25,
+    1.5
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "travel_mm": 187.96,
+   "drive_m_s": 1.4,
+   "target_m_s": 8.817508100830471,
+   "drag_N": 10,
+   "basis": "Adverse roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+   "body": "Lowerdrum",
+   "kind": "intake",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    1,
+    1.25,
+    1.5
+   ],
+   "voltage": 12.6,
+   "resistance_ohm": 0.015,
+   "other_A": 60,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.83,
+   "travel_mm": 187.96,
+   "drive_m_s": 1.4,
+   "target_m_s": 8.817508100830471,
+   "drag_N": 8,
+   "basis": "Nominal roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  },
+  {
+   "body": "Lowerdrum",
+   "kind": "intake",
+   "motor": "Kraken X60",
+   "counts": [
+    1
+   ],
+   "reductions": [
+    1,
+    1.25,
+    1.5
+   ],
+   "voltage": 12,
+   "resistance_ohm": 0.021,
+   "other_A": 110,
+   "min_bus_V": 8,
+   "stator_A": 60,
+   "supply_A": 35,
+   "efficiency": 0.73,
+   "travel_mm": 187.96,
+   "drive_m_s": 1.4,
+   "target_m_s": 8.817508100830471,
+   "drag_N": 10,
+   "basis": "Adverse roller torque check ONLY. Use the powered roller solver on the CAD core at 2600 rpm. Core speed 8.818 m/s corresponds to 10.37 m/s at tires. 8 to 10 N at core requires 0.259 to 0.324 Nm, above the modeled recovery load. The other motor is included in concurrent load. No stationary hood exists. See independent paired impulse, 8.53 m/s exit, 15% drop and 2/s cadence check. Test slip and inertia."
+  }
+ ],
+ "rollers": [
+  {
+   "feed": 1.4,
+   "loss": 1.25,
+   "v": 9.240933732461212,
+   "drop": 10.91821427584252,
+   "J": 14.23272928752979,
+   "passes": true,
+   "WattsPerDrum": 46.46545857505958,
+   "torquePerDrum": 0.2007748619525546
+  },
+  {
+   "feed": 1.4,
+   "loss": 1.6,
+   "v": 8.898007032222527,
+   "drop": 14.223997404926669,
+   "J": 18.217893488038133,
+   "passes": true,
+   "WattsPerDrum": 54.435786976076265,
+   "torquePerDrum": 0.23521424194588114
+  },
+  {
+   "feed": 1.2,
+   "loss": 1.25,
+   "v": 9.21534319590387,
+   "drop": 11.164904790044506,
+   "J": 14.53532062224532,
+   "passes": true,
+   "WattsPerDrum": 47.070641244490645,
+   "torquePerDrum": 0.20338982520993476
+  },
+  {
+   "feed": 1.2,
+   "loss": 1.6,
+   "v": 8.863970748360375,
+   "drop": 14.55210417786068,
+   "J": 18.60521039647401,
+   "passes": true,
+   "WattsPerDrum": 55.21042079294802,
+   "torquePerDrum": 0.2385613949153277
+  },
+  {
+   "feed": 0,
+   "loss": 1.25,
+   "v": 9.061435632440382,
+   "drop": 12.64856012041663,
+   "J": 16.337477594580385,
+   "passes": true,
+   "WattsPerDrum": 50.67495518916077,
+   "torquePerDrum": 0.21896388079588858
+  },
+  {
+   "feed": 0,
+   "loss": 1.6,
+   "v": 8.658488394117997,
+   "drop": 16.532935940176507,
+   "J": 20.911971321062893,
+   "passes": false,
+   "WattsPerDrum": 59.823942642125786,
+   "torquePerDrum": 0.25849618606534863
+  }
+ ]
+}

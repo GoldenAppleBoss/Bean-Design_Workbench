@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {createHash} from 'node:crypto'
+import {Script,runInNewContext} from 'node:vm'
+import * as T from 'three'
+import {STLExporter} from 'three/addons/exporters/STLExporter.js'
+import {stlSolids} from './solids.mjs'
+import {importModel} from './cad-manager.mjs'
+import {assemble,signals,preview,cycle} from './articulate.mjs'
+import {allowed,populate} from './registry.mjs'
+import {families} from './garage.mjs'
+import {games,lineup,Match,library} from './engine.mjs'
+const read=path=>fs.readFileSync(new URL(path,import.meta.url))
+const ctx={SECURE:JSON.parse(read('../secure.json')),LOW:JSON.parse(read('../lowline.json')),CLIMB:JSON.parse(read('../climb.json')),RELAY_DATA:JSON.parse(read('../relay-assets.json'))}
+runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
+const fixtures={board:()=>({list:[]}),preset:()=>({})}
+const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
+assert.equal(data.lowline.all.length,7)
+assert.equal(data.biobean.all.length,7)
+const versions=Object.values(data).flatMap(f=>f.all)
+assert.equal(versions.flatMap(v=>v.clips||[]).length,29)
+assert.equal(versions.filter(v=>v.project).length,11)
+for(const v of versions.filter(v=>v.history)){
+ const html=gunzipSync(read('../../dist/assets/robots/'+v.id+'.gz'))
+ assert.equal(createHash('sha256').update(html).digest('hex'),v.sha256)
+ const text=html.toString()
+ assert.equal(JSON.parse(text.split('const DATA=')[1].split(';</script>')[0]).master.parts.length,v.count)
+ for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
+ for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
+}
+console.log('All 11 project CAD entries, 29 current animations and six prior BioBean viewers checked.')
+const group=new T.Group()
+for(const x of [0,40,80]){
+ const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)
+}
+group.updateMatrixWorld(true)
+for(const binary of [false,true]){
+ const source=new STLExporter().parse(group,{binary})
+ const file=new File([source],'three.stl')
+ const model=await importModel([file],()=>{},async f=>stlSolids(await f.arrayBuffer()))
+ assert.equal(model.parts.length,3)
+ model.parts[1].joint=1;model.parts[2].joint=2
+ model.joints=[{type:'slide',channel:'elevator',parent:0,axis:'Z',amount:900,pivot:[0,0,0]},{type:'hinge',channel:'intake',parent:1,axis:'Y',amount:90,pivot:[0,0,0]}]
+ const edit=assemble(model,true),play=assemble(model)
+ const c=n=>new T.Box3().setFromObject(n,true).getCenter(new T.Vector3())
+ const p=c(play.parts[2])
+ play.tick({elevator:1.7,deploy:1});play.updateMatrixWorld(true)
+ edit.pose(preview(1));edit.updateMatrixWorld(true)
+ assert(c(play.parts[2]).distanceTo(c(edit.parts[2]))<.000001)
+ assert(Math.abs(c(play.parts[2]).z-(.9-p.x))<.00001)
+ assert.equal(edit.pick({object:edit.parts[1],faceIndex:0}),1)
+ edit.highlight(new Set([1]),1)
+ assert.equal(signals({type:'seed',mouth:.53,deploy:.12}).intake,.53)
+ assert.equal(signals({type:'seed',mouth:.53,deploy:.12}).shooter,.12)
+ assert.equal(signals({rotor:20}).wheel,20)
+}
+console.log('ASCII + binary STL shells, independent selection and nested elevator / intake pivots checked.')
+for(const game of Object.keys(games)){
+ const profiles=Object.values(library).filter(m=>m.game===game&&!m.upload)
+ const versions=profiles.map((m,i)=>({id:'user-'+i+'-'+Object.keys(games).indexOf(game),base:m.id,label:m.name}))
+ populate(library,{families:{test:{versions,name:'Imported',game}},hidden:profiles.map(m=>m.id)})
+ assert(allowed(lineup(game),game,library).every(s=>library[s.id].upload))
+ for(let start=0;start<versions.length;start+=6){
+  const slots=lineup(game).map((s,i)=>({...s,id:versions[(start+i)%versions.length].id}))
+  const m=new Match(game,slots)
+  for(let k=0;k<30;k++)m.step()
+  m.bots.forEach((b,i)=>{
+   assert.equal(b.m.id,library[slots[i].id].mechanism)
+   assert.equal(b.m.skinId,slots[i].id)
+   assert(Object.values(signals(b)).every(Number.isFinite))
+  })
+  m.dispose()
+ }
+}
+console.log('Built-in profiles drive imports in every game, with hidden models replaced.')
+
+const used=new Set(['intake','elevator','shooter','climb'])
+for(let i=0;i<=100;i++){
+ const {state}=cycle(i/100,used)
+ assert(!(state.intake*state.shooter||state.intake*state.climb||state.elevator*state.climb))
+}
+assert.equal(cycle(.166,used).state.intake,1)
+assert.equal(cycle(.5,used).state.shooter,1)
+assert.equal(cycle(.83,used).state.climb,1)

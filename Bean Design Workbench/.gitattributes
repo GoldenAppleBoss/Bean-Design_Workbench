@@ -1,0 +1,15 @@
+dist/assets/relay/** -text
+dist/assets/*.js text eol=lf
+dist/assets/*.txt text eol=lf
+dist/assets/lowline/** -text
+
+dist/assets/climb/** -text
+dist/assets/secure/** -text
+dist/play/*.step binary
+dist/assets/robots/*.pdf binary
+# Clip byte counts and versioned browser bundles must match across checkouts.
+dist/assets/robots/*.html text eol=lf
+dist/*.js text eol=lf
+dist/*.md text eol=lf
+dist/*.css text eol=lf
+src/*.md text eol=lf

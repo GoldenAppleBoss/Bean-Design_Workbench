@@ -1,0 +1,27 @@
+Bus,Provisional port,Device,Duty,Part,Modeled supply,Stator cap A
+PDH,0,S0613,Hoist,WCP-0940-1.47075,Battery,36
+PDH,1,S1080,Arm,WCP-0940-1.3,Battery,70
+PDH,2,S1294,Low winch,WCP-0940-0.87,Battery,70
+PDH,3,S1403,High winch,WCP-0940-0.87,Battery,70
+PDH,4,S1905,Intake,WCP-0941-1.03,Battery,18
+PDH,5,R0015,Indexer,WCP-0941-1.26075,Battery,30
+PDH,6,H0688,Wheel0,WCP-0940-1.47075,Battery,70
+PDH,7,H0692,Steer0,WCP-0941-1.47075,Battery,50
+PDH,8,H0696,Wheel1,WCP-0940-1.47075,Battery,70
+PDH,9,H0700,Steer1,WCP-0941-1.47075,Battery,50
+PDH,10,H0704,Wheel2,WCP-0940-1.47075,Battery,70
+PDH,11,H0708,Steer2,WCP-0941-1.47075,Battery,50
+PDH,12,H0712,Wheel3,WCP-0940-1.47075,Battery,70
+PDH,13,H0716,Steer3,WCP-0941-1.47075,Battery,50
+PDH,14,H0720,Low pivot,WCP-0941-1.09,Battery,13
+PDH,15,H0727,High pivot,WCP-0941-1.09,Battery,13
+Hub A,0,H0758,Gripper rollers,REV-41-3336,6V,2.9
+Hub A,1,H0764,Right aperture,REV-41-3334-B,6V,2.1
+Hub B,0,H0773,Gripper rollers,REV-41-3336-B,6V,2.9
+Hub B,1,H0779,Left aperture,REV-41-3334-B,6V,2.1
+PDH,16,H0788,Deploy,WCP-0940-1.27,Battery,23
+PDH,17,H0796,Tray,WCP-0941-1.27,Battery,15
+PDH,18,H0804,Elbow,WCP-0941-1.27,Battery,16
+PDH,19,H0830,Wrist feed,WCP-0941-1.23,Battery,50
+Hub A,2,H0839,Right lift,REV-41-3336,6V,2.9
+Hub B,2,H0851,Left lift,REV-41-3336-B,6V,2.9

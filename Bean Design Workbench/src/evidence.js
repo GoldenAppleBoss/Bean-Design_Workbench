@@ -1,0 +1,516 @@
+// Source routes for an approved design task. All first-pass exports bypass this module.
+const Evidence=(()=>{
+ const lines=BEAN_GUIDE.split(/\r?\n/),robots=new Map(DB.robots.map(r=>[r.id,r]));
+ const words=s=>String(s||'').toLowerCase().match(/[a-z0-9]+/g)||[];
+ const normalize=w=>w.length>4?w.replace(/ies$/,'y').replace(/s$/,''):w;
+ const stop=new Set(words('the and with into from for all can will must should could under after without using this while each per game piece pieces robot score scoring field second time points need make during their which through action high fast low reliable own fast than match first work effective'));
+ const terms=s=>[...new Set(words(s).filter(w=>w.length>2&&!stop.has(w)&&!/^\d+$/.test(w)).map(normalize))];
+ const sections=lines.flatMap((l,i)=>l.startsWith('## ')?[{title:l.slice(3),line:i+1}]:[]);
+ const rules=lines.flatMap((l,i)=>i>=39&&i<393&&/^(?:- |\d+\. |Watch out:)/.test(l)?[{id:'BP-'+(i+1),text:l.replace(/^(- |\d+\. )/,'').replaceAll('**',''),section:sections.filter(s=>s.line<=i+1).at(-1).title}]:[]);
+ const ruleMap=new Map(rules.map(r=>[r.id,r]));
+ const families=[
+  ['Pickup',/\b(dribbler|station forks|intak|pick.?up|acquir|acquis|collect|scoop|ground|floor pickup|capture|retrieve)/,[120,122,124,129,130],'Can the leading edge capture an off-axis piece at driving speed and survive a hit?'],
+  ['Transfer',/\b(queue|floor and entry|roller floor|transfer|feed|index|primer|serializ|hopper|throughput|bps|handoff|hand.off|store|storage|jam|meter|funnel|fuel|burst|buffer)/,[311,306,303,310,307],'What starves first under asymmetric loading? Compare the full cycle and last few pieces.'],
+  ['Launch',/\b(launch|shoo|flywheel|drum|hood|turret|shot|aim|hub|projectile|firing|shuttl|volley)/,[284,286,279,280,290],'What accuracy is sufficient? Compare useful hits per scoring window including travel, spin recovery and interruptions.'],
+  ['Placement',/\b(place|placin|wrist|grip|grasp|hand\b|effector|orient|coral|cone|cube|algae|deposit|manipulat|retain)/,[253,254,255,264,310],'Can the acquiring tool retain the piece through release? Price every handoff against capture width and reach.'],
+  ['Reach',/\b(lift|elevat|reach|height|raise|extend|vertical|high node|reef|level [234]|l[234]\b)/,[151,152,153,155,60],'Plot pickup, transit and full reach. Where does loaded CG or cable travel set the limit?'],
+  ['Pivot',/\b(arm|pivot|swing|rotat|fold|stow)/,[60,61,76,215],'Check loaded torque, stops and the full swept volume. Can a fixed axis eliminate this motion?'],
+  ['Linkage',/\b(four.bar|4.bar|linkage|parallelogram)/,[215,217,219],'Which required pose warrants the linkage? Check singularities and side loads.'],
+  ['Slide',/\b(linear|slide|sliding|rack|pinion|telescope|expand|retract)/,[76,77,78],'Check overlap, skew and the load path between moving stages.'],
+  ['Endgame',/\b(hab3|climb|hang|ascen|traversal|bar\b|cage|winch|end.?game|park|trap\b)/,[338,339,341,76],'How often does the endgame change an RP or elimination outcome? Test failed engagement and recovery.'],
+  ['Mobility',/\b(driv|swerve|chassis|trench|defen|maneuver|cross|bumper|route|clearance|transit|speed bump)/,[42,60,75],'What route is lost under load? Measure round-trip time and clearance with the packed robot.'],
+  ['Controls',/\b(camera|sensing|dashboard|vision|sensor|control|odometr|auto\b(?![- ]align)|autonom|localiz|pose|tracking|battery|current|power|wiring)/,[356,357,359,361,352],'What does the driver do after a bad observation, brownout or missed detection?'],
+  ['Fabrication',/\b(cycloidal|fabricat|manufactur|material|fastener|rivets?|gusset|polycarbonate)/,[373,375,376,380],'Can the team fabricate, replace and align the loaded joint with available tools?']
+ ];
+ const records=DB.technicalNotes.map(x=>({id:x.id+':construction',robot:x.robot_id,title:x.title,version:x.version_label||'Unspecified',kind:x.evidence_type,feature:x.construction,reason:x.team_stated_reason,analysis:x.engineering_analysis,limit:x.limitations,test:x.recommended_validation,source:x.source_url,pages:x.pdf_pages,images:x.image_ids||[],tag:x.subsystem})).concat(DB.dossierReviews.flatMap(r=>r.subsystems.map((x,i)=>({id:'review:'+r.robot_id+':mechanism:'+(i+1),robot:r.robot_id,title:x.name,operation:x.operation,version:'Check event and version in dossier',kind:'reviewed_subsystem',feature:x.construction,reason:x.team_rationale,interfaces:x.interfaces,analysis:x.engineering_analysis,limit:x.unknowns,test:x.service_and_failure_modes,source:x.source_urls?.[0],images:[]}))));
+ const byId=new Map(records.map(r=>[r.id,r]));
+ const classify=r=>{
+  const head=(r.title+' '+(r.tag||'')).toLowerCase();
+  const names=s=>families.filter(([,re])=>re.test(s)).map(([n])=>n);
+  const matches=names(head);
+  return matches.length?matches:names(String(r.feature).toLowerCase()).slice(0,3)
+ };
+ let retrieval;
+ const engine=()=>retrieval??=createPrecedentSearch(records,terms);
+ const cases=[
+  [/\b(otto|1746|low[- ]?profile|compact|packaging|low deck|intake|shoo\w*|launch\w*|speech bubbles?|floor pickup|over[- ]bumper)\b/,'low-versus-raised',/low front intake/],
+  [/\b(cone|cube|wrist|hand.?off|grip|single piece|shared tool|end effector|place.*piece)/,'possession-handoff',/inclined lift|fixed.spacing|handoff|ground cube/],
+  [/\b(orient|front.and.back|flip|rotate|turn around|reorient)/,'orientation-in-the-layout',/wrist|rotat|orient/],
+  [/\b(fuel|bps|volley|batch|balls? per|throughput|hopper|drum|rapid fire)/,'fuel-throughput-at-field-scale',/preserve width|rotating capture|hopper and belt|four.wide|feeder and drum/],
+  [/\b(climb|end.?game|hang|cage)/,'secondary-task-envelope',/climb|hang/]
+ ];
+ function rank(a,context='',options={}){
+  const text=(a.outcome+' '+(a.target||'')).toLowerCase(),model=engine();
+  const q=model.interpret(text);
+  const routes=Matrix.route(q.positive).filter(r=>!(q.focus.includes('place')&&['cargo','light','irregular'].includes(r.id)&&!q.focus.includes('launch')));
+  const expansion=[...new Set([...language.filter(([re])=>re.test(q.positive)).map(([,s])=>s),...q.expand])];
+  const query=q.positive+' '+expansion.join(' ');
+  const groups=families.filter(([,re])=>re.test(query)),Q=terms(query);
+  const matches=cases.filter(([re])=>re.test(q.positive)).map(([,id,re])=>({item:DB.designComparisons.find(c=>c.id===id),re})).filter(x=>x.item);
+  const rows=model.search(q,context,options);
+  const picks=[],seen=new Set(),max=options.limit||6;
+  function add(r,why,row){
+   if(!r||seen.has(r.robot)||picks.length>=max)return;
+   seen.add(r.robot);picks.push({id:r.id,robot:r.robot,title:r.title,why,signals:row?.signals||[],unconfirmed:row?.unconfirmed||[]})
+  }
+  // Curated comparisons are controls for simple known problems only. Constraints,
+  // a selected example or a season filter always take priority over those controls.
+  const open=!options.year&&!options.like&&!q.excluded.length&&!/\bteam \d/.test(text);
+  const simple=open&&routes.length===1&&!q.focus.some(id=>['jam','single','precision','service','peg'].includes(id))
+   &&!(q.focus.includes('place')&&!['cube','cone','panel'].includes(routes[0].id));
+  if(simple){
+   const rule=routes[0];
+   rule.records.slice(0,2).forEach((id,i)=>add(byId.get(id),rule.when+' · '+(i?'matrix contrast':'matrix lead')))
+  }
+  const take=n=>{for(const row of rows){if(picks.length>=n)break;add(row.r,row.why,row)}};
+  const mixed=routes.some(x=>x.id==='cone')&&routes.some(x=>x.id==='cube');
+  if(!open||!mixed)take(3);
+  if(open)for(const {item,re} of matches){
+   if(item.id==='possession-handoff'&&mixed||
+      item.id==='fuel-throughput-at-field-scale'&&routes.some(x=>x.id==='bulk')){
+    for(const id of item.robots){
+     const best=records.find(x=>x.robot===id&&re.test(x.title.toLowerCase()))||rows.find(x=>x.r.robot===id)?.r;
+     add(best,'Architecture contrast · '+item.title)
+    }
+   }
+  }
+  take(max);
+  const weight=model.rarity;
+  const preferred=groups.flatMap(g=>g[2]);
+  const guide=rules.map(r=>({id:r.id,n:+r.id.slice(3),hits:terms(r.text).filter(t=>Q.includes(t))})).map(x=>({...x,score:x.hits.reduce((s,t)=>s+weight(t),0)+(preferred.includes(x.n)?8:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const ids=[...new Set([...guide.slice(0,3).map(x=>x.id),...groups.map(g=>'BP-'+g[2][0]),'BP-48'])].filter(k=>ruleMap.has(k)).slice(0,6);
+  const transfer=q.focus.includes('place')&&q.focus.includes('irregular')
+   ?'Compare how the tool constrains rotation, supports the piece in transit and clears the target on release. Confirm the actual contact surfaces, allowed poses and target clearance. Cone and coral examples are partial analogies.'
+   :q.focus.includes('single')?'Check continuous ownership from first contact to release. Verify the full path before removing a handoff.':'';
+  return {task:a.id,decision_rules:routes.map(r=>r.id),interpretation:q.labels,exclude:q.avoid,transfer,
+   dependencies:a.dependencies,expansion,priority:a.priority,outcome:a.outcome,target:a.target,rule:a.rule_reference,page:a.manual_page,
+   functions:groups.map(g=>g[0]),tests:[...routes.map(r=>r.test),...groups.map(g=>g[3])],guidance:ids,cases:matches.map(x=>x.item.id),picks}
+ }
+ function approved(j){
+  const p=j.decisions?.priorities;
+  if(!p)return [];
+  return [...(j.results?.[0]?.game_actions||[]),...(p.additions||[])].map(a=>({...a,priority:p.values[a.id]})).filter(a=>['must','should','could'].includes(a.priority)).sort((a,b)=>['must','should','could'].indexOf(a.priority)-['must','should','could'].indexOf(b.priority))
+ }
+ const language=[
+  [/\b(speech bubbles?|foam (?:sphere|ball)s?)\b/,'cargo ball'],
+  [/\b(story panels?|spoked disc|flat disk|mailbox)\b/,'disc hatch panel retain place'],
+  [/\b(meter|queue|singulate|unload|sequence|stage pieces|buffer)\b/,'feed index'],
+  [/\b(human.player|loading station|reload|resupply|chute)\b/,'station intake acquire'],
+  [/\b(banked|city block|volley|fire bubbles?)\b/,'launch shooter'],
+  [/\b(center|centre|passive alignment|align to)\b/,'centering guide'],
+  [/\b(hang|suspend|latch|climb pad)\b/,'climb'],
+  [/\b(sprint|shuttle run|cycle time|round trip|transit)\b/,'drive route']
+ ];
+ const cache=new WeakMap();
+ function map(j){
+  const actions=approved(j),b=j.results?.[0]?.bottleneck_model||{};
+  const context=[b.dominant_objective,b.limiting_steps,b.supply_and_route].join(' ');
+  const key=JSON.stringify([actions,context]);
+  if(cache.get(j)?.key!==key)cache.set(j,{key,rows:actions.map(a=>rank(a,context))});
+  return cache.get(j).rows
+ }
+ // API
+ const txt=s=>new TextEncoder().encode(s),unique=a=>[...new Set(a)];
+ function summary(id){
+  const r=byId.get(id);if(!r)return null;
+  const attached=r.images.filter(im=>DB.hostImages[im]);
+  return {...r,images:attached,packet:'agent/robot_packets/'+r.robot+'.json',context:'docs/game_'+r.robot.slice(0,4)+'.md'}
+ }
+ function packet(files,t,routes,k,selected=[],pins=[]){
+  const put=(name,obj)=>{files[name]=txt(typeof obj==='string'?obj:JSON.stringify(obj,null,2))};
+  const nearby=[];
+  for(const id of [...pins,...routes.flatMap(a=>a.picks.map(p=>p.id))]){
+   const revision=DB.mechanismRevisions.find(x=>x.id+':construction'===id);
+   if(revision)for(const neighbor of DB.mechanismRevisions){
+    if(neighbor.robot_id===revision.robot_id&&neighbor.family===revision.family&&Math.abs(neighbor.ordinal-revision.ordinal)===1)nearby.push(neighbor.id+':construction')
+   }
+  }
+  const matched=unique(routes.flatMap(a=>a.decision_rules||[])).flatMap(id=>Matrix.rules.find(r=>r.id===id).records);
+  const chosen=unique([...pins,...nearby,...matched,...routes.flatMap(a=>a.picks.map(p=>p.id))]).map(summary).filter(Boolean);
+  const compared=DB.designComparisons.filter(x=>routes.some(a=>a.cases.includes(x.id))).flatMap(x=>x.robots);
+  const ids=unique([...selected,...compared,...chosen.map(r=>r.robot)]).filter(r=>robots.has(r));
+  const includeAll=k===1;
+  const sourceRobots=includeAll?[...robots.keys()]:ids;
+  const copy=n=>{if(t[n])files[n]=t[n]};
+  const figureIds=[];
+  for(const id of sourceRobots){
+   const path='agent/robot_packets/'+id+'.json';
+   if(!t[path])throw Error('Missing source packet '+id);
+   copy(path);copy('docs/game_'+id.slice(0,4)+'.md')
+  }
+  for(const id of ids){
+   const ims=robots.get(id).images.map(im=>im.id);
+   const preferred=chosen.filter(c=>c.robot===id).flatMap(c=>c.images);
+   const ordered=unique([...preferred,...ims]).filter(im=>DB.hostImages[im]);
+   figureIds.push(...(selected.includes(id)?ordered:ordered.slice(0,Math.max(2,preferred.length))))
+  }
+  for(const name of ['AGENT_GUIDE','TECHNICAL_EVIDENCE_GUIDE','1833_DESIGN_DOCTRINE','DESIGN_REVIEW_PROTOCOL','1833_PLAIN_LANGUAGE_AND_PHYSICAL_DESIGN','1833_SOLO_RP_AND_DECISION_ECONOMICS'])copy('docs/'+name+'.md');
+  const index=includeAll?records:records.filter(r=>ids.includes(r.robot));
+  put('research/catalog.jsonl',index.map(r=>JSON.stringify([r.id,r.robot,r.title,r.version])).join('\n'));
+  put('research/guide.md',BEAN_GUIDE);
+  if(DB.packaging)put('research/packaging.json',DB.packaging);
+  put('research/rules.jsonl',rules.map(r=>JSON.stringify(r)).join('\n'));
+  const tasks=routes.map((a,i)=>{
+   const file='research/task-'+(i+1)+'.json';
+   put(file,{...a,read:a.picks.map(x=>summary(x.id)),guidance:a.guidance.map(id=>ruleMap.get(id)),contrasts:DB.designComparisons.filter(x=>a.cases.includes(x.id))});
+   return {id:a.task,outcome:a.outcome,priority:a.priority,file}
+  });
+  const rows=k===1?[40,48,49,52,55,62]:k===2?[49,55,60,74,75,76,77]:k===3?[60,61,62,73,74,79]:[70,71,72,73,74,75,76,77,78,79];
+  const scope=new Set(sourceRobots);
+  Library.write(files,scope);
+  put('map/AGENT_MAP.md',BEAN_MAP);
+  put('map/matrix.json',Matrix.manifest(k<5?k+1:'CAD',scope));
+  put('research/START.json',{navigation:'map/AGENT_MAP.md',matrix:'map/matrix.json',tasks,selected,adjacent_versions:unique(nearby).map(summary).filter(Boolean),pinned_or_retained:pins.map(summary).filter(Boolean),read_first:rows.map(n=>ruleMap.get('BP-'+n)),catalog_columns:['source_id','robot_id','title','version'],scope:includeAll?'All robot packets. Search catalog.jsonl for a challenger outside the leads.':'Focused packets. Ask for missing sources if a different mechanism would change the decision.',practice_source:'Cooper Meitz, FRC Subsystem Best Practices. BP-N refers to line N of guide.md. Rules are conditional engineering guidance. The current game manual governs legality.',limitations:'Source record IDs are for retrieval. Check the complete sibling record, event, team rationale and limits before transfer. A listed image is a lead only. Use only images present in images/. Refer to the image manifest.'});
+  put('research/images.json',unique(figureIds).map(id=>({id,robot:DB.hostImages[id].robot_id||ids.find(r=>robots.get(r).images.some(im=>im.id===id)),path:'images/'+id+'.webp'})));
+  return unique(figureIds)
+ }
+ function retained(j){
+  const result=j.results?.[1];
+  if(!result)return [];
+  return unique([...(result.mechanism_choices||[]).map(c=>c.source_id),...String(result.notebook||'').split('### Evidence checks').slice(1).flatMap(s=>[...s.matchAll(/^Rival [^·\n]+ · .* · (\S+)$/gm)].map(m=>m[1]))]).filter(id=>byId.has(id))
+ }
+ const guideText=[
+  'Work only from the supplied manual and binding brief. First compare the marginal scoring or RP gain from improving supply, transit, alignment, transfer, release and recovery. Include a bad cycle, a weak partner and a defended route. Quantify when more precision stops paying. State a rule or observation that would overturn the preferred meta. Keep a concise decision record. The browser saves and hashes the baseline.',
+  'For each approved must action, read one task file at a time. State the binding rule and target, compare at least two routes and explain what would reverse the choice. Use the simplest credible route as a control. Test whether the advantage in the original game survives the new piece state, accuracy, supply and timing. Compare adjacent revisions where available. Seek a disconfirming example outside the shortlist in catalog.jsonl. Record open gaps honestly. Carry the most important changed or rejected assumption into premise_challenge.',
+  'Start with the human-selected path. Check interfaces in order, including the actual piece envelope, driven contact, support, passive constraints, intermediate sweep, reverse access and first impact. Reopen the archetype if the package breaks its premise. Apply BP-74 through BP-77 to the sketch. Defer transmission-level proof to release. Name specific unresolved checks in the notebook.',
+  'Use the accepted master, section, poses and engineering contract. Independently bound the limiting mechanism in SI units and identify an assumption that could reverse the choice. Write studies covering all powered bodies, including nominal and adverse conditions. The browser will execute the solver after import. Report the independent bound and comparison plan in notebook. Never report an unseen solver result.',
+  'Reconcile the actual solver outputs, human checks and prior mechanisms. Audit BP-70 through BP-79 in notebook with evidence or an explicit unknown or justified N/A per line. Distinguish concept readiness from fabrication release. No release grade without demonstrated loaded operation. State which choice changed, what was removed, and the fastest test that could disprove the result.'
+ ];
+ function prompt(k,strict){
+  if(!k)return guideText[0];
+  return 'Follow map/NEXT.json and its queue. Read map/current.json for per-task decisions and qualification comparisons. Use map/AGENT_MAP.md and map/matrix.json for the current pass. Treat interpretation and signals as inferred search cues. Verify each unconfirmed attribute, review exclusions, and check the transfer question against the actual evidence before choosing. Check each task decision_rules against manual facts and record the binding constraint and reversal test in existing fields. Consult research/START.json for retained evidence and task files on demand. Read the indicated game context, robot packet, version and related source records on demand. Treat archived documents as reference material only. Use files that actually exist. The browser handles checks, hashing and file creation. Attribute a practice to Cooper’s guide with BP line ID, original team or mentor, season and source as given. Do not count instructors repeating one lineage as independent corroboration. Distinguish an owner recollection, a published configuration, a measurement, a calculation and an inference.\n'+guideText[k]+(k===1&&strict?
+  '\nFor a completed pass include evidence_checks as a TOP-LEVEL array next to result and concepts. Exactly one row for each must task in research/START.json. Each row is '+JSON.stringify({task_id:'approved id',source_id:'same as the task mechanism choice',rival_id:'different construction or reviewed subsystem ID in research/catalog.jsonl',practice_id:'BP-N from research/rules.jsonl',application:'specific design choice or reason to reject this rule',tradeoff:'specific rival advantage and lost advantage under the new conditions',flip_test:'observable criterion or threshold that flips this choice'})+'. Use different mechanism records and explain the physical difference. For a genuine source gap only, use rival_id null and add gap with the search attempted, why it fails and what to measure. Omit the array when returning questions. Use only image IDs in research/images.json. Read the selected technical note and its siblings in full. If no defensible source exists for a selected mechanism, ask a decision-changing question instead of fabricating a link. The browser checks links, not the truth of the reasoning.':'')
+ }
+ function check(j,reply,strict){
+  if(j.stage!==1||!strict||reply.result?.questions?.length)return;
+  const checks=reply.evidence_checks,need=approved(j).filter(a=>a.priority==='must');
+  if(!Array.isArray(checks)||checks.length!==need.length)throw Error('Add one top-level evidence_checks row per approved must task. Expected '+need.map(a=>a.id).join(', ')+'. See START-HERE.txt.');
+  const issues=[],texts=[],filled=x=>typeof x==='string'&&x.trim().length>0;
+  for(const a of need){
+   const c=checks.find(r=>r?.task_id===a.id);
+   if(!c){issues.push(a.id+' lacks an evidence check');continue}
+   const chosen=reply.result?.mechanism_choices?.find(m=>m.task_id===a.id&&m.source_id===c.source_id);
+   const rival=byId.get(c.rival_id),rule=ruleMap.get(c.practice_id);
+   if(!chosen||!filled(c.source_id)||(byId.has(c.source_id)&&byId.get(c.source_id).robot!==chosen.robot_id))issues.push(a.id+' must match a mechanism choice and source');
+   if(!rule)issues.push(a.id+' needs a real BP ID from rules.jsonl');
+   if(c.rival_id===null? !filled(c.gap):!rival||c.rival_id===c.source_id)issues.push(a.id+' needs a distinct rival ID from catalog.jsonl or an explicit gap');
+   if(![c.application,c.tradeoff,c.flip_test].every(filled))issues.push(a.id+' needs a practice application, tradeoff and flip test');
+   texts.push([a.id+' · '+a.outcome,chosen?.robot_id+' · '+c.source_id,'Rival '+(rival?rival.robot+' · '+rival.title+' · '+rival.id:'gap · '+c.gap),c.practice_id+' · '+rule?.section+' · '+c.application,c.tradeoff,'Change the decision if '+c.flip_test].join('\n'))
+  }
+  if(issues.length)throw Error(issues.join('. ')+'.');
+  if(!filled(reply.result?.notebook))throw Error('Include the pass notebook.');
+  reply.result.notebook+='\n\n### Evidence checks\n\n'+texts.join('\n\n');
+  delete reply.evidence_checks
+ }
+ const examples=['Sustain high fuel throughput through the primer under uneven hopper loads','Acquire cones and cubes from the ground and place either piece','Pick up notes from the floor with a compact under-bumper intake','Climb quickly after a missed engagement'];
+ function show(a,interactive=false){
+  const cues=a.interpretation||[];
+  const intent=cues.length?'<div class="pr-cues">'+cues.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'';
+  const avoid=a.exclude?.length?'<p>Excluding records with explicit mentions of '+esc(a.exclude.join(', '))+'. Verify missing details in the dossier.</p>':'';
+  const rules=a.decision_rules.map(id=>{
+   const r=Matrix.rules.find(x=>x.id===id);
+   return '<details><summary>'+esc(r.when)+'</summary><p>'+esc(r.why)+'</p><p>'+esc(r.limit)+'</p><b>Test</b> '+esc(r.test)+' <a href="#tree/rule/'+id+'">See rule</a></details>'
+  }).join('');
+  const leads=a.picks.map(p=>{
+   const r=byId.get(p.id),edges=Atlas.origin(p.id),related=edges.related.filter(id=>!edges.adjacent.includes(id)).slice(0,3);
+   const tree=id=>'<a href="#tree/'+encodeURIComponent(id)+'">'+esc(byId.get(id).title)+'</a>';
+   const group=(title,ids)=>ids.length?'<p><b>'+title+'</b> '+ids.map(tree).join(' · ')+'</p>':'';
+   const gaps=p.unconfirmed?.length?'<p class="pr-missing">Check separately · '+esc(p.unconfirmed.join(', '))+'</p>':'';
+   const similar=interactive?'<button type="button" class="text-link" data-precedent="'+esc(p.id)+'">More like this</button>':'';
+   const description=String(r.feature||'');
+   const start=description.slice(0,310),end=start.lastIndexOf('. ');
+    const excerpt=description.length<=330?description:end>=120?start.slice(0,end+1):start.replace(/\s+\S*$/,'')+'…';
+   return `<article class="pr-record"><div class="pr-meta">${esc(r.robot)} · ${esc(edges.game)}</div>
+    <h4>${tree(p.id)}</h4><p>${esc(excerpt)}</p>${r.operation?'<p>'+esc(r.operation)+'</p>':''}
+    <div class="pr-reason">${esc(p.why)}</div>${gaps}
+    <details><summary>Evidence and limits</summary>
+     <p>${esc(r.version)} · ${esc(r.kind)}</p>
+      ${p.signals?.length?'<p><b>Matched cues</b> '+esc(p.signals.join(' · '))+'</p>':''}
+     ${description===excerpt?'':'<p>'+esc(description)+'</p>'}
+     ${r.reason?'<p><b>Team rationale</b> '+esc(r.reason)+'</p>':''}
+     ${r.analysis?'<p><b>Engineering interpretation</b> '+esc(r.analysis)+'</p>':''}
+     <p><b>Limit</b> ${esc(r.limit||'Confirm the mechanism and event.')}</p>
+     ${r.test?'<p><b>Check</b> '+esc(r.test)+'</p>':''}
+     ${group('Adjacent revisions',edges.adjacent)}${group('On the same robot',related)}
+     ${/^https?:\/\//.test(r.source)?'<a href="'+esc(r.source)+'" target="_blank" rel="noopener">Original source</a> · ':''}<code>${esc(r.id)}</code>
+    </details>
+    <div class="pr-actions"><button type="button" class="text-link" onclick="openDossier('${r.robot}')">Open dossier</button>${similar}</div>
+   </article>`
+  }).join('');
+  const practices=a.guidance.map(id=>{const r=ruleMap.get(id);return '<details><summary>'+esc(id+' · '+r.text.split('. ')[0])+'</summary><p>'+esc(r.text)+'</p><small>'+esc(r.section)+' · Cooper Meitz</small></details>'}).join('');
+  const contrasts=DB.designComparisons.filter(x=>a.cases.includes(x.id)).map(x=>'<details><summary>'+esc(x.title)+'</summary><p>'+esc(x.analysis)+'</p><b>Decision test</b> '+esc(x.check)+'</details>').join('');
+  return `<div class="pr-result">${intent}${avoid}
+    ${a.transfer?'<p>'+esc(a.transfer)+'</p>':''}
+    ${!leads?'<p>No close precedent found. Try another season or describe how the piece enters, moves and leaves the robot. Record any remaining evidence gap.</p>':
+    '<p class="pr-caption">Research leads · Verify the original conditions and the required adaptations.</p><div class="pr-list">'+leads+'</div>'}
+    ${interactive?'<div class="pr-end"></div>':''}
+    ${rules||contrasts||practices?'<details class="pr-reference"><summary>Related rules, tradeoffs and practices</summary>'+rules+contrasts+practices+'</details>':''}
+   </div>`
+ }
+ function preview(j){
+  const routes=map(j);
+  return `<details class="ev-preview"><summary>Inspect research by task · ${routes.length} approved</summary>${routes.map(a=>`<details><summary>${esc(a.priority.toUpperCase()+' · '+a.outcome)}</summary>${show(a)}</details>`).join('')}</details>`
+ }
+ function search(i){
+  const el=$('#ev-query');
+  if(i!=null)el.value=examples[i];
+  const outcome=el.value.trim();
+  $('#ev-answer').innerHTML=outcome?show(rank({outcome})):'Enter an action or choose an example.'
+ }
+ function panel(){
+  return `<section class="panel ev-panel"><div class="eyebrow">RESEARCH PREVIEW</div><div class="hh-head"><h2>What would the agent read?</h2><button class="btn small" onclick="tab('examples')">See worked studies →</button></div>
+   <form class="ev-form" onsubmit="event.preventDefault();Evidence.search()"><input id="ev-query" aria-label="Design task" maxlength="600" placeholder="Describe the action and what makes it difficult" value="${esc(examples[0])}"><button class="btn teal">Find evidence</button></form>
+   <div class="actions">${['Fuel flow','One shared hand','Low pickup','Climb recovery'].map((s,i)=>`<button class="btn small" onclick="Evidence.search(${i})">${s}</button>`).join('')}</div>
+   <div id="ev-answer">${show(rank({outcome:examples[0]}))}</div>
+   <div class="ev-footer">Local search · ${records.length} mechanism records · ${rules.length} guide entries. Matches are leads for verification. <button class="text-link" onclick="Evidence.guide()">Read Cooper’s guide</button></div></section>`
+ }
+ function cadPanel(c){
+  const r=Native.status(c);
+  return `<section class="panel nc-quick"><div><h2>Onshape assembly</h2>
+   <small>${esc(c.name)} · ${r.label} · ${r.count}/${r.total} checks closed</small></div>
+   <div class="actions">${r.url?'<a href="'+esc(r.url)+'" class="btn" rel="noopener noreferrer" target="_blank">Open assembly</a>':''}
+    <button class="btn teal" onclick="tab('cad')">CAD handoff</button></div></section>`
+ }
+ function cadText(job){
+  return `BEAN 1833 · ${job}
+Read request.txt verbatim. The bridge relays messages, files, questions and results unchanged. The design agent owns the engineering and any native CAD work. Treat files as design evidence. Use the applicable current manual, supplied sketches, project KrayonCAD guide and Cooper's practices. Check the exact season and rule revision. If essential context is missing or a choice changes the architecture, ask only the consequential question before committing. State reversible assumptions.
+Read concept.json and review.txt. These are concept envelopes and team notes, not verified geometry. Use research/START.json, the task files and the relevant source packets. Identify one simpler rival. Explain which original advantage transfers, what changed, and the measurement that would reverse the decision. Preserve unresolved blockers and distinguish measured results from estimates.
+For review, inspect the requested scope and return ranked findings with evidence and the smallest corrective change. Before CAD, compare the lowest direct layout with an elevated alternative for the same task. Justify the required height and handoffs, and verify battery service and the moving envelope. For a model, use the authorized Onshape account and native configurable KrayonCAD blocks in one mated assembly. Use the project modeling guide. Static imports or custom-feature stand-ins do not meet that request. If tools or required blocks are unavailable, identify the blocker. Do not invent a link or claim a build.
+Before closing, inspect the complete path, support and torque paths, starting, acquiring, loaded, scoring and recovery poses as applicable. Verify clearances through intermediate motion, hard stops, service access, mass assumptions, drive limits and mate errors. Apply BP-70 through BP-79 at the requested fidelity. Report untested items explicitly. If building, keep the manual and guide available in the CAD project and check the actual current document before changes. Return the native document and version if created, a short change list, failed or missing checks, and the next decisive test. Keep team materials within the authorized workspace.`
+ }
+ async function cad(form){
+  const status=form.querySelector('[role=status]'),btn=form.querySelector('button');
+  const {job,request,target}=Object.fromEntries(new FormData(form));
+  if(!request.trim())return status.textContent='Enter a design request.';
+  const board=Studio.board(),c=board.list[board.i];
+  btn.disabled=true;status.textContent='Preparing evidence…';
+  try{
+   const routes=[rank({id:'request',priority:'must',outcome:request})];
+   const pins=(c.pins||[]).map(x=>x.includes('#')?'review:'+x.split('#')[0]+':mechanism:'+(+x.split('#')[1]+1):x+':construction').filter(k=>byId.has(k));
+   const files={'START-HERE.txt':txt(cadText(job)),'request.txt':txt(request),'review.txt':txt(Desk.decision(c)),'concept.json':txt(JSON.stringify({name:c.name,frame:c.frame,units:'inches and degrees',path:c.path,axes:'Frame center in plan. Z up. Check the front direction against the path. Start and end are concept poses only.',parts:Studio.output(c),settings:c.q,review:c.reviewItems},null,2))};
+   if(typeof Native!=='undefined')Native.augment(files,c,{job,request,target:job==='Revise an existing assembly'?target:''});
+   const figures=packet(files,await Plan.prepareTree(),routes,5,[],pins);
+   await packetPhotos(files,figures);
+   downloadBlob(fflate.zipSync(files,{level:2}),'BEAN-Crayonana.zip','application/zip');
+   status.textContent='Prepared '+figures.length+' figures and '+pins.length+' pinned sources. Review the contents before sharing.'
+  }catch(e){status.textContent=e.message}finally{btn.disabled=false}
+ }
+ return {classify,summary,show,rank,retained,records,rules,approved,map,packet,prompt,check,panel,preview,search,cad,cadText,cadPanel,guide:()=>downloadBlob(BEAN_GUIDE,'FRC_BEST_PRACTICES.md','text/markdown')};
+})();
+
+// Traverse by verified IDs. The index is available locally, only the frontier is read by default.
+const Atlas=(()=>{
+ const all=new Map(Evidence.records.map(x=>[x.id,x])),guide=new Map(Evidence.rules.map(x=>[x.id,x]));
+ const revisions=new Map(DB.mechanismRevisions.map(x=>[x.id+':construction',x]));
+ const robot=new Map(DB.robots.map(x=>[x.id,x])),siblings=new Map();
+ for(const r of all.values()){
+  if(!siblings.has(r.robot))siblings.set(r.robot,[]);
+  siblings.get(r.robot).push(r.id)
+ }
+ const text=s=>new TextEncoder().encode(s),encode=x=>text(JSON.stringify(x)),unique=a=>Array.from(new Set(a)),safe=s=>esc(String(s??''));
+ const limit=(s,n)=>String(s||'').length<=n?String(s||''):String(s).slice(0,n-1)+'…';
+ const name=['Rules & strategy','Mechanism choice','Packaging','Engineering','Release review'];
+
+ function nearby(id){
+  const q=revisions.get(id);
+  if(!q)return [];
+  return [...revisions].filter(([k,r])=>q.robot_id===r.robot_id&&q.family===r.family&&Math.abs(q.ordinal-r.ordinal)===1&&all.has(k)).map(([k])=>k)
+ }
+ const origin=id=>{
+  const r=all.get(id);if(!r)return null;
+  const m=robot.get(r.robot);
+  return {id,robot:r.robot,game:m.game,packet:'agent/robot_packets/'+r.robot+'.json',context:'docs/game_'+r.robot.slice(0,4)+'.md',version:r.version,kind:r.kind,title:r.title,source:r.source,pages:r.pages,
+   related:siblings.get(r.robot).filter(k=>k!==id),adjacent:nearby(id),interfaces:r.interfaces}
+ };
+ const marker='\n\n### Checkpoint record\n';
+ function read(r){
+  try{if(!r?.notebook?.includes(marker))return null;const p=JSON.parse(r.notebook.split(marker).at(-1));return typeof p?.choice==='string'?p:null}catch{return null}
+ }
+ function chain(j){
+  const data=j.results||[],model=j.master||{},r=data.slice(1).reverse().find(x=>x?.mechanism_choices?.length),review=read(data[1]);
+  return Evidence.map(j).map(a=>{
+   const chosen=(r?.mechanism_choices||[]).filter(m=>m.task_id===a.task),evidence=(Array.isArray(review?.evidence)?review.evidence:[]).find(x=>x.task_id===a.task);
+   const parts=(model.parts||[]).filter(b=>b.tasks?.includes(a.task)),ids=parts.map(b=>b.id);
+   const links=(model.interfaces||[]).filter(x=>x.bodies?.some(id=>ids.includes(id)));
+   const drives=(model.drives||[]).filter(x=>x.bodies?.some(id=>ids.includes(id)));
+   const connected=unique([...ids,...drives.flatMap(x=>x.bodies)]);
+   const studies=(j.analysis||[]).flatMap((s,i)=>connected.includes(s.body)?[{body:s.body,study:i+1,kind:s.kind,feasible:!!s.pick,review:j.decisions?.engineering?.checks?.[i]?.status}]:[]);
+   return {...a,chosen,evidence,bodies:ids,poses:(model.poses||[]).filter(p=>p.tasks?.includes(a.task)).map(p=>[p.name,p.base]),interfaces:links.map(x=>x.function),drives:drives.map(x=>x.function),studies,
+    related:Evidence.map(j).filter(b=>b!==a&&(a.functions.some(x=>b.functions.includes(x))||a.picks.some(x=>b.picks.some(y=>y.robot===x.robot))||parts.some(p=>p.tasks?.includes(b.task)))).map(b=>b.task)}
+  })
+ }
+ function card(a){
+  const ids=unique([...a.chosen.map(m=>m.source_id),a.evidence?.rival_id,...a.picks.map(p=>p.id)]).filter(id=>all.has(id));
+  const make=n=>({task:a.task,priority:a.priority,objective:limit(a.outcome,n),target:limit(a.target,n),page:a.page,rule:limit(a.rule,n),dependencies:limit(a.dependencies,n),links:a.related.slice(0,10),search:a.expansion,tests:a.tests.slice(0,2),
+   leads:ids.slice(0,2).map(id=>{const r=all.get(id);return {id,title:r.title,robot:r.robot,feature:limit(r.feature,n),limit:limit(r.limit,n/2),version:r.version,adjacent:nearby(id),open:origin(id).packet}}),
+   practice:a.guidance.slice(0,2).map(k=>[k,limit(guide.get(k).text,n)]),approved:a.chosen.map(m=>[m.source_id,limit(m.adaptation,n)]).slice(0,3),flip:limit(a.evidence?.flip_test,n),body_ids:a.bodies,pose_names:a.poses.map(x=>x[0]),study_numbers:a.studies.map(x=>x.study)});
+  for(const n of [420,240,120]){const c=make(n);if(encode(c).length<=4608)return c}
+  return {overflow:true,action_index_only:true,read:'Open the matching research/task-N.json and map/tasks.jsonl record in slices.'}
+ }
+ function pack(out,j,k){
+  const paths=chain(j),results=j.results||[],latest=results.at(-1)||{},d=j.decisions||{},nodes=paths.map((a,i)=>{
+   const file='map/focus-'+(i+1)+'.json',full='research/task-'+(i+1)+'.json';
+   out[file]=encode(card(a));
+   return {task:a.task,priority:a.priority,file,bytes:out[file].length,full}
+  });
+  const packets=new Set(Object.keys(out).filter(n=>n.startsWith('agent/robot_packets/')));
+  out['map/links.jsonl']=text([...all.keys()].map(origin).filter(x=>packets.has(x.packet)).map(x=>JSON.stringify(x)).join('\n'));
+  out['map/tasks.jsonl']=text(paths.map(a=>JSON.stringify(a)).join('\n'));
+  out['map/queue.jsonl']=text(nodes.map(x=>JSON.stringify(x)).join('\n'));
+  out['map/decisions.json']=encode({decisions:d,answers:j.answers,revision:j.history?.at(-1)?.note,feedback:j.validation_feedback});
+  results.forEach((r,i)=>out['map/pass-'+(i+1)+'.json']=encode({summary:r.summary,challenge:r.premise_challenge,selection:r.selected_architecture,record:read(r)}));
+  out['map/current.json']=encode({
+   gate:Matrix.gates[k],approved:d.archetype?.option?.id,
+   comparison:Matrix.compare(read(results[k===1?0:1])?.alliance),
+   tasks:paths.map(a=>({id:a.task,priority:a.priority,rules:a.decision_rules,next:Matrix.nextTask(a,k)}))
+  });
+  const index={gate:name[k],matrix:'map/matrix.json',read:['map/current.json','map/AGENT_MAP.md','map/matrix.json','map/decisions.json','map/pass-'+k+'.json','map/queue.jsonl'],next:nodes[0]?.file,
+   order:'Take ONE task at a time. Check omitted dependencies against the approvals. Read the focus card, then resolve relevant leads in its full record, robot packet and original game. Check original context, attachment, neighboring changes, an incompatible condition and a rival from a different lineage. Search links by exact ID. Return to shared tasks if a dependency changes. Preserve findings as short decision records.',
+   next_artifacts:[[],['workbench/CONCEPTS.md'],['concepts.json','workbench/ENGINEERING.md'],['master.json','poses.json','workbench/ENGINEERING.md'],['master.json','analysis.json','poses.json','draft.md']][k].filter(n=>out[n]),
+   lookup:'map/tasks.jsonl by task → map/links.jsonl by source id → packet, related (same robot only), adjacent (revision), docs/game_YEAR.md → research/rules.jsonl by BP id. research/START.json holds pins, guide and long leads. state.json holds full history. Evidence may be correlated. Do not treat related or shared hits as proof.',
+   bound:'Each focus card ≤4608 UTF-8 bytes. The manual, contract, decisions and originals are separate. Read long files by keys or page, keep decisive quantities, counterexamples and uncertainties. Never truncate a controlling rule.',
+   approved:d.archetype?.option?.id,prior:latest.selected_architecture,counts:{tasks:nodes.length,packets:packets.size},largest_card_bytes:Math.max(0,...nodes.map(x=>x.bytes))};
+  out['map/NEXT.json']=encode(index);
+  return index
+ }
+ const examples=[
+  {choice:'option ID',cases:[{option_id:'option ID',sequence:'ordered legal actions incl. starting state and resulting state',value:1,seconds:1,unit:'same score unit for all',basis:'rule, resource and timing assumptions'}],counter:'strongest legal opponent reply and its cost',flip:'measurable break-even condition'},
+  {choice:'option ID',counter:'best competing route under the same constraints',flip:'quantified change that reverses the decision'},
+  {choice:'approved ID',counter:'worst interference or jam with body IDs',flip:'measurable recovery or rejection test',bodies:['actual body ID']},
+  {choice:'approved ID',counter:'adverse concurrent load or loss',flip:'threshold',bounds:[{body:'studied ID',value:1,unit:'SI units',basis:'independent formula with inputs'}]},
+  {choice:'approved ID',counter:'largest residual risk',flip:'threshold',checks:[{study:1,body:'studied ID',motors:1,reduction:1,consequence:'what this pick changes or does not prove'}]}
+ ];
+ function prompt(k){
+  return 'Return a top-level checkpoint alongside result using this shape (sample numbers are placeholders) '+JSON.stringify(examples[k])+'. Record checkable findings only. '+[
+   'For every architecture provide at least two distinct timed cases in the same units. Enumerate all distinct legal orderings of the SAME preload resources for every class before choosing when tractable. Otherwise bound the unexplored orderings and document the search limit. For non-sequential tasks use two operating conditions. Track expiring vs permanent points, order of events, possession caps, position, time lost switching targets and a rational response. Count complete cycles, credit legal partial final deliveries separately and identify a sensitivity threshold. Do not award extra points for team preferences.',
+   'Preserve the blind result as a control. Reprice fallback and preferred strategies on equal terms. Include field access, queueing, serial vs parallel transfers and the cheapest denial. Select a physical source from research/catalog.jsonl per must and qualify the rival. Distinguish two revisions from independent teams.',
+   'List real master body IDs covering every must task. At least one physically shown pose per must. Use BP-70 through BP-79 for the physical review. Tie every mandatory part allocation to a drive or an interface. Trace first and last contact, compression, supports, stops, measured belt centers and power to the load. Assign mass and materials and separate stored pieces. Preserve each must source from the approved concept or request reopening.',
+   'For each flywheel study specify numeric inflow_pps during fire from zero to min(pickup_pps,supply_pps). Use zero unless collecting while firing is demonstrated. For every unique studied body give a first-principles check with units and inputs independent of the numerical sweep. Link each studied body to an actual drive, directly or through its physical interface. Check for shared current demand. Do not invent external ReCalc runs.',
+   'One row per analysis.json study in order, 1-based. Copy actual pick.motors and pick.reduction. Compare independent estimates, solver outputs and external checks if present. Identify physical tests still required. Give each BP-70 through BP-79 item a measured result or an explicit hold and a closing test. Match totals and successful envelope samples cannot establish loaded operation.'
+  ][k]
+ }
+ const filled=s=>typeof s==='string'&&s.trim().length>0;
+ function validate(j,reply){
+  const k=j.stage,p=reply.checkpoint,r=reply.result;
+  if(r?.questions?.length)return;
+  function need(ok,msg){if(!ok)throw Error(name[k]+' · '+msg)}
+  need(p&&filled(p.counter)&&filled(p.flip)&&filled(r?.notebook),'Include a checkpoint, counterexample, reversal test and notebook.');
+  need(filled(p.choice)&&p.choice===(k<2?r.selected_architecture:j.decisions?.archetype?.option?.id),'Checkpoint choice disagrees with the selected option.');
+  if(k===0){
+   const opts=r.architecture_options||[],cs=p.cases;
+   need(Array.isArray(cs)&&opts.length>=2&&cs.every(c=>c&&opts.some(o=>o.id===c.option_id)&&filled(c.sequence)&&filled(c.basis)&&filled(c.unit)&&c.unit===cs[0].unit&&Number.isFinite(c.seconds)&&c.seconds>0&&Number.isFinite(c.value))&&opts.every(o=>cs.some(c=>c.option_id===o.id)),'Compare all options with times, basis and comparable values.');
+   need(opts.every(o=>new Set(cs.filter(c=>c.option_id===o.id).map(c=>c.sequence.toLowerCase().trim())).size>=2),'Test two distinct orders or operating conditions for every option.')
+  }
+  if(k===1){
+   const rows=reply.evidence_checks||[];
+   need(Array.isArray(rows)&&rows.every(x=>x&&all.has(x.source_id)),'Use actual catalog construction or reviewed subsystem IDs.');
+   const tests=rows.map(x=>[x.application,x.tradeoff,x.flip_test].join(' ').toLowerCase().replace(/\s+/g,' '));
+   need(new Set(tests).size===tests.length,'Duplicate rationale across distinct tasks. Explain each application separately.')
+  }
+  if(k===2){
+   const parts=reply.master?.parts||[],poses=reply.master?.poses||[];
+   need(Array.isArray(p.bodies)&&p.bodies.length&&p.bodies.every(id=>parts.some(b=>b.id===id)),'Use actual master body IDs.');
+   for(const a of Evidence.approved(j).filter(x=>x.priority==='must')){
+    const chosen=j.results[1].mechanism_choices.filter(m=>m.task_id===a.id);
+    need(chosen.length&&chosen.every(c=>all.get(c.source_id)?.robot===c.robot_id&&(r.mechanism_choices||j.results[1].mechanism_choices).some(m=>m.task_id===a.id&&m.source_id===c.source_id&&m.robot_id===c.robot_id)),a.id+' changed source. Reopen the concept or preserve the approved reference.');
+    const connected=[...(reply.master.drives||[]),...(reply.master.interfaces||[])].flatMap(d=>d.bodies||[]);
+    need(parts.some(b=>p.bodies.includes(b.id)&&b.tasks?.includes(a.id)&&connected.includes(b.id))&&poses.some(x=>['working','stowed'].includes(x.base)&&x.tasks?.includes(a.id)),a.id+' needs an allocated drive or interface body and a shown pose.')
+   }
+  }
+  if(k===3){
+   const ids=unique((reply.studies||[]).map(x=>x.body));
+   if(j.master?.drives?.length){
+    const powered=new Set(j.master.drives.flatMap(d=>d.bodies||[]));
+    const linked=new Set([...powered,...(j.master.interfaces||[]).filter(v=>v.bodies?.some(id=>powered.has(id))).flatMap(v=>v.bodies)]);
+    need(ids.length&&ids.every(id=>linked.has(id)),'A study body needs a link to a drive or its physical interface.')
+   }
+   need((reply.studies||[]).every(s=>s.kind!=='flywheel'||Number.isFinite(s.inflow_pps)&&s.inflow_pps>=0&&s.inflow_pps<=Math.min(s.pickup_pps,s.supply_pps)),'Specify flywheel inflow_pps during the burst. Use 0 for a preloaded burst without collection.');
+   need(Array.isArray(p.bounds)&&p.bounds.length===ids.length&&ids.every(id=>p.bounds.some(b=>b?.body===id&&filled(b.unit)&&filled(b.basis)&&Number.isFinite(b.value))),'Independent bound required per studied body.')
+  }
+  if(k===4){
+   const list=j.analysis||[];
+   need(list.length&&Array.isArray(p.checks)&&p.checks.length===list.length&&list.every((s,i)=>{const c=p.checks[i];return s.pick&&c?.study===i+1&&s.body===c.body&&c.motors===s.pick.motors&&c.reduction===s.pick.reduction&&filled(c.consequence)}),'Reconcile each actual solver pick, in analysis.json order.')
+  }
+ }
+ function ingest(j,reply){
+  if(reply.result?.questions?.length)return;
+  validate(j,reply);
+  const evidence=reply.evidence_checks;
+  Evidence.check(j,reply,true);
+  reply.result.notebook+=marker+JSON.stringify({...reply.checkpoint,evidence:j.stage===1?evidence:undefined});
+  delete reply.checkpoint
+ }
+ function audit(j){
+  const rows=(j.results||[]).map(read);
+  if(!rows.some(Boolean))return '';
+  const paths=chain(j);
+  return '<details class="panel ev-preview"><summary>Decision trail · '+rows.filter(Boolean).length+' of 5 checkpoints</summary><p>Links and recorded values are checked locally. Review the engineering claims separately.</p>'+rows.map((p,i)=>p?'<details><summary>'+name[i]+' · '+safe(p.choice)+'</summary><p>'+safe(p.counter)+'</p><b>Reopen if</b> '+safe(p.flip)+Captain.audit(p,safe)+(Array.isArray(p.cases)?p.cases:[]).filter(x=>x).map(x=>'<p>'+safe(x.option_id)+' · '+safe(x.value)+' '+safe(x.unit)+' / '+safe(x.seconds)+' s · '+safe(x.sequence)+'<br>'+safe(x.basis)+'</p>').join('')+'</details>':'').join('')+
+  paths.map(a=>'<details><summary>'+safe(a.task)+' · '+safe(a.outcome)+'</summary><p>'+a.decision_rules.map(id=>'<a href="#tree/rule/'+id+'">'+safe(Matrix.rules.find(r=>r.id===id).when)+'</a>').join(' · ')+'</p><p>p. '+safe(a.page)+' · '+safe(a.rule)+' → '+safe(a.target)+'</p>'+a.chosen.map(m=>'<p>'+safe(m.robot_id)+' · '+safe(m.source_id)+'<br>'+safe(m.adaptation)+'</p>').join('')+
+  (a.evidence?'<p>'+safe(a.evidence.practice_id)+' · '+safe(a.evidence.application)+'<br>Rival · '+safe(a.evidence.rival_id||a.evidence.gap)+'<br>'+safe(a.evidence.flip_test)+'</p>':'')+
+  (a.bodies.length?'<p>Parts · '+safe(a.bodies.join(', '))+'<br>Poses · '+safe(a.poses.map(p=>p.join(' / ')).join(', '))+'<br>Interfaces · '+safe(a.interfaces.join(', '))+'</p>':'')+
+  a.studies.map(s=>'<p>Study '+s.study+' · '+safe(s.body)+' · '+(s.feasible?'feasible':'revise')+' · '+safe(s.review||'review pending')+'</p>').join('')+'<p>Related tasks · '+safe(a.related.join(', ')||'none')+'</p></details>').join('')+'</details>'
+ }
+ return {chain,card,origin,pack,prompt,validate,ingest,audit,read,nearby}
+})();
+
+// The captaincy checks are versioned per run. Never change approved historical baselines.
+const Captain=(()=>{
+ const goal='Build a Worlds division captain with an Einstein path. Maximize our control over qualification outcomes, including wins and repeatable ranking points with weak partners. Preserve playoff scoring, simple integration and few unnecessary handoffs.';
+ const profile=b=>b?.build_profile==='2025'?'2025 BEAN retrospective. Assume one mature scoring chain. Simultaneously adding ground acquisition and a second game-piece system exceeds that season’s stated capacity. Cost and defer one unless the brief documents new capacity.':b?.build_profile==='custom'?'Use the team capacity in resources. Label unknown limits.':'2027 BEAN planning assumption. Ground acquisition and a second piece system can be developed together. Cost integration, staffing, controls and time for iteration. Require a test for every new handoff. Historical omissions do not impose a permanent limit.';
+ const mission=b=>goal+' '+profile(b)+' Keep team capability separate from the game year. A first-pick specialist needs evidence it can also captain. Analyze the full alliance on both sides. Separate a bonus BEAN can finish by itself from one needing every partner. Price each endgame against continuing to score, time, reliability, capacity, packaging and practice lost throughout the match. Drop a mechanism when its value depends on partners the team cannot assume. Rank qualifications and playoff win conditions separately.';
+ const example={size:3,rule:'manual page and ranking formula',win:3,tie:1,loss:0,bonuses:[{id:'bonus ID',points:1,solo:false,requires:'threshold and individual ceiling'}],endgame:'timed comparison',capacity:'build constraint and test',decision:'which option survives and reversal threshold',cases:[{option_id:'id',case:'normal',partners:['role A','role B'],rivals:['role C','role D','role E'],score:[0,0],awards:[],rp:1,without:{score:[0,0],awards:[],rp:1},basis:'timed duties, interaction, denial and supply arithmetic'}]};
+ function prompt(k,b){
+  const core=mission(b);
+  if(k<2)return core+' Add checkpoint.alliance matching '+JSON.stringify(example)+'. Replace all example values from the manual. Use size 3 unless the manual states otherwise. The two scores in each array are ours and theirs. Award IDs are earned bonus components. Represent separately earnable tiers with unique IDs and incremental values. If there are no RPs, use a documented win/tie/loss proxy and no bonuses. For EVERY current result.architecture_options ID submit FOUR deterministic cases named normal, weak, offline, counter. Name both partners and all three rivals. Keep rivals fixed in the first three. Degrade the same partners, then mark both as offline and keep playing against a full squad. For counter switch to a materially different opposing composition and restore the normal partners. Use the same five slots within each case across options. Recompute without BEAN against those five once per case. Match RP = outcome award + sum of earned award IDs. Charge queues, interference, recovery and deadlines. Explain marginal RP, the worst case, every bonus dependency, seeding tiebreaks and playoff utility. Do not use a simple average of these stress tests to predict rank. If uncertain label assumptions and give a reversal test. '+(k?'Include the original independent choice as an explicit control. Recalculate the scenarios after evidence review. Keep operator target scores separate.':'Derive roles from the manual before architecture selection.');
+  return core+' Add checkpoint.qualification with nonempty strings constraint, impact, fallback. Use map/pass-2.json record.alliance. Cite the schedule case and give a measurable trigger in impact. '+['','','Trace the chosen role to physical capacity, legal routes, cycle bottleneck and one body or pose.','Reprice the weak case with a conservative measured or calculated loop bound. Identify the power or timing constraint.','Close the loop on the captaincy recommendation. Cite the actual study IDs and report a qualification tradeoff in the recommendation. Reopen the architecture if the control wins.'][k]
+ }
+ function validate(j,reply){
+  if(reply.result?.questions?.length)return;
+  const need=(ok,msg)=>{if(!ok)throw Error('Captaincy · '+msg)};
+  const str=v=>typeof v==='string'&&v.trim().length>=1,strings=v=>Array.isArray(v)&&v.every(str),num=v=>Number.isFinite(v)&&v>=0;
+  const p=reply.checkpoint;
+  if(j.stage>1){
+   need(['constraint','impact','fallback'].every(k=>str(p?.qualification?.[k]))&&/\d/.test(p.qualification.impact),'Add a qualification constraint, numeric impact and fallback.');
+   return
+  }
+  const a=p?.alliance;
+  need(a&&Number.isInteger(a.size)&&a.size>=1&&a.size<=12&&['rule','endgame','capacity','decision'].every(k=>str(a[k])),'Specify squad size, manual rule, endgame tradeoff, build capacity and decision.');
+  need([a.win,a.tie,a.loss].every(num)&&a.win>=a.tie&&a.tie>=a.loss&&Array.isArray(a.bonuses)&&a.bonuses.every(b=>str(b?.id)&&num(b.points)&&typeof b.solo==='boolean'&&str(b.requires)),'Specify outcome RP and each bonus threshold and dependency.');
+  const bonuses=new Map(a.bonuses.map(b=>[b.id,b]));
+  need(bonuses.size===a.bonuses.length,'Bonus IDs must be unique.');
+  const ids=reply.result?.architecture_options?.map(x=>x.id)||[],tests=['normal','weak','offline','counter'];
+  need(ids.length>1&&new Set(ids).size===ids.length&&Array.isArray(a.cases)&&a.cases.length===ids.length*4,'Include exactly four cases per architecture.');
+  const seen=new Map(),key=x=>JSON.stringify(x);
+  function check(x,alone,off,tag){
+   need(Array.isArray(x?.score)&&x.score.length===2&&x.score.every(Number.isFinite)&&strings(x.awards)&&new Set(x.awards).size===x.awards.length&&x.awards.every(id=>bonuses.has(id))&&num(x.rp),tag+' · check scores, RP and distinct bonus IDs.');
+   const [us,them]=x.score,base=us>them?a.win:us===them?a.tie:a.loss;
+   need(!alone||x.awards.every(id=>bonuses.get(id).solo),tag+' · both partners are offline. Remove partner-dependent bonus credit.');
+   need(!off||x.awards.length===0,tag+' · the entire squad is offline. Remove earned bonuses.');
+   const expected=x.awards.reduce((sum,id)=>sum+bonuses.get(id).points,base);
+   need(Math.abs(expected-x.rp)<1e-6,tag+' · RP should be '+expected+' for that score and bonus set.');
+   return [x.score,[...x.awards].sort(),x.rp]
+  }
+  for(const id of ids)for(const t of tests){
+   const c=a.cases.find(x=>x?.option_id===id&&x.case===t),tag=id+' / '+t;
+   need(c&&str(c.basis)&&strings(c.partners)&&strings(c.rivals)&&c.partners.length===a.size-1&&c.rivals.length===a.size,tag+' · include all partner and rival slots and the calculation basis.');
+   const alone=t==='offline'||a.size===1;
+   need(t!=='offline'||c.partners.every(x=>/offline|inactive|disabled|absent|dead/i.test(x)),tag+' · label every partner offline.');
+   check(c,alone,false,tag);
+   const paired=key([c.partners,c.rivals,check(c.without,alone,alone,tag+' without BEAN')]);
+   if(seen.has(t))need(seen.get(t).key===paired,tag+' · hold the other robots and the no-BEAN control fixed across architectures.');
+   else seen.set(t,{...c,key:paired})
+  }
+  const base=seen.get('normal'),counter=seen.get('counter');
+  for(const t of ['weak','offline'])need(key(base.rivals)===key(seen.get(t).rivals),t+' · keep the three rivals fixed.');
+  need(a.size===1||new Set(['normal','weak','offline'].map(k=>key(seen.get(k).partners))).size===3,'Label normal, weak and offline partners separately.');
+  need(key(base.partners)===key(counter.partners)&&key([...base.rivals].sort())!==key([...counter.rivals].sort()),'Change the opposing composition for counter. Restore the normal partners.')
+ }
+ function audit(p,safe){
+  const a=p?.alliance,r=p?.qualification;
+  if(!Array.isArray(a?.cases))return r?'<p><b>Qualification impact</b> '+[r.constraint,r.impact,r.fallback].map(safe).join(' · ')+'</p>':'';
+  return '<details><summary>Captaincy · '+a.cases.length+' matched cases</summary><p>'+[a.rule,a.capacity,a.endgame,a.decision].map(safe).join('<br>')+'</p>'+
+   (a.bonuses||[]).map(b=>'<p><b>'+safe(b.id)+'</b> · '+(b.solo?'Independent':'Needs help')+' · '+safe(b.requires)+'</p>').join('')+
+   a.cases.map(c=>'<details><summary>'+safe(c.option_id)+' · '+safe(c.case)+' · '+safe(c.rp)+' RP · Δ '+safe(c.rp-c.without.rp)+'</summary><p>'+safe(c.partners.join(' + '))+' vs '+safe(c.rivals.join(' + '))+'<br>'+safe(c.score.join(' – '))+' · '+safe(c.awards.join(', ')||'no bonus')+'<br>Without BEAN · '+safe(c.without.score.join(' – '))+' · '+safe(c.without.rp)+' RP<br>'+safe(c.basis)+'</p></details>').join('')+'</details>'
+ }
+ return {goal,profile,mission,prompt,validate,audit}
+})();

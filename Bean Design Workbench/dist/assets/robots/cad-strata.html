@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onyx R14 · Engineering preview · Crystal Caverns</title>
+<style>
+@font-face{font-family:Inter;src:url(../../inter-7607354f1c7c.woff2)}
+*{box-sizing:border-box}body{margin:0;font:13px Inter,system-ui;color:#eaf4f7;background:#0a121b}body,html{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}button,select,a{color:inherit;font:inherit;background:#172637;border:1px solid #304458;border-radius:7px;cursor:pointer;padding:8px 11px;text-decoration:none;white-space:nowrap}
+button:hover,select:hover,a:hover{background:#284358}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #77f4d2}button:disabled{cursor:default;opacity:.45}
+.accent,button[aria-pressed=true]{background:#65e1c7;border-color:#65e1c7;color:#081b20;font-weight:650}.accent:hover{background:#99f5e1}
+header,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{padding:11px 15px;background:#0d1824}header{border-bottom:1px solid #243449}footer{border-top:1px solid #243449}
+header strong{font-size:16px;letter-spacing:-.5px}header b{font-size:10px;letter-spacing:1.4px;color:#70e5ce}
+#view{flex:1;min-height:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 44%,#34475a,#141f2d 75%,#101a25)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#tag,#readout,#badge{position:absolute;pointer-events:none;padding:10px 13px;border-radius:8px;background:#08131ed9;font-size:12px;line-height:1.6}
+#tag{left:14px;top:13px;max-width:64%}#tag b{color:#68ebce;font-weight:600;font-size:11px;letter-spacing:1.2px}
+#readout{bottom:12px;left:14px;color:#afc1d1;font-variant-numeric:tabular-nums}#badge{right:14px;top:13px}
+#pad{position:absolute;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;touch-action:none;user-select:none}#pad button{padding:9px 13px;background:#0b182aee;font-size:17px;touch-action:none}
+#viewnav{position:absolute;bottom:12px;right:14px;display:flex;gap:6px}#viewnav button{background:#122131e8}
+label,small{color:#a9bed0}small{font-size:11px}.fill{flex:1}#timeline{flex:1;min-width:95px}input{accent-color:#68dfc4;vertical-align:middle;cursor:pointer}input[type=range]{height:18px}
+#time{font-size:12px;font-variant-numeric:tabular-nums}#controls{width:100%;justify-content:space-between}
+[hidden]{display:none!important}#hud{color:#f9c760}#hint{font-size:12px;color:#acbfce}
+@media(max-width:700px){body{font-size:12px}button,select,a{padding:6px 8px}#tag,#badge,#readout{font-size:11px;padding:6px 9px}header,footer{padding:8px;gap:5px}header b,#hint{display:none}#readout{bottom:6px;left:6px;max-width:51%}#viewnav{right:6px;bottom:6px}#badge{right:6px;top:7px}#tag{top:7px;left:6px;max-width:60%}#pad button{padding:6px 10px}.row{gap:5px}}
+#controls{flex-wrap:wrap}#assembly input{width:clamp(55px,8vw,110px)} #assembly{flex-wrap:wrap} </style><script src="../../step/save.js"></script></head>
+<body>
+<header><b>1833</b><strong>Onyx R14 · Engineering preview</strong>
+<select id="game" aria-label="Game" hidden><option value="crystal">Crystal Caverns</option><option value="heist">Hero Heist</option><option value="beforecore">beforeCore · 7691</option><option value="reef">2025 · REEFSCAPE</option><option value="rebuilt">2026 · REBUILT</option></select>
+<select id="mode" aria-label="Operation"></select><div class="fill"></div>
+<select id="camera" aria-label="Camera"><option>Perspective</option><option>Side</option><option>Front</option><option>Top</option><option>Tool</option></select>
+<button id="home">Reset view</button><button id="full" title="Full screen" aria-label="Full screen">⛶</button></header>
+<div id="view"><details style="position:absolute;left:12px;bottom:12px;z-index:4;background:#10243a;color:white;border-radius:8px;padding:9px 13px;width:min(320px,75%);font:14px/1.5 system-ui"><summary style="cursor:pointer">R14 preview · Unverified motion</summary>20 Krakens and six wrist servos. Three rollers carry 21 WCP Flex wheels. Inboard guards cover the chain drives. The viewer follows commanded motion. Bench validation and supplier belt ratings remain open. Do not fabricate from this preview. Pose STEP exports the legacy V3 envelope. <a style="color:#9bdcff" href="r9-power.csv" download>Motor limits</a></details><canvas aria-label="Three-dimensional Onyx R14 · Engineering preview assembly"></canvas>
+<div id="tag"><b id="mark"></b><div id="phase"></div></div><div id="badge"></div><div id="readout"></div>
+<div id="viewnav"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
+<div id="pad" hidden><button data-key="q">↶</button><button data-key="w">↑</button><button data-key="e">↷</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+</div>
+<footer>
+<div id="controls" class="row"><button id="play" class="accent">Pause</button><button id="reset">Restart</button><input id="timeline" type="range" aria-label="Animation time" min="0" max="1000" value="0"><span id="time"></span><button id="frameStep" class="accent" title="Original R14 assembly · 660 MB">Full STEP ↓</button><button onclick="BeanStep.facet(this)" title="R14 stowed mesh">Faceted STEP</button>
+<select id="rate" aria-label="Playback rate"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><label><input id="loop" type="checkbox" checked> Loop</label></div>
+<div id="assembly" class="row" hidden><select id="group" aria-label="Isolate assembly"><option>All systems</option></select><label>Lift <input type="range" id="lift" min="13.01" max="43.69" step=".01" value="13.01"></label><label>Arm <input type="range" id="swing" min="8" max="68" step=".01" value="9.17"></label><label>Intake <input id="tilt" aria-label="Intake" type="range" min="0" max="1" step=".01" value="0"></label><button id="step" class="accent" title="Original R14 assembly · 660 MB">Full STEP ↓</button><button onclick="BeanStep.facet(this)" title="R14 stowed mesh">Faceted STEP</button><button id="bom">R14 parts CSV</button></div>
+<div id="practice" class="row" hidden><button id="align">Align</button><button id="act" class="accent">Run</button><button id="again">Reset drill</button><span id="hud"></span></div>
+<label id="lost" hidden><input type="checkbox" id="transfer"> Block receiver</label><label id="failure" hidden><input type="checkbox" id="fault"> Miss Low</label>
+<button id="releaseA" hidden>Blue release</button><button id="releaseB" hidden>Green release</button><label id="miss" hidden><input type="checkbox" id="highFault"> Miss High</label><label id="topMiss" hidden><input type="checkbox" id="topFault"> Miss top</label><select id="rung" hidden aria-label="Rung height"><option value="47.945">STEP · 47.95 / 55.68 / 70.63 in</option><option value="47.4">Manual · 47.4 / 55.5 / 70.4 in</option></select>
+<label id="prior" hidden>Rings on pole <select id="stack"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<span id="hint">Drag to orbit · Scroll to zoom</span>
+</footer>
+<script src="three-a396e8a64a3c.js"></script>
+<script src="strata-model.js?v=b1e580beeb91"></script><script src="strata-motion.js?v=fa133d09f72b"></script><script src="strata-step.js?v=2407ff5db3cc"></script><script src="r9.js?v=14"></script><script src="strata-view.js?v=269e7ce2a2d1"></script>
+</body></html>
