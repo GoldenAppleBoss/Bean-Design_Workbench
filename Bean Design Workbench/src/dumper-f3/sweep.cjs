@@ -108,7 +108,7 @@ function intersect(e,node){
  }
 }
 const rest=pose(m,{}).map(part)
-const classOf=p=>p.motion==='chain'?'chain':p.spin==='fold'||p.spin==='foldMotor'||p.spin==='trim'?p.spin:p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
+const classOf=p=>p.fourbar?'coupler':p.shoe?'shoe':p.motion==='chain'?'chain':p.spin==='fold'||p.spin==='foldMotor'||p.spin==='trim'?p.spin:p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
 const groups=m.parts.map(classOf),tracked=groups.flatMap((g,i)=>g?[i]:[])
 const conflicts=new Map(),ext={},saved=new Map()
 let poses=0
@@ -183,7 +183,7 @@ run(108,10,0)
 for(const height of [1,2,3,4,5,6,6.55])run(0,0,height)
 console.log('DUMPER F3   /   Moving interface screen    /    inch units')
 console.log(m.parts.length+' bodies   /   '+poses+' poses   /   source model.json.gz + motion.js')
-console.log('Fold 0 to 108 by '+step+' degrees with wall following profile. Hood 0 to 10 by '+(step/2)+' degrees at full deployment plus folded endpoint. Level net crown offsets 1 to 6.55 at full deployment.')
+console.log('Fold 0 to 108 by '+step+' degrees with wall following profile. Hood 0 to 10 by '+(step/2)+' degrees at full deployment plus folded endpoint. Shaped net crown offsets 1 to 6.55 at full deployment.')
 console.log('Overall maxima excluding bumpers. X and Y values are projection outside the 27 x 28 frame. Stowed checks all four sides.')
 for(const [key,[v,q,id]] of Object.entries(ext))console.log(key+'    '+v.toFixed(4)+'    '+id+'    fold '+q.fold+'    pitch '+q.pitch+'    crown '+q.crown)
 console.log('\nStop contact from 1,081 poses per cheek. Negative values denote nominal compression.')

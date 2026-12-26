@@ -344,7 +344,7 @@ export class Match{
     // ball leaves. Only the vertical handoff and hood block the next shot.
     const nip=(b.teamFuel?.assembly.pivotY||h.dye)?14:12
     b.feeding={...f,batch,piece:batch[0].piece,duration:b.teamFuel?.008+1.19*(t.length-t.s[nip])/speed:(b.darwin||b.remy?.018:.041)+1.64*(t.length-t.s[12])/speed}
-    if(b.f3)b.feeding.duration=.040+(t.length-t.s[22])/speed
+    if(b.f3)b.feeding.duration=f3.feed+(t.length-t.s[22])/speed
    }else if(row){
     const batch=row.map(piece=>({...f,piece,lane:piece.lane}))
     b.tries+=row.length-1

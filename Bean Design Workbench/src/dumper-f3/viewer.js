@@ -16,15 +16,20 @@ const contact=new T.Mesh(new T.PlaneGeometry(55,55),new T.MeshBasicMaterial({map
 const P=M.parts,normal=new T.MeshStandardMaterial({roughness:.6,metalness:.21,side:T.DoubleSide}),glass=normal.clone()
 const isMotor=p=>p.motor||p.material==='Motor assembly'||/^(Drive|Azimuth) motor$/.test(p.label)
 $('motorCount').textContent=P.filter(isMotor).length
-glass.transparent=true;glass.opacity=.25;glass.depthWrite=false
+glass.transparent=true;glass.depthWrite=false
+const glassByOpacity=new Map()
+function clearStock(alpha){
+ if(!glassByOpacity.has(alpha))glassByOpacity.set(alpha,Object.assign(glass.clone(),{opacity:alpha}))
+ return glassByOpacity.get(alpha)
+}
 const geos=M.mesh.map(([v,t])=>{
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v.map(x=>x*.001),3));g.setIndex(t)
  const f=g.toNonIndexed();f.computeVertexNormals();g.dispose();return f
 })
 const groups={},pools={},batches=[],pal=['#475b65','#cc204b','#155d83','#8264ad','#008d87','#f1932d','#577f9b','#3ca893','#4062af','#ca5735','#13a6ad','#d09b2b']
-P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+!!p.alpha]??=[]).push(i)})
+P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+p.alpha]??=[]).push(i)})
 for(let list of Object.values(pools)){
- const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?glass:normal,list.length)
+ const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?clearStock(p.alpha):normal,list.length)
  b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);sc.add(b)
 }
 const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
@@ -49,18 +54,19 @@ function tint(p,i){
  if(b==='Sourcing')return shades[origin(p)]
  if(b==='Assembly')return pal[names.indexOf(p.group)%pal.length]
  if(b==='Material')return pal[perm.indexOf(p.material)%pal.length]
- if(b==='Motion')return p.motion==='arm'?'#05ac91':p.motion==='hood'||p.motion==='pinion'?'#c15c2b':p.motion?'#b093ca':p.spin?'#238cc1':'#a1abb3'
+ if(b==='Motion')return (p.motion==='arm'||p.fourbar)?'#05ac91':p.motion==='hood'||p.motion==='pinion'?'#c15c2b':p.motion?'#b093ca':p.spin?'#238cc1':'#a1abb3'
  return p.color
 }
 const matrices=P.map(()=>new T.Matrix4())
 function update(recolor=false){
  poses=DF.pose(M,q)
+ if($('view').value==='Kicker cutaway')focusOnIntake()
  for(let b of batches){
   let n=0
   for(let i of b.userData.list){
    if(hidden.has(i))continue
    const p=poses[i],o=P[i]
-   if(recolor||o.motion||o.spin||o.slide){
+   if(recolor||o.motion||o.spin||o.slide||o.fourbar){
     temp.position.set(...p.pos);temp.rotation.set(...p.angle);temp.scale.set(p.scale,1,1);temp.updateMatrix()
     matrices[i].copy(temp.matrix);b.setMatrixAt(n,temp.matrix)
    }
@@ -100,10 +106,10 @@ function cut(){
  let normalV=new V()
  if(a)normalV.setComponent(a-1,a===2?1:-1)
  section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
- for(let m of [normal,glass,edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ for(let m of [normal,...glassByOpacity.values(),edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
  dirty=true
 }
-$('cut').onchange=$('plane').oninput=cut
+$('cut').onchange=$('plane').oninput=()=>{presetCut=null;cut()}
 function track(points,col,group=sc){
  let line=new T.Line(new T.BufferGeometry().setFromPoints(points.map(p=>new V(...p))),new T.LineBasicMaterial({color:col}));group.add(line);return line
 }
@@ -116,11 +122,25 @@ for(let [x,h,c] of [[13.5,30,0x038d83],[25.5,30,0xd25933]]){
 }
 $('path').onchange=()=>{if($('path').checked){$('pose').value='open';$('pose').onchange()}route.visible=$('path').checked;dirty=true}
 $('outline').onchange=()=>{limits.visible=$('outline').checked;dirty=true}
-const cams={Isometric:[-.96,.51,45,3,0,10.5],Intake:[0,.06,41,0,0,10],Side:[-pi/2,.015,43,4,0,10.6],Top:[-pi/2,pi/2-.001,49,4,0,10],Rear:[pi,.15,42,0,0,11],Underside:[-.88,-1.15,47,0,0,4],Primer:[-1.19,.22,21,-4,0,10],Hood:[-2.17,.61,28,-5,0,15]}
+let presetCut
+const cams={'Kicker cutaway':[-1.32,.14,17,18.6,0,7.5],'Tower cutaway':[-1.35,.12,19,-4.25,0,12.8],Isometric:[-.96,.51,45,3,0,10.5],Intake:[0,.06,41,0,0,10],Side:[-pi/2,.015,43,4,0,10.6],Top:[-pi/2,pi/2-.001,49,4,0,10],Rear:[pi,.15,42,0,0,11],Underside:[-.88,-1.15,47,0,0,4],Primer:[-1.19,.22,21,-4,0,10],Hood:[-2.17,.61,28,-5,0,15]}
+function focusOnIntake(){
+ const a=q.fold*pi/180
+ focus.set(12+7.1*Math.cos(a)+2*Math.sin(a),0,9+7.1*Math.sin(a)-2*Math.cos(a))
+}
 function view(k){
+ const sliced=k.endsWith('cutaway')
+ if(sliced){
+  presetCut??=[$('cut').value,$('plane').value]
+  $('cut').value='Y';$('plane').value=0;cut()
+ }else if(presetCut){
+  ;[$('cut').value,$('plane').value]=presetCut
+  presetCut=null;cut()
+ }
  if(k==='Field'){const pass=sim.mode==='pass',w=pass?293:+$('range').value+103;focus.set(pass?-93:3-$('range').value/2,0,41);yaw=-1.48;pitch=.196;span=Math.max(112,w*stage.clientHeight/stage.clientWidth)}
  else{let a=cams[k];[yaw,pitch,span]=a;focus.set(...a.slice(3));if(k==='Isometric'){focus.z=q.crown?12.3:8;span=Math.max(46,64*stage.clientHeight/stage.clientWidth)}}
- if(k!=='Field'&&!['Hood','Primer'].includes(k))span=Math.max(span,(k==='Intake'||k==='Rear'?42:57)*stage.clientHeight/stage.clientWidth);$('view').value=k;dirty=true
+ if(k==='Kicker cutaway')focusOnIntake()
+ if(!sliced&&k!=='Field'&&!['Hood','Primer'].includes(k))span=Math.max(span,(k==='Intake'||k==='Rear'?42:57)*stage.clientHeight/stage.clientWidth);$('view').value=k;dirty=true
 }
 function fit(){
  if(!hidden.size&&selected<0&&!active){view(tab==='test'?'Field':'Isometric');return}
@@ -138,7 +158,7 @@ const pc=new T.PerspectiveCamera(31,1,.026,2200),oc=new T.OrthographicCamera(-1,
 function cameraUpdate(){
  let w=stage.clientWidth,h=stage.clientHeight,a=w/h
  camera=ortho?oc:pc
- pc.aspect=a;oc.top=span/2;oc.right=span*a/2;oc.left=-oc.right;oc.bottom=-oc.top
+ pc.near=Math.max(.025,span*.028);pc.aspect=a;oc.top=span/2;oc.right=span*a/2;oc.left=-oc.right;oc.bottom=-oc.top
  camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(ortho?560:span*.5/Math.tan(15.5*pi/180)).add(focus)
  camera.up.set(0,0,1);camera.lookAt(focus);camera.updateProjectionMatrix();camera.updateMatrixWorld()
 }
@@ -153,7 +173,7 @@ function tree(){
    const p=P[i]
    const src=origin(p),ref=M.catalog?.[p.catalog]
    const haystack=[p.label,p.id,g,p.material,p.source,ref?.name,src].join(' ').toLowerCase()
-   return haystack.includes(text)&&[true,p.motion||p.spin||p.slide,isMotor(p),/gear|sprocket|pulley|drive|belt|chain|pinion/i.test(p.label),/plate|guard|wall|bulkhead|cheek|sector/i.test(p.label),
+   return haystack.includes(text)&&[true,p.motion||p.spin||p.slide||p.fourbar,isMotor(p),/gear|sprocket|pulley|drive|belt|chain|pinion/i.test(p.label),/plate|guard|wall|bulkhead|cheek|sector/i.test(p.label),
     src==='Supplier CAD',src==='Machined hardware',src.endsWith('stock'),src==='Fitted belt',src==='Dimension model',!p.source][f]
   })
   if(!list.length)continue
@@ -229,9 +249,27 @@ function sphere(i){
  }
  return fuelMeshes[i]
 }
-function showBalls(a=[]){
+function shapeFuel(b,contacts){
+ const data=b.userData,g=b.geometry,attr=g.attributes.position
+ if(!contacts.length&&!data.pressed)return
+ data.rest??=attr.array.slice()
+ const v=attr.array
+ v.set(data.rest)
+ // Flatten the local contact patch against each roller tangent and blend
+ // the edge into the undeformed foam. Always start from the rest mesh.
+ for(const [nx,ny,nz,limit] of contacts){
+  for(let j=0;j<v.length;j+=3){
+   const d=v[j]*nx+v[j+1]*ny+v[j+2]*nz-limit
+   if(d<=-.1)continue
+   const push=d>=.1?d:(d+.1)**2/.4
+   v[j]-=nx*push;v[j+1]-=ny*push;v[j+2]-=nz*push
+  }
+ }
+ data.pressed=!!contacts.length;attr.needsUpdate=true;g.computeVertexNormals()
+}
+function showBalls(a=[],live=false){
  fuelMeshes.forEach(b=>b.visible=false)
- a.forEach((p,i)=>{if(p){let b=sphere(i);b.visible=true;b.position.set(...p)}})
+ a.forEach((p,i)=>{if(p){let b=sphere(i);b.visible=true;b.position.set(...p);shapeFuel(b,live?sim.contactPatches(sim.balls[i]):[])}})
  dirty=true
 }
 function fieldObject(geo,col,x,y,z,alpha=1){
@@ -286,7 +324,7 @@ $('roll').onclick=()=>{rolling=!rolling;controls()}
 function refresh(){
  const s=sim.stats
  q.fold=sim.fold;q.pitch=sim.options.pitch;q.crown=0
- showBalls(sim.balls.map(b=>b.done?null:b.p));update()
+ showBalls(sim.balls.map(b=>b.done?null:b.p),true);update()
  const b=sim.balls.find(b=>!b.done)
  if(follow&&b)focus.set(...b.p)
  $('title').textContent=$('mode').selectedOptions[0].textContent
@@ -299,7 +337,7 @@ function refresh(){
  $('read').textContent='Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked
 }
 function reset(reframe=false){
- pause();q.spin=0
+ pause();q.spin=0;delete q.flywheel
  const k=$('mode').value
  $('compression').hidden=k!=='burst'
  const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,compress:$('compress').checked}
@@ -324,7 +362,7 @@ function advance(dt){
   if(b&&!b.done&&!b.held&&(trails.length===0||trails.at(-1).distanceTo(new V(...b.p))>.5))trails.push(new V(...b.p))
  }
  if(trails.length>1){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
- q.spin+=dt*sim.stats.rpm/1590;refresh()
+ q.spin+=dt;q.flywheel=(q.flywheel??0)+dt*sim.stats.rpm/1590;refresh()
  if(autoCamera)transitionCamera()
  if(sim.time>=testLength())pause()
 }
@@ -336,7 +374,7 @@ function tabs(t){
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
  if(t==='test'){
-  $('cut').value='Off';cut();$('outline').checked=$('path').checked=route.visible=limits.visible=false
+  presetCut=null;$('cut').value='Off';cut();$('outline').checked=$('path').checked=route.visible=limits.visible=false
   if(hidden.size)visibility(new Set())
   reset(true)
  }
@@ -344,14 +382,16 @@ function tabs(t){
 }
 for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tabs(b.dataset.tab)
 for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right':'left').classList.remove('show');$(left?'left':'right').classList.toggle('show')}
-$('section').onclick=()=>{tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
+$('section').onclick=()=>{presetCut=null;tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
 $('trial').onclick=()=>{$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
 $('topics').innerHTML=[
  ['Motor geometry','Paired X60s run the pickup and primer directly. Each floor bank has its own drive. Verify shared motor phasing, mounting and cable access before applying power.'],
- ['Pickup and transfer','The 2.75″ roller is at X22.519, Z6.05. Two 135T belts run on 277.5 mm centers. With power isolated, remove the four outboard screws to lift a guard. Leave the cheek anchors in place.'],
- ['Guided return','The pressure wall waits for 24° of arm lift. Test with compression on, then off. The nominal simulation released 12 versus 8. Validate the follower and return force under load.'],
- ['Shot sensitivity','Three rows of four use the same primer. At 118″ and 1,590 rpm the nominal model scored 12. Increasing the command by 5% cut that to 4. Tune with measured wheel speed and real fuel.'],
- ['Capacity and clearance','36 balls is a static space check. The liftable roof is represented by a level plane. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
+ ['Pickup and transfer','The 2″ pickup feeds two counter-rotating kickers. The lower one lifts fuel off the carpet. The upper one carries it over a separate bridge ahead of the bumper.'],
+ ['Inside the tower','Two 65T belts drive the 35A primer row. The wheels lift fuel against the first tower roller before it touches the 4″ drum. Use Tower cutaway to inspect the contact.'],
+ ['Sliding sides','A fixed 1/16″ rear panel and .030″ moving leaf overlap 0.58″ at full extension. Check loaded flex and the taped return before operating.'],
+ ['Guided return','The overlapping clear sides follow the pressure wall after 24° of arm lift. Test with compression on, then off. The nominal simulation released 12 versus 8. Validate the follower and return force under load.'],
+ ['Shot sensitivity','Thirteen green 35A wheels feed three rows of four into the drum. At 118″ and 1,590 rpm the nominal model scored 12. Increasing the command by 5% cut that to 4. Tune with measured wheel speed and real fuel.'],
+ ['Capacity and clearance','36 balls is a static space check. The elastic roof slopes down toward the sliding sides. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
  ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
 ].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 function setMode(v){
@@ -547,7 +587,7 @@ function tick(now){
  if(clip?.moving)stroke(dt*+$('rate').value)
  if(clip&&(playing||clip.moving))progress()
  if(rolling||cycle){
-  if(rolling)q.spin+=dt*.07
+  if(rolling){q.spin+=dt*.07;delete q.flywheel}
   if(cycle){phase+=dt*1.67;q.fold=54*(1-Math.cos(phase))}
   update()
  }
@@ -555,7 +595,7 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 $('undo').disabled=$('redo').disabled=true
-$('pose').value='start'
+$('pose').value='open'
 view('Isometric');select(-1);$('pose').onchange();controls()
 if(params.get('export')==='step'){
  $('stepInfo').textContent=P.length.toLocaleString('en-US')+' components · faceted STEP from the displayed CAD model.'

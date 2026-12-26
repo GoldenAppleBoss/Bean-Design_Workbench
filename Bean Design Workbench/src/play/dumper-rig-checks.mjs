@@ -120,7 +120,7 @@ for(const side of ['L','R']){
   return poses[i].angle[1]-master.parts[i].angle[1]
  }
  const wheel=turn('60T','drum')
- assert(Math.abs(wheel-b.rotor)<1e-7)
+ assert(Math.abs(wheel+b.rotor)<1e-7)
  for(const motor of ['036T','136T'])assert(Math.abs(turn(motor,'motor')*48+wheel*80)<1e-6)
 }
 for(const p of master.parts.filter(p=>p.source?.includes('Generic Belt'))){

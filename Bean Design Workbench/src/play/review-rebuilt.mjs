@@ -119,7 +119,7 @@ function fullHopper(b){
 export function rebuiltReview(b){
  const id=b.m.id,ref=interviews[id],team=b.teamFuel,spec=team?.assembly
  const [pick,feed,head,hub,pass]=profiles[id]
- const summary=ref?.detail||({dumper:'Dumper F3. The wall retracts with the collector. Two roller banks feed four lanes through the primer and live hood.',shooter:'Practice turret with a moving collector, narrow feed and separate tower lift.',runner:'Practice cycler with a tall hopper, roller floor and fixed launcher.',tower:'Climb practice chassis with a shallow magazine, fixed shot and three-stage lift.'})[id]
+ const summary=ref?.detail||({dumper:'Dumper F3. The hinged kicker tucks under the collector as the clear sides retract. Two roller banks feed the tower primer and live hood.',shooter:'Practice turret with a moving collector, narrow feed and separate tower lift.',runner:'Practice cycler with a tall hopper, roller floor and fixed launcher.',tower:'Climb practice chassis with a shallow magazine, fixed shot and three-stage lift.'})[id]
  const sources=[]
  for(const [label,url] of [['Design reference',ref?.source],['Technical reference',ref?.extra],['Team archive',team?.source?.binder],['Team CAD',team?.source?.cad],['Interview',ref?.btb]]){
   if(url&&!sources.some(s=>s.url.split('?')[0]===url.split('?')[0]&&s.url.includes('drive.google')||s.url===url))sources.push({label,url})
@@ -164,7 +164,7 @@ export function rebuiltReview(b){
   const speed=bean?f3.rpm*f3.metresPerRpm:ferry?10.4:7.3,angle=rad*(ferry?pass:hub),yaw=b.turret?(ferry?-1.24:.65):0
   const stageAt=travel+1.45,prime=stageAt+.66,send=prime+.78,resetAt=send+1.68
   const bore=bean?drum(0,{...b,hoodAngle:angle}):null
-  const feedTime=bean?.040+(bore.length-bore.s[22])/speed:.33
+  const feedTime=bean?f3.feed+(bore.length-bore.s[22])/speed:.33
   const steps=[
    step(pick,travel,'Check ground clearance as the collector opens.'),
    step('Collect fuel',1.45,'The floor roller lifts each ball into the modeled transfer path.'),

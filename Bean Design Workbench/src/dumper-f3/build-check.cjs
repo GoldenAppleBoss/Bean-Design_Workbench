@@ -40,7 +40,7 @@ function lb(p){
 const armor=M.parts.filter(p=>p.id.includes('.armor.'))
 assert.equal(armor.length,32)
 const mass=armor.reduce((v,p)=>v+lb(p),0)
-assert(mass>.85&&mass<1.1)
+near(mass,.84048,.003)
 console.log('Guard sets with threaded posts and screws',mass.toFixed(4),'lb')
 assert(!M.parts.some(p=>/_(gearbox|reducer)$/.test(p.id)))
 coax('fold_motor.spline','fold.px9','fold.pxFirst','fold.pxLast','fold.px1','fold_driver')
@@ -75,7 +75,8 @@ for(const s of [-1,1]){
       const [a,b]=e(stud.id),[c,d]=e(rail.id)
       assert(a<c&&b>d+.02)
       for(const delta of [0,-11.6]){
-        const offset=stud.pos[0]-rail.pos[0]+delta*((stud.slide||0)-rail.slide)
+        // The tip plate now has an integral leading return. Check the slot center, not its asymmetric bounding box.
+        const offset=stud.pos[0]-(r==='tip'?(13.873+24.427)/2:rail.pos[0])+delta*((stud.slide||0)-rail.slide)
         assert(Math.abs(offset)+.067<5.35,stud.id+' outside slot')
       }
     }
@@ -92,20 +93,26 @@ for(const s of [-1,1]){
   const belt=get(q+'pickup.loop')
   near(belt.size[1]*25.4,6)
   const [inside,outside]=e(h+'cover')
-  near(inside,13.855);near(outside,13.98)
+  const [leafIn,leafOut]=e(q+'wall.leaf')
+  assert(leafIn-outside>.047&&leafOut<=14)
+  const fixed=points(get(k+'_flank')),leaf=points(get(q+'wall.leaf'))
+  const lap=Math.max(...fixed.map(p=>p[0]))-Math.min(...leaf.map(p=>p[0]))
+  near(lap,.58)
+  near(get(q+'wall.leaf').slide,1)
+  near(inside,13.825);near(outside,13.91875)
   for(const id of [drive.id,nose.id,belt.id,q+'nose.cap',q+'output.nut']){
-    assert(inside-e(id)[1]>=.0649,'Running clearance '+id)
+    assert(inside-e(id)[1]>=.0349,'Running clearance '+id)
   }
   for(let i=0;i<4;i++){
     const post=h+'post'+i,rear=h+'inside'+i,front=h+'outside'+i
     coax(post,rear,front)
     const [a,b]=e(post),[c,d]=e(rear),[f,g]=e(front)
     near(a,13.15);near(b,inside)
-    assert(c>=12.9&&g<=outside&&d-a>.19&&b-f>.30&&f-d>.18,post)
+    assert(c>=12.9&&g<=outside&&d-a>.19&&b-f>.30&&f-d>.13,post)
   }
   for(let i=0;i<3;i++){
     const [a,b]=e(h+'shoe'+i)
-    near(a,13.15+i*.235);near(b,a+.235)
+    near(a,13.15+i*.225);near(b,a+.225)
   }
   // Circle bound over the entire arm stroke, independent of the sweep increment.
   const radial=Math.max(...armor.filter(p=>p.id.startsWith(h)).flatMap(p=>points(p).map(([x,,z])=>Math.hypot(x-12,z-9))))

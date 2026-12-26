@@ -28,7 +28,7 @@ close(second,1341,3)
  assert(hasSpace(b,.57,.3048,.075,0))
  assert(!hasSpace(b,.57,.3302,.075,0))
  loadCargo(b,false,cadPaths.dumper[0][0]);b.load++
- for(let i=0;i<13;i++)moveSystems(b,m)
+ for(let i=0;i<Math.ceil(f3.transfer*60)-1;i++)moveSystems(b,m)
  assert(b.cargo[0].pick)
  moveSystems(b,m)
  assert(!b.cargo[0].pick)

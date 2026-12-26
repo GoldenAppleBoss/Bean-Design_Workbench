@@ -272,4 +272,5 @@ for(let p of parts){
  p.material??=p.motor?'Motor assembly':/tire|tread|stop ·|hose|loom/i.test(p.label)?'Elastomer':/wire|lead|harness/i.test(p.label)?'Insulated wire':/bearing|socket|bolt|screw|chain|retainer|race|nut|washer|axle|shaft|pinion|spindle/i.test(p.label)?'Steel':/Bumpers/.test(p.group)?'Foam and fabric':'Aluminum'
 }
 require('./Library/install.cjs')(model)
+require('./profile.cjs')(model)
 fs.writeFileSync('model.json.gz',gzipSync(JSON.stringify(model),{level:9}))

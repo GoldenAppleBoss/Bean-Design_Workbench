@@ -6,13 +6,13 @@ import DF from '../dumper-f3/motion.js'
 // pose once per rigid link, retaining the source triangles and per-part colour.
 const inch=.0254,metres=n=>inch*n,cache=new WeakMap()
 function beltTrace(p,vertices){
- if(!p.source?.includes('Generic Belt')||vertices.length%12)return
+ if((!p.source?.includes('Generic Belt')&&!(p.id.endsWith('.kick.belt')||p.id==='kicker.low.r.loop'))||vertices.length%12)return
  // The fitted backing uses four corners per section (inner, outer, outer,
  // inner). The inspector expects an XZ centreline in local millimetres.
  const beltPath=[]
  for(let i=3;i<vertices.length;i+=12)beltPath.push([vertices[i]*inch,vertices[i+2]*inch])
  const [shaft,radius]=p.id.startsWith('fold_belt')?['fold',15*5/(2*Math.PI*25.4)]:p.id==='trim.belt'?['trim',.495]:
-  p.id.includes('pickup')?['pickup',24*5/(2*Math.PI*25.4)]:p.id.includes('primer')?['primer',.621]:
+  (p.id.endsWith('.kick.belt')||p.id==='kicker.low.r.loop')?['kicker',15*5/(2*Math.PI*25.4)]:p.id.includes('pickup')?['pickup',24*5/(2*Math.PI*25.4)]:p.id.includes('primer')?['primer',.621]:
   [p.bankDrive||(p.pos[0]>5?'bank1':'bank2'),.464]
  // Positive shaft rotation around Y runs against the fitted ring order.
  return {beltPath,beltTravel:b=>-rotation[shaft](b)*radius*inch}
@@ -74,7 +74,7 @@ function batches(data,inspect,colors){
   const frame=module!=null||['Swerve','Chassis','Bumpers'].includes(p.group)
   const tint=!inspect&&p.group==='Bumpers'&&['#d62942','#a61934'].includes(p.color)
   const vertical=p.spin==='drive'||p.spin==='steer'
-  const key=[p.motion,p.pitchIndex,p.slide,p.zig,p.motion==='warp'&&p.pos[1],p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
+  const key=[p.motion,p.shoe,p.fourbar,p.rim,p.pitchIndex,p.slide,p.zig,p.motion==='warp'&&p.pos[1],p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
   if(!links.has(key))links.set(key,{rows:[],module,joint,frame,tint})
   links.get(key).rows.push(p)
  }
@@ -90,10 +90,10 @@ function batches(data,inspect,colors){
 }
 
 const rotation={
- pickup:b=>b.roller,bank1:b=>-b.belt,bank2:b=>-(b.rearBelt??b.belt*f3.bank2/f3.bank1),
+ pickup:b=>b.roller,kicker:b=>-b.roller,bank1:b=>-b.belt,bank2:b=>-(b.rearBelt??b.belt*f3.bank2/f3.bank1),
  primer:b=>-(b.primer??b.belt*f3.primer/f3.bank1),
  tower:b=>b.belt*108/f3.bank1,idler:b=>-b.belt*108/f3.bank1,
- drum:b=>b.rotor,live:b=>-2*b.rotor,motor:b=>-b.rotor*80/48,fold:b=>-1.5*b.hopper.angle,
+ drum:b=>-b.rotor,live:b=>2*b.rotor,motor:b=>b.rotor*80/48,fold:b=>-1.5*b.hopper.angle,
  foldMotor:b=>-30*b.hopper.angle,trim:b=>17.5*b.hoodAngle
 }
 export function dumperRig(data,bot,updates,{skin,colors,inspect}){
@@ -149,20 +149,21 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
   else if(p.motion==='hood')parent=pivot(root,'Hood sector',[-8.24,0,14.96],(link,b)=>link.rotation.y=-b.hoodAngle)
   else if(p.motion==='pinion')parent=pivot(root,'Hood pinion',[1.02859,0,14.79822],(link,b)=>link.rotation.y=17.5*b.hoodAngle)
   else if(p.motion==='net'||p.motion==='warp'||p.slide){
-   const net=p.motion!=='slide',warp=p.motion==='warp',x=warp?p.pos[0]:0,y=warp?p.pos[1]:0
-   parent=pivot(root,['Hopper',p.motion,p.slide,p.zig,y].join(' '),[x,y,0],(link,b)=>{
+   const net=p.motion!=='slide',warp=p.motion==='warp'
+   const x=warp?p.pos[0]:0,y=warp||p.rim?p.pos[1]:0,z=warp||p.rim?p.pos[2]:0
+   parent=pivot(root,['Hopper',p.motion,p.slide,p.zig,y,p.rim].join(' '),[x,y,z],(link,b)=>{
     const h=b.hopper
     link.position.x=x*inch+(h.front-f3.deploy)*p.slide
-    if(net)link.position.z=Math.max(0,h.crown-f3.rim)
-    if(p.zig){
-     const run=(h.front/inch-2.06)/8,gather=Math.sqrt(Math.max(0,(15/8)**2-run**2))
-     if(warp){
-      link.rotation.z=-p.zig*Math.atan2(gather,run)
-      link.scale.x=Math.hypot(run,gather)/(22.88/8)
-     }else link.position.y=p.zig*gather*.5*inch
+    if(net){
+     const t=DF.roof(p,h.front/inch,Math.max(0,h.crown-f3.rim)/inch)
+     link.position.y=(y+t.dy)*inch;link.position.z=(z+t.dz)*inch
+     link.rotation.set(t.roll,t.pitch,t.yaw)
+     link.scale.set(warp?t.scale:1,p.rim?t.scale:1,1)
     }
    })
   }
+  if(p.fourbar)parent=pivot(parent,'Kicker linkage',[DF.shoe.ax,0,DF.shoe.az],(link,b)=>link.rotation.y=-DF.linkage(b.hopper.angle).rod)
+  if(p.shoe)parent=pivot(parent,'Kicker shoe',[DF.shoe.x,0,DF.shoe.z],(link,b)=>link.rotation.y=-DF.linkage(b.hopper.angle).toe)
   if(p.spin==='drive'||p.spin==='steer'){
    // In the CAD reference both motor shafts turn about their own local Z.
    // The match scales each independently by that corner's wheel travel or yaw.
@@ -174,7 +175,7 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
    })
   }else if(p.spin){
    const [x,,z]=p.pos
-   parent=pivot(parent,[p.spin,x,z].join(' '),[x,0,z],(link,b)=>link.rotation.y=rotation[p.spin](b))
+   parent=pivot(parent,[p.spin,x,z].join(' '),[x,0,z],(link,b)=>link.rotation.y=rotation[p.spin](b)+(p.shoe&&p.spin==='kicker'?DF.linkage(b.hopper.angle).toe:0))
   }
   parent.add(body)
  }

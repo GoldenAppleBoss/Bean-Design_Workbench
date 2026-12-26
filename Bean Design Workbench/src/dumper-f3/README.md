@@ -4,6 +4,16 @@
 
 Select **Dumper F3** in Robots & Projects or the REBUILT garage. From a served copy of `dist`, open [the burst demonstration](http://127.0.0.1:8183/play/Dumper-F3.html?run=burst) or [the Playground inspector](http://127.0.0.1:8183/play/inspect.html?inspect=dumper&run=hopper). The viewer includes a source link for catalog parts, an assembly CSV and stowed or deployed solid STEP export. The old F remains available as a historical version. Existing Playground lineups keep the `dumper` identifier.
 
+## How the revised intake feeds the tower
+
+Use **Kicker cutaway** and **Tower cutaway** in the camera menu. Select **Fuel tests → Ground intake** for the live contact bench. The cutaways leave the mechanism visible and restore the previous section when you change cameras.
+
+1. The 2 in pickup runs opposite two 1.125 in silicone kickers. A 34T gear mesh on each side reverses the input. The right side drives the ground roller through a live shoe pivot and the left drives the lift roller. A captured aluminum bridge separates the ball from the bumper. The [two links](Library/kicker-review.md) rotate the lower shoe another 76° during the 108° fold. This keeps the lower shaft in the starting envelope without changing belt length.
+2. The fixed polycarbonate rear sides and clear .030 in sliding leaves overlap by .58 in when deployed and 12.18 in when stowed. Each leaf attaches along the top and leading edge of its moving return. The [assembly guide](fabrication/README.md) gives the rivet and bond locations. At full load, the modeled net drops 1.90 in on the sides and 1.12 in on the ends relative to the center. Its cross cords are split into spans for motion and STEP export. Check actual net tension and side bulging with the machine loaded.
+3. Two powered floor banks hand off across the passive throat and riser. The [relocated primer](Library/towerfeed-review.md) replaces the next idler. Its 13 stock [AndyMark 35A wheels](https://andymark.com/products/compliant-wheels) lift fuel into the tower at X −5.470, Z 8.833 in. Both bearing seats moved with the shaft. Paired 65T belts drive the 20T pulleys and a formed rear guard closes the opening. Nominal squeeze against the first opposing roller is .258 in.
+
+[254 Overload](https://www.team254.com/frc/2026/) informed the wide floor and drum layout. [2910's published feed details](https://www.chiefdelphi.com/t/2910-robot-reveal-2026-blitz/516325?page=5) informed the transition into the tower. The BEAN version retains independent speed control and a compliant entry row. Its pressure, geometry and motor settings are design assumptions. Metal parts use bare stock finishes. The standard 35A compound is green. The viewer's other color modes are inspection aids.
+
 ## Mechanical revision
 
 The [assembly and service guide](fabrication/README.md) includes the two machined intake covers, their curved nose inserts, the drive ratios and the checks to run before powering the robot.
@@ -15,29 +25,31 @@ The [assembly and service guide](fabrication/README.md) includes the two machine
 | [Shaft retention](Library/retain.md) | Drum drive dogs, stepped shoulders, tapped ends, washers, screws and clamped idlers close the shaft stacks. Hood trim pulleys engage machined D flats. |
 | [Belt protection](fabrication/README.md) | The outer plates, curved nose shoes and overhead guides stay installed throughout the 108° stroke. Four outboard screws release each cover. |
 
-The [sourcing audit](supplier-audit.csv) still follows the original 1,480 unlinked components from [the 1,701-body version](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/commit/37bd5bd5811d635620429169a27ef6a8b7a37960). In this revision, 828 have direct replacements, 410 were consolidated or retired and 242 retain custom geometry. One purchase can supply many bodies. Use the configurations to establish purchase quantities.
+The [sourcing audit](supplier-audit.csv) still follows the original 1,480 unlinked components from [the 1,701-body version](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/commit/37bd5bd5811d635620429169a27ef6a8b7a37960). In this revision, 823 have direct replacements, 417 were consolidated or retired and 240 retain custom geometry. One purchase can supply many bodies. Use the configurations to establish purchase quantities.
 
 ## Sourcing and fit
 
-The CAD and Playground share **2,119 occurrences**, of which **1,877 have a source**. The 127 catalog entries include stock and fitted parts as well as purchased hardware.
+The CAD and Playground share **2,269 occurrences**, of which **2,006 have a source**. The 136 catalog entries include stock and fitted parts as well as purchased hardware.
 
 | Geometry | Bodies | What it represents |
 | --- | ---: | --- |
-| Supplier CAD | 1,254 | Supplier solids with display simplifications such as thread envelopes and separated moving parts |
-| Machined hardware | 173 | Modified purchased parts, including faced sprockets, reworked pulleys and trimmed fasteners |
-| Cut stock | 121 | Tubing, sheet, tread, foam and shafts cut to size |
-| Machined stock | 227 | Purchased blanks with profiles, bores, flats, reliefs or turned features |
-| Fitted belt | 15 | FRCDesignLib smooth backing geometry fitted to the drive centers and widths |
-| Dimension model | 87 | One [PowerTye 50152](https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net) net modeled from published dimensions |
-| BEAN geometry | 242 | Custom surfaces, guides, mounting details and package envelopes with individual review notes |
+| Supplier CAD | 1,312 | Supplier solids with display simplifications such as thread envelopes and separated moving parts |
+| Machined hardware | 197 | Modified purchased parts, including faced sprockets, reworked pulleys and trimmed fasteners |
+| Cut stock | 114 | Tubing, sheet, tread, foam and shafts cut to size |
+| Machined stock | 260 | Purchased blanks with profiles, bores, flats, reliefs or turned features |
+| Fitted belt | 18 | FRCDesignLib smooth backing geometry fitted to the drive centers and widths |
+| Dimension model | 105 | One [PowerTye 50152](https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net) net modeled from published dimensions |
+| BEAN geometry | 263 | Custom surfaces, guides, mounting details and package envelopes with individual review notes |
 
 In the viewer, choose **Sourcing** in the color menu. Search for a part ID, supplier or SKU. Use **Isolate matches** and select a part to see its drawing assumptions, source and available STEP link. **Show all** restores visibility. The assembly CSV includes the same fields.
 
-The registers cover [FRCDesignLib and SDS](Library/sources.json), [intake and conveyor](Library/transfer_sources.json), [chains](Library/chain_sources.json), [structure and hardware](Library/hardware_sources.json), [hood](Library/hood_sources.json), [electrical](Library/electronics_sources.json), [mounts and bumpers](Library/mounts_sources.json), [motors and gearbox](Library/drivefit_sources.json), [fold fasteners](Library/coupling_sources.json), [shaft stacks](Library/retain_sources.json) and [guards and guides](Library/armor_sources.json). [Custom part notes](Library/exceptions.cjs) explain the remaining items. STEP exports simplify internal supplier geometry. The PlanetaryX cartridges retain their supplier envelopes and the visible input and output rotate independently.
+The registers cover [FRCDesignLib and SDS](Library/sources.json), [intake and conveyor](Library/transfer_sources.json), [chains](Library/chain_sources.json), [structure and hardware](Library/hardware_sources.json), [hood](Library/hood_sources.json), [electrical](Library/electronics_sources.json), [mounts and bumpers](Library/mounts_sources.json), [motors and gearbox](Library/drivefit_sources.json), [fold fasteners](Library/coupling_sources.json), [shaft stacks](Library/retain_sources.json) [guards and guides](Library/armor_sources.json), [side walls](Library/sidewall_sources.json) and [kicker hardware](Library/kicker_sources.json). [Custom part notes](Library/exceptions.cjs) explain the remaining items. STEP exports simplify internal supplier geometry. The PlanetaryX cartridges retain their supplier envelopes and the visible input and output rotate independently.
 
 ## Playground assumptions
 
-The [mass budget](Budget.csv) estimates 135.26 lb with bumpers and battery and 153.26 lb with the simulated 36-ball load. It includes 0.963 lb for the guards, posts, nose pieces and screws. Other subsystem weights remain estimates, including the allowance for the motor and jackshaft assembly. Weigh the finished hardware before relying on these numbers. The estimated center of gravity is 7.85 in high at start, 7.03 in deployed empty and 8.44 in deployed full. The tipping columns divide horizontal distance to the nearest wheel line by center-of-gravity height. Wheel centers are at ±10.875 in longitudinally and ±11.375 in laterally. Playground also accounts for the change in yaw inertia as the guarded arm and wall move.
+The [mass budget](Budget.csv) estimates 141.53 lb with battery and bumpers, 111.93 lb without them and 159.53 lb in the conservative 0.5 lb per ball layout. The [calculator](budget.cjs) uses mesh volumes for the revised moving assemblies, hopper, primer and floor, [WCP X60 weights](https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/physical-specifications) and allowances for unchanged subsystems. Estimated center heights are 7.77 in stowed, 6.90 in deployed and 8.29 in loaded. Playground uses the computed changes in yaw inertia and center height across 21 collector angles. Weigh the assembled machine before relying on these figures.
+
+A BEAN mechanism calculator comparison used one X60, 60 A stator limit, a 15 lb equivalent moving load, 8.42 in CG radius and 1,600 lb·in² inertia through 108°. The modeled move times without fuel for 24, 30 and 36 to 1 were .541, .445 and .394 s respectively. The installed 30 to 1 ratio has a modeled 25.8 A horizontal hold. The contact bench limits the return to 105°/s. The calculator does not include jammed fuel, sync errors or the full transient load on the four-bar. Validate bearing support, timing, current, kicker belt availability, tension and the loaded sheet clearances. The .00375 in nominal outer margin on the traveling sheets leaves very little tolerance for bow or assembly error.
 
 The programmed speed is 4.572 m/s. The nominal shooter setpoint is 1,590 rpm. Each released row draws energy from the flywheel, followed by recovery. Measure actual speed and tune under load.
 
@@ -45,6 +57,8 @@ The programmed speed is 4.572 m/s. The nominal shooter setpoint is 1,590 rpm. Ea
 
 - `sweep.cjs` samples the 108° arm travel with its coupled wall, 0–10° hood and up to 6.55 in of net rise. At half-degree arm steps the 265 poses have zero unexpected mesh crossings. The only crossings were the two urethane stops at full fold. This test excludes static pairs, pairs moving together, independent shaft spin, containment, elastic deflection and motion between samples.
 - Height is 21.95 in with the hood down and the net flat, 22.33 in with the hood raised and up to 28.46 in at full simulated net rise. Front extension reaches 11.58 in beyond the frame. Check clearance in the actual pose.
+- The [36-ball check](load-check.cjs) measures sphere-to-triangle clearances in the deployed CAD. Minimum clearances are .087 in at the pickup motor and .101 in at the net. The largest nominal side opening along the full-height panels is 5.35 in versus a 5.91 in ball. A passing static check cannot establish retention in a collision.
+- In the 960 Hz centered test, the first kicker contacts fuel at .159 s, handoff occurs at .297 s, primer contact at .509 s and drum contact at .541 s. The minimum modeled ball-to-bumper gap is .428 in. Braking the isolated kicker prevents pickup. Braking the isolated primer stalls the same single ball at the tower. These are diagnostic cases. The pickup and kickers share a drive on the actual machine. The ball uses estimated contact stiffness, effective roller slip and a 55 N drum traction limit. The viewer approximates local flattening at roller contacts. Prototype the two deep intake pinches before cutting production plates.
 - `fuel-check.cjs` tests capture, feed, launch and sensitivity to aim and speed. The folding wall produced 12 nominal HUB entries versus eight with the arm open. Ten perturbed bursts yielded 111 entries in 120 releases. These are simulation results. Playground credits scores through the match engine's HUB sensors.
 - The rig checks compare part transforms, four wheel and azimuth axes, motor shafts, the folding intake, hood, net deformation and replay against the CAD. Playground uses reduced collision geometry for real-time play.
 
@@ -55,6 +69,9 @@ Use Node 22 or newer with the Playground dependencies installed under `src/play`
 ```sh
 cd src/dumper-f3
 node assemble.cjs
+node budget.cjs
+node load-check.cjs
+node Library/kicker-check.cjs 1
 node render.cjs
 node build-check.cjs
 node verify.cjs
@@ -67,6 +84,7 @@ node src/play/build.cjs
 node build.mjs
 node src/play/dumper-rig-checks.mjs
 node src/play/dumper-f3-checks.mjs
+node src/play/hopper-checks.mjs
 node test-navigation.mjs
 node test-export.mjs
 ```

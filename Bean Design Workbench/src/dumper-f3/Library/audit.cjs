@@ -6,6 +6,7 @@ const fs=require('node:fs'),path=require('node:path')
 
 function superseded(p){
  const k=p.id
+ if(/^feed_idler(?:\.|$)/.test(k))return 'primer'
  if(/^[lr]_bow$/.test(k))return k[0]+'_track_1_tip'
  if(/^bat-?1(post|sill|foot)$/.test(k))return 'l_fold_base'
  if(/\.adapter$/.test(k))return k.replace('.adapter','.spline')

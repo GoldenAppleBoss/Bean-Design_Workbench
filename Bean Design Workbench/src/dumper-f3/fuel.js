@@ -4,6 +4,7 @@
  * Contact stiffness, slip, drag and wheel recovery are estimates, not measured values. */
 ;(() => {
 'use strict'
+if(typeof module!=='undefined'&&module.exports&&!globalThis.DF)require('./motion.js')
 const G=386.09, R=2.955, D=2*R, DT=1/960, rad=Math.PI/180, twopi=2*Math.PI
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
 const norm=Math.hypot
@@ -28,15 +29,15 @@ function wallX(fold){
   return 13.34
 }
 const rollers=[
-  [22.51938336,6.05,1.375,12.7,-382*.43,'pickup'],
-  [15.98,7.34,.625,12.9,0],
+  [22.51938336,6.05,1,12.375,-382/1.375*.59,'pickup'],
+  [17.57,3.25,.5625,11.20,382/1.375*.5625,'kicker'], [16.57098486305,7.28,.5625,11.75,382/1.375*.5625,'kicker'],
   [22.97,9.84,.315,12.9,0], [22.32,10.86,.315,12.9,0],
   [12,9,.44,9.18,0],
   ...Array.from({length:8},(_,i)=>[10.02-1.51*i,9.06-.254*i,.625,12.16,
     (i<4?2050:2250)*twopi/60*.625*.47,'bank']),
-  [-1.95,7.22,.625,12.15,68,'bank'],[-3.35,7.48,.625,12.15,68,'bank'],
-  [-.21,14.04,.625,12.15,-62,'tower'],
-  [-6.66,9.61,1.125,12,1100*twopi/60*1.125*.76,'primer']
+  [-1.95,7.22,.625,12.15,0],[-3.35,7.48,.625,12.15,0],
+  [-.21,14.04,.625,12.15,0],
+  [-5.47,8.832565535,1.125,12,1100*twopi/60*1.125*.76,'primer']
 ]
 // Face-normal restitution. tangential damping for a sliding contact.
 function contact(b,nx,ny,nz,depth,bounce=.18,loss=.015){
@@ -74,8 +75,14 @@ function roll(b,c){
   const du=drive?clamp((speed-vt)*.22,-normal*1.8,normal*1.8):0
   v[0]+=nx*normal-nz*du;v[1]+=ny*normal;v[2]+=nz*normal+nx*du
   if(drive==='pickup') b.intake=true
+  if(drive==='kicker'){
+    b.kickerWork=(b.kickerWork||0)+du*speed
+    b.kicker=true
+    if(z<5)b.lower=true
+    else b.upper=true
+  }
   if(drive==='bank') b.bank=true
-  if(drive==='primer') b.primer=true
+  if(drive==='primer'){b.primer=true;b.primerWork=(b.primerWork||0)+du*speed}
   const max=drive==='pickup'?1.25:.64
   if(depth>max)contact(b,nx,ny,nz,depth-max,0,0)
 }
@@ -101,6 +108,11 @@ class Fuel{
   reset(mode='pickup',options={}){
     this.mode=mode;this.options={offset:0,pitch:mode==='pass'?10:0,field:true,speed:1,range:118,...options}
     const {offset,range,speed,pitch}=this.options
+    // A disabled drive holds zero surface speed with finite friction. No
+    // enable flags gate capture or release. A passive idler has no drive tag.
+    const configured=rollers.map(c=>options[c[5]]===false?[...c.slice(0,4),0,c[5]]:c)
+    this.arm=configured.slice(0,5)
+    this.bed=configured.slice(5)
     this.hub={x:-range,y:0,z:72.05,r:20.51,outer:23.11,base:56.30,baseH:53.15,neck:19.37,lipZ:62.91}
     this.balls=[];this.time=0;this.left=0;this.log=[]
     this.angle=(30+clamp(pitch,0,10))*rad
@@ -108,6 +120,7 @@ class Fuel{
     const tire=this.targetRPM*twopi/60*2
     this.drum=[-8.24,14.96,2,12.15,tire,'drum']
     this.hood=[this.angle-.227,this.angle].map(phi=>[-8.24+7.96*Math.cos(phi),14.96+7.96*Math.sin(phi),.75,12.82,-.75*tire,'hood'])
+    this.toe=0;this.toeRate=0
     this.fold=0;this.wall=wallX(0);this.wallSpeed=this.angular=0;this.c=1;this.s=0
     this.stats={captured:0,shots:0,scored:0,misses:0,passes:0,blocked:0,exitSpeed:0,rpm:this.targetRPM,minRPM:this.targetRPM}
     this.status='Ready'
@@ -141,6 +154,8 @@ class Fuel{
         const fold=Math.min(108,105*this.time),wall=wallX(fold)
         this.wallSpeed=(wall-this.wall)/DT
         this.angular=(fold-this.fold)*rad/DT
+        const toe=globalThis.DF.linkage(fold*rad).toe
+        this.toeRate=(toe-this.toe)/DT;this.toe=toe
         this.fold=fold;this.wall=wall;this.c=Math.cos(fold*rad);this.s=Math.sin(fold*rad)
       }
       const s=this.stats
@@ -159,6 +174,30 @@ class Fuel{
         this.beams[i]=on
       }
     }
+  }
+  // Return supporting planes for the displayed foam at the solved ball
+  // center. Measure after projection, including the secondary moving shoe.
+  // These planes only deform the display mesh. roll() integrates impulses.
+  contactPatches(b){
+    if(!b||b.done||b.launched||b.p[2]>26||b.p[0]>29)return []
+    const out=[],[x,y,z]=b.p
+    const test=([u,w,r,width],arm=false,shoe=false)=>{
+      if(shoe){
+        const q=globalThis.DF.shoe,c=Math.cos(this.toe),s=Math.sin(this.toe),a=u-q.x,h=w-q.z
+        u=q.x+a*c-h*s;w=q.z+a*s+h*c
+      }
+      if(arm){
+        const a=u-12,h=w-9
+        u=12+a*this.c-h*this.s;w=9+a*this.s+h*this.c
+      }
+      const dx=u-x,dy=clamp(y,-width,width)-y,dz=w-z,d=norm(dx,dy,dz)
+      if(d>r&&d<r+R)out.push([dx/d,dy/d,dz/d,d-r])
+    }
+    this.arm.forEach((c,i)=>test(c,true,i===1))
+    for(const c of this.bed)test(c)
+    test(this.drum)
+    for(const c of this.hood)test(c)
+    return out
   }
   advance(b){
     const {p,v}=b
@@ -187,36 +226,49 @@ class Fuel{
     if(x<-19||x>28||Math.abs(y)>21||z>34)return
     if(b.nip&&!b.launched){this.nip(b);return}
     // Guides and contact surfaces in working attitude.
-    box(b,0,0,3.8,16.875,15.69,2.75,.05)
     local(b,12,9,this.c,this.s,this.angular,q=>{
       box(q,23.52,0,8.46,.5,12.9,1,.1)
       local(q,14.495,8.395,.8574929257125442,-.5144957554275265,0,w=>box(w,14.495,0,8.395,1.137,11.95,.055,.05))
       for(const side of [-1,1])box(q,17.55,side*13.025,8.345,6.53,.125,3.515,.08)
-      for(let i=0;i<4;i++){
-        const c=rollers[i]
-        roll(q,this.options.legacy&&!i?[23,6.18,1,12.7,c[4]*2/2.75,'pickup']:c)
-      }
+      for(let i=0;i<this.arm.length;i++)if(i!==1)roll(q,this.arm[i])
+      // Resolve the rigid backstop after the compliant tire impulses. The
+      // shield belongs to the folding cheeks and cannot push from the bumper.
+      const {x,z}=globalThis.DF.shoe,angle=this.toe
+      local(q,x,z,Math.cos(angle),Math.sin(angle),this.toeRate,w=>{
+        roll(w,this.arm[1])
+        box(w,17.24,0,5.255,.0625,11.17,1.425,.03)
+      })
     })
+    if(!b.received)b.bumperGap=Math.min(b.bumperGap??Infinity,Math.hypot(Math.max(0,Math.abs(p[0])-16.875),Math.max(0,p[2]-6.55))-R)
+    box(b,0,0,3.8,16.875,15.69,2.75,.05)
     box(b,(this.wall+1.66)/2,0,21.85,(this.wall-1.66)/2,13.85,.04,.19)
     box(b,1.52,0,17.84,.06,12.79,3.575,.05)
     v[0]-=this.wallSpeed
     box(b,this.wall-.059,0,16.885,.03125,13.87,4.475,.08)
     v[0]+=this.wallSpeed
-    for(const side of [-1,1])box(b,(this.wall+1.6)/2,side*13.18,16.9,(this.wall-1.6)/2,.1,4.65,.08)
-    for(let i=4;i<rollers.length;i++)roll(b,rollers[i])
+    for(const side of [-1,1]){
+      box(b,2.95,side*13.82875,12.5,6.25,.03125,4.4,.08)
+      box(b,5.425,side*13.82875,19.05,3.775,.03125,2.15,.08)
+      v[0]-=this.wallSpeed
+      box(b,this.wall-8.115,side*13.98125,14.945,8.205,.015,6.645,.08)
+      v[0]+=this.wallSpeed
+    }
+    for(const c of this.bed)roll(b,c)
     if(!b.launched){
-      if(!b.primer&&!b.bank){
-        this.drum[4]=this.stats.rpm*twopi/60*2
-        roll(b,this.drum)
-        for(const c of this.hood){c[4]=-.75*this.drum[4];roll(b,c)}
-      }
+      this.drum[4]=this.stats.rpm*twopi/60*2
+      roll(b,this.drum)
+      for(const c of this.hood){c[4]=-.75*this.drum[4];roll(b,c)}
       if(this.mode!=='burst'&&b.intake&&b.phase==='Loose')this.event(b,'Intake contact')
+      if(b.kicker&&b.phase==='Intake contact')this.event(b,'Kicker lift')
       if(this.mode!=='burst'&&!b.received&&b.intake&&x<14&&z>10&&z<22&&Math.abs(y)<11.5){
         b.received=true;this.stats.captured++;this.event(b,'Captured')
       }
-      if(b.bank&&b.phase!=='Feeding')this.event(b,'Feeding')
-      if(b.primer&&b.bank&&z>10.05&&z<13.6&&x<-2.6&&x>-4.9&&Math.abs(y)<10.2){
-        b.nip=true;this.event(b,'Primer engaged')
+      if(b.bank&&!b.feeding){b.feeding=true;this.event(b,'Feeding')}
+      if(b.bank&&b.primer&&!b.engaged){
+        b.engaged=true;this.event(b,'Primer engaged')
+      }
+      if(b.primer&&b.bank&&z>10.05&&z<15.9&&x<-2.6&&x>-5.2&&Math.abs(y)<10.2&&norm(x+8.24,z-14.96)<=R+2){
+        b.nip=true;this.event(b,'Drum contact')
       }else if(!b.blocked&&b.age>1.25&&Math.abs(y)<13&&x>-7&&x<25&&z<21&&norm(...v)<6){
         b.blocked=true;this.stats.blocked++;this.event(b,'Blocked')
       }
@@ -224,21 +276,24 @@ class Fuel{
   }
   nip(b){
     const {p,v}=b
-    // Rolling contact arc, from the primer tangent into the 4 in drum.
-    const z=p[2],exit=14.96+4.605*Math.sin(this.angle),s=Math.min(z,exit)
-    const a=clamp((s-9.61)/3.99,-.98,.98),b2=clamp((s-14.96)/4.605,-.98,.98)
-    const ca=Math.sqrt(1-a*a),cb=Math.sqrt(1-b2*b2)
-    const u=-6.66+3.99*ca,w=-8.24+4.605*cb
-    // Blend across the two contacts to represent a compressed foam patch.
-    const t=clamp(.5+(w-u)/2,0,1)
-    const slope=-(1-t)*a/ca-t*b2/cb
-    const nx=1/norm(1,slope),nz=-slope*nx
-    const command=(1-t)*129.6+t*this.stats.rpm*twopi/60*2*.875
-    const vt=nx*v[2]-nz*v[0]
-    const speed=Math.max(0,vt+clamp(command-vt,-8400*DT,8400*DT))
-    p[0]=(1-t)*u+t*w+t*(1-t)+slope*(z-s)
+    // Constrained drum contact starts only on the actual tire. Limit acceleration
+    // and compress the ball progressively against the opposed live hood.
+    const dx=p[0]+8.24,dz=p[2]-14.96,d=norm(dx,dz),nx=dx/d,nz=dz/d
+    const compression=.35*clamp((nz+.48)/.69,0,1)
+    const vt=nx*v[2]-nz*v[0],command=this.stats.rpm*twopi/60*2*.875
+    // Estimated maximum combined tire traction of 55 N on a 215 g ball.
+    const dv=55/.215/.0254*DT
+    const speed=Math.max(0,vt+clamp(command-vt,-dv,dv))
+    p[0]=-8.24+nx*(R+2-compression);p[2]=14.96+nz*(R+2-compression)
     v[0]=-speed*nz;v[2]=speed*nx;v[1]*=.985
-    if(z>=exit){
+    if(nz>=Math.sin(this.angle)){
+      // Sub-tick departure at the last hood tangent. Carry the remaining
+      // fraction of this 960 Hz step into free flight.
+      const over=(Math.atan2(dz,dx)-this.angle)*(R+2-compression)
+      const c=Math.cos(this.angle),s=Math.sin(this.angle)
+      p[0]=-8.24+c*(R+2-compression)-s*over
+      p[2]=14.96+s*(R+2-compression)+c*over
+      v[0]=-s*speed;v[2]=c*speed
       b.launched=true;this.stats.shots++
       this.stats.exitSpeed=speed/12
       // Energy removed from a 0.009 kg·m² effective rotating assembly.

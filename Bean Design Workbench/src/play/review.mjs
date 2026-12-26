@@ -3,7 +3,7 @@ import {reefProof} from './reef-detail.mjs'
 import {fuelProof} from './fuel-detail.mjs'
 import {otherProof} from './other-detail.mjs'
 import {f3} from './dumper-f3.mjs'
-const evidence={op26:[null,'The turret, feeder and hood are reconstructed from OP’s drawing package.'],...reefProof,...fuelProof,...otherProof,dumper:[null,'Dumper F3 uses the CAD assembly, including the telescoping hopper, elastic net, two roller banks and geared live hood. Fuel contact and net deflection are estimates.']}
+const evidence={op26:[null,'The turret, feeder and hood are reconstructed from OP’s drawing package.'],...reefProof,...fuelProof,...otherProof,dumper:[null,'Dumper F3 uses two powered kickers on a folding pickup, overlapping clear side walls and a 13-wheel tower primer. Fuel grip and net deflection are estimates.']}
 import * as T from 'three'
 import {reefManual,reefReview,reefHeld} from './review-reef.mjs'
 import {rebuiltManual,rebuiltReview} from './review-rebuilt.mjs'

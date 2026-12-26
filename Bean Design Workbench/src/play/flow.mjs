@@ -8,6 +8,7 @@ import {reefHeight} from './teams.mjs'
 import {rackTilt,remyPath,rackAngle,remySafety} from './meco.mjs'
 import {set6328,handleManta,rotateHood,darwinFront,maxSlam,minSlam,darwinPoints} from './advantage.mjs'
 import {cadPaths,rigData} from './paths.mjs'
+import DF from '../dumper-f3/motion.js'
 import {f3} from './dumper-f3.mjs'
 const {abs,min,max,hypot,cos,sin,PI}=Math
 const {pivot,parts,wall}=rigData.compactor
@@ -15,8 +16,8 @@ const [px,,pz]=pivot,D=.150114,R=D/2,dt=1/120
 const clip=(x,l,h)=>max(l,min(h,x)),approach=(a,b,d)=>a+clip(b-a,-d,d)
 const wheel=parts.primer,lip=parts.feed_lip
 const lx=lip.at[0],lz=lip.at[2],lipR=R+lip.size[0]/2-.0081
-const nip=R+wheel.size[0]/2,entry=wheel.at[0]+Math.sqrt(nip**2-(.27686-wheel.at[2])**2)
-const arm=['pickup','crash_beam','kicker','stripper','stripper_upper','apron'].map(k=>parts[k])
+const nip=R+wheel.size[0]/2,entry=wheel.at[0]+Math.sqrt(nip**2-(.27584-wheel.at[2])**2)
+const arm=['pickup','crash_beam','kicker','ground','guard','stripper','stripper_upper','apron'].map(k=>parts[k])
 export const isDumper=b=>(b.m.mechanism||b.m.id)==='dumper'
 export const isTrench=(x,y)=>abs(abs(x)-3.645)<.66&&abs(y)>2.735
 export const laneY=i=>(i-1.5)*.153162
@@ -69,8 +70,14 @@ function constraints(alpha){
  const S=sin(alpha),C=cos(alpha)
  return arm.map(p=>{
   let x=p.at[0]-px,z=p.at[2]-pz,t=alpha-p.angle
+  if(p===parts.ground||p===parts.guard){
+   const {x:u,z:v}=DF.shoe,a=DF.linkage(alpha).toe,xx=p.at[0]-u*.0254,zz=p.at[2]-v*.0254
+   x=u*.0254-px+cos(a)*xx-sin(a)*zz
+   z=v*.0254-pz+sin(a)*xx+cos(a)*zz
+   t+=a
+  }
   return {x:px+C*x-S*z,z:pz+S*x+C*z,c:cos(t),s:sin(t),r:R+(p.cylinder?p.size[0]/2:0),
-   w:p.cylinder?0:p.size[0]/2,h:p.size[2]/2,live:p===parts.pickup}
+   w:p.cylinder?0:p.size[0]/2,h:p.size[2]/2,live:p===parts.pickup?1:p===parts.kicker||p===parts.ground?-1:0}
  })
 }
 // Beyond the first driven roller the ball rests on the moving apron.
@@ -83,8 +90,8 @@ function advancePick(c,b){
  c.ball.x=a[0]+u*(z[0]-a[0]);c.ball.y=q.y;c.ball.z=a[2]+u*(z[2]-a[2])
  if(v>=7){
   c.pick=null
-  // Contact trial, t=0.352 s. The ball is falling onto the front bank.
-  c.ball.vx=b.f3?-1.308:-.7;c.ball.vz=b.f3?-1.299:.28
+  const handoff=rigData.compactor.handoff.v
+  c.ball.vx=b.f3?handoff[0]:-.7;c.ball.vz=b.f3?handoff[2]:.28
  }
 }
 function substep(b,ax,ay,angular){
@@ -153,9 +160,9 @@ function substep(b,ax,ay,angular){
   const f=c.ball
   f.ox=f.x;f.oy=f.y;f.oz=f.z
   if(f.z<base(f.x)+.013&&(!b.f3||f.x<=.298)){
-   // Behind the last driven bank the two idlers hand off to the primer.
+   // Two passive supports bridge the rear bank to the powered primer.
    // A ball stranded ahead of the first bank needs the moving arm/wall.
-   const speed=b.f3?(!enabled&&!loading?0:f.x<-.035?f3.primer*.028575*.76:
+   const speed=b.f3?(!enabled&&!loading?0:f.x<entry+.015?f3.primer*.028575*.76:
     (f.x<.12?f3.bank2:f3.bank1)*.015875*.47):f.x<.13?belt*1.47:belt
    if(b.teamFuel&&enabled&&!b.turret){
     // Roller traction follows the tangent of the inclined bed.
@@ -203,7 +210,7 @@ function substep(b,ax,ay,angular){
     if(d2>=o.r*o.r||d2<1e-10)continue
     let d=Math.sqrt(d2),pen=o.r-d,nx=x/d,nz=z/d
     if(!pass)load+=pen
-    if(o.live&&nz>0&&b.intaking){const k=min(dt*2.2,pen*.86);a.x-=nz*k;a.z+=nx*k}
+    if(o.live&&nz>0&&b.intaking){const k=o.live*min(dt*2.2,pen*.86);a.x-=nz*k;a.z+=nx*k}
     a.x+=nx*pen;a.z+=nz*pen
    }
    if(a.x>hem&&!pass)load+=a.x-hem
@@ -235,12 +242,15 @@ function substep(b,ax,ay,angular){
     const dx=a.x-b.teamFuel.x,r=hypot(dx,a.y)
     if(r<.249){a.x=b.teamFuel.x+.249*dx/(r||1);a.y*=.249/(r||1)}
    }
-   const half=h.dye?.302:high?.258:ma?.228:.257175
+   const half=h.dye?.302:high?.258:ma?.228:(a.x<.23368?13.7975:13.96625)*.0254-R
    a.x=clip(a.x,h.dye?-.296:b.remy?-.106:high&&a.z>.394?-.173:ma?-.113:entry,hem);a.y=clip(a.y,-half,half)
    // Constrain the crown near its tied edges and under the sloped nose.
    const end=key==='reblitz'?.424:key==='omega26'?.468:rim
    const bevel=max(0,1-(h.front-a.x)/.12)
-   const binding=rigid||b.f3?0:max(0,limit-rim)*max(0,(abs(a.y)-.196)*7)
+   // At full crown the cross cords turn down by 1.9 in at the side
+   // seams. Resolve the sphere against the sloped surface, not a flat lid.
+   const sideSlope=1.9/1.506614*clip((limit-rim)/f3.stroke,0,1)
+   const binding=b.f3?max(0,(abs(a.y)-11.06*.0254)*sideSlope+R*(hypot(1,sideSlope)-1)):rigid?0:max(0,limit-rim)*max(0,(abs(a.y)-.196)*7)
    const roof=rigid?limit-max(0,limit-.54)*clip((a.x-.241)/.174,0,1):limit-binding-(rim-end)*bevel
    a.z=clip(a.z,base(a.x),roof-R)
   }

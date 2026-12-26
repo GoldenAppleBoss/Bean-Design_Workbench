@@ -2,6 +2,7 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
+import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
@@ -24,7 +25,7 @@ const profiles={
  coral:[54,513,1.09,6.31,.277,.289,5.93,.904],
  algae:[58.4,519,1.055,6.94,.278,.287,5.64,.9],
  flex:[59,510,1.062,6.87,.281,.281,5.48,.896],
- dumper:[135.2629*.45359237,573,1.13,6.77,10.875*.0254,11.375*.0254,6.15,.92],
+ dumper:[balance.lb*.45359237,573,1.13,6.77,10.875*.0254,11.375*.0254,6.15,.92],
  darwin:[60.9,590,1.14,6.39,.269875,.282575,6.65,.937],
  remy:[56,507,1.07,6.44,.272,.273,5.95,.91],
  kit26:[45.9,349,.936,5.27,.26,.267,4.96,.874],
@@ -80,13 +81,9 @@ export function syncPayload(b){
  const lever=stow+extension*(nose-stow)
  let inertia=b.baseI+rollerKg*(lever*lever-stow*stow)
  if(b.f3){
-  // Budget.csv: the 11 lb collector rotates around (12,9) in. The moving
-  // centroid of the 3.5 lb wall and slides travels 70% of the wall stroke.
-  const {angle,front}=b.hopper
-  const arm=12+8.317814*cos(angle)+1.172162*sin(angle)
-  const slide=11.608+.7*(front-.338836)/.0254
-  const guards=12+6.5697524*cos(angle)+1.4629148*sin(angle)
-  inertia=b.baseI+.45359237*.0254**2*(11*(arm**2-10.544446**2)+3.5*(slide**2-11.608**2)+.9629*(guards**2-11.3611495**2))
+  // The two linked rollers, guards and wall contribute different yaw
+  // inertia at every pose. Use the same 21 samples as the CAD budget.
+  inertia=b.baseI+yawInertia(balance.yawDelta,cap(b.deploy,0,1))
  }
  if(b.type==='seed')inertia=b.deploy?yawInertia(pitchI,b.deploy):yawInertia(pickupI,extension)
  let reach=b.type==='panel'?.17:b.type==='coral'?.22+lift*.132:b.type==='algae'?.36:.19
@@ -163,7 +160,7 @@ export function driveForces(b,slope,dt,yawError=b.requestYaw){
  const onyx=(b.m.mechanism||b.m.id)==='strata'
  const raised=onyx&&b.job&&['low','high','gem','jewel','slot'].includes(b.job.mode)
  // F3 budgeted CG at rest, deployed empty and at the 36-piece load.
- const height=b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(7.797-.774*b.deploy+1.428*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
+ const height=b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(yawInertia(balance.height,cap(b.deploy,0,1))+balance.loadedRise*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
  let tx=cap(height*((b.ax||0)*c+(b.ay||0)*s)/(G*u),.47)
  let ty=cap(height*((b.ay||0)*c-(b.ax||0)*s)/(G*w),.47)
  const grip=b.mu*(slope?.73:1)*(raised?1-.74*Math.sin(PI*b.job.t):1),tip=cap((height-.315)*1.44,.26)
@@ -302,6 +299,3 @@ export function driveForces(b,slope,dt,yawError=b.requestYaw){
  body.applyImpulse({x:pushX*dt,y:pushY*dt,z:0},true)
  body.applyTorqueImpulse({x:0,y:0,z:twist*dt},true)
 }
-
-
-

@@ -1,0 +1,94 @@
+{
+  "kickerbelt": {
+    "name": "Generic Belt",
+    "match": "Kicker · belt",
+    "id": "696f45de-2550-4c0a-bb53-f8478311ad5f",
+    "url": "https://cad.onshape.com/documents/3b1327a7833c100083f0c653/v/1d3f1baa433a509f7f53e673/e/08ec6b96e716b1b767ec5db3",
+    "config": "70T and 61T transfer belts, 49T shoe drive. HTD 5M, 9 mm wide, matching 15T pulleys. Verify actual stock and tension.",
+    "stepSHA256": {
+      "PrimerFinal.step": "d37b46422cc985ba38f4894862a95ac8aebc53c4481385372946960261f3a16d",
+      "PickupFinal.step": "398b8805b223f74f889372320d4c626fa38ee29c4c534b4db6854e5c07d2e40f"
+    },
+    "kind": "Fitted belt"
+  },
+  "kickerround": {
+    "name": "Aluminum Round Tube (WCP)",
+    "match": "Kicker · round",
+    "id": "175613b4-c275-4f33-878b-ea4af1386056",
+    "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f",
+    "config": "1.25 in OD × 1.125 in ID pickup, 24.770 in long. 1 × .875 in tubes for upper and ground kickers, 23.5625 in and 22.4375 in respectively.",
+    "stepSHA256": {
+      "Bank243.step": "f1cc9be23b490c34e2e54f4afc8ba1eb8d33cb25df66a720ccb914c9cfe3b80a",
+      "Round26.step": "e825ec07653e0d80908424bed0c9d9c047c75efc9d45cdc0fe9ef57647e34a65"
+    },
+    "kind": "Machined stock"
+  },
+  "kicker1263": {
+    "name": "WCP-1263 · 1.25\" OD x 1.125\" ID x 0.0625\" Silicone Round Tube Stock (47\" L, 45A)",
+    "url": "https://cad.onshape.com/documents/3b5401640ef22de2734a0291/w/8cd1d32d3c685d7f083a288b/e/ffa438b941b78de6425b5d5f",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1263.step",
+    "match": "Kicker · 1263",
+    "kind": "Machined stock",
+    "config": "23.50 and 22.40 inches. Slit stock and rewrap for 1 in core OD, leaving room for the adhesive.",
+    "stepSHA256": {
+      "WCP-1263.step": "dd20926292e9e782b2bf991d4e195d953670c511701beede9c5eefc732979549"
+    }
+  },
+  "kicker1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "match": "Kicker · 1317",
+    "kind": "Machined stock",
+    "config": "Two opposed 1/4 in drive cheeks and two inboard countershaft bridges. Bearing counterbores face out. Four tab pockets face inward.",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    }
+  },
+  "kicker0914": {
+    "name": "WCP-0914 · .500\" OD x .159\" ID Rounded Hex Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d442748547efca76e655c5b7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
+    "match": "Kicker · 0914",
+    "kind": "Machined stock",
+    "config": "Tap the WCP 1/2 in rounded hex at each screw seat. Cut lengths defined by kicker.py.",
+    "stepSHA256": {
+      "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+    }
+  },
+  "kicker1142": {
+    "name": "WCP-1142 · .75\" OD x .500\" Hex ID Aluminum Round Tube Stock",
+    "url": "https://wcproducts.com/products/wcp-1142",
+    "match": "Kicker · 1142",
+    "config": "Face and turn .644 in OD hex spacers for the reversing shaft and two kickers. See kicker.py for the axial stack.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1142.step",
+    "stepSHA256": {
+      "WCP-1142.step": "82c4231b8f80a5b155ec811155d47902cfcd1285bf32501303124fd1aed0fc74"
+    },
+    "onshape": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/3cbf2b657b4a7dd87a616928",
+    "kind": "Machined stock"
+  },
+  "kicker0230": {
+    "name": "WCP-0230 · 2\" WD x #10-32 ID x 3/8\" OD Aluminum Threaded Hex Standoffs",
+    "url": "https://wcproducts.com/products/wcp-0230",
+    "match": "Kicker · 0230",
+    "config": "Trim four threaded spacers to 1.175 in. Dress ends and chase #10-32.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0230.step",
+    "stepSHA256": {
+      "WCP-0230.step": "2e7a979c0c53c22022df68725b17c9398d873188a71e21f66f6b3a8a06d1a043"
+    },
+    "onshape": "https://cad.onshape.com/documents/972c36463156773c01fdf488/w/5a8ef3694cc56b9072760c76/e/45a7e981a03090bd752eec1a",
+    "kind": "Machined hardware"
+  },
+  "kicker1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "match": "Kicker · 1316",
+    "kind": "Machined stock",
+    "config": "Twin 3/16 in rocker cheeks. Face the inboard side, bore the axles and machine the two shield tab pockets.",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    }
+  }
+}

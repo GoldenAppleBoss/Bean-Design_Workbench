@@ -1,12 +1,13 @@
 // Dumper F3. SI units and radians, positive shaft magnitudes. Shared by
 // match, inspector and review. The CAD and contact trials use inches.
+import {rigData} from './paths.mjs'
 const {PI}=Math
 export const f3=Object.freeze({
  capacity:36,rate:13.73,speed:4.572,
  stow:.338836,deploy:.633476,rim:.55499,stroke:.16637,
  fold:108*PI/180,close:105*PI/180,open:3.39,pass:PI/18,
  pickup:382/1.375,bank1:2050*PI/30,bank2:2250*PI/30,primer:1100*PI/30,
- rpm:1590,recovery:.105,drumRadius:.0508,transfer:.230,
+ rpm:1590,recovery:.105,drumRadius:.0508,transfer:rigData.compactor.handoff.time,feed:rigData.compactor.handoff.feed,
  // 4 in drum opposed by 1.5 in live rollers at twice the shaft speed.
  metresPerRpm:PI/30*.0508*.875
 })

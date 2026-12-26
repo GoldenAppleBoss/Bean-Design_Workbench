@@ -11,7 +11,7 @@ const Hub=(()=>{
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
   ['hopper','Lowline H','Hero Heist','Shared hopper with a retractable roof and short shooter lanes.','hopper',554],
-  ['reference','Dumper F3','REBUILT','Guarded folding pickup, coupled hopper wall and four-wide shooter.','dumper',2119],
+  ['reference','Dumper F3','REBUILT','Two powered kickers, overlapping clear hopper sides and an inboard primer feeding a four-wide drum.','dumper',2269],
   ['relay','Relay','Hero Heist','Six-ball transfer with an elevated shooter.','relay',399],
   ['park','Lowline S','Hero Heist','Low chassis with captive lanes and no lift.','park',477],
   ['climb','Lowline C','Hero Heist','Telescoping lift and face clamp.','hang',434],
@@ -39,7 +39,7 @@ const Hub=(()=>{
   ['c2-climb','Lowline C2','Medium climb','hang','capture',SECURE.files['Climb.html'],'4.45 s','Watch the lift from alignment and try a missing grip signal.'],
   ['retention','Lowline C2','Ball retention','park','capture',null,'Interactive','Compare open and closed gates under braking.'],
   ...[
-   ['pickup','Ground intake','Follow one ball over the bumper and into the split conveyor. Vary its lateral offset to test the edges.'],
+   ['pickup','Ground intake','Follow the ground kicker, lift roller and primer. Try both cutaway cameras and vary the pickup offset.'],
    ['burst','Four-wide burst','Watch three rows feed. Compare the final row with the wall held open and with the intake folding.'],
    ['pass','Pass','The hood turns 10° to flatten the shot from 60° to 50°. Follow the first landing.'],
    ['close','Hub shot','Track one ball from the roller bed through the primer and live hood into the hub.'],
@@ -327,12 +327,12 @@ const Hub=(()=>{
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head(name,jump('cad-reference','View CAD')+exportLink('reference',name)+'<a class="hub-action primary" href="#playground/rebuilt/dumper">Play REBUILT</a>')}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">REBUILT <span></span> BEAN 1833</div>
-    <h2>One arm feeds the last row</h2><p>The 2.75 in roller lifts fuel over the bumper. As the intake folds, the front wall pushes the remaining balls onto two banks of powered rollers.</p>
+    <h2>One arm feeds the last row</h2><p>A 2 in pickup and two driven kickers lift fuel over a separate bridge. Clear sides telescope with the front wall. The roller floor feeds a row of compliant wheels at the tower entrance.</p>
     <div class="hf-actions">${jump('dumper-pickup','Watch intake','play','primary')}${jump('dumper-burst','Watch burst','play')}</div></div>
     <button class="hf-stage" aria-label="Inspect Dumper F3" onclick="tab('cad-reference')">${pic('dumper')}</button></section>
    <dl class="bio-metrics"><div><dt>Stowed height</dt><dd>21.92 in</dd></div><div><dt>Layout study</dt><dd>36 balls</dd></div><div><dt>CAD assembly</dt><dd>${count.toLocaleString('en-US')} parts</dd></div><div><dt>Shot elevation</dt><dd>50°–60°</dd></div></dl>
    <div class="hub-reels">${cards.join('')}</div>
-   <section class="bio-notes"><div><h2>Test the pickup</h2><p>In the centered simulation the ball makes first contact after 0.122 s and enters the hopper at 0.352 s. Try an offset pickup, then follow the transfer through the primer.</p></div>
+   <section class="bio-notes"><div><h2>Test the pickup</h2><p>Use Kicker cutaway to see the lower roller lift fuel off the carpet. Switch to Tower cutaway to watch the primer feed the drum. In the centered test the ball entered the hopper in 0.30 s.</p></div>
     <div><h2>Compare the last four balls</h2><p>With the intake down, eight of twelve balls reached the hub in the nominal simulation. Folding the intake moved the last row onto the conveyor and all twelve scored.</p></div></section>
    <div class="cad-links"><a class="hub-action" href="${dumperViewer}" target="_blank" rel="noopener">Open full model ↗</a>${jump('reference-f','Archived Dumper F')}${jump('examples','Worked studies')}</div>
    <p class="bio-caveat">The 36-ball layout checks clearance. The contact test uses 12 balls. Playground adjusts wheel speed for range and includes field collisions.</p></div>`

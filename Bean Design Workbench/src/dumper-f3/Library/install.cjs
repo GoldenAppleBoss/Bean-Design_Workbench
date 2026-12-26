@@ -5,7 +5,7 @@ module.exports=function fitCatalog(M){
  require('./swerve.cjs')(M,'Y')
  const before=M.parts.filter(p=>!p.source).map(({id,label,group,pos})=>({id,label,group,pos:pos.slice()}))
  const lib={...require('./sources.json')}
- for(const group of ['transfer','chain','electronics','hardware','mounts','hood','coupling','retain','drivefit','armor']){
+ for(const group of ['transfer','chain','electronics','hardware','mounts','hood','coupling','retain','drivefit','armor','towerfeed','kicker','sidewall']){
    if(group==='coupling')require('./bankdrive.cjs')(M)
    require('./'+group+'.cjs')(M)
    for(const [id,record] of Object.entries(require('./'+group+'_sources.json'))){
@@ -13,6 +13,7 @@ module.exports=function fitCatalog(M){
      lib[id]=record
    }
  }
+ require('./rim.cjs')(M)
  const indices=new Map(),mesh=[]
  for(const p of M.parts){
    if(!indices.has(p.mesh))indices.set(p.mesh,mesh.push(M.mesh[p.mesh])-1)
@@ -41,7 +42,7 @@ module.exports=function fitCatalog(M){
  const sources=Object.entries(lib).sort((a,b)=>b[1].match.length-a[1].match.length)
  for(const p of M.parts){
    if(!p.source){
-     p.review=require('./exceptions.cjs')(p)
+     p.review??=require('./exceptions.cjs')(p)
      continue
    }
    const match=sources.find(([key,s])=>p.source.includes(s.match))
@@ -54,6 +55,7 @@ module.exports=function fitCatalog(M){
    if(!ids.length)delete lib[key] // Superseded during the drive and retention retrofit.
  }
  assert.equal(new Set(M.parts.map(p=>p.id)).size,M.parts.length)
+ require('./stock-finish.cjs')(M)
  require('./audit.cjs')(before,M)
  console.log('F3 CAD:',M.parts.length,'occurrences,',mesh.length,'mesh definitions,',M.parts.filter(p=>p.catalog).length,'source-linked occurrences')
  return M

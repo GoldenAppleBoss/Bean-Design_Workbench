@@ -46,7 +46,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')
 
 <script src="assets/fflate-c3b34f2e9f5e.js"></script>
 <script>
-const beanFiles={"assembly":"assets/dumper-f-f629f1df82ef.zip","local-python":"assets/local-python-81d219b35693.zip","local-pdf":"assets/local-pdf-2e4d829c6b54.zip","local-worker":"assets/local-worker-95f31386f850.js","licenses":"assets/licenses-a575cececc99.txt","corpus":"assets/research-5f98c20a3a68.zip","database":"assets/library-68cdc0ae9cfb.bin","fflate":"assets/fflate-c3b34f2e9f5e.js","vault":"vault-496d16ebe804.zip","agentMap":"agent-map-f3d362b54e12.md","study":"experiments-425162132b9a.js","examples":"studies-bff40981b96d.gz"};
+const beanFiles={"assembly":"assets/dumper-f-f629f1df82ef.zip","local-python":"assets/local-python-81d219b35693.zip","local-pdf":"assets/local-pdf-2e4d829c6b54.zip","local-worker":"assets/local-worker-95f31386f850.js","licenses":"assets/licenses-a575cececc99.txt","corpus":"assets/research-5f98c20a3a68.zip","database":"assets/library-68cdc0ae9cfb.bin","fflate":"assets/fflate-c3b34f2e9f5e.js","vault":"vault-496d16ebe804.zip","agentMap":"agent-map-f3d362b54e12.md","study":"experiments-425162132b9a.js","examples":"studies-5a0cb8345eee.gz"};
 window.__beanAppReady=(async()=>{
  try{
   const res=await fetch(beanFiles.database);
@@ -54,7 +54,7 @@ window.__beanAppReady=(async()=>{
   window.beanData=JSON.parse(new TextDecoder().decode(fflate.gunzipSync(new Uint8Array(await res.arrayBuffer()))));
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
-   s.src="studio-da50c617f9ff.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
+   s.src="studio-c1faffa98e53.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
    document.body.append(s)
   });
  }catch(e){

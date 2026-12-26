@@ -1,0 +1,52 @@
+{
+  "wall1314": {
+    "name": "WCP-1314 · 3/32\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1314",
+    "match": "Wall · WCP-1314",
+    "config": "Flat guard with four .350 diameter counterbores .067 deep on outer face, profile unchanged.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1314.step",
+    "stepSHA256": {
+      "WCP-1314.step": "c82d9d26393632cd68a594556a4b42587f3859cb5b1c54915f27c912549fd8b1"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/30b96dcea5c664f5bdfc65a0",
+    "kind": "Machined stock"
+  },
+  "wall1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1317",
+    "match": "Wall · WCP-1317",
+    "config": "Cut and face each nose lamination to .225 inch. Fit three per side.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "kind": "Machined stock"
+  },
+  "wall0230": {
+    "name": "WCP-0230 · 2\" WD x #10-32 ID x 3/8\" OD Aluminum Threaded Hex Standoffs",
+    "url": "https://wcproducts.com/products/wcp-0230",
+    "match": "Wall · WCP-0230",
+    "config": "Cut posts to .675 inch and chase #10-32 threads.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0230.step",
+    "stepSHA256": {
+      "WCP-0230.step": "2e7a979c0c53c22022df68725b17c9398d873188a71e21f66f6b3a8a06d1a043"
+    },
+    "onshape": "https://cad.onshape.com/documents/972c36463156773c01fdf488/w/5a8ef3694cc56b9072760c76/e/45a7e981a03090bd752eec1a",
+    "kind": "Machined hardware"
+  },
+  "wallPC": {
+    "name": "Johnston Industrial Plastics 8010 0030 · clear polycarbonate",
+    "url": "https://www.johnstonplastics.com/wp-content/uploads/2023/07/General-Purpose.pdf#page=1",
+    "match": "Wall · JIP-8010-0030",
+    "kind": "Machined stock",
+    "config": "Clear .030 inch sheet. Route the sliding leaves to the sidewall profile, deburr and round exposed edges."
+  },
+  "wallTape": {
+    "name": "3M VHB 5925 · black acrylic foam tape",
+    "url": "https://multimedia.3m.com/mws/media/2366505O/3M-VHB-Tape-5925.pdf",
+    "match": "Wall · 3M-5925",
+    "kind": "Cut stock",
+    "config": "Nominal .025 inch. Slit to .220 and .210 wide and test adhesion to bare aluminum and clear polycarbonate."
+  }
+}
