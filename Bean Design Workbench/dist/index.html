@@ -54,7 +54,7 @@ window.__beanAppReady=(async()=>{
   window.beanData=JSON.parse(new TextDecoder().decode(fflate.gunzipSync(new Uint8Array(await res.arrayBuffer()))));
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
-   s.src="studio-5c75a4feeb2f.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
+   s.src="studio-914acf4a3510.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
    document.body.append(s)
   });
  }catch(e){

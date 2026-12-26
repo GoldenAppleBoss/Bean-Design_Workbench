@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {f3} from './dumper-f3.mjs'
+import DF from '../dumper-f3/motion.js'
 
 // CAD uses inches and mesh vertices in thousandths of an inch. Bake the rest
 // pose once per rigid link, retaining the source triangles and per-part colour.
@@ -12,7 +13,7 @@ function beltTrace(p,vertices){
  for(let i=3;i<vertices.length;i+=12)beltPath.push([vertices[i]*inch,vertices[i+2]*inch])
  const [shaft,radius]=p.id==='trim.belt'?['trim',.495]:
   p.id.includes('pickup')?['pickup',.747]:p.id.includes('primer')?['primer',.621]:
-  [p.pos[0]>5?'bank1':'bank2',.464]
+  [p.bankDrive||(p.pos[0]>5?'bank1':'bank2'),.464]
  // Positive shaft rotation around Y runs against the fitted ring order.
  return {beltPath,beltTravel:b=>-rotation[shaft](b)*radius*inch}
 }
@@ -73,7 +74,7 @@ function batches(data,inspect,colors){
   const frame=module!=null||['Swerve','Chassis','Bumpers'].includes(p.group)
   const tint=!inspect&&p.group==='Bumpers'&&['#d62942','#a61934'].includes(p.color)
   const vertical=p.spin==='drive'||p.spin==='steer'
-  const key=[p.motion,p.slide,p.zig,p.motion==='warp'&&p.pos[1],p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
+  const key=[p.motion,p.pitchIndex,p.slide,p.zig,p.motion==='warp'&&p.pos[1],p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
   if(!links.has(key))links.set(key,{rows:[],module,joint,frame,tint})
   links.get(key).rows.push(p)
  }
@@ -92,7 +93,7 @@ const rotation={
  pickup:b=>b.roller,bank1:b=>-b.belt,bank2:b=>-(b.rearBelt??b.belt*f3.bank2/f3.bank1),
  primer:b=>-(b.primer??b.belt*f3.primer/f3.bank1),
  tower:b=>b.belt*108/f3.bank1,idler:b=>-b.belt*108/f3.bank1,
- drum:b=>b.rotor,live:b=>-2*b.rotor,motor:b=>-b.rotor*2650/f3.rpm,fold:b=>-1.5*b.hopper.angle,
+ drum:b=>b.rotor,live:b=>-2*b.rotor,motor:b=>-b.rotor*80/48,fold:b=>-1.5*b.hopper.angle,
  trim:b=>17.5*b.hoodAngle
 }
 export function dumperRig(data,bot,updates,{skin,colors,inspect}){
@@ -112,6 +113,10 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
   return rest
  }
  const {links,replay}=batches(data,inspect,colors)
+ // One motion track serves corresponding links on both sides. The links
+ // start at each pitch pin with the plate extending to the following one.
+ const chainRest=DF.chainPath(0)
+ let chain=chainRest,chainAngle=0
  if(replay)bot.hopperReplay=replay
  for(const {variants,p,module,joint,frame,axis} of links){
   const {geometry,records}=variants[bot.team]||variants[0]
@@ -129,6 +134,17 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
     if(Math.hypot(u,v)>.075)link.rotation.z=Math.atan2(v,u)
    })
    if(joint==='wheel')parent=pivot(parent,'Wheel '+module,axis,(link,b)=>link.rotation.y=b.pods?.[module]?.roll??(b.meters||0)/.0508)
+  }else if(p.motion==='chain'){
+   const start=chainRest[p.pitchIndex]
+   parent=pivot(root,'Fold chain '+p.pitchIndex,[start.x,0,start.z],(link,b)=>{
+    if(chainAngle!==b.hopper.angle){
+     chainAngle=b.hopper.angle
+     chain=DF.chainPath(chainAngle)
+    }
+    const step=chain[p.pitchIndex]
+    link.position.set(step.x*inch,0,step.z*inch)
+    link.rotation.y=step.angle-start.angle
+   })
   }else if(p.motion==='arm')parent=pivot(root,'Intake pivot',[12,0,9],(link,b)=>link.rotation.y=-b.hopper.angle)
   else if(p.motion==='hood')parent=pivot(root,'Hood sector',[-8.24,0,14.96],(link,b)=>link.rotation.y=-b.hoodAngle)
   else if(p.motion==='pinion')parent=pivot(root,'Hood pinion',[1.02859,0,14.79822],(link,b)=>link.rotation.y=17.5*b.hoodAngle)

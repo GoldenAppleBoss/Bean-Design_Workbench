@@ -4,19 +4,44 @@
 
 Select **Dumper F3** in Robots & Projects or the REBUILT garage. From a served copy of `dist`, open [the burst demonstration](http://127.0.0.1:8183/play/Dumper-F3.html?run=burst) or [the Playground inspector](http://127.0.0.1:8183/play/inspect.html?inspect=dumper&run=hopper). The viewer includes a source link for catalog parts, an assembly CSV and stowed or deployed solid STEP export. The old F remains available as a historical version. Existing Playground lineups keep the `dumper` identifier.
 
+## What changed
+
+The [occurrence audit](supplier-audit.csv) follows all **1,480 previously unlinked components** in [the earlier 1,701-part assembly](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/commit/37bd5bd5811d635620429169a27ef6a8b7a37960). It records 822 direct replacements, 363 details consolidated or retired and 295 retained parts. For example, the new electrical assemblies supersede the individually drawn sockets, labels and terminals. Retired details point to the assembly or support that took their place.
+
+The shared CAD and Playground model now contains **1,902 occurrences** and 427 mesh definitions. Of those occurrences, **1,607 have sources** across 85 catalog records. A purchase can yield many bodies. For example, each pulley can include two flanges and the two chain loops have 352 bodies between them. The assembly CSV counts bodies. Use the supplier configurations to determine purchase quantities.
+
+| Geometry in the viewer | Bodies | What it represents |
+| --- | ---: | --- |
+| Supplier CAD | 1,093 | Supplier hardware and assemblies with display simplifications such as thread envelopes and separated moving parts |
+| Machined hardware | 140 | Purchased parts with local changes such as faced hubs, trimmed shafts or bored pulleys |
+| Cut stock | 125 | Supplier tube, tread, foam, sheet and shaft stock cut to size |
+| Machined stock | 149 | Supplier blanks with custom profiles, holes, flats, reliefs or turned features |
+| Fitted belt | 13 | FRCDesignLib backing geometry fitted to the mechanism centers and widths |
+| Dimension model | 87 | One PowerTye net modeled from published measurements |
+| BEAN geometry | 295 | Custom parts and unresolved interfaces with individual review notes |
+
+In the standalone viewer, choose **Sourcing** in the color menu. Select a sourcing category under **Assembly**, or search for a supplier, SKU or part ID. Choose **Isolate matches** to inspect the results. Selecting a part reveals its source, configuration and available STEP link or the reason for retaining the local geometry. **Show all** restores visibility. The CSV includes the same sourcing fields.
+
 ## Sourcing and fit
 
-The [source register](Library/sources.json) records configurations, URLs and hashes of the FRCDesignLib input files. The viewer and Playground share the same 1,701 assembly occurrences. Of those, 221 have direct source links. A single purchased item can span multiple occurrences, such as a motor and shaft or the cords of a net. Use the assembly list to review geometry, not as a purchase order.
+Each register links to the source and records the configuration. The STEP hashes identify the input geometry used by the converters.
 
-| Item | Installed configuration | Adaptation |
-| --- | --- | --- |
-| [SDS MK5n](https://www.swervedrivespecialties.com/products/mk5n-swerve-module) | Two A modules at rear left and front right, two B modules at the opposite corners. X60 drive and X44 steering. | Transverse installation saves about 1.2 in along the chassis compared with the [MK5i](https://www.swervedrivespecialties.com/products/mk5i-swerve-module) layout tested. Shortened rails, raised bridges and 0.190 in drive spacers clear the feed supports. |
-| Kraken X60 and X44 | 16 X60s including four drive motors, four X44s for steering | Split rotating shafts, trimmed spline lengths and simplified housing interiors. Shaft speeds use nominal gearing. |
-| WCP aluminum stock | Five full-pattern 2 × 1 × 1/16 in box rails and beams. Four 1.25 in OD pickup, kicker and hood cores. Twelve 1 in OD × 0.875 in ID conveyor tubes cut to 24.3 in. | Cut and relieved to fit. The sleeves, end plugs, mount profiles and shaft interfaces still require fabrication review. |
-| Transmission and primer | Eight 20T or 24T pulleys, eleven belt runs, thirteen 2.25 in 35A compliant wheels and one 1/2 in hex shaft | Smooth belt envelopes fitted to centers and widths. Check tooth counts, tension and wrap before ordering. |
-| [PowerTye 50152](https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net) | One 15 × 15 in adjustable cargo net, nominal 2 in mesh, 4.4 mm cord and six hooks | Modeled from published dimensions. The 26.32 × 22.88 in deployed span gathers as the wall retracts. Hook contours, gather and loaded crown are estimates. Verify attachment tails, pretension and retention on hardware. |
+| Register | Installed parts and adaptations |
+| --- | --- |
+| [Base library](Library/sources.json) | Four transverse [SDS MK5n](https://www.swervedrivespecialties.com/products/mk5n-swerve-module) modules in mirrored A/B pairs. The robot uses 16 Kraken X60s and four X44s, five 2 × 1 in patterned beams, 13 compliant primer wheels and ten 20T or 24T pulleys. |
+| [Intake and conveyor](Library/transfer_sources.json) | WCP-1238 and 1239 hubs, flanged bearings, rounded hex shafts, silicone treads and twenty WCP-1420 pulleys. The eight floor tubes are 23.32 in long and the four rear tubes are 24.12 in. Two 1:1 drives connect the floor motors to the roller banks. |
+| [Fold drive](Library/chain_sources.json) | Two 44-pitch WCP-0764 chains on faced 12T and 18T sprockets. The CAD and Playground advance plates, pins and bushes around the same pitch path. |
+| [Fasteners, structure and gears](Library/hardware_sources.json) | Screws, washers, nuts, rivets, sleeves, spacer stacks, guards and machined plates. The 80T and 48T 20 DP gears keep the original 5:3 ratio. |
+| [Hood](Library/hood_sources.json) | Two 25.39 in live rollers with flanged hubs, bearings and through shafts. The WCP-1802 trim pulleys have D bores matched to milled flats on the WCP-0910 and 0913 shafts. |
+| [Electrical](Library/electronics_sources.json) | MK battery, VH-109 radio, REV PDH and fuse bodies, Eaton breaker, roboRIO 2.0 and Pigeon 2. The modeled fuses establish package size only. |
+| [Mounts and bumpers](Library/mounts_sources.json) | Eight cone mount sets, four lengths of WCP-2497 foam, slotted stages and braces. The side brackets are trimmed to clear the swerve modules. |
+| [PowerTye 50152](https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net) | One 15 × 15 in adjustable net with nominal 2 in mesh, 4.4 mm cord and six hooks. The modeled 26.32 × 22.88 in span gathers on retraction. Hook shape, gather and loaded crown are estimates. |
 
-Supplier solids are simplified for browser rendering and faceted STEP. The net uses a dimension-based model. Custom geometry remains for the mechanism cheeks, cam guides, mounts, drive interfaces, sleeves, fastener details and other fitted parts. This is a simulation and packaging model. Verify internal supplier interfaces, tolerance stacks, clearances under load and game rules before fabrication.
+### Fabrication review
+
+This model is for packaging and simulation. The remaining [review notes](Library/exceptions.cjs) cover routed cables and battery restraints, bumper backing and covers, tuned contact surfaces, sensor envelopes, gearbox and motor interfaces, followers and fitted supports. The 13 belt runs and the dimensioned net are separate from the supplier hardware totals.
+
+Before fabrication, resolve the torque connection between the 18T fold sprocket and the pickup cheek, pivot fits, trim shaft retention, reduction packages, belt wrap and tension, and tread and net retention. Confirm mounting details, electrical protection and clearances under load. The faceted exports simplify internal supplier features. Thread contacts and the nominal fit between fuse blades and spring terminals require separate inspection.
 
 ## Playground assumptions
 
@@ -26,7 +51,7 @@ The programmed speed is 4.572 m/s. The nominal shooter setpoint is 1,590 rpm. Ea
 
 ## Checks
 
-- `sweep.cjs` samples the 108° arm travel with its coupled wall, 0–10° hood and up to 6.55 in of net rise. At half-degree arm steps the 265 poses have zero unexpected mesh crossings. Review the 26 named shaft and chain contacts and two urethane stop contacts separately.
+- `sweep.cjs` samples the 108° arm travel with its coupled wall, 0–10° hood and up to 6.55 in of net rise. At half-degree arm steps the 265 poses have zero unexpected mesh crossings. The only crossings were the two urethane stops at full fold. This test excludes static pairs, pairs moving together, independent shaft spin, containment, elastic deflection and motion between samples.
 - Height is 21.91 in with the hood down and the net flat, 22.33 in with the hood raised and up to 28.46 in at full simulated net rise. Front extension reaches 11.58 in beyond the frame. Check clearance in the actual pose.
 - `fuel-check.cjs` tests capture, feed, launch and sensitivity to aim and speed. The folding wall produced 12 nominal HUB entries versus eight with the arm open. Ten perturbed bursts yielded 111 entries in 120 releases. These are simulation results. Playground credits scores through the match engine's HUB sensors.
 - The rig checks compare part transforms, four wheel and azimuth axes, motor shafts, the folding intake, hood, net deformation and replay against the CAD. Playground uses reduced collision geometry for real-time play.
@@ -41,7 +66,7 @@ node assemble.cjs
 node render.cjs
 node verify.cjs
 node verify.cjs --stowed
-node verify.cjs --unique --occt --batch=90
+node verify.cjs --unique --occt --batch=36
 node sweep.cjs .5
 node fuel-check.cjs model.json.gz
 cd ../..
@@ -53,6 +78,6 @@ node test-navigation.mjs
 node test-export.mjs
 ```
 
-`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js` and `fuel.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
+`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz` and `supplier-audit.csv`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js` and `fuel.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
 
-The checked-in mesh caches allow offline rebuilds. To change the supplier geometry use the Python converters in `Library` with the corresponding STEP exports, OCP and NumPy. Run from that directory. The module converter expects `SDS0.step`, `SDS1.step` and `SDS2.step` for MK5n A, MK5n B and the MK5i comparison respectively. Run `swerve.py`, `swerve_display.py` and `swerve_support.py` in order. Only the selected module pair is packed.
+The checked-in mesh caches allow offline rebuilds. To change the supplier geometry use the Python converters in `Library` with the corresponding STEP exports, OCP, NumPy and manifold3d v4. Run from that directory. The module converter expects `SDS0.step`, `SDS1.step` and `SDS2.step` for MK5n A, MK5n B and the MK5i comparison respectively. Run `swerve.py`, `swerve_display.py` and `swerve_support.py` in order. Only the selected module pair is packed.

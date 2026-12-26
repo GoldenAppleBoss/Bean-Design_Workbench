@@ -27,7 +27,9 @@ def optimize():
             v,t=d['mesh']
             v=np.array(v).reshape((-1,3))/1000;t=np.array(t).reshape((-1,3))
             if key in ['steer','body']:v,t=exterior(v,t)
-            v,t=reduce(v,t,goal)
+            # Hand B needs the original pocket at the Kraken drive seat.
+            # Reducing this casting fills part of the bearing land.
+            if hand!='B' or key!='body':v,t=reduce(v,t,goal)
             print(hand,key,len(v),len(t),np.round(v.max(axis=0)-v.min(axis=0),6))
             d['mesh']=[(v*1000).round(4).flatten().tolist(),t.flatten().tolist()]
     del source['I']

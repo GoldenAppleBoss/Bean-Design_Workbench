@@ -33,9 +33,20 @@ let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,
 const mark=(id,v)=>$(id).classList.toggle('on',!!v)
 let clip=null,autoCamera=null
 function notify(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('note').hidden=true,2300)}
+const origin=p=>p.sourcing||'BEAN geometry'
+const shades={'Supplier CAD':'#0b9389','Machined hardware':'#2266ae','Cut stock':'#b68021','Machined stock':'#ae4c21','Fitted belt':'#6f56c2','Dimension model':'#c45485','BEAN geometry':'#596271'}
+const sourceKey=$('sourceKey')
+for(const [key,color] of Object.entries(shades)){
+ const count=P.filter(p=>origin(p)===key).length
+ if(!count)continue
+ const row=document.createElement('div'),swatch=document.createElement('span')
+ swatch.className='swatch';swatch.style.background=color
+ row.append(swatch,key+' · '+count);sourceKey.append(row)
+}
 function tint(p,i){
  if(i===selected||active===p.group)return '#ff9214'
  const b=$('color').value
+ if(b==='Sourcing')return shades[origin(p)]
  if(b==='Assembly')return pal[names.indexOf(p.group)%pal.length]
  if(b==='Material')return pal[perm.indexOf(p.material)%pal.length]
  if(b==='Motion')return p.motion==='arm'?'#05ac91':p.motion==='hood'||p.motion==='pinion'?'#c15c2b':p.motion?'#b093ca':p.spin?'#238cc1':'#a1abb3'
@@ -136,13 +147,18 @@ const open=new Set()
 function tree(){
  const text=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex
  $('tree').innerHTML='';let count=0
+ const matches=new Set()
  for(let g of names){
   let list=groups[g].filter(i=>{
    const p=P[i]
-   return (p.label+' '+p.id+' '+g+' '+p.material+' '+(p.source||'')).toLowerCase().includes(text)&&[true,p.motion||p.spin||p.slide,isMotor(p),/gear|sprocket|pulley|drive|belt|chain|pinion/i.test(p.label),/plate|guard|wall|bulkhead|cheek|sector/i.test(p.label)][f]
+   const src=origin(p),ref=M.catalog?.[p.catalog]
+   const haystack=[p.label,p.id,g,p.material,p.source,ref?.name,src].join(' ').toLowerCase()
+   return haystack.includes(text)&&[true,p.motion||p.spin||p.slide,isMotor(p),/gear|sprocket|pulley|drive|belt|chain|pinion/i.test(p.label),/plate|guard|wall|bulkhead|cheek|sector/i.test(p.label),
+    src==='Supplier CAD',src==='Machined hardware',src.endsWith('stock'),src==='Fitted belt',src==='Dimension model',!p.source][f]
   })
   if(!list.length)continue
   count+=list.length
+  for(const i of list)matches.add(i)
   const exp=open.has(g)||!!text||!!f,el=document.createElement('div');el.className='node'+(active===g?' current':'')
   el.innerHTML='<button class="open" aria-label="Expand '+g+'">'+(exp?'−':'+')+'</button><button class="name">'+g+'</button><span class="qty">'+list.length+'</span><button class="eye" title="Toggle visibility">'+(groups[g].every(i=>hidden.has(i))?'○':'●')+'</button>'
   el.children[0].onclick=()=>{open.has(g)?open.delete(g):open.add(g);tree()}
@@ -156,8 +172,11 @@ function tree(){
   }
  }
  $('count').textContent=count.toLocaleString('en-US')+' parts'
+ $('showMatches').hidden=!count||count===P.length
+ $('showMatches').onclick=()=>{visibility(new Set(P.map((_,i)=>i).filter(i=>!matches.has(i))));fit()}
 }
-$('search').oninput=$('filter').onchange=tree;$('color').onchange=()=>update(true)
+$('search').oninput=$('filter').onchange=tree
+$('color').onchange=()=>{sourceKey.hidden=$('color').value!=='Sourcing';update(true)}
 function chosen(){return selected>=0?[selected]:active?groups[active]:P.map((p,i)=>i).filter(i=>!hidden.has(i))}
 function select(i,g=''){
  selected=i;active=g
@@ -168,15 +187,22 @@ function select(i,g=''){
   $('groupSelect').onclick=()=>select(-1,p.group)
   if(p.source){
    const source=document.createElement('p')
-   source.className='note';source.textContent='CAD source · '+p.source
+   source.className='note';source.textContent=origin(p)+' · '+p.source
    const ref=M.catalog?.[p.catalog]
    if(ref){
     const link=document.createElement('a')
     link.href=ref.url;link.rel='noopener noreferrer';link.target='_blank'
-    link.textContent=ref.id?'Open revision ↗':'Open product ↗';link.style.color='inherit'
+    link.textContent=ref.id?'Open revision ↗':ref.url.includes('cad.onshape.com')?'Open CAD ↗':'Open product ↗';link.style.color='inherit'
     source.append(document.createElement('br'),ref.config,document.createElement('br'),link)
+    if(ref.stepUrl&&ref.stepUrl!==ref.url){
+     const file=link.cloneNode();file.href=ref.stepUrl;file.textContent='Supplier STEP ↗';source.append(' · ',file)
+    }
    }
    el.append(source)
+  }else{
+   const note=document.createElement('p')
+   note.className='note';note.textContent='BEAN geometry · '+p.review
+   el.append(note)
   }
   $('read').textContent=p.id+'  ·  '+p.label
  }else if(g){el.innerHTML='<div class="caps">Subsystem</div><strong>'+g+'</strong><p>'+groups[g].length+' components</p><button id="solo" class="wide">Isolate and fit</button>';$('solo').onclick=()=>{$('iso').click();fit()};$('read').textContent=g+'  ·  '+groups[g].length+' parts'}
@@ -412,11 +438,11 @@ $('step').onclick=async()=>{
 }
 $('csv').onclick=()=>{
  pause()
- const rows=[['ID','Label','System','Material','X in','Y in','Z in','Rx rad','Ry rad','Rz rad','Local X in','Local Y in','Local Z in','Source','Revision','Configuration']]
+ const rows=[['ID','Label','System','Material','X in','Y in','Z in','Rx rad','Ry rad','Rz rad','Local X in','Local Y in','Local Z in','Source','Revision','Configuration','Geometry','Supplier STEP']]
  P.forEach((p,i)=>{
   if(hidden.has(i))return
   const ref=M.catalog?.[p.catalog]
-  rows.push([p.id,p.label,p.group,p.material,...poses[i].pos,...poses[i].angle,p.size[0]*poses[i].scale,...p.size.slice(1),p.source||'BEAN model',ref?.url||'',ref?.config||''])
+  rows.push([p.id,p.label,p.group,p.material,...poses[i].pos,...poses[i].angle,p.size[0]*poses[i].scale,...p.size.slice(1),p.source||'BEAN model',ref?.url||'',ref?.config||p.review||'',origin(p),ref?.stepUrl||''])
  })
  download(rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'Dumper-F3-parts.csv')
 }

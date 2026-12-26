@@ -1,0 +1,109 @@
+{
+  "elec1492": {
+    "name": "MK ES17-12 Battery",
+    "match": "STEP · WCP-1492",
+    "id": "27069dd7-40e7-48f1-b1ac-7eea2fd8f41f",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/d4fb95979d4ad65e959318a5",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1492.STEP",
+    "config": "MK ES17-12. Supplier shell in side-mounted orientation. Terminal boots and hold-downs are local.",
+    "stepSHA256": {
+      "1492.step": "7f61e1ee49711d90fc24db6cbcbe83e1747c395f9a0814921c666a34ed77c5d3"
+    }
+  },
+  "elec2212": {
+    "name": "Robot Radio V2 (VH-109)",
+    "match": "STEP · WCP-2212",
+    "id": "13283467-d144-4fc5-96ad-d6b62a584792",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/5afcc0ad45a27fa157b0e1c7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2212.step",
+    "config": "VH-109 V2. Supplier radio assembly.",
+    "stepSHA256": {
+      "2212.step": "7c85a40a38afed3a97a11c457468772fe64bad16068ff504cffda120de859576"
+    }
+  },
+  "elecam0282": {
+    "name": "Eaton Bussmann 120 A surface mount breaker",
+    "match": "STEP · am-0282",
+    "id": "82673f14-2cb3-4b88-91ae-9634b84c58ac",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/36a27db0718a30acff00a6b0",
+    "stepUrl": "https://documents.andymark.com/04a04028b1caeee883fe617c27f6e6646067fbb889c7d48ce72324a0f53653a7/am-0282%20120a%20Circuit%20Breaker.STEP",
+    "config": "Eaton Bussmann 120 A breaker. Surface STEP sewn and capped. Open washer and nut skins omitted.",
+    "stepSHA256": {
+      "am-0282.step": "04a04028b1caeee883fe617c27f6e6646067fbb889c7d48ce72324a0f53653a7"
+    }
+  },
+  "elecREV111863": {
+    "name": "ATO Auto-Resetting Breakers",
+    "match": "STEP · REV-11-1863",
+    "id": "501e90aa-b70f-4fbb-a979-3aea8641dd2b",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/6440cd0e13e4a642ea42c37f",
+    "stepUrl": "https://www.revrobotics.com/content/cad/REV-11-1863.STEP",
+    "config": "ATO package geometry only. Two blades, base and housing, omitting printed rating. Confirm each circuit rating.",
+    "stepSHA256": {
+      "REV-11-1863.step": "47f003ab1cd665f962ac7b57704766355df08fc47ec216fb431399e61b896138"
+    }
+  },
+  "elecam3000a": {
+    "name": "NI roboRIO 2.0",
+    "match": "STEP · am-3000a",
+    "id": "da89359e-6cab-4d85-a2a6-a70fdb68bd43",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/9ab551bdb91ea59eeb4479be",
+    "stepUrl": "https://documents.andymark.com/6e19ed3e825c8c521f57ec510eda860556ac422f134dc584b8342ca4d94be791/am-3000a%20NI%20roboRIO%202.STEP",
+    "config": "NI roboRIO 2.0. Main housing and two exposed controls. Tiny internal detail omitted.",
+    "stepSHA256": {
+      "am-3000a.step": "6e19ed3e825c8c521f57ec510eda860556ac422f134dc584b8342ca4d94be791"
+    }
+  },
+  "elecPigeon2": {
+    "name": "Pigeon 2.0",
+    "match": "STEP · Pigeon 2.0",
+    "id": "87d358c1-a504-47d4-a9b4-777389dd7767",
+    "url": "https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/c66c89d2f1fea1f4b1621f12",
+    "stepUrl": "https://raw.githubusercontent.com/CrossTheRoadElec/Device-CADs/master/PIGEON_2_CAD/Pigeon%202.STEP",
+    "config": "CTRE Pigeon 2.0. Complete seven-solid sensor.",
+    "stepSHA256": {
+      "Pigeon 2.step": "8029890c966d6fbde83afbeba5354920604b86e1988a3c94ae7bd26c9e26ecfe"
+    }
+  },
+  "elecPDH": {
+    "name": "REV-11-1850 Power Distribution Hub",
+    "match": "STEP · REV-11-1850",
+    "id": "954985e8-4cd0-4160-8dd1-4f1a43081508",
+    "url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/0ef93e9d0e823b55448015a0",
+    "stepUrl": "https://www.revrobotics.com/content/cad/REV-11-1850.STEP",
+    "config": "REV Power Distribution Hub. Supplier housing, boards, terminals, branch sockets, fasteners and status components. Silk, masks and legends simplified.",
+    "stepSHA256": {
+      "PDH.step": "bb14d12b33e8b21bb49f85166f9fb55e358d3044f85580321a291e3a7b9a1fa9"
+    }
+  },
+  "elecWCP1315": {
+    "name": "WCP-1315 1/8\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "match": "Panel cut · WCP-1315",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/c6d8e3d956c7c584830202fd",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1315.step",
+    "config": "Supplier STEP stock, custom cut. Belly pan faced to 0.120 in, cassette full thickness and battery stops faced to 0.114 in.",
+    "stepSHA256": {
+      "WCP-1315.step": "a3d5911656d6be505ac6740f46f886cb644316be53d9e01e5bd1af54cf11d842"
+    }
+  },
+  "elecWCP1316": {
+    "name": "WCP-1316 3/16\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "match": "Panel cut · WCP-1316",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "config": "Supplier STEP stock, custom cut. Hub and controller backing plates faced to 0.150 in and 0.155 in.",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    }
+  },
+  "elecWCP1317": {
+    "name": "WCP-1317 1/4\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "match": "Panel cut · WCP-1317",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "config": "Supplier STEP stock, custom cut. Two sensor mounting blocks, three pairs. Includes four cable saddles relieved to the harness clamp. Drilled from 1/4 in stock.",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    }
+  }
+}

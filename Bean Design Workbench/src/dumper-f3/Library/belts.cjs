@@ -3,9 +3,9 @@
 // outside diameter. Fit the tooth-free backing to the actual pulley OD.
 // Rebase the straight runs onto the shaft datums, preserving both end arcs.
 const models=require('./belts.json')
-module.exports=function installBelts(M){
- const idx=new Map(M.parts.map(p=>[p.id,p])),cache=new Map()
- function fit(id,tag,dx,dz,r,backing,width,label){
+function fitter(M,idx){
+ const cache=new Map()
+ return function fit(id,tag,dx,dz,r,backing,width,label){
   const p=idx.get(id),b=models[tag],L=Math.hypot(dx,dz)
   if(!p||Math.abs(width-p.size[1])>.11)throw Error('Check '+id)
   const key=[tag,dx,dz,r,backing,width].join(',')
@@ -34,6 +34,9 @@ module.exports=function installBelts(M){
   }
   Object.assign(p,cache.get(key),{label,source:'FRCDesignLib · Generic Belt · fitted backing',material:'Reinforced belt',color:'#232e35'})
  }
+}
+module.exports=function installBelts(M){
+ const idx=new Map(M.parts.map(p=>[p.id,p])),fit=fitter(M,idx)
  for(const side of ['l','r']){
   fit(side+'_primer_belt','PrimerFinal',-2.01,5.132247,.621,.069,9/25.4,'Primer · 5M 76T × 9 mm')
   fit(side+'.pickup.loop','PickupFinal',10.5,-2.95,.747,.070,9/25.4,'Intake · 5M 135T × 9 mm')
@@ -46,3 +49,4 @@ module.exports=function installBelts(M){
  fit('trim.belt','PickupFinal',11.678588,5.464256,.495,.059,.278,'Hood trim · 735 mm timing belt')
  return M
 }
+module.exports.fitter=fitter
