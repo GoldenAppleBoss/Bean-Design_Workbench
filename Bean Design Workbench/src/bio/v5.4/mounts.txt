@@ -1,0 +1,6 @@
+Parts / closest distance (mm) / overlap (mm^3)
+1001 Drilled 2 × 1 rail 5062 Rail saddle and nut bar 0.0 0
+5062 Rail saddle and nut bar 5049 Common tower 0.0 0
+5131 Hopper through tie 5049 Common tower 0.0 0
+5131 Hopper through tie 5029 Magazine web 0.045 0
+5071 Magazine locating collar 5029 Magazine web 0.0 0

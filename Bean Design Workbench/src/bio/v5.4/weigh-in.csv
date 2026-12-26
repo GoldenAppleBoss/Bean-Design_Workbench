@@ -1,0 +1,358 @@
+System,Description,R103 category,kg
+Barn,10-32 SHCS,counted,0.0128
+Barn,Arm boss,counted,0.2049556
+Barn,Arm thrust spacer,counted,0.0208616
+Barn,Barn 28T pinion,counted,0.1315418
+Barn,Barn 68T final gear,counted,0.323865
+Barn,Barn anchor block,counted,0.0262107
+Barn,Barn carrier,counted,0.1766297
+Barn,Barn carrier clamp,counted,0.0256
+Barn,Barn carrier seat,counted,0.00256
+Barn,Barn clamp boss,counted,0.0144769
+Barn,Barn drive plate,counted,0.1015135
+Barn,Barn lift lock guide,counted,0.2172631
+Barn,Barn lift lock guide pin,counted,0.031835
+Barn,Barn lift lock return spring,counted,0.0013857
+Barn,Barn lift lock sector,counted,0.5027472
+Barn,Barn lift lock sliding dog,counted,0.044636
+Barn,Barn lift lock stop cheek,counted,0.3773319
+Barn,Barn lift lock stop dowel,counted,0.0365214
+Barn,Barn lift lock tower screw,counted,0.0384
+Barn,Barn link screw,counted,0.0336
+Barn,Barn link spacer,counted,0.0099147
+Barn,Barn motor boss,counted,0.0080191
+Barn,Barn motor mount screw,counted,0.0256
+Barn,Barn motor nut,counted,0.0261121
+Barn,Barn rear pillar,counted,0.0371019
+Barn,Barn rear screw,counted,0.032
+Barn,Barn rear shim,counted,0.000977
+Barn,Barn relay barrel,counted,0.0479189
+Barn,Barn relay belt,counted,0.0332988
+Barn,Barn relay cheek screw,counted,0.0512
+Barn,Barn relay shaft,counted,0.0883977
+Barn,Barn relay • 24T HTD,counted,0.30844
+Barn,Barn root,counted,0.3470816
+Barn,Barn root screw,counted,0.0256
+Barn,Barn shaft end SHCS,counted,0.0448
+Barn,Barn shaft end disk,counted,0.0229845
+Barn,Barn shield carrier web,counted,0.4533477
+Barn,Barn shield perimeter,counted,0.2704602
+Barn,Barn shield rear bridge,counted,0.1058302
+Barn,Barn shield rear return,counted,0.0306321
+Barn,Barn shield rear seal,counted,0.0670373
+Barn,Barn shield relay cheek,counted,0.2284
+Barn,Barn shield relay return,counted,0.0490114
+Barn,Barn shield removable face,counted,0.2254749
+Barn,Barn shield screw,counted,0.032
+Barn,Barn shield standoff,counted,0.0611977
+Barn,Barn shield tread return,counted,0.0688127
+Barn,Barn traction 30T HTD,counted,0.64776
+Barn,Barn traction Kraken X44,counted,0.68038
+Barn,Barn traction PlanetaryX 5 to 1 stage 1,counted,0.3401943
+Barn,Barn traction PlanetaryX 5 to 1 stage 2,counted,0.3401943
+Barn,Barn traction PlanetaryX SplineXS coupler,counted,0.0310355
+Barn,Barn traction PlanetaryX hex socket,counted,0.074
+Barn,Barn traction PlanetaryX input plate,counted,0.096
+Barn,Barn traction PlanetaryX output plate,counted,0.258
+Barn,Barn traction loop,counted,0.268
+Barn,Barn traction motor mount,counted,0.0756601
+Barn,Barn tread lock guide,counted,0.0910601
+Barn,Barn tread lock guide pin,counted,0.0166166
+Barn,Barn tread lock inner cheek,counted,0.0303974
+Barn,Barn tread lock outer cheek,counted,0.0197706
+Barn,Barn tread lock return spring,counted,0.0013857
+Barn,Barn tread lock sliding dog,counted,0.014904
+Barn,Barn tread lock wheel,counted,0.1077207
+Barn,Carrier strut,counted,0.3487616
+Barn,Crawler cheek,counted,0.7687254
+Barn,Flanged bearing,counted,0.5988
+Barn,Follower pivot,counted,0.0615583
+Barn,Four bar drive Kraken X44,counted,0.68038
+Barn,Four bar drive PlanetaryX 4 to 1 stage 1,counted,0.3265865
+Barn,Four bar drive PlanetaryX 4 to 1 stage 2,counted,0.3265865
+Barn,Four bar drive PlanetaryX 5 to 1 stage 3,counted,0.3401943
+Barn,Four bar drive PlanetaryX SplineXS coupler,counted,0.0310355
+Barn,Four bar drive PlanetaryX hex socket,counted,0.074
+Barn,Four bar drive PlanetaryX input plate,counted,0.096
+Barn,Four bar drive PlanetaryX output plate,counted,0.258
+Barn,Idler spacer,counted,0.0104314
+Barn,No. 10 washer,counted,0.04608
+Barn,Parallel lift arm,counted,0.6758961
+Barn,PlanetaryX output SHCS,counted,0.0448
+Barn,Pod BHCS,counted,0.11608
+Barn,Pod cross spacer,counted,0.0816
+Barn,Pod keeper,counted,0.01724
+Barn,Pod locking nut,counted,0.0272
+Barn,Reduction side plate,counted,0.050838
+Barn,Reduction stub,counted,0.0313388
+Barn,Synchronizer,counted,0.1832759
+Barn,Tandem belt,counted,0.062326
+Barn,Tandem input axle,counted,0.031744
+Barn,Tandem output,counted,0.1067022
+Barn,Tandem • 36T HTD,counted,0.44364
+Barn,Tractor axle,counted,0.1203185
+Barn,Upper knee,counted,0.106328
+Barn,Walking yoke,counted,0.3357203
+Electrical,Battery bay mount,counted,0.0448
+Electrical,Battery front hook,counted,0.1418565
+Electrical,Battery pad front lip,counted,0.0006473
+Electrical,Battery pad front lower,counted,0.0005659
+Electrical,Battery pad front upper,counted,0.0004031
+Electrical,Battery pad rear lip,counted,0.0006473
+Electrical,Battery pad rear upright,counted,0.0013637
+Electrical,Battery pull loop,counted,0.0046627
+Electrical,Battery side guide,counted,0.0750841
+Electrical,Battery sling,counted,0.0111045
+Electrical,Battery support angle,counted,0.2957736
+Electrical,Battery swing keeper left,counted,0.0632685
+Electrical,Battery swing keeper right,counted,0.0632685
+Electrical,Battery wear strip,counted,0.0413914
+Electrical,CAN bridge • CTRE CANivore,counted,0.055
+Electrical,Chassis IMU,counted,0.033
+Electrical,Keeper index block,counted,0.2165909
+Electrical,Keeper return spring left,counted,0.002328
+Electrical,Keeper return spring right,counted,0.002328
+Electrical,Keeper shoulder screw,counted,0.0452523
+Electrical,Main breaker • Eaton Bussmann 120 A,counted,0.25
+Electrical,No. 10 washer,counted,0.00576
+Electrical,"PDH • REV-11-1850 enclosure, board and display",counted,0.58
+Electrical,Radio • VH-109 V2,counted,0.2
+Electrical,Stringer clamp,counted,0.0128
+Electrical,Stringer lock nut,counted,0.00544
+Electrical,Stringer washer,counted,0.00128
+Electrical,roboRIO • NI 2.0,counted,0.39
+Frame,Backer load spreader,counted,0.1808151
+Frame,Drilled 2 × 1 rail,counted,1.1687778
+Frame,Flat bellypan • 6061,counted,1.1692718
+Frame,Frame thin lock nut,counted,0.07616
+Frame,Frame washer,counted,0.03072
+Frame,Permanent deck clamp,counted,0.128
+Frame,Rail crush tube,counted,0.0493603
+Indexer,10-32 SHCS,counted,0.0504
+Indexer,Barn gearbox anchor,counted,0.0128
+Indexer,Bridge pedestal,counted,0.0558684
+Indexer,Bridge wear pad,counted,0.0208109
+Indexer,Coaxial journal,counted,0.027163
+Indexer,Common tower,counted,0.4021781
+Indexer,Door return rounded hex,counted,0.1126238
+Indexer,Entry ToF,counted,0.02
+Indexer,Entry sensor backplate,counted,0.0133388
+Indexer,Entry support,counted,0.0056591
+Indexer,Flanged bearing,counted,0.05988
+Indexer,Free return drum,counted,0.0746423
+Indexer,Front pocket ToF,counted,0.02
+Indexer,Hopper rail anchor,counted,0.0256
+Indexer,Hopper through tie,counted,0.340547
+Indexer,Lower index Kraken X44,counted,0.34019
+Indexer,Lower index PlanetaryX 4 to 1 stage 1,counted,0.1632933
+Indexer,Lower index PlanetaryX SplineXS coupler,counted,0.0155177
+Indexer,Lower index PlanetaryX hex socket,counted,0.037
+Indexer,Lower index PlanetaryX input plate,counted,0.048
+Indexer,Lower index PlanetaryX output plate,counted,0.129
+Indexer,Lower index belt,counted,0.23268
+Indexer,Lower index fitted stud,counted,0.0079202
+Indexer,Lower index mount,counted,0.0158562
+Indexer,Lower index rounded hex,counted,0.1188495
+Indexer,Lower index stand,counted,0.0179347
+Indexer,Lower index • 15T HTD,counted,0.066
+Indexer,Lower index • 36T HTD,counted,0.0872226
+Indexer,Magazine locating collar,counted,0.06896
+Indexer,Magazine polycarbonate,counted,0.1117435
+Indexer,Magazine web,counted,0.4358401
+Indexer,No. 10 washer,counted,0.01152
+Indexer,PlanetaryX output SHCS,counted,0.0224
+Indexer,Polycarbonate spacer,counted,0.0010075
+Indexer,Rail saddle and nut bar,counted,1.115597
+Indexer,Shaft collar,counted,0.05172
+Indexer,ToF backplate,counted,0.015326
+Indexer,ToF locating pin,counted,0.0078982
+Indexer,ToF stand,counted,0.0055803
+Indexer,Upper index Kraken X44,counted,0.34019
+Indexer,Upper index PlanetaryX 4 to 1 stage 1,counted,0.1632933
+Indexer,Upper index PlanetaryX SplineXS coupler,counted,0.0155177
+Indexer,Upper index PlanetaryX hex socket,counted,0.037
+Indexer,Upper index PlanetaryX input plate,counted,0.048
+Indexer,Upper index PlanetaryX output plate,counted,0.129
+Indexer,Upper index belt,counted,0.34292
+Indexer,Upper index fitted stud,counted,0.0079202
+Indexer,Upper index mount,counted,0.0158562
+Indexer,Upper index rounded hex,counted,0.1188495
+Indexer,Upper index stand,counted,0.0179347
+Indexer,Upper index • 36T HTD,counted,0.1162967
+Indexer,Wear pad socket,counted,0.0075735
+Launcher,10-32 SHCS,counted,0.08
+Launcher,Bridge foot,counted,0.0021417
+Launcher,Companion shaft,counted,0.0337172
+Launcher,Countershaft bridge,counted,0.0536199
+Launcher,Countershaft tie,counted,0.0115558
+Launcher,Disc shield,counted,0.0554992
+Launcher,Flanged bearing,counted,0.16966
+Launcher,Flywheel Kraken X60,counted,0.54431
+Launcher,Flywheel SplineXS adapter,counted,0.01542
+Launcher,Flywheel fitted stud,counted,0.0066419
+Launcher,Flywheel motor landing,counted,0.0233466
+Launcher,Flywheel mount,counted,0.0349169
+Launcher,Flywheel stand,counted,0.0108634
+Launcher,Formed aluminum camera bridge,counted,0.2020132
+Launcher,Idle trunnion shoulder,counted,0.014075
+Launcher,Launch flex wheel,counted,0.7947
+Launcher,Lower SplineXS adapter,counted,0.01542
+Launcher,Lower X60 SHCS,counted,0.0128
+Launcher,Lower X60 plate,counted,0.0351313
+Launcher,Lower X60 stand,counted,0.0099919
+Launcher,Lower X60 stud,counted,0.0113622
+Launcher,Lower flywheel Kraken X60,counted,0.54431
+Launcher,Lower flywheel belt,counted,0.0066961
+Launcher,Lower flywheel hex stub,counted,0.0405725
+Launcher,Lower flywheel • 15T HTD,counted,0.024
+Launcher,Lower flywheel • live hub,counted,0.03084
+Launcher,Lower flywheel • round tube,counted,0.1232381
+Launcher,Meter Kraken X44,counted,0.34019
+Launcher,Meter PlanetaryX 3 to 1 stage 1,counted,0.1719115
+Launcher,Meter PlanetaryX SplineXS coupler,counted,0.0155177
+Launcher,Meter PlanetaryX hex socket,counted,0.037
+Launcher,Meter PlanetaryX input plate,counted,0.048
+Launcher,Meter PlanetaryX output plate,counted,0.129
+Launcher,Meter collar,counted,0.06896
+Launcher,Meter drive -1 rounded hex,counted,0.1334347
+Launcher,Meter drive 1 rounded hex,counted,0.1389609
+Launcher,Meter fitted stud,counted,0.0079202
+Launcher,Meter inlet -1 rounded hex,counted,0.1266143
+Launcher,Meter inlet 1 rounded hex,counted,0.1266143
+Launcher,Meter mount,counted,0.0158562
+Launcher,Meter reversing gear,counted,0.0626
+Launcher,Meter stand,counted,0.0179347
+Launcher,No. 10 washer,counted,0.01472
+Launcher,Pit lock receiver screw,counted,0.0064
+Launcher,Pit lock • fixed pin receiver,counted,0.0729055
+Launcher,Pitch bearing pocket,counted,0.019358
+Launcher,Pitch brake Kraken X60,counted,0.54431
+Launcher,Pitch brake PlanetaryX 5 to 1 stage 1,counted,0.1700971
+Launcher,Pitch brake PlanetaryX 5 to 1 stage 2,counted,0.1700971
+Launcher,Pitch brake PlanetaryX SplineXS coupler,counted,0.0155177
+Launcher,Pitch brake PlanetaryX hex socket,counted,0.037
+Launcher,Pitch brake PlanetaryX input plate,counted,0.048
+Launcher,Pitch brake PlanetaryX output plate,counted,0.129
+Launcher,Pitch cheek,counted,0.5268165
+Launcher,Pitch fitted stud,counted,0.0148231
+Launcher,Pitch key flange,counted,0.053293
+Launcher,Pitch output dog,counted,0.0184675
+Launcher,Pitch pilot,counted,0.0086929
+Launcher,Pitch race,counted,0.0007212
+Launcher,Pitch shoulder bolt,counted,0.0083399
+Launcher,Pitch strut,counted,0.0103021
+Launcher,Pitch top mount,counted,0.0419785
+Launcher,Pitch trunnion,counted,0.1368104
+Launcher,PlanetaryX output SHCS,counted,0.0224
+Launcher,Rear meter belt,counted,0.48992
+Launcher,Rear meter • 36T HTD,counted,0.4651869
+Launcher,Rear pocket ToF,counted,0.02
+Launcher,Rear sensor retainer,counted,0.0016907
+Launcher,Remote meter belt,counted,0.0053546
+Launcher,Remote meter • 15T HTD,counted,0.024
+Launcher,Retention ring,counted,0.0120873
+Launcher,Shaft collar,counted,0.07758
+Launcher,Shield stand-off,counted,0.0043791
+Launcher,Upper companion belt,counted,0.0040291
+Launcher,Upper companion • 15T HTD,counted,0.024
+Launcher,Upper flywheel hex stub,counted,0.0153896
+Launcher,Upper flywheel • live hub,counted,0.03084
+Launcher,Upper flywheel • round tube,counted,0.1232381
+Launcher,X60 mount SHCS,counted,0.0128
+Protection,Beam shim,counted,0.0032181
+Protection,Belt edge guard,counted,0.0109868
+Protection,Bridge stay screw,counted,0.0128
+Protection,Camera bridge stay,counted,0.1560512
+Protection,Camera foot screw,counted,0.0128
+Protection,Camera lock nut,counted,0.00544
+Protection,Camera washer,counted,0.00256
+Protection,LL4 through screw,counted,0.02176
+Protection,LL4 window bracket,counted,0.1296213
+Protection,No. 10 washer,counted,0.00256
+Protection,Outer plate rivet,counted,0.0008794
+Protection,Rear aim camera,counted,0.105
+Slapdown,10-32 SHCS,counted,0.056
+Slapdown,Bend belt,counted,0.0445778
+Slapdown,Bend • 24T HTD,counted,0.1298319
+Slapdown,Corner skate,counted,0.02722
+Slapdown,Elbow rounded hex,counted,0.1608911
+Slapdown,Elbow to pickup belt,counted,0.0089142
+Slapdown,Elbow to pickup • 24T HTD,counted,0.0635
+Slapdown,Flanged bearing,counted,0.08982
+Slapdown,Fold Kraken X44,counted,0.34019
+Slapdown,Fold PlanetaryX 5 to 1 stage 1,counted,0.1700971
+Slapdown,Fold PlanetaryX 5 to 1 stage 2,counted,0.1700971
+Slapdown,Fold PlanetaryX SplineXS coupler,counted,0.0155177
+Slapdown,Fold PlanetaryX hex socket,counted,0.037
+Slapdown,Fold PlanetaryX input plate,counted,0.048
+Slapdown,Fold PlanetaryX output plate,counted,0.129
+Slapdown,Fold drive flange,counted,0.0263493
+Slapdown,Fold drive spacer,counted,0.0080654
+Slapdown,Fold output dog,counted,0.0070652
+Slapdown,Fold stop,counted,0.0075399
+Slapdown,Fold swage pin,counted,0.0058238
+Slapdown,Guard anchor SHCS,counted,0.0168
+Slapdown,Guard cover SHCS,counted,0.0168
+Slapdown,Guard threaded standoff,counted,0.0465039
+Slapdown,Hinge gusset,counted,0.0072576
+Slapdown,Hinge input rounded hex,counted,0.1569737
+Slapdown,Hinge pilot,counted,0.0173858
+Slapdown,Hinge riser,counted,0.0266388
+Slapdown,Hinge stay,counted,0.0751063
+Slapdown,Hinge tower,counted,0.1777024
+Slapdown,Idler guard face,counted,0.024677
+Slapdown,Idler guard return,counted,0.0132888
+Slapdown,Intake stay bolt,counted,0.0128
+Slapdown,Internal Seed liner,counted,0.1541746
+Slapdown,Lead rounded hex,counted,0.1626399
+Slapdown,Lift drive Kraken X44,counted,0.34019
+Slapdown,Lift drive PlanetaryX 3 to 1 stage 1,counted,0.1719115
+Slapdown,Lift drive PlanetaryX SplineXS coupler,counted,0.0155177
+Slapdown,Lift drive PlanetaryX hex socket,counted,0.037
+Slapdown,Lift drive PlanetaryX input plate,counted,0.048
+Slapdown,Lift drive PlanetaryX output plate,counted,0.129
+Slapdown,Lift gear,counted,0.0313
+Slapdown,Lift input belt,counted,0.0066907
+Slapdown,Lift input • 24T HTD,counted,0.0635
+Slapdown,Lift roller silicone,counted,0.1215224
+Slapdown,Liner 10-32 insert,counted,0.0049205
+Slapdown,No. 10 washer,counted,0.01408
+Slapdown,Passive squaring rail,counted,0.0281518
+Slapdown,PlanetaryX output SHCS,counted,0.0224
+Slapdown,Ramp cross spacer,counted,0.0179209
+Slapdown,Replaceable inlet shoe,counted,0.1155517
+Slapdown,Reverser stub,counted,0.0195867
+Slapdown,Reversing pinion,counted,0.0313
+Slapdown,Rise belt,counted,0.6124
+Slapdown,Rise • 24T HTD,counted,0.4009055
+Slapdown,Shaft collar,counted,0.06034
+Slapdown,Shoe saddle,counted,0.0279575
+Slapdown,Slapdown truss,counted,0.3948423
+Slapdown,Sleeve lift hex stub,counted,0.0370749
+Slapdown,Sleeve lift • live hub,counted,0.01542
+Slapdown,Sleeve lift • round tube,counted,0.1265306
+Slapdown,Transmission back,counted,0.0213342
+Slapdown,Transmission guard face,counted,0.0361427
+Slapdown,Transmission guard return,counted,0.0614976
+Swerve,Front L • Kraken X44 steer,counted,0.34019
+Swerve,Front L • Kraken X60 drive,counted,0.54431
+Swerve,"Front L • MK5nA gearbox, plates and mounts",counted,1.102
+Swerve,Front L • MK5nA steering fork,counted,0.389
+Swerve,Front L • MK5nA wheel and tread,counted,0.278
+Swerve,Front R • Kraken X44 steer,counted,0.34019
+Swerve,Front R • Kraken X60 drive,counted,0.54431
+Swerve,"Front R • MK5nB gearbox, plates and mounts",counted,1.102
+Swerve,Front R • MK5nB steering fork,counted,0.389
+Swerve,Front R • MK5nB wheel and tread,counted,0.278
+Swerve,Rear L • Kraken X44 steer,counted,0.34019
+Swerve,Rear L • Kraken X60 drive,counted,0.54431
+Swerve,"Rear L • MK5nB gearbox, plates and mounts",counted,1.102
+Swerve,Rear L • MK5nB steering fork,counted,0.389
+Swerve,Rear L • MK5nB wheel and tread,counted,0.278
+Swerve,Rear R • Kraken X44 steer,counted,0.34019
+Swerve,Rear R • Kraken X60 drive,counted,0.54431
+Swerve,"Rear R • MK5nA gearbox, plates and mounts",counted,1.102
+Swerve,Rear R • MK5nA steering fork,counted,0.389
+Swerve,Rear R • MK5nA wheel and tread,counted,0.278
+battery,battery,excluded,5.847
+bumper,bumper,excluded,5.430249

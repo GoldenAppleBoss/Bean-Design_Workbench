@@ -1,0 +1,98 @@
+Barn fitted assembly. Stowed absolute Y in mm relative to the 355.6 mm rail edge.
+Full 360-degree pulley/retainer cylinders, including the widest flange. Unscaled belt meshes.
+Truck-fixed guards and mounting hardware only. Tooth engagement excludes preload and deflection.
+Side L
+  Tandem belt          343.9000   margin +11.7000  7596 Tandem belt
+  Front relay belt     297.0000   margin +58.6000  7537 Barn relay belt
+  Rear relay belt      313.1000   margin +42.5000  7497 Barn relay belt
+  Tread loops          343.3438   margin +12.2562  7368 Barn traction loop
+  All pulley flanges   347.5125   margin  +8.0875  7587 Tandem • 36T HTD
+  Tandem cover         355.0000   margin  +0.6000  7615 Barn shield removable face
+  Relay covers         317.9688   margin +37.6312  7504 Barn shield rear seal
+  Tread guards         353.3063   margin  +2.2937  7388 Crawler cheek
+  Shaft retainers      353.2144   margin  +2.3856  7589 Barn shaft end SHCS
+  Other truck hardware outside rail:
+    4 x Idler spacer   |Y|max 356.4813 mm   beyond rail 0.8813 mm
+    10 x Pod BHCS   |Y|max 356.6599 mm   beyond rail 1.0599 mm
+    4 x Tractor axle   |Y|max 357.3438 mm   beyond rail 1.7438 mm
+  Tandem • 36T HTD  36T pulleys, 210T belt, 1050.0000 mm pitch length
+    X -149.000  Z  286.358  wrap  106.404 deg  10.640 tooth pitches
+    X  149.000  Z  286.358  wrap  134.335 deg  13.434 tooth pitches
+    X  -80.000  Z  520.734  wrap  119.260 deg  11.926 tooth pitches
+    Minimum nominal engagement 10.640 tooth pitches
+  Barn relay • 24T HTD  24T pulleys, 70T belt, 350.0000 mm pitch length
+    X  149.000  Z  286.358  wrap  180.000 deg  12.000 tooth pitches
+    X  257.500  Z  324.473  wrap  180.000 deg  12.000 tooth pitches
+    Minimum nominal engagement 12.000 tooth pitches
+  Barn relay • 24T HTD  24T pulleys, 70T belt, 350.0000 mm pitch length
+    X -149.000  Z  286.358  wrap  180.000 deg  12.000 tooth pitches
+    X -257.500  Z  324.473  wrap  180.000 deg  12.000 tooth pitches
+    Minimum nominal engagement 12.000 tooth pitches
+  Barn traction 30T HTD  30T pulleys, 110T belt, 550.0000 mm pitch length
+    X -323.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X -192.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X -257.500  Z  324.473  wrap  121.714 deg  10.143 tooth pitches
+    Minimum nominal engagement 9.929 tooth pitches
+  Barn traction 30T HTD  30T pulleys, 110T belt, 550.0000 mm pitch length
+    X  192.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X  323.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X  257.500  Z  324.473  wrap  121.714 deg  10.143 tooth pitches
+    Minimum nominal engagement 9.929 tooth pitches
+Fixtures 190 moving envelopes 33
+  front relay belt         3.6265 mm  7537 Barn relay belt vs 7567 Barn shield relay return
+  front relay rotation     1.5787 mm  7535 Barn relay • 24T HTD vs 7567 Barn shield relay return
+  rear relay belt          3.2812 mm  7497 Barn relay belt vs 7504 Barn shield rear seal
+  rear relay rotation      0.7841 mm  7495 Barn relay • 24T HTD vs 7504 Barn shield rear seal
+  retainer rotation        0.7856 mm  7589 Barn shaft end SHCS vs 7615 Barn shield removable face
+  tread belt               1.8286 mm  7368 Barn traction loop vs 7657 Barn carrier
+  tread rotation           3.1750 mm  7381 Barn traction 30T HTD vs 7387 Crawler cheek
+  triangle belt            1.1094 mm  7596 Tandem belt vs 7528 Barn clamp boss
+  triangle rotation        1.0820 mm  7587 Tandem • 36T HTD vs 7528 Barn clamp boss
+Side R
+  Tandem belt          343.9000   margin +11.7000  7229 Tandem belt
+  Front relay belt     297.0000   margin +58.6000  7170 Barn relay belt
+  Rear relay belt      313.1000   margin +42.5000  7130 Barn relay belt
+  Tread loops          343.3438   margin +12.2563  7001 Barn traction loop
+  All pulley flanges   347.5128   margin  +8.0872  7220 Tandem • 36T HTD
+  Tandem cover         355.0000   margin  +0.6000  7248 Barn shield removable face
+  Relay covers         317.9687   margin +37.6313  7137 Barn shield rear seal
+  Tread guards         353.3063   margin  +2.2937  7021 Crawler cheek
+  Shaft retainers      353.2144   margin  +2.3856  7222 Barn shaft end SHCS
+  Other truck hardware outside rail:
+    4 x Idler spacer   |Y|max 356.4813 mm   beyond rail 0.8813 mm
+    10 x Pod BHCS   |Y|max 356.6599 mm   beyond rail 1.0599 mm
+    4 x Tractor axle   |Y|max 357.3438 mm   beyond rail 1.7438 mm
+  Tandem • 36T HTD  36T pulleys, 210T belt, 1050.0000 mm pitch length
+    X -149.000  Z  286.358  wrap  106.404 deg  10.640 tooth pitches
+    X  149.000  Z  286.358  wrap  134.335 deg  13.434 tooth pitches
+    X  -80.000  Z  520.734  wrap  119.260 deg  11.926 tooth pitches
+    Minimum nominal engagement 10.640 tooth pitches
+  Barn relay • 24T HTD  24T pulleys, 70T belt, 350.0000 mm pitch length
+    X  149.000  Z  286.358  wrap  180.000 deg  12.000 tooth pitches
+    X  257.500  Z  324.473  wrap  180.000 deg  12.000 tooth pitches
+    Minimum nominal engagement 12.000 tooth pitches
+  Barn relay • 24T HTD  24T pulleys, 70T belt, 350.0000 mm pitch length
+    X -149.000  Z  286.358  wrap  180.000 deg  12.000 tooth pitches
+    X -257.500  Z  324.473  wrap  180.000 deg  12.000 tooth pitches
+    Minimum nominal engagement 12.000 tooth pitches
+  Barn traction 30T HTD  30T pulleys, 110T belt, 550.0000 mm pitch length
+    X -323.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X -192.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X -257.500  Z  324.473  wrap  121.714 deg  10.143 tooth pitches
+    Minimum nominal engagement 9.929 tooth pitches
+  Barn traction 30T HTD  30T pulleys, 110T belt, 550.0000 mm pitch length
+    X  192.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X  323.000  Z  207.000  wrap  119.143 deg  9.929 tooth pitches
+    X  257.500  Z  324.473  wrap  121.714 deg  10.143 tooth pitches
+    Minimum nominal engagement 9.929 tooth pitches
+Fixtures 190 moving envelopes 33
+  front relay belt         3.6265 mm  7170 Barn relay belt vs 7200 Barn shield relay return
+  front relay rotation     1.5787 mm  7168 Barn relay • 24T HTD vs 7200 Barn shield relay return
+  rear relay belt          3.2812 mm  7130 Barn relay belt vs 7137 Barn shield rear seal
+  rear relay rotation      0.7703 mm  7128 Barn relay • 24T HTD vs 7137 Barn shield rear seal
+  retainer rotation        0.7856 mm  7228 Barn shaft end SHCS vs 7248 Barn shield removable face
+  tread belt               1.8286 mm  7001 Barn traction loop vs 7290 Barn carrier
+  tread rotation           3.1750 mm  7014 Barn traction 30T HTD vs 7021 Crawler cheek
+  triangle belt            1.1094 mm  7229 Tandem belt vs 7161 Barn clamp boss
+  triangle rotation        1.0820 mm  7220 Tandem • 36T HTD vs 7161 Barn clamp boss
+Drive/guard width and internal envelope failures: 0

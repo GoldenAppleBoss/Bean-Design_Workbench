@@ -1,0 +1,6 @@
+Four camera, four foot, four bridge and four cheek stations aligned.
+LL4 bolt projection past locknut 2.5752 mm, nominal.
+Bridge assembly incl. camera 0.651 kg. Beam estimate for entire mass
+at midspan, 1 g normal, 68.9 GPa, I=2968.0 mm^4, sag=0.0213 mm.
+Excludes local flex, joint compliance and vibration. Measure on hardware.
+No camera-package clash against other mechanisms in the two 61-position sweeps.

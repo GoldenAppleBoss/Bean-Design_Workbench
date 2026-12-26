@@ -1,0 +1,82 @@
+{
+  "lift": {
+    "samples": 961,
+    "ramp_gap_mm": [
+      0.0239315188922302,
+      0.09554639609523832
+    ],
+    "terminal_backlash_bound_degrees": 0.5729577951308232,
+    "pitch_degrees": 16.762148264990415
+  },
+  "tread": {
+    "samples": 3841,
+    "ramp_gap_mm": [
+      0.027028905400590702,
+      0.11751866155010114
+    ],
+    "terminal_backlash_bound_degrees": 0.5729577951308232,
+    "pitch_degrees": 14.999999999999998
+  },
+  "stops": {
+    "samples": 961,
+    "min_pin_clearance_mm": 0.1796197456843842,
+    "overtravel_1deg_blocked": true
+  },
+  "adverse": {
+    "loaded_mass_kg": 67.14836110262023,
+    "side_share": 0.65,
+    "assumed_load_factor": 1.5,
+    "lift_peak_static_Nm": 93.34139235644703,
+    "traction_static_Nm": 6.133105316398046,
+    "lift_static_dog_force_N": 3857.082328778803,
+    "tread_static_dog_force_N": 371.70335250897244,
+    "spring_rate_N_mm": 7.619598765432099,
+    "preload_N": 7.619598765432099,
+    "peak_running_spring_N": 36.574074074074076,
+    "stop_freeplay_deg": 0.7639437268410968,
+    "screen": {
+      "lift stop pin double shear": {
+        "MPa": 66.69245337198026,
+        "assumed_limit_MPa": 375.0,
+        "ratio": 5.6228250879963895
+      },
+      "twin cheek bearing": {
+        "MPa": 52.38013039082325,
+        "assumed_limit_MPa": 230.0,
+        "ratio": 4.390977996501798
+      },
+      "lift dog radial bearing": {
+        "MPa": 88.8728647184056,
+        "assumed_limit_MPa": 400.0,
+        "ratio": 4.500811369897924
+      },
+      "lift dog guide pin pair": {
+        "MPa": 104.89921768574092,
+        "assumed_limit_MPa": 375.0,
+        "ratio": 3.5748598347361575
+      },
+      "lift tooth nominal bending": {
+        "MPa": 234.44808610012453,
+        "assumed_limit_MPa": 500.0,
+        "ratio": 2.1326682947902915
+      },
+      "traction tooth nominal bending": {
+        "MPa": 68.41929179382022,
+        "assumed_limit_MPa": 500.0,
+        "ratio": 7.307880378340325
+      },
+      "traction dog bearing": {
+        "MPa": 35.35542351068222,
+        "assumed_limit_MPa": 400.0,
+        "ratio": 11.31368147461576
+      },
+      "six 10-32 tower screws direct shear": {
+        "MPa": 75.27440898267704,
+        "assumed_limit_MPa": 300.0,
+        "ratio": 3.9854182059275844
+      }
+    },
+    "max_one_tread_pitch_mm": 6.25,
+    "static_min_grip": 0.75
+  }
+}

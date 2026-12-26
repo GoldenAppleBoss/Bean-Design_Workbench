@@ -1,0 +1,9 @@
+Uniform effective density, wheel set 0.7947 kg, inertia 0.001088 kg m², 31.56 J at 2300 rpm
+Assume 8.027 m/s exit, 60% energy transfer, no motor input, shaft inertia, or recovery.
+6 wheels, 0.12 kg Seed, 6.44 J draw, 10.79% speed loss
+18 wheels, 0.12 kg Seed, 6.44 J draw, 3.46% speed loss
+6 wheels, 0.17 kg Seed, 9.13 J draw, 15.69% speed loss
+18 wheels, 0.17 kg Seed, 9.13 J draw, 4.94% speed loss
+6 wheels, 0.25 kg Seed, 13.42 J draw, 24.19% speed loss
+18 wheels, 0.25 kg Seed, 13.42 J draw, 7.36% speed loss
+Measure actual wheel slip, contact, inertia and spin recovery before selecting shot cadence.

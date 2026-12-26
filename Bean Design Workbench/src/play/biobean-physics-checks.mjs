@@ -109,7 +109,7 @@ for(const [offset,gap,drop,rearGap,rearDrop] of [
    longest=Math.max(longest,count)
   }
  }
- if(!offset){near(overlap,.08176,.0001);near(riseMax,.40930,.0001)}
+ if(!offset){near(overlap,.08176,.0001);near(riseMax,.58571,.0001)}
  for(let i=6800;i>=3023;i--)peak=Math.max(peak,contact(i/10,height(i/10),size).pinch)
  for(let i=3040;i>=-1050;i--)peak=Math.max(peak,railContact(i/10,size).pinch)
  const span=longest*.0001,arrivalSquared=transferSpeed**2-2*gRail*span
