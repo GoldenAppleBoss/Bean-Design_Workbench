@@ -1,9 +1,29 @@
-// BioBean v3.1 sagittal contact model in millimetres. Each belt is the offset
+// BioBean v3.1 and v4 sagittal contact model in millimetres. Each belt is the offset
 // of its pulley centerline. Deck and finger coordinates are working faces.
 import profile from './bio-channel.json' with {type:'json'}
 const {track,rollers_mm:[lead,lift,elbow,pivot],ramp_mm:[heel,knee,toe],bridge_mm,crown_mm,lip_mm}=profile
 export const approach=track,diameter=147.32
 export const leadRoller=lead
+// Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
+// symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
+export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
+export const bendLanes=Object.freeze([-118,-80,-42,-4,38,76,114])
+export const indexLanes=Object.freeze([-99,-61,-23,19,57,95])
+const lowerLanes=[-92,-46,0,46,92],meterLanes=[-115,-69,-23,23,69,115]
+// The upper belts are discrete, so a nominal sagittal overlap is not
+// sufficient. Project a broadside ellipsoid across the nearest strip.
+// At the 3° transfer limit its effective half-span remains over 126.8 mm.
+export function beltOverlap(roof,above,side=0,size=diameter){
+ if(roof==null)return above
+ const lanes=roof===0?riseLanes:roof===1?bendLanes:indexLanes
+ return acrossStrip(lanes,roof===1?4.5:7.5,above,side,size)
+}
+function acrossStrip(lanes,r,above,side,size){
+ let offset=Infinity
+ for(const y of lanes)offset=Math.min(offset,Math.abs(y-side))
+ const dy=Math.max(0,offset-r)/126.8
+ return above-size*.5*(1-Math.sqrt(Math.max(0,1-dy*dy)))
+}
 const {hypot,min,max,atan2}=Math
 const upper=[[lead,elbow,24.199],[elbow,pivot,20.199],[pivot,pivot,24.199],[...crown_mm,0]]
 const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
@@ -50,10 +70,28 @@ const railRoof=[[...crown_mm,0],[rear,rear,33.748],[pivot,pivot,24.199]]
 const railBed=[[...floor_mm,0],[base,base,33.748],[lip_mm,lip_mm,17.037]]
 const slope=4*Math.PI/180
 export const stationAt=x=>(x+1)/Math.cos(slope)
-export function railContact(s,size=diameter){
+// Finite rear pulleys and the two 4 in launch wheels, millimetres.
+// Extending the straight belt past its last pulley hid a short free span.
+export const meterEnd=-190,wheelCenter=-275
+export function rearSpan(size=diameter){
+ const reach=(r,h)=>Math.sqrt(max(0,(size/2+r)**2-h*h))
+ const leave=meterEnd-reach(33.748,103),enter=wheelCenter+reach(50.8,115.8)
+ return {leave,enter,gap:max(0,leave-enter)}
+}
+export function railContact(s,size=diameter,side){
  const x=-1+s*Math.cos(slope),z=269-s*Math.sin(slope)
- const stage=hypot(max(0,s+30),103)-33.748
- const above=size/2-min(stage,nearest(x,z,railRoof,false)[0])
- const below=size/2-min(stage,nearest(x,z,railBed,false)[0])
- return {above,below,pinch:above+below}
+ const stage=min(hypot(max(0,s+30,meterEnd-s),103)-33.748,hypot(s-wheelCenter,115.8)-50.8)
+ const top=nearest(x,z,railRoof,false)[0],bed=nearest(x,z,railBed,false)[0]
+ if(side!=null&&s>=-105){
+  // At the split the nearest fore and aft strips need not be at the
+  // same lateral coordinate. Equalize their two elastic reactions
+  // locally and taper back to the CAD centerline away from the split.
+  const rear=acrossStrip(meterLanes,7.5,size/2-stage,side,size)
+  const upper=max(rear,acrossStrip(indexLanes,7.5,size/2-top,side,size))
+  const lower=max(rear,acrossStrip(lowerLanes,7.5,size/2-bed,side,size))
+  const rise=(lower-upper)*.5*min(1,max(0,(6-Math.abs(s))/2))
+  return {above:upper+rise,below:lower-rise,pinch:upper+lower,rise}
+ }
+ const above=size/2-min(stage,top),below=size/2-min(stage,bed)
+ return {above,below,pinch:above+below,rise:0}
 }

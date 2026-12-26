@@ -36,11 +36,11 @@ export function dimensions(m){
  let hx=long?.489:hh&&!wide?.422:m.game==='rebuilt'?({dumper:.428625,darwin:.432,kit26:.416,note:.226,remy:.4255}[m.mechanism||m.id]||.411):.443,hy=long?.43:(m.mechanism||m.id)==='dumper'?.441325:hx
  const compactCave=(m.mechanism||m.id)==='strata'
  if(m.game==='crystal')hx=hy=compactCave?.41275:.45085
- if(m.type==='seed')hx=hy=.4326
+ if(m.type==='seed')hx=hy=m.id==='biobean'?.4331:.4326
  if((m.mechanism||m.id)==='chopshop'){hx=.44958;hy=.40513}
  if(m.teamModel)[hx,hy]=m.teamModel.size
  const spec=ratings(m)
- return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.696495:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
+ return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.705003:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
 }
 export class Physics{
  constructor(match,custom){

@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
-import {mouth,opening,passiveLimits,pickPose,pickTime,moveMouth,slot,seedPose,seedShape} from './bio-pick.mjs'
+import {mouth,opening,passiveLimits,pickPose,pickTime,moveMouth,movePitch,rail,slot,seedPose,seedShape} from './bio-pick.mjs'
 // Both directions must match the CAD acceleration profile. Reversal and
 // disabled holding must keep the same physical angle.
-for(const end of [1,0]){
- const ticks=Math.ceil(mouth.time*60)
+for(const [move,time] of [[moveMouth,mouth.time],[movePitch,rail.pitchTime]])for(const end of [1,0]){
+ const ticks=Math.ceil(time*60)
  let f=1-end
  for(let i=1;i<=ticks;i++){
-  f=moveMouth(f,end,1/60)
-  const t=Math.min(1,i/(mouth.time*60)),a=t<.5?2*t*t:1-2*(1-t)**2
+  f=move(f,end,1/60)
+  const t=Math.min(1,i/(time*60)),a=t<.5?2*t*t:1-2*(1-t)**2
   assert(Math.abs(f-(end?a:1-a))<1e-9)
-  assert(Math.abs(moveMouth(f,end,0)-f)<1e-9)
+  assert(Math.abs(move(f,end,0)-f)<1e-9)
  }
  assert.equal(f,end)
 }
@@ -29,7 +29,7 @@ for(const [age,x] of [[.0363,mouth.x],[.0683,.585],[.1421,.520],[.1993,.470],[.2
  const pose=pickPose({j:0,age,side:0,z:.07366,forward:mouth.face})
  assert(Math.abs(pose[0]-x)<1e-6)
 }
-for(const [x,gap] of [[mouth.x,129.2],[.158610248,129.186],[-.27,130]]){
+for(const [x,gap] of [[mouth.x,129.2],[.158610248,129.186],[seedPose(rail.silo,0)[0],130]]){
  assert(Math.abs(seedShape(x,0)[1]*147.32-gap)<.05)
 }
 // Do not drop the intake onto a Seed, even if a driver holds intake

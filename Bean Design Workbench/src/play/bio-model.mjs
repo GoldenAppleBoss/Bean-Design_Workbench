@@ -8,9 +8,13 @@ function prep(p,team,inspect){
   const track=/^T\d+$/.test(spin),pc=mat==='Polycarbonate'
   const phase=track?(tally[spin]=(tally[spin]||0)+1)-1:0
   if(!inspect&&(/SHCS|BHCS|Flanged bearing|shank|washer|fastener|socket|Rim screw|Bearing shield|Inner race|Beam shim|indicator|lever|rivet|Bearing OD|Tire lock|collar/.test(name)||track&&phase%8))continue
+  // The R / L fork and wheel share a yaw pivot, but only the tire rolls.
+  // Split these otherwise stationary fork meshes before batching.
+  const corner=name.match(/^(Front|Rear) ([RL]) .*MK5n[AB] (steering fork|wheel and tread)$/)
+  const pod=corner?2*Number(corner[1]==='Front')+Number(corner[2]==='L'):-1
   const joint=track&&!inspect?'':spin
-  const key=inspect?id:[link,joint,pc].join(':')
-  if(!buckets.has(key))buckets.set(key,{link,joint,pc,phase,rec:{start:0,studyId:id,label:name,drawing:'1833-26o-'+id,assembly:p.assemblies[system],review:p.review?.[id]??p.review?.[name],mat,g,link,spin},positions:[],rgb:[],idx:[]})
+  const key=inspect?id:[link,joint,pc,pod].join(':')
+  if(!buckets.has(key))buckets.set(key,{link,joint,pc,pod,phase,rec:{start:0,studyId:id,label:name,drawing:'1833-26o-'+id,assembly:p.assemblies[system],review:p.review?.[id]??p.review?.[name],mat,g,link,spin},positions:[],rgb:[],idx:[]})
   const {positions,rgb,idx}=buckets.get(key)
   const [a,b]=(!inspect&&p.play?.[k])||p.mesh[k],base=positions.length/3
   const c=new T.Color(!inspect&&/Bumper cover|Energy absorber|welt/.test(name)?team:paint)
@@ -36,7 +40,7 @@ function trackPoint(points,f){
  return [(x+r*(u-x))*.001,0,(z+r*(v-z))*.001,-Math.atan2(v-z,u-x)]
 }
 export async function beanRobot(b,bin,skin,colors,inspect=false){
- const version=inspect&&b.bioRevision===2?2:3,file='biobean'+version
+ const version=inspect&&[2,3].includes(b.bioRevision)?b.bioRevision:4,file='biobean'+version
  if(!data.has(file))data.set(file,bin(file).then(x=>JSON.parse(new TextDecoder().decode(x))))
  const p=await data.get(file),key=file+'-'+b.team+'-'+inspect
  if(!rigs.has(key))rigs.set(key,prep(p,colors[b.team],inspect))
@@ -49,7 +53,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
   a.position.fromArray(pivot);g.position.copy(a.position).negate()
   a.name=name;parent.add(a);a.add(g);events.push(o=>run(a,o));return g
  }
- for(const {link,joint,pc,rec,geo,phase} of rigs.get(key)){
+ for(const {link,joint,pc,pod,rec,geo,phase} of rigs.get(key)){
   if(!frames.has(link)){
    let l=root
    if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*160*d)
@@ -60,6 +64,12 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
    frames.set(link,l)
   }
   let parent=frames.get(link)
+  if(pod>=0){
+   const k='azimuth'+pod
+   const pivot=[pod>=2?.288925:-.288925,pod%2?.288925:-.288925,.0508]
+   if(!frames.has(k))frames.set(k,frame(k,parent,pivot,(a,o)=>{a.rotation.z=o.pods?.[pod]?.angle??0}))
+   parent=frames.get(k)
+  }
   if(joint){
    const k=link+joint+':'+phase
    if(!frames.has(k)){
@@ -68,7 +78,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
      const [xyz,ax,drive,f]=axle
      frames.set(k,frame(joint,parent,xyz.map(v=>v*.001),(a,o)=>{
       const r=o.rollerAngle||0
-      const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='track'?o.trackTravel/(version===3?30*.005/(2*Math.PI):.0235):drive==='wheel'?o.roll:r
+      const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='liftLeg'?(o.leg||0)*Math.acos(1-258/218):drive==='track'?-(o.trackTravel||0)/(version>=3 ? .150/(2*Math.PI) : .0235):drive==='wheel'?(o.pods?.[pod]?.roll??o.roll):r
       a.rotation[ax]=f*(angle||0)
      }))
     }else{
@@ -96,9 +106,10 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     geo.computeBoundingBox()
     const box=geo.boundingBox,mid=box.getCenter(new T.Vector3())
     const pick=link==='Lift',upper=mid.z>.25
-    const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'
-    const speed=(fly||remote) ? .011937:pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
-    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:traction?'trackTravel':fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:traction?-1:version===3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
+    const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'||rec.label==='Upper companion belt'
+    const crawler=link.startsWith('Truck')
+    const speed=crawler ? .8 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:crawler?'trackTravel':fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:traction?-1:version>=3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
    }
   }
   parent.add(obj)

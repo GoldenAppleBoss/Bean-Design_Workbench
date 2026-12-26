@@ -69,9 +69,13 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v3.1 · beforeCore
+## BioBean v4 · beforeCore
 
-The current assembly uses supplier geometry and drilled or trimmed WCP stock. See [the CAD build notes](src/bio/v3/README.md) for specific geometry treatments, the 44-product index, remaining envelopes and test limits. Inspect parts at `play/inspect.html?inspect=biobean`. The v2 archive uses `&rev=2`. The garage retains the older revisions.
+Open `play/inspect.html?inspect=biobean` for the MK5n assembly. The [build and verification notes](src/bio/v4/README.md) include the [product register](src/bio/v4/product-index.csv), [custom parts](src/bio/v4/exceptions.csv), test limits, setup and release checks. Use the Garage for the STEP file, parts and mechanism studies. Keep the manifest and all volumes under `dist/play/biobean4-step/` together. Run `npm run test:beforecore` from `src/play` after building.
+
+## BioBean v3.1 archive · beforeCore
+
+The archived v3.1 assembly uses supplier geometry and drilled or trimmed WCP stock. See [the CAD build notes](src/bio/v3/README.md) for specific geometry treatments, the 44-product index, remaining envelopes and test limits. Inspect the archive at `play/inspect.html?inspect=biobean&rev=3`. The v2 archive uses `&rev=2`. The garage retains the older revisions.
 
 Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the full AP214 transfer. The download uses a manifest and 32 volumes. Retain all of dist/play/biobean3-step when deploying.
 

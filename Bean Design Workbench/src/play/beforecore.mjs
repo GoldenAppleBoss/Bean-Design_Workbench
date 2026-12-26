@@ -1,15 +1,17 @@
 import {instance} from './registry.mjs'
 // 7691 beforeCore. Origins, normals and tape from the supplied Onshape AP242 field.
 // Full-size collisions, drivetrain forces and loose Seeds run in the shared Rapier world.
-// Bounded, measured-coordinate animation tracks cover shots and rear-first Barn ascent.
+// CAD exit datums feed the ballistic model. Barn ascent uses the sampled track.
 import {shareLanes,driverLane} from './traffic.mjs'
 import {Physics} from './physics.mjs'
 import {officials} from './referee.mjs'
-import {barnTrack,launchTrack} from './bio-motion.mjs'
-import {mouth,opening,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState} from './bio-pick.mjs'
+import {barnPose,climbDuration} from './bio-barn.mjs'
+import {releaseSeed,stepShot,launcher} from './bio-shot.mjs'
+import {mouth,opening,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,movePitch,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState,alignedSeed,sectionFits,rearMotion} from './bio-pick.mjs'
+import {diameter} from './bio-channel.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
-const inch=.0254,dt=1/60,rad=PI/180,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
+const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
 const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
 const nearest=(set,metric)=>{let best,v=Infinity;for(const o of set){let d=metric(o);if(d<v){best=o;v=d}}return best}
 const zero=()=>[0,0],pair=(f)=>[f(0),f(1)],xy=(x,y)=>({x,y}),dir=a=>xy(cos(a),sin(a))
@@ -44,6 +46,8 @@ function approachAngle(b,p){
 }
 // Aim from the physical exit of each mechanism, independent of the hinge.
 const siloDistance=84*inch-seedPose(rail.silo,1)[0],doorDistance=6.5*inch+seedPose(rail.door,0)[0]
+const crest=b=>b.s*(toe(b.s)-barnPose(climbDuration).offset)
+const aligned=b=>abs(b.y-b.dock.y)<.010&&abs(b.x-b.dock.x)<.025&&abs(turn(b.a-b.dock.a))<.0174&&hypot(b.vx,b.vy)<.13
 const onBarn=b=>b.s*b.x>=toe(b.s)-.452&&abs(b.y-offset(b.s))<2
 export class BeforeCore{
  constructor(g,slots,library,seed,custom,selection){
@@ -55,7 +59,7 @@ export class BeforeCore{
   this.bots=slots.map(({id,role,level,driver},i)=>{
    const m=instance(library[id]),team=+(i>=3),s=sx(team),lane=i%3-1,y=lane*1.55,face=s===1?PI:0
    const dock={x:s*(toe(s)-.451),y:lane*1.22+offset(s),a:face}
-   let b={i,m,team,s,lane,level,driver,role,x:s*startX,y,spawn:s*startX,stationY:y,dock,a:face,vx:0,vy:0,guard:null,pin:0,cool:0,wait:0,action:'One preload',type:'seed',mode:'seed',speed:m.speed*[.59,.74,.89,1][level],load:1,seedCenters:[rail.rear],seedSides:[0],seedYaws:[0],mouth:0,deploy:0,acquiring:null,leg:0,grade:0,gradeZ:0,rpm:0,engaged:0,lift:0,scoreDoor:false,meters:0,earned:0,hits:0,tries:0,cycles:0,end:0,stuck:0,autoTicks:0,infractions:0,plan:[],cargo:[]}
+   let b={i,m,team,s,lane,level,driver,role,x:s*startX,y,spawn:s*startX,stationY:y,dock,a:face,vx:0,vy:0,guard:null,pin:0,cool:0,wait:0,action:'One preload',type:'seed',mode:'seed',speed:m.speed*[.59,.74,.89,1][level],load:1,seedCenters:[rail.rear],seedSides:[0],seedYaws:[0],mouth:0,deploy:0,acquiring:null,leg:0,grade:0,gradeZ:0,rpm:0,flyRPM:0,engaged:0,lift:0,scoreDoor:false,meters:0,earned:0,hits:0,tries:0,cycles:0,end:0,stuck:0,autoTicks:0,infractions:0,plan:[],cargo:[]}
    b.plan.push({x:b.x,y:b.y,cmd:'Preload'})
    const mode=this.auton.styles[b.team],dest=this.goal(b,mode===2&&b.lane!==0||mode===1&&b.lane===-b.s,false)
    b.plan.push({...dest.p,cmd:'score'})
@@ -193,13 +197,13 @@ export class BeforeCore{
   }
  }
  pickup(b){
-  if(b.load>=2||b.wait>0||b.mouth!==1||b.deploy!==0||b.engaged||!seated(b))return
+  if(this.done||this.disabled||b.load>=2||b.wait>0||b.mouth!==1||b.deploy!==0||b.engaged||b.indexing||!seated(b))return
   const c=cos(b.a),s=sin(b.a)
   for(let p of this.pieces){
    const x=p.x-b.x,y=p.y-b.y,forward=c*x+s*y,side=-s*x+c*y
    // A real overlap with the deployed intake is required. Pass the
    // loose Seed’s current pose and velocity to the local contact model.
-   if(p.z>mouth.ceiling||p.z<.066||forward>passiveLimits.x+.18||
+   if(p.type!=='seed'||!p.body||!sectionFits(2000*p.r)||p.z>mouth.ceiling||p.z<.066||forward>passiveLimits.x+.18||
       forward<b.hx-.032)continue
    const {skew,yaw,roll}=facing(p,b.a)
    if(abs(roll)>mouth.roll)continue
@@ -220,7 +224,7 @@ export class BeforeCore{
    if(speed<=.06&&!backed&&forward>mouth.face)continue
    if(!backed&&(forward<b.hx+.028||forward<.57&&speed<.06))continue
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
-    yaw:yaw+omega*delay,speed:max(0,speed),lateral,omega}
+    yaw:yaw+omega*delay,speed:max(0,speed),lateral,omega,diameter:2*p.r,mass:p.body.mass()}
    // A backed Seed or a late deployment can first touch inside the
    // normal rolling path. Model roller entrainment at the pinch and
    // map the remaining travel to the actual contact position.
@@ -253,6 +257,7 @@ export class BeforeCore{
   return {g,aim,p:shifted(g,aim,siloDistance)}
  }
  score(b,door,manual){
+  if(this.disabled||this.done||b.engaged||b.leg||b.acquiring||!b.load)return
   let {g,aim,p}=this.goal(b,door,manual)
   // An occupied Door has one useful approach. Stage outside the
   // shooting lane while a teammate is lining up or feeding.
@@ -272,7 +277,15 @@ export class BeforeCore{
    if(b.stale>4.9){
     // A loose Seed can wedge between a bumper and a Door. Back out once,
     // then try the other Door if the same cargo still cannot clear.
-    if(door&&b.retryAt===b.hits)b.alternateDoor=-g.side
+    if(door&&b.retryAt===b.hits){
+     // A second blocked Door must not cause endless cross-field trips.
+     // Keep this batch together and use the vacant outer Silo lane.
+     if(b.secondDoorAt===b.hits){
+      b.targetType='silo';b.alternateDoor=null
+     }else{
+      b.alternateDoor=-g.side;b.secondDoorAt=b.hits
+     }
+    }
     if(door)b.retryAt=b.hits
     b.escape=this.t+.85;b.stale=0
    }
@@ -283,7 +296,7 @@ export class BeforeCore{
   if(dist(b,p)<.085&&p===goal){
    b.requestX=(p.x-b.x)*4;b.requestY=(p.y-b.y)*4
   }
-  if(b.mouth||b.acquiring){b.action='Retract pickup';return}
+  if(b.mouth){b.action='Retract pickup';return}
   // A second Silo shot requires a complete downstroke. The front pocket
   // cannot hand its Seed to the rear until the two paths meet at 4°.
   if(!door&&(b.seedCenters[0]>rail.rear||b.seedCenters[1]>rail.front)){
@@ -291,23 +304,30 @@ export class BeforeCore{
   }
   b.deployTo=door?0:1
   if(b.deploy!==b.deployTo){b.action=door?'Lower rear to 4°':'Raise rear to 37°';return}
-  if(p!==goal||!b.load||b.cool>0||b.wait>0||dist(b,p)>(door?.048:.065)||abs(turn(aim-b.a))>(door?.057:.045)||hypot(b.vx,b.vy)>.18)return
+  if(p!==goal||!b.load||b.cool>0||b.wait>0||dist(b,p)>(door?.048:.065)||abs(turn(aim-b.a))>(door?.057:.045)||hypot(b.vx,b.vy)>.18||abs(b.omega)>.3)return
   const j=door?b.load-1:0,exit=door?rail.door:rail.silo
-  b.indexing={door,j}
+  // Do not admit a second Seed into an occupied lane or move an
+  // unaligned piece past the independent front and rear stops.
+  if(!b.seedCenters.every((s,k)=>alignedSeed(b,k)&&(k===j||s===(k?rail.front:rail.rear))))return
+  if(!door&&b.flyRPM<launcher.silo.rpm){b.action='Spin up rear';return}
+  b.indexing={door,j,g,p:goal}
   b.action=door?(b.seedCenters[j]<rail.front?'Index to front':'Feed Door'):'Feed Silo'
   if(b.seedCenters[j]!==exit)return
+  this.fire(b,b.indexing)
+ }
+ fire(b,{door,j,g,p}){
+  if(!b.load||!alignedSeed(b,j)||b.seedCenters[j]!==rail[door?'door':'silo']||b.mouth||b.acquiring||b.engaged||b.deploy!==(door?0:1))return
+  b.committed=null
+  b.rpm=door?launcher.door.rpm:b.flyRPM
   b.plan.push({x:p.x,y:p.y,cmd:door?'Door':'Silo'})
-  const origin=shifted(shifted(b,b.a,seedPose(exit,b.deploy)[0]),b.a+PI/2,b.seedSides[j]||0)
   const eps=(this.rand()+this.rand()+this.rand()-1.5)*[.094,.052,.031,.017][b.level]
-  const kind=door?'door':'silo',track=launchTrack[kind],speed=door?4.2:8.02678,bearing=b.a+(door?0:PI)+eps
-  const pitch=(door?-4:37)*rad,horiz=speed*cos(pitch)
-  // Actual release orientation is independent of the shot's aim error.
-  this.flights.push({b,yaw:b.seedYaws[j],rotation:b.a-b.seedYaws[j],x:origin.x,y:origin.y,z:track[0][3]*inch,origin,bearing,type:'seed',age:0,trail:[],velocity:[horiz*cos(bearing),horiz*sin(bearing),speed*sin(pitch)],r:.07366,g,kind,duration:track.at(-1)[0],vertical:eps*.43})
+  this.flights.push(releaseSeed(b,j,g,eps))
   b.load--;b.tries++;b.indexing=null;b.cool=door?.39:.5;b.seedCenters.splice(j,1);b.seedSides.splice(j,1);b.seedYaws.splice(j,1)
-  if(!b.load){b.batch=false;b.cycles++;b.alternateDoor=null}
+  if(!b.load){b.batch=false;b.cycles++;b.alternateDoor=b.retryAt=b.secondDoorAt=null}
   b.action=door?'Bank Seed':'Fire rear'
  }
  eject(b){
+  if(this.disabled||this.done||b.engaged||b.leg||b.indexing||b.committed)return
   if(b.acquiring){b.acquiring.reverse=true;return}
   if(!b.load||b.cool||b.deploy||!seated(b))return
   b.mouthTo=1;b.action='Open to reverse'
@@ -316,6 +336,17 @@ export class BeforeCore{
   // Reverse the exposed piece along the same route. A rear Seed stays at
   // its stop for the entire purge, including while the intake deploys.
   b.acquiring={j,forward:mouth.face,side:b.seedSides[j],z:.07366,age:pickTime(j),yaw:b.seedYaws[j],reverse:true}
+ }
+ purgeClear(b){
+  const f=b.acquiring,a=b.a-f.yaw
+  const p=shifted(shifted(b,b.a,max(f.forward,passiveLimits.x)),b.a+PI/2,f.side)
+  // Test both end caps of the loose capsule and its midpoint before
+  // advancing. A blocked purge stays in the robot until the driver backs up.
+  for(const d of [-.05334,0,.05334]){
+   const q=shifted(p,a+PI/2,d)
+   if(this.contactFace(b,q)<diameter*.0005)return false
+  }
+  return true
  }
  reverseOut(b){
   const {j,side,forward,z,yaw}=b.acquiring,roll=pickupRoll(b.acquiring)
@@ -332,21 +363,16 @@ export class BeforeCore{
  }
  fly(){
   for(let i=this.flights.length-1;i>=0;i--){
-   let f=this.flights[i],{g,b,origin,bearing,kind}=f,rows=launchTrack[kind]
+   const f=this.flights[i],{g,b}=f
    f.trail.push([f.x,f.y,f.z]);if(f.trail.length>13)f.trail.shift()
-   f.age+=dt;let k=1;while(k<rows.length-1&&rows[k][0]<f.age)k++
-   const a=rows[k-1],r=rows[k],u=cap((f.age-a[0])/(r[0]-a[0]),0,1),sample=j=>inch*(a[j]+(r[j]-a[j])*u)
-   const run=sample(1)
-   f.x=origin.x+run*cos(bearing);f.y=origin.y+run*sin(bearing);f.z=sample(3)+run*f.vertical
-   if(f.age<f.duration)continue
+   const state=stepShot(f,dt,this.imported)
+   if(state==='flight')continue
    this.flights.splice(i,1)
-   const lateral=abs((f.y-g.y)*cos(g.normal)-(f.x-g.x)*sin(g.normal)),vertical=abs(f.z-g.z),along=abs((f.y-g.y)*sin(g.normal)+(f.x-g.x)*cos(g.normal))
-   const hit=g.door?lateral<.0381&&vertical<.0787&&along<.061:hypot(lateral+.127,vertical+.07366)<.3048&&along<.205
-   if(!hit){
+   if(state==='miss'){
     b.misses++;this.log(b,'Miss · in play')
-    const p=shifted(f,g.normal,.19),q=this.drop(p.x,p.y,f.z,cos(g.normal),sin(g.normal),0,b.team)
+    const q=this.drop(f.x,f.y,f.z,f.vx,f.vy,f.vz,b.team)
     q.q={x:0,y:0,z:sin(f.rotation/2),w:cos(f.rotation/2)}
-    q.body.setRotation(q.q,true);continue
+    q.body.setRotation(q.q,true);q.body.enableCcd(true);continue
    }
    b.hits++
    if(g.door){this.bank[b.team]++;this.deposits[b.team]++;this.award(b,'Barn Door',1);continue}
@@ -416,24 +442,33 @@ export class BeforeCore{
   this.go(b,p,a,distance<1.6?mouth.speed/b.speed:.87);b.action='Intake';this.pickup(b)
  }
  climb(b){
-  if(b.mouth||b.deploy||b.indexing||!seated(b))return
+  if(this.disabled||this.done||b.engaged||b.leg||b.mouth||b.deploy||b.tilting||b.indexing||b.committed||!seated(b))return
+  if(this.demo!==b&&(this.left>this.g.end||!aligned(b)))return
+  // The sampled Barn path assumes one unobstructed lane the full way up.
+  const span=abs(crest(b)-b.x)
+  for(const o of this.imported){
+   const d=b.s*(o.x-b.x)
+   if(d>=-b.hx-o.r&&d<=span+b.hx+o.r&&abs(o.y-b.y)<b.hy+o.r){b.action='Barn lane obstructed';return}
+  }
+  b.rpm=b.flyRPM=0
   b.engaged=1;b.action='Lower traction belts';b.climbAt=this.ticks;b.cool=0;b.mouth=b.mouthTo=b.deploy=b.deployTo=0;b.indexing=null
   b.entryX=b.x;b.entryY=b.y;b.entryA=b.a;b.goal=b.shotSpot=b.seek=null
   this.log(b,'Barn · deploy')
  }
  ascent(b){
+  if(!b.engaged||b.mouth||b.deploy||b.acquiring||b.indexing||!seated(b))return
   const seconds=(this.ticks-b.climbAt)/60
-  const k=cap(Math.floor(seconds*100+1e-8),0,barnTrack.length-1)
-  const [,x,z,a,leg,step]=barnTrack[k],mix=cap(seconds/.56,0,1)
-  b.x=b.entryX*(1-mix)+b.s*(toe(b.s)-x/1000)*mix
+  const sample=barnPose(seconds),mix=cap(seconds/.56,0,1)
+  const {step}=sample
+  b.x=b.entryX*(1-mix)+b.s*(toe(b.s)-sample.offset)*mix
   b.y=b.entryY
   b.a=b.entryA+turn(b.dock.a-b.entryA)*mix
-  b.gradeZ=z*.001+max(0,barn(b.s).toeCenter[2]*.001)*mix
-  b.grade=a*rad;b.leg=leg;b.trackTravel=(433-x)*.001
+  b.gradeZ=sample.rise+max(0,barn(b.s).toeCenter[2]*.001)*mix
+  b.grade=sample.pitch;b.leg=sample.leg;b.trackTravel=sample.tread
   b.body.setTranslation({x:b.x,y:b.y,z:.134+b.gradeZ},true)
   b.body.setRotation({x:0,y:0,z:sin(b.a/2),w:cos(b.a/2)},true)
   b.action=({Lower:'Lower belts',Approach:'Approach',Transfer:'Bridge the toe',Ascend:'Drive up Barn',Brake:'Brake and hold'})[step]||step
-  if(k===barnTrack.length-1&&!b.lift){
+  if(sample.done&&!b.lift){
    b.lift=1;b.lockTick=this.ticks;this.log(b,'Barn · locked')
   }
  }
@@ -509,14 +544,16 @@ export class BeforeCore{
    return
   }
   this.go(b,p,p.a)
-  if(abs(b.y-p.y)<.010&&abs(b.x-p.x)<.025&&abs(turn(b.a-p.a))<.0174&&hypot(b.vx,b.vy)<.13)this.climb(b)
+  if(aligned(b))this.climb(b)
  }
  previewClimb(i){
   this.demo=this.bots[i];this.ticks=0;this.t=0;this.done=false
   for(const b of this.bots){
    b.body.setEnabled(b.i===i)
    if(b.i!==i)continue
-   b.x=b.s*(toe(b.s)-barnTrack[0][1]/1000);b.y=b.dock.y;b.a=b.dock.a;b.deploy=0
+   b.x=b.s*(toe(b.s)-barnPose(0).offset);b.y=b.dock.y;b.a=b.dock.a
+   b.deploy=b.mouth=b.leg=b.lift=b.engaged=b.tilting=0
+   b.indexing=b.committed=b.acquiring=null
    this.supply[b.team]+=b.load;b.load=0;b.seedCenters=[];b.seedSides=[];b.seedYaws=[]
    this.climb(b);this.ascent(b)
   }
@@ -532,7 +569,13 @@ export class BeforeCore{
   if(b.driver&&!live){
    b.speed=b.m.speed*(.51+.49*(auto?b.driver.auto:b.driver.skill))
   }
-  if(live){
+  if(b.committed){
+   // The Seed has left its last driven contact. Releasing the button
+   // here cannot pull it back through a spinning pair of launch wheels.
+   const {door,j,g,p}=b.committed
+   b.indexing=b.committed;b.goal=g;b.shotSpot=p;b.deployTo=door?0:1
+   if(b.seedCenters[j]===rail[door?'door':'silo'])this.fire(b,b.committed)
+  }else if(live){
    b.seek=b.pickSpot=null;b.runIn=false
    if(!u.eject)b.purgeDone=false
    if(u.special)b.scoreDoor=!b.scoreDoor
@@ -573,6 +616,7 @@ export class BeforeCore{
     this.score(b,b.targetType==='door',false)
    }else{b.targetType=null;b.stale=0;this.take(b)}
   }
+  if(b.engaged)return
   // The pickup, rear pivot and Barn tracks do not deploy together. Return
   // an interrupted shot to its pocket before moving the rear stage.
   if(b.acquiring){
@@ -623,21 +667,35 @@ export class BeforeCore{
   }
   const aim=b.mouth?0:b.seedCenters[0]<rail.rear?1:b.deployTo
   b.tilting=b.deploy!==aim
-  b.deploy=travel(b.deploy,aim,dt/rail.pitchTime)
+  b.deploy=movePitch(b.deploy,aim,dt)
+  // Rear wheels accelerate separately. A Door shot powers the fixed
+  // indexer, never the rear wheels. The spin-up time is an estimate.
+  const target=b.goal&&!b.goal.door&&!b.mouth?launcher.silo.rpm:0
+  const prev=b.flyRPM
+  b.flyRPM=travel(prev,target,dt*launcher.silo.rpm/.32)
   b.rpm=b.acquiring?(b.acquiring.reverse?-feedRPM:feedRPM):
-   b.mouth===1&&b.mouthTo&&b.load<2?feedRPM:b.mouth?0:b.goal?.door?910:b.goal?2300:0
-  if(b.m.upload||b.m.id==='biobean'){
-   const dr=b.rpm*dt*Math.PI/30
-   b.indexAngle=(b.indexAngle||0)+(b.indexing||b.acquiring?dt*1.50/.035*(b.acquiring?.reverse||b.goal?.door?-1:1):0)
-   b.meterAngle=(b.meterAngle||0)+(b.indexing||b.acquiring&&!b.load?dt*1.50/.035:0)
-   if(b.mouth)b.rollerAngle=(b.rollerAngle||0)+dr
-   else b.flyAngle=(b.flyAngle||0)+dr
-  }
+   b.mouth===1&&b.mouthTo&&b.load<2?feedRPM:b.mouth?0:b.indexing?.door?launcher.door.rpm:b.flyRPM
+  b.flyAngle=(b.flyAngle||0)+(prev+b.flyRPM)*dt*PI/60
  }
  updateSeeds(impacts,disabled,read=beamState){
   this.fly()
   for(const b of this.bots){
-   if(b.acquiring&&!disabled){
+   if(b.engaged)continue
+   if(disabled){
+    // An airborne Seed continues through the nip under its own momentum.
+    // Driven transfers and all mechanism motion remain disabled.
+    if(b.committed){
+     const {door,j}=b.committed
+     if(!door)b.seedCenters[j]=rearMotion.station(rearMotion.timeAt(b.seedCenters[j])+dt)
+     if(b.seedCenters[j]===rail[door?'door':'silo'])this.fire(b,b.committed)
+    }
+    continue
+   }
+   const j=b.acquiring?.j??b.indexing?.j??0,from=b.seedCenters[j]
+   if(b.acquiring){
+    if(b.acquiring.reverse&&!this.purgeClear(b)){
+     b.action='Clear discharge path';b.rpm=0;continue
+    }
     const state=advancePickup(b,dt,read)
     if(state==='seated'){
      b.acquiring=null;b.wait=0;b.lastPickup=this.t
@@ -650,8 +708,18 @@ export class BeforeCore{
      b.rpm=0;b.action=state==='hold'?'Transfer interlock':b.acquiring.fault
     }
    }
-   if(!disabled&&!b.engaged&&!b.tilting&&!b.acquiring){
-    for(let j=0;j<b.load;j++)b.seedCenters[j]=advanceSeed(b,j,dt)
+   else if(!b.tilting){
+    for(let k=0;k<b.load;k++)b.seedCenters[k]=advanceSeed(b,k,dt)
+   }
+   // Animate each bank from actual travel, including cancellation,
+   // reverse and front-to-rear refill. The untouched bank stays put.
+   if(b.mouth)b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
+   const to=b.seedCenters[j]
+   if(b.indexing&&(b.indexing.door?to===rail.door:to<=rearMotion.last))b.committed=b.indexing
+   if(Number.isFinite(to)&&Number.isFinite(from)&&to!==from){
+    const d=(from-to)/.033748
+    if(max(from,to)>-.030)b.indexAngle=(b.indexAngle||0)+d
+    if(min(from,to)<.042)b.meterAngle=(b.meterAngle||0)+(max(from,rearMotion.last)-max(to,rearMotion.last))/.033748
    }
   }
  }
@@ -664,8 +732,12 @@ export class BeforeCore{
   }
  }
  finish(){
+  if(this.done)return
   for(let b of this.bots){
-   if(b.lift&&this.ticks-b.lockTick>=180)b.end=10
+   const held=b.engaged&&b.lift&&b.leg===1&&this.ticks-b.lockTick>=180&&
+    abs(b.x-crest(b))<.01&&abs(b.y-b.dock.y)<.01&&abs(turn(b.a-b.dock.a))<.0174&&
+    !b.mouth&&!b.deploy&&seated(b)
+   if(held)b.end=10
    else if(onBarn(b))b.end=2
    if(b.end)this.award(b,b.end===10?'Climbed Barn':'Parked',b.end)
   }
@@ -676,7 +748,7 @@ export class BeforeCore{
   if(this.demo){
    this.ticks++;this.t=this.ticks/60
    let b=this.bots[this.demo.i];this.ascent(b)
-   if(this.ticks>=Math.ceil(barnTrack.at(-1)[0]*60)){this.done=true;b.end=b.lift?10:0}
+   if(this.ticks>=Math.ceil(climbDuration*60)){this.done=true;b.end=b.lift?10:0}
    return
   }
   const off=this.disabled

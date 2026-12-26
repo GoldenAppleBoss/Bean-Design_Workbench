@@ -1,10 +1,11 @@
-// BioBean v1 Rev G. SI. Shared capture curve with the CAD viewer.
-import {approach,contact,diameter,height,leadRoller,section,railContact,stationAt} from './bio-channel.mjs'
+// BioBean. SI. Shared capture curve with the CAD viewer.
+import {approach,contact,diameter,height,leadRoller,section,railContact,stationAt,rearSpan,beltOverlap} from './bio-channel.mjs'
 import {passiveLimits,stepPassive} from './passive.mjs'
 export {approach,passiveLimits}
+const {hypot,cos,sin,min,max,abs,atan2}=Math
 export const mouth={
  // Stroke time and the three pickup milestones in seconds.
- time:.56,over:.320,rear:.615,front:.485,
+ time:.95,over:.320,rear:.615,front:.485,
  // The carpet approach and the older curved feed have separate bounds.
  face:.680,back:.574,ceiling:.084,roll:5*Math.PI/180,
  // Lead roller center and radius.
@@ -20,44 +21,125 @@ export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
 // Coordinates along the 4° feed path. Rear hardware and its Seed rotate
 // about the last upper idler. The front pocket and Door remain fixed.
 export const pivot=[-.02374200471,0,.37384179139],stroke=33*Math.PI/180
-export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.45,transferTime:.20,feedTime:.16}
+export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.70,transferTime:.20,feedTime:.16}
+// Broadside Seed coasts from the last contact on the meter to the first
+// flywheel. Estimate the velocity needed to cover the complete feed in
+// the nominal time, then integrate gravity during the unsupported interval.
+// The nip uses a constant acceleration estimate, not a force rating.
+export const rearExitSpeed=8.02678
+export function rearFeed(size=diameter,speed){
+ const {leave,enter,gap}=rearSpan(size),last=leave*.001,first=enter*.001
+ const span=gap*.001,g=9.81*sin(37*Math.PI/180)
+ const meter=rail.rear-last,nip=first-rail.silo,minSpeed=Math.sqrt(2*g*span)
+ const arrive=v=>Math.sqrt(max(0,v*v-minSpeed*minSpeed))
+ const time=v=>meter/v+2*span/(v+arrive(v))+2*nip/(arrive(v)+rearExitSpeed)
+ if(speed===undefined){
+  let lo=minSpeed,hi=rearExitSpeed
+  for(let i=0;i<32;i++){
+   const v=(lo+hi)/2
+   if(time(v)>rail.feedTime)lo=v
+   else hi=v
+  }
+  speed=hi
+ }
+ if(!(speed>minSpeed)||!Number.isFinite(speed))return null
+ const v=arrive(speed),coast=2*span/(speed+v)
+ const start=meter/speed,end=start+coast,finish=time(speed)
+ const acceleration=(rearExitSpeed-v)/(finish-end)
+ const sag=.5*9.81*cos(37*Math.PI/180)*coast*coast
+ function station(t){
+  if(t>=finish-1e-9)return rail.silo
+  if(t<=start)return rail.rear-speed*t
+  if(t<end)return last-speed*(t-start)+g*(t-start)**2/2
+  return first-v*(t-end)-acceleration*(t-end)**2/2
+ }
+ function timeAt(s){
+  if(s>=last)return (rail.rear-s)/speed
+  if(s>first)return start+2*(last-s)/(speed+Math.sqrt(max(0,speed**2-2*g*(last-s))))
+  return end+2*(first-s)/(v+Math.sqrt(v*v+2*acceleration*(first-s)))
+ }
+ return {last,first,speed,minSpeed,coast,sag,acceleration,finish,station,timeAt}
+}
+export const rearMotion=rearFeed()
+// At the Door the fixed indexer feeds slowly before the final burst.
+// Ramp to the nominal launch-study velocity at the exit, rather than
+// stepping instantly from a uniform transport velocity to 4.2 m/s.
+export const doorExitSpeed=4.2
+const cruise=.5,burst=2*(rail.door-rail.front-cruise*rail.feedTime)/(doorExitSpeed-cruise)
+const accelerateAt=rail.feedTime-burst,frontAccel=(doorExitSpeed-cruise)/burst
+export function doorStation(t){
+ if(t>=rail.feedTime-1e-9)return rail.door
+ return rail.front+cruise*max(0,t)+frontAccel*max(0,t-accelerateAt)**2/2
+}
+function doorTime(s){
+ const d=s-rail.front-cruise*accelerateAt
+ if(d<=0)return (s-rail.front)/cruise
+ return accelerateAt+2*d/(cruise+Math.sqrt(cruise*cruise+2*frontAccel*d))
+}
 export const slot=j=>j?rail.front:rail.rear
-export const seated=b=>!b.acquiring&&b.seedCenters.length===b.load&&b.seedCenters.every((s,j)=>s===slot(j))
+// Pocket occupancy includes orientation and lateral clearance. Equivalent
+// tips are interchangeable, so check yaw modulo half a turn.
+export const alignedSeed=(b,j)=>Number.isFinite(b.seedCenters[j])&&
+ Math.abs(b.seedSides[j])<=passiveLimits.feedY&&
+ Math.abs(Math.atan(Math.tan(b.seedYaws[j])))<=passiveLimits.feedYaw
+export const seated=b=>!b.acquiring&&b.load<=2&&b.seedCenters.length===b.load&&
+ b.seedSides.length===b.load&&b.seedYaws.length===b.load&&
+ b.seedCenters.every((s,j)=>s===slot(j)&&alignedSeed(b,j))
 export const pickTime=j=>j===0?mouth.rear:mouth.front
-const {hypot,cos,sin,min,max,abs,atan2}=Math
 const bound=(v,l,h)=>min(h,max(l,v)),mix=(a,b,t)=>a+t*(b-a)
 export const travel=(v,to,step)=>abs(v-to)<=step+1e-9?to:v+Math.sign(to-v)*step
 // Use the same triangular velocity profile as the CAD motion study.
 // Keep b.mouth in physical travel units so the mesh and inertia stay aligned.
 const strokeTime=f=>f<.5?Math.sqrt(f/2):1-Math.sqrt((1-f)/2)
-export function moveMouth(f,to,dt){
- const t=travel(strokeTime(f),to,dt/mouth.time)
+export function strokeAt(elapsed,duration){
+ const t=bound(elapsed/duration,0,1)
  return t<.5?2*t*t:1-2*(1-t)**2
 }
+function moveAxis(f,to,dt,duration){
+ return strokeAt(travel(strokeTime(f),to,dt/duration),1)
+}
+export const moveMouth=(f,to,dt)=>moveAxis(f,to,dt,mouth.time)
+export const movePitch=(f,to,dt)=>moveAxis(f,to,dt,rail.pitchTime)
 export function seedPose(s,deploy,side=0){
  const a=4*Math.PI/180,x=-.001+s*cos(a),z=.269-s*sin(a)
+ if(!deploy&&abs(s)<.006){
+  const {rise}=railContact(s*1000,diameter,side*1000)
+  return [x,side,z+rise*.001/cos(a)]
+ }
  if(s>=0||!deploy)return [x,side,z]
  const [px,,pz]=pivot,t=stroke*deploy,dx=x-px,dz=z-pz
- return [px+dx*cos(t)+dz*sin(t),side,pz+dz*cos(t)-dx*sin(t)]
+ let drop=0
+ // Resolve gravity normal to the rail while neither roller touches.
+ // Once the lower launch wheel catches it, approximate recentering
+ // over the nip travel. The calibrated release point remains unchanged.
+ if(deploy===1&&s<rearMotion.last){
+  const {last,first,timeAt,coast,sag}=rearMotion
+  drop=sag*(s>=first?((timeAt(s)-timeAt(last))/coast)**2:bound((s-rail.silo)/(first-rail.silo),0,1))
+ }
+ return [px+dx*cos(t)+dz*sin(t)-drop*sin(a+t),side,pz+dz*cos(t)-dx*sin(t)-drop*cos(a+t)]
 }
 // Stop at each pocket, including when a shot is cancelled or reversed.
 export function advanceSeed(b,j,dt){
  const {rear,front,door,silo,transferTime,feedTime}=rail
  const s=b.seedCenters[j],feed=b.indexing?.j===j?b.indexing:null
+ if(b.engaged||b.leg||b.tilting||b.acquiring||!alignedSeed(b,j))return s
+ if(feed&&(feed.door?j!==b.load-1:j!==0||s>rear))return s
+ if(b.load===2&&(j===1?b.seedCenters[0]!==rear:b.seedCenters[1]!==front))return s
  const exit=feed?(feed.door?door:silo):slot(j)
  if(exit===silo||s<rear){
   if(b.deploy!==1)return s
-  return travel(s,exit===silo?silo:rear,(rear-silo)*dt/feedTime)
+  if(exit===silo)return rearMotion.station(rearMotion.timeAt(s)+dt)
+  return travel(s,rear,rearMotion.speed*dt)
  }
  if(b.deploy!==0)return s
- if(s>front||s===front&&exit===door)return travel(s,exit===door?door:front,(door-front)*dt/feedTime)
+ if(s>front||s===front&&exit===door)return exit===door?doorStation(doorTime(s)+dt):travel(s,front,(door-front)*dt/feedTime)
  const next=travel(s,exit===door?front:exit,(front-rear)*dt/transferTime)
  // Check the split again between shots and on a cancelled transfer.
  if(s!==next&&Math.max(s,next)>-.030&&Math.min(s,next)<.042){
   let at=s
   while(at!==next){
    at=travel(at,next,.001)
-   const {above,below,pinch}=railContact(at*1000)
+   const {above,below,pinch}=railContact(at*1000,diameter,b.seedSides[j]*1000)
    if(above<=0||below<=0||pinch>20)return s
   }
  }
@@ -80,13 +162,18 @@ function feedX(forward,u){
  return mix(a[0],b[0],(age-a[1])/(b[1]-a[1]))
 }
 // Include the variable gap between the fixed belts, through the pitch
-// split and into the 136 mm rear stage. The launch wheel gap is 130 mm.
+// split and into the 138.504 mm rear stage. The launch wheel gap is 130 mm.
 export function seedShape(x,deploy,z){
  if(x>.30226)return section(x*1000,z==null?undefined:z*1000)
- const s=stationAt(1000*x)
- // At rest the rear pocket is still on the horizontal-transfer contact model.
- if(s>=-30||(!deploy&&s>=1000*rail.rear-1e-6))return [4*Math.PI/180,1-railContact(s).pinch/diameter]
- return [(4+33*deploy)*Math.PI/180,(136-6*bound((-.226-x)/.018,0,1))/diameter]
+ const theta=(4+33*deploy)*Math.PI/180
+ // Invert the rear pivot before measuring station along the channel.
+ let s=stationAt(1000*x)
+ if(x<-.030&&deploy){
+  const [u,,v]=seedPose(rail.rear,deploy)
+  const along=z==null?(x-u)/cos(theta):(x-u)*cos(theta)-(z-v)*sin(theta)
+  s=-105+1000*along
+ }
+ return [s>=-30?4*Math.PI/180:theta,1-max(0,railContact(s).pinch)/diameter]
 }
 export function feedStation({j,age}){
  const t=bound((age-mouth.over)/(pickTime(j)-mouth.over),0,1)
@@ -113,12 +200,38 @@ export function beamState([x,,z],j,size=diameter){
 }
 // Simulation envelope, not a material rating. Accept 0.5 mm of carpet
 // contact tolerance on the loose capsule before it takes the load.
-export function channelFault(x,z,size=diameter,roll=0){
- const {above,below,pinch,bed}=x>.30226?contact(x*1000,z*1000,size):railContact(stationAt(x*1000),size)
+// The constrained path assumes two-sided support. Bound admissible
+// diameters once, at 0.1 mm intervals, from the actual channel geometry.
+// A smaller section may lose contact, a larger one can exceed 20 mm
+// squeeze. Neither should be captured and moved along a nominal path.
+let envelope
+export function sectionEnvelope(){
+ if(!envelope){
+  let minimum=0,maximum=Infinity
+  function include({above,below,pinch}){
+   minimum=max(minimum,diameter-2*min(above,below))
+   maximum=min(maximum,diameter+20-pinch)
+  }
+  for(let i=6800;i>=3023;i--)include(contact(i/10,height(i/10)))
+  for(let i=3040;i>=-1050;i--)include(railContact(i/10))
+  // Resolve the staggered lanes around the transfer gap at 0.1 mm
+  // station increments and 0.2 mm lateral increments.
+  for(let i=-60;i<=60;i++)for(let y=-142;y<=142;y++)include(railContact(i/10,diameter,y/5))
+  envelope=Object.freeze({minimum,maximum})
+ }
+ return envelope
+}
+export function sectionFits(size){
+ const {minimum,maximum}=sectionEnvelope()
+ return Number.isFinite(size)&&size>minimum&&size<=maximum
+}
+export function channelFault(x,z,size=diameter,roll=0,side=0){
+ if(!Number.isFinite(size)||size<=0||![x,z,roll,side].every(Number.isFinite))return 'Invalid Seed'
+ const {above,below,pinch,bed,roof}=x>.30226?contact(x*1000,z*1000,size):railContact(stationAt(x*1000),size,side*1000)
  // On arrival one of the capsule end centers can sit lower than its
  // midpoint. The 53.34 mm straight half-length is the Rapier dimension.
  const floorReach=bed===0?53.34*abs(sin(roll)):0
- if(above<=0||below+floorReach<=(bed===0?-.5:0))return 'Lost contact'
+ if(beltOverlap(roof,above,side*1000,size)<=0||below+floorReach<=(bed===0?-.5:0))return 'Lost contact'
  if(pinch>20)return 'Excess compression'
  return ''
 }
@@ -126,8 +239,8 @@ export function channelFault(x,z,size=diameter,roll=0){
 // on both sides and interlocked. Sample inside each 60 Hz tick so that a
 // discontinuity narrower than a full tick cannot be skipped.
 function allowed(b,f){
- return f&&b.mouth===1&&b.deploy===0&&!b.engaged&&!b.leg&&!b.tilting&&!b.indexing&&
-   f.j===b.load-1&&(f.j===0||b.seedCenters[0]===rail.rear)
+ return f&&b.load<=2&&f.j>=0&&b.seedCenters.length===b.load&&b.mouth===1&&b.deploy===0&&!b.engaged&&!b.leg&&!b.tilting&&!b.indexing&&
+   f.j===b.load-1&&(f.j===0||b.seedCenters[0]===rail.rear&&alignedSeed(b,0))
 }
 // One tread command throughout intake. The passive model advances the
 // piece under contact. It has no connection to chassis or motor commands.
@@ -141,6 +254,7 @@ export function advancePickup(b,dt,read=beamState){
   // its measured lateral position and angle all the way to release.
   const rate=bound(-b.rpm/feedRPM,0,1)
   if(!rate)return 'hold'
+  if(f.forward>=passiveLimits.x)return 'release'
   f.forward=travel(f.forward,passiveLimits.x,dt*mouth.transport*rate)
   const top=height(f.forward*1000)*.001
   f.z=travel(f.z,top,dt*2*rate)
@@ -179,11 +293,11 @@ export function advanceTransfer(b,dt,read=beamState){
  if(!allowed(b,f))return 'hold'
  const dir=f.reverse?-1:1,rate=bound(dir*b.rpm/feedRPM,0,1),end=f.reverse?0:pickTime(f.j)
  const target=travel(f.age,end,dt*rate)
- let fault=rate?'':'Drive stalled'
+ let fault=!rate?'Drive stalled':!f.reverse&&!alignedSeed(b,f.j)?'Feed skew':''
  while(!fault&&f.age!==target){
   const age=travel(f.age,target,.001)
   const pose=pickPose({...f,age})
-  fault=channelFault(pose[0],pose[2],f.size,pickupRoll({...f,age}))
+  fault=channelFault(pose[0],pose[2],f.size,pickupRoll({...f,age}),f.side)
   if(fault)break
   if(!f.reverse){
    const {entry,seat}=read(pose,f.j,f.size)

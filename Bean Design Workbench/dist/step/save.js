@@ -54,6 +54,7 @@
   button.disabled=true;button.textContent='Preparing...'
   try{
    // The generated project index lists only current models.
+   if(id==='biobean3')return await (await import(new URL('biobean.mjs',root).href)).download(button,3)
    const archive=id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
     id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]

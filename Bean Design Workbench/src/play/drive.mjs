@@ -6,7 +6,7 @@ import {grip} from './teams.mjs'
 const profiles={
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
  sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
- biobean:[56.930276,526,1.05,5.831073,.2921,.2921,5.87,.9],
+ biobean:[60.460886,526,1.05,5.977664,.288925,.288925,5.87,.9],
  summit:[51.1,492,1.11,5.97,.272,.276,6.24,.91],
  h2:[50.5,497,1.12,5.74,.272,.276,6.48,.93],
  hopper:[47.8,473,1.07,5.48,.27,.275,6.61,.94],
@@ -33,10 +33,11 @@ const profiles={
  runner:[51.7,505,1.09,5.6,.264,.266,6.39,.93],
  tower:[62.2,521,1.12,7.34,.268,.268,5.64,.887]
 }
-// Unloaded yaw inertia (kg·m²) from Rev G part masses and their transformed
+// Unloaded yaw inertia (kg·m²) from the BioBean v4 CAD part masses and their transformed
 // centers at 10% travel intervals. The pickup reaches farthest before touchdown.
-const pickupI=[5.73656,5.79246,5.86372,5.94514,6.02818,6.10231,6.15713,6.18445,6.18019,6.14521,6.08510]
-const pitchI=[5.73656,5.75706,5.77569,5.79223,5.80651,5.81834,5.82760,5.83418,5.83799,5.83899,5.83715]
+const pickupI=[5.977664,6.068575,6.202147,6.373236,6.566257,6.757106,6.917805,7.022679,7.054364,7.00796,6.892155]
+const pitchI=[5.977664,5.991119,6.002759,6.012463,6.020131,6.025684,6.029062,6.03023,6.029174,6.025902,6.020447]
+const bioHeight=[[0.210908,0.213006,0.213998,0.213809,0.212453,0.210034,0.206741,0.202828,0.198598,0.19438,0.1905],[0.210908,0.212466,0.214055,0.21567,0.217306,0.218957,0.220617,0.222282,0.223945,0.225601,0.227246]]
 function yawInertia(curve,progress){
  const t=progress*(curve.length-1),i=Math.min(Math.floor(t),curve.length-2)
  return curve[i]+(curve[i+1]-curve[i])*(t-i)
@@ -162,7 +163,7 @@ export function driveForces(b,slope,dt,yawError=b.requestYaw){
  const onyx=(b.m.mechanism||b.m.id)==='strata'
  const raised=onyx&&b.job&&['low','high','gem','jewel','slot'].includes(b.job.mode)
  // F3 budgeted CG at rest, deployed empty and at the 36-piece load.
- const height=b.f3?(7.797-.774*b.deploy+1.428*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
+ const height=b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(7.797-.774*b.deploy+1.428*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
  let tx=cap(height*((b.ax||0)*c+(b.ay||0)*s)/(G*u),.47)
  let ty=cap(height*((b.ay||0)*c-(b.ax||0)*s)/(G*w),.47)
  const grip=b.mu*(slope?.73:1)*(raised?1-.74*Math.sin(PI*b.job.t):1),tip=cap((height-.315)*1.44,.26)

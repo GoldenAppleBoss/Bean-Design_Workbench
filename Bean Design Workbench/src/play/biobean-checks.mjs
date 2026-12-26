@@ -5,7 +5,8 @@ import {gunzipSync} from 'node:zlib'
 import {Match} from './engine.mjs'
 import {pivot,rail,seedPose,seated,passiveLimits} from './bio-pick.mjs'
 import {launchTrack} from './bio-motion.mjs'
-import {cad,robot} from './models.mjs'
+import {riseLanes,bendLanes,indexLanes} from './bio-channel.mjs'
+import {cad,robot,chassis} from './models.mjs'
 import {Box3,Vector3} from 'three'
 const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/dist/play/':'../../dist/play/',import.meta.url)
 const read=n=>fs.readFileSync(new URL(n,root))
@@ -44,6 +45,39 @@ for(const track of v3.tracks){
  const length=track.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-track[i][0],z-track[i][1]),0)
  assert(Math.abs(length-550)<.02)
 }
+// Verify the current CAD independently of the v3.1 archive. The generated
+// shape metrics and occurrence table are the reference, not the viewer.
+const v4=JSON.parse(gunzipSync(read('biobean4.bin')))
+const counts=JSON.parse(fs.readFileSync(new URL('../bio/v4/counts.json',import.meta.url)))
+const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v4/metrics.json',import.meta.url)))
+assert.equal(v4.source,JSON.parse(read('BioBean-v4.step.json')).sha256)
+assert.notEqual(v4.source,v3.source)
+assert.equal(v4.parts.length,counts.occurrences)
+assert.equal(v4.solids,counts.solids)
+assert.equal(new Set(v4.parts.map(p=>p[0])).size,v4.parts.length)
+assert(v4.parts.every(([id,,,mesh,,,,,pose,mass])=>v4.review[id]&&v4.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
+assert.equal(v4.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
+for(const variant of ['MK5nA','MK5nB']){
+ const parts=v4.parts.filter(p=>p[1].includes(variant))
+ for(const name of ['gearbox','steering fork','wheel and tread'])assert.equal(parts.filter(p=>p[1].includes(name)).length,2)
+}
+for(const [name,n] of [['Barn traction loop',4],['Barn traction 30T HTD',12],['Lift roller silicone',1],['Cleated tread',0],['Bias pad',0]]){
+ assert.equal(v4.parts.filter(p=>p[1]===name).length,n,name)
+}
+for(const track of v4.tracks){
+ const length=track.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-track[i][0],z-track[i][1]),0)
+ assert(Math.abs(length-550)<.02)
+}
+// A saved assembly with the old symmetric belt layout must not pass a
+// simulation calibrated for the staggered strips in the new throat.
+for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upper index belt',indexLanes]]){
+ const centers=v4.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
+ assert.deepEqual(centers,lanes,name+' lateral positions')
+}
+const bom=read('biobean4.csv').toString('utf8')
+const custom=read('biobean4-custom.csv').toString('utf8')
+assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
+assert(v4.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
 assert.equal(v2.source,createHash('sha256').update(gunzipSync(read('BioBean-v2.step.gz'))).digest('hex'))
 assert.equal(v2.parts.length,2862)
@@ -71,7 +105,9 @@ for(const door of [false,true]){
  b.body.setTranslation({x:p.x,y:p.y,z:.134},true)
  b.body.setRotation({x:0,y:0,z:Math.sin(aim/2),w:Math.cos(aim/2)},true)
  let crossed=0,strokes=0
- for(let i=0;i<170;i++){
+ // Two launches, one reload, up to three pitch strokes and flight.
+ const budget=2*rail.feedTime+rail.transferTime+3*rail.pitchTime+track.at(-1)[0]+.70
+ for(let i=0;i<Math.ceil(60*budget);i++){
   const side=b.seedSides[door?b.load-1:0],yaw=b.seedYaws[door?b.load-1:0]
   const [s]=b.seedCenters,outgoing=b.seedCenters[door?b.load-1:0],previous=b.deploy,tries=b.tries
   game.step(b.i,{score:true})
@@ -106,16 +142,51 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].empty,56.930276)
-assert.equal(m.bots[0].top,.696495)
+assert.equal(m.bots[0].m.name,'BioBean v4')
+assert(Math.abs(m.bots[0].empty-metrics.stowed.kg)<.01)
+assert(Math.abs(m.bots[0].top-metrics.stowed.hi[2]*.001)<.001)
+assert(Math.abs(v4.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
+// Preserve both steering and independent rolling in batched and inspection rigs.
+// The order here is the same four signed coordinates used by drive.mjs.
+function checkSwerve(model){
+ const pods=Array.from({length:4},(_,k)=>({angle:.18+.31*k,roll:1.05-.42*k}))
+ model.tick({...m.bots[0],pods})
+ model.updateMatrixWorld(true)
+ for(const [k,corner] of ['Rear R','Rear L','Front R','Front L'].entries()){
+  const pivot=model.getObjectByName('azimuth'+k)
+  const wheel=pivot?.getObjectByName(corner+' wheel')
+  assert(pivot&&wheel,corner+' missing steering or roll')
+  assert.equal(pivot.rotation.z,pods[k].angle)
+  assert.equal(wheel.rotation.y,pods[k].roll)
+  assert(pivot.position.distanceTo(new Vector3(k>=2?.288925:-.288925,k%2?.288925:-.288925,.0508))<1e-7)
+  assert(wheel.getWorldPosition(new Vector3()).distanceTo(pivot.position)<1e-7)
+ }
+ model.tick(m.bots[0])
+}
+function checkEnvelope(model){
+ checkSwerve(model)
+ for(const [name,pose] of Object.entries({stowed:{},pickup:{mouth:1},silo:{deploy:1},barn:{leg:1}})){
+  model.tick({...m.bots[0],...pose})
+  const box=new Box3().setFromObject(model,true)
+  for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
+   const delta=corner.multiplyScalar(1000).distanceTo(new Vector3(...metrics[name][key]))
+   assert(delta<.1,name+' '+key+' diverged from CAD by '+delta.toFixed(4)+' mm')
+  }
+ }
+ model.tick(m.bots[0])
+}
+chassis.inspect=true
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4]]){
+ const preview=await robot({...m.bots[0],bioRevision:version})
+ assert.equal(preview.userData.bio.version,version)
+ assert.equal(preview.userData.bio.occurrences,pack.parts.length)
+ if(version===4)checkEnvelope(preview)
+}
+chassis.inspect=false
 const field=await cad('beforecore')
 const body=await robot(m.bots[0])
 const size=()=>new Box3().setFromObject(body,true).getSize(new Vector3())
-const checkSize=(x,y,z)=>assert(size().distanceTo(new Vector3(x,y,z))<.001,'CAD envelope in metres')
-checkSize(.8662,.8662,.696358)
-body.tick({...m.bots[0],mouth:1})
-checkSize(1.08660,.8662,.486654)
-body.tick(m.bots[0])
+checkEnvelope(body)
 assert.equal(m.inventory(),60);assert.equal(m.pieces.length,0)
 assert(m.bots.every(b=>b.load===1))
 let double=false,spill=false,climb=false,returned=false
@@ -149,7 +220,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · 1683 v3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+v4.solids+' v4 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

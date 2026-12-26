@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict'
+import {Match} from './engine.mjs'
+import {bioLayout} from './beforecore.mjs'
+import {studyReview,manualStudy} from './review-studies.mjs'
+import {barnPose,climbDuration} from './bio-barn.mjs'
+import {launchTrack,barnTrack} from './bio-motion.mjs'
+import {releaseSeed,launcher,stepShot} from './bio-shot.mjs'
+import {advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rearMotion,rearFeed,seated} from './bio-pick.mjs'
+import {diameter,railContact,beltOverlap,riseLanes,bendLanes,contact,height} from './bio-channel.mjs'
+import {startPassive,stepPassive} from './passive.mjs'
+const {hypot,sin,cos,abs}=Math
+const near=(a,b,tolerance=1e-7)=>assert(abs(a-b)<=tolerance,a+' vs '+b)
+const endgame=m=>{m.ticks=8160;m.t=133}
+function fixture(){
+ const m=new Match('beforecore'),b=m.bots[1]
+ m.ticks=1080;m.t=15
+ return {m,b}
+}
+// Two-sided squeeze is required. The measured variants are not
+// interchangeable. A drive without grip cannot self-feed stationary foam.
+for(const d of [124.46,146.8,147.7,170.18,NaN])assert(!sectionFits(d))
+assert(sectionFits(diameter))
+const stalled=startPassive({forward:.635,speed:0,grip:0,lower:0})
+assert.equal(stepPassive(stalled,1.3),'fault')
+// No injected turn rate or directional bias on the flat sleeve. Include
+// precisely end-on entries from rest against a backstop and on carpet.
+for(const [forward,speed] of [[.730,1],[.635,.35],[.635,1],[.635,3.5]]){
+ for(let degrees=-90;degrees<=90;degrees+=15){
+  for(const mm of [-50,-40,-25,-20,-10,0,10,20,25,40,50]){
+   const sample=startPassive({forward,speed,yaw:degrees*Math.PI/180,side:mm*.001})
+   assert.equal(stepPassive(sample,1.25),'ready',[forward,speed,degrees,mm,sample.fault].join(' '))
+  }
+ }
+}
+assert(Math.min(...riseLanes.flatMap(a=>bendLanes.map(b=>abs(a-b))))>=19)
+let minOverlap=Infinity
+for(let i=5200;i>=3023;i--){
+ const {roof,above}=contact(i/10,height(i/10))
+ for(let side=-28.4;side<=28.401;side+=.2)minOverlap=Math.min(minOverlap,beltOverlap(roof,above,side))
+}
+assert(minOverlap>.4,'Continuous support on the discrete Rise and Bend strips')
+// Vary the cross-section without retuning the drives. Test both the 4°
+// belt split and the 37° launch. The free drops are bounds under gravity
+// alone. A lower strip may make contact sooner. They cannot prove grip.
+const {minimum,maximum}=sectionEnvelope()
+near(minimum,147.1565,.001);near(maximum,147.6884,.001)
+const transferSpeed=(rail.front-rail.rear)/rail.transferTime
+near(transferSpeed,1.325)
+const gRail=9.81*sin(4*Math.PI/180)
+for(const [offset,gap,drop,rearGap,rearDrop] of [
+ [-3,10.6,.313,19.006,2.450],[-1,3.7,.038,12.127,.927],
+ [0,0,0,8.931,.487],[1,0,0,5.865,.204],[3,0,0,.056,.000]
+]){
+ const size=diameter+offset
+ let overlap=Infinity,riseMax=0,peak=0,longest=0
+ // Find the longest run without two-sided contact for a single lateral
+ // position. Sample at 0.1 mm along and 0.2 mm across the path.
+ for(let j=-142;j<=142;j++){
+  let count=0
+  for(let k=-150;k<=150;k++){
+   const {above,below,rise}=railContact(k/10,size,j/5)
+   overlap=Math.min(overlap,above,below)
+   riseMax=Math.max(riseMax,abs(rise))
+   const lost=Math.min(above,below)<=0
+   if(lost)assert(abs(k)<150)
+   count=lost?count+1:0
+   longest=Math.max(longest,count)
+  }
+ }
+ if(!offset){near(overlap,.08176,.0001);near(riseMax,.40930,.0001)}
+ for(let i=6800;i>=3023;i--)peak=Math.max(peak,contact(i/10,height(i/10),size).pinch)
+ for(let i=3040;i>=-1050;i--)peak=Math.max(peak,railContact(i/10,size).pinch)
+ const span=longest*.0001,arrivalSquared=transferSpeed**2-2*gRail*span
+ assert(arrivalSquared>0)
+ const seconds=2*span/(transferSpeed+Math.sqrt(arrivalSquared))
+ const sag=500*9.81*cos(4*Math.PI/180)*seconds**2
+ const launcher=rearFeed(size,rearMotion.speed)
+ assert(launcher&&launcher.speed>launcher.minSpeed)
+ const toWheel=1000*(launcher.last-launcher.first)
+ near(1000*span,gap,.11);near(sag,drop,.01)
+ near(toWheel,rearGap,.001);near(launcher.sag*1000,rearDrop,.001)
+ near(peak,19.63158+offset,.001)
+ assert.equal(overlap<=0,offset<0)
+ assert.equal(peak>20,offset>0)
+ assert.equal(sectionFits(size),offset===0)
+ console.log(size.toFixed(2)+' mm · 4° gap/drop '+(1000*span).toFixed(1)+'/'+sag.toFixed(3)+
+   ' mm · 37° gap/drop '+toWheel.toFixed(3)+'/'+(launcher.sag*1000).toFixed(3)+
+   ' mm · peak squeeze '+peak.toFixed(3)+' mm · '+(sectionFits(size)?'in model range':'outside model range'))
+}
+const {first,last,minSpeed,sag,station,timeAt,finish}=rearMotion
+near(last-first,.0089313,1e-7);near(sag,.0004872)
+assert.equal(rearFeed(diameter,minSpeed-.001),null)
+assert(railContact((first+last)*500).pinch<0)
+const [x0,,z0]=seedPose(last,1),[x1,,z1]=seedPose(first,1)
+const tilt=37*Math.PI/180
+near((x0-x1)*sin(tilt)+(z0-z1)*cos(tilt),sag)
+for(let i=0;i<=160;i++)near(timeAt(station(finish*i/160)),finish*i/160)
+for(const s of [rail.rear,(last+first)/2,rail.silo]){
+ const [x,,z]=seedPose(s,1)
+ near(seedShape(x,1,z)[1]*diameter,diameter-Math.max(0,railContact(1000*s).pinch))
+}
+// Compare every release-study sample, not only the endpoint. Check that
+// moving the chassis actually affects the shot and the returned impulse.
+for(const door of [false,true]){
+ const {m,b}=fixture(),{g,p,aim}=m.goal(b,door,true),kind=door?'door':'silo'
+ Object.assign(b,{...p,a:aim,deploy:door?0:1,rpm:launcher[kind].rpm})
+ const f=releaseSeed(b,0,g)
+ let t=0
+ for(const [time,run,,height] of launchTrack[kind]){
+  stepShot(f,time-t);t=time
+  near(hypot(f.x-f.origin.x,f.y-f.origin.y),run*.0254,.0006)
+  near(f.z,height*.0254,.0006)
+ }
+ b.vx=.11;b.vy=-.12;b.omega=.2
+ const moved=releaseSeed(b,0,g)
+ near(moved.vx-f.velocity[0],b.vx-b.omega*(f.origin.y-b.y))
+ near(moved.vy-f.velocity[1],b.vy+b.omega*(f.origin.x-b.x))
+ b.vx=b.vy=b.omega=0
+ b.x-=sin(g.normal)*.36;b.y+=cos(g.normal)*.36
+ const miss=releaseSeed(b,0,g)
+ m.flights.push(miss);b.load=0;b.seedCenters=[];b.seedYaws=[];b.seedSides=[]
+ for(let i=0;i<60&&m.flights.length;i++){m.fly();assert.equal(m.inventory(),60)}
+ assert.equal(m.pieces.length,1);assert.equal(b.misses,1);assert.equal(b.hits,0)
+ const [q]=m.pieces
+ near(q.x,miss.x);near(q.y,miss.y);near(q.z,miss.z)
+ assert(q.vx*cos(g.normal)+q.vy*sin(g.normal)>0)
+ assert(abs(q.vz)>.1)
+ m.dispose()
+}
+// A front Seed cannot cross an occupied rear stop or acknowledge it.
+{
+ const {m,b}=fixture()
+ b.load=2;b.seedCenters.push(rail.front);b.seedSides.push(0);b.seedYaws.push(0)
+ b.indexing={door:true,j:0}
+ assert.equal(advanceSeed(b,0,.1),rail.rear)
+ b.indexing={door:false,j:1};b.deploy=1
+ assert.equal(advanceSeed(b,1,.1),rail.front)
+ b.indexing=null;b.seedYaws[1]=.1;assert(!seated(b))
+ m.dispose()
+}
+// After the meter lets go, releasing the trigger must not reverse a Seed
+// through the spinning launcher. Before that instant the shot is cancelable.
+for(const late of [false,true]){
+ const {m,b}=fixture(),{p,aim}=m.goal(b,false,true)
+ Object.assign(b,{...p,a:aim})
+ for(let i=0;i<120;i++){
+  m.drive(b,{score:true});m.updateSeeds(null,false)
+  if(late?b.committed:b.seedCenters[0]<rail.rear)break
+ }
+ assert(late?b.committed:!b.committed&&b.seedCenters[0]<rail.rear)
+ for(let i=0;i<80;i++){
+  m.drive(b,{intake:true});m.updateSeeds(null,false)
+  assert(!(b.mouth&&b.deploy))
+  assert.equal(m.inventory(),60)
+ }
+ assert.equal(b.tries,+late);assert.equal(b.hits,+late);assert.equal(b.load,1-Number(late))
+ assert(seated(b));m.dispose()
+}
+// A reverse against a solid wall cannot materialize a loose capsule outside it.
+{
+ const {m,b}=fixture()
+ Object.assign(b,{x:0,y:m.g.y-.55,a:Math.PI/2,mouth:1})
+ for(let i=0;i<80;i++){m.drive(b,{eject:true});m.updateSeeds(null,false)}
+ assert.equal(b.action,'Clear discharge path');assert.equal(m.pieces.length,0)
+ b.y-=.65
+ for(let i=0;i<80;i++){m.drive(b,{});m.updateSeeds(null,false)}
+ assert.equal(m.pieces.length,1);assert.equal(m.inventory(),60)
+ m.dispose()
+}
+// A stationary AI runner retries the first Door, tries the opposite Door,
+// then keeps its cargo and heads for the Silo. A human still owns the choice.
+for(const manual of [false,true]){
+ const {m,b}=fixture()
+ b.targetType='door';b.scoreDoor=true;b.batch=true
+ const first=m.goal(b,true,manual).g.side
+ for(let i=0;i<3;i++){
+  for(let tick=0;tick<295;tick++)m.drive(b,manual?{score:true}:null)
+  if(i===0)assert(!b.alternateDoor)
+  if(i===1&&!manual)assert.equal(b.alternateDoor,-first)
+  assert.equal(b.load,1);assert.equal(b.tries,0)
+ }
+ m.drive(b,manual?{score:true}:null)
+ assert.equal(b.targetType,manual?'door':'silo')
+ assert.equal(b.goal,m.goal(b,manual,manual).g)
+ assert.equal(m.inventory(),60)
+ m.dispose()
+}
+// A pose or a stale flag alone never earns the high Barn score.
+{
+ const {m,b}=fixture()
+ Object.assign(b,b.dock)
+ m.climb(b);assert(!b.engaged)
+ endgame(m)
+ for(const [key,value] of Object.entries({x:0,y:1,a:.4,vx:.3,mouth:.1,deploy:.2,leg:.1,tilting:true,indexing:{j:0},acquiring:{j:0}})){
+  const old=b[key];b[key]=value;m.climb(b);assert(!b.engaged,key);b[key]=old
+ }
+ m.imported.push({x:b.s*bioLayout.toe(b.s),y:b.y,r:.18})
+ m.climb(b);assert(!b.engaged);m.imported.pop()
+ m.climb(b);assert(b.engaged)
+ for(let i=0;i<=Math.ceil(60*barnTrack.at(-1)[0]);i++){
+  m.drive(b,{score:true,eject:true,intake:true})
+  assert(!b.mouth&&!b.deploy&&!b.acquiring&&!b.indexing)
+  assert.equal(b.tries,0);m.ticks++
+ }
+ assert(b.lift);m.ticks=b.lockTick+179;m.finish();assert.notEqual(b.end,10)
+ const points=m.points[0];m.finish();assert.equal(m.points[0],points)
+ m.dispose()
+}
+// Direct manipulation and every review sequence share the interlocks.
+{
+ const {m,b}=fixture()
+ manualStudy(b,{intake:100,pitch:100,leg:100})
+ assert(b.leg===1&&!b.mouth&&!b.deploy)
+ for(const run of studyReview(b).runs){
+  const seconds=run.steps.reduce((n,step)=>n+step.duration,0)
+  let t=0,previous=0
+  for(let i=0;i<=Math.ceil(seconds*240);i++){
+   t=Math.min(i/240,seconds)
+   const pieces=run.sample(t)
+   assert(!((b.mouth&&b.deploy)||(b.leg&&(b.mouth||b.deploy))))
+   assert(pieces.length<=2&&pieces.every(q=>[...q.pos,...q.scale].every(Number.isFinite)))
+   if(run.id==='climb'){
+    const pose=barnPose(t)
+    near(b.hang.forward,pose.forward);near(b.hang.up,pose.rise)
+    assert(pose.tread>=previous-1e-8);previous=pose.tread
+   }
+  }
+ }
+ const end=barnPose(climbDuration)
+ assert(end.tread>abs(end.forward)&&end.leg===1&&end.done)
+ m.dispose()
+}
+console.log('BioBean · channel fit, coast, both trajectories, launch commit, wall purge, independent stops and Barn interlocks passed')

@@ -1,0 +1,16 @@
+5059 No. 10 washer 5057 No. 10 washer 0
+4134 Passive squaring rail 4132 Replaceable inlet shoe 0
+4136 Guide pillar 4092 10-32 SHCS 0
+3022 PDH • REV-11-1850 enclosure, board and display 1041 Cross pan • router profile 0
+3023 roboRIO • NI 2.0 1041 Cross pan • router profile 0
+8083 Camera wedge 6263 Upper launcher guard 0
+6186 Pitch race 5061 Common tower 0
+7131 Carrier strut 7021 Pod BHCS 0
+7136 Arm boss 7135 Parallel lift arm 0
+7139 Upper knee 7141 Flanged bearing 0
+5007 Upper index belt 5005 Free return drum 0
+4083 Fold swage pin 4070 Slapdown truss 0
+5140 Upper index fitted stud 5095 Magazine web 0
+6172 Meter fitted stud 6128 Pitch cheek 0
+7005 Idler spacer 7003 Tractor axle 0
+7137 Arm thrust spacer 7181 Synchronizer 0

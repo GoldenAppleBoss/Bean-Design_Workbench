@@ -1,0 +1,178 @@
+{
+  "sources": {
+    "X44": "https://docs.wcproducts.com/welcome/electronics/kraken-x44/kraken-x44-motor/overview-and-features/motor-performance",
+    "X60": "https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/motor-performance",
+    "gearbox": "https://docs.wcproducts.com/welcome/gearboxes/planetaryx/general-info/load-ratings",
+    "current": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html"
+  },
+  "input_sha256": {
+    "metrics.json": "e19cf2d6280647c3eaf2ff85ca163b4fdd7ff29ed33abf1302b6794eb18fead5",
+    "route.json": "da3a608475676a305efa7bc511169ed76ed333ec5fa15c1a62c2869e4652da41"
+  },
+  "assumptions": {
+    "stage": 0.92,
+    "bus": 10.5,
+    "share": 0.6,
+    "supply": 35.0,
+    "scrub": 0.3,
+    "rr": 0.04,
+    "mu": 0.95,
+    "seed": 0.25,
+    "mass_extra": 3.0,
+    "fold_s": 0.95,
+    "pitch_s": 0.7
+  },
+  "motor_inputs_stall_Nm_A_free_rpm_A": {
+    "X44": [
+      4.11,
+      279,
+      7758,
+      3.0
+    ],
+    "X60": [
+      7.09,
+      366,
+      6000,
+      2.0
+    ]
+  },
+  "stator_caps_A": {
+    "Fold": 65.0,
+    "Pitch brake": 65.0,
+    "Four bar drive": 80.0,
+    "Barn traction": 45.0
+  },
+  "rotor_allowance_kg_m2": {
+    "X44": 3e-05,
+    "X60": 6e-05
+  },
+  "gear_stages_output_to_motor": {
+    "Fold": [
+      5,
+      5
+    ],
+    "Pitch brake": [
+      5,
+      5
+    ],
+    "Four bar drive": [
+      4,
+      4,
+      5
+    ],
+    "Barn traction": [
+      5,
+      5
+    ]
+  },
+  "running_mass_plus_allowance_kg": 63.46089,
+  "fold": {
+    "motor": "X44",
+    "duration_s": 0.95,
+    "minimum_screened_s": 0.76957,
+    "pivot_mass_kg": 4.23237,
+    "seed_radius_m": 0.375,
+    "loaded_inertia_kg_m2": 0.32354,
+    "gravity_Nm": 10.0086,
+    "loaded_hold_stator_A": 34.76324,
+    "motion": {
+      "output_Nm": 16.01528,
+      "output_rad_s": 4.40925,
+      "output_rad_s2": 18.56528,
+      "cartridge_output_Nm": 16.01528,
+      "motor_Nm": 0.76847,
+      "motor_rpm": 1052.63158,
+      "stator_A": 54.60523,
+      "supply_A": 14.23786,
+      "terminal_V": 3.21889,
+      "copper_W": 128.24648,
+      "minimum_torque_margin_Nm": 3.27539,
+      "peak_stator_at_s": 0.0,
+      "within_assumed_limits": true
+    }
+  },
+  "pitch": {
+    "motor": "X60",
+    "duration_s": 0.7,
+    "minimum_screened_s": 0.48577,
+    "pivot_mass_kg": 9.86481,
+    "seed_radius_m": 0.28,
+    "loaded_inertia_kg_m2": 0.52355,
+    "gravity_Nm": 17.83355,
+    "loaded_hold_stator_A": 45.26904,
+    "motion": {
+      "output_Nm": 21.52591,
+      "output_rad_s": 1.2342,
+      "output_rad_s2": 7.05255,
+      "cartridge_output_Nm": 21.52591,
+      "motor_Nm": 1.02787,
+      "motor_rpm": 294.64286,
+      "stator_A": 54.77082,
+      "supply_A": 10.45581,
+      "terminal_V": 2.11168,
+      "copper_W": 98.3555,
+      "minimum_torque_margin_Nm": 4.21601,
+      "peak_stator_at_s": 0.0,
+      "within_assumed_limits": true
+    }
+  },
+  "barn": {
+    "full_ratio": 194.28571,
+    "route_s": 6.1,
+    "travel_deg": 100.57289,
+    "estimated_moving_kg": 6.68385,
+    "per_lift_motor": {
+      "output_Nm": 99.57495,
+      "output_rad_s": 2.5987,
+      "output_rad_s2": 12.34642,
+      "cartridge_output_Nm": 43.15942,
+      "motor_Nm": 0.7324,
+      "motor_rpm": 4821.35572,
+      "stator_A": 52.18328,
+      "supply_A": 21.66693,
+      "terminal_V": 7.62119,
+      "copper_W": 117.12235,
+      "minimum_torque_margin_Nm": 37.90981,
+      "peak_stator_at_s": 0.82,
+      "within_assumed_limits": true
+    },
+    "precontact_peak_stator_A": 12.0638,
+    "per_traction_motor": {
+      "output_Nm": 6.50067,
+      "output_rad_s": 18.69923,
+      "output_rad_s2": 66.92368,
+      "cartridge_output_Nm": 6.50067,
+      "motor_Nm": 0.38323,
+      "motor_rpm": 4464.11195,
+      "stator_A": 28.7351,
+      "supply_A": 14.51669,
+      "terminal_V": 7.47129,
+      "copper_W": 35.51425,
+      "minimum_torque_margin_Nm": 4.39411,
+      "peak_stator_at_s": 4.81,
+      "within_assumed_limits": true
+    },
+    "slope_deg": 36.8699,
+    "peak_required_mu": {
+      "time_s": 4.81,
+      "phase": "Ascend",
+      "required_mu": 0.91123,
+      "force_N": 453.83224
+    },
+    "static_required_mu": 0.75,
+    "surface_margin": 0.03877,
+    "peak_crawler_supply_A_two_heavier_sides_bound": 43.41147,
+    "lift_hold_stator_A_per_heavy_side": 34.59643,
+    "traction_hold_stator_A_per_heavy_side": 22.80477,
+    "heavy_side_hold_copper_W": 73.8482,
+    "final_mesh_tangential_N": 2306.04323,
+    "max_gearbox_ratio": 80
+  },
+  "limitations": [
+    "Screening envelopes only. Per-motor peaks may occur at different times. Stage, spur (95%), per belt/tread (95%) and inverter (95%) efficiencies are estimates.",
+    "Constant bus voltage and per-channel limits. Includes no other robot loads, breaker curve, regeneration, wire drop, controller thermal model or impact loading.",
+    "Equivalent support plane follows chassis pitch during the crest transfer. Actual contact forces and slip at the floor-to-ramp break require testing.",
+    "No independent mechanical lock is credited. Zero-speed holding needs powered torque or a positive restraint. Validate hold duration, traction and recovery under load.",
+    "PlanetaryX guidance applies inside the gearbox. The final spur pair is external. No inference of impact, fatigue, tooth, shaft or bearing safety from static tests."
+  ]
+}

@@ -28,13 +28,22 @@ function family(year,code){
 }
 export async function inspect(){
  const params=new URLSearchParams(location.search),id=params.get('inspect')||(window.BIO_LOCAL?'biobean':'op25')
+ if(id==='biobean'&&!window.BIO_LOCAL&&params.get('rev')==='1'){
+  const run=({pair:'intake',seed:'score',door:'door',climb:'climb'})[params.get('run')]||'cad'
+  location.replace('../assets/robots/cad-biobean.html#'+run);return
+ }
  if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');location.replace('Onyx-27.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
- const bio=id==='biobean',bioV2=bio&&!window.BIO_LOCAL&&params.get('rev')==='2'
+ const bio=id==='biobean'
+ // The original self-contained package embeds only the v3 asset.
+ const revision=window.BIO_LOCAL===true?3:Number(window.BIO_LOCAL||params.get('rev'))
+ const bioRevision=revision===3.1?3:[2,3,4].includes(revision)?revision:4
+ const revisionLabel=n=>n===3?'3.1':String(n)
+ const archive=bio&&bioRevision<4,bioV2=bio&&bioRevision===2
  const catalog=bio&&!bioV2
- const title=bioV2?'BioBean v2 · Archive':m?.name
+ const title=archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':m?.name
  const pick=$('#robot')
  for(const k of ['op25','op26',...Object.keys(library).filter(k=>!['op25','op26'].includes(k))]){
   const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===id?title:t.name),k,false,k===id))
@@ -46,7 +55,7 @@ export async function inspect(){
  const sim=new Match(m.game,slots),b=sim.bots[0]
  const dumper=id==='dumper',iso=m.game==='crystal'?[-1.25,-2,.98]:dumper?[Math.sin(-.565),-Math.cos(-.565),Math.tan(.525)]:light?[2,2.26,1.87]:[2,-2,1.45]
  if(dumper)document.body.classList.add('dumper')
- if(bio)b.bioRevision=bioV2?2:3
+ if(bio)b.bioRevision=bioRevision
  b.team=dumper?0:1
  const file=m.upload?await read(id):null
  chassis.inspect=true
@@ -63,8 +72,12 @@ export async function inspect(){
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
   const note=bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
-  const links=window.BIO_LOCAL?'':bioV2?link('?inspect=biobean','Current v3'):'<a href="biobean3.csv" download>Download BOM</a>'+link('?inspect=biobean&rev=2','v2 archive')
-  $('#sources').innerHTML+='<p>BEAN 1833 · v'+version+(bioV2?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
+  const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
+  const links=window.BIO_LOCAL?'':bom+[4,3,2,1].filter(n=>n!==version).map(n=>{
+   const q=new URLSearchParams(params);q.set('rev',n)
+   return link('?'+q,n===4?'Current v4':'v'+revisionLabel(n)+' archive')
+  }).join(' ')
+  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
  }
  if(dumper)$('#sources').innerHTML+=link('Dumper-F3.html','Full Dumper F3 CAD')+link('Dumper-F3.html?export=step','Export STEP')
  if(catalog){
@@ -73,7 +86,7 @@ export async function inspect(){
   $('#find').placeholder='Find a part, supplier or material'
   $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
- const projectKey=({biobean:bioV2?'biobean2':'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
+ const projectKey=({biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
  if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
@@ -353,6 +366,13 @@ export async function inspect(){
   }
   draw()
  }
+ // Manual dragging and sliders obey the same exclusion as the robot.
+ // Moving any actuator first returns the two conflicting axes to stow.
+ function setPose(k,v){
+  const axes=['intake','pitch','leg']
+  if(bio&&v>0&&axes.includes(k))for(const other of axes)if(other!==k)state.pose[other]=0
+  state.pose[k]=v
+ }
  function slider(el,fn){
   let old
   el.oninput=()=>{if(!old)old=snapshot();fn(+el.value)}
@@ -369,7 +389,7 @@ export async function inspect(){
   const label=document.createElement('label')
   label.innerHTML=esc(title)+'<input aria-label="'+esc(title)+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" data-unit="'+unit+'"><output></output>'
   const el=inputs[k]=label.querySelector('input');el.style.order=1
-  slider(el,v=>{if(k!=='explode')review?.end();state.pose[k]=v;clearMeasure();move();if(state.cut)cut()})
+  slider(el,v=>{if(k!=='explode')review?.end();setPose(k,v);clearMeasure();move();if(state.cut)cut()})
   $('#motions').append(label)
  }
  const presets=id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},'Wall dwell':{intake:100*84/108},'Half fold':{intake:50},'Hub shot':{intake:0,hood:60},Pass:{intake:0,hood:50}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:49},Climbed:{climber:80,intake:49},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
@@ -569,7 +589,7 @@ export async function inspect(){
   drag.moved=true
   if(!k)return
   const el=inputs[k],delta=(k==='turret'||k==='drive'?dx:k==='intake'&&!light?(Math.abs(dx)>Math.abs(dy)?dx:-dy):-dy)
-  review?.end();state.pose[k]=T.MathUtils.clamp(v+delta*(+el.max-el.min)/Math.max(180,stage.clientHeight*.6),+el.min,+el.max)
+  review?.end();setPose(k,T.MathUtils.clamp(v+delta*(+el.max-el.min)/Math.max(180,stage.clientHeight*.6),+el.min,+el.max))
   clearMeasure();move()
  },true)
  function release(e){

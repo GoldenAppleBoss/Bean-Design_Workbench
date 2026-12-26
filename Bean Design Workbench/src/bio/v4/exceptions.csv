@@ -1,0 +1,111 @@
+﻿System,Type,Description,Material,Occurrences
+Barn,Custom,Arm boss,Steel,16
+Barn,Custom,Barn anchor block,6061,2
+Barn,Custom,Barn carrier,6061,2
+Barn,Custom,Barn drive plate,6061,2
+Barn,Custom,Barn root,6061,4
+Barn,Custom,Bearing bridge post,6061,8
+Barn,Custom,Carrier strut,6061,4
+Barn,Custom,Crawler cheek,6061,8
+Barn,Custom,Input keeper plate,Steel,2
+Barn,Custom,Outrigger bearing plate,6061,4
+Barn,Custom,Parallel lift arm,6061,8
+Barn,Custom,Pod keeper plate,Steel,2
+Barn,Custom,Reduction side plate,6061,2
+Barn,Custom,Traction brace,6061,2
+Barn,Custom,Traction mounting plate,6061,2
+Barn,Custom,Traction post,6061,4
+Barn,Custom,Walking yoke,6061,4
+Electrical,Custom,Battery angle stop,6061,2
+Electrical,Custom,End bumper dovetail,6061,4
+Electrical,Custom,Pull strap,Fabric,2
+Electrical,Custom,Strap return,Fabric,4
+Electrical,Custom,Tiedown eye,6061,4
+Frame,Custom,BEAN 1833 numeral 1,Fabric,4
+Frame,Custom,BEAN 1833 numeral 3,Fabric,8
+Frame,Custom,BEAN 1833 numeral 8,Fabric,4
+Frame,Custom,Bumper backer,Backer,4
+Frame,Custom,Bumper cover,Fabric,4
+Frame,Custom,Cross pan • router profile,6061,1
+Frame,Custom,Lower welt,Fabric,4
+Frame,Custom,Pan return,6061,2
+Frame,Custom,Upper welt,Fabric,4
+Indexer,Custom,Barn root angle,6061,4
+Indexer,Custom,Bridge pedestal,6061,2
+Indexer,Custom,Bridge wear pad,Polycarbonate,1
+Indexer,Custom,Chassis saddle,6061,2
+Indexer,Custom,Coaxial journal,Steel,6
+Indexer,Custom,Common tower,6061,2
+Indexer,Custom,Deck tie,6061,4
+Indexer,Custom,Entry sensor backplate,6061,1
+Indexer,Custom,Entry support,6061,2
+Indexer,Custom,Free return drum,Acetal,6
+Indexer,Custom,Lower index fitted stud,Steel,4
+Indexer,Custom,Lower index mount,6061,1
+Indexer,Custom,Lower index stand,6061,1
+Indexer,Custom,Magazine foot,6061,4
+Indexer,Custom,Magazine polycarbonate,Polycarbonate,2
+Indexer,Custom,Magazine web,6061,2
+Indexer,Custom,Polycarbonate spacer,6061,2
+Indexer,Custom,Saddle outrig,6061,4
+Indexer,Custom,Saddle tab,6061,4
+Indexer,Custom,ToF backplate,6061,1
+Indexer,Custom,ToF stand,6061,2
+Indexer,Custom,Upper index fitted stud,Steel,4
+Indexer,Custom,Upper index mount,6061,1
+Indexer,Custom,Upper index stand,6061,1
+Indexer,Custom,Wear pad socket,6061,2
+Launcher,Custom,Bridge foot,6061,2
+Launcher,Custom,Countershaft bridge,6061,2
+Launcher,Custom,Countershaft tie,6061,2
+Launcher,Custom,Disc shield,Polycarbonate,4
+Launcher,Custom,Flywheel fitted stud,Steel,4
+Launcher,Custom,Flywheel motor landing,6061,1
+Launcher,Custom,Flywheel mount,6061,1
+Launcher,Custom,Flywheel stand,6061,1
+Launcher,Custom,Idle trunnion shoulder,6061,1
+Launcher,Custom,Lower X60 plate,6061,1
+Launcher,Custom,Lower X60 stand,6061,2
+Launcher,Custom,Lower X60 stud,Steel,2
+Launcher,Custom,Meter fitted stud,Steel,4
+Launcher,Custom,Meter mount,6061,1
+Launcher,Custom,Meter stand,6061,1
+Launcher,Custom,Pitch bearing pocket,6061,1
+Launcher,Custom,Pitch cheek,6061,2
+Launcher,Custom,Pitch fitted stud,Steel,8
+Launcher,Custom,Pitch key flange,Steel,1
+Launcher,Custom,Pitch pilot,Steel,1
+Launcher,Custom,Pitch race,Steel,1
+Launcher,Custom,Pitch shoulder bolt,Steel,2
+Launcher,Custom,Pitch strut,6061,2
+Launcher,Custom,Pitch top mount,6061,1
+Launcher,Custom,Pitch trunnion,6061,1
+Launcher,Custom,Pitch trunnion,Steel,1
+Launcher,Custom,Rear sensor retainer,6061,1
+Launcher,Custom,Retention ring,6061,3
+Launcher,Custom,Shield stand-off,6061,8
+Launcher,Custom,Upper launcher guard,Polycarbonate,1
+Protection,Custom,Beam shim,6061,4
+Protection,Custom,Belt edge guard,Polycarbonate,2
+Protection,Custom,Bumper hardpoint,6061,16
+Protection,Custom,Camera wedge,PA6-CF,1
+Protection,Custom,Keeper pin,Steel,32
+Protection,Custom,Outer plate rivet,6061,4
+Protection,Custom,Shield stand,6061,4
+Protection,Custom,Stand lug,6061,4
+Slapdown,Custom,Flared Seed guide,Polycarbonate,2
+Slapdown,Custom,Fold drive flange,Steel,1
+Slapdown,Custom,Fold drive spacer,6061,1
+Slapdown,Custom,Fold stop,Elastomer,4
+Slapdown,Custom,Fold swage pin,Steel,4
+Slapdown,Custom,Guide pillar,6061,4
+Slapdown,Custom,Hinge gusset,6061,2
+Slapdown,Custom,Hinge pilot,Steel,2
+Slapdown,Custom,Hinge riser,6061,2
+Slapdown,Custom,Hinge stay,6061,2
+Slapdown,Custom,Hinge tower,6061,2
+Slapdown,Custom,Passive squaring rail,PA6-CF,2
+Slapdown,Custom,Ramp cross spacer,6061,4
+Slapdown,Custom,Replaceable inlet shoe,Polycarbonate,2
+Slapdown,Custom,Shoe saddle,6061,2
+Slapdown,Custom,Slapdown truss,6061,2

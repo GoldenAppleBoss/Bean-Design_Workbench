@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {bioLayout} from './beforecore.mjs'
-import {seated} from './bio-pick.mjs'
+import {seated,mouth} from './bio-pick.mjs'
 const {hypot,PI,sin,cos,abs}=Math,rad=PI/180
 const results={}
 function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
@@ -26,7 +26,12 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
  const p=add(px,py)
  const moving=range>1
  let reason='miss',minD=10,held=0
- for(let tick=0;tick<145;tick++){
+ // Preserve the existing 111 frames for approach and seating after
+ // accounting for the actual deployment stroke. Late starts must have
+ // captured the same Seed before the original endpoint.
+ const budget=111+Math.ceil(60*mouth.time)
+ for(let tick=0;tick<budget;tick++){
+  if(tick===145&&!b.acquiring)break
   m.step(1,{x:moving?cos(a):0,y:moving?sin(a):0,intake:tick>=delay})
   assert.equal(m.inventory(),60)
   if(b.action==='Clear intake arc')held++

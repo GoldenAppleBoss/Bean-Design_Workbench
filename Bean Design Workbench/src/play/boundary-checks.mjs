@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {bioLayout} from './beforecore.mjs'
 import {seated,rail} from './bio-pick.mjs'
+import {moveSystems} from './flow.mjs'
+import {sweep} from './pickup.mjs'
 import {inputs} from './input.mjs'
 const {PI,cos,sin,abs,hypot}=Math
 const cases=[]
@@ -101,11 +103,18 @@ for(const [game,type,r] of [['heist','bubble',.0889],['rebuilt','fuel',.075]]){
  const m=new Match(game),b=m.bots[0]
  for(const p of m.pieces)m.physics.remove(p)
  m.pieces=[];m.t=35;m.ticks=38*60
- b.load=0;b.cargo=[];b.deploy=1;b.live=true;b.fold=false
+ b.load=0;b.cargo=[];b.live=true;b.fold=false
+ if(b.f3){
+  // Let the roller reach its actual floor position before checking contact.
+  b.intaking=true
+  for(let i=0;i<40;i++)moveSystems(b,m)
+  assert.equal(b.deploy,1)
+ }else b.deploy=1
  place(b,1.4,m.g.y-r-.62,PI/2)
  const behind=m.drop(b.x,b.y-.53,type,b.team)
  const edge=m.drop(b.x,m.g.y-r,type,b.team)
  m.player(b,{intake:true})
+ if(b.inlet)sweep(m,b)
  assert(b.load===1&&!m.pieces.includes(edge)&&m.pieces.includes(behind),game+' reachable wall pickup')
  m.dispose()
 }
