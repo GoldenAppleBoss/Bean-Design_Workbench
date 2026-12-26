@@ -30,6 +30,9 @@ export function manualPose(b,p,spin={}){
  }
  for(const k of ['roller','belt','rotor'])b[k]+=spin[k]||0
  if(b.m.id==='dumper'){
+  b.contactAngles=null
+  b.hopper.net=null
+  b.hopper.crown=f3.rim
   b.rearBelt=b.belt*f3.bank2/f3.bank1
   b.primer=b.belt*f3.primer/f3.bank1
   b.pods=Array.from({length:4},()=>({angle:(p.steer??0)*rad,roll:(p.wheel??0)*rad}))
@@ -121,7 +124,7 @@ export function playerPieces(scene){
 
 export function prepare(run,options){
  let length=0
- const phases=run.steps.map(s=>{
+ const phases=(run.stepsFor?.(options)??run.steps).map(s=>{
   const start=length;length+=s.duration;return {...s,start,end:length}
  })
  // Find a stable point of capture, respecting the actual run's piece path.
@@ -146,7 +149,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const host=document.querySelector('#review'),panel=document.querySelector('#panel')
  const id=b.m.id,reef=b.m.game==='reef',rebuilt=b.m.game==='rebuilt',ref=interviews[id]
  const drawPieces=playerPieces(scene),traces=stageParts(parts)
- const options={level:4,entry:.7,count:id==='note'?1:3}
+ const options={level:4,entry:.7,count:id==='note'?1:3,hopperFirst:params.get('hopperFirst')!=='0'}
  let active=null,time=0,playing=false,speed=1,raf=0,last=null,index=-1,limit=0,loops=false,ghost=false,trace=true,manualHeld=null,shot=null
  const spin={},motor={},before={}
  for(const key of ['gates','inletGate','job','exitPose','traverse','sequence','roll','rollerDown','flyAngle','leg','mouth','type','mode','set','load','hang','deploy','rpm','goal','pickup','placing','lift','bargeLift','feeding','roller','belt','rotor','intaking','acquire','wristAngle','hoodAngle','turretYaw','elevator','engaged','cargo','manualHeight','reefPickup','skid','charging','fold','goalRpm','panelRoll','panelExtension','returning'])before[key]=b[key]
@@ -401,6 +404,27 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   if(run.id==='coral')option('entry','Arrival',[[0,'End on'],[.7,'Angled'],[Math.PI/2,'Crosswise']])
   if(['coral','station'].includes(run.id)&&id!=='kit25')option('level','Score',[1,2,3,4].map(v=>[v,'L'+v]))
   if(rebuilt&&id!=='note'&&['fuel','ferry'].includes(run.id))option('count','Fuel',[1,2,3,4].slice(0,id==='omega26'?3:4).map(v=>[v,v+' ball'+(v===1?'':'s')]))
+  if(id==='dumper'&&['fuel','ferry','hopper'].includes(run.id)){
+   const bulk=document.createElement('a')
+   bulk.textContent='Ground pickup · 1–96 balls'
+   bulk.target='_blank';bulk.rel='noopener'
+   const link=()=>bulk.href='Dumper-F3.html?run=pickup&count=24&lanes=3&compress=1&jog=1&hopperFirst='+Number(options.hopperFirst)
+   if(run.id==='hopper'&&b.hopperReplay.intakeFirst){
+    const box=document.createElement('label'),toggle=document.createElement('input'),hint=document.createElement('span')
+    toggle.type='checkbox';toggle.checked=options.hopperFirst
+    box.append(toggle,' Hopper first')
+    function explain(){hint.textContent=toggle.checked?'Uncheck for intake first':'Intake first'}
+    explain()
+    toggle.onchange=()=>{
+     const t=time,on=playing
+     options.hopperFirst=toggle.checked
+     explain();link();prepareRun(run,on);frame(Math.min(t,active.length));fit(run,data)
+     const url=new URL(location.href);url.searchParams.set('hopperFirst',Number(toggle.checked));history.replaceState(null,'',url)
+    }
+    fields.append(box,hint)
+   }
+   link();fields.append(bulk)
+  }
   fields.hidden=!fields.children.length
   prepareRun(run);fit(run,data)
   if(matchMedia('(max-width:1000px)').matches)panel.classList.remove('open')

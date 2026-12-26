@@ -67,6 +67,15 @@ $('#drivers').onclick=()=>{
  }
  $('#clearDrivers').onclick=()=>{slots.forEach(s=>delete s.driver);commit()}
 }
+const hopperFirst=$('#hopperFirst')
+hopperFirst.checked=new URLSearchParams(location.search).get('hopperFirst')!=='0'
+function configureDumpers(){
+ const bots=sim.bots.filter(b=>b.m.id==='dumper')
+ $('#dumperOrder').hidden=!bots.length
+ for(const b of bots)b.hopper.hopperFirst=hopperFirst.checked
+ $('#orderHint').textContent=hopperFirst.checked?'Uncheck for intake first':'Intake first'
+}
+hopperFirst.onchange=configureDumpers
 function roster(){
  $('#teams').innerHTML=[0,1].map(team=>`<div class="alliance"><div class="caption"><strong>${team?'Blue':'Red'} alliance</strong><span>AI level &nbsp; / &nbsp; Role</span></div>${slots.slice(team*3,team*3+3).map(({id,level,role},j)=>{
   let i=team*3+j,s=station(i)
@@ -134,6 +143,7 @@ function reset(load=true){
  $('#stat').hidden=true
  sim?.dispose()
  sim=new Match(key,slots,seed,custom[key]?.bars,selection);playing=false;acc=0;gear=1;clearInput()
+ configureDumpers()
  if(load){
   roster()
   const version=++loadId
@@ -403,8 +413,8 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
  <h3>Climb preview</h3>
  <p>Before a match choose Mechanism and a climb-capable station. Preview climb runs its endgame motion at the assigned fixture. The load has to transfer to a closed grip before the chassis can rise. Summit uses the fold-flat study. Manta’s side arm captures and rotates the deep cage. Filler designs use telescoping jaws or winch hooks.</p>
  <h3>Inside Dumper F3</h3>
- <p>The pickup pivots 108°. As it folds, the hopper wall pauses for the first 24° and then retracts 11.6 inches. Two roller banks feed the primer and up to four balls can enter the drum together. The live hood changes the launch angle from 60° for a hub shot to 50° for a pass.</p>
- <p>In a live match, Dumper F3 tests foam contacts against its CAD at 960 Hz. The load includes balls at the mouth. BPS in counts successful handoffs. A dense row can stall the pickup. After 0.62 seconds without an exit, the feeder jogs the arm to clear a bridge. Keep the load at 20 balls or fewer for the trench. Grip and high-speed compression are estimates. The arm and net follow commanded travel. Batch matches, autonomous rehearsals and season projections use the faster 120 Hz hopper approximation. <a href="inspect.html?inspect=dumper&amp;run=hopper" target="_blank" rel="noopener">Review the full hopper trial</a> or <a href="Dumper-F3.html" target="_blank" rel="noopener">open the F3 assembly</a>.</p>
+ <p>The pickup pivots 108° and the hopper wall travels 11.6 inches. Select Hopper first in Lineups to press with the wall before folding the arm. Clear it to fold the arm first. The setting applies to every Dumper F3 in the live match. Two roller banks feed the primer and up to four balls can enter the drum together. The live hood changes the launch angle from 60° for a hub shot to 50° for a pass.</p>
+ <p>Dumper F3 tests foam contacts against its CAD at 960 Hz. The load includes balls at the mouth. BPS in counts successful handoffs. The intake can pulse during a stalled feed. A dense row can still jam. The net bends at individual knots as fuel presses up against it. Grip, net stiffness and high-speed compression are estimates. Batch matches, autonomous rehearsals and season projections use the faster 120 Hz hopper approximation. <a href="inspect.html?inspect=dumper&amp;run=hopper&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">Compare full hopper trials</a> or <a href="Dumper-F3.html?run=pickup&amp;count=24&amp;lanes=3&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">try a larger pickup</a>.</p>
  <h3>Inspect a shot</h3>
  <p>Select Mechanism and a station. Watch at 0.1× or pause and use +1f for one control frame (${SUBSTEPS} physics steps). Toggle Cutaway to see the complete BEAN robot or expose its feed path. Dashed lines follow the shot channels. The thin trail shows the recent flight, including rebounds. The ball inherits velocity from chassis travel and rotation.</p>
  <p>BEAN centerlines come from the working CAD. Rollers constrain the piece until release. 6328 uses separate CAD assemblies with inferred contact surfaces. Filler robots and the KitBots use estimated paths. Imported models inherit the chosen robot’s mechanism. Hood settings, feed speeds and shot spread are estimates.</p>
@@ -418,7 +428,7 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
 $('#inspectCad').onclick=()=>{
  const id=slots[player>=0?player:view.seat]?.id||slots[0].id
  if(playing)pause()
- window.open('inspect.html?inspect='+encodeURIComponent(id),'_blank','noopener')
+ window.open('inspect.html?inspect='+encodeURIComponent(id)+(id==='dumper'?'&hopperFirst='+Number(hopperFirst.checked):''),'_blank','noopener')
 }
 $('#project').onclick=()=>{
  const id=slots[player>=0?player:view.seat]?.id||slots[0].id

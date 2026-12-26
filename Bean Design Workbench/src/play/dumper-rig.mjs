@@ -76,17 +76,21 @@ function batches(data,inspect,colors){
   const frame=module!=null||['Swerve','Chassis','Bumpers'].includes(p.group)
   const tint=!inspect&&p.group==='Bumpers'&&['#d62942','#a61934'].includes(p.color)
   const vertical=p.spin==='drive'||p.spin==='steer'
-  const key=[p.motion,p.shoe,p.fourbar,p.rim,p.pitchIndex,p.slide,p.zig,p.motion==='warp'&&p.pos[1],p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
+  const edge=p.edge&&!inspect?p.mesh+':'+p.color:p.edge
+  const key=[p.motion,p.shoe,p.fourbar,edge,p.pitchIndex,p.slide,p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
   if(!links.has(key))links.set(key,{rows:[],module,joint,frame,tint})
   links.get(key).rows.push(p)
  }
  const result=[]
  for(const {rows,module,joint,frame,tint} of links.values()){
   if(joint&&!axes[module])throw Error('Missing wheel centre for module '+module)
-  const variants=tint?colors.map(c=>geometry(rows,mesh,false,c)):[geometry(rows,mesh,inspect)]
-  result.push({variants,frame,module,joint,axis:axes[module],p:rows[0]})
+  // Identical cord blanks share a draw call in live play. The inspector
+  // retains every individual strand for picking, measurement and export.
+  const spans=rows[0].edge&&!inspect?rows:null
+  const variants=tint?colors.map(c=>geometry(rows,mesh,false,c)):[geometry(spans?[rows[0]]:rows,mesh,inspect)]
+  result.push({variants,frame,module,joint,axis:axes[module],p:rows[0],spans})
  }
- const model={links:result,replay:inspect?replay:null}
+ const model={links:result,replay:inspect?replay:null,profile:assembly.profile}
  if(!inspect)cache.set(data,model)
  return model
 }
@@ -114,16 +118,25 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
   updates.push(b=>update(link,b))
   return rest
  }
- const {links,replay}=batches(data,inspect,colors)
+ const {links,replay,profile}=batches(data,inspect,colors)
+ // The inspector stores vertices in the deployed assembly frame. Undo that
+ // bind pose for each span, then stretch its local X axis between the two
+ // actual knots. Keep the same profile and net coordinates as the solver.
+ const rotationAt=new T.Euler(),stretch=new T.Vector3()
+ let strand
+ updates.push(({hopper:h})=>{
+  strand=DF.placement({profile},{wall:h.front/inch,crown:Math.max(0,h.crown-f3.rim)/inch,net:h.net})
+ })
  // One motion track serves corresponding links on both sides. The links
  // start at each pitch pin with the plate extending to the following one.
  const chainRest=DF.chainPath(0)
  let chain=chainRest,chainAngle=0
  if(replay)bot.hopperReplay=replay
- for(const {variants,p,module,joint,frame,axis} of links){
+ for(const {variants,p,module,joint,frame,axis,spans} of links){
   const {geometry,records}=variants[bot.team]||variants[0]
   if(p.alpha&&!materials.has(p.alpha))materials.set(p.alpha,Object.assign(skin.clone(),{transparent:true,depthWrite:false,opacity:p.alpha,forceSinglePass:true}))
-  const body=new T.Mesh(geometry,materials.get(p.alpha)||skin)
+  const material=materials.get(p.alpha)||skin
+  const body=spans?new T.InstancedMesh(geometry,material,spans.length):new T.Mesh(geometry,material)
   if(records)body.userData.records=records
   if(frame)body.userData.frame=true
   let parent=root
@@ -150,20 +163,26 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
   }else if(p.motion==='arm')parent=pivot(root,'Intake pivot',[12,0,9],(link,b)=>link.rotation.y=-b.hopper.angle)
   else if(p.motion==='hood')parent=pivot(root,'Hood sector',[-8.24,0,14.96],(link,b)=>link.rotation.y=-b.hoodAngle)
   else if(p.motion==='pinion')parent=pivot(root,'Hood pinion',[1.02859,0,14.79822],(link,b)=>link.rotation.y=17.5*b.hoodAngle)
-  else if(p.motion==='net'||p.motion==='warp'||p.slide){
-   const net=p.motion!=='slide',warp=p.motion==='warp'
-   const x=warp?p.pos[0]:0,y=warp||p.rim?p.pos[1]:0,z=warp||p.rim?p.pos[2]:0
-   parent=pivot(root,['Hopper',p.motion,p.slide,p.zig,y,p.rim].join(' '),[x,y,z],(link,b)=>{
-    const h=b.hopper
-    link.position.x=x*inch+(h.front-f3.deploy)*p.slide
-    if(net){
-     const t=DF.roof(p,h.front/inch,Math.max(0,h.crown-f3.rim)/inch)
-     link.position.y=(y+t.dy)*inch;link.position.z=(z+t.dz)*inch
-     link.rotation.set(t.roll,t.pitch,t.yaw)
-     link.scale.set(warp?t.scale:1,p.rim?t.scale:1,1)
-    }
-   })
-  }
+  else if(p.edge){
+   const inverse=new T.Matrix4().makeRotationFromEuler(new T.Euler(...p.angle)).setPosition(...p.pos.map(metres)).invert()
+   function place(cord,matrix){
+    const {pos:[x,y,z],angle,scale}=strand(cord)
+    return matrix.makeRotationFromEuler(rotationAt.set(...angle)).scale(stretch.set(scale,1,1))
+     .setPosition(x*inch,y*inch,z*inch).multiply(inverse)
+   }
+   if(spans){
+    const matrix=new T.Matrix4()
+    body.instanceMatrix.setUsage(T.DynamicDrawUsage)
+    body.frustumCulled=false
+    updates.push(()=>{
+     for(let i=0;i<spans.length;i++)body.setMatrixAt(i,place(spans[i],matrix))
+     body.instanceMatrix.needsUpdate=true
+    })
+   }else{
+    body.matrixAutoUpdate=false
+    updates.push(()=>{place(p,body.matrix);body.matrixWorldNeedsUpdate=true})
+   }
+  }else if(p.slide)parent=pivot(root,'Hopper slide '+p.slide,[0,0,0],(link,b)=>link.position.x=(b.hopper.front-f3.deploy)*p.slide)
   if(p.fourbar)parent=pivot(parent,'Kicker linkage',[DF.shoe.ax,0,DF.shoe.az],(link,b)=>link.rotation.y=-DF.linkage(b.hopper.angle).rod)
   if(p.shoe)parent=pivot(parent,'Kicker shoe',[DF.shoe.x,0,DF.shoe.z],(link,b)=>link.rotation.y=-DF.linkage(b.hopper.angle).toe)
   if(p.spin==='drive'||p.spin==='steer'){

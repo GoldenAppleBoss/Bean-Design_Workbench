@@ -139,7 +139,10 @@ function resolve(o,state,p,r2,out){
   const rate=state.rates[root.DF.shaft(o.p)]||0
   vx+=rate*(m[4]*cz-m[5]*cy);vy+=rate*(m[5]*cx-m[3]*cz);vz+=rate*(m[3]*cy-m[4]*cx)
  }
- out.push({nx,ny,nz,d,vx,vy,vz,part:o.p,face:h.face})
+ // Strand reaction uses the material coordinate of this exact triangle
+ // contact. Nodes stay at either end even when the cord stretches.
+ const fraction=o.p.edge?Math.max(0,Math.min(1,.5+(x+X/s)/o.p.size[0])):0
+ out.push({nx,ny,nz,d,vx,vy,vz,part:o.p,face:h.face,fraction})
 }
 function visit(n,state,p,r2,out){
  const [x,y,z]=p
@@ -161,19 +164,25 @@ class Contacts{
    bound(o,place(p),0)
    return o
   })
-  this.moving=this.items.filter(o=>o.moves)
-  this.tree=split(this.items.slice(),4);this.tick=0
+  this.cords=this.items.filter(o=>o.p.edge)
+  this.cordTree=this.cords.length?split(this.cords.slice(),4):null
+  this.moving=this.items.filter(o=>o.moves&&!o.p.edge)
+  this.tree=split(this.items.filter(o=>!o.p.edge),4);this.tick=0
  }
  update(q,rates,dt){
   const last=this.last,m=this.model
-  const move=!last||last.fold!==q.fold||last.pitch!==q.pitch||last.crown!==q.crown
+  const move=!last||last.fold!==q.fold||last.pitch!==q.pitch||last.wall!==q.wall
   this.dt=dt;this.rates=rates;this.tick++
   this.place=root.DF.placement(m,q)
-  this.prev=last&&move?root.DF.placement(m,{...last,angles:q.angles}):null
+  if(this.cordTree){
+   for(const o of this.cords){bound(o,this.place(o.p),0);o.tick=this.tick}
+   refit(this.cordTree)
+  }
+  this.prev=last&&(move||this.cordTree)?root.DF.placement(m,{...last,angles:q.angles}):null
   // Refit on large motion, or every eight ticks during a sweep. The extra
   // margin bounds travel between refits. Narrow phase always uses this tick.
   const prev=this.at
-  if(move&&(!prev||this.tick-this.refit>=8||Math.abs(prev.fold-q.fold)>.7||Math.abs(prev.pitch-q.pitch)>.7||Math.abs(prev.crown-q.crown)>.1||prev.fold<96&&q.fold>=96)){
+  if(move&&(!prev||this.tick-this.refit>=8||Math.abs(prev.fold-q.fold)>.7||Math.abs(prev.pitch-q.pitch)>.7||Math.abs((prev.wall??root.DF.wallAt(m,prev.fold))-(q.wall??root.DF.wallAt(m,q.fold)))>.5||prev.fold<96&&q.fold>=96)){
    for(const o of this.moving)bound(o,this.place(o.p),.8)
    refit(this.tree);this.at=q;this.refit=this.tick
   }
@@ -182,6 +191,7 @@ class Contacts{
  query(p,r){
   const out=[]
   visit(this.tree,this,p,r*r,out)
+  if(this.cordTree)visit(this.cordTree,this,p,r*r,out)
   return out
  }
 }

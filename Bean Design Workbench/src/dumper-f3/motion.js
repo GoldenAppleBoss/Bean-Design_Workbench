@@ -51,17 +51,41 @@
   }
   return result
  }
- // The tensioned net has a high center and lower edges. Rising corner
- // geometry follows its adjacent cords. Crown is a load-case input in inches.
- function roof(p,wall,crown){
-  const run=(wall-2.06)/8,gather=Math.sqrt(Math.max(0,(15/8)**2-run**2)),k=crown/6.55
-  if(p.motion==='warp'){
-   const [a,b]=p.rimDrops,dy=-p.zig*gather,dz=(a-b)*k,len=Math.hypot(run,dy,dz)
-   return {dy:0,dz:crown-(a+b)*k/2,pitch:-Math.atan2(dz,run),yaw:Math.asin(dy/len),roll:0,scale:len/(22.88/8)}
+ // Net geometry is shared by the authored assembly, sphere contacts, CAD
+ // viewer and match model. Dimensions in inches. Nine stations per direction.
+ // Preserve shorter returns beside the rails so a loaded pocket can rise
+ // around the outside column of fuel. The stitched perimeter stays at the
+ // lashing height. Only the forward crossmember translates with the ram.
+ const netZ=21.85,cord=4.4/25.4,netEdges=[]
+ for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){
+  const a=9*i+j
+  if(i<8)netEdges.push([a,a+9])
+  if(j<8)netEdges.push([a,a+1])
+ }
+ function netPoints(wall=24.94,crown=0,net){
+  const out=new Array(81)
+  for(let i=0;i<=8;i++){
+   const x=i===0?1.52:i===8?wall:2.02+(wall-2.52)*(i-1)/6
+   for(let j=0;j<=8;j++){
+    const k=9*i+j,y=j===0?-13.16:j===8?13.16:(j-4)*12.16/3
+    const lift=i&&i<8&&j&&j<8?(net?.[k]??crown):0
+    out[k]=[x,y,netZ+lift]
+   }
   }
-  const h=p.rim?p.slope*k:0
-  return {dy:(p.zig||0)*gather/2,dz:crown-(p.rimDrop||0)*k,pitch:0,yaw:0,
-   roll:p.rim?-p.rim*Math.atan2(h,p.size[0]):0,scale:p.rim?Math.hypot(1,h/p.size[0]):1}
+  return out
+ }
+ function roof(p,nodes){
+  const [a,b]=p.edge,[x,y,z]=nodes[a],[X,Y,Z]=nodes[b]
+  const dx=X-x,dy=Y-y,dz=Z-z
+  // All strands use local X as their length axis, including the cross cords.
+  const angle=dy?[Math.atan2(dz,dy),0,Math.PI/2]:[0,-Math.atan2(dz,dx),0]
+  return {pos:[(X+x)/2,(Y+y)/2,(Z+z)/2],angle,scale:Math.hypot(dx,dy,dz)/p.size[0]}
+ }
+ function wallAt(m,fold=0){
+  const i=m.profile.findIndex(p=>p[0]>=fold)
+  if(i<=0)return m.profile[i===0?0:m.profile.length-1][1]
+  const a=m.profile[i-1],b=m.profile[i]
+  return a[1]+(b[1]-a[1])*(fold-a[0])/(b[0]-a[0])
  }
  function pose(m,q){return m.parts.map(placement(m,q))}
  function shaft(p){
@@ -69,11 +93,11 @@
  }
  function placement(m,q){
   const {fold=0,pitch=0,spin=0,crown=0}=q
-  const i=m.profile.findIndex(p=>p[0]>=fold),a=m.profile[Math.max(0,i-1)],b=m.profile[Math.max(0,i)]
-  const wall=a[1]+(b[1]-a[1])*(fold-a[0])/(b[0]-a[0]||1)
+  const wall=q.wall??wallAt(m,fold),nodes=netPoints(wall,crown,q.net)
   const {toe,rod}=linkage(fold*D),chain=chainPath(fold*D),drum=-1590*6*D
   const rate={pickup:382/1.375,kicker:-382/1.375,bank1:-2050*6*D,bank2:-2250*6*D,idler:-108,tower:108,primer:-1100*6*D,drum,motor:-drum*80/48,live:-2*drum}
   return p=>{
+   if(p.edge)return roof(p,nodes)
    let [x,y,z]=p.pos,[u,v,w]=p.angle
    const turn=(ang,X,Z)=>{
     const c=Math.cos(ang),s=Math.sin(ang),dx=x-X,dz=z-Z
@@ -89,11 +113,6 @@
    if(p.motion==='hood')turn(pitch*D,-8.24,14.96)
    if(p.motion==='pinion')turn(-17.5*pitch*D,1.02859,14.79822)
    if(p.slide)x+=(wall-24.94)*p.slide
-   let scale=1
-   if(p.motion==='warp'||p.motion==='net'){
-    const t=roof(p,wall,crown)
-    y+=t.dy;z+=t.dz;u+=t.roll;v+=t.pitch;w+=t.yaw;scale=t.scale
-   }
    if(p.spin==='fold')v-=fold*D*1.5
    if(p.spin==='foldMotor')v-=fold*D*30
    if(p.spin==='trim')v+=17.5*pitch*D
@@ -104,7 +123,7 @@
      // Unity pitch ratio about the moving pivot preserves absolute speed.
      v+=(q.angles?.[shaft(p)]??(t*rate[p.spin]))+(p.shoe&&p.spin==='kicker'?toe:0)
    }
-   return {pos:[x,y,z],angle:[u,v,w],scale}
+   return {pos:[x,y,z],angle:[u,v,w],scale:1}
   }
  }
  function forStep(m,poses){
@@ -118,6 +137,7 @@
  }
  const load=[]
  for(let x of [5,11.1,17.2])for(let y of [-9.3,-3.1,3.1,9.3])for(let z of [13.08,19.075,25.07])load.push([x,y,z])
- root.DF={shaft,placement,roof,shoe,linkage,pose,forStep,load,chainPath,chainAxis}
+ root.DF={shaft,placement,roof,shoe,linkage,pose,forStep,load,chainPath,chainAxis,
+  wallAt,netPoints,netEdges,netZ,cord}
  if(typeof module!=='undefined')module.exports=root.DF
 })(globalThis)

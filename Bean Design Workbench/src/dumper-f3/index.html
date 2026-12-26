@@ -17,6 +17,25 @@ aside>section,.panel{padding:14px;border-bottom:1px solid var(--line)}h2,h3,p{ma
 .tabs{padding:0 12px;gap:14px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:transparent;padding:12px 2px;border-bottom:3px solid transparent;border-radius:0;font-size:13px}.tabs button.on{border-color:var(--cool);color:var(--cool)}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{background:#f3f7f9;border-radius:6px;padding:8px}.tile b{display:block;font-size:17px;letter-spacing:-.5px}output,.num{font-variant-numeric:tabular-nums;color:#006c63;font-weight:650}label{display:block}.bar{display:flex;justify-content:space-between;align-items:center;font-size:12px}#part{word-break:break-word}#part strong{display:block;font-size:15px}.note{background:#f0f7f6;border-left:3px solid #0c9482;padding:9px 11px;font-size:12px;color:#315652}
 summary{font-weight:600}details p{margin-top:7px;color:var(--muted);font-size:12px}footer{display:flex;gap:17px;padding:6px 15px;background:#fff;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:auto}
 [hidden]{display:none!important}.mobile{display:none}#history{overflow:auto;max-height:150px;font-size:12px}.event{display:flex;gap:8px;border-bottom:1px solid #e6edf0;padding:4px 0}
+#test .panel{padding:12px}#test .panel>*+*{margin-top:8px}#test .row>button{padding-inline:5px}
+#test label:has(input[type=checkbox]){cursor:pointer}
+#pickupSetup,#compression{border-top:1px solid var(--line);padding-top:10px}
+#pickupSetup>*+*,#compression>*+*,#tuning>*+*{margin-top:7px}
+#fuelCount{width:4.3em;text-align:right;padding:4px 5px}
+#pickupSetup .presets{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.presets button{padding:4px 6px;font-size:12px;flex:1}
+#lanes{padding:3px 5px}#queueState,#orderState{font-variant-numeric:tabular-nums}
+#pickupSetup .bar{gap:5px}#queueState{color:var(--muted);font-size:12px}
+#compressOptions{border-left:2px solid var(--line);padding-left:9px}
+#compressOptions label+label{margin-top:6px}#compressOptions.off{opacity:.57}
+#test progress{width:100%;height:7px;display:block;accent-color:var(--cool)}
+#test input[type=range]{display:block}#test .tile{padding:6px 8px}
+#test .tile b{font-variant-numeric:tabular-nums}
+#sequence{font-size:12px;color:#146857;font-variant-numeric:tabular-nums}
+#feedBlocked{font-size:12px;color:#7f3c06;background:#fff3dd;border-radius:6px;padding:7px 9px}
+#feedState{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#right .tabs{position:sticky;top:0;background:white;z-index:1}
+#test .runBar{position:sticky;top:44px;padding:6px 0;background:white;z-index:0}
 @media(max-width:1080px){aside#left{width:205px}#right{width:258px}nav{gap:2px}.optional{display:none}}
 @media(max-width:890px){.mobile{display:block}aside#left,#right{position:absolute;top:0;bottom:0;width:min(302px,89vw);box-shadow:0 8px 18px #17304421}#right{right:0}aside:not(.show),#right:not(.show){display:none}header{padding:0 10px;gap:7px}.brand{font-size:17px}header button{font-size:12px;padding:6px}.rev{display:none}nav{padding:6px}#read{font-size:11px}footer{gap:10px}.tag{font-size:13px}}
 header,footer,#transport{flex-shrink:0}.brand{white-space:nowrap}
@@ -47,21 +66,40 @@ dialog::backdrop{background:#10273755}dialog>*+*{margin-top:14px}
 <label><input id="path" type="checkbox">Fuel center path</label><label><input id="outline" type="checkbox">Frame and extension limits</label>
 </div><div class="panel" id="part"></div>
 <div class="panel"><details><summary>Mouse and keyboard</summary><p>Drag to orbit. Right drag to pan. Scroll or pinch to zoom. Double-click a surface to center it. Choose Drag joint and pull a moving part vertically to articulate it.</p><p>F fit · I isolate · H hide · A all · M measure · E edges · O parallel · V drag joint · Esc clear · Ctrl Z undo · Ctrl Y redo</p><p>STEP and CSV use visible parts at the current pose. Section cuts and simulated fuel are display aids.</p></details></div></div>
-<div id="test" hidden><div class="panel"><h3>Field physics</h3><select id="mode" class="wide" aria-label="Test"><option value="pickup">Ground pickup</option><option value="burst">12-ball burst</option><option value="full">36-ball discharge</option><option value="close">Single shot</option><option value="pass">Pass downfield</option><option value="drop">Drop into hopper</option></select>
-<div class="row"><button class="primary" id="play">Run test</button><button id="reset">Reset</button><button id="next">Step</button></div><div class="row" id="nipRow"><button class="wide" id="squeeze">Inspect pickup compression</button></div>
+<div id="test" hidden><div class="panel"><select id="mode" class="wide" aria-label="Test"><option value="pickup">Ground pickup</option><option value="burst">12-ball burst</option><option value="full">36-ball discharge</option><option value="close">Single shot</option><option value="pass">Pass downfield</option><option value="drop">Drop into hopper</option></select>
+<div class="row runBar"><button class="primary" id="play">Run test</button><button id="reset">Reset</button><button id="next">Step</button></div>
 <div class="row"><select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select><button id="follow">Follow ball</button></div>
-<label><input id="field" type="checkbox" checked>HUB and field</label><label id="compression" hidden><input id="compress" type="checkbox" checked>Compress hopper</label>
-<label id="jogRow" hidden><input id="jog" type="checkbox" checked>Reverse arm on jam</label>
+<div id="pickupSetup">
+ <div class="spread"><h3>Ground feed</h3><span id="queueState"></span></div>
+ <div class="presets"><label for="fuelCount">Fuel</label><input id="fuelCount" title="Set the total, including queued fuel. Changing this value resets the test." type="number" min="1" max="96" step="1" value="24" aria-label="Fuel count, 1 to 96">
+ <button data-fuel="1">1</button><button data-fuel="12">12</button><button data-fuel="36">36</button><button data-fuel="96">96</button></div>
+ <div class="spread"><label>Lanes <select id="lanes" title="Present up to four balls side by side. Each row waits for clear carpet."><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><button id="add" title="Queue one more row without stopping an active run. Maximum 96 balls per trial.">Add fuel</button></div>
+ <p id="feedBlocked" role="status" hidden>Feed blocked. Use Grab piece to clear the next row.</p>
+ <label><span class="bar">Approach speed <output id="approachOut" for="approach"></output></span><input type="range" min="40" max="105" step="1" value="74" id="approach" title="Speed of each row as it enters on the carpet, in inches per second."></label>
+</div>
+<div id="compression" hidden>
+ <label title="Start compression after the final row clears the feed and the remaining load fits. Clear to keep the intake deployed."><input id="compress" type="checkbox" checked><strong>Compress hopper</strong></label>
+ <div id="compressOptions">
+  <label class="spread" title="Hopper first slides the wall in and back with the intake down. The arm waits for clearance. Clear this box to lead with the arm and let the wall follow."><span><input id="hopperFirst" type="checkbox" checked>Hopper first</span><output id="orderState" for="hopperFirst"></output></label>
+  <label id="jogRow" title="Briefly reopen and reclose the intake if fuel remains and no more shots leave the tower."><input id="jog" type="checkbox" checked>Pulse intake on stall</label>
+ </div>
+ <div id="sequence"></div>
+ <div id="feedState"></div>
+</div>
+<div class="row"><button id="grab">Grab piece</button><label><input id="field" type="checkbox" checked>HUB and field</label></div>
+<div class="row" id="nipRow"><button class="wide" id="squeeze">Inspect pickup compression</button></div>
+<details id="tuning"><summary>Setup and test notes</summary>
+<p>Changing setup restarts the trial. Add fuel queues a row during pickup and preserves the running test. The wall must return to its open position before the collector can rise in hopper-first mode.</p>
 <label><span class="bar">Foam force at ½″ <output id="forceOut"></output></span><input type="range" id="force" min="8.8" max="15.7" step=".05" value="12.25"></label>
 <label><span class="bar">Entry offset <output id="latOut"></output></span><input type="range" min="-14" max="14" step=".5" value="0" id="lat"></label>
 <label><span class="bar">Hood angle <output id="pitchOut"></output></span><input type="range" min="0" max="10" step=".5" value="0" id="pitch"></label>
 <label><span class="bar">Drum speed <output id="rpmOut"></output></span><input type="range" min="70" max="130" step="1" value="100" id="rpm"></label>
 <label><span class="bar">Hub range <output id="rangeOut"></output></span><input type="range" min="85" max="160" step="1" value="118" id="range"></label>
-<div class="row"><button id="add">Add fuel</button><button id="grab">Grab piece</button></div></div>
-<div class="panel"><div class="spread"><b id="clock"></b><small>960 Hz solver</small></div><div id="scores" class="grid"></div><div class="small" style="margin:10px 0 4px;overflow-wrap:anywhere" id="surface"></div><progress id="squish" max="1.5" value="0" aria-label="Maximum current local compression in inches" style="width:100%;accent-color:#087a70"></progress><div id="beams"></div><div id="history"></div><p class="small">Compression is the deepest local indentation. The force slider spans <a href="https://www.chiefdelphi.com/t/team-1540-flaming-chickens-2026-build-thread/508155/44" target="_blank" rel="noopener">Team 1540’s press measurements</a>. Deep squeeze, damping, traction and motor loading are estimates. Field mode adds a simplified HUB. Each step advances 1/60 s.</p></div></div>
+</details></div>
+<div class="panel"><div class="spread"><b id="clock"></b><small>960 Hz solver</small></div><div id="scores" class="grid"></div><div class="small" style="margin:10px 0 4px;overflow-wrap:anywhere" id="surface"></div><progress id="squish" max="1.5" value="0" aria-label="Maximum current local compression in inches" style="width:100%;accent-color:#087a70"></progress><div id="beams"></div><div id="history"></div><p class="small">Stranded counts fuel that stays within 1.5″ above the intake for over 0.55 s. Blocked counts stalls detected anywhere in the robot during the run. Compression is the deepest local indentation. The force slider spans <a href="https://www.chiefdelphi.com/t/team-1540-flaming-chickens-2026-build-thread/508155/44" target="_blank" rel="noopener">Team 1540’s press measurements</a>. Net tension, deep squeeze, damping, traction and motor loading are estimates. Field mode adds a simplified HUB. Each step advances 1/60 s.</p></div></div>
 <div id="review" hidden><div class="panel"><div class="caps">1833 · F3</div><h2>One path through the robot</h2><p>Use Kicker cutaway or Tower cutaway in the camera menu to see the powered contacts. Run Ground intake to follow a ball through the robot.</p>
 <div class="grid"><div class="tile"><small>Frame</small><b>27 × 28″</b></div><div class="tile"><small>Reach</small><b>11.58″</b></div><div class="tile"><small>Motors</small><b id="motorCount"></b></div><div class="tile"><small>Wall stroke</small><b>11.6″</b></div></div>
-<button class="wide" id="section">Inspect the fuel path</button><button class="wide" id="trial">Compare a 12-ball burst</button></div><div class="panel" id="topics"></div></div>
+<button class="wide" id="section">Inspect the fuel path</button><button class="wide" id="trial">Run a 12-ball burst</button></div><div class="panel" id="topics"></div></div>
 </aside></main>
 <div id="transport" hidden role="group" aria-label="Animation controls"><strong id="clipName"></strong><progress id="progress" aria-label="Playback progress" value="0" max="1"></progress><output id="elapsed"></output><button id="replay">Replay</button><button class="primary" id="togglePlay">Pause</button><select id="clipSpeed" aria-label="Animation speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></div>
 <footer><b>BEAN 1833</b><span id="summary"></span><span class="grow"></span><span>Concept CAD · Validate before fabrication</span></footer>

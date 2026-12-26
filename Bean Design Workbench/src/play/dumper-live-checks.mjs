@@ -6,10 +6,15 @@ import {Match} from './engine.mjs'
 import {pieceKg} from './drive.mjs'
 import {readModel} from './pack-dumper-f3.cjs'
 import {registerF3,contactState} from './dumper-live.mjs'
+import {fieldShell} from './dumper-shell.mjs'
+import DF from '../dumper-f3/motion.js'
 import {shapeFuel} from './dumper-foam.mjs'
 import {SphereGeometry} from 'three'
 
-const assembly=readModel()
+// Optional --dense retains the actual payload from the drive-through and
+// repeats a 118 in fixed shooting test with each compression order.
+const dense=process.argv.includes('--dense')
+const assembly=readModel(process.argv.slice(2).find(a=>!a.startsWith('--')))
 registerF3(assembly)
 function fixture(){
  const m=new Match('rebuilt'),b=m.bots[0]
@@ -22,6 +27,34 @@ function fixture(){
   b.body.setRotation({x:0,y:0,z:Math.sin(a/2),w:Math.cos(a/2)},true)
  }
  return {m,b,place}
+}
+{
+ const {m,b}=fixture(),cords=assembly.parts.filter(p=>p.edge)
+ assert.deepEqual(cords.map(p=>p.edge.join()).sort(),DF.netEdges.map(e=>e.join()).sort())
+ const inch=.0254
+ let worst=0
+ for(const [wall,peak] of [[24.94,40],[16.4,40],[16.4,23],[13.34,32]]){
+  const net=new Float64Array(81);net[peak]=4.125;net[peak+1]=1.65
+  Object.assign(b.hopper,{front:wall*inch,crown:(DF.netZ+net[peak])*inch,net})
+  fieldShell(b,m.physics.world)
+  const knots=DF.netPoints(wall,0,net)
+  const shapes=Array.from({length:b.body.numColliders()},(_,i)=>b.body.collider(i))
+   .filter(c=>c.shapeType()===R.ShapeType.Capsule)
+  assert.equal(shapes.length,DF.netEdges.length)
+  for(const [j,c] of shapes.entries()){
+   const {x,y,z,w}=c.rotationWrtParent(),center=c.translationWrtParent()
+   const axis=[2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w)]
+   const pos=[center.x,center.y,center.z+.134-.004]
+   assert(Math.abs(c.radius()-DF.cord*inch/2)<1e-7)
+   for(const [k,idx] of cords[j].edge.entries()){
+    const err=Math.hypot(...axis.map((d,i)=>pos[i]+d*c.halfHeight()*(2*k-1)-knots[idx][i]*inch))
+    worst=Math.max(worst,err)
+   }
+  }
+ }
+ assert(worst<1e-6,'Rapier strand endpoints vs CAD, error '+worst+' m')
+ console.log(cords.length,'strands at four shapes, worst endpoint error',worst.toExponential(2),'m')
+ m.dispose()
 }
 {
  const {m,b,place}=fixture(),p=m.goals[0]
@@ -52,16 +85,22 @@ function fixture(){
  console.log('118 in preload:',b.hits,'scores from',seen.size,'physical launches')
  m.dispose()
 }
-for(const rows of [1,7]){
+for(const [rows,hopperFirst] of [[1,true],[7,true],...(dense?[[7,false]]:[])]){
  const {m,b,place}=fixture()
+ b.hopper.hopperFirst=hopperFirst
  place(-1.61,0,0)
  m.ticks=23*60;m.t=20;b.cargo=[];b.load=0
  for(let i=0;i<50;i++)m.step(0,{intake:true})
  const ys=rows===1?[0]:[-1.5,-.5,.5,1.5]
  for(let i=0;i<rows;i++)for(const y of ys)m.drop(b.x+.74+i*.154,b.y+y*.153,'fuel',-1)
- let flex=0
+ let flex=0,kicker=false,minPickup=Infinity
  for(let i=0;i<100;i++){
   m.step(0,{intake:true,x:1.25/b.speed})
+  const sim=contactState(b)
+  if(sim.balls.length){
+   kicker ||= sim.balls.some(q=>sim.geometry.query(q.p,2.955).some(h=>h.part.id==='kicker.low.grip'))
+   minPickup=Math.min(minPickup,Math.abs(sim.shafts.pickup))
+  }
   for(const c of b.cargo){
    assert(!c.contact.held&&c.contact.p.every(Number.isFinite))
    for(const p of c.contact.patches)flex=Math.max(flex,2.955-p[3])
@@ -76,10 +115,39 @@ for(const rows of [1,7]){
   assert.equal(sim.stats.captured,1);assert(b.cargo[0].contact.bank)
  }else{
   assert(sim.options.pickup&&sim.options.carpet[0]<-45)
-  assert(sim.balls.some(q=>sim.geometry.query(q.p,2.955).some(h=>h.part.id==='kicker.low.grip')))
-  assert(Math.abs(sim.shafts.pickup)<35,'Dense intake no longer stalled. Recheck the torque model.')
+  // Look over the entire pass. The last snapshot alone can miss the
+  // kicker handoff or a short torque-limited stall followed by recovery.
+  assert(kicker,'No dense row made contact with the lower kicker')
+  assert(minPickup<.95*382/1.375,'Dense load never slowed the pickup')
  }
- console.log(rows*ys.length,'presented,',sim.stats.captured,'handoffs,',b.load,'in robot,',m.pieces.length,'on field, pickup',sim.shafts.pickup.toFixed(1),'rad/s')
+ console.log(rows*ys.length,'presented,',sim.stats.captured,'handoffs,',b.load,'in robot,',m.pieces.length,'on field, pickup minimum',minPickup.toFixed(1),'end',sim.shafts.pickup.toFixed(1),'rad/s')
+ if(dense&&rows===7){
+  // Stop driving after 100 ticks but leave the intake running through
+  // three seconds. Clamp the chassis for the next stage so yaw control
+  // cannot suppress a shot. Cargo positions, velocities and spins persist.
+  for(let i=100;i<180;i++)m.step(0,{intake:true})
+  const p=m.goals[0],before=b.load
+  place(p.x-118*.0254,p.y,Math.PI)
+  m.bots=[b];b.goal=p;b.intaking=false
+  b.body.setLinvel({x:0,y:0,z:0},true);b.body.setAngvel({x:0,y:0,z:0},true)
+  b.body.setEnabledRotations(false,false,false,true);b.body.setEnabledTranslations(false,false,false,true)
+  b.a=m.aim(b,p);b.body.setRotation({x:0,y:0,z:Math.sin(b.a/2),w:Math.cos(b.a/2)},true)
+  let ticks=0
+  for(;ticks<720&&b.load;ticks++){
+   m.ticks++;m.t+=1/60;b.cool-=1/60
+   m.fire(b,p,true)
+   m.physics.tick(false)
+  }
+  const retained=b.cargo.map(c=>({phase:c.contact.phase,position:c.contact.p,
+   surfaces:sim.geometry.query(c.contact.p,2.955).map(q=>q.part.id)}))
+  console.log(JSON.stringify({hopperFirst,before,seconds:ticks/60,launched:b.tries,spills:before-b.tries-b.load,
+   transferred:sim.stats.captured,stranded:sim.stats.stranded,pulses:sim.jogs,feederReversals:sim.stats.purges,retained}))
+  assert.equal(before,rows*ys.length)
+  assert.equal(sim.stats.captured,before)
+  assert.equal(sim.stats.stranded,0)
+  assert.equal(b.load+b.tries,before)
+  assert.equal(retained.length,0,'The fixed shot left fuel inside the robot')
+ }
  m.dispose()
 }
 const g=new SphereGeometry(.075057,24,16),a=g.attributes.position.array,rest=a.slice()

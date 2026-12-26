@@ -12,7 +12,7 @@ import {f3} from './dumper-f3.mjs'
 import {packDumper,readModel,source} from './pack-dumper-f3.cjs'
 
 const DF=createRequire(import.meta.url)(join(dirname(source),'motion.js'))
-const master=readModel(),asset=packDumper(),stowed=join(dirname(source),'stowed.json')
+const master=readModel(process.argv[2]),asset=packDumper(process.argv[2]),stowed=join(dirname(source),'stowed.json')
 globalThis.fetch=async url=>{
  assert.equal(url,'dumper-f3.bin')
  return new Response(asset)
@@ -151,6 +151,9 @@ if(master.parts.some(vertical)){
 manualPose(b,home)
 b.hopper.crown=f3.rim+f3.stroke
 compare('full crown',master,DF.pose(master,{crown:f3.stroke/inch}))
+const net=new Float64Array(81);net[10]=.8;net[41]=4.5;net[42]=2
+Object.assign(b.hopper,{front:17*inch,net})
+compare('wall-first press and local net deflection',master,DF.pose(master,{wall:17,net}),p=>!!(p.edge||p.slide||p.anchor))
 manualPose(b,{...home,intake:0})
 assert(Math.abs(b.hopper.front-f3.stow)<1e-6&&b.hopper.angle===f3.fold)
 const runs=profile(b).runs
@@ -165,14 +168,32 @@ for(const run of runs){
   assert(b.pods.every(pod=>pod.roll>Math.PI&&pod.angle<0))
  }
  if(run.id==='hopper'){
-  assert.equal(run.sample(0).length,f3.capacity)
-  assert.equal(run.sample(capture).filter(p=>p.held).length,f3.capacity)
-  const {departed,remaining,spilled}=b.hopperReplay
-  assert.equal(departed+remaining+spilled,f3.capacity)
-  assert(departed>0)
-  if(!remaining)assert.equal(run.sample(release).filter(p=>p.held).length,0)
-  else assert.equal(release,null)
-  assert.equal(run.sample(length).filter(p=>p.held).length,remaining)
+  for(const hopperFirst of [true,false]){
+   const options={hopperFirst},trial=hopperFirst?b.hopperReplay:b.hopperReplay.intakeFirst
+   const {length,capture,release}=prepare(run,options)
+   const {departed,remaining,spilled,frames}=trial
+   assert.equal(trial.hopperFirst,hopperFirst)
+   assert.equal(run.sample(0,options).length,f3.capacity)
+   assert.equal(run.sample(capture,options).filter(p=>p.held).length,f3.capacity)
+   const settled=b.hopper.net
+   assert.equal(settled.length,81)
+   assert(settled.every((z,i)=>i%9===0||i%9===8||i<9||i>=72?z===0:Number.isFinite(z)))
+   assert(new Set(settled).size>3,'Net must deform locally under the load')
+   assert.equal(departed+remaining+spilled,f3.capacity)
+   assert.equal(departed,f3.capacity,'The full-hopper replay must clear the whole load in both orders')
+   if(!remaining)assert.equal(run.sample(release,options).filter(p=>p.held).length,0)
+   else assert.equal(release,null)
+   assert.equal(run.sample(length,options).filter(p=>p.held).length,remaining)
+   // Equal load, solvers and seed. The first actuator to move must match
+   // the checkbox, including when the clip is sought backwards.
+   const arm=frames.findIndex(([s])=>s[0]>.03),wall=frames.findIndex(([s])=>s[1]<f3.deploy-.006)
+   assert(arm>=0&&wall>=0&&((arm>wall)===hopperFirst),'Check command order, arm '+arm+' wall '+wall)
+   run.sample(Math.min(arm,wall)/60,options)
+   assert.equal(b.hopper.front,frames[Math.min(arm,wall)][0][1])
+   run.sample(capture,options)
+   assert.deepEqual(b.hopper.net,settled)
+   console.log(hopperFirst?'Hopper first':'Intake first',{departed,remaining,spilled,arm,wall})
+  }
  }else if(run.id!=='check'){
   assert.equal(run.sample(capture,opt).filter(p=>p.held).length,4)
   run.sample(release,opt)
@@ -193,7 +214,8 @@ for(const run of runs){
   assert(pieces.every(p=>p.pos.every(Number.isFinite)))
   root.traverse(o=>assert(o.matrixWorld.elements.every(Number.isFinite)))
  }
- assert(Math.abs(b.hopper.angle-f3.fold)<1e-5&&Math.abs(b.rpm)<.1)
+ if(run.id!=='hopper'||!b.hopperReplay.remaining)assert(Math.abs(b.hopper.angle-f3.fold)<1e-5)
+ assert(Math.abs(b.rpm)<.1)
 }
 chassis.inspect=false
 for(const team of [0,1]){
@@ -201,7 +223,7 @@ for(const team of [0,1]){
  let triangles=0,tinted=false
  field.traverse(o=>{
   if(!o.isMesh)return
-  triangles+=o.geometry.index.count/3
+  triangles+=o.geometry.index.count/3*(o.isInstancedMesh?o.count:1)
   c.fromBufferAttribute(o.geometry.attributes.color,0)
   if(c.getHex()===alliance.getHex())tinted=true
  })

@@ -58,9 +58,6 @@ module.exports=function protect(M){
  }
  M.parts=M.parts.filter(p=>!/^[rl]_bow$|^[rl]_track_0_(?:mid|tip|(?:fixed_)?pin\d)|^glide-?1_17\.88_[12]_/.test(p.id))
  for(const p of M.parts){
-   // Keep the slack crown inside the fixed guides even at maximum gather.
-   if(p.motion==='warp')p.pos[1]*=12.48/13.16
-   if(/^weft\d+$/.test(p.id))stretch(p,1,-1.36)
    if(/^[rl]_track_0_base$/.test(p.id)){
      shorten(p,8.6)
      p.label='Stationary lower tie · WCP-1314'

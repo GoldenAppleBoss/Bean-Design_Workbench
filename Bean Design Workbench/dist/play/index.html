@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=8faf1cbb2fc3"></head>
+<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=2ec9196b3c3f"></head>
 <body>
 <header>
  <div class="title"><span class="mark" data-icon="field"></span><h1>Playground</h1></div>
@@ -44,8 +44,13 @@
 </main>
 <aside id="panel">
  <div id="teams"></div>
+ <div id="dumperOrder" hidden>
+  <strong>Dumper F3</strong>
+  <label><input id="hopperFirst" type="checkbox" checked aria-describedby="orderHint"> Hopper first</label>
+  <span id="orderHint">Uncheck for intake first</span>
+ </div>
  <div class="footer"><span id="source"></span><div class="spacer"></div><button id="inspectCad">Inspect CAD</button><button id="project">Robot page</button><button id="rosters">Rosters</button><button id="drivers">AI drivers</button><button id="models">Robot specs</button><button id="referee">Referee</button><button id="batch">Run series</button><button id="about">Rules &amp; models</button></div>
 </aside>
 <dialog id="modal"><div class="dtop"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div><article></article></dialog>
-<script type="module" src="play.js?v=ed0608375acd"></script>
+<script type="module" src="play.js?v=060dcfc5c20b"></script>
 </body></html>

@@ -48,7 +48,7 @@ assert.equal(data.dumper.current.id,'dumper')
 assert.equal(data.dumper.current.label,'Dumper F3')
 assert.equal(data.dumper.current.studio,undefined)
 assert.equal(data.dumper.builtin.filter(v=>v.legacyF).length,1)
-const modes=['pickup','burst','full','pass','close','drop','deploy','return','load']
+const modes=['pickup&count=24&lanes=3','burst','full','pass','close','drop','deploy','return','load']
 assert.deepEqual(Array.from(data.dumper.current.clips,c=>c[5].url),modes.map(mode=>'play/Dumper-F3.html?run='+mode))
 const old={id:'saved-f',name:'Dumper F',detail:true,revision:'F'}
 const withOld=families(ctx.Hub,{...fixtures,board:()=>({list:[old]})},library,{families:{},studio:{}}).dumper

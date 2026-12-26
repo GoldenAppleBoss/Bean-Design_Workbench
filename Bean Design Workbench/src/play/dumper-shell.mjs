@@ -1,6 +1,7 @@
 // Rapier sees the exposed surfaces of the live F3, including the open
 // shooter throat. Once fuel is admitted, the DEM tests every occurrence.
 import R from '@dimforge/rapier3d-compat'
+import DF from '../dumper-f3/motion.js'
 import {liveModel} from './dumper-live.mjs'
 const inch=.0254,base=.004-.134
 const {sin,cos}=Math,cache=new WeakMap()
@@ -21,12 +22,14 @@ function surface(m,parts){
 }
 function groups(m){
  if(!cache.has(m)){
-  const parts=m.parts.filter(p=>exposed.test(p.id)&&!p.shoe)
-  const group=k=>surface(m,parts.filter(p=>(p.spin==='pickup'?'pickup':p.motion||'rest')===k))
+  const parts=m.parts.filter(p=>(exposed.test(p.id)||p.group==='Hopper'||p.anchor)&&!p.shoe&&!p.edge)
+  const motion=p=>p.spin==='pickup'?'pickup':p.motion==='slide'?(p.slide===.5?'middle':p.slide?'slide':'rest'):p.motion||'rest'
+  const group=k=>surface(m,parts.filter(p=>motion(p)===k))
   const bumps=m.parts.filter(p=>p.group==='Bumpers'&&/core$|welting|corner|sole$|cap$/.test(p.id))
   const [points]=surface(m,bumps)
-  const cords=m.parts.filter(p=>p.motion==='net'&&!p.rim)
-  cache.set(m,{points,cords,rest:group('rest'),slide:group('slide'),hood:group('hood'),arm:group('arm'),pickup:group('pickup')})
+  const cords=m.parts.filter(p=>p.edge)
+  if(cords.length!==DF.netEdges.length)throw Error('F3 CAD net does not match the contact mesh')
+  cache.set(m,{points,cords,rest:group('rest'),middle:group('middle'),slide:group('slide'),hood:group('hood'),arm:group('arm'),pickup:group('pickup')})
  }
  return cache.get(m)
 }
@@ -45,13 +48,15 @@ function install(b,world){
  b.upper.setShape(new R.TriMesh(...data.rest))
  b.upper.setTranslationWrtParent({x:0,y:0,z:base})
  const add=key=>attach(C.trimesh(...data[key]),0x00080004)
- const slide=add('slide'),hood=add('hood'),arm=add('arm'),pickup=add('pickup')
- const net=data.cords.map((p,i)=>{
-  const shape=C.capsule(p.size[1]*inch/2,p.size[0]*inch/2)
-  if(i)return attach(shape,0)
-  b.roof.setShape(shape.shape);return b.roof
+ const middle=add('middle'),slide=add('slide'),hood=add('hood'),arm=add('arm'),pickup=add('pickup')
+ const net=data.cords.map(({edge:[a,d]},i)=>{
+  const shape=C.capsule(inch,DF.cord*inch/2)
+  if(!i)b.roof.setShape(shape.shape)
+  const col=i?attach(shape,0):b.roof
+  col.setRestitution(.03)
+  return {col,a,d}
  })
- return {data,arm,pickup,slide,hood,net}
+ return {arm,pickup,middle,slide,hood,net}
 }
 const mounted=new WeakMap()
 export function fieldShell(b,world){
@@ -66,15 +71,27 @@ export function fieldShell(b,world){
  const mask=b.intaking&&b.load<b.m.cap?0:0x00080004
  if(mask!==q.mask){q.pickup.setCollisionGroups(mask);q.mask=mask}
  if(q.pitch!==b.hoodAngle){hinge(q.hood,-8.24,14.96,b.hoodAngle);q.pitch=b.hoodAngle}
- if(q.front===front&&q.crown===crown)return
- q.slide.setTranslationWrtParent({x:front-24.94*inch,y:0,z:base})
- const h=Math.max(0,crown/inch-21.85),wall=front/inch
- for(const [i,p] of q.data.cords.entries()){
-  const t=globalThis.DF.roof(p,wall,h)
-  const z=(p.pos[2]+t.dz)*inch+base
-  q.net[i].setTranslationWrtParent({x:p.pos[0]*inch+(front-24.94*inch)*p.slide,y:t.dy*inch,z})
-  // Include the overhead truss only for a raised net.
-  q.net[i].setCollisionGroups(crown+.004>.565?0x00180024:0x00080004)
+ if(q.front!==front){
+  const x=front-24.94*inch
+  q.middle.setTranslationWrtParent({x:x/2,y:0,z:base})
+  q.slide.setTranslationWrtParent({x,y:0,z:base})
  }
- q.front=front;q.crown=crown
+ const knots=DF.netPoints(front/inch,Math.max(0,crown/inch-DF.netZ),b.hopper.net)
+ const lift=b.ride?.lift||0
+ // A fixed peak height does not imply a fixed shape. Both families of
+ // strands follow their individual nodes, including at a sliding hem.
+ for(const {col,a,d} of q.net){
+  const [x,y,z]=knots[a],[u,v,w]=knots[d]
+  if(q.front===front&&q.lift===lift&&q.knots[a][2]===z&&q.knots[d][2]===w)continue
+  const dx=u-x,dy=v-y,dz=w-z,L=Math.hypot(dx,dy,dz)
+  col.setHalfHeight(L*inch/2)
+  col.setTranslationWrtParent({x:(x+u)*inch/2,y:(y+v)*inch/2,z:base+(z+w)*inch/2})
+  // Rapier capsules run along local +Y. CAD edges are always wound in
+  // increasing grid order, so the shortest rotation is well defined.
+  const k=1/Math.sqrt(2*L*(L+dy))
+  col.setRotationWrtParent({x:dz*k,y:0,z:-dx*k,w:(L+dy)*k})
+  const high=(Math.max(z,w)+DF.cord/2)*inch+.004+lift>.565
+  col.setCollisionGroups(high?0x00180024:0x00080004)
+ }
+ q.front=front;q.lift=lift;q.knots=knots
 }

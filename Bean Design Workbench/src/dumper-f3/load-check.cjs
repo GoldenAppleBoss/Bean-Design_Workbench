@@ -40,3 +40,50 @@ for(const side of ['l','r']){
 }
 console.log('Largest nominal panel-to-roof opening along a full-height side',worst.toFixed(3),'in')
 assert(worst<5.91)
+
+// Mesh-level continuity. Drive the wall separately and apply a deliberately
+// asymmetric load including incorrect values on all four pinned boundaries.
+const links=m.parts.filter(p=>p.edge),shoes=m.parts.filter(p=>p.anchor)
+assert.equal(links.length,144)
+assert.equal(new Set(links.map(p=>p.edge.join(','))).size,links.length)
+assert.equal(shoes.length,28)
+assert.equal(new Set(shoes.map(p=>p.anchor.join(','))).size,16)
+assert(!m.parts.some(p=>/^cargoHook/.test(p.id)))
+let maxNodeError=0
+for(let i=0;i<=40;i++){
+ const wall=24.94-11.60*i/40
+ const net=Float64Array.from({length:81},(_,k)=>3.25*(1+Math.sin(.27*k+.33*i)))
+ const q={fold:i%2?108:0,wall,net}
+ const place=DF.placement(m,q),nodes=DF.netPoints(wall,0,net)
+ const body=id=>m.parts[byId.get(id)]
+ const extent=(id,axis,sign)=>{
+  const p=body(id)
+  return place(p).pos[axis]+sign*p.size[axis]/2
+ }
+ function mate(a,b){assert(Math.abs(a-b)<2e-6,a+' vs '+b)}
+ mate(extent('net_anchor',2,-1),extent('feed_divider',2,1))
+ mate(extent('front_rail',2,-1),extent('hopper_panel',2,1))
+ for(const [k,s] of [['l',1],['r',-1]]){
+  mate(extent('net_anchor',1,s),extent(k+'_anchor_tab',1,-s))
+  mate(extent(k+'_anchor_tab',0,1),extent(k+'_guide1',0,-1))
+  mate(extent('front_rail',1,s),extent(k+'_panel_retainer',1,s))
+  mate(extent('front_rail',2,-1),extent(k+'_panel_retainer',2,1))
+ }
+ for(const clip of shoes){
+  const [a,b]=clip.anchor,[x,y,z]=place(clip).pos
+  mate(x,nodes[a][0]);mate(z+.1025,nodes[a][2])
+  assert(y-clip.size[1]/2>nodes[a][1]&&y+clip.size[1]/2<nodes[b][1])
+ }
+ for(const p of links){
+  const {angle,pos,scale}=place(p),rot=new T.Euler(...angle)
+  const mm=m.mesh[p.mesh][0],span=Math.abs(mm[0])*scale*.001
+  for(const [k,node] of p.edge.entries()){
+   const tip=new T.Vector3(k?span:-span,0,0).applyEuler(rot).add(new T.Vector3(...pos))
+   const err=tip.distanceTo(new T.Vector3(...nodes[node]))
+   maxNodeError=Math.max(maxNodeError,err)
+   if(node<9||node>=72||node%9===0||node%9===8)mate(tip.z,DF.netZ)
+  }
+ }
+}
+console.log('41 independent ram poses and asymmetric loads. Maximum CAD strand endpoint error',maxNodeError,'in')
+assert(maxNodeError<.00001)

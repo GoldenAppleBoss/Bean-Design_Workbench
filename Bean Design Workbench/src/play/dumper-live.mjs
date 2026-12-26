@@ -9,7 +9,6 @@ import {pieceKg} from './drive.mjs'
 const inch=.0254,rad=Math.PI/180,dt=1/60
 const {cos,sin,min,max,abs}=Math
 const clip=(a,l,h)=>max(l,min(h,a))
-const toward=(a,b,d)=>a+clip(b-a,-d,d)
 const states=new WeakMap()
 let assembly
 export const liveModel=()=>assembly
@@ -39,7 +38,8 @@ function create(b){
  const h=b.hopper
  Object.assign(b.inlet,{confirmed:[],peakConfirmed:0,handedOff:0})
  const sim=new globalThis.Fuel(assembly)
- sim.reset('empty',{field:false,mass:pieceKg.fuel,pitch:b.hoodAngle/rad,speed:b.rpm/f3.rpm,fold:h.angle/rad,crown:(h.crown-f3.rim)/inch,feeding:false,pickup:false,kicker:false})
+ sim.reset('empty',{field:false,mass:pieceKg.fuel,pitch:b.hoodAngle/rad,speed:b.rpm/f3.rpm,
+  fold:h.angle/rad,wall:h.front/inch,crown:(h.crown-f3.rim)/inch,feeding:false,pickup:false,kicker:false})
  states.set(h,sim)
  return sim
 }
@@ -55,25 +55,17 @@ function reconcile(sim,cargo){
  }
 }
 function setMotion(b,h,sim,feed){
- const occupied=b.cargo.some(c=>c.pick)
- // Folded stripper bars can bridge the top row against the bulkhead.
- // If the optical exit stays quiet under a sustained feed command, jog
- // the arm open with the pickup running. No ball receives a direct push.
- h.stall=feed&&h.angle>50*rad?h.stall+dt:0
- if(h.stall>=.62){h.relief=19*dt;h.stall=0;h.jogs=(h.jogs||0)+1}
- const jog=h.relief>1e-8&&feed&&!b.transit
- h.relief=max(0,h.relief-dt)
- const intake=b.intaking&&!b.fold||occupied||jog
- const load=clip((b.load-12)/(f3.capacity-12),0,1)
- // Meter the slide command as the measured payload falls. Holding fully
- // open until 16 remain can strand a whole bank ahead of the rollers.
- const goal=intake?0:f3.fold*(1-load)
- h.angle=toward(h.angle,goal,dt*(goal<h.angle?f3.open:f3.close))
- b.deploy=1-h.angle/f3.fold
- const high=b.transit?0:f3.stroke*load*(2-load)
- h.cover=toward(h.cover??h.crown,f3.rim+high,dt*(h.crown<f3.rim+high?.4:.55))
- const on=intake&&b.deploy>.2
- Object.assign(sim.options,{pickup:on,kicker:on,feeding:feed})
+ // A drum speed dip briefly cuts the primer. Do not reverse the wall
+ // during that pause while the driver is still holding the trigger.
+ const firing=feed||!!b.wantFire&&sim.options.compress
+ const pending=b.cargo.some(c=>c.pick)
+ const intake=b.intaking&&!b.fold||pending&&(!firing||b.cargo.some(c=>c.pick&&c.contact.age<.52))
+ const stow=!intake&&b.load<=8
+ const compress=!intake&&!!firing&&h.angle<78*rad
+ const jog=compress&&!b.transit
+ const on=((intake||pending)&&b.deploy>.2)||(jog&&sim.time<sim.relief)
+ Object.assign(sim.options,{pickup:on,kicker:on,feeding:feed,compress,jog,
+  hopperFirst:h.hopperFirst!==false,fold:stow?108:0,wall:stow?13.34:24.94})
  sim.targetRPM=b.goalRpm
 }
 function inertialLoads(b,sim,ax,ay,alpha){
@@ -97,23 +89,16 @@ export function moveF3(b,m,ax,ay,alpha){
  reconcile(sim,b.cargo)
  setMotion(b,h,sim,!!trigger)
  inertialLoads(b,sim,ax,ay,alpha)
- // Spreading a command over all DEM ticks is essential. A one-frame
- // change in slide position would otherwise impart 16× its actual speed.
+ // The slide, arm and elastic knots are integrated at every DEM step.
+ // Interpolate the remaining external command over those same ticks.
  const o=sim.options,n=Math.round(dt/globalThis.Fuel.dt)
- const fold=min(108,h.angle/rad),pitch=b.hoodAngle/rad,crown=(h.cover-f3.rim)/inch
- const a=o.fold,u=o.pitch,k=h.oldCover??o.crown
+ const pitch=b.hoodAngle/rad,u=o.pitch
  for(let i=1;i<=n;i++){
-  const step=globalThis.Fuel.dt
-  // The servo sets minimum height. The same spring, damper and moving
-  // mass as the bench allow a high row to load and raise the real cords.
-  const minLift=k+(crown-k)*i/n
-  sim.netRate+=step*(sim.netLoad-105*o.crown*inch-15*sim.netRate*inch)/(.34*inch)
-  o.crown=clip(o.crown+sim.netRate*step,minLift,6.55)
-  if(o.crown===minLift||o.crown===6.55)sim.netRate=0
-  o.fold=a+(fold-a)*i/n;o.pitch=u+(pitch-u)*i/n
+  o.pitch=u+(pitch-u)*i/n
   sim.step(globalThis.Fuel.dt)
  }
- h.oldCover=crown
+ h.angle=sim.fold*rad;b.deploy=1-h.angle/f3.fold
+ h.jogs=sim.jogs;h.net=sim.net.heights
  h.crown=f3.rim+o.crown*inch;h.highest=max(h.highest,h.crown)
  h.front=sim.wall*inch
  b.contactAngles=sim.angles
@@ -134,7 +119,7 @@ export function moveF3(b,m,ax,ay,alpha){
   // at 0.50 m. A ball clearing the hood has not necessarily cleared that
   // collision proxy until the trailing surface is above it.
   const shot=body.launched&&z*inch>b.top+.077
-  const aboveNet=x>1.6&&z>21.83+o.crown+2
+  const aboveNet=x>1.6&&z>globalThis.DF.netZ+o.crown+2
   const lost=!shot&&(aboveNet||abs(y)>17||x>26.5||x< -17||z<4.3&&x<16||
     body.age>.16&&z<4.3&&x>22&&vx>0)
   if(shot||lost){

@@ -58,6 +58,8 @@ function tint(p,i){
  return p.color
 }
 const matrices=P.map(()=>new T.Matrix4())
+const partNames=new Map(P.map(p=>[p.id,p.label]))
+const write=(el,value)=>{if(el.textContent!==String(value))el.textContent=value}
 function update(recolor=false){
  poses=DF.pose(M,q)
  if($('view').value==='Kicker cutaway')focusOnIntake()
@@ -66,7 +68,7 @@ function update(recolor=false){
   for(let i of b.userData.list){
    if(hidden.has(i))continue
    const p=poses[i],o=P[i]
-   if(recolor||o.motion||o.spin||o.slide||o.fourbar){
+   if(recolor||o.edge||o.motion||o.spin||o.slide||o.fourbar){
     temp.position.set(...p.pos);temp.rotation.set(...p.angle);temp.scale.set(p.scale,1,1);temp.updateMatrix()
     matrices[i].copy(temp.matrix);b.setMatrixAt(n,temp.matrix)
    }
@@ -76,12 +78,12 @@ function update(recolor=false){
   b.count=n;b.boundingSphere=null;b.visible=n>0;b.instanceMatrix.needsUpdate=true
   if(recolor&&b.instanceColor)b.instanceColor.needsUpdate=true
  }
- const face=poses[P.findIndex(p=>p.id==='front_rail')].pos[0]
- $('fOut').textContent=q.fold.toFixed(1)+'°';$('hOut').textContent=q.pitch.toFixed(1)+'°'
- $('fold').value=q.fold;$('hood').value=q.pitch
- $('wall').textContent='Wall X '+face.toFixed(2)+'″  ·  '+(q.fold<=24?'24° dwell':'Guided return')
- $('summary').textContent=(P.length-hidden.size).toLocaleString('en-US')+' visible  /  '+P.length.toLocaleString('en-US')+' parts   ·   '+M.mesh.length+' mesh definitions'
+ if(recolor)write($('summary'),(P.length-hidden.size).toLocaleString('en-US')+' visible  /  '+P.length.toLocaleString('en-US')+' parts   ·   '+M.mesh.length+' mesh definitions')
  if(tab!=='test'){
+  const face=poses[P.findIndex(p=>p.id==='front_rail')].pos[0]
+  $('fOut').textContent=q.fold.toFixed(1)+'°';$('hOut').textContent=q.pitch.toFixed(1)+'°'
+  $('fold').value=q.fold;$('hood').value=q.pitch
+  $('wall').textContent='Wall X '+face.toFixed(2)+'″  ·  '+(q.fold<=24?'24° dwell':'Guided return')
   $('title').textContent=active||((cycle?'Collector sweep':$('pose').selectedOptions[0].textContent))
   $('status').textContent='Collector '+q.fold.toFixed(1)+'°   ·   Hood '+q.pitch.toFixed(1)+'°'
  }
@@ -301,11 +303,15 @@ function shapeFuel(b,contacts){
  // Contact is deepest at the normal. Ease the material around the
  // roller, keeping the skin outside its local cylindrical profile.
  for(const [nx,ny,nz,limit,radius=0] of contacts){
+  const bend=Math.max(.001,(Fuel.radius-limit)*.58)
   for(let j=0;j<v.length;j+=3){
+   // Most vertices never enter a contact patch. Curvature can only
+   // reduce indentation, so reject them before the expensive profile.
+   const depth=v[j]*nx+v[j+1]*ny+v[j+2]*nz-limit
+   if(depth<=-.1)continue
    const span=v[j]*nz-v[j+2]*nx
-   const bend=Math.max(.001,(Fuel.radius-limit)*.58)
    const relief=radius?bend*Math.tanh((Math.sqrt(radius*radius+span*span)-radius)/bend):0
-   const d=v[j]*nx+v[j+1]*ny+v[j+2]*nz-limit-relief
+   const d=depth-relief
    if(d<=-.1)continue
    const push=d>=.1?d:(d+.1)**2/.4
    v[j]-=nx*push;v[j+1]-=ny*push;v[j+2]-=nz*push
@@ -338,6 +344,38 @@ function arena(){
  fieldObject(new T.CylinderGeometry(outer,outer,z-lipZ,56,1,true),0x07987c,x,0,(lipZ+z)/2,.45).rotation.x=pi/2
  for(let s of [-1,1])for(let t of [-1,1])fieldObject(new T.BoxGeometry(1.4,1.4,baseH),0x284b63,x+s*base/2,t*base/2,baseH/2)
 }
+// For a stream, count the settling window from the final presentation.
+const pickupCount=()=>sim.balls.length+sim.pending
+const multi=()=>sim.mode==='pickup'&&pickupCount()>1
+const compressionTest=()=>multi()||sim.mode==='burst'||sim.mode==='full'
+let stopAt=7,rpmEdited=false
+function setDeadline(t){
+ stopAt=t
+ if(clip?.fuel)clip.duration=t
+}
+function setPickupView(){
+ autoCamera=null;view('Isometric')
+ focus.x=7;span=Math.max(52,74*stage.clientHeight/stage.clientWidth)
+}
+const presets=document.querySelectorAll('[data-fuel]')
+function updateFeed(){
+ if(sim.mode==='pickup'){
+  write($('queueState'),sim.balls.length+' fed · '+sim.pending+' queued')
+  $('feedBlocked').hidden=!sim.pending||sim.time-sim.lastRow<=2
+ }
+ if(!$('compression').hidden){
+  write($('sequence'),'Arm '+Math.round(sim.fold)+'° · Wall '+sim.wall.toFixed(1)+'″ · '+sim.jogs+(sim.jogs===1?' pulse':' pulses'))
+  write($('feedState'),'Stranded '+sim.stats.stranded+' · Peak net contact '+Math.round(sim.stats.netPeak)+' N')
+ }
+}
+function feedControls(){
+ if(sim.mode==='pickup'){
+  const total=pickupCount(),increment=Math.min(96-total,+$('lanes').value)
+  $('add').disabled=increment<=0
+  $('add').textContent=increment>0?'Add fuel +'+increment:'96 fuel limit'
+  for(const b of presets)b.classList.toggle('on',+b.dataset.fuel===total)
+ }
+}
 function controls(){
  $('play').textContent=playing?'Pause':sim.time>=testLength()?'Replay':sim.time>0?'Resume':'Run test'
  $('cycle').textContent=cycle?'Pause cycle':'Cycle arm'
@@ -367,41 +405,73 @@ $('cycle').onclick=()=>{
  cycle=!cycle;controls()
 }
 $('roll').onclick=()=>{rolling=!rolling;controls()}
+const scoreCells=Array.from({length:6},()=>{
+ const tile=document.createElement('div'),key=document.createElement('small'),value=document.createElement('b')
+ tile.className='tile';tile.append(key,value);$('scores').append(tile)
+ return {key,value}
+})
+let lastEvent=null
 function refresh(){
  const s=sim.stats
  q.fold=sim.fold;q.pitch=sim.options.pitch;q.crown=sim.options.crown;q.angles=sim.angles
+ q.wall=sim.wall;q.net=sim.net?.heights
  showBalls(sim.balls.map(b=>b.done?null:b.p),true);update()
- const b=sim.balls.find(b=>!b.done)
+ const b=sim.balls.find(b=>!b.done&&!b.landed&&!b.escaped)
  if(follow&&b)focus.set(...b.p)
- $('title').textContent=$('mode').selectedOptions[0].textContent
+ write($('title'),$('mode').selectedOptions[0].textContent)
  $('status').textContent=sim.status+'  ·  '+sim.time.toFixed(2)+' s'
- $('pressure').textContent=s.instant>.03?'Local compression '+s.instant.toFixed(2)+'″  ·  '+(M.parts.find(p=>p.id===s.surface)?.label||s.surface):''
- $('pressure').hidden=s.instant<=.03||!s.instant
+ write($('pressure'),s.instant>.03?'Local compression '+s.instant.toFixed(2)+'″  ·  '+(partNames.get(s.surface)||s.surface):'')
+ $('pressure').hidden=!(s.instant>.03)
  $('clock').textContent=sim.time.toFixed(2)+' s   ·   '+Math.round(s.rpm)+' rpm'
  const info=[['burst','full'].includes(sim.mode)?['Unreleased',sim.balls.length-s.shots]:['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)],['Peak depth',s.peakDepth.toFixed(2)+'″'],['Peak force',Math.round(s.peakN)+' N']]
- $('scores').innerHTML=info.map(([k,v])=>'<div class="tile"><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ info.forEach(([k,v],i)=>{write(scoreCells[i].key,k);write(scoreCells[i].value,v)})
  $('squish').value=s.instant||0
- $('surface').textContent=(s.instant?s.surface+' · '+s.instant.toFixed(2)+'″':'No active contact')+(sim.mode==='full'?' · '+sim.jogs+' reversals':'')
- $('beams').textContent=['Entry','Split','Throat'].map((a,i)=>(sim.beams[i]?'● ':'○ ')+a).join('    ')
- $('history').innerHTML=sim.log.slice(-6).reverse().map(v=>'<div class="event"><b class="num">'+v.time.toFixed(3)+'</b>  #'+v.id+' · '+v.phase+'</div>').join('')
- $('read').textContent='Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked
+ write($('surface'),s.instant?s.surface+' · '+s.instant.toFixed(2)+'″':'No active contact')
+ write($('beams'),['Entry','Split','Throat'].map((a,i)=>(sim.beams[i]?'● ':'○ ')+a).join('    '))
+ if(lastEvent!==sim.log.at(-1)){
+  lastEvent=sim.log.at(-1)
+  $('history').innerHTML=sim.log.slice(-6).reverse().map(v=>'<div class="event"><b class="num">'+v.time.toFixed(3)+'</b>  #'+v.id+' · '+v.phase+'</div>').join('')
+ }
+ updateFeed()
+ const stranded=$('compression').hidden?'':'   ·   Stranded '+s.stranded
+ write($('read'),'Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked+stranded)
 }
 function reset(reframe=false){
  pause();q.spin=0;delete q.flywheel
- const k=$('mode').value
- $('compression').hidden=k!=='burst'&&k!=='full'
- $('jogRow').hidden=k!=='full';$('nipRow').hidden=k!=='pickup'
- $('forceOut').textContent=(+$('force').value).toFixed(2)+' lbf'
- const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,compress:$('compress').checked,hardness:+$('force').value,jog:$('jog').checked}
- sim.reset(k,o);clearTrail();arena()
+ const k=$('mode').value,pickup=k==='pickup',prevMulti=multi()
+ $('pickupSetup').hidden=$('nipRow').hidden=!pickup
+ $('compression').hidden=!pickup&&k!=='burst'&&k!=='full'
+ const count=Math.round(Math.max(1,Math.min(96,+$('fuelCount').value||1)))
+ $('fuelCount').value=count
+ if(!rpmEdited)$('rpm').value=(pickup&&count>1)||k==='burst'||k==='full'?107:100
+ const lanes=+$('lanes').value,approach=+$('approach').value
+ const limit=pickup?Math.floor((10-3.05*(lanes-1))*2)/2:14
+ $('lat').min=-limit;$('lat').max=limit
+ $('lat').closest('label').hidden=k==='burst'||k==='full'
+ const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,
+  compress:$('compress').checked,hopperFirst:$('hopperFirst').checked,hardness:+$('force').value,jog:$('jog').checked}
+ if(pickup)Object.assign(o,{count,lanes,approach})
+ $('hopperFirst').disabled=$('jog').disabled=!o.compress
+ $('compressOptions').classList.toggle('off',!o.compress)
+ $('orderState').textContent=!o.compress?'Off':o.hopperFirst?'Hopper → intake':'Intake → hopper'
+ $('forceOut').textContent=o.hardness.toFixed(2)+' lbf'
+ $('approachOut').textContent=approach+' in/s'
+ sim.reset(k,o);clearTrail();arena();feedControls()
+ setDeadline(compressionTest()?15:clip?.fuel?3:7)
+ if(prevMulti!==multi()&&pickup)reframe=true
  for(let [a,v] of Object.entries({lat:o.offset+'″',pitch:o.pitch+'°',rpm:Math.round(sim.targetRPM)+' rpm',range:o.range+'″'}))$(a+'Out').textContent=v
- if(reframe){view(k==='pickup'||k==='drop'?'Isometric':'Field');if(k==='pickup'){focus.x=7;span=Math.max(52,74*stage.clientHeight/stage.clientWidth)}}
+ if(reframe){if(pickup||k==='full')setPickupView();else view(k==='drop'?'Isometric':'Field')}
  if(clip?.fuel&&reframe)prepareCamera(k)
  refresh();controls()
 }
-$('mode').onchange=()=>{endClip();$('rpm').value=['burst','full'].includes($('mode').value)?107:100;$('pitch').value=$('mode').value==='pass'?10:0;reset(true)}
+$('mode').onchange=()=>{endClip();rpmEdited=false;$('pitch').value=$('mode').value==='pass'?10:0;reset(true)}
 $('reset').onclick=()=>reset()
-for(let k of ['range','pitch','rpm','lat','compress','field','jog','force'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
+for(let k of ['range','pitch','lat','compress','hopperFirst','field','jog','force','lanes','approach'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
+$('rpm').oninput=()=>{rpmEdited=true;reset()}
+$('fuelCount').onchange=()=>reset()
+for(const btn of presets)btn.onclick=()=>{
+ $('fuelCount').value=btn.dataset.fuel;reset()
+}
 $('play').onclick=()=>{if(sim.time>=testLength())reset(true);playing=!playing;controls()}
 $('next').onclick=()=>{pause();advance(1/60)}
 $('squeeze').onclick=()=>{
@@ -416,23 +486,40 @@ $('squeeze').onclick=()=>{
  reset();view('Kicker cutaway');yaw=-1.49;pitch=.07;span=13;advance(t*Fuel.dt);trail.visible=false;controls()
 }
 $('follow').onclick=()=>{follow=!follow;if(follow){span=54;yaw=-1.25;pitch=.32}else view('Field');refresh();controls()}
-$('add').onclick=()=>{if(sim.balls.length>=48)return notify('Reset to start a new group');sim.add([33,+$('lat').value,6],[-74,0,0]);refresh()}
+$('add').onclick=()=>{
+ const first=!multi(),lanes=+$('lanes').value
+ const added=sim.enqueue(Math.min(lanes,96-pickupCount()),lanes,+$('approach').value,+$('lat').value)
+ if(!added)return notify('Fuel queue is full')
+ $('fuelCount').value=pickupCount()
+ // Match a configured multi-ball run before kickoff. Mid-run additions
+ // keep the live motor setpoint and all existing contacts intact.
+ if(first&&!playing&&sim.time===0&&!rpmEdited){reset();return}
+ if(first)rpmEdited=true
+ feedControls()
+ if(first&&clip?.fuel&&!follow)setPickupView()
+ setDeadline(sim.time+15)
+ refresh();controls()
+}
 function advance(dt){
- const sub=Math.ceil(dt*120)
+ const sub=Math.ceil(dt*120),before=trails.length
  for(let i=0;i<sub;i++){
   sim.step(dt/sub)
   const b=sim.balls[0]
   if(b&&!b.done&&!b.held&&(trails.length===0||trails.at(-1).distanceTo(new V(...b.p))>.5))trails.push(new V(...b.p))
  }
- if(trails.length>1){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
+ if(trails.length>1&&before!==trails.length){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
  refresh()
  if(autoCamera)transitionCamera()
+ if(compressionTest()){
+  if(sim.pending)setDeadline(sim.time+15)
+  else if(sim.balls.every(b=>b.done||b.landed||b.escaped))setDeadline(sim.time)
+ }
  if(sim.time>=testLength())pause()
 }
 function tabs(t){
  endClip()
  pause();setMode('')
- if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
+ if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;delete q.wall;delete q.net;clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
  tab=t
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
@@ -446,15 +533,15 @@ function tabs(t){
 for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tabs(b.dataset.tab)
 for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right':'left').classList.remove('show');$(left?'left':'right').classList.toggle('show')}
 $('section').onclick=()=>{presetCut=null;tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
-$('trial').onclick=()=>{$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
+$('trial').onclick=()=>{rpmEdited=false;$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
 $('topics').innerHTML=[
  ['Motor geometry','Paired X60s run the pickup and primer directly. Each floor bank has its own drive. Verify shared motor phasing, mounting and cable access before applying power.'],
  ['Pickup and transfer','The 2″ pickup feeds two counter-rotating kickers. The lower one lifts fuel off the carpet. The upper one carries it over a separate bridge ahead of the bumper.'],
  ['Inside the tower','Two 65T belts drive the 35A primer row. The wheels lift fuel against the first tower roller before it touches the 4″ drum. Use Tower cutaway to inspect the contact.'],
  ['Sliding sides','A fixed 1/16″ rear panel and .030″ moving leaf overlap 0.58″ at full extension. Check loaded flex and the taped return before operating.'],
- ['Guided return','The overlapping clear sides follow the pressure wall after 24° of arm lift. Test with compression on, then off. The wall can free the last row or trap fuel against the mesh. Validate the follower and return force under load.'],
+ ['Compression order','Run the same load twice. Select Hopper first to start with the sliding wall. Clear it to start with the collector. The test assumes independent control of the wall. Verify actuation and follower clearance under load.'],
  ['Shot sensitivity','Thirteen green 35A wheels feed three rows of four into the drum. Contact work slows the flywheel. Compare the 1,590 rpm single shot with the higher burst setting at the same range.'],
- ['Capacity and clearance','Run 36-ball discharge for the loaded test. Reverse arm on jam reopens the hopper when the exit stays quiet. The elastic roof slopes down toward the sliding sides. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
+ ['Capacity and clearance','Ground pickup presents up to 96 balls in rows. The count includes the queue. Use 36-ball discharge to start with a loaded hopper. Compare stranded fuel with Pulse intake on stall enabled and disabled. Test net tension and travel under load.'],
  ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
 ].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 function setMode(v){
@@ -552,7 +639,7 @@ $('csv').onclick=()=>{
 // The embedded player and the standalone model share the simulator, pose
 // transforms, camera presets and STEP exporter. A URL only selects a run.
 const strokes={deploy:['Deployment',.665],return:['Fold and compress',108/105],load:['36-ball layout',2.4]}
-const testLength=()=>clip?.fuel?clip.duration:7
+const testLength=()=>clip?.fuel?clip.duration:stopAt
 const clipTime=()=>clip.fuel?sim.time:clip.time
 function progress(){
  const time=Math.min(clipTime(),clip.duration)
@@ -565,7 +652,7 @@ function endClip(){
 }
 function prepareCamera(k){
  autoCamera=null
- if(!['pickup','drop'].includes(k)||follow)return
+ if(!['pickup','drop'].includes(k)||multi()||follow)return
  // Begin close enough to inspect the handoff, then widen to include the
  // hub. Orbiting, zooming or choosing a different view cancels this move.
  const start={focus:focus.clone(),yaw,pitch,span}
@@ -611,8 +698,13 @@ function runClip(name){
  const fuel=Array.from($('mode').options).some(o=>o.value===name)
  if(!fuel&&!Object.hasOwn(strokes,name))return
  if(fuel){
+  const param=(name,def,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(Number(params.get(name))||def)))
+  $('fuelCount').value=param('count',name==='pickup'?1:24,1,96)
+  $('lanes').value=param('lanes',3,1,4)
+  $('approach').value=param('approach',74,40,105)
+  for(const key of ['hopperFirst','jog','compress'])if(params.has(key))$(key).checked=params.get(key)!=='0'
   $('mode').value=name
-  $('rpm').value=['burst','full'].includes(name)?107:100
+  rpmEdited=false
   $('pitch').value=name==='pass'?10:0
   follow=false;tabs('test')
  }else{
@@ -620,7 +712,7 @@ function runClip(name){
   $('pose').value=name==='deploy'?'start':name==='load'?'load':'open'
   $('pose').onchange();view('Isometric')
  }
- const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,name==='full'?8:name==='burst'?4:3]:strokes[name]
+ const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,compressionTest()?stopAt:3]:strokes[name]
  clip={name,title,duration,fuel,time:0,moving:!fuel}
  $('clipName').textContent=title;$('transport').hidden=false
  $('clipSpeed').value=$('rate').value

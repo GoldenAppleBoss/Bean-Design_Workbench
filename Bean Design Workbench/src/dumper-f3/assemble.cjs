@@ -206,25 +206,8 @@ for(let s of sides){
   cyl('fix.'+s+'.'+i,'Track flush fastener',H,[x,s*13.624,21.04],.158,.043,'y',al,{n:12})
  }
 }
-// One PowerTye 50152 net, approximated from the published external
-// dimensions. Eight cells per direction approximate its nominal 2 in pitch.
-// As the ram closes, alternate rows gather so no length falls below 15 in.
-const net={catalog:'net',source:'PowerTye 50152 · dimensional model',material:'Nylon-sheathed bungee',n:12}
-const cord=4.4/25.4,span=26.32,netZ=21.65
-for(let i=0;i<=8;i++){
- const f=i/8,x=1.86+f*22.88,zig=i%2?-1:1
- cyl('weft'+i,'50152 · cross cord',H,[x,0,netZ],cord,span+cord,'y',black,{...net,motion:'net',slide:f,zig})
- if(i<8)for(let j=0;j<=8;j++){
-  const slide=(i+.5)/8
-  cyl('warp'+i+'.'+j,'50152 · elastic return',H,[1.86+22.88*slide,(j-4)*span/8,netZ+cord],cord,22.88/8,'x',black,{...net,motion:'warp',slide,zig})
- }
- if([1,4,7].includes(i))for(const s of sides){
-  // 2 x 1.25 x 0.25 in ABS hook envelope, open upper throat. Retention
-  // tails between the eye and the slide are left to the physical fit test.
-  const profile=[[-.58,-.42],[-.32,-.15],[-.3,.18],[-.18,.25],[.21,.25],[.38,.10],[.38,-.23],[.18,-.23],[.18,.02],[.12,.10],[-.10,.10],[-.16,.02],[-.16,-.14],[.54,-.72],[.67,-1.15],[.62,-1.48],[.40,-1.75],[-.20,-1.75],[-.45,-1.47],[-.45,-1.2],[-.23,-1.2],[-.23,-1.42],[-.1,-1.53],[.27,-1.53],[.42,-1.36],[.42,-1.15],[.25,-.93]]
-  plate('cargoHook'+i+'.'+s,'50152 · adjustable hook',H,'z',netZ-cord/2-.125,.25,profile.map(([u,v])=>[x+u,s*(12.5+v)]),[],black,{...net,material:'ABS',motion:'net',slide:f})
- }
-}
+// Install the cargo pocket on the finished runner and pressure plate in
+// Library/rim.cjs. The mounting heights depend on the actual sheet thickness.
 // Rear truss. Bridge the gap between the pod clearance and the shooter bearing plates.
 for(let s of sides){
  const k=s<0?'rt.':'lt.',seat=(x,y,z)=>[x,y*s,z]

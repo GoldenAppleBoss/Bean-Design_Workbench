@@ -1,6 +1,6 @@
 // Project and motion indexes. All studies retain their own public URLs.
 const Hub=(()=>{
- const projectCover=id=>'assets/robots/covers/'+id+'.png?v=20261226'+(id==='biobean'?'52':'')
+ const projectCover=id=>'assets/robots/covers/'+id+'.png?v=20261226'+(id==='biobean'?'52':id==='reference'?'f3':'')
  const icon=k=>Workbench.glyph(k)
  const dumperViewer='play/Dumper-F3.html'
  const dumperStep=dumperViewer+'?export=step'
@@ -11,7 +11,7 @@ const Hub=(()=>{
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
   ['hopper','Lowline H','Hero Heist','Shared hopper with a retractable roof and short shooter lanes.','hopper',554],
-  ['reference','Dumper F3','REBUILT','Two powered kickers, overlapping clear hopper sides and an inboard primer feeding a four-wide drum.','dumper',2269],
+  ['reference','Dumper F3','REBUILT','Twin kickers, a rail-mounted elastic net and a four-wide drum. Compare intake-first and hopper-first compression with up to 96 fuel.','dumper',2336],
   ['relay','Relay','Hero Heist','Six-ball transfer with an elevated shooter.','relay',399],
   ['park','Lowline S','Hero Heist','Low chassis with captive lanes and no lift.','park',477],
   ['climb','Lowline C','Hero Heist','Telescoping lift and face clamp.','hang',434],
@@ -39,16 +39,16 @@ const Hub=(()=>{
   ['c2-climb','Lowline C2','Medium climb','hang','capture',SECURE.files['Climb.html'],'4.45 s','Watch the lift from alignment and try a missing grip signal.'],
   ['retention','Lowline C2','Ball retention','park','capture',null,'Interactive','Compare open and closed gates under braking.'],
   ...[
-   ['pickup','Ground intake','Follow the ground kicker, lift roller and primer. Try both cutaway cameras and vary the pickup offset.'],
+   ['pickup','Ground intake','Feed 1–96 balls in up to four lanes. Compare hopper-first and intake-first pressure, with or without pulse assist.'],
    ['burst','Four-wide burst','Watch three rows feed. Compare the final row with the wall held open and with the intake folding.'],
-   ['full','36-ball discharge','Inspect the settled hopper and test clearing a jam by briefly reversing the arm.'],
+   ['full','36-ball discharge','Watch the loaded net flex and compare both compression orders. Toggle pulse assist to see which balls stay trapped.'],
    ['pass','Pass','The hood turns 10°. Check the actual exit direction and first landing.'],
    ['close','Hub shot','Track one ball from the roller bed through the primer and live hood into the hub.'],
    ['drop','Hopper handoff','Drop a ball onto the roller bed and follow the handoff to the primer.'],
    ['deploy','Deployment','Lower the intake and extend the sliding wall through its 11.6 in stroke.'],
    ['return','Fold and compress','Watch the intake lift through a 24° dwell before the wall sweeps the hopper.'],
    ['load','36-ball layout','Inspect the packing study with the cover raised 6.55 in. Use 36-ball discharge to test the loaded feed.']
-  ].map(([mode,title,description])=>[mode==='deploy'?'dumper':'dumper-'+mode,'Dumper F3',title,'dumper','reference',{url:dumperViewer+'?run='+mode},'Interactive',description]),
+  ].map(([mode,title,description])=>[mode==='deploy'?'dumper':'dumper-'+mode,'Dumper F3',title,'dumper','reference',{url:dumperViewer+'?run='+mode+(mode==='pickup'?'&count=24&lanes=3':'')},'Interactive',description]),
   ['relay-shot','Relay','Pickup & shot','relay','relay',RELAY_DATA.files.shot,'Shot cycle','Watch the original raised conveyor feed both lanes.'],
   ['low-shot','Lowline','Pickup & shot','lowline','lowline',LOW.files.shot,'Shot cycle','Inspect the low deck and the original shooter.'],
   ['c-shot','Lowline C','Pickup & shot','lowline','climb',CLIMB.files.Shot,'9.65 s','Explore launch speed and feed recovery.'],
@@ -336,7 +336,7 @@ const Hub=(()=>{
    <section class="bio-notes"><div><h2>Test the pickup</h2><p>Use Kicker cutaway to see the lower roller lift fuel off the carpet. Switch to Tower cutaway to watch the primer feed the drum. In the centered test the ball reached the hopper in 0.31 s. Use Inspect pickup compression to stop at the greatest squeeze.</p></div>
     <div><h2>Compare the last four balls</h2><p>Run the 12-ball burst with the wall moving, then hold it open. At 1,590 rpm the fixed wall stranded four balls. Folding the intake fed all twelve. Scoring also depends on speed and contact losses.</p></div></section>
    <div class="cad-links"><a class="hub-action" href="${dumperViewer}" target="_blank" rel="noopener">Open full model ↗</a>${jump('reference-f','Archived Dumper F')}${jump('examples','Worked studies')}</div>
-   <p class="bio-caveat">The solver uses CAD triangles and estimated foam dynamics. Compare the standalone 36-ball discharge with the Playground inspector. The match uses a different arm controller and includes recoil. Dense pickups can stall the drive.</p></div>`
+   <p class="bio-caveat">The solver uses CAD triangles and estimated foam dynamics. Compare the standalone 36-ball discharge with the Playground inspector. The match adds trigger timing, field contact and recoil. Both tests use the same intake and hopper interlock.</p></div>`
  }
  function biobean(){
   const link=(href,label)=>`<a class="hub-action" href="${href}" download>${label}</a>`

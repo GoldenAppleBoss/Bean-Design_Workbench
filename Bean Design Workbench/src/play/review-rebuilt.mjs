@@ -60,7 +60,10 @@ export function rebuiltManual(b,deploy){
 }
 function reset(b,d=0){
  b.contactAngles=null
- if(b.m.id==='dumper')b.pods=Array.from({length:4},()=>({angle:0,roll:0}))
+ if(b.m.id==='dumper'){
+  b.hopper.net=null
+  b.pods=Array.from({length:4},()=>({angle:0,roll:0}))
+ }
  Object.assign(b,{hang:null,lift:0,skid:0,deploy:d,roller:0,belt:0,rotor:0,turretYaw:0,hoodAngle:b.remy?0:b.m.id==='op26'?16.5*rad:b.m.id==='windup26'?12*rad:b.teamFuel||b.darwin?10*rad:0,rpm:0,spin:0,load:0,cargo:[],feeding:null,intaking:false})
  if(b.hopper){
   b.hopper.candidates=[]
@@ -112,26 +115,32 @@ function contactCycle(b,id){
   step('Settle',1.6,'Check the retracted wall while the drum coasts down.')],
   sample(t,options={}){
    const run=trials[max(0,min(3,Math.round(Number(options.count)||3)-1))]
-   const [fold,wall,pitch,rpm,a,balls]=run.frames[min(run.frames.length-1,max(0,Math.round(t*60)))]
+   const [fold,wall,pitch,rpm,a,balls,net,crown=0]=run.frames[min(run.frames.length-1,max(0,Math.round(t*60)))]
    reset(b,1-fold/108)
-   Object.assign(b.hopper,{angle:fold*rad,front:wall*.0254})
+   Object.assign(b.hopper,{angle:fold*rad,front:wall*.0254,net:net?.map(z=>z*.001),crown:f3.rim+crown*.0254})
    Object.assign(b,{load:balls.filter(v=>v[1]).length,contactAngles:a,hoodAngle:pitch*rad,rpm,spin:rpm/f3.rpm,
     belt:-(a.bank1||0),rearBelt:-(a.bank2||0),primer:-(a.primer||0),roller:a.pickup||0,rotor:-(a.drum||0)})
    return balls.filter(([pos])=>Math.hypot(...pos)<2.35).map(([pos,held,patches])=>({type:'fuel',pos,held,patches}))
   }}
 }
 function fullHopper(b){
- const {frames,hold,first,last,remaining,departed,spilled,jogs}=b.hopperReplay
- return {id:'hopper',title:'Full hopper',steps:[
-  step('Hold full load',hold/60,'Inspect the 36 CAD positions and the raised net as the load settles.'),
-  step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
-  step('Unload',(last-first)/60,'Watch the feed and flywheel respond to each contact. A stalled feed commands a short jog of the intake.'),
-  step('Settle',(frames.length-1-last)/60,departed+' balls cleared the hood. '+remaining+' remained in the robot and '+spilled+' spilled. The intake ran '+jogs+' clearing jogs.')],
-  sample(t){
-   const [state,load,positions,contactAngles,patches]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
+ const run=options=>options?.hopperFirst===false&&b.hopperReplay.intakeFirst||b.hopperReplay
+ function stepsFor(options){
+  const {frames,hold,first,last,remaining,departed,spilled,jogs,hopperFirst}=run(options)
+  return [
+   step('Hold full load',hold/60,'Watch the net settle over '+f3.capacity+' balls. The perimeter stays attached as individual knots move.'),
+   step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
+   step('Unload',(last-first)/60,hopperFirst?'Watch the wall press while the collector stays down, then clear the folding arm.':'Watch the collector lift first. The wall follows the arm clearance profile.'),
+   step('Settle',(frames.length-1-last)/60,departed+' cleared the hood, '+remaining+' stayed in the robot and '+spilled+' spilled. Clearing pulses used: '+jogs+'.')
+  ]
+ }
+ return {id:'hopper',title:'Full hopper',steps:stepsFor(),stepsFor,
+  sample(t,options){
+   const {frames}=run(options)
+   const [state,load,positions,contactAngles,patches,net]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
    const [angle,front,crown,belt,rearBelt,primer,rotor,rpm,roller]=state
    reset(b,1-angle/f3.fold)
-   Object.assign(b.hopper,{angle,front,crown})
+   Object.assign(b.hopper,{angle,front,crown,net:net?.map(z=>z*.001)})
    Object.assign(b,{load,belt,rearBelt,primer,rotor,rpm,roller,contactAngles,spin:rpm/f3.rpm})
    return positions.map((pos,i)=>({type:'fuel',pos,held:i<load,patches:patches?.[i]}))
   }}

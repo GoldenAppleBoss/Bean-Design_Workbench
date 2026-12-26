@@ -43,7 +43,7 @@ for(const [key,name,title,img,target,file] of hub.clips){
  else assert.equal(fs.statSync('dist/'+file.url).size,file.size)
 }
 const scenes=hub.clips.filter(c=>c[4]==='reference')
-assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
+assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup&count=24&lanes=3','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
 hub.screens.biobean()
 assert(main.innerHTML.includes('inspect=biobean&amp;rev=5.2&amp;run=battery&amp;auto=1'))
 for(const rev of [2,3,4,5,5.1,5.2])assert(main.innerHTML.includes('rev='+rev+'"'))

@@ -8,6 +8,10 @@ require('./contact.js')
 const tree=new DF.Contacts(model)
 assert.equal(tree.items.length,model.parts.length)
 const checks=[{fold:0,pitch:0,crown:0},{fold:75,pitch:6,crown:3.9,spin:.045},{fold:108,pitch:10,crown:6.55,spin:.093}]
+// Exercise independent ram travel at each extreme of the intake. Asymmetric
+// point loads also catch stale bounds on individual cord spans.
+checks.push({fold:108,wall:24.94,net:Array.from({length:81},(_,i)=>3+2*Math.sin(i*.8))},
+ {fold:0,wall:13.34,net:Array.from({length:81},(_,i)=>i===40?5:0)})
 let valid=0,maxError=0
 for(const q of checks){
  tree.update(q,{},1/960)

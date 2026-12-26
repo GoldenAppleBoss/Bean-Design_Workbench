@@ -57,6 +57,11 @@ canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing
 #player{color:#f1f5fa}
 #panel{padding:12px 19px 9px;flex:none}
 #teams{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,56px)}
+#dumperOrder,#dumperOrder label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+#dumperOrder{gap:12px;margin:2px 0 6px}
+#dumperOrder label,#hopperFirst{cursor:pointer}
+#hopperFirst{padding:0;margin:0}
+#orderHint{color:var(--dim);font-size:11px}
 .caption{display:flex;justify-content:space-between;color:var(--dim);letter-spacing:.08em;font-size:11px;margin:0 3px 7px}
 .alliance{--team:var(--red)}.alliance:last-child{--team:var(--blue)}
 .caption strong,.station{color:var(--team)}

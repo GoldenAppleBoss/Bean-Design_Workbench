@@ -107,6 +107,47 @@ function intersect(e,node){
    if(Math.min(l,r,m-l-r)>m*1e-7)return j.map((x,i)=>+(x+t.p[i]).toFixed(3))
  }
 }
+// Independent orders in the fuel bench. In the hopper-first cycle the
+// ram sweeps with the arm deployed and reopens before the arm rotates.
+// A partially raised collector still requires the normal wall interlock.
+function ramSweep(){
+ const {placement}=require('./motion.js')
+ const arm=[],wall=[],anchors=[],nearby=[]
+ for(const [i,p] of m.parts.entries()){
+  if(p.motion==='arm'||p.fourbar||p.shoe)arm.push(i)
+  if(p.anchor||/^(?:net_anchor|front_rail|[lr]_anchor_tab)$/.test(p.id))anchors.push(i)
+  else if(p.group==='Hopper'&&p.slide)wall.push(i)
+  else if(p.edge||p.pos[2]+p.size[2]/2>19.5)nearby.push(i)
+ }
+ let poses=0
+ const clashes=new Map()
+ function check(fold,wallX){
+  const place=placement(m,{fold,wall:wallX})
+  const build=i=>part(place(m.parts[i]),i)
+  const intake=arm.map(build).filter(a=>a.b[5]>8)
+  const rails=anchors.map(build)
+  const carriage=wall.map(build)
+  const compare=(aa,bb)=>{
+   for(const a of aa)for(const b of bb){
+    if(a.i===b.i||gap(a.b,b.b)<.001)continue
+    const id=[a.id,b.id].sort().join(' / ')
+    if(clashes.has(id))continue
+    prep(a);prep(b)
+    const at=hit(a,b)||hit(b,a)
+    if(at)clashes.set(id,{fold,wall:wallX,at})
+   }
+  }
+  compare(intake,carriage)
+  compare(rails,rails.concat(carriage,intake,nearby.map(build)))
+  poses++
+ }
+ for(let fold=0;fold<=108;fold+=.5)check(fold,24.94)
+ for(let i=0;i<=116;i++)for(const fold of [0,108])check(fold,24.94-i/10)
+ console.log(poses,'independent ram poses,',arm.length,'collector parts,',anchors.length,'net support parts,',clashes.size,'unexpected face crossings')
+ for(const [id,c] of clashes)console.log(id,c)
+ if(clashes.size)process.exitCode=1
+}
+if(process.argv.includes('--ram'))return ramSweep()
 const rest=pose(m,{}).map(part)
 const classOf=p=>p.fourbar?'coupler':p.shoe?'shoe':p.motion==='chain'?'chain':p.spin==='fold'||p.spin==='foldMotor'||p.spin==='trim'?p.spin:p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
 const groups=m.parts.map(classOf),tracked=groups.flatMap((g,i)=>g?[i]:[])

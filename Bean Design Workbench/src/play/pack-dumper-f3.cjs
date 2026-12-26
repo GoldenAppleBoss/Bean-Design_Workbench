@@ -23,7 +23,7 @@ function packDumper(input=source){
  for(const [i,[v,t]] of mesh.entries()){
   if(v.length%3||!v.every(Number.isFinite)||t.length%3||!t.every(j=>Number.isInteger(j)&&j>=0&&j<v.length/3))throw Error('Invalid F3 mesh '+i)
  }
- const replay=JSON.parse(execFileSync(process.execPath,[resolve(__dirname,'dumper-replay.mjs'),input],{windowsHide:true,maxBuffer:8*1024*1024}))
+ const replay=JSON.parse(execFileSync(process.execPath,[resolve(__dirname,'dumper-replay.mjs'),input],{windowsHide:true,maxBuffer:16*1024*1024}))
  replay.cycles=require('./f3-cycles.cjs')(model)
  return gzipSync(JSON.stringify({name,parts,mesh,profile,replay}),{level:9})
 }

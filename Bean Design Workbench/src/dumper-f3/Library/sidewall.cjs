@@ -60,7 +60,11 @@ module.exports=function fitSides(M){
    }
    // Retain both guide slots. A wider, integral return provides a structural
    // bonding land below the slot, with a continuous upright on the leading edge.
-   const carrier=[[13.45,21.865],[25.03,21.865],[25.03,8.83],[24.76,8.83],[24.76,21.325],[9.00,21.325],[9.00,21.59],[13.45,21.59]]
+   // With the collector down the cover rises to Z 9.97 at X 14.
+   // Relieve only the inward aluminum return and its tape, leaving the
+   // outboard clear leaf at full depth to keep fuel off the intake belt.
+   const toe=10.20
+   const carrier=[[13.45,21.865],[25.03,21.865],[25.03,toe],[24.76,toe],[24.76,21.325],[9.00,21.325],[9.00,21.59],[13.45,21.59]]
    sheet(k+'_track_1_tip','Moving runner · pressure-wall return',s*13.91,.0625,carrier,[slot(13.873,24.427,21.715,.073)],'Mounts · WCP-1313',moving)
    const lip=byId.get('glide'+s+'_21.04_2_-1')
    sheet(lip.id,'Return lip · lower guide',s*13.91,.105,K.rect(19.10,21.301,11.24,.048),[],'WCP hardware · WCP-1313',moving)
@@ -68,7 +72,8 @@ module.exports=function fitSides(M){
    sheet(key+'leaf','Sliding fuel fence · clear .030 in',s*13.98125,.030,outer,[],'Wall · JIP-8010-0030',{...poly,...moving,color:"#dce6ec",alpha:.34})
    const tape=(id,x,z,w,h)=>sheet(key+id,'Acrylic foam attachment · 3M 5925',s*13.95375,.025,K.rect(x,z,w,h),[],'Wall · 3M-5925',{...moving,color:'#252728',material:'Acrylic foam'})
    tape('horizontal',16.97,21.455,15.68,.220)
-   tape('vertical',24.895,15.08,.210,12.40)
+   const low=toe+.05,high=21.28
+   tape('vertical',24.895,(low+high)/2,.210,high-low)
  }
  // A faced thrust washer retains the trim spindle clear of the sliding sheet.
  const bolt=byId.get('sync.pos.bolt')

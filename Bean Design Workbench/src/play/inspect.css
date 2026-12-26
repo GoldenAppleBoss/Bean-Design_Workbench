@@ -25,6 +25,11 @@ body:has(#review:not([hidden]))>section{grid-template-columns:clamp(224px,19vw,3
 .rv-actions button,.rv-drive button,.rv-close,.rv-options select{padding:4px 7px;font-size:12px}
 .rv-options{justify-content:space-between;margin-top:4px}
 .rv-options label{margin-bottom:0}
+.dumper .rv-options{font-size:12px}
+.dumper .rv-options label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.dumper .rv-options input[type=checkbox]{width:15px;height:15px;margin:0;cursor:pointer;accent-color:#105b9c}
+.dumper .rv-options span{color:#526477}
+.dumper .rv-options a{display:block;padding:6px 0;color:#105b9c}
 #review button[aria-pressed=true],#reviewDock button[aria-pressed=true],#review .rv-steps button[aria-current=step]{color:#0a539a;border-color:#98bde2;background:#e4f1ff}
 #review .rv-runs button[aria-pressed=true],#reviewDock [data-act=play]{background:#105b9c;color:white;border-color:#105b9c}
 .rv-drive{margin-bottom:6px}
