@@ -10,9 +10,9 @@ export const liner=Object.freeze({half:.1535,open:.202,knee:.530,tip:.615,end:.4
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
-export const bendLanes=Object.freeze([-118,-80,-42,-4,38,76,114])
-export const indexLanes=Object.freeze([-99,-61,-23,19,57,95])
-const lowerLanes=[-92,-46,0,46,92],meterLanes=[-115,-69,-23,23,69,115]
+export const bendLanes=Object.freeze([-118,-42,-4,38,114])
+export const indexLanes=Object.freeze([-99,-23,19,95])
+const lowerLanes=[-92,0,92],meterLanes=[-95,-23,23,95]
 // The upper belts are discrete, so a nominal sagittal overlap is not
 // sufficient. Project a broadside ellipsoid across the nearest strip.
 // At the 3° transfer limit its effective half-span remains over 126.8 mm.

@@ -171,6 +171,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===5.3?['BioBean-v5.3.step.json','Archived v5.3 with guarded Barn drives.']
   :id==='biobean'&&b.bioRevision===5.2?['BioBean-v5.2.step.json','Archived v5.2 with the flat bellypan and rear battery swap.']
   :id==='biobean'&&b.bioRevision===5.1?['BioBean-v5.1.step.json','Archived v5.1 with three independent clamps on each bent pan flange.']
   :id==='biobean'&&b.bioRevision===5?['BioBean-v5.step.json','Archived v5 with one independent deck clamp per rail.']

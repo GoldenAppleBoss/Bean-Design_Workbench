@@ -1,0 +1,32 @@
+4214 No. 10 washer 4212 No. 10 washer 0
+6162 Pitch race 5049 Common tower 0
+5007 Upper index belt 5005 Free return drum 0
+4077 Fold swage pin 4064 Slapdown truss 0
+5136 Upper index fitted stud 5085 Magazine web 0
+6148 Meter fitted stud 6104 Pitch cheek 0
+4130 Passive squaring rail 4128 Replaceable inlet shoe 0
+4131 Internal Seed liner 4088 10-32 SHCS 0
+4132 Liner 10-32 insert 4086 10-32 SHCS 0
+4132 Liner 10-32 insert 4131 Internal Seed liner 0
+4176 Hinge riser 2006 Front R • MK5nB gearbox, plates and mounts 0
+5132 Hopper through tie 4179 Hinge stay 0
+5132 Hopper through tie 5062 Rail saddle and nut bar 0
+5131 Hopper through tie 5029 Magazine web 0
+5062 Rail saddle and nut bar 4179 Hinge stay 0
+5062 Rail saddle and nut bar 5049 Common tower 0
+8021 LL4 window bracket 6239 Formed aluminum camera bridge 0
+7247 Barn shield carrier web 7020 Crawler cheek 0
+7247 Barn shield carrier web 7022 Barn shield tread return 0
+7247 Barn shield carrier web 7163 Barn carrier clamp 0
+7249 Barn shield perimeter 7021 Crawler cheek 0
+7249 Barn shield perimeter 7022 Barn shield tread return 0
+7284 Barn tread lock guide pin 7174 Barn shield relay cheek 0
+7291 Carrier strut 7024 Pod BHCS 0
+7113 Barn motor nut 7247 Barn shield carrier web 0
+7113 Barn motor nut 7112 Barn motor boss 0
+7113 Barn motor nut 7115 Barn motor mount screw 0
+7001 Barn traction loop 7290 Barn carrier 0
+7128 Barn relay • 24T HTD 7137 Barn shield rear seal 0
+7228 Barn shaft end SHCS 7248 Barn shield removable face 0
+7220 Tandem • 36T HTD 7161 Barn clamp boss 0
+7229 Tandem belt 7161 Barn clamp boss 0

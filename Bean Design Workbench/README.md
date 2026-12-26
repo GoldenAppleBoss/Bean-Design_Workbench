@@ -69,11 +69,13 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v5.3 · beforeCore
+## BioBean v5.4 · beforeCore
 
-Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.3/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, flat 1/16-inch 6061 aluminum bellypan, padded battery contacts, magazine ties, guarded Barn drives and mechanical climb locks. See the [parts list](dist/play/biobean5.3.csv) and [custom parts](src/bio/v5.3/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.3-step/`. From `src/play` run `npm run test:beforecore` after building.
+[Inspection estimate](src/bio/v5.4/weight.txt) is 114.36 lb with a 4.41 lb allowance. Weigh the completed build before competition. [Previous guarded assembly](src/bio/v5.3/README.md).
 
-Select **Simulation → Battery swap** or open `play/inspect.html?inspect=biobean&rev=5.3&run=battery` to review the rear exit path. The orange thumb wheel identifies the temporary launcher support pin. The pin appears only during service and is excluded from the robot parts list. Choose **Barn ascent** to review the guards through the full crawler stroke. The motion panel reports travel at the tread, common drive and relay belts. Scrub **Barn tread travel** under the joint controls to inspect the pulleys and ratchets independently. Animation timing is illustrative.
+Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.4/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, flat 1/16-inch 6061 aluminum bellypan, padded battery contacts, magazine ties, guarded Barn drives and mechanical climb locks. See the [parts list](dist/play/biobean5.3.csv) and [custom parts](src/bio/v5.4/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.3-step/`. From `src/play` run `npm run test:beforecore` after building.
+
+Select **Simulation → Battery swap** or open `play/inspect.html?inspect=biobean&rev=5.4&run=battery` to review the rear exit path. The orange thumb wheel identifies the temporary launcher support pin. The pin appears only during service and is excluded from the robot parts list. Choose **Barn ascent** to review the guards through the full crawler stroke. The motion panel reports travel at the tread, common drive and relay belts. Scrub **Barn tread travel** under the joint controls to inspect the pulleys and ratchets independently. Animation timing is illustrative.
 
 ## BioBean v5.2 archive · beforeCore
 

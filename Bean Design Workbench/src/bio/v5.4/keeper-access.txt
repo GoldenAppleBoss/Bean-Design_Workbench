@@ -1,0 +1,4 @@
+Keeper left hand center Z 161 mm before lift, 293 positions. Clear.
+Keeper left hand center Z 178 mm before lift, 293 positions. {('hand', '6044 Rear meter belt'): 11, ('hand', '6047 Rear meter belt'): 9}
+Keeper right hand center Z 161 mm before lift, 293 positions. Clear.
+Keeper right hand center Z 178 mm before lift, 293 positions. {('hand', '6038 Rear meter belt'): 9, ('hand', '6041 Rear meter belt'): 11}

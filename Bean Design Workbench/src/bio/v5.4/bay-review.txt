@@ -1,0 +1,8 @@
+Loaded pack incl. sling 5.863 kg. Support pair estimated mass 295.8 g.
+One angle gross I 2337.7 mm^4. Each takes 28.75 N at midspan. Deflection 1.20 mm. Bending 31.4 MPa.
+Model assumes equal load share, E=69 GPa. Excludes sheet stiffness, angle twist, holes, joint flexibility, other components and impact.
+Keeper left mass 63.3 g
+Keeper right mass 63.3 g
+Estimated spring rate 1.69 N/mm. Assuming 24 mm free length, 21 mm installed and 14 mm pulled: 5.08 N seated, 16.93 N pulled per keeper.
+Verify actual preload, travel and retention on a restrained prototype.
+Grip and forearm checked at 524 positions, 58 x 96 x 58 mm hand, Ø66 reach capsule. Excludes the held assembly.

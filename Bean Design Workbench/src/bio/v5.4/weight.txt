@@ -1,0 +1,10 @@
+Group                         kg        lb
+counted                  49.8711   109.947
+bumper                    5.4302    11.972
+battery                   5.8470    12.890
+all modeled              61.1484   134.809
+unmodeled allocation      2.0000     4.409
+inspection estimate      51.8711   114.356
+remaining to 115 lb       0.2920     0.644
+Includes sling, keepers, angles, rail sleeves and chassis hardware. Only the pack and removable bumpers with captive hardware are excluded.
+The allocation is a budget, not a scale measurement.
