@@ -328,9 +328,10 @@ export class Physics{
    b.turnTorque=b.measuredAlpha=b.effort=b.slipping=0;b.pushLimited=false
    if(b.hang){
     const [x,y,z]=climbOrigin(b),t=b.hang.roll,p=b.hang.pitch||0,r=.134
-    const s=sin(b.a/2),c=cos(b.a/2),u=sin(t/2),v=cos(t/2),w=sin(p/2),k=cos(p/2)
+    const heading=b.a+(b.hang.yaw||0)
+    const s=sin(heading/2),c=cos(heading/2),u=sin(t/2),v=cos(t/2),w=sin(p/2),k=cos(p/2)
     const side=-r*sin(t),ahead=r*sin(p)*cos(t)
-    b.body.setTranslation(vec(x+ahead*cos(b.a)-side*sin(b.a),y+ahead*sin(b.a)+side*cos(b.a),z+r*cos(p)*cos(t)),true)
+    b.body.setTranslation(vec(x+ahead*cos(heading)-side*sin(heading),y+ahead*sin(heading)+side*cos(heading),z+r*cos(p)*cos(t)),true)
     b.body.setRotation({x:c*k*u-s*w*v,y:s*k*u+c*w*v,z:s*k*v-c*w*u,w:c*k*v+s*w*u},true)
    }
    return

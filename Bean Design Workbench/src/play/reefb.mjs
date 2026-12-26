@@ -125,7 +125,10 @@ export function reefB(b,root,updates,kit,tools){
  arm.name=t.title+' link'
  truck.name=t.title+' carriage'
  updates.push(q=>{
-  const [x,,z]=grip(q),algae=q.type==='algae',u=clamp(q.bargeLift||0)
+  // An empty tool can still remember the last algae cycle. Park both
+  // the shoulder and wrist at the unloaded coral pose for the climb.
+  const stow=(dog||daisy)&&!q.load&&q.type==='algae'&&(q.hang||q.action==='Climb'||q.action?.startsWith('Align '))
+  const [x,,z]=grip(stow?{m:q.m,elevator:q.elevator,type:'coral'}:q),algae=q.type==='algae'&&!stow,u=clamp(q.bargeLift||0)
   // Load the wrist slightly during the upstroke and unwind to the requested
   // release angle. The piece stays at grip(q) throughout the rotation.
   const cock=algae?Math.sin(pi*u)*(daisy?.17:poof?.055:bread?.081:.129):0

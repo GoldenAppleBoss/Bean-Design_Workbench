@@ -19,13 +19,13 @@ const path=(points,u)=>{
 const profiles={
  manta:['Rear pivot','The collector drops from 100° to 5° behind the mast.','Tunnel and hard stop','The tunnel runs past the final grip point, then reverses to back-index the tube.','82° elevator','Tilt the wrist only after clearing the elevator brace.','Side arm','The side grapple catches the cage and rolls it under the chain.'],
  citrus25:['Four-bar collector','The two links swing together and carry the roller frame forward.','Centering wheels','The lower wheels direct the tube toward the shared scoring tool.','String lift','The moving frame travels half as far as the carriage on the Beta model.','Cage wheels','The competition wheel-and-latch assembly is reconstructed on the Beta chassis.'],
- baja25:['Floor roller','The added roller pivots forward on the simulated floor pickup.','Locating tongue','The simulated feed ends at the carrier on the cascading elevator.','Nested lift','The intermediate stage travels just over half the carriage stroke.','Cage linkage','The sprung barb enters between the posts before the strap pulls it in.'],
+ baja25:['Floor roller','The added roller pivots forward on the simulated floor pickup.','Locating tongue','The simulated feed ends at the carrier on the cascading elevator.','Nested lift','The intermediate stage travels just over half the carriage stroke.','Cage linkage','The sprung barb enters between the posts before the rope pulls it in.'],
  spectre:['Lower the boom','The low shoulder brings both horizontal rows of grippy wheels to the floor.','Retract the tool','The horizontal wheels take the tube while the vertical pair centers it. The head retracts with the piece.','Telescoping boom','Watch the shoulder angle and two sliding sections change together.','Sliding carriage','The carriage moves toward the shoulder as the boom lifts the chassis.'],
  aurelia:['Coaxial pickup','The coral and algae arms rotate about a common pivot with different offsets.','Coral channel','The long front roller feeds the coral channel beneath the nested mast.','Tilting mast','Four sections share the reach. The differential wrist pitches while the mast tips.','Cage capture','The algae collector deploys to brace the robot for the pull.'],
  firefly:['Lower the pickup','The front collector sweeps down while the scoring head clears the entry.','Side belt','The off-axis belt squares the tube behind the white rollers before the tool accepts it.','Counterbalanced lift','The two-sided tool presents the selected roller face.','Magnetic rollers','The modeled latch closes after the cage reaches the magnetic capture wheels.'],
  bread25:['Floating roller','The leading roller and star-wheel shaft guide the tube over the bumper toward the centering wedges.','Star indexer','The asymmetric wheel bank moves the coral to the spring-assisted carriage.','Cascade lift','The two moving stages extend above the fixed frame.','Spring deployment','The collector presents first. The loaded pull lasts 1.5 s in this sequence.'],
  undertow:['Rear four-bar','The pickup extends behind the scoring tool in about 0.15 s.','Eight-wheel indexer','Both pickup routes meet in the powered tunnel. V guides locate the tube in the wrist.','Belt elevator','The two-stage belt lift travels 52 inches in about 0.3 s at full stroke.','Roller claw','Two flex wheels guide a cage pipe into the latch before the winch pulls.'],
- daisy25:['Sprung pickup','The rollers rise over the incoming tube.','Direct transfer','Sprung rollers deliver the tube directly to the wrist.','Lantern shoulder','The continuous elevator, shoulder and wrist coordinate to reach the placement height.','Sprung harpoon','The harpoon extends, closes and then pulls against the horizontal spool.'],
+ daisy25:['Sprung pickup','The rollers rise over the incoming tube.','Direct transfer','Sprung rollers deliver the tube directly to the wrist.','Lantern shoulder','The continuous elevator, shoulder and wrist coordinate to reach the placement height.','Sprung harpoon','The sprung hooks catch between the posts. The shoulder balances the cage before the final vertical lift.'],
  vortex25:['Paired rollers','The later front collector pivots forward with its spring-supported roller.','Opposed star wheels','The two banks move coral toward the cup.','Rotating cup','The slip-ring spindle turns the opposite face toward algae.','Cage jack','The later jack trajectory is estimated from the reference views.'],
  kit25:['Adapted floor roller','This extra collector belongs to the Playground adaptation.','L1 tray','The opposed rollers carry the tube through the fixed-height tray.','Tray alignment','The original kit scores into the trough. This model has no high lift.'],
  coral:['Wide pickup','The simulated pickup carries a tube over the front bumper.','Roller funnel','The two banks center the coral for the end effector.','Coral carriage','The model extends to the selected branch height.','Shallow cage','The hooks open for the higher cage.'],
@@ -216,7 +216,8 @@ export function reefReview(b){
   return recipe('climb','Climb',[
    step(present,cage,'Align the '+p.face+' bumper. '+cageNote),step(catchTime,'Capture cage','Watch the hook or latch move into its loaded position.'),
    step(verify,'Check latch','The lift waits for capture before pulling.'),
-   step(seconds,'Lift chassis',p.rotation?'The cage turns about its eye while the climber pulls the frame under the chain.':'The chassis rises while both hooks stay on the cage.')
+   step(seconds,'Lift chassis',p.rotation?'The cage turns about its eye while the climber pulls the frame under the chain.':'The chassis rises while both hooks stay on the cage.'),
+   ...(p.settle?[step(p.settle,'Settle','The cage and chassis swing together beneath the chain.')]:[])
   ],(u,dt,opts,time)=>{
    reset('coral')
    const d=b.dock?.cy!=null?b.dock:cageDock({m:b.m,s:-1,i:0})
@@ -225,8 +226,13 @@ export function reefReview(b){
    b.hang=proxy.hang
    b.lift=proxy.lift
    if(manta){
-    b.deploy=30/95*ease(u(0))
-    setManta(b,.025,mix(10.5,-10,ease(u(0)))*rad)
+    // Match the separate collector and wrist stops and slew rates in
+    // handleManta. The grapple takes longer to swing into position.
+    b.deploy=min(30,305*time)/95
+    setManta(b,.025,max(-10,10.5-215*time)*rad)
+   }else if(daisy||id==='vortex25'||id==='baja25'||id==='citrus25'){
+    b.deploy=b.hang.arm
+    b.wristAngle=-.15
    }
    return []
   })

@@ -667,7 +667,7 @@ export class Match{
   b.stickRate=null
   b.requestX=b.requestY=b.requestYaw=0;b.cool-=dt;b.take-=dt;b.think-=dt;b.boost-=dt;b.cooldown-=dt
   if(this.key==='crystal')return cavernDrive(this,b,u)
-  if(b.lift>=1)return
+  if(b.lift>=1&&!b.hang?.settling)return
   if(b.engaged){advanceHang(this,b);return}
   if(u?.climb&&this.left<=this.g.end&&dist(b,b.dock)<.6&&!b.feeding&&!b.placing&&!b.pickup){this.climb(b);return}
   if(b.feeding&&!u&&this.ticks<=this.g.auto*60&&b.plan[b.stage]?.rolling){
@@ -826,7 +826,7 @@ export class Match{
    if(this.cycle)return stepCycle(this)
    this.climb(this.demo)
    this.physics.tick(false)
-   this.done=this.demo.lift===1||this.t>=9
+   this.done=(this.demo.lift===1&&!this.demo.hang?.settling)||this.t>=9
    return
   }
   if(this.done||this.auton.errors.length)return
@@ -838,7 +838,10 @@ export class Match{
   const gap=this.ticks>start&&this.ticks<=stop,enabled=!gap&&this.ticks<=this.buzzerTick
   for(let i=0;i<6;i++){
    let b=this.bots[(i+this.ticks)%6]
-   if(!enabled){b.requestX=b.requestY=b.requestYaw=0;b.intaking=false;b.action='Disabled';continue}
+   if(!enabled){
+    if(this.assessing&&this.key==='reef'&&b.hang?.settling)advanceHang(this,b)
+    b.requestX=b.requestY=b.requestYaw=0;b.intaking=false;b.action='Disabled';continue
+   }
    if(this.ticks<=start)b.autoTicks=(b.autoTicks||0)+1
    b.intaking=false
    if(b.panelReserve&&!b.load&&!b.feeding){

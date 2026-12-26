@@ -117,7 +117,7 @@ export function advanceHang(m,b){
  b.action=o.phase
  if(o.clamped&&o.lift>=1&&!b.end){
   b.end=({heist:[5,20,35,50],reef:[2,6,12],rebuilt:[0,10,20,30]})[m.key][b.dock.seat]
-  b.action=o.phase='Hanging'
+  if(!o.settling)b.action=o.phase='Hanging'
   if(!m.demo)m.award(b,b.end,'Climb')
  }
 }

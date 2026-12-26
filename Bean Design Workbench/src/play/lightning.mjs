@@ -52,7 +52,10 @@ export async function lightning(b,updates,bin,skin,colors){
   carriage.position.z=lift
   arm.position.z=24.0785+lift
   arm.rotation.y=angle
-  intake.rotation.y=-112*rad*(1-(q.deploy||0))
+  // The blue pickup stays pitched out over the bumper during the
+  // side pull (Ontario Technology Q97). Keep it clear of the carpet.
+  const intakeOut=q.deploy||0
+  intake.rotation.y=-112*rad*(1-(intakeOut+(.61-intakeOut)*(q.hang?.reach||0)))
   climber.rotation.x=q.hang?.climber??2*rad
  })
  return root

@@ -14,12 +14,12 @@ const ids=Object.keys(library).filter(id=>library[id].game==='reef')
 assert.deepEqual(ids.toSorted(),Object.keys(mounts).toSorted())
 const field=await cad('reef')
 const close=(a,b,why,tol=.00001)=>assert(Math.abs(a-b)<tol,why+' '+a+' / '+b)
-function inspect(root,b){
+function inspect(root,b,full){
  const pivot=cagePose(b),id=b.m.id
  root.tick(b)
  const [x,y,z]=climbOrigin(b)
  root.position.set(x,y,z+carpet)
- root.rotation.set(b.hang.roll,b.hang.pitch,b.a,'ZYX')
+ root.rotation.set(b.hang.roll,b.hang.pitch,b.a+(b.hang.yaw||0),'ZYX')
  root.updateMatrixWorld(true)
  // Compare the modeled grip to the moving pipe, including chassis tilt.
  const frame=field.getObjectByName('Cage '+(b.i+1))
@@ -28,14 +28,20 @@ function inspect(root,b){
  close(grip.distanceTo(bar),0,id+' grip')
  const col=b.body.rotation()
  close(Math.abs(root.quaternion.dot(new T.Quaternion(col.x,col.y,col.z,col.w))),1,id+' collider rotation')
+ const center=new V(0,0,.134).applyQuaternion(root.quaternion).add(new V(x,y,z))
+ close(center.distanceTo(b.body.translation()),0,id+' collider position')
  // Test the visible triangles against the chain, not just a bumper box.
  const chain=new T.Box3(new V(-.019,pivot.y-.019,pivot.z),new V(.019,pivot.y+.019,1.5))
- const tri=new T.Triangle(),nearest=new V()
+ const tri=new T.Triangle(),nearest=new V(),bounds=new T.Box3()
  let gap=Infinity,bottom=Infinity
  root.traverseVisible(node=>{
   if(!node.isMesh)return
   const p=node.geometry.attributes.position,idx=node.geometry.index?.array
   assert(node.matrixWorld.elements.every(Number.isFinite),id)
+  if(!full){
+   if(!node.geometry.boundingBox)node.geometry.computeBoundingBox()
+   if(!bounds.copy(node.geometry.boundingBox).applyMatrix4(node.matrixWorld).intersectsBox(chain))return
+  }
   for(let i=0;i<(idx?.length??p.count);i+=3){
    const {a,b,c}=tri
    a.fromBufferAttribute(p,idx?.[i]??i).applyMatrix4(node.matrixWorld)
@@ -43,12 +49,13 @@ function inspect(root,b){
    c.fromBufferAttribute(p,idx?.[i+2]??i+2).applyMatrix4(node.matrixWorld)
    bottom=Math.min(bottom,a.z,b.z,c.z)
    if(Math.max(a.z,b.z,c.z)>=pivot.z)assert(!chain.intersectsTriangle(tri),id+' intersects chain')
-   if(Math.max(a.z,b.z,c.z)>bar.z-.1&&Math.min(a.z,b.z,c.z)<bar.z+.1){
+   if(full&&Math.max(a.z,b.z,c.z)>bar.z-.1&&Math.min(a.z,b.z,c.z)<bar.z+.1){
     const d=bar.distanceTo(tri.closestPointToPoint(bar,nearest))
     if(Number.isFinite(d))gap=Math.min(gap,d)
    }
   }
  })
+ if(!full)return
  // Two-prong grippers center between pipes. A single pipe has a 16.7 mm radius.
  assert(gap<(b.dock.post?.020:.094),id+' no visible gripper at contact '+gap)
  if(b.lift===1)assert(bottom>.02,id+' grounded '+bottom)
@@ -61,17 +68,45 @@ for(const id of ids){
  m.previewClimb(0)
  if(!b.m.climb){assert.equal(id,'kit25');assert(!m.demo);m.dispose();continue}
  assert(!dockControl(b),id+' must first align')
- let n=0
+ let n=0,twist=0,maximum=0,balancedAt
+ const p=mounts[id]
  while(!m.done&&m.ticks<550){
   m.step()
-  if(!b.hang?.clamped){assert(!b.lift&&!b.hang?.up&&!b.hang?.tilt);continue}
+  if(!b.hang?.clamped){
+   assert(!b.lift&&!b.hang?.up&&!b.hang?.tilt)
+   if(b.hang)maximum=Math.max(maximum,Math.hypot(b.hang.forward,b.hang.side))
+   continue
+  }
   if(b.lift>0)assert(n>=1,id+' latched before hoist')
-  if(b.lift>=[0,.5,.8,1][n]){
+  const floor=b.hy*Math.abs(Math.sin(b.hang.roll))+b.hx*Math.abs(Math.sin(b.hang.pitch))
+  assert(b.hang.up>=floor-1e-5,id+' tips into carpet during pull')
+  if(id==='daisy25'&&b.lift>=.85&&b.lift<=.96){
+   close(b.hang.tilt,p.rotation,id+' cage balanced before vertical lift')
+   balancedAt??=b.hang.up
+  }
+  if(p.settle&&n===0){
+   close(Math.hypot(b.hang.forward,b.hang.side),p.travel,id+' final approach')
+   if(id==='manta')assert(maximum>p.travel+.024,'Manta backs onto the hook')
+  }
+  if(b.hang.settling){
+   assert.equal(b.end,b.m.climb*6,id+' already suspended')
+   twist=Math.max(twist,Math.abs(b.hang.yaw-p.yaw))
+  }
+  const full=b.lift>=[0,.5,.8,1][n]||n===4&&p.settle&&!b.hang.settling
+  if(full||m.ticks%4===0){
    field.tick(m);field.updateMatrixWorld(true)
-   inspect(root,b);n++
+   inspect(root,b,full)
+   if(full)n++
   }
  }
- assert.equal(n,4,id)
+ assert.equal(n,p.settle?5:4,id)
+ if(p.settle){
+  assert(twist>Math.abs(p.twist)*.95,id+' initial swing')
+  close(b.hang.yaw,p.yaw,id+' settled heading')
+  close(b.hang.tilt,p.rotation,id+' final cage')
+  if(id==='op25')assert(b.hang.tilt>Math.PI/2,'Lightning rolls past horizontal')
+  if(id==='daisy25')assert(b.hang.up>balancedAt+.025,'Miss Daisy completes vertical lift')
+ }
  assert.equal(b.end,b.m.climb*6,id)
  assert.equal(m.total(0),0,id+' preview')
  m.dispose()

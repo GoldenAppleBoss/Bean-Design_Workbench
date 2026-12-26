@@ -42,7 +42,7 @@ export function manualPose(b,p,spin={}){
 }
 export function applyPose(root,b){
  root.position.set(b.hang?.forward||0,b.hang?.side||0,b.hang?.up||0)
- root.rotation.set(b.hang?.roll||0,b.hang?.pitch||0,0,'ZYX')
+ root.rotation.set(b.hang?.roll||0,b.hang?.pitch||0,b.hang?.yaw||0,'ZYX')
  if(b.m.game==='beforecore'&&root.userData.ramp)root.userData.ramp.visible=!!b.hang?.barn
  root.tick(b)
  root.updateMatrixWorld(true)

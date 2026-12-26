@@ -18,6 +18,10 @@ for(const id of ['op25','op26']){
   assert(Math.abs(wheelCenters[0].distanceTo(wheelCenters[1])-.184)<1e-6)
   assert(Math.abs(hand.getWorldPosition(new Vector3()).x-(.195+.362*Math.cos(b.wristAngle)))<1e-6)
   const rear=root.getObjectByName('Lightning pickup')
+  if(f===0){
+   const guides=new Box3().setFromObject(root.getObjectByName('Climber arm'),true)
+   assert(guides.max.y>b.hy&&guides.min.x>-b.hx&&guides.max.x<b.hx,'side-mounted cage guides')
+  }
   const mouth=new Box3().setFromObject(rear,true)
   if(f===0)assert(mouth.min.x<-.62&&mouth.min.z<.015&&mouth.min.z>=0)
   if(f===1)assert(mouth.min.x>-b.hx&&mouth.max.z<.59,JSON.stringify(mouth))
