@@ -81,6 +81,10 @@ The front guides raise stowed height to 28.78 in. The 1,183-solid STEP and viewe
 
 The source archives in src/bio/archive retain revisions B through F. The robot page publishes Rev G.
 
+### Playground referee
+
+All five games use automatic calls. Select **Referee** or the score to review them. See the [referee audit](src/play/referee.md) for 2026 scoring windows, pin resets, blockades and simulation limits. The [other games](src/play/season-rules.md) have their own penalties and protected areas. The [2025 climb audit](src/play/reef-cage.md) lists every robot, its cage approach and the sources for its mechanism.
+
 ### Playground contact tests
 
 In src/play, run `node edge-checks.mjs` for beforeCore wall, corner, late deployment and clustered Seed pickups. Run `node bump-checks.mjs` for REBUILT ramp traversal and flight. The four wheel contacts use an estimated spring and damper model with a 15° slope and 165.4 mm crown. Rapier handles horizontal collision and yaw. The separate vertical, pitch and roll integrator updates the CAD, intake and release point. Bumper clearance, mass distribution and tire stiffness are estimates. Full chassis rollover and structural damage are outside this model.

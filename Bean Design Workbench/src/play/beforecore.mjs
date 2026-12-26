@@ -4,7 +4,7 @@ import {instance} from './registry.mjs'
 // Bounded, measured-coordinate animation tracks cover shots and rear-first Barn ascent.
 import {shareLanes,driverLane} from './traffic.mjs'
 import {Physics} from './physics.mjs'
-import {officials,penalty} from './referee.mjs'
+import {officials} from './referee.mjs'
 import {barnTrack,launchTrack} from './bio-motion.mjs'
 import {mouth,opening,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState} from './bio-pick.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
@@ -650,15 +650,6 @@ export class BeforeCore{
    }
    if(!disabled&&!b.engaged&&!b.tilting&&!b.acquiring){
     for(let j=0;j<b.load;j++)b.seedCenters[j]=advanceSeed(b,j,dt)
-   }
-   const intrudes=b.x*b.s<-(toe(b.s)-.45)&&abs(b.y)<2.01
-   if(!disabled&&intrudes&&!b.intrudes)penalty(this,b,this.t<15?'G404':'G416','Opposing Barn',true)
-   b.intrudes=intrudes
-  }
-  if(!disabled&&this.left<20)for(const {a,b} of impacts.values()){
-   if(a.team===b.team)continue
-   for(const [off,v] of [[a,b],[b,a]])if(onBarn(v)&&!off.climbFoul){
-    penalty(this,off,'G424','Barn interference',true,v);off.climbFoul=true
    }
   }
  }

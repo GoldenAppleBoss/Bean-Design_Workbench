@@ -3,6 +3,7 @@
 import {grip,carried,reefHeight} from './teams.mjs'
 import {rad,handleManta,mantaPiece,stageZ} from './advantage.mjs'
 import {advanceHang} from './climbing.mjs'
+import {mounts,cageDock} from './reef-cage.mjs'
 import {interviews} from './interviews.mjs'
 import {pipeR,ballR} from './reef-play.mjs'
 
@@ -16,14 +17,14 @@ const path=(points,u)=>{
  return blend(points[i],points[i+1],f-i)
 }
 const profiles={
- manta:['Rear pivot','The collector drops from 100° to 5° behind the mast.','Tunnel and hard stop','The tunnel runs past the final grip point, then reverses to back-index the tube.','82° elevator','Tilt the wrist only after clearing the elevator brace.','Side arm','The captured side rail becomes the pivot as the chassis rolls onto the cage.'],
- citrus25:['Four-bar collector','The two links swing together and carry the roller frame forward.','Centering wheels','The lower wheels direct the tube toward the shared scoring tool.','String lift','The moving frame travels half as far as the carriage on the Beta model.','Cage hook','The Beta hook pivots out. Later competition capture wheels are outside this model.'],
- baja25:['Floor roller','The added roller pivots forward on the simulated floor pickup.','Locating tongue','The simulated feed ends at the carrier on the cascading elevator.','Nested lift','The intermediate stage travels just over half the carriage stroke.','Cage linkage','The cage arm and latch are estimates added to the team mesh.'],
+ manta:['Rear pivot','The collector drops from 100° to 5° behind the mast.','Tunnel and hard stop','The tunnel runs past the final grip point, then reverses to back-index the tube.','82° elevator','Tilt the wrist only after clearing the elevator brace.','Side arm','The side grapple catches the cage and rolls it under the chain.'],
+ citrus25:['Four-bar collector','The two links swing together and carry the roller frame forward.','Centering wheels','The lower wheels direct the tube toward the shared scoring tool.','String lift','The moving frame travels half as far as the carriage on the Beta model.','Cage wheels','The competition wheel-and-latch assembly is reconstructed on the Beta chassis.'],
+ baja25:['Floor roller','The added roller pivots forward on the simulated floor pickup.','Locating tongue','The simulated feed ends at the carrier on the cascading elevator.','Nested lift','The intermediate stage travels just over half the carriage stroke.','Cage linkage','The sprung barb enters between the posts before the strap pulls it in.'],
  spectre:['Lower the boom','The low shoulder brings both horizontal rows of grippy wheels to the floor.','Retract the tool','The horizontal wheels take the tube while the vertical pair centers it. The head retracts with the piece.','Telescoping boom','Watch the shoulder angle and two sliding sections change together.','Sliding carriage','The carriage moves toward the shoulder as the boom lifts the chassis.'],
  aurelia:['Coaxial pickup','The coral and algae arms rotate about a common pivot with different offsets.','Coral channel','The long front roller feeds the coral channel beneath the nested mast.','Tilting mast','Four sections share the reach. The differential wrist pitches while the mast tips.','Cage capture','The algae collector deploys to brace the robot for the pull.'],
  firefly:['Lower the pickup','The front collector sweeps down while the scoring head clears the entry.','Side belt','The off-axis belt squares the tube behind the white rollers before the tool accepts it.','Counterbalanced lift','The two-sided tool presents the selected roller face.','Magnetic rollers','The modeled latch closes after the cage reaches the magnetic capture wheels.'],
  bread25:['Floating roller','The leading roller and star-wheel shaft guide the tube over the bumper toward the centering wedges.','Star indexer','The asymmetric wheel bank moves the coral to the spring-assisted carriage.','Cascade lift','The two moving stages extend above the fixed frame.','Spring deployment','The collector presents first. The loaded pull lasts 1.5 s in this sequence.'],
- undertow:['Rear four-bar','The pickup extends behind the scoring tool in about 0.15 s.','Eight-wheel indexer','Both pickup routes meet in the powered tunnel. V guides locate the tube in the wrist.','Belt elevator','The two-stage belt lift travels 52 inches in about 0.3 s at full stroke.','Hook capture','The wrist clears the cage before the hooks take load.'],
+ undertow:['Rear four-bar','The pickup extends behind the scoring tool in about 0.15 s.','Eight-wheel indexer','Both pickup routes meet in the powered tunnel. V guides locate the tube in the wrist.','Belt elevator','The two-stage belt lift travels 52 inches in about 0.3 s at full stroke.','Roller claw','Two flex wheels guide a cage pipe into the latch before the winch pulls.'],
  daisy25:['Sprung pickup','The rollers rise over the incoming tube.','Direct transfer','Sprung rollers deliver the tube directly to the wrist.','Lantern shoulder','The continuous elevator, shoulder and wrist coordinate to reach the placement height.','Sprung harpoon','The harpoon extends, closes and then pulls against the horizontal spool.'],
  vortex25:['Paired rollers','The later front collector pivots forward with its spring-supported roller.','Opposed star wheels','The two banks move coral toward the cup.','Rotating cup','The slip-ring spindle turns the opposite face toward algae.','Cage jack','The later jack trajectory is estimated from the reference views.'],
  kit25:['Adapted floor roller','This extra collector belongs to the Playground adaptation.','L1 tray','The opposed rollers carry the tube through the fixed-height tray.','Tray alignment','The original kit scores into the trough. This model has no high lift.'],
@@ -211,14 +212,14 @@ export function reefReview(b){
   })
  }
  function climb(){
-  const seconds=manta?2.16:id==='bread25'?1.5:daisy?2.8:1.73
+  const p=mounts[id],[present,catchTime,verify,seconds]=p.times
   return recipe('climb','Climb',[
-   step(manta?1.13:1.32,cage,cageNote),step(manta?.23:.48,'Capture cage','Watch the hook or latch move into its loaded position.'),
-   step(manta?.23:.2,'Check latch','The lift waits for capture before pulling.'),
-   step(seconds,'Lift chassis',manta?'The body rolls around the side contact as the arm retracts.':'The chassis rises while the hook stays at the cage rail.')
+   step(present,cage,'Align the '+p.face+' bumper. '+cageNote),step(catchTime,'Capture cage','Watch the hook or latch move into its loaded position.'),
+   step(verify,'Check latch','The lift waits for capture before pulling.'),
+   step(seconds,'Lift chassis',p.rotation?'The cage turns about its eye while the climber pulls the frame under the chain.':'The chassis rises while both hooks stay on the cage.')
   ],(u,dt,opts,time)=>{
    reset('coral')
-   const d=b.dock??{x:0,y:0,a:0,z:.6755,seat:b.m.climb}
+   const d=b.dock?.cy!=null?b.dock:cageDock({m:b.m,s:-1,i:0})
    const proxy={m:b.m,manta,dock:d,x:d.x,y:d.y,a:d.a,vx:0,vy:0,omega:0,engaged:time-1/60}
    advanceHang({key:'reef',demo:true},proxy)
    b.hang=proxy.hang

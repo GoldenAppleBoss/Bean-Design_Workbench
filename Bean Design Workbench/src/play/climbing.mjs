@@ -1,6 +1,7 @@
 // Endgame kinematics shared by chassis physics, mechanism rendering and scoring.
 // The lift is constrained by a closed grip at the assigned field contact.
 import {rad,mechanism} from './advantage.mjs'
+import {cageDock,cageMotion} from './reef-cage.mjs'
 const {sin,cos,hypot,abs,atan2,PI}=Math,inch=.0254
 export const studyLift=b=>['summit','climb','secure','h2'].includes(mechanism(b))
 const wrap=a=>atan2(sin(a),cos(a))
@@ -11,7 +12,6 @@ function ramp(t,d,T,a){
 export function docks(m){
  for(let team of [0,1]){
   let slots=m.bots.filter(b=>b.team===team)
-  if(m.key==='reef')slots.sort((a,b)=>b.m.climb-a.m.climb)
   if(m.key==='rebuilt')slots.sort((a,b)=>b.m.climb-a.m.climb)
   // The twin rear hooks require the centre of a rung. Reserve the far
   // face for Remy so the other robots can share the two front approaches.
@@ -24,13 +24,8 @@ export function docks(m){
     a=turn?PI/2:s===1?PI:0
     x=s*4.14-offset*cos(a);y=lane*1.58-offset*sin(a);z=1.726
    }else if(m.key==='reef'){
-    // Measured deep, deep and shallow heights of GE-25201 in the welded CAD.
-    const cy=-s*[1.0525,3.2335,2.143][index]
-    a=b.manta?s*PI/2:s>0?PI:0
-    if(mechanism(b)==='spectre')a+=PI
-    x=s*(b.manta?.561:.565);y=cy+(b.manta?.0508*s:0)
-    z=index===2?.778:.6755
-    if(level)seat=index===2?1:level
+    b.dock=cageDock(b)
+    continue
    }else{
     // Opposite faces of the same rung. Two front grips clear each other.
     const far=index===2&&level
@@ -51,7 +46,7 @@ export function dockControl(b){
  const d=b.dock,dx=d.x-b.x,dy=d.y-b.y
  if(!b.m.climb)return hypot(dx,dy)<.35
  if(hypot(dx,dy)>.019||abs(wrap(d.a-b.a))>.033||hypot(b.vx,b.vy)>.10||abs(b.omega)>.14)return false
- return !b.feeding&&!b.placing&&!b.pickup&&!b.ma?.transfer
+ return !b.feeding&&!b.placing&&!b.pickup&&!b.ma?.transfer&&!(d.cy!=null&&b.acquire)
 }
 function tower(t,b,o){
  if(b.chop){
@@ -76,27 +71,6 @@ function tower(t,b,o){
   o.phase=t<1.45?'Extend rails':t<2.25?'Close jaws':t<2.5?'Verify grip':'Hoist'
   o.lift=ramp(t-2.5,1,low?1.14:1.95,.34);o.up=o.lift*(low?12:36)*inch
   o.duration=low?3.64:4.45
- }
-}
-function cage(t,b,o){
- if(b.manta){
-  // Side climber rotates around the captured cage rail. Resolve chassis
-  // translation from the fixed contact throughout the pull.
-  o.reach=ramp(t,1,1.13,.22);o.clamped=t>=1.36
-  o.lift=ramp(t-1.59,1,2.16,.31);o.duration=3.75
-  o.cageAngle=(35-112*o.reach+112*o.lift**2)*rad
-  const a=o.roll=-82*rad*o.lift,k=a+112*rad*o.lift**2
-  o.side=.561-(.343*cos(a)-.32*sin(a)+.218*cos(k)-.068*sin(k))
-  o.up=.388-(.32*cos(a)+.343*sin(a)+.068*cos(k)+.218*sin(k))
-  o.phase=t<1.13?'Swing cage arm':t<1.36?'Capture cage':t<1.59?'Verify grip':'Roll onto cage'
- }else{
-  o.reach=ramp(t,1,1.32,.23)
-  o.close=ramp(t-1.32,1,.48,.11);o.clamped=t>=1.8
-  const travel=mechanism(b)==='bread25'?1.5:mechanism(b)==='daisy25'?2.8:1.73
-  o.lift=ramp(t-2,1,travel,.3);o.up=o.lift*(b.dock.seat===1?.192:.338)
-  o.phase=t<1.32?'Present hooks':t<1.8?'Capture cage':t<2?'Verify grip':'Winch'
-  if(mechanism(b)==='spectre')o.forward=-.39*o.lift
-  o.duration=2+travel
  }
 }
 function rungs(t,b,o){
@@ -132,7 +106,12 @@ export function advanceHang(m,b){
  b.goal=null;b.intaking=false
  const t=b.engaged+=1/60
  if(m.key==='heist')tower(t,b,o)
- else if(m.key==='reef')cage(t,b,o)
+ else if(m.key==='reef'){
+  // Settle the last few millimetres under the guides before loading.
+  const d=b.dock,k=Math.min(1,1/Math.max(1,13-t*60))
+  b.x+=(d.x-b.x)*k;b.y+=(d.y-b.y)*k;b.a+=wrap(d.a-b.a)*k
+  cageMotion(t,b,o)
+ }
  else rungs(t,b,o)
  b.hang=o;b.lift=o.clamped?o.lift:0
  b.action=o.phase
@@ -151,4 +130,11 @@ export function lineUp(b,dt){
  const d=b.dock,dx=d.x-b.x,dy=d.y-b.y
  b.action='Align to climb'
  b.requestX=dx*3.6;b.requestY=dy*3.6;b.requestYaw=wrap(d.a-b.a)
+ if(d.cy!=null&&b.m.climb){
+  // Square the correct face first, then ease straight in. This keeps
+  // the cage out of the swept bumper corner during the yaw correction.
+  const gap=Math.min(.24,Math.max(0,abs(dy)-.055,abs(b.requestYaw)*.24-.03))
+  b.requestX=(dx+b.s*gap)*3.6
+  b.action='Align '+d.face+' · '+d.device
+ }
 }

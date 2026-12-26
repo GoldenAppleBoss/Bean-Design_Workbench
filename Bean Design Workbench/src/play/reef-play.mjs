@@ -1,6 +1,7 @@
 // REEFSCAPE. Manual `5.7, 5.6 and 6.5.1. Metres, seconds, world Z up.
 // Chute exit velocity, spin, capture windows, rebound and wrist offsets
 // are simulation estimates. The receiving robot is never the projectile target.
+import {judgeReefDislodgement} from './referee.mjs'
 const {abs,sin,cos,hypot,PI}=Math
 export const pipeR=.05715,pipeHalf=.1508125,ballR=.206375
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
@@ -87,8 +88,9 @@ export function judgeTroughs(physics){
    const col=p.body.collider(j)
    physics.world.contactPairsWith(col,other=>{
     const fixed=physics.troughs.get(other.handle),body=other.parent()
-    const bot=physics.vehicles.get(other.handle),tube=body&&physics.ballBodies.get(body.handle)
-    if(fixed!==p.team&&bot?.team!==p.team&&!tube?.pending)return
+    const tube=body&&physics.ballBodies.get(body.handle)
+    const bot=physics.vehicles.get(other.handle)||(!tube&&body&&m.bots.find(b=>b.upper?.handle===other.handle))
+    if(fixed!==p.team&&!bot&&!tube?.pending)return
     let supported=false
     physics.world.contactPair(col,other,manifold=>{
      for(let i=0;i<manifold.numContacts();i++)if(manifold.contactDist(i)<.003)supported=true
@@ -96,6 +98,7 @@ export function judgeTroughs(physics){
     if(!supported)return
     if(fixed===p.team)direct.add(p)
     if(bot?.team===p.team)onRobot.add(p)
+    else if(bot&&p.counted&&!p.dislodged)p.opponentTouch={bot,tick:m.ticks}
     if(tube?.pending&&tube!==p&&tube.z<p.z)set.add(tube)
    })
   }
@@ -113,6 +116,11 @@ export function judgeTroughs(physics){
    Object.assign(f,{x:p.x,y:p.y,z:p.z,q:p.q})
    p.dislodged=ok?0:(p.dislodged||0)+1
    if(p.dislodged<9)continue
+   // Credit G410 only where solver contact immediately preceded the
+   // nine-frame loss of support. Never blame a nearby defender by distance.
+   if(p.opponentTouch&&m.ticks-p.opponentTouch.tick<=12)
+    judgeReefDislodgement(m,p.opponentTouch.bot,b)
+   delete p.opponentTouch
    p.counted=false;b.hits--
    m.placed.splice(m.placed.indexOf(f),1)
    m.award(b,-f.value,'L1 dislodged')

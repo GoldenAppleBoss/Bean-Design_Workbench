@@ -53,7 +53,7 @@ export async function lightning(b,updates,bin,skin,colors){
   arm.position.z=24.0785+lift
   arm.rotation.y=angle
   intake.rotation.y=-112*rad*(1-(q.deploy||0))
-  climber.rotation.x=rad*(2+118*(q.hang?.reach||0)-136.5*(q.hang?.lift||0))
+  climber.rotation.x=q.hang?.climber??2*rad
  })
  return root
 }

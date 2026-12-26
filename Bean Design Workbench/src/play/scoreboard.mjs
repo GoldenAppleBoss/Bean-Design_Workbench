@@ -8,6 +8,7 @@ export function scoreboard(m,running){
  if(m.done)return {time:clock(0),phase:'Final'}
  if(!t&&!running)return {time,phase:'Ready'}
  if(!running)return {time,phase:'Paused'}
+ if(m.assessing)return {time:clock(0),phase:'Assessing · '+clock(m.remainingDelay)}
  if(m.disabled)return {time:clock(left),phase:'Disabled · '+clock(m.remainingDelay)}
  if(t<g.auto)return {time:clock(g.auto-t),phase:'Auto'}
  if(m.key==='rebuilt'&&left>g.end){

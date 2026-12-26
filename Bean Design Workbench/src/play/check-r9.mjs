@@ -5,7 +5,8 @@ import {onyxPreview} from './cavern-view.mjs'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import motion from '../crystal/motion.js'
-globalThis.fetch=async url=>new Response(readFileSync('dist'+url.split('?')[0]))
+const asset=path=>readFileSync(new URL('../../dist'+path,import.meta.url))
+globalThis.fetch=async url=>new Response(asset(url.split('?')[0]))
 for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
@@ -25,7 +26,7 @@ for(const inspect of [false,true]){
 }
 
 function checkAssembly21(rig,root,b){
- const data=JSON.parse(gunzipSync(readFileSync('dist/assets/robots/onyx-r9.bin'))),placements=JSON.parse(readFileSync('dist/step/onyx-stowed.json'));
+ const data=JSON.parse(gunzipSync(asset('/assets/robots/onyx-r9.bin'))),placements=JSON.parse(asset('/step/onyx-stowed.json'));
  rig.updatePose(data.home);
  root.updateMatrixWorld(true);
  const inv=new T.Matrix4().copy(rig.matrixWorld).invert();

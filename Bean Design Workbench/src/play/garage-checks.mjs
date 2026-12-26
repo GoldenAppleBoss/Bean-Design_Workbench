@@ -19,7 +19,9 @@ const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
 assert.equal(data.biobean.all.length,7)
 const versions=Object.values(data).flatMap(f=>f.all)
-assert.equal(versions.flatMap(v=>v.clips||[]).length,29)
+const clips=versions.flatMap(v=>v.clips||[])
+assert.deepEqual(clips.map(c=>c[0]).sort(),Array.from(ctx.Hub.clips,c=>c[0]).sort())
+assert.equal(new Set(clips.map(c=>c[0])).size,clips.length)
 assert.equal(versions.filter(v=>v.project).length,11)
 for(const v of versions.filter(v=>v.history)){
  const html=gunzipSync(read('../../dist/assets/robots/'+v.id+'.gz'))
@@ -29,7 +31,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries, 29 current animations and six prior BioBean viewers checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations and six prior BioBean viewers checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)

@@ -19,7 +19,7 @@ self.onmessage=({data})=>{
    }
    // Preserve the end pose. Count shots that complete during the disabled window,
    // using the same scoring horizon as the live autonomous result.
-   for(let i=0;i<180&&m.flights.length;i++)m.step()
+   for(let i=0;i<180&&(m.flights.length||m.hubQueue?.length||m.key==='reef');i++)m.step()
    frames.at(-1).forEach((row,i)=>row[4]=m.bots[i].hits)
    self.postMessage({frames,contacts:m.auton.contacts,clearance,score:[m.total(0),m.total(1)]})
    m.dispose();return

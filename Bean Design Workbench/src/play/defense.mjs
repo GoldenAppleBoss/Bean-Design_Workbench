@@ -2,10 +2,31 @@
 import {protectedZone} from './referee.mjs'
 export const roles=['Cycle','Flex','Defend']
 const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+// Keep AI Processor runs and interceptions off the opponent's cage row.
+// Drivers can still choose any route and remain subject to the same rules.
+export function reefWaypoint(m,b,p){
+ const s=b.s,x=b.x*s,y=b.y*s,tx=p.x*s,ty=p.y*s
+ if(tx<-.8&&x>=-.55&&m.bots.some(w=>w!==b&&w.team===b.team&&
+    (s*w.x<-.55||s*w.x<.2&&s*w.x<x&&(w.guard!=null||w.goal?.processor)))){
+  b.action='Yield midfield'
+  return {x:1.74*s,y:s*(b.lane*1.6)}
+ }
+ if(tx*x<0&&(y>-.25||ty>0)){
+  if(y>.04&&Math.abs(x)>.82)return {x:Math.sign(b.x)*1.2,y:-s*.58}
+  return {x:Math.sign(p.x)*1.34,y:-s*.58}
+ }
+ if(Math.abs(x)<.93&&ty>0&&Math.abs(tx)>.93)
+  return {x:Math.sign(p.x)*1.34,y:-s*.58}
+ return p
+}
 function protectedArea(m,p){
  if(protectedZone(m,p))return true
  if(m.key==='heist')return Math.abs(p.x)>3.62&&p.y< -2.32||Math.abs(p.x)>5.45&&p.y>1.65
- if(m.key==='reef')return Math.abs(p.x)>6.85&&Math.abs(p.y)>2.08
+ if(m.key==='reef'){
+  // Leave braking distance before the opponent's protected tape.
+  return Math.abs(p.x)>6.85&&Math.abs(p.y)>2.08||
+   Math.hypot(p.x-4.28*p.s,p.y)<2.60||Math.abs(p.x)<1.68&&p.y*p.s<.66
+ }
  return Math.abs(p.x)>6.85
 }
 function target(m,b){

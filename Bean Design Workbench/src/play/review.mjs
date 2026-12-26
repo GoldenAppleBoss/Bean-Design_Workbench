@@ -35,7 +35,7 @@ export function manualPose(b,p,spin={}){
 }
 export function applyPose(root,b){
  root.position.set(b.hang?.forward||0,b.hang?.side||0,b.hang?.up||0)
- root.rotation.x=b.hang?.roll||0
+ root.rotation.set(b.hang?.roll||0,b.hang?.pitch||0,0,'ZYX')
  root.tick(b)
  root.updateMatrixWorld(true)
 }
@@ -422,7 +422,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  dock.querySelector('select').onchange=e=>speed=+e.target.value
  document.addEventListener('visibilitychange',()=>{if(document.hidden){setPlay(false);brake()}})
  const start=data.runs.find(r=>r.id===params.get('run'))
- 
+
  const viewerTabs23=document.createElement('div'), inspector23=document.createElement('div')
  viewerTabs23.style.cssText='display:flex;gap:5px;position:sticky;top:0;background:white;padding:0 0 10px;z-index:2'
  viewerTabs23.innerHTML='<button id="tabRun" style="flex:1">Simulation</button><button id="tabInspect" style="flex:1">Inspect</button>'

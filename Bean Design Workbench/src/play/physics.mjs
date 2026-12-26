@@ -2,12 +2,13 @@ import {isSummit,exitSpeed,summitLead} from './summit-fire.mjs'
 import {mineFace,mineGap,mineY,mineX,containMine} from './mine.mjs'
 // Simulation coordinates are SI, +Z up. Both the renderer and series worker run this world.
 import {pipeR,pipeHalf,ballR,receive,judgeTroughs} from './reef-play.mjs'
-import {sampleContacts} from './referee.mjs'
+import {sampleContacts,judgeRelease,judgeEjection} from './referee.mjs'
 import {pieceKg,ratings,syncPayload,driveForces,transfer} from './drive.mjs'
 import crystal from './crystal-layout.json' with {type:'json'}
 import R from '@dimforge/rapier3d-compat'
 import {climbOrigin} from './climbing.mjs'
 import {moveSystems} from './flow.mjs'
+import {hubHalf,processHubs} from './hub.mjs'
 import {bore,drum,channels,summitRow,advanceCargo,worldPoint,robotVector,insertPose,panelPose,aligned,mailbox,panelRadius,panelHalf,reach,dockError} from './mechanisms.mjs'
 await R.init()
 
@@ -109,9 +110,12 @@ export class Physics{
     }
    }else if(m.key==='rebuilt'){
     const x=3.645*s
-    box(x,0,.675,1.43,1.43,1.35)
+    // Preserve the bumper envelope. The ball shell follows the CAD base
+    // (47 in square) so an emerging ball clears the neutral-side face.
+    box(x,0,.675,1.43,1.43,1.35).setCollisionGroups(0x00020001)
+    box(x,0,.675,2*hubHalf,2*hubHalf,1.35,0,true)
     this.fixed(C.cylinder(.16,.492),x,0,1.43,{x:Math.SQRT1_2,y:0,z:0,w:Math.SQRT1_2},true)
-    // Polygonal rim / throat. The scoring plane is tested on descending crossings.
+    // A descending crossing of this rim admits fuel to the counter.
     for(let i=0;i<16;i++){
      let a=2*PI*i/16
      box(x+.554*cos(a),.554*sin(a),1.715,.066,.226,.234,a,true,.54)
@@ -322,10 +326,11 @@ export class Physics{
    this.setLocked(b,true)
    b.turnTorque=b.measuredAlpha=b.effort=b.slipping=0;b.pushLimited=false
    if(b.hang){
-    const [x,y,z]=climbOrigin(b),t=b.hang.roll,r=.134
-    const s=sin(b.a/2),c=cos(b.a/2),u=sin(t/2),v=cos(t/2)
-    b.body.setTranslation(vec(x+r*sin(t)*sin(b.a),y-r*sin(t)*cos(b.a),z+r*cos(t)),true)
-    b.body.setRotation({x:c*u,y:s*u,z:s*v,w:c*v},true)
+    const [x,y,z]=climbOrigin(b),t=b.hang.roll,p=b.hang.pitch||0,r=.134
+    const s=sin(b.a/2),c=cos(b.a/2),u=sin(t/2),v=cos(t/2),w=sin(p/2),k=cos(p/2)
+    const side=-r*sin(t),ahead=r*sin(p)*cos(t)
+    b.body.setTranslation(vec(x+ahead*cos(b.a)-side*sin(b.a),y+ahead*sin(b.a)+side*cos(b.a),z+r*cos(p)*cos(t)),true)
+    b.body.setRotation({x:c*k*u-s*w*v,y:s*k*u+c*w*v,z:s*k*v-c*w*u,w:c*k*v+s*w*u},true)
    }
    return
   }
@@ -438,6 +443,7 @@ export class Physics{
   return plan
  }
  launch(f){
+  judgeRelease(this.m,f)
   const {b}=f,s=this.solution(b,f.p,f.lane,true),skill=f.manual?3:b.level
   const spread=(f.type==='fuel'?[.066,.052,.04,.033]:[.033,.021,.012,.007])[skill]+.006*hypot(b.vx,b.vy)+.004*abs(b.omega)+.055*b.impact+.026*(s.lift>0)
   const angle=b.a+s.offset+this.normal()*spread
@@ -451,11 +457,11 @@ export class Physics{
   if(f.type==='algae')f.body.setAngvel(vec(5*sin(angle),-5*cos(angle),b.omega),true)
  }
  crossed(f,z0,x0,y0){
-  if(f.feed||f.z>=z0)return null
+  if(f.feed&&f.type!=='fuel'||f.z>=z0)return null
   let goals=f.p.net?[f.p]:this.m.goals
   for(let g of goals){
    const plane=g.net?2.28:g.z-(this.m.key==='heist'?.095:0)
-   if(z0<plane||f.z>=plane||g.team!=null&&g.team!==f.b.team)continue
+   if(z0<plane||f.z>=plane||f.type!=='fuel'&&g.team!=null&&g.team!==f.b.team)continue
    let t=(z0-plane)/(z0-f.z),x=x0+t*(f.x-x0)-g.x,y=y0+t*(f.y-y0)-(g.net?-f.b.s*2.145:g.y)
    if(this.m.key==='heist'){
     if(abs(x*cos(g.a)+y*sin(g.a))<=.254-f.r+.011&&abs(y*cos(g.a)-x*sin(g.a))<=.254-f.r+.011)return g
@@ -487,7 +493,7 @@ export class Physics{
    w.step(this.queue);this.steps++
    if(this.mines)for(const p of m.pieces)containMine(p)
    for(const b of m.bots)this.sync(b,final)
-   if(m.key!=='beforecore'&&m.key!=='crystal')sampleContacts(this,disabled,part,SUBSTEPS)
+   sampleContacts(this,disabled,part,SUBSTEPS)
    this.queue.drainContactForceEvents(e=>{
     const a=this.vehicles.get(e.collider1()),b=this.vehicles.get(e.collider2())
     if(!a||!b)return
@@ -589,6 +595,7 @@ export class Physics{
     }
    }
   }
+  if(m.hubQueue?.length)processHubs(m)
   if(m.key==='reef'){receive(m);judgeTroughs(this)}
   for(let p of outside){
    const index=m.pieces.indexOf(p)
@@ -596,7 +603,10 @@ export class Physics{
    this.remove(p)
    if(p.type==='seed')m.recover(p)
    if(p.type==='crystal')m.mine[p.source??+(p.x>0)][p.color]++
-   if(p.type==='fuel')m.supply[p.x<0?0:1]++
+   if(p.type==='fuel'){
+    judgeEjection(m,p)
+    m.supply[p.x<0?0:1]++
+   }
    if(m.key==='heist'&&p.team>=0)m.stockpile[p.team][p.type]++
   }
   if(m.key==='beforecore'){m.updateSeeds(this.impacts,disabled);return}
