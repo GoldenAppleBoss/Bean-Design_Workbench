@@ -11,7 +11,7 @@ const Hub=(()=>{
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
   ['hopper','Lowline H','Hero Heist','Shared hopper with a retractable roof and short shooter lanes.','hopper',554],
-  ['reference','Dumper F3','REBUILT','Folding pickup, coupled hopper wall and four-wide shooter.','dumper',1902],
+  ['reference','Dumper F3','REBUILT','Guarded folding pickup, coupled hopper wall and four-wide shooter.','dumper',2119],
   ['relay','Relay','Hero Heist','Six-ball transfer with an elevated shooter.','relay',399],
   ['park','Lowline S','Hero Heist','Low chassis with captive lanes and no lift.','park',477],
   ['climb','Lowline C','Hero Heist','Telescoping lift and face clamp.','hang',434],

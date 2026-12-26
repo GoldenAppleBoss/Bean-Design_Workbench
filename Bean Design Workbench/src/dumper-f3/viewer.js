@@ -347,8 +347,8 @@ for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right
 $('section').onclick=()=>{tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
 $('trial').onclick=()=>{$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
 $('topics').innerHTML=[
- ['Motor geometry','Kraken X44 and X60 models are derived from FRCDesignLib. Trimmed splines and pilot adapters represent proposed interfaces. Verify shaft engagement, mounting, cable access and running clearance against the actual hardware.'],
- ['Pickup and transfer','The old roller lost contact at the bumper. A 2.75″ sleeve at X22.50, Z6.05 gives 0.24″ nominal overlap there. Check foam wear and squeeze at the carpet.'],
+ ['Motor geometry','Paired X60s run the pickup and primer directly. Each floor bank has its own drive. Verify shared motor phasing, mounting and cable access before applying power.'],
+ ['Pickup and transfer','The 2.75″ roller is at X22.519, Z6.05. Two 135T belts run on 277.5 mm centers. With power isolated, remove the four outboard screws to lift a guard. Leave the cheek anchors in place.'],
  ['Guided return','The pressure wall waits for 24° of arm lift. Test with compression on, then off. The nominal simulation released 12 versus 8. Validate the follower and return force under load.'],
  ['Shot sensitivity','Three rows of four use the same primer. At 118″ and 1,590 rpm the nominal model scored 12. Increasing the command by 5% cut that to 4. Tune with measured wheel speed and real fuel.'],
  ['Capacity and clearance','36 balls is a static space check. The liftable roof is represented by a level plane. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],

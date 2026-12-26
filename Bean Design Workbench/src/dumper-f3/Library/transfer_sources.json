@@ -27,7 +27,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2057.step",
     "match": "Transfer · WCP-2057",
     "kind": "Supplier CAD",
-    "config": "Seated against the outside of the conveyor and feed rails. Minor bore chord correction for display.",
+    "config": "Bearing stations on the conveyor and feed rails, moving pickup cheeks and jackshaft. Minor bore chord correction for display.",
     "stepSHA256": {
       "WCP-2057.step": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
     }
@@ -38,7 +38,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2058.step",
     "match": "Transfer · WCP-2058",
     "kind": "Supplier CAD",
-    "config": "Seated in the axial recess on the pickup cheeks. Minor bore chord correction for display.",
+    "config": "Flanged bearings on the pickup nose and grounded pivot tower. Minor bore chord correction for display.",
     "stepSHA256": {
       "WCP-2058.step": "bf8d7abdbb01df28c1b3f3dd38567c649959dea7be1642a1ac58c22e86361e09"
     }
@@ -71,7 +71,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
     "match": "Transfer · WCP-0914",
     "kind": "Cut stock",
-    "config": "Conveyor stubs 1.370 and 0.800 in. Bank drive shafts 1.15125 and 2.095 in. Pickup spindle 1.30125 in, extended at the root to 1.568 in with a turned 3/8 in journal. 0.230 in sleeve bored 0.379 in. Fold shaft 27.770 in. Tap the outboard pilots #10-32.",
+    "config": "Conveyor stubs 1.370 and 0.800 in. Bank through shafts 2.095 in. Nose shaft 1.355 in. Fold jackshaft 26.762 in and planetary output 2.25425 in. Tap the outboard pilots #10-32.",
     "stepSHA256": {
       "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
     }
@@ -115,7 +115,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0523.step",
     "match": "Transfer · WCP-0523",
     "kind": "Machined hardware",
-    "config": "End retention washer. Relieve center to 0.201 in for screw fillet. Thrust washers at the pickup pivot are bored to 0.379 in.",
+    "config": "End retention washer. Relieve center to 0.201 in for screw fillet.",
     "stepSHA256": {
       "WCP-0523.step": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
     }
@@ -159,7 +159,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
     "match": "Transfer · WCP-1317",
     "kind": "Machined stock",
-    "config": "Bore and counterbore the 1/4 in pickup cheeks. Face front towers to 0.240 in. Cut paired floor-drive support plates.",
+    "config": "Bore the 1/4 in pickup cheeks for bearings, guard anchors and the 1.032 in fold bolt circle. Machine the vertical gearbox web and support plates.",
     "stepSHA256": {
       "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
     }

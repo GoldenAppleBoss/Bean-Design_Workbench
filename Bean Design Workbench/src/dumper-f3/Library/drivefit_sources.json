@@ -1,0 +1,208 @@
+{
+  "drivefit0034": {
+    "name": "WCP-0034 · #10-32 x .375\" L SHCS",
+    "url": "https://wcproducts.com/products/wcp-0034",
+    "match": "Drive fit · WCP-0034",
+    "config": "Low-head shaft retainers.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0034.step",
+    "stepSHA256": {
+      "WCP-0034.step": "11ee7c545fad53c1f25e34a90a8c8f0ecf284f820b4085a5bb019f3fea37f5c5"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/878ae93dc4a806711d680227"
+  },
+  "drivefit0202": {
+    "name": "WCP-0202 · 1/2\" WD x .196\" ID x 3/8\" OD Aluminum Spacers",
+    "url": "https://wcproducts.com/products/wcp-0202",
+    "match": "Drive fit · WCP-0202",
+    "config": "Faced to span the pilot plate gap or .270-in rail-to-foot gap.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0202.step",
+    "stepSHA256": {
+      "WCP-0202.step": "e159a974aa072507fbcf7e92b5f905bfe34ce30310b089b1d10e6c096f407004"
+    },
+    "onshape": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/9ce5b2004ede423659c98e0f"
+  },
+  "drivefit0253": {
+    "name": "WCP-0253 · #10-32 x .500\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-0253",
+    "match": "Drive fit · WCP-0253",
+    "config": "Floor foot screws.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0253.step",
+    "stepSHA256": {
+      "WCP-0253.step": "bdbf470f0a3a1920865088c20a7ed878f3b49c485f4e35b0433e7ad07698bf2a"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/a702503123014b15e6a104eb"
+  },
+  "drivefit0255": {
+    "name": "WCP-0255 · #10-32 x 1.000\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-0255",
+    "match": "Drive fit · WCP-0255",
+    "config": "Recessed on the outboard side of the primer support.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0255.step",
+    "stepSHA256": {
+      "WCP-0255.step": "b16dd1a87473578e03d82d37cefd21534a1e58ea9f6913425ac7e747e2ac5926"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/f9478fda44d51fddd1319dea"
+  },
+  "drivefit0257": {
+    "name": "WCP-0257 · #10-32 x 1.500\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-0257",
+    "match": "Drive fit · WCP-0257",
+    "config": "Through unchanged side-rail bores into the tapped 1/4-in floor foot.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0257.step",
+    "stepSHA256": {
+      "WCP-0257.step": "59938ed6d3250112ea309b3917aea5ad28b0de434b0450cd94888e8babb65ca0"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/dbea6c4e6ea27d0df68ebba9"
+  },
+  "drivefit0269": {
+    "name": "WCP-0269 · #10-32 x 2.000\" L SHCS",
+    "url": "https://wcproducts.com/products/wcp-0269",
+    "match": "Drive fit · WCP-0269",
+    "config": "Four 2 in socket screws clamp the two-stage assembly.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0269.step",
+    "stepSHA256": {
+      "WCP-0269.step": "967b21d6e1cd3161cde8e9968bfc86cc81463a96366d112613b55e0bf4fef23e"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/e00f9beabc971789bd8b6e48"
+  },
+  "drivefit0308": {
+    "name": "WCP-0308 · 1/4\" WD x .196\" ID x 3/8\" OD Aluminum Spacers",
+    "url": "https://wcproducts.com/products/wcp-0308",
+    "match": "Drive fit · WCP-0308",
+    "config": "1/4 in blank. Faced to span from the motor register to the floor bracket.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0308.step",
+    "stepSHA256": {
+      "WCP-0308.step": "d1786ee12ce3fb04200647ae569c22f8209d4b5ba8b4074a05ac00845fa6d7a4"
+    },
+    "onshape": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/828c968f7d52f5a2689b7d64"
+  },
+  "drivefit0523": {
+    "name": "WCP-0523 · .031\" WD x #10 ID x 5/8\" OD Steel Washer",
+    "url": "https://wcproducts.com/products/wcp-0523",
+    "match": "Drive fit · WCP-0523",
+    "config": "Retaining washer. The tapped-shaft screw uses a .203 in relief for the head fillet.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0523.step",
+    "stepSHA256": {
+      "WCP-0523.step": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+    },
+    "onshape": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/c20345c33c3e5d6d3d2b92c6"
+  },
+  "drivefit1118": {
+    "name": "WCP-1118 · 8mm SplineXS to 1/2\" Rounded Hex Adapter",
+    "url": "https://wcproducts.com/products/wcp-1118",
+    "match": "Drive fit · WCP-1118",
+    "config": "Stock 1 in length. SplineXS directly drives the pickup through the grounded and moving bearings.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1118.step",
+    "stepSHA256": {
+      "WCP-1118.step": "9fbba8fd697f14fbba9002e17864c9a635a8bd4c7cf9ae788aca2a9af97841f1"
+    },
+    "onshape": "https://cad.onshape.com/documents/1b85e3f2d6e09d4be8bb81ba/w/64f67a9a80d2cf6ec35733b3/e/23b787eabe476f14b616b125"
+  },
+  "drivefit1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1316",
+    "match": "Drive fit · WCP-1316",
+    "config": "3/16 in 6061-T6 primer supports. Added screw seats and clearance for shaft spacers.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8"
+  },
+  "drivefit1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1317",
+    "match": "Drive fit · WCP-1317",
+    "config": "Quarter-inch 6061-T6 sheet. Profiled for the motor pilots, floor stanchions and frame feet.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded"
+  },
+  "drivefit1403": {
+    "name": "WCP-1403 · 1/16\" WD x 5/8\" OD x 8mm SplineXS ID Spacer",
+    "url": "https://wcproducts.com/products/wcp-1403",
+    "match": "Drive fit · WCP-1403",
+    "config": "1/16 in spacer ahead of the 1/4 in pickup spacer.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1403.step",
+    "stepSHA256": {
+      "WCP-1403.step": "d89f04e4fd5828f705d61029abf3149b089f593f8257181b40e53f298c5ba4f1"
+    },
+    "onshape": "https://cad.onshape.com/documents/6efc06b6c8b4621c5d8984e1/w/c29866ad6226d250723fc896/e/77ca7ae640b61e7b396557a9"
+  },
+  "drivefit1405": {
+    "name": "WCP-1405 · 1/4\" WD x 5/8\" OD x 8mm SplineXS ID Spacer",
+    "url": "https://wcproducts.com/products/wcp-1405",
+    "match": "Drive fit · WCP-1405",
+    "config": "Quarter-inch rotating spacer. Seated against the shaft shoulder.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1405.step",
+    "stepSHA256": {
+      "WCP-1405.step": "72e09c40fe63a97c79db33a0ea12f84ed437e59ccff9664a7c175088694d0988"
+    },
+    "onshape": "https://cad.onshape.com/documents/6efc06b6c8b4621c5d8984e1/w/c29866ad6226d250723fc896/e/b60ab1472cd8c7690440d0b6"
+  },
+  "drivefit1463": {
+    "name": "WCP-1463 · #10-32 x .875\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-1463",
+    "match": "Drive fit · WCP-1463",
+    "config": "Floor and pickup motor mount screws.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1463.step",
+    "stepSHA256": {
+      "WCP-1463.step": "1248e88ef7c6cf1915a316b1e717bc39fbefbb5ed67c9ecf2378d6fe1b0b2e3e"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/15b38c28d7d5d866a9ece83a"
+  },
+  "drivefit1474": {
+    "name": "WCP-1474 · 4:1 PlanetaryX Gear Set",
+    "url": "https://wcproducts.com/products/wcp-1474",
+    "match": "Drive fit · WCP-1474",
+    "config": "4:1 stage, first after motor. Supplier cartridge with exposed drive interface split for assembly motion.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1474.STEP",
+    "stepSHA256": {
+      "WCP-1474.step": "878c22ae957287852d47d9b334530b97afbb91b9bb608202eeff82d6eed2fa8e"
+    }
+  },
+  "drivefit1475": {
+    "name": "WCP-1475 · 5:1 PlanetaryX Gear Set",
+    "url": "https://wcproducts.com/products/wcp-1475",
+    "match": "Drive fit · WCP-1475",
+    "config": "5:1 stage, final. Supplier cartridge with exposed drive interface split for assembly motion.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1475.STEP",
+    "stepSHA256": {
+      "WCP-1475.step": "3170b208199af55baac0336d2fa46b73e2feb90897f58bbcf883dd5d2b28b326"
+    }
+  },
+  "drivefit1476": {
+    "name": "WCP-1476 · PlanetaryX Base Kit",
+    "url": "https://wcproducts.com/products/wcp-1476",
+    "match": "Drive fit · WCP-1476",
+    "config": "Two end housings, SplineXS input coupler, output socket, snap ring and two bearings from the full PlanetaryX assembly. Two stage configuration.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/PlanetaryX.STEP",
+    "stepSHA256": {
+      "PlanetaryX.step": "e3f49d999505f39d904e0f36777348ca51cc2ea69d51fc92c184f311aa17534b"
+    }
+  },
+  "drivefit2253": {
+    "name": "WCP-2253 · 15t x 9mm Wide Aluminum Pulley",
+    "url": "https://wcproducts.com/products/wcp-2253",
+    "match": "Drive fit · WCP-2253",
+    "config": "15T direct SplineXS floor input. Center and both original guide flanges.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2253.step",
+    "stepSHA256": {
+      "WCP-2253.step": "54ec49fa8c0bb88f520832f8687344cf4510de5daaa0db255e3f1d61a49c86f8"
+    },
+    "onshape": "https://cad.onshape.com/documents/6efc06b6c8b4621c5d8984e1/w/c29866ad6226d250723fc896/e/d44463f844b86ae237773a24"
+  },
+  "drivefit2254": {
+    "name": "WCP-2254 · 20t x 9mm Wide Aluminum Pulley",
+    "url": "https://wcproducts.com/products/wcp-2254",
+    "match": "Drive fit · WCP-2254",
+    "config": "20T direct SplineXS primer input. Center and both original guide flanges.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2254.step",
+    "stepSHA256": {
+      "WCP-2254.step": "fce3809c6e666a4e181935a9aeb19ecc3b94f1e09978bfbb982521b324fb574b"
+    },
+    "onshape": "https://cad.onshape.com/documents/6efc06b6c8b4621c5d8984e1/w/c29866ad6226d250723fc896/e/61dc345e8b12d4ab62afdf10"
+  }
+}

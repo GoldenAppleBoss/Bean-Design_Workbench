@@ -11,8 +11,8 @@ function beltTrace(p,vertices){
  // inner). The inspector expects an XZ centreline in local millimetres.
  const beltPath=[]
  for(let i=3;i<vertices.length;i+=12)beltPath.push([vertices[i]*inch,vertices[i+2]*inch])
- const [shaft,radius]=p.id==='trim.belt'?['trim',.495]:
-  p.id.includes('pickup')?['pickup',.747]:p.id.includes('primer')?['primer',.621]:
+ const [shaft,radius]=p.id.startsWith('fold_belt')?['fold',15*5/(2*Math.PI*25.4)]:p.id==='trim.belt'?['trim',.495]:
+  p.id.includes('pickup')?['pickup',24*5/(2*Math.PI*25.4)]:p.id.includes('primer')?['primer',.621]:
   [p.bankDrive||(p.pos[0]>5?'bank1':'bank2'),.464]
  // Positive shaft rotation around Y runs against the fitted ring order.
  return {beltPath,beltTravel:b=>-rotation[shaft](b)*radius*inch}
@@ -94,7 +94,7 @@ const rotation={
  primer:b=>-(b.primer??b.belt*f3.primer/f3.bank1),
  tower:b=>b.belt*108/f3.bank1,idler:b=>-b.belt*108/f3.bank1,
  drum:b=>b.rotor,live:b=>-2*b.rotor,motor:b=>-b.rotor*80/48,fold:b=>-1.5*b.hopper.angle,
- trim:b=>17.5*b.hoodAngle
+ foldMotor:b=>-30*b.hopper.angle,trim:b=>17.5*b.hoodAngle
 }
 export function dumperRig(data,bot,updates,{skin,colors,inspect}){
  const root=new T.Group(),materials=new Map(),pivots=new Map()

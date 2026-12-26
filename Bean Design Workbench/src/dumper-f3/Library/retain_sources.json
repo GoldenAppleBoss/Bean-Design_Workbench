@@ -1,0 +1,174 @@
+{
+  "retain1118": {
+    "name": "WCP-1118 · 8mm SplineXS to 1/2\" Rounded Hex Adapter (1\" WD) (2-Pack)",
+    "url": "https://cad.onshape.com/documents/1b85e3f2d6e09d4be8bb81ba/w/64f67a9a80d2cf6ec35733b3/e/23b787eabe476f14b616b125",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1118.step",
+    "stepSHA256": {
+      "WCP-1118.step": "9fbba8fd697f14fbba9002e17864c9a635a8bd4c7cf9ae788aca2a9af97841f1"
+    },
+    "kind": "Supplier CAD",
+    "config": "Four full-width adapters drive the 48T gears. The fifth is turned to .373 OD and milled to a .167 in D flat for the trim pulley.",
+    "match": "Retention · WCP-1118"
+  },
+  "retain1142": {
+    "name": "WCP-1142 · .75\" OD x .500\" Hex ID Aluminum Round Tube Stock",
+    "url": "https://wcproducts.com/products/wcp-1142",
+    "match": "Retention · WCP-1142",
+    "config": "Face and turn hex spacers to suit the bearing, hub and gear shoulders.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1142.step",
+    "stepSHA256": {
+      "WCP-1142.step": "82c4231b8f80a5b155ec811155d47902cfcd1285bf32501303124fd1aed0fc74"
+    },
+    "onshape": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/3cbf2b657b4a7dd87a616928",
+    "kind": "Machined stock"
+  },
+  "retain1313": {
+    "name": "WCP-1313 · 1/16\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1313",
+    "match": "Retention · WCP-1313",
+    "config": "Two .780 OD drum end washers with .203 clearance bores.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1313.step",
+    "stepSHA256": {
+      "WCP-1313.step": "1042cf789c850b46aa0145cfaf0d912abdc9a236af54d3280524b98e5b8c56a8"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/44a016ac53493d414daaba07",
+    "kind": "Machined stock"
+  },
+  "retain1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1316",
+    "match": "Retention · WCP-1316",
+    "config": "Two hex-broached pilots with four drive dogs engaging barrel end slots.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8",
+    "kind": "Machined stock"
+  },
+  "retain1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1317",
+    "match": "Retention · WCP-1317",
+    "config": "Profile the drum caps, idler tracks and ten-tooth hex-broached hood pinions.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "kind": "Machined stock"
+  },
+  "retain2057": {
+    "name": "WCP-2057 · 13.75mm (1/2\" Rounded Hex) ID x 0.875\" OD x 0.281\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/97bf0bc4516bc3c49123ad81",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2057.step",
+    "match": "Retention · WCP-2057",
+    "kind": "Supplier CAD",
+    "config": "Outside flange in an extended feed plate. The bearing model shares the tower bore chord allowance.",
+    "stepSHA256": {
+      "WCP-2057.step": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+    }
+  },
+  "retain2237": {
+    "name": "WCP-2237 · #10-32 x 1.125\" L BHCS (Steel, Black Oxide) (50-Pack)",
+    "url": "https://wcproducts.info/files/frc/cad/WCP-2237.step",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2237.step",
+    "stepSHA256": {
+      "WCP-2237.step": "e6f63d5cfef6c5b39795bf80478ec30479dd19d1421cb625f298da27a03ded95"
+    },
+    "kind": "Supplier CAD",
+    "config": "Two recessed 1.125 in carrier screws per shooter motor. Nominal thread envelope.",
+    "match": "Retention · WCP-2237"
+  },
+  "retain0034": {
+    "name": "WCP-0034 · #10-32 x .375\" L SHCS",
+    "url": "https://wcproducts.com/products/wcp-0034",
+    "match": "Retention · WCP-0034",
+    "config": "Axial stops at both ends of threaded hex shafts. Nominal thread envelope.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0034.step",
+    "stepSHA256": {
+      "WCP-0034.step": "11ee7c545fad53c1f25e34a90a8c8f0ecf284f820b4085a5bb019f3fea37f5c5"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/878ae93dc4a806711d680227",
+    "kind": "Supplier CAD"
+  },
+  "retain0523": {
+    "name": "WCP-0523 · .031\" WD x #10 ID x 5/8\" OD Steel Washer",
+    "url": "https://wcproducts.com/products/wcp-0523",
+    "match": "Retention · WCP-0523",
+    "config": "Open to .203 for shaft ends and bearing supports. Turn the two idler inner-race washers to .435 OD.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0523.step",
+    "stepSHA256": {
+      "WCP-0523.step": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+    },
+    "onshape": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/c20345c33c3e5d6d3d2b92c6",
+    "kind": "Machined hardware"
+  },
+  "retain0255": {
+    "name": "WCP-0255 · #10-32 x 1.000\" L BHCS (Steel, Black Oxide) (50-Pack)",
+    "url": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/f9478fda44d51fddd1319dea",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0255.step",
+    "stepSHA256": {
+      "WCP-0255.step": "b16dd1a87473578e03d82d37cefd21534a1e58ea9f6913425ac7e747e2ac5926"
+    },
+    "kind": "Supplier CAD",
+    "config": "Idler through-bolts and trim input through-screw. Nominal thread envelope.",
+    "match": "Retention · WCP-0255"
+  },
+  "retain0326": {
+    "name": "WCP-0326 · #10-32 Thin Lock Nut",
+    "url": "https://wcproducts.com/products/wcp-0326",
+    "match": "Retention · WCP-0326",
+    "config": "Low profile idler locknuts. Threads shown at clearance diameter.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0326.step",
+    "stepSHA256": {
+      "WCP-0326.step": "3223f58820d368842511ac43a72a78310b729ec05beeb264b48865b517684fd1"
+    },
+    "onshape": "https://cad.onshape.com/documents/cc2340607935872c197bbc10/w/c168408fcb24afe73c14f58c/e/50ea3f98dc76c8f6c2e0ddfe",
+    "kind": "Supplier CAD"
+  },
+  "retain0206": {
+    "name": "WCP-0206 · 1-3/4\" WD x .196\" ID x 3/8\" OD Aluminum Spacers (5-Pack)",
+    "url": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/61384ea4015422778aece13e",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0206.step",
+    "stepSHA256": {
+      "WCP-0206.step": "b31add4d1e80afa873e443bacc3b3e70ed0214c3b3e70b7269a05db2b4c27116"
+    },
+    "kind": "Machined stock",
+    "config": "Cut a matching pair of hood motor standoffs to .7625 in.",
+    "match": "Retention · WCP-0206"
+  },
+  "retain0776": {
+    "name": "WCP-0776 · 0.375\" ID x 0.875\" OD x 0.281\" WD (Radial Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/8640e58236274bf3f284addc",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0776.step",
+    "stepSHA256": {
+      "WCP-0776.step": "8dae8de7377bcd636150a73fe4f4cba46195ecfc81c08aa588f6a043d7a728d2"
+    },
+    "kind": "Supplier CAD",
+    "config": "Idler bearing seats the .373 shoulder. Bond the outer race to the .876 bore of the track.",
+    "match": "Retention · WCP-0776"
+  },
+  "retain0914": {
+    "name": "WCP-0914 · .500\" OD x .159\" ID Rounded Hex Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d442748547efca76e655c5b7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
+    "match": "Retention · WCP-0914",
+    "kind": "Machined stock",
+    "config": "Turn the trim output to .498 OD, mill the .199 in D flat and tap both ends #10-32. Finished length 26.984 in.",
+    "stepSHA256": {
+      "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+    }
+  },
+  "retain0259": {
+    "name": "WCP-0259 · #10-32 x 2.000\" L BHCS (Steel, Black Oxide) (50-Pack)",
+    "url": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/4623a6425403d7f6f33663ba",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0259.step",
+    "stepSHA256": {
+      "WCP-0259.step": "d3c4b589469679350bbf45a4e896d9b7a31effe006b7024f3115d47531c145be"
+    },
+    "kind": "Machined hardware",
+    "config": "Shorten to 1.50 in for the hood motor mounts. Nominal thread envelope.",
+    "match": "Retention · WCP-0259"
+  }
+}

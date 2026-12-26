@@ -9,14 +9,14 @@
     "name": "PowerTye 50152 black adjustable cargo net",
     "url": "https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net",
     "match": "PowerTye 50152",
-    "config": "One 15 × 15 in net, 2 in nominal mesh, 4.4 mm cord and six hooks. Modeled from published dimensions. Gather and hook contours are estimates."
+    "config": "One 15 × 15 in net. Model a 24.96 × 22.88 in installed span between outer cord centers. Nominal 2 in mesh, 4.4 mm cord and six hooks. Gather and hook contours are estimates."
   },
   "x60": {
     "name": "Kraken X60 Brushless Motor",
     "match": "Kraken X60",
     "id": "2ffe0a17-39df-4be0-8e1e-c4f4d4fc5e22",
     "url": "https://cad.onshape.com/documents/1e490f667f2060acc06d66b0/v/10c0d00e492c5231f90f1b24/e/f000b0eb12c83199847430dc",
-    "config": "West Coast Products, no back cap, detailed. Sewn shell, split and shortened spline.",
+    "config": "West Coast Products, no back cap. Separate rotating spline. Full length at the pickup, floor, primer drive, shooter and hood. Simplified tapped holes.",
     "stepSHA256": {
       "X60.step": "bf1b967e90cb949e101cbd99b3815b58560c4d5132f802f6bc129708f71a7a93"
     }
@@ -46,7 +46,7 @@
     "match": "HTD 5mm",
     "id": "0e5ac0be-dc09-480a-a3c0-e2b62446faa7",
     "url": "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/29cae36ae62d76ea35cdb937/e/b568cf62768f549c2f067e7c",
-    "config": "20T and 24T, 9 mm belt, 1/2 in hex bore.",
+    "config": "20T and 24T, 1/2 in hex bore. The four pickup pulleys have their flanges reseated for 6 mm belts. Other 20T positions retain 9 mm width.",
     "stepSHA256": {
       "P20.step": "ef3ab1620ea4926ddca2f0764ea41789e56d1eda102ec1519c66ae77768c8b4f",
       "P24.step": "007a3c808db6530cacbc513ad272fefbaffd82a5b860efcc394c531998de81db"

@@ -67,6 +67,7 @@
    if(p.motion==='net'&&p.zig)y+=p.zig*gather/2
    if(p.motion==='warp')w-=p.zig*Math.atan2(gather,run)
    if(p.spin==='fold')v-=fold*D*1.5
+   if(p.spin==='foldMotor')v-=fold*D*30
    if(p.spin==='trim')v+=17.5*pitch*D
    if(p.spin==='drive')w+=100*spin
    if(p.spin==='steer')w+=30*spin

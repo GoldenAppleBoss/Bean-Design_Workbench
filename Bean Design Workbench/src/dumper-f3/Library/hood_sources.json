@@ -4,8 +4,8 @@
     "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d442748547efca76e655c5b7",
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
     "match": "Hood · WCP-0914",
-    "kind": "Cut stock",
-    "config": "Two rounded-hex through shafts cut to 27.60 in.",
+    "kind": "Machined stock",
+    "config": "Two rounded-hex through shafts faced to 26.916 in and tapped #10-32 both ends.",
     "stepSHA256": {
       "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
     }
@@ -38,7 +38,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1802.STEP",
     "match": "Hood · WCP-1802",
     "kind": "Machined hardware",
-    "config": "16T, 9 mm wide. Machine the SplineXS bore to a D profile. The .378 and .504 in input and output bores use flats .169 and .201 in from center respectively. Verify axial retention before fabrication.",
+    "config": "16T, 9 mm wide. Machine the SplineXS bore to a D profile. The .378 and .504 in input and output bores use flats .169 and .201 in from center respectively. The washers and #10-32 screws capture both pulleys. Counterbore the input hub .640 diameter by .025 deep for the washer.",
     "stepSHA256": {
       "WCP-1802.step": "31cc897140e6069c536ed45f96e9f193e329f714fe04c20a9fd4df98973cc5ef"
     }
@@ -49,7 +49,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0910.step",
     "match": "Hood · WCP-0910",
     "kind": "Machined stock",
-    "config": "Cut to 1.845 in and mill the last .600 in to a flat .167 in from center for the trim motor output.",
+    "config": "Turn the .127 in long trim bearing journal extension to .373 OD and .318 ID.",
     "stepSHA256": {
       "WCP-0910.step": "49b50829d67f890bf68bbd1512066fa72bd23d2231672060fba33ecb17f9f42b"
     }
@@ -60,7 +60,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0913.step",
     "match": "Hood · WCP-0913",
     "kind": "Machined stock",
-    "config": "Cut to 27.13 in and mill the outboard .560 in to a flat .199 in from center for the synchronizer pulley.",
+    "config": "Turn the two stepped idler sleeves, four motor seats and the trim input stops.",
     "stepSHA256": {
       "WCP-0913.step": "23392c470aabf9e5224b30496ddb2ea4d7c0a3ff280463f9bc5ee7ee32c0ab9a"
     }

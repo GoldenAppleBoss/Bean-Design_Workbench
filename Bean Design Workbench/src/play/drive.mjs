@@ -24,7 +24,7 @@ const profiles={
  coral:[54,513,1.09,6.31,.277,.289,5.93,.904],
  algae:[58.4,519,1.055,6.94,.278,.287,5.64,.9],
  flex:[59,510,1.062,6.87,.281,.281,5.48,.896],
- dumper:[134.3*.45359237,573,1.13,6.77,10.875*.0254,11.375*.0254,6.15,.92],
+ dumper:[135.2629*.45359237,573,1.13,6.77,10.875*.0254,11.375*.0254,6.15,.92],
  darwin:[60.9,590,1.14,6.39,.269875,.282575,6.65,.937],
  remy:[56,507,1.07,6.44,.272,.273,5.95,.91],
  kit26:[45.9,349,.936,5.27,.26,.267,4.96,.874],
@@ -53,7 +53,8 @@ export const ratings=m=>{
  const force=Math.round(continuous*1.58),mu=carpet*1.22
  // Preserve published planner inertias. For estimated mass layouts,
  // concentrate the heavy components closer to the module square's centre.
- const baseI=m.teamModel?.plannerInertia||m.type==='seed'?nominalI:nominalI*.77
+ // CAD-integrated stowed yaw inertia of the two removable guard assemblies.
+ const baseI=m.teamModel?.plannerInertia||m.type==='seed'?nominalI:nominalI*.77+((m.mechanism||m.id)==='dumper' ? .09393525 : 0)
  const restI=baseI+(m.teamModel?.year===2025?carriageShift(m.teamModel,grip({m})[0]):0)
  return {pushScale:m.game==='rebuilt'?1.055:1,empty,continuous,force,mu,baseI,restI,axleX,axleY,turnRate,turnUse,radius,acceleration:Math.min(mu*9.81,force/empty),angularAccel:Math.min(force,empty*mu*9.81)*radius*turnUse/restI*(m.type==='panel'?1-.039*1.44:1)}
 }
@@ -83,7 +84,8 @@ export function syncPayload(b){
   const {angle,front}=b.hopper
   const arm=12+8.317814*cos(angle)+1.172162*sin(angle)
   const slide=11.608+.7*(front-.338836)/.0254
-  inertia=b.baseI+.45359237*.0254**2*(11*(arm**2-10.544446**2)+3.5*(slide**2-11.608**2))
+  const guards=12+6.5697524*cos(angle)+1.4629148*sin(angle)
+  inertia=b.baseI+.45359237*.0254**2*(11*(arm**2-10.544446**2)+3.5*(slide**2-11.608**2)+.9629*(guards**2-11.3611495**2))
  }
  if(b.type==='seed')inertia=b.deploy?yawInertia(pitchI,b.deploy):yawInertia(pickupI,extension)
  let reach=b.type==='panel'?.17:b.type==='coral'?.22+lift*.132:b.type==='algae'?.36:.19

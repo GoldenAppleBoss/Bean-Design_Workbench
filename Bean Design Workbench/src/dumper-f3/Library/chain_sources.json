@@ -29,7 +29,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0559.step",
     "onshape": "https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/69c145cf4f87758547276957",
     "kind": "Machined hardware",
-    "config": "1/2 in hex bore. Face both hub ends from 0.375 in overall to 0.150 in overall. Retain the stock teeth and bore.",
+    "config": "Face web to .100 in, bore .804 in concentric and drill nine .125 in clearance holes on a 1.032 in bolt circle. Preserve the original 18T profile.",
     "stepSHA256": {
       "WCP-0559.step": "36be32f416d0bd01268fd0d80703c79806195234dd790783bd493688a0d618d3"
     }

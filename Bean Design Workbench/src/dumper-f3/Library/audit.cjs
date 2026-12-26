@@ -6,6 +6,16 @@ const fs=require('node:fs'),path=require('node:path')
 
 function superseded(p){
  const k=p.id
+ if(/^[lr]_bow$/.test(k))return k[0]+'_track_1_tip'
+ if(/^bat-?1(post|sill|foot)$/.test(k))return 'l_fold_base'
+ if(/\.adapter$/.test(k))return k.replace('.adapter','.spline')
+ if(/^[lr]_reducer$/.test(k))return k[0]+'.root.stub'
+ if(/^[lr]_floor_(gearbox|stub)$/.test(k))return k[0]+'_floor_motor.spline'
+ if(/^[lr]_feed_gearbox$/.test(k))return k[0]+'.primerInput'
+ if(/^[lr]_primer_stub$/.test(k))return k[0]+'_primer_ret.bolt'
+ if(/^[lr]_track_0_(?:mid|tip|(?:fixed_)?pin\d)/.test(k))return k.replace('_0_','_1_')
+ if(/^glide-?1_17\.88_[12]_/.test(k))return k.replace('17.88','21.04')
+ if(/\.root\.ret$/.test(k))return k.replace('root.ret','output.washer')
  if(/^bat(face|label|id)/.test(k))return 'battery'
  if(/^pd-?1rating/.test(k))return k.replace('rating','fuse')
  if(/^pd/.test(k))return 'pdhcase'

@@ -27,7 +27,7 @@
     "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1313.step",
     "match": "Mounts · WCP-1313",
     "kind": "Machined stock",
-    "config": "Cut and slot 1/16 in 6061-T6 for the mid and tip stages and trim the moving upright.",
+    "config": "Cut and slot 1/16 in 6061-T6 for the overhead stages. The travelling upright and outer bar are cut in one piece.",
     "stepSHA256": {
       "WCP-1313.step": "1042cf789c850b46aa0145cfaf0d912abdc9a236af54d3280524b98e5b8c56a8"
     }

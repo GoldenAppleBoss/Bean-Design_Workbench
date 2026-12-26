@@ -1,0 +1,24 @@
+{
+  "coupling0799": {
+    "name": "WCP-0799 · 1/2 in hex clamping shaft collar",
+    "match": "Coupling · WCP-0799",
+    "url": "https://wcproducts.com/products/wcp-0799",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0799.step",
+    "kind": "Supplier CAD",
+    "config": "Screw and collar from the same two-solid STEP. Female thread represented by major diameter.",
+    "stepSHA256": {
+      "WCP-0799.step": "888ed5cba1bc2839f8ccf4eecd2e2a3d56f561f9f8305567d32eee7f08e69053"
+    }
+  },
+  "coupling2355": {
+    "name": "WCP-2355 · #4-40 button head",
+    "match": "Coupling · WCP-2355",
+    "url": "https://wcproducts.com/products/wcp-2355",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2355.step",
+    "kind": "Machined hardware",
+    "config": "Trim to 0.313 in under the head and turn the head to 0.150 in OD. Check thread engagement and socket condition before use.",
+    "stepSHA256": {
+      "WCP-2355.step": "eff3e28b740da0a21a156ca464037b0cd50e920b4539471ec376423b0ceadc78"
+    }
+  }
+}

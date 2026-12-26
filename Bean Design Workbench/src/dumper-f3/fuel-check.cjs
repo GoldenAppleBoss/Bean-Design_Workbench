@@ -8,7 +8,7 @@ if(process.argv[2]){
   const data=require('node:fs').readFileSync(process.argv[2]); const m=JSON.parse(data[0]===31?require('node:zlib').gunzipSync(data):data)
   const part=id=>m.parts.find(p=>p.id===id)
   for(const [id,x,z] of [
-    ['pickup',22.5,6.05],['crash_beam',23.52,8.46],['kicker',15.98,7.34],
+    ['pickup',22.51938336,6.05],['crash_beam',23.52,8.46],['kicker',15.98,7.34],
     ['floor_1',10.02,9.06],['floor_8',-.55,7.282],['primer',-6.66,9.612],
     ['feed_divider',1.52,17.845],['drum',-8.24,14.96],
     ['hood_1',-.628,17.287],['hood_2',-1.346,18.94],['hopper_panel',24.881,16.885],
@@ -32,7 +32,8 @@ const pickup=run('pickup')
 assert.equal(pickup.stats.captured,1)
 assert.equal(pickup.stats.scored,1)
 assert.deepEqual(pickup.beamLog.filter(e=>e.on).map(e=>e.i),[0,1,2])
-for(const [name,t] of Object.entries({'Intake contact':.122,Captured:.352,'Primer engaged':.660,Released:.700,'Hub entry':1.651})){
+// 960 Hz contact reference at the 277.5 mm pickup belt center distance.
+for(const [name,t] of Object.entries({'Intake contact':.122,Captured:.345,'Primer engaged':.650,Released:.690,'Hub entry':1.641})){
   const e=first(pickup,name)
   near(e.time,t)
   console.log(name,e.time.toFixed(3),'s')

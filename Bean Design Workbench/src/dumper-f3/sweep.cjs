@@ -73,14 +73,31 @@ function prep(a){
   }
  }
 }
+// A toothed pulley can have thousands of faces inside its bearing's box.
+// Index the faces once and descend only into nodes touched by this edge.
+function faceTree(faces){
+ const b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
+ for(const f of faces)for(let i=0;i<3;i++){
+  b[i]=Math.min(b[i],f.b[i]);b[i+3]=Math.max(b[i+3],f.b[i+3])
+ }
+ if(faces.length<=12)return {b,faces}
+ const extent=[0,1,2].map(i=>b[i+3]-b[i]),k=extent.indexOf(Math.max(...extent))
+ faces.sort((f,g)=>f.b[k]+f.b[k+3]-g.b[k]-g.b[k+3])
+ const j=faces.length>>1
+ return {b,left:faceTree(faces.slice(0,j)),right:faceTree(faces.slice(j))}
+}
 function hit(a,b){
- // A small chain bushing can overlap the box of a detailed sprocket.
- // Only faces touching the bushing's box can meet any of its edges.
- const planes=b.planes.length>256?b.planes.filter(t=>gap(a.b,t.b)>=0):b.planes
- if(!planes.length)return
+ b.tree??=faceTree(b.planes.slice())
  for(const e of a.edges){
   if(gap(e.b,b.b)<0)continue
-  for(const t of planes){
+  const crossing=intersect(e,b.tree)
+  if(crossing)return crossing
+ }
+}
+function intersect(e,node){
+ if(gap(e.b,node.b)<0)return
+ if(!node.faces)return intersect(e,node.left)||intersect(e,node.right)
+ for(const t of node.faces){
    if(gap(e.b,t.b)<0)continue
    const u=dot(e.x,t.n)-t.s,v=dot(e.y,t.n)-t.s
    if(u*v>=0||Math.min(Math.abs(u),Math.abs(v))<1e-10)continue
@@ -88,11 +105,10 @@ function hit(a,b){
    const j=[h[0]+d[0]*f,h[1]+d[1]*f,h[2]+d[2]*f]
    const l=dot(cross(j,t.e2),t.n),r=dot(cross(t.e1,j),t.n),m=dot(t.n,t.n)
    if(Math.min(l,r,m-l-r)>m*1e-7)return j.map((x,i)=>+(x+t.p[i]).toFixed(3))
-  }
  }
 }
 const rest=pose(m,{}).map(part)
-const classOf=p=>p.motion==='chain'?'chain':p.spin==='fold'?'fold':p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
+const classOf=p=>p.motion==='chain'?'chain':p.spin==='fold'||p.spin==='foldMotor'||p.spin==='trim'?p.spin:p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
 const groups=m.parts.map(classOf),tracked=groups.flatMap((g,i)=>g?[i]:[])
 const conflicts=new Map(),ext={},saved=new Map()
 let poses=0
@@ -118,7 +134,7 @@ function run(fold,pitch,crown){
    if(conflicts.has(id))continue
    const idPose=id+' '+[i,b.i].map(j=>{
     const g=groups[j]
-    return !g?'':g==='hood'||g==='pinion'?pitch:g==='net'?[fold,crown]:fold
+    return !g?'':g==='hood'||g==='pinion'||g==='trim'?pitch:g==='net'?[fold,crown]:fold
    }).join(':')
    if(saved.has(idPose))continue
    saved.set(idPose,true)
