@@ -1,8 +1,56 @@
 #!/bin/sh
 # Run with sh Launch-Bean-Workbench-fixed.sh, or chmod +x and run directly.
 set -eu
-if ! command -v python3 >/dev/null 2>&1; then
-    echo "Install Python 3.8+ and Git with your Linux package manager, then retry." >&2
+# Only the package manager runs with elevated privileges.
+online=yes
+for arg do
+    case "$arg" in
+        --offline|--check|-h|--help) online=no ;;
+        *) echo "Usage: $0 [--offline] [--no-browser] [--check]" >&2; exit 2 ;;
+    esac
+done
+
+has() { command -v "$1" >/dev/null 2>&1; }
+python_ready() {
+    has python3 && python3 -I -c 'import sys, http.server; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1
+}
+as_root() {
+    if [ "$(id -u)" = 0 ]; then "$@"
+    elif has sudo; then sudo "$@"
+    elif has doas; then doas "$@"
+    else echo "No sudo or doas available. Ask an administrator to install the missing packages." >&2; return 1
+    fi
+}
+install_missing() {
+    # Function arguments are local to this function. Keep launcher flags intact.
+    set --
+    python_pkg=python3
+    if has apt-get; then manager=apt
+    elif has dnf; then manager=dnf
+    elif has yum; then manager=yum
+    elif has pacman; then manager=pacman; python_pkg=python
+    elif has zypper; then manager=zypper
+    elif has apk; then manager=apk
+    else echo "Unsupported package manager. Install Python 3.8+ and Git manually." >&2; return 1
+    fi
+    if ! python_ready; then set -- "$@" "$python_pkg"; fi
+    if ! has git; then set -- "$@" git; fi
+    echo "Installing missing Workbench dependencies via $manager: $*"
+    case "$manager" in
+        apt) as_root apt-get update && as_root apt-get install -y --no-install-recommends "$@" ;;
+        dnf|yum) as_root "$manager" install -y "$@" ;;
+        pacman) as_root pacman -S --needed --noconfirm "$@" ;;
+        zypper) as_root zypper --non-interactive install "$@" ;;
+        apk) as_root apk add --no-cache "$@" ;;
+    esac
+}
+
+if [ "$online" = yes ] && { ! python_ready || ! has git; }; then
+    install_missing || echo "Automatic installation failed. Checking for a usable local copy." >&2
+    hash -r
+fi
+if ! python_ready; then
+    echo "Python 3.8+ is required. Run the launcher online or install python3 manually." >&2
     exit 1
 fi
 exec python3 -I - "$0" "$@" <<'BEAN_LAUNCHER'
