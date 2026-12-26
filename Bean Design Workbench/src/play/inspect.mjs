@@ -72,7 +72,7 @@ export async function inspect(){
  $('#sources').innerHTML=(op?link(pkg,'Drawings')+link(source.source,'Binder')+link(source.btb,'Interview')+'<p>BEAN reconstruction · '+sheets.length+' indexed sheets. BOM text uses OCR. Check the linked page before using a quantity or weight. Rows describe individual assemblies and revisions. Dimensions and timing are estimates. Interview previews show individual poses only.</p>'+references:'<p>Dimensions describe the displayed mesh. Motion ranges are simulation values.</p>')
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
-  const note=version===currentBio?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
+  const note=version===currentBio?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
   const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
   const links=window.BIO_LOCAL?'':bom+[...bioVersions,1].filter(n=>n!==version).map(n=>{
    const q=new URLSearchParams(params);q.set('rev',n)
@@ -95,7 +95,7 @@ export async function inspect(){
   const p=new V(),mat=new T.Matrix4()
   root.traverseVisible(o=>{
    const g=o.geometry,a=g?.attributes.position
-   if(!o.isMesh||!a||a.count<3||o.material?.visible===false)return
+   if(!o.isMesh||o.userData.serviceTool||!a||a.count<3||o.material?.visible===false)return
    for(let i=0;i<(o.isInstancedMesh?o.count:1);i++){
     if(o.isInstancedMesh){o.getMatrixAt(i,mat);mat.premultiply(o.matrixWorld)}
     else mat.copy(o.matrixWorld)
@@ -313,10 +313,12 @@ export async function inspect(){
     top=Math.max(top,y+z+radius);bottom=Math.max(bottom,-y+z+radius)
    }
    const visit=pieces=>{
-    for(const {body} of set){
+    const boundsOf=body=>{
      const {min,max}=body.geometry.boundingBox
      for(let i=0;i<8;i++)include(point.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyMatrix4(body.matrixWorld).sub(center))
     }
+    for(const {body} of set)boundsOf(body)
+    if(b.bioService&&b.serviceTime)root.traverse(o=>{if(o.userData.serviceTool)boundsOf(o)})
     for(const piece of pieces){
      if(piece.type==='plate'||!piece.held&&Math.hypot(...piece.pos.slice(0,2))>1.06)continue
      include(point.fromArray(piece.pos).sub(center),({panel:.305,algae:.206,coral:.16,crystal:.156,seed:.127})[piece.type]||.089)
@@ -620,7 +622,7 @@ export async function inspect(){
    if(!run&&!close)return fit()
    const box=extent()
    if(!close)box.inspectPath=data.sampleEnvelope
-   fit(null,visible(),box)
+   fit(run?.view||null,visible(),box)
   }
   review=installReview({b,root,parts,stage,scene,profile:program,draw,fit:fitReview,manual:move,pose:()=>state.pose,esc,paint,params})
   if(!review.active)move()

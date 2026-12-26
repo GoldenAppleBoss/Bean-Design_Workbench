@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import vm from 'node:vm'
 const read=n=>fs.readFileSync('src/'+n,'utf8'),asset=n=>JSON.parse(read(n+'.json'))
-const main={},nodes={'#view':main},ctx={BIOBEAN_SOLIDS:asset('bio/v5.1/counts').solids,LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
+const main={},nodes={'#view':main},ctx={BIOBEAN_SOLIDS:asset('bio/v5.2/counts').solids,LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
 vm.runInNewContext(read('organize.js')+';this.hub=Hub',ctx)
 const hub=ctx.hub
 assert.equal(hub.clips.length,32)
@@ -28,7 +28,7 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3821)
   assert.match(data,/<title>Onyx v27/)
  }
- else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean5.1.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
+ else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean5.2.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
  for(let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
  assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
  assert(typeof hub.screens[route]==='function'||read('workbench.js').includes(route+':'))
@@ -45,9 +45,10 @@ for(const [key,name,title,img,target,file] of hub.clips){
 const scenes=hub.clips.filter(c=>c[4]==='reference')
 assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
 hub.screens.biobean()
-for(const rev of [2,3,4,5,5.1])assert(main.innerHTML.includes('rev='+rev+'"'))
-for(const suffix of ['.csv','-custom.csv'])assert(main.innerHTML.includes('play/biobean5.1'+suffix))
-assert(hub.clips.filter(c=>c[4]==='biobean').every(c=>c[5].url.includes('&rev=5.1&')))
+assert(main.innerHTML.includes('inspect=biobean&amp;rev=5.2&amp;run=battery&amp;auto=1'))
+for(const rev of [2,3,4,5,5.1,5.2])assert(main.innerHTML.includes('rev='+rev+'"'))
+for(const suffix of ['.csv','-custom.csv'])assert(main.innerHTML.includes('play/biobean5.2'+suffix))
+assert(hub.clips.filter(c=>c[4]==='biobean').every(c=>c[5].url.includes('&rev=5.2&')))
 hub.screens.reference()
 for(const clip of scenes)assert(main.innerHTML.includes("tab('"+clip[0]+"')"))
 assert(main.innerHTML.includes('href="#playground/rebuilt/dumper"'))
@@ -78,7 +79,7 @@ nodes['#st-cycle'].value=6.5;nodes['#st-cycle'].oninput()
 assert.match(nodes['#st-score'].textContent,/1 RP  ·  Coopertition/)
 hub.screens.projects()
 assert(main.innerHTML.includes(hub.projects.find(p=>p[0]==='strata')[1]))
-assert(nodes['#hub-projects'].innerHTML.includes('BioBean v5.1'))
+assert(nodes['#hub-projects'].innerHTML.includes('BioBean v5.2'))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline Summit'))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline C2'))
 const game=nodes['#game-filter'];game.value='REBUILT';game.onchange()

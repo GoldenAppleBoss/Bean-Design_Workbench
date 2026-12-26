@@ -69,9 +69,15 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v5.1 · beforeCore
+## BioBean v5.2 · beforeCore
 
-Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.1/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, pan with 12 independent clamps, magazine ties and mechanical climb locks. See the [parts list](dist/play/biobean5.1.csv) and [custom parts](src/bio/v5.1/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.1-step/`. From `src/play` run `npm run test:beforecore` after building.
+Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.2/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, flat 1/16-inch 6061 aluminum bellypan, battery service path, magazine ties and mechanical climb locks. See the [parts list](dist/play/biobean5.2.csv) and [custom parts](src/bio/v5.2/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.2-step/`. From `src/play` run `npm run test:beforecore` after building.
+
+Select **Simulation → Battery swap** or open `play/inspect.html?inspect=biobean&rev=5.2&run=battery` to review the rear exit path. The orange thumb wheel identifies the temporary launcher support pin. The pin appears only during service and is excluded from the robot parts list. Animation timing is illustrative.
+
+## BioBean v5.1 archive · beforeCore
+
+Open `play/inspect.html?inspect=biobean&rev=5.1` for the formed pan with twelve independent clamps. [CAD notes](src/bio/v5.1/README.md) · [Parts list](dist/play/biobean5.1.csv) · [Assembly manifest](dist/play/BioBean-v5.1.step.json)
 
 ## BioBean v5 archive · beforeCore
 

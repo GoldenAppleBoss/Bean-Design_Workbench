@@ -1,3 +1,4 @@
+import {serviceFrames} from './bio-service.mjs'
 import {selectBio,currentBio} from './bio-version.mjs'
 // BioBean. mm, Z up, +X forward. Same definition as the analytical STEP.
 // Keep per-occurrence identities in inspection and batch by rigid link in play.
@@ -55,6 +56,8 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
   a.position.fromArray(pivot);g.position.copy(a.position).negate()
   a.name=name;parent.add(a);a.add(g);events.push(o=>run(a,o));return g
  }
+ if(inspect)b.bioService=p.service
+ const service=inspect&&p.service?serviceFrames(p.service,root,frame):null
  for(const {link,joint,pc,pod,rec,geo,phase} of rigs.get(key)){
   if(!frames.has(link)){
    let l=root
@@ -72,7 +75,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
    })
    frames.set(link,l)
   }
-  let parent=frames.get(link)
+  let parent=service?.get(String(rec.studyId))||frames.get(link)
   if(pod>=0){
    const k='azimuth'+pod
    const pivot=[pod>=2?.288925:-.288925,pod%2?.288925:-.288925,.0508]

@@ -54,6 +54,7 @@
   button.disabled=true;button.textContent='Preparing...'
   try{
    // The generated project index lists only current models.
+   if(id==='biobean5.1')return await (await import(new URL('biobean.mjs',root).href)).download(button,5.1)
    if(id==='biobean5')return await (await import(new URL('biobean.mjs',root).href)).download(button,5)
    if(id==='biobean4')return await (await import(new URL('biobean.mjs',root).href)).download(button,4)
    if(id==='biobean3')return await (await import(new URL('biobean.mjs',root).href)).download(button,3)

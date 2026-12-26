@@ -126,7 +126,7 @@ export function prepare(run,options){
  })
  // Find a stable point of capture, respecting the actual run's piece path.
  let capture=null,release=null
- if(!['climb','check'].includes(run.id)){
+ if(!['climb','check','battery'].includes(run.id)){
   for(let j=0;j<160;j++){
    const t=length*j/160
    const held=run.sample(t,options).some(p=>p.held)
@@ -157,6 +157,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===5.1?['BioBean-v5.1.step.json','Archived v5.1 with three independent clamps on each bent pan flange.']
   :id==='biobean'&&b.bioRevision===5?['BioBean-v5.step.json','Archived v5 with one independent deck clamp per rail.']
   :id==='biobean'&&b.bioRevision===4?['BioBean-v4.step.json','Archived v4 with external guides and powered hold.']
   :id==='biobean'&&b.bioRevision===3?['BioBean-v3.step.json','Archived v3.1 assembly. Witness marks show simulated shaft rotation.']
@@ -261,7 +262,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   const metric=b.m.game==='crystal'?['Lift',((b.exitPose?.h||0)).toFixed(1)+'″']:reef?['Lift',((b.ma?.travel??Math.max(0,b.elevator-.49))/.0254).toFixed(1)+'″']:['Flywheel',Math.round(b.rpm||0)+' rpm']
   if(b.chop&&active.run.id==='panel')metric.splice(0,2,'Carriage',((b.returning?.start?.[2]??pieces.find(p=>p.held)?.pos[2]??(1.06-.57*b.panelExtension))/.0254).toFixed(1)+'″')
   if(['climb','summit'].includes(active.run.id))metric.splice(0,2,'Rise',((b.hang?.up||0)/.0254).toFixed(1)+'″')
-  const data=[['Intake',Math.round((b.m.game==='beforecore'?b.mouth:b.deploy||0)*100)+'%'],metric,['Held',String(held)]]
+  const data=active.run.readout?.(time)||[['Intake',Math.round((b.m.game==='beforecore'?b.mouth:b.deploy||0)*100)+'%'],metric,['Held',String(held)]]
   if(!meta.children.length)meta.innerHTML=data.map(([label])=>'<span>'+label+'<b></b></span>').join('')
   data.forEach(([,value],i)=>meta.children[i].lastChild.textContent=value)
   bar.value=time
@@ -352,6 +353,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  function prepareRun(run,start=true){
   setPlay(false);brake(true)
   active=prepare(run,options);limit=active.length;index=-1
+  meta.replaceChildren()
   bar.max=active.length
   steps.replaceChildren()
   for(const [i,s] of active.phases.entries()){
@@ -367,7 +369,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  // camera. Restore the exact frame before returning control to playback.
  data.sampleEnvelope=visit=>{
   if(!active)return
-  const samples=new Set([0,active.length])
+  const samples=new Set([0,active.length,...(active.run.times||[])])
   for(const phase of active.phases){
    samples.add(phase.start+phase.duration*.5)
    samples.add(phase.end)

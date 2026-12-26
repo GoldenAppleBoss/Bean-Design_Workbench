@@ -1,0 +1,50 @@
+{
+  "1492": {
+    "description": "MK ES17-12 Battery",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-1492.STEP",
+    "sha256": "7f61e1ee49711d90fc24db6cbcbe83e1747c395f9a0814921c666a34ed77c5d3",
+    "family": "Robot Battery",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/d4fb95979d4ad65e959318a5",
+    "geometry": "Full supplier part."
+  },
+  "2212": {
+    "description": "Robot Radio V2 (VH-109)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-2212.step",
+    "sha256": "7c85a40a38afed3a97a11c457468772fe64bad16068ff504cffda120de859576",
+    "family": "Robot Radio (VH-109) (2025+)",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/5afcc0ad45a27fa157b0e1c7",
+    "geometry": "Full supplier part."
+  },
+  "PDH": {
+    "description": "REV-11-1850 Power Distribution Hub",
+    "step_url": "https://www.revrobotics.com/content/cad/REV-11-1850.STEP",
+    "sha256": "bb14d12b33e8b21bb49f85166f9fb55e358d3044f85580321a291e3a7b9a1fa9",
+    "family": "Power Distribution Hub (PDH)",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/0ef93e9d0e823b55448015a0",
+    "geometry": "Supplier enclosure, base, board and display. Four solids of 403. Connectors, internal fasteners and details omitted."
+  },
+  "am-3000a": {
+    "description": "NI roboRIO 2.0",
+    "step_url": "https://documents.andymark.com/6e19ed3e825c8c521f57ec510eda860556ac422f134dc584b8342ca4d94be791/am-3000a%20NI%20roboRIO%202.STEP",
+    "sha256": "6e19ed3e825c8c521f57ec510eda860556ac422f134dc584b8342ca4d94be791",
+    "family": "roboRIO",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/9ab551bdb91ea59eeb4479be",
+    "geometry": "Full NI/AndyMark model."
+  },
+  "am-0282": {
+    "description": "Eaton Bussmann 120 A surface mount breaker",
+    "step_url": "https://documents.andymark.com/04a04028b1caeee883fe617c27f6e6646067fbb889c7d48ce72324a0f53653a7/am-0282%20120a%20Circuit%20Breaker.STEP",
+    "sha256": "04a04028b1caeee883fe617c27f6e6646067fbb889c7d48ce72324a0f53653a7",
+    "family": "120A Main Breaker",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/36a27db0718a30acff00a6b0",
+    "geometry": "Surface-only AndyMark STEP. Sewn and capped housing, switch, studs and fasteners. Two open nut and washer pairs omitted."
+  },
+  "CANivore": {
+    "description": "CTRE CANivore",
+    "step_url": "https://raw.githubusercontent.com/CrossTheRoadElec/Device-CADs/master/CANIVORE_CAD/CANivore.STEP",
+    "sha256": "9cf23f0efc267de03c8d246fa0e644bd341b52f6d2281677212862cee03bf97b",
+    "family": "CANivore",
+    "onshape_url": "https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/08a4635ea91cab75a731c3b8",
+    "geometry": "Full CTRE part."
+  }
+}

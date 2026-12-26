@@ -4,12 +4,14 @@ import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 import {Match} from './engine.mjs'
 import {currentBio,selectBio} from './bio-version.mjs'
+import {serviceSample} from './bio-service.mjs'
 import {bioFiles} from './bio-ui.mjs'
 import {pivot,rail,seedPose,seated,passiveLimits} from './bio-pick.mjs'
 import {launchTrack} from './bio-motion.mjs'
 import {riseLanes,bendLanes,indexLanes} from './bio-channel.mjs'
 import {cad,robot,chassis} from './models.mjs'
-import {Box3,Vector3} from 'three'
+import {Box3,Vector3,Matrix4} from 'three'
+import {applyPose,manualPose,prepare,profile} from './review.mjs'
 const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/dist/play/':'../../dist/play/',import.meta.url)
 const read=n=>fs.readFileSync(new URL(n,root))
 globalThis.fetch=async url=>new Response(read(url))
@@ -49,35 +51,57 @@ for(const track of v3.tracks){
 }
 // Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
-const current=JSON.parse(gunzipSync(read('biobean5.1.bin')))
-const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/counts.json',import.meta.url)))
-const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/metrics.json',import.meta.url)))
-assert.equal(current.source,JSON.parse(read('BioBean-v5.1.step.json')).sha256)
+const current=JSON.parse(gunzipSync(read('biobean5.2.bin')))
+const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/counts.json',import.meta.url)))
+const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/metrics.json',import.meta.url)))
+assert.equal(current.source,JSON.parse(read('BioBean-v5.2.step.json')).sha256)
 assert.notEqual(current.source,v3.source)
-assert.equal(currentBio,5.1)
+assert.equal(currentBio,5.2)
 assert.equal(selectBio(3.1),3)
-assert.equal(selectBio(0),5.1)
-for(const file of ['BioBean-v5.1.step.json','biobean5.1.csv','biobean5.1-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
+assert.equal(selectBio(0),5.2)
+assert.equal(selectBio(5.1),5.1)
+for(const file of ['BioBean-v5.2.step.json','biobean5.2.csv','biobean5.2-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
 assert.notEqual(current.source,v5.source)
 assert.equal(v5.parts.length,1477)
 assert.equal(v5.solids,1941)
 assert.equal(v5.parts.filter(p=>p[1]==='Permanent deck clamp').length,4)
-assert.equal(current.parts.length,1509)
-assert.equal(current.solids,1973)
+const v51=JSON.parse(gunzipSync(read('biobean5.1.bin')))
+assert.equal(v51.source,JSON.parse(read('BioBean-v5.1.step.json')).sha256)
+assert.notEqual(current.source,v51.source)
+assert.equal(v51.parts.length,1509)
+assert.equal(v51.solids,1973)
 const v4=JSON.parse(gunzipSync(read('biobean4.bin')))
 assert.equal(v4.source,JSON.parse(read('BioBean-v4.step.json')).sha256)
 assert.notEqual(current.source,v4.source)
 const named=key=>current.parts.filter(x=>x[1]===key)
-const clamps=named('Permanent deck clamp')
+const clamps=v51.parts.filter(p=>p[1]==='Permanent deck clamp')
 assert.equal(clamps.length,12)
-assert.equal(named('Backer captive through bolt').length,16)
+assert.equal(v51.parts.filter(p=>p[1]==='Backer captive through bolt').length,16)
 // The extra clamps sit farther out on the end rails to clear the side motors.
 for(const sign of [-1,1])for(const [axis,cross,span] of [[3,7,177.8],[7,3,152.4]]){
  const railBolts=clamps.map(p=>p[8]).filter(p=>Math.abs(p[axis]-sign*296.6195)<.001)
  assert.deepEqual(railBolts.map(p=>p[cross]).sort((a,b)=>a-b),[-span,0,span])
  assert(railBolts.every(p=>p[11]===57.15))
+}
+// The 5.2 sheet must have exactly two Z levels. Mesh coordinates are
+// hundredths of a millimetre and the top is flush with the tube bottoms.
+const pans=named('Flat bellypan • 6061')
+assert.equal(pans.length,1)
+assert.equal(pans[0][5],'6061')
+const zLevels=new Set(current.mesh[pans[0][3]][0].filter((_,i)=>i%3===2))
+assert.deepEqual([...zLevels].sort((a,b)=>a-b),[4286,4445])
+const deckBolts=named('Permanent deck clamp')
+assert.equal(deckBolts.length,40)
+assert.equal(named('Backer captive through bolt').length,16)
+for(const sign of [-1,1])for(const [axis,cross,n] of [[3,7,11],[7,3,9]]){
+ const seats=deckBolts.map(p=>p[8]).filter(m=>Math.abs(m[axis]-342.9*sign)<.001)
+ assert.equal(seats.length,n)
+ assert(seats.every(m=>m[10]===1),'Deck clamps must enter vertically')
+ const u=seats.map(m=>m[cross]).sort((a,b)=>a-b)
+ assert.equal(u[0],-u.at(-1))
+ assert(u.every((v,j)=>j===0||v>u[j-1]&&v-u[j-1]<38.11))
 }
 for(const name of ['LL4 window bracket','Formed aluminum camera bridge','Rear aim camera']){
  const rows=named(name)
@@ -94,9 +118,9 @@ assert.equal(named('LL4 through screw').length,4)
 assert.equal(named('Guard threaded standoff').length,6)
 const [liner]=named('Internal Seed liner')
 assert.equal(liner[6],'Lift')
-const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/ground.json',import.meta.url)))
+const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/ground.json',import.meta.url)))
 assert(numbers.deployed.Kicker[0]>=30&&numbers.deployed.Intake[0]>=20)
-const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/as-built-channel.json',import.meta.url)))
+const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/as-built-channel.json',import.meta.url)))
 assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json',import.meta.url))))
 assert.equal(current.parts.length,counts.occurrences)
 assert.equal(current.solids,counts.solids)
@@ -109,7 +133,7 @@ for(const variant of ['MK5nA','MK5nB']){
 }
 for(const [name,n] of [['Barn traction loop',4],['Barn traction 30T HTD',12],['Lift roller silicone',1],['Cleated tread',0],['Bias pad',0],
  ['Flared Seed guide',0],['Internal Seed liner',2],['Hopper through tie',2],['Hopper rail anchor',8],
- ['Magazine locating collar',8],['Cross pan • integral bent flanges',1],['Barn root screw',8],
+ ['Magazine locating collar',8],['Cross pan • integral bent flanges',0],['Barn root screw',8],
  ['Barn lift lock sliding dog',2],['Barn tread lock sliding dog',2]]){
  assert.equal(current.parts.filter(p=>p[1]===name).length,n,name)
 }
@@ -123,8 +147,8 @@ for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upp
  const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean5.1.csv').toString('utf8')
-const custom=read('biobean5.1-custom.csv').toString('utf8')
+const bom=read('biobean5.2.csv').toString('utf8')
+const custom=read('biobean5.2-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
 assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
@@ -191,7 +215,7 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v5.1')
+assert.equal(m.bots[0].m.name,'BioBean v5.2')
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg)<.01)
 assert(Math.abs(m.bots[0].top-metrics.stowed.hi[2]*.001)<.001)
 assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
@@ -212,7 +236,8 @@ function checkSwerve(model){
  }
  model.tick(m.bots[0])
 }
-function checkEnvelope(model){
+function checkEnvelope(model,version=currentBio){
+ const envelope=version===currentBio?metrics:JSON.parse(fs.readFileSync(new URL(`../bio/v${version}/metrics.json`,import.meta.url)))
  checkSwerve(model)
  for(const [leg,trackTravel,lift,tread] of [[1/12,.003125,1.9,1.1],[1,.8875,0,0]]){
   model.tick({...m.bots[0],leg,trackTravel})
@@ -230,18 +255,83 @@ function checkEnvelope(model){
   model.tick({...m.bots[0],...pose})
   const box=new Box3().setFromObject(model,true)
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
-   const delta=corner.multiplyScalar(1000).distanceTo(new Vector3(...metrics[name][key]))
+   const delta=corner.multiplyScalar(1000).distanceTo(new Vector3(...envelope[name][key]))
    assert(delta<.1,name+' '+key+' diverged from CAD by '+delta.toFixed(4)+' mm')
   }
  }
  model.tick(m.bots[0])
 }
+function checkService(b,model){
+ const runs=profile(b).runs,study=runs.find(r=>r.id==='battery')
+ if(b.bioRevision<5.2){assert(!study,'Battery service cannot be replayed on an older frame');return}
+ assert(study)
+ const plan=prepare(study,{}),nodes=new Map()
+ model.traverse(o=>{for(const rec of o.userData.records||[])nodes.set(rec.studyId,o)})
+ const tracks=b.bioService.groups,seen=new Set()
+ for(const group of tracks){
+  for(const id of group.ids){
+   assert(nodes.has(String(id))&&!seen.has(String(id)),group.name+' occurrence '+id)
+   seen.add(String(id))
+  }
+  for(const [i,f] of group.frames.entries()){
+   assert(f.every(Number.isFinite)&&f[0]>=0&&f[0]<=plan.length+1e-6)
+   assert(!i||f[0]>group.frames[i-1][0])
+  }
+ }
+ const battery=nodes.get('3001')
+ assert(battery?.name.startsWith('Battery • MK ES17-12')&&seen.has('3001'))
+ const fixed=current.parts.filter(p=>p[2]===2||p[1]==='Flat bellypan • 6061'||p[1]==='Permanent deck clamp'||p[1]==='Drilled 2 × 1 rail')
+ const sample=t=>{assert.deepEqual(study.sample(t),[]);applyPose(model,b)}
+ sample(0)
+ const home=new Map(fixed.map(row=>[row[0],nodes.get(row[0]).matrixWorld.clone()]))
+ let travel=0
+ // Scrub out of order. The model must reproduce every keyed translation
+ // and pivot without moving the bellypan, fasteners, rails or modules.
+ for(const group of tracks)for(const [t,x,y,z,angle=0] of [...group.frames].reverse()){
+  sample(t)
+  const [px,py,pz]=(group.pivot||[0,0,0]).map(v=>v*.001)
+  const expected=new Matrix4().makeTranslation(px+x*.001,py+y*.001,pz+z*.001)
+  if(angle){
+   const direction=new Vector3()
+   direction[group.axis]=1
+   expected.multiply(new Matrix4().makeRotationAxis(direction,angle*Math.PI/180))
+  }
+  if(group.scaleZ)expected.multiply(new Matrix4().makeScale(1,1,serviceSample(group.scaleZ,t)[0]))
+  expected.multiply(new Matrix4().makeTranslation(-px,-py,-pz))
+  for(const id of group.ids){
+   const actual=nodes.get(String(id)).matrixWorld.elements
+   assert(actual.every((v,i)=>Math.abs(v-expected.elements[i])<1e-7),group.name+' at '+t)
+  }
+  for(const [id,matrix] of home)assert(matrix.equals(nodes.get(id).matrixWorld),'Moved fixed structure '+id)
+  travel=Math.max(travel,new Vector3().setFromMatrixPosition(battery.matrixWorld).length())
+ }
+ assert(travel>.18,'Service motion must carry the battery clear')
+ for(const group of tracks.filter(g=>g.scaleZ))for(const [t,scale] of group.scaleZ){
+  sample(t)
+  for(const id of group.ids)assert(Math.abs(nodes.get(String(id)).matrixWorld.elements[10]-scale)<1e-7,'Spring compression')
+ }
+ const pin=tracks.find(g=>g.pin)
+ assert(pin&&pin.show[1]>pin.show[0])
+ sample((pin.show[0]+pin.show[1])/2)
+ const tool=model.getObjectByName('Launcher service pin')
+ assert(tool&&tool.children.filter(o=>o.geometry.type==='CylinderGeometry').length===pin.pin.segments.length)
+ assert(tool.getWorldPosition(new Vector3()).distanceTo(new Vector3(...pin.pin.center).multiplyScalar(.001))<1e-7)
+ assert.equal(b.deploy,1)
+ sample(plan.length)
+ assert(!model.getObjectByName('Launcher service pin'))
+ const identity=new Matrix4()
+ for(const id of seen)assert(nodes.get(id).matrixWorld.equals(identity),'Service part did not return to its seat '+id)
+ sample(plan.length*.5)
+ manualPose(b,{intake:0,drive:0,pitch:0,leg:0});applyPose(model,b)
+ for(const id of seen)assert(nodes.get(id).matrixWorld.equals(identity),'Manual reset '+id)
+}
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,current]]){
- const preview=await robot({...m.bots[0],bioRevision:version})
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,current]]){
+ const bot={...m.bots[0],bioRevision:version},preview=await robot(bot)
+ checkService(bot,preview)
  assert.equal(preview.userData.bio.version,version)
  assert.equal(preview.userData.bio.occurrences,pack.parts.length)
- if(version>=5)checkEnvelope(preview)
+ if(version>=5)checkEnvelope(preview,version)
 }
 chassis.inspect=false
 const field=await cad('beforecore')
@@ -281,7 +371,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+current.solids+' v5.1 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v5.2 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

@@ -11,7 +11,7 @@ const inputs = file => fs.readFileSync(path.join(__dirname, file))
 const gzipJson = file => JSON.parse(z.gunzipSync(inputs(file)))
 const archives = ['onyx-v1','onyx-v2','sounder','keystone','strata-d']
 const projects = ['strata','biobean','reference','summit','h2','capture','hopper','relay','park','climb','lowline']
-const variants = ['archive-f','biobean-v2','biobean-v3','biobean-v4','biobean-v5',...'ABCDEFG'.split('').map(x=>'bio-'+x),...archives]
+const variants = ['archive-f','biobean-v2','biobean-v3','biobean-v4','biobean-v5','biobean-v5.1',...'ABCDEFG'.split('').map(x=>'bio-'+x),...archives]
 const models = [...projects,...variants]
 const vector = (...args) => new T.Vector3(...args)
 const transform = (p,a,scale=1,order='ZYX') => new T.Matrix4()
@@ -65,7 +65,7 @@ function assembly(id, add) {
   } else if (id.startsWith('biobean')) {
     // Use the full occurrence meshes, including bearings and hardware. The
     // optional play LOD is for six-robot matches only.
-    const model = gzipJson('../dist/play/biobean'+(id==='biobean'?'5.1':id.at(-1))+'.bin')
+    const model = gzipJson('../dist/play/biobean'+(id==='biobean'?'5.2':id.slice('biobean-v'.length))+'.bin')
     for (const [,,,mesh,color,material,,,m] of model.parts) {
       const matrix = new T.Matrix4().set(...m,0,0,0,1).scale(vector(.01,.01,.01))
       add(...model.mesh[mesh],matrix,color,material==='Polycarbonate' ? .4 : 1)

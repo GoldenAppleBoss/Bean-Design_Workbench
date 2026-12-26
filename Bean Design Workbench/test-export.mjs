@@ -22,8 +22,8 @@ for(const [id,name]of projects){
  if(id==='strata')continue
  let bytes
  if(id==='biobean'){
-  assert.equal(cad[id].url,'play/BioBean-v5.1.step.json')
-  assert.deepEqual(JSON.parse(read('dist/step/projects.json'))[id],['BioBean v5.1',cad[id].url])
+  assert.equal(cad[id].url,'play/BioBean-v5.2.step.json')
+  assert.deepEqual(JSON.parse(read('dist/step/projects.json'))[id],['BioBean v5.2',cad[id].url])
   const {assembly}=await import('./dist/step/biobean.mjs')
   const file=new URL('dist/'+cad[id].url,import.meta.url)
   const result=await assembly(file)
