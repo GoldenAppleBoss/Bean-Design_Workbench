@@ -1,6 +1,6 @@
-/* Dumper F3. Two-level BVH: conservative swept bounds for rejection only.
-   Each leaf resolves against the indexed triangles of its own CAD occurrence.
-   Shared parts share local trees. Input mesh coordinates are in thousandths. */
+/* Dumper F3. Two-level BVH: conservative bounds for rejection only.
+   Use finite round cord spans between the live net knots. Resolve other
+   occurrences on their indexed CAD triangles, in thousandths of an inch. */
 ;(function(root){
 'use strict'
 const cache=new WeakMap()
@@ -92,6 +92,16 @@ function matrix({pos,angle:[a,b,c],scale}){
 }
 function bound(o,pose,pad){
  const m=o.m=matrix(pose),q=o.g.b,b=o.b
+ if(o.p.edge){
+  // Exact support of a radius-r disk perpendicular to the world axis.
+  // Use the knot distance, not the rounded endpoints of the display mesh.
+  const half=.5*m[12]*o.p.size[0],r=root.DF.cord*.5
+  for(let i=0;i<3;i++){
+   const extent=Math.abs(m[i])*half+r*Math.sqrt(Math.max(0,1-m[i]*m[i]))
+   b[i]=m[9+i]-extent;b[i+3]=m[9+i]+extent
+  }
+  return
+ }
  let [x,y,z,u,v,w]=q
  if(o.spin){
   x=z=-o.g.r;u=w=o.g.r
@@ -108,6 +118,37 @@ function bound(o,pose,pad){
   b[i+3]=m[i+9]+a*(a<0?x:u)+c*(c<0?y:v)+d*(d<0?z:w)+pad
  }
 }
+// Exact closest point on the capped cylinder. All local coordinates here
+// are stretched inches. A cap ends at the shared knot, with no spherical
+// overhang that would load the next span early. The returned vector points
+// to the surface from the center of the fuel.
+function cordContact(x,y,z,half,r2){
+ const radius=root.DF.cord*.5,rho=Math.sqrt(y*y+z*z)
+ const axial=Math.abs(x)-half,radial=rho-radius,sign=x<0?-1:1
+ const u=rho?y/rho:1,v=rho?z/rho:0
+ let d,nx,ny,nz
+ if(axial>0&&radial>0){
+  d=Math.sqrt(axial*axial+radial*radial)
+  nx=sign*axial/d;ny=u*radial/d;nz=v*radial/d
+ }else if(axial>=radial){
+  d=axial;nx=sign;ny=nz=0
+ }else{
+  d=radial;nx=0;ny=u;nz=v
+ }
+ if(d>=0&&d*d>=r2)return null
+ return {x:-nx*d,y:-ny*d,z:-nz*d,nx,ny,nz,d,face:null}
+}
+// At a coincident center, the distance vector carries no direction.
+// Preserve the triangle normal so the contact cannot silently disappear.
+function faceNormal(g,h,s){
+ const {v,t}=g,i=3*h.face,a=3*t[i],b=3*t[i+1],c=3*t[i+2]
+ const x=(v[b]-v[a])*s,y=v[b+1]-v[a+1],z=v[b+2]-v[a+2]
+ const u=(v[c]-v[a])*s,w=v[c+1]-v[a+1],r=v[c+2]-v[a+2]
+ const X=y*r-z*w,Y=z*u-x*r,Z=x*w-y*u,length=Math.hypot(X,Y,Z)
+ if(!length)return false
+ h.nx=X/length;h.ny=Y/length;h.nz=Z/length
+ return true
+}
 function resolve(o,state,p,r2,out){
  const {g}=o
  if(o.tick!==state.tick){
@@ -116,14 +157,24 @@ function resolve(o,state,p,r2,out){
  }
  const m=o.m,dx=p[0]-m[9],dy=p[1]-m[10],dz=p[2]-m[11],s=m[12]
  const x=(dx*m[0]+dy*m[1]+dz*m[2])/s,y=dx*m[3]+dy*m[4]+dz*m[5],z=dx*m[6]+dy*m[7]+dz*m[8]
- const inv=Math.max(1,1/(s*s))
- if(dist(g.b,x,y,z)>=r2*inv)return
- if(!g.tree)g.tree=build(g)
- const h={d:r2,limit:r2*inv,inv}
- near(g.tree,g,h,x,y,z,s)
- if(h.d>=r2||h.d<1e-18)return
- const d=Math.sqrt(h.d),X=h.x,Y=h.y,Z=h.z
- const nx=-(m[0]*X+m[3]*Y+m[6]*Z)/d,ny=-(m[1]*X+m[4]*Y+m[7]*Z)/d,nz=-(m[2]*X+m[5]*Y+m[8]*Z)/d
+ let h
+ if(o.p.edge){
+  h=cordContact(x*s,y,z,o.p.size[0]*s*.5,r2)
+  if(!h)return
+ }else{
+  const inv=Math.max(1,1/(s*s))
+  if(dist(g.b,x,y,z)>=r2*inv)return
+  if(!g.tree)g.tree=build(g)
+  h={d:r2,limit:r2*inv,inv}
+  near(g.tree,g,h,x,y,z,s)
+  if(h.d>=r2)return
+  h.d=Math.sqrt(h.d)
+  if(h.d>1e-9){
+   h.nx=-h.x/h.d;h.ny=-h.y/h.d;h.nz=-h.z/h.d
+  }else if(!faceNormal(g,h,s))return
+ }
+ const {d,x:X,y:Y,z:Z,nx:i,ny:j,nz:k}=h
+ const nx=m[0]*i+m[3]*j+m[6]*k,ny=m[1]*i+m[4]*j+m[7]*k,nz=m[2]*i+m[5]*j+m[8]*k
  const cx=dx-d*nx,cy=dy-d*ny,cz=dz-d*nz
  let vx=0,vy=0,vz=0
  // Exact instantaneous speed of a rotating surface. For the coupled
@@ -139,7 +190,7 @@ function resolve(o,state,p,r2,out){
   const rate=state.rates[root.DF.shaft(o.p)]||0
   vx+=rate*(m[4]*cz-m[5]*cy);vy+=rate*(m[5]*cx-m[3]*cz);vz+=rate*(m[3]*cy-m[4]*cx)
  }
- // Strand reaction uses the material coordinate of this exact triangle
+ // Strand reaction uses the material coordinate of this exact surface
  // contact. Nodes stay at either end even when the cord stretches.
  const fraction=o.p.edge?Math.max(0,Math.min(1,.5+(x+X/s)/o.p.size[0])):0
  out.push({nx,ny,nz,d,vx,vy,vz,part:o.p,face:h.face,fraction})
@@ -157,6 +208,7 @@ class Contacts{
   if(!cache.has(model.mesh))cache.set(model.mesh,model.mesh.map(mesh))
   const shapes=cache.get(model.mesh)
   const place=root.DF.placement(model,{})
+  this.place=place;this.rates={}
   this.items=model.parts.map(p=>{
    const spin=p.spin&&!['fold','foldMotor','trim'].includes(p.spin)
    const moves=!!(p.motion||p.slide||p.shoe||p.fourbar||p.spin&&!spin)
@@ -169,8 +221,12 @@ class Contacts{
   this.moving=this.items.filter(o=>o.moves&&!o.p.edge)
   this.tree=split(this.items.filter(o=>!o.p.edge),4);this.tick=0
  }
- update(q,rates,dt){
+ update(input,rates,dt){
   const last=this.last,m=this.model
+  // The caller can reuse the same pose and height buffer every tick.
+  // Snapshot motion before refitting or differentiating the previous pose.
+  const q={...input,fold:input.fold??0,pitch:input.pitch??0,net:input.net?.slice()}
+  q.wall??=root.DF.wallAt(m,q.fold)
   const move=!last||last.fold!==q.fold||last.pitch!==q.pitch||last.wall!==q.wall
   this.dt=dt;this.rates=rates;this.tick++
   this.place=root.DF.placement(m,q)
@@ -182,7 +238,7 @@ class Contacts{
   // Refit on large motion, or every eight ticks during a sweep. The extra
   // margin bounds travel between refits. Narrow phase always uses this tick.
   const prev=this.at
-  if(move&&(!prev||this.tick-this.refit>=8||Math.abs(prev.fold-q.fold)>.7||Math.abs(prev.pitch-q.pitch)>.7||Math.abs((prev.wall??root.DF.wallAt(m,prev.fold))-(q.wall??root.DF.wallAt(m,q.fold)))>.5||prev.fold<96&&q.fold>=96)){
+  if(move&&(!prev||this.tick-this.refit>=8||Math.abs(prev.fold-q.fold)>.7||Math.abs(prev.pitch-q.pitch)>.7||Math.abs(prev.wall-q.wall)>.5||prev.fold<96&&q.fold>=96)){
    for(const o of this.moving)bound(o,this.place(o.p),.8)
    refit(this.tree);this.at=q;this.refit=this.tick
   }

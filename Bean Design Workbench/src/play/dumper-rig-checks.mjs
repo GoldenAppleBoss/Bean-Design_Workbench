@@ -6,7 +6,7 @@ import {createRequire} from 'node:module'
 import * as T from 'three'
 import {chassis,colors,robot} from './models.mjs'
 import {lineup,Match} from './engine.mjs'
-import {manualPose,applyPose,profile,prepare} from './review.mjs'
+import {manualPose,applyPose,profile,prepare,frameTime,frameAt,lastFrame} from './review.mjs'
 import {drum} from './mechanisms.mjs'
 import {f3} from './dumper-f3.mjs'
 import {packDumper,readModel,source} from './pack-dumper-f3.cjs'
@@ -160,6 +160,7 @@ const runs=profile(b).runs
 assert.deepEqual(runs.map(r=>r.id),['fuel','ferry','check','hopper'])
 for(const run of runs){
  const opt={count:4},{length,capture,release}=prepare(run,opt)
+ for(let k=0;k<=lastFrame(length);k++)assert.equal(frameAt(frameTime(k,length),length),k)
  if(run.id==='check'){
   const span=run.steps.at(-1).duration
   run.sample(length-span*.75)
@@ -173,6 +174,26 @@ for(const run of runs){
    const {length,capture,release}=prepare(run,options)
    const {departed,remaining,spilled,frames}=trial
    assert.equal(trial.hopperFirst,hopperFirst)
+   assert.equal(lastFrame(length),frames.length-1)
+   const source=master.fixtures[f3.capacity]
+   assert(source.data.contacts>0,'Settled trial starts with fuel touching the net')
+   assert.equal(trial.initial.contacts,source.data.contacts)
+   assert.deepEqual(frames[0][5],source.net.heights.map(z=>Math.round(z*1000)))
+   assert.equal(frames[0][2].length,source.balls.length)
+   for(const [i,p] of source.balls.entries()){
+    assert(p.p.every((n,j)=>Math.abs(n*inch-frames[0][2][i][j])<.000006))
+    assert.equal(frames[0][4][i].length,p.patches.length)
+   }
+   const active=frames.filter(f=>f[6].running)
+   assert(active.length>0,'Expected pulse control throughout discharge')
+   assert(!frames[0][6].running&&!frames.at(-1)[6].running)
+   assert(active.every(f=>[f[6].amplitude,f[6].torque,f[6].resistance,f[6].target].every(Number.isFinite)))
+   assert(Math.max(...active.map(f=>f[6].amplitude))>active[0][6].amplitude,'Pulse amplitude did not rise')
+   for(const i of [0,trial.hold,trial.first,trial.last,lastFrame(length),trial.first-1,trial.first]){
+    run.sample(frameTime(i,length),options)
+    assert.deepEqual(b.hopper.pid,frames[i][6],'Reversible frame '+i)
+    assert.equal(b.hopper.angle,frames[i][0][0])
+   }
    assert.equal(run.sample(0,options).length,f3.capacity)
    assert.equal(run.sample(capture,options).filter(p=>p.held).length,f3.capacity)
    const settled=b.hopper.net
@@ -184,15 +205,17 @@ for(const run of runs){
    if(!remaining)assert.equal(run.sample(release,options).filter(p=>p.held).length,0)
    else assert.equal(release,null)
    assert.equal(run.sample(length,options).filter(p=>p.held).length,remaining)
-   // Equal load, solvers and seed. The first actuator to move must match
-   // the checkbox, including when the clip is sought backwards.
-   const arm=frames.findIndex(([s])=>s[0]>.03),wall=frames.findIndex(([s])=>s[1]<f3.deploy-.006)
+   // Both modes command pulses immediately. The arm starts compressing
+   // at the cam's 24° take-up angle, after the initial agitation stroke.
+   const arm=frames.findIndex(([s])=>s[0]>24*Math.PI/180),wall=frames.findIndex(([s])=>s[1]<f3.deploy-.006)
+   const pulse=frames.findIndex(f=>f[6].running)
+   assert(pulse>=trial.hold&&pulse<=trial.first&&pulse<Math.min(arm,wall))
    assert(arm>=0&&wall>=0&&((arm>wall)===hopperFirst),'Check command order, arm '+arm+' wall '+wall)
    run.sample(Math.min(arm,wall)/60,options)
    assert.equal(b.hopper.front,frames[Math.min(arm,wall)][0][1])
    run.sample(capture,options)
    assert.deepEqual(b.hopper.net,settled)
-   console.log(hopperFirst?'Hopper first':'Intake first',{departed,remaining,spilled,arm,wall})
+   console.log(hopperFirst?'Hopper first':'Intake first',{departed,remaining,spilled,arm,wall,pulses:trial.jogs,backoffs:trial.backoffs})
   }
  }else if(run.id!=='check'){
   assert.equal(run.sample(capture,opt).filter(p=>p.held).length,4)

@@ -1,0 +1,39 @@
+Dumper F3   |   Gravity packing control
+
+In this experiment the most fuel held in the hopper alone while staying
+within the 30 in final cord-length screen was 49. The 56-piece trial also
+held four pieces in the throat and three in the intake nip. All four trials
+holding 50 or more in the hopper alone required more than 30 in of cord.
+
+Run node packing-check.cjs to repeat the trials. The script also accepts a
+list of trial sizes, for example node packing-check.cjs 55 59.
+
+Placed  Hopper  Throat  Nip  Outside  Retained  Cord in  Peak in/s  RMS in/s  Time s
+    48      42       2    4        0        44   27.918      3.823     0.702    10.5
+    50      45       2    3        0        47   28.606      3.194     0.592    10.0
+    52      48       1    3        0        49   29.031      1.582     0.512     8.5
+    54      47       3    4        0        50   29.134      1.688     0.510     8.5
+    55      49       2    4        0        51   30.424      3.038     0.600     9.5
+    56      49       4    3        0        53   29.600      3.274     0.633     8.5
+    57      53       2    2        0        55   30.891      3.202     0.609    15.0
+    58      51       3    4        0        54   30.608      3.911     0.918    11.5
+    59      55       3    1        0        58   31.132      3.070     0.567     8.0
+    60      53       4    3        0        57   30.886      2.914     0.533     8.5
+
+Retained counts the hopper and throat together. The nip is the pinch area
+under the pickup. Cord is the maximum length of any simulated strand during
+the last half-second. Both speeds cover all fuel over that same interval.
+The solver advances at 960 Hz. It stops after three consecutive half-second
+windows below 4 in/s peak and 1.5 in/s RMS, with a minimum run of 8 s and a
+16 s timeout. Every reported trial met the stopping criterion.
+
+This control tests an arranged stack under gravity. No roller is powered.
+A temporary open top gives the first 48 pieces room for three staggered
+layers. Extra fuel starts in a centered pattern above them. Every starting
+position clears the CAD, the net, and the other pieces. Initial net rise
+is 8.1 in for 48 pieces and 13.3 in for the other trials. Tension ramps
+over 1.5 s. This assumes a fixture could hold the net open beyond its
+normal working length. The 30 in screen applies only to the final window.
+Real cord stiffness, available slack, anchoring strength and foam friction
+require measurements. Each row uses one arrangement, so capacity can vary
+with packing. Use the separate ground-fed trials for achievable intake loads.

@@ -41,13 +41,13 @@ const Hub=(()=>{
   ...[
    ['pickup','Ground intake','Feed 1–96 balls in up to four lanes. Compare hopper-first and intake-first pressure, with or without pulse assist.'],
    ['burst','Four-wide burst','Watch three rows feed. Compare the final row with the wall held open and with the intake folding.'],
-   ['full','36-ball discharge','Watch the loaded net flex and compare both compression orders. Toggle pulse assist to see which balls stay trapped.'],
+   ['full','Preloaded discharge','Choose a 36–60 ball study. Review net contact at frame zero and watch the intake controller respond to resistance.'],
    ['pass','Pass','The hood turns 10°. Check the actual exit direction and first landing.'],
    ['close','Hub shot','Track one ball from the roller bed through the primer and live hood into the hub.'],
    ['drop','Hopper handoff','Drop a ball onto the roller bed and follow the handoff to the primer.'],
    ['deploy','Deployment','Lower the intake and extend the sliding wall through its 11.6 in stroke.'],
    ['return','Fold and compress','Watch the intake lift through a 24° dwell before the wall sweeps the hopper.'],
-   ['load','36-ball layout','Inspect the packing study with the cover raised 6.55 in. Use 36-ball discharge to test the loaded feed.']
+   ['load','Fill and settle','Follow fuel moving through the pickup, then measure how many balls stay in the hopper, throat and intake.']
   ].map(([mode,title,description])=>[mode==='deploy'?'dumper':'dumper-'+mode,'Dumper F3',title,'dumper','reference',{url:dumperViewer+'?run='+mode+(mode==='pickup'?'&count=24&lanes=3':'')},'Interactive',description]),
   ['relay-shot','Relay','Pickup & shot','relay','relay',RELAY_DATA.files.shot,'Shot cycle','Watch the original raised conveyor feed both lanes.'],
   ['low-shot','Lowline','Pickup & shot','lowline','lowline',LOW.files.shot,'Shot cycle','Inspect the low deck and the original shooter.'],

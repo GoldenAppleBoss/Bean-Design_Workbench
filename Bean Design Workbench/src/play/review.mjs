@@ -9,11 +9,17 @@ import {reefManual,reefReview,reefHeld} from './review-reef.mjs'
 import {rebuiltManual,rebuiltReview} from './review-rebuilt.mjs'
 import {chopManual,chopReview} from './review-chop.mjs'
 import {itemShape,itemColor} from './models.mjs'
-import {shapeFuel} from './dumper-foam.mjs'
+import {shapeFuel,foamSurface} from './dumper-foam.mjs'
 import {interviews} from './interviews.mjs'
 import {referenceStrip} from './comparisons.mjs'
 
 const rad=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+// F3 recordings contain a sample every 16 DEM steps. Keep the scrubber
+// on integer frames even at 0.1× while the playback clock runs continuously.
+export const reviewHz=60
+export const lastFrame=length=>Math.ceil(length*reviewHz-1e-7)
+export const frameAt=(t,length)=>t>=length-1e-9?lastFrame(length):clamp(Math.round(t*reviewHz),0,lastFrame(length))
+export const frameTime=(n,length)=>clamp(Math.round(n)/reviewHz,0,length)
 export function profile(b){
  if(b.m.upload||b.m.id==='op25')return null
  return b.chop?chopReview(b):b.m.game==='reef'?reefReview(b):b.m.game==='rebuilt'?rebuiltReview(b):studyReview(b)
@@ -32,6 +38,7 @@ export function manualPose(b,p,spin={}){
  if(b.m.id==='dumper'){
   b.contactAngles=null
   b.hopper.net=null
+  b.hopper.pid=null
   b.hopper.crown=f3.rim
   b.rearBelt=b.belt*f3.bank2/f3.bank1
   b.primer=b.belt*f3.primer/f3.bank1
@@ -102,7 +109,7 @@ export function stageParts(parts){
  }
  return (b,on)=>{for(const fn of marks)fn(b,on)}
 }
-export function playerPieces(scene){
+export function playerPieces(scene,contactFuel=false){
  const pool=new Map()
  return list=>{
   for(const objects of pool.values())for(const o of objects)o.visible=false
@@ -112,7 +119,7 @@ export function playerPieces(scene){
    let mesh=objects.find(o=>!o.visible)
    if(!mesh){
     const fixture=p.type==='plate'
-    const geom=fixture?new T.BoxGeometry():itemShape(p.type,1)
+    const geom=fixture?new T.BoxGeometry():contactFuel&&p.type==='fuel'?foamSurface():itemShape(p.type,1)
     const color=fixture?0x748a9e:geom.attributes.color?0xffffff:itemColor(p.type,1)
     const mat=new T.MeshStandardMaterial({color,vertexColors:!!geom.attributes.color,side:T.DoubleSide,roughness:.68,transparent:fixture,opacity:fixture?.6:1})
     mesh=new T.Mesh(geom,mat);mesh.name='Review '+p.type
@@ -152,7 +159,7 @@ export function prepare(run,options){
 export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,pose,esc,paint,params,stage}){
  const host=document.querySelector('#review'),panel=document.querySelector('#panel')
  const id=b.m.id,reef=b.m.game==='reef',rebuilt=b.m.game==='rebuilt',ref=interviews[id]
- const drawPieces=playerPieces(scene),traces=stageParts(parts)
+ const drawPieces=playerPieces(scene,id==='dumper'),traces=stageParts(parts)
  const options={level:4,entry:.7,count:id==='note'?1:3,hopperFirst:params.get('hopperFirst')!=='0'}
  let active=null,time=0,playing=false,speed=1,raf=0,last=null,index=-1,limit=0,loops=false,ghost=false,trace=true,manualHeld=null,shot=null
  const spin={},motor={},before={}
@@ -180,6 +187,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  <div class="rv-options" hidden></div>
  <div class="rv-active" hidden>
  <div class="rv-meta"></div>
+ <div class="rv-pulse" hidden></div>
  <div class="rv-note"></div>
  <div class="rv-actions"><button data-act="feed">Feed to hold</button><button data-act="hold">Hold</button><button data-act="out">Release</button><button data-act="take">Take control</button><button data-act="fit">Fit motion</button><button data-act="ghost" aria-pressed="false">Ghost rest</button></div>
  <details class="rv-steps"><summary>Sequence</summary><div></div></details>
@@ -197,8 +205,8 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const dock=document.createElement('div')
  dock.id='reviewDock';dock.hidden=true;stage.append(dock)
  dock.innerHTML=`<div class="rv-row"><strong></strong><output></output></div>
- <input type="range" aria-label="Sequence time" min="0" step=".001" value="0">
- <div class="rv-row"><button data-act="prev" title="Previous step" aria-label="Previous step">|‹</button><button data-act="back" aria-label="Back 50 milliseconds">−50 ms</button><button data-act="play">Play</button><button data-act="nextFrame" aria-label="Forward 50 milliseconds">+50 ms</button><button data-act="next" aria-label="Next step" title="Next step">›|</button><select aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button data-act="loop" aria-pressed="false">Loop</button></div>`
+ <input type="range" aria-label="Sequence frame" title="Drag to scrub. Use the arrow keys to move one frame." min="0" step="1" value="0">
+ <div class="rv-row"><button data-act="prev" title="Previous step" aria-label="Previous step">|‹</button><button data-act="back" title="Back one frame. Hold to repeat." aria-label="Back one frame">−1f</button><button data-act="play">Play</button><button data-act="nextFrame" title="Forward one frame. Hold to repeat." aria-label="Forward one frame">+1f</button><button data-act="next" aria-label="Next step" title="Next step">›|</button><select aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button data-act="loop" aria-pressed="false">Loop</button></div>`
  const bar=dock.querySelector('input'),play=dock.querySelector('[data-act="play"]')
  const meta=query('.rv-meta'),message=query('.rv-note'),steps=query('.rv-steps div'),fields=query('.rv-options')
  const grip=query('.rv-grip')
@@ -274,8 +282,19 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   if(!meta.children.length)meta.classList.toggle('rv-four',data.length===4)
   if(!meta.children.length)meta.innerHTML=data.map(([label])=>'<span>'+label+'<b></b></span>').join('')
   data.forEach(([,value],i)=>meta.children[i].lastChild.textContent=value)
-  bar.value=time
-  dock.querySelector('output').textContent=time.toFixed(2)+' / '+active.length.toFixed(2)+' s'
+  if(id==='dumper'){
+   const pulse=query('.rv-pulse'),p=b.hopper.pid
+   pulse.hidden=!p||active.run.id==='check'
+   if(!pulse.hidden){
+    const mode=p.interlock?'Clearance hold':p.backing?'Backing off':p.running?'Pulsing':'Idle'
+    pulse.textContent='Intake PID · '+mode+' · '+p.amplitude.toFixed(1)+'° amplitude · '+p.resistance.toFixed(1)+' N·m load'
+   }
+  }
+  const currentFrame=frameAt(time,active.length)
+  bar.value=currentFrame
+  const display=frameTime(currentFrame,active.length).toFixed(3)+' s'
+  bar.setAttribute('aria-valuetext','Frame '+currentFrame+' of '+bar.max+', '+display)
+  dock.querySelector('output').textContent=currentFrame+' / '+bar.max+' f · '+display
   // Expose the live joint positions while scrubbing without committing
   // animation values to the manual undo history.
   const current={intake:b.deploy*100,drive:((b.roller/rad)%360+360)%360,elevator:b.ma?b.ma.travel/.0254:(b.elevator-.49)/.0254,arm:-b.wristAngle/rad,turret:b.turretYaw/rad,hood:(b.remy?74:90)-b.hoodAngle/rad}
@@ -345,6 +364,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   buttons()
  }
  function end(){
+  endStep()
   if(!active)return
   const u=new URL(location.href);u.searchParams.delete('run');if(!window.BIO_LOCAL)history.replaceState(null,'',u)
   setPlay(false);active=null;index=-1;ghost=false
@@ -360,10 +380,11 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   drawPieces([]);paint()
  }
  function prepareRun(run,start=true){
+  endStep()
   setPlay(false);brake(true)
   active=prepare(run,options);limit=active.length;index=-1
   meta.replaceChildren()
-  bar.max=active.length
+  bar.max=lastFrame(active.length)
   steps.replaceChildren()
   for(const [i,s] of active.phases.entries()){
    const btn=document.createElement('button');btn.dataset.step=i;btn.textContent=(i+1)+'. '+s.title;steps.append(btn)
@@ -436,7 +457,31 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   if(matchMedia('(max-width:1000px)').matches)panel.classList.remove('open')
   const url=new URL(location.href);url.searchParams.set('run',run.id);if(!window.BIO_LOCAL)history.replaceState(null,'',url)
  }
- function pauseAt(t){setPlay(false);frame(t)}
+ function pauseAt(t){frame(t);setPlay(false)}
+ function seek(n){if(active)pauseAt(frameTime(n,active.length))}
+ function stepBy(direction){
+  if(!active)return false
+  const old=frameAt(time,active.length)
+  seek(old+direction)
+  return frameAt(time,active.length)!==old
+ }
+ let repeatTimer=null
+ function endStep(){clearTimeout(repeatTimer);repeatTimer=null}
+ // A pointer press advances immediately. Capture stops repetition even
+ // when the pointer is released outside the button or over the canvas.
+ for(const button of dock.querySelectorAll('[data-act=back],[data-act=nextFrame]')){
+  button.onpointerdown=e=>{
+   if(!active||!e.isPrimary||e.button!==0)return
+   e.preventDefault();endStep()
+   button.focus({preventScroll:true});button.setPointerCapture(e.pointerId)
+   const direction=button.dataset.act==='back'?-1:1
+   function repeat(){if(stepBy(direction))repeatTimer=setTimeout(repeat,55)}
+   if(stepBy(direction))repeatTimer=setTimeout(repeat,330)
+  }
+  button.onlostpointercapture=button.onpointercancel=button.onpointerup=endStep
+  button.oncontextmenu=e=>e.preventDefault()
+ }
+ window.addEventListener('blur',endStep)
  function action(e){
   const btn=e.target.closest('button')
   if(!btn)return
@@ -455,8 +500,9 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   switch(d.act){
    case 'prev':pauseAt(a.phases[Math.max(0,index-1)].start);break
    case 'next':pauseAt(a.phases[Math.min(index+1,a.phases.length-1)].start);break
-   case 'back':pauseAt(time-.05);break
-   case 'nextFrame':pauseAt(time+.05);break
+   // Keyboard and assistive clicks do not dispatch a pointer press.
+   case 'back':if(!e.detail)stepBy(-1);break
+   case 'nextFrame':if(!e.detail)stepBy(1);break
    case 'play':if(time>=a.length-.001)frame(0);if(!playing&&Math.abs(time-a.capture)<.001)fit(a.run,data);limit=a.length;setPlay(!playing);break
    case 'loop':loops=!loops;btn.setAttribute('aria-pressed',loops);break
    case 'ghost':ghost=!ghost;btn.setAttribute('aria-pressed',ghost);tint();frame(time);break
@@ -469,9 +515,10 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   }
  }
  host.addEventListener('click',action);dock.addEventListener('click',action)
- bar.oninput=()=>pauseAt(+bar.value)
+ bar.onpointerdown=()=>{endStep();setPlay(false)}
+ bar.oninput=()=>seek(+bar.value)
  dock.querySelector('select').onchange=e=>speed=+e.target.value
- document.addEventListener('visibilitychange',()=>{if(document.hidden){setPlay(false);brake()}})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){endStep();setPlay(false);brake()}})
  const start=data.runs.find(r=>r.id===params.get('run'))
 
  const viewerTabs23=document.createElement('div'), inspector23=document.createElement('div')

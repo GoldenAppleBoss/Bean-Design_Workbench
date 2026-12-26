@@ -16,10 +16,13 @@ function cycle(sim,n,pass){
   const angles=Object.fromEntries(Object.entries(sim.angles).map(([k,x])=>[k,r(x)]))
   const pieces=sim.balls.map(b=>[b.p.map(x=>r(x*m)),!!b.received&&!b.launched,b.patches.map(p=>p.map(r)),!!b.launched])
   frames.push([r(sim.fold),r(sim.wall),r(a.pitch),r(sim.stats.rpm),angles,pieces,
-   Array.from(sim.net.heights,z=>Math.round(z*1000)),r(a.crown)])
-  a.pickup=a.kicker=t>=.55&&t<1.62
+   Array.from(sim.net.heights,z=>Math.round(z*1000)),r(a.crown),{...sim.pid}])
+  a.pickup=a.kicker=t>=.55&&t<4.9&&sim.stats.shots<n
   sim.targetRPM=t>=1.65&&t<4.9?1590:0
-  a.feeding=t>=2.5&&t<4.9
+  a.primer=t>=2.5&&t<4.9
+  a.compress=a.jog=a.primer&&sim.stats.shots<n
+  a.feeding=a.primer||a.pickup&&!a.compress&&!sim.beams[1]&&!sim.beams[2]
+  a.hopperFirst=false
   // Command position at the stops. The loaded fold and wall drives
   // determine actual travel and clearance throughout the stroke.
   a.fold=t<2.5?0:108

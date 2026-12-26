@@ -31,7 +31,10 @@ for(const q of checks){
   const h=tree.query(x.toArray(),.00002).find(hit=>hit.part===p)
   assert(h,p.id+' missing at fold '+q.fold)
   maxError=Math.max(maxError,Math.abs(h.d-.00001))
-  assert(h.d<=.000010001,p.id)
+  // Cord cap centers lie exactly on the knot. The authored display mesh
+  // rounds half-lengths to millionths of an inch before stretching.
+  const tolerance=p.edge?(.5e-6*Math.max(1,scale)+1e-9):1e-9
+  assert(Math.abs(h.d-.00001)<=tolerance,p.id+' distance '+h.d)
   valid++
  }
 }

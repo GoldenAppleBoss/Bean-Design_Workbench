@@ -1,5 +1,5 @@
 import {caveItems,hand} from './cavern-view.mjs'
-import {shapeFuel} from './dumper-foam.mjs'
+import {shapeFuel,foamSurface} from './dumper-foam.mjs'
 import {contactPlanes} from './dumper-live.mjs'
 import {shades} from './cavern.mjs'
 import {hubPosition} from './hub.mjs'
@@ -326,10 +326,10 @@ export class Arena{
    else for(const c of b.cargo){
     vec.set(...cargoPos(b,c)).applyQuaternion(body.quaternion).add(body.position)
     const patches=b.f3&&contactPlanes(b,c)
-    if(patches?.length&&patches.some(p=>p[3]<2.945)){
+    if(patches?.length&&patches.some(p=>p[3]<2.955)){
      let mesh=this.foam[deformed]
      if(!mesh){
-      mesh=add(this.scene,new T.Mesh(itemShape('fuel',b.team),lambert(itemColor('fuel',b.team))))
+      mesh=add(this.scene,new T.Mesh(foamSurface(),lambert(itemColor('fuel',b.team))))
       mesh.castShadow=true
       this.foam.push(mesh)
      }

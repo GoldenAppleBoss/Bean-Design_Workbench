@@ -4,7 +4,7 @@ import '../dumper-f3/motion.js'
 import '../dumper-f3/contact.js'
 import '../dumper-f3/fuel.js'
 import {f3} from './dumper-f3.mjs'
-import {pieceKg} from './drive.mjs'
+import {pieceKg,syncPayload} from './drive.mjs'
 
 const inch=.0254,rad=Math.PI/180,dt=1/60
 const {cos,sin,min,max,abs}=Math
@@ -34,13 +34,41 @@ export function inboundF3(b,c,p,spin){
  a.vz=(p.vz||0)-(b.ride?.vz||0)
  if(spin)c.inSpin=[spin.x*cs+spin.y*sn,spin.y*cs-spin.x*sn,spin.z-o]
 }
-function create(b){
+function create(b,preload=0){
  const h=b.hopper
  Object.assign(b.inlet,{confirmed:[],peakConfirmed:0,handedOff:0})
  const sim=new globalThis.Fuel(assembly)
- sim.reset('empty',{field:false,mass:pieceKg.fuel,pitch:b.hoodAngle/rad,speed:b.rpm/f3.rpm,
-  fold:h.angle/rad,wall:h.front/inch,crown:(h.crown-f3.rim)/inch,feeding:false,pickup:false,kicker:false})
+ const pose=preload?{preload,fold:0,wall:f3.deploy/inch}:{fold:h.angle/rad,wall:h.front/inch,crown:(h.crown-f3.rim)/inch}
+ sim.reset(preload?'full':'empty',{field:false,mass:pieceKg.fuel,pitch:b.hoodAngle/rad,speed:b.rpm/f3.rpm,
+  ...pose,feeding:false,pickup:false,kicker:false,compress:false,jog:false,hopperFirst:h.hopperFirst!==false})
  states.set(h,sim)
+ return sim
+}
+function copyBall({p:[x,y,z],v:[vx,vy,vz]},ball){
+ return Object.assign(ball,{x:x*inch,y:y*inch,z:z*inch,vx:vx*inch,vy:vy*inch,vz:vz*inch})
+}
+function copyMechanism(b,sim){
+ const h=b.hopper,a=sim.angles
+ h.angle=sim.fold*rad;b.deploy=1-h.angle/f3.fold
+ h.jogs=sim.jogs;h.net=sim.net.heights;h.pid=sim.pid
+ h.crown=f3.rim+sim.options.crown*inch;h.highest=max(h.highest,h.crown)
+ h.front=sim.wall*inch
+ b.contactAngles=a
+ b.roller=a.pickup||0;b.belt=-(a.bank1||0);b.rearBelt=-(a.bank2||0)
+ b.primer=-(a.primer||0);b.rotor=-(a.drum||0)
+ b.rpm=sim.stats.rpm;b.spin=b.goalRpm?b.rpm/b.goalRpm:0
+}
+// Loaded inspector fixture only. Keep the settled DEM instance intact:
+// the first frame already contains the local imprints, knot deflections,
+// residual velocities and passive shaft motion of the loaded assembly.
+export function settleF3(b,preload=f3.capacity){
+ if(!liveF3(b)||b.cargo.length||!Number.isInteger(preload)||preload<1||preload>f3.capacity)throw Error('Invalid F3 hopper fixture')
+ const sim=create(b,preload)
+ if(sim.balls.length!==preload)throw Error('Incomplete F3 settled load')
+ b.cargo=sim.balls.map(contact=>({s:0,lane:0,contact,ball:copyBall(contact,{})}))
+ b.load=b.cargo.length
+ copyMechanism(b,sim)
+ syncPayload(b)
  return sim
 }
 // Hold a stable association across indexing, ejection and manual removal.
@@ -55,16 +83,20 @@ function reconcile(sim,cargo){
  }
 }
 function setMotion(b,h,sim,feed){
- // A drum speed dip briefly cuts the primer. Do not reverse the wall
- // during that pause while the driver is still holding the trigger.
+ // Start the controller on the first enabled discharge, preserving its
+ // phase during short RPM dips only while the driver holds the trigger.
+ // Run the paired kickers during discharge as well as pickup to keep
+ // the last ball from resting in the throat of the folding collector.
  const firing=feed||!!b.wantFire&&sim.options.compress
- const pending=b.cargo.some(c=>c.pick)
- const intake=b.intaking&&!b.fold||pending&&(!firing||b.cargo.some(c=>c.pick&&c.contact.age<.52))
- const stow=!intake&&b.load<=8
- const compress=!intake&&!!firing&&h.angle<78*rad
- const jog=compress&&!b.transit
- const on=((intake||pending)&&b.deploy>.2)||(jog&&sim.time<sim.relief)
- Object.assign(sim.options,{pickup:on,kicker:on,feeding:feed,compress,jog,
+ const intake=!firing&&(b.intaking&&!b.fold||b.cargo.some(c=>c.pick))
+ const stow=!intake&&!firing&&b.load<=8
+ const compress=firing&&!b.transit
+ const on=(intake||compress)&&b.deploy>.2
+ // Stage incoming fuel until it reaches the feed lip or the throat.
+ // Waiting for the throat beam alone can coast the first ball past the
+ // powered bed into the gap between two passive idlers.
+ const index=on&&!compress&&!sim.beams[1]&&!sim.beams[2]
+ Object.assign(sim.options,{pickup:on,kicker:on,feeding:feed||index,primer:feed,compress,jog:compress,
   hopperFirst:h.hopperFirst!==false,fold:stow?108:0,wall:stow?13.34:24.94})
  sim.targetRPM=b.goalRpm
 }
@@ -97,18 +129,11 @@ export function moveF3(b,m,ax,ay,alpha){
   o.pitch=u+(pitch-u)*i/n
   sim.step(globalThis.Fuel.dt)
  }
- h.angle=sim.fold*rad;b.deploy=1-h.angle/f3.fold
- h.jogs=sim.jogs;h.net=sim.net.heights
- h.crown=f3.rim+o.crown*inch;h.highest=max(h.highest,h.crown)
- h.front=sim.wall*inch
- b.contactAngles=sim.angles
- b.roller=sim.angles.pickup;b.belt=-sim.angles.bank1;b.rearBelt=-sim.angles.bank2
- b.primer=-sim.angles.primer;b.rotor=-sim.angles.drum
- b.rpm=sim.stats.rpm;b.spin=b.goalRpm?b.rpm/b.goalRpm:0
+ copyMechanism(b,sim)
  const batch=[]
  for(const c of b.cargo){
-  const body=c.contact,[x,y,z]=body.p,[vx,vy,vz]=body.v
-  Object.assign(c.ball,{x:x*inch,y:y*inch,z:z*inch,vx:vx*inch,vy:vy*inch,vz:vz*inch})
+  const body=c.contact,[x,y,z]=body.p,[vx]=body.v
+  copyBall(body,c.ball)
   if(c.pick&&(body.received||x<14&&z>10)){
    c.pick=null
    const q=b.inlet

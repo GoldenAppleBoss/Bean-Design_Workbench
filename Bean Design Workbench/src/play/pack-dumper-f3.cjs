@@ -9,7 +9,10 @@ const dest=resolve(__dirname,'../../dist/play/dumper-f3.bin')
 
 function readModel(input=source){
  const bytes=readFileSync(input)
- return JSON.parse(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
+ const model=JSON.parse(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
+ const fixtures=resolve(__dirname,'../dumper-f3/loaded-states.json')
+ if(existsSync(fixtures))model.fixtures=JSON.parse(readFileSync(fixtures))
+ return model
 }
 function packDumper(input=source){
  const model=readModel(input)
@@ -25,7 +28,7 @@ function packDumper(input=source){
  }
  const replay=JSON.parse(execFileSync(process.execPath,[resolve(__dirname,'dumper-replay.mjs'),input],{windowsHide:true,maxBuffer:16*1024*1024}))
  replay.cycles=require('./f3-cycles.cjs')(model)
- return gzipSync(JSON.stringify({name,parts,mesh,profile,replay}),{level:9})
+ return gzipSync(JSON.stringify({name,parts,mesh,profile,replay,fixtures:{36:model.fixtures[36]}}),{level:9})
 }
 if(require.main===module){
  const data=packDumper(process.argv[2]),output=process.argv[3]||dest

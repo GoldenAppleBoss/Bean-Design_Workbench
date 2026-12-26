@@ -56,22 +56,43 @@ The programmed speed is 4.572 m/s. The nominal shooter setpoint is 1,590 rpm. Ea
 ## Checks
 
 - `sweep.cjs` samples the 108° arm travel with its coupled wall, 0–10° hood and up to 6.55 in of net rise. At half-degree arm steps the 265 poses have zero unexpected mesh crossings. The only crossings were the two urethane stops at full fold. This test excludes static pairs, pairs moving together, independent shaft spin, containment, elastic deflection and motion between samples.
-- Height is 21.99 in with the hood down and the net flat, 22.33 in with the hood raised and 28.49 in in the 6.55 in static packing fixture. The elastic solver can exceed that height. In the dense 96-ball run a knot rose 9.89 in above its 21.85 in datum. Check loaded clearance in the actual pose. Front extension reaches 11.61 in beyond the frame.
+- Height is 21.99 in with the hood down and the net flat, 22.33 in with the hood raised and 28.49 in in the 6.55 in static packing fixture. The elastic solver can exceed that height. Check loaded clearance in the actual pose. Front extension reaches 11.61 in beyond the frame.
 - The independent arm and slide screen in `sweep.cjs --ram` checked 451 poses, including a full wall stroke with the pickup down. The moving parts cleared the 32 rail and capture components. The [assembly notes](fabrication/README.md) list the attachment assumptions.
-- The [36-ball check](load-check.cjs) measures sphere-to-triangle clearances in the deployed CAD. Minimum clearances are .087 in at the pickup motor and .297 in at the net. The largest nominal side opening along the full-height panels is .824 in versus a 5.91 in ball. A passing static check cannot establish retention in a collision.
+- The static [36-ball fixture check](load-check.cjs) measures sphere-to-triangle clearances in the deployed CAD. Before settling, fixture clearances are .087 in at the pickup motor and .297 in at the net. The discharge bench now uses a separate, gravity-settled load. The largest nominal side opening along the full-height panels is .824 in versus a 5.91 in ball. A passing static check cannot establish retention in a collision.
 - `contact-check.cjs` samples a transformed face on each of the 2,336 parts in five configurations. It also checks the primer bore and free space beside a curved pickup. The 11,680 probes are coverage tests, not certification of the manufactured assembly.
 
 ## Fuel physics
 
-Open **Fuel tests → Ground pickup → Inspect pickup compression**. The viewer finds the deepest contact in the first 375 ms at the chosen settings. Step through the cutaway and check the loaded roller speed, compression, contact force and ball path. Choose 1–96 on **Ground pickup** and 1–4 lanes. The default 74 in/s is the approach speed relative to a stationary robot. The release line meters rows only when the start area is clear. The 96-ball setting is a stream of incoming fuel. The full hopper holds 36 in this study.
+Open **Fuel tests → Fill and settle** to watch the intake load 36–60 pieces in four lanes with the shooter and feed banks off. Choose **Discharge this load** after the last row enters to keep the exact current ball positions, velocities, spin, foam patches and net state, even if you paused on an earlier frame. Select **Preloaded discharge** directly to start from a saved reference fill. With the same inputs different runtimes can produce small differences in the pile as the balls settle. The 96-ball ground pickup is a continuous stream with scoring enabled. Its arrival count is independent of hopper capacity.
 
-**Hopper first** presses the front wall with the arm down, releases the wall to clear the arm, then folds. Uncheck it to fold first, with the wall following the clearance profile. Both modes wait until the queue has emptied and the remaining load has fallen or stopped feeding. The slider model assumes independent control, 1.6 kg effective mass, a 48 N force limit and a 27 in/s speed cap. This is a control study. The independent actuation, slack take-up and real torque margin need bench verification. The new wall returns clear the drive guards by .23 in with the arm down.
+The bottom transport stores 45 seconds of physics history at 60 frames/s. Each frame spans 16 solver steps. Drag to pause and inspect a recorded frame. Use **−1f** or **+1f** to step or hold either button to repeat. **Start** and **End** move to the first and last recorded frames. **Resume** plays forward and continues integrating at the end. **Replay** starts from the earliest stored frame. Dragging a piece or adding a row while reviewing a run starts a new sequence at that point.
 
-With **Pulse intake on stall**, the controller checks for a .36 s pause in departures. It commands a short return toward 3° from the 47° working position and retries the pressure stroke after a pair of pulses. It allows at most four pulses per compression cycle. It never adds a force directly to the fuel. The stranded count marks fuel lingering over the arm or above the high return within 1.5 in for more than .55 s. This can include a temporary queue. The released count measures departures from the shooter, independent of HUB scoring.
+### Capacity
 
-Each net strike uses the closest point on the moving cord mesh. The solver distributes its reaction to adjacent knots and computes local sag, stretch, damping and gravity in the next 1/960 s step. The grid has 32 constrained boundary points and 49 vertical degrees of freedom. The model assumes 6.9 g per free knot including its share of the strands, 3.8 N interior pretension and .9 N return tension. The edge returns have a modeled 6.4 in payout before additional stretch. These estimates need measured force versus extension, actual lacing geometry, side deflection and loaded-height data. The fitted grid does not model knot slip, strand twist or full textile mechanics.
+[Ground fill trials](capacity.cjs) metered four lanes of 5.91 in fuel at 74 in/s relative to a stationary chassis. The bench turned off the pickup after at least 3 seconds, then held for 2–4 seconds with gravity and contact active. The quiet check requires 15 consecutive 60 Hz samples below 1.5 in/s RMS speed. Each [saved load](loaded-states.json) retains positions, velocities, spin, contact patches, net deflection and mechanism state. The discharge timeline starts at zero with those loads already applied. The foam setting affects the subsequent discharge. The initial loads use 12.25 lbf at half an inch of compression. Live match indexing is separately tested with the roller banks enabled and sensor gated.
 
-The discrete element solver advances at 960 Hz. Every CAD occurrence has its own transform, including the shoe linkage, sliding sheets, hood and net. The collision trees in `contact.js` use bounds for early rejection, then query the closest triangle on each candidate. The solver combines adjacent or buried patches and computes damped normal force, Coulomb traction, rolling resistance and angular impulse. Ball-to-ball contacts share the compression. The pickup and two reversed kickers share a drive. Roller loads react against estimated shaft inertias, passive rollers freewheel, and contact work slows the drum. No trajectory or release angle is imposed on the ball. A mesh cap shows the compressed foam at a section cut.
+| Presented | Hopper | Throat | Intake nip | Outside | Net contacts at 0 s | Longest settled cord, in |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 36 | 34 | 1 | 1 | 0 | 3 | 26.60 |
+| 48 | 43 | 3 | 2 | 0 | 19 | 28.68 |
+| 50 | 44 | 4 | 2 | 0 | 15 | 28.72 |
+| 52 | 43 | 5 | 4 | 0 | 24 | 28.77 |
+| 56 | 45 | 3 | 4 | 4 | 20 | 29.53 |
+| 60 | 45 | 3 | 4 | 8 | 18 | 29.41 |
+
+Classification uses the sphere center. X below 1.52 in is the rear throat. In front of X 13 in and below Z 10.25 in is the pickup nip. A ball on the carpet or beyond the enclosure is outside. Remaining balls inside are in the hopper. **Retained** in the viewer sums hopper and throat. In the 50-ball test the last two balls entered from the nip during discharge. A release count of 50 therefore does not establish a 50-ball hopper.
+
+The [PowerTye 50152](https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net) lists a stretched size of 30 × 30 in. The simulator uses 30 in as a conservative comparison for the longest individual cord path, an engineering assumption. It is not a supplier working-load rating. The nominal 60-piece run reached 31.35 in during filling before relaxing to 29.41 in. An independent [gravity packing control](gravity-study.txt) starts with fuel stacked under a temporarily raised net. The highest hopper-only count with a final path within 30 in was 49. The four trials holding 50 or more in the hopper alone exceeded 30 in. The best arrangement also requires an external loading fixture. Do not infer a guaranteed capacity or set a match limit from either experiment. Playground retains its existing 36-piece load limit.
+
+### Motion and contact
+
+The **PID intake pulses** controller starts with the discharge command. The commanded stroke grows toward 47° at 28°/s, with a reduced frequency at larger angles. Position feedback uses proportional, integral and measured-rate terms with integral limiting. The drive clamps commanded torque to ±18 N·m after assumed gravity compensation. A 24 ms filter estimates opposition from the fuel contact torques. The controller backs off above 12 N·m or when resistance, angle error and low speed together indicate a blockage. The integral resets and the next attempts recover amplitude progressively. The right panel displays the target, measured resistance and number of backoffs.
+
+**Hopper first** gives the pressure wall priority over the large arm stroke. A 1.5° pulse can continue under the wall, with a checked clearance of at least 4.4 mm vertically. The wall returns before the full lift. When unchecked, the collector leads and the wall follows the clearance profile. The slider assumes independent control, 1.6 kg effective mass, a 48 N force limit and a 27 in/s speed cap. The independent actuator and torque margin require bench verification.
+
+Each of the 144 flexible cords has an analytic, capped, 4.4 mm diameter cylindrical contact surface. Contacts distribute force to adjacent knots using the material coordinate of the strike. Each cord's length, length rate and local slopes determine tension and vertical force. Thirty-two constrained boundary points guide 49 moving knots. Each moving knot carries 6.9 g. The estimated tension law uses a 15 in reference length, .24 N/in initial slope, a quadratic rise beyond 27 in and numerical saturation at 48 N. This last value limits the simulated force only. Real friction, cord stretch and knot stiffness need measurements. The model constrains in-plane motion and omits knot slip, twisting, hard failure and anchor pullout.
+
+The discrete element solver advances at 960 Hz. Every CAD occurrence has its own transform, including the shoe linkage, sliding sheets, hood and net. The collision trees in `contact.js` use bounds for early rejection, then query the exact cylinder for each cord or the closest available CAD triangle for other parts. The solver combines adjacent or buried patches and computes damped normal force, Coulomb traction, rolling resistance and angular impulse. Ball-to-ball contacts share the compression. The pickup and two reversed kickers share a drive. Roller loads react against estimated shaft inertias, passive rollers freewheel, and contact work slows the drum. No trajectory or release angle is imposed on the ball. A mesh cap shows the compressed foam at a section cut.
 
 | Input | Source or assumption |
 | --- | --- |
@@ -82,20 +103,16 @@ The discrete element solver advances at 960 Hz. Every CAD occurrence has its own
 
 ### Reproducible trials
 
-- The nominal centered pickup reached the hopper at 0.311 s, engaged the primer at 0.633 s and released at 0.725 s. Peak local indentation was 0.96 in. The pickup and lower kicker leave about 4.12 in between them. This squeeze is well outside the measured calibration point. Verify with real fuel before relying on force estimates.
-- At 118 in, the baseline 1,590 rpm burst released 12 balls with compression enabled and eight with it disabled. The burst preset commands 107% speed. Ten perturbed trials at that setting produced 120 releases and 85 entries. The results are sensitive to initial spacing, hardness and speed.
-- The stationary bench at 107% speed compared the same loads, foam law and spawn positions. The two balls left in each unassisted intake-first run rested over the arm. Hopper-first also cleared all 360 in ten perturbed 36-ball loads with pulse assist disabled. Repeated with assist enabled, two of ten triggered pulses and all ten cleared. Check actual output on hardware.
-
-| Compression sequence | 36 preloaded at 8 s | 96 in four lanes at 11 s |
-| --- | --- | --- |
-| Intake first, no assist | 34 released | 94 released |
-| Hopper first, no assist | 36 released by 2.34 s | 96 released by 5.78 s |
-| Intake first with assist | 36 released by 3.28 s, two pulses | 96 released by 7.43 s, one pulse |
-
-- In Playground the separate 28-ball test drives into a four-wide stream at 1.25 m/s, then holds the chassis 118 in from the target. Both orders transferred and released all 28 without spilling any. With the arm moving first, a ball could rest between two idlers at the shooter throat after the intake had cleared. When the entry beam is clear and the throat beam is occupied after a .45 s pause in a live shot train, pulse assist briefly reverses the primer and banks. The maximum is four .188 s reversal windows spaced .68 s apart per stall. This uses existing shaft torque limits. No force or set position is applied to the jammed ball.
-- Interactive Playground uses Rapier at 120 Hz outside the robot and passes measured position, velocity and spin across the collector boundary. The live F3 uses a convex bumper perimeter, external CAD surface groups, moving cords and a swept nose hull. The DEM handles internal contacts against all 2,960,182 placed triangles. The reversible inspector uses captured solver runs. The standalone HUB is simplified. Bulk season simulations and other robot designs retain their reduced models. Parts follow their mechanism constraints, with no general part-to-part flex or structural stress solver.
+- In **Ground pickup → Inspect pickup compression**, step through the cutaway and check the loaded roller speed and indentation. The pickup and lower kicker leave about 4.12 in between them. The squeeze exceeds the measured half-inch calibration point. Verify the forces with real fuel.
+- The contact regression places test spheres 0.020 mm on either side of selected CAD surfaces and checks the sign of the gap. The largest sampled difference between the analytic net and its rendered facets was 0.072 mm. Mesh resolution, assembly tolerances and material properties still limit physical accuracy.
+- A simulated 18 N·m opposing load caused the arm to back off. When resistance dropped it resumed increasing stroke. In the stationary bench the hopper-first sequence with pulses released 36 of 36 in 2.18 s. With pulsing off, the same sequence took 3.30 s. Intake-first released all 36 with pulses and left three without them.
+- With four lanes supplying 96 balls, both orders released all 96 with pulses. Last release was at 5.87 s for hopper-first and 6.71 s for intake-first. Ten 12-ball bursts at 107% shooter speed released 120 and delivered 117 into the simplified HUB. A release is counted separately from a score.
+- Both Playground orders cleared the 28-piece ground test and 36-piece preload. The standalone browser check on 50 pieces recorded 50 releases and 41 HUB entries. Match physics and the standalone target use different field models.
+- Interactive Playground uses Rapier at 120 Hz outside the robot and passes measured position, velocity and spin across the collector boundary. The live F3 uses a convex bumper perimeter, external CAD surface groups, moving cords and a swept nose hull. The DEM uses the same 2,336 CAD occurrences as the viewer. The reversible inspector uses captured solver runs. The standalone HUB is simplified. Bulk season simulations and other robot designs retain their reduced models. Parts follow their mechanism constraints, with no general part-to-part flex or structural stress solver.
 
 ## Rebuild
+
+Regenerate all 25 settled loads with `node capacity.cjs` after a change to the contact geometry, foam model or fill policy. Use `node capacity.cjs --indexed 36 48 50 52 56 60` to compare sensor-gated feeding. The gravity packing control runs separately.
 
 Use Node 22 or newer with the Playground dependencies installed under `src/play`. From the Workbench directory run
 
@@ -112,6 +129,11 @@ node verify.cjs --stowed
 node verify.cjs --unique --occt --batch=36
 node sweep.cjs .5
 node contact-check.cjs
+node capacity.cjs
+node precision-check.cjs
+node packing-check.cjs
+node timeline-check.cjs
+node pulse-check.cjs
 node fuel-check.cjs model.json.gz
 node compression-check.cjs
 node compression-check.cjs --scatter
@@ -127,6 +149,6 @@ node test-navigation.mjs
 node test-export.mjs
 ```
 
-`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz` and `supplier-audit.csv`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js`, `contact.js` and `fuel.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
+`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz` and `supplier-audit.csv`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js`, `contact.js`, `fuel.js` and `timeline.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
 
 The checked-in mesh caches allow offline rebuilds. To change the supplier geometry use the Python converters in `Library` with the corresponding STEP exports, OCP, NumPy and manifold3d v4. Run from that directory. The module converter expects `SDS0.step`, `SDS1.step` and `SDS2.step` for MK5n A, MK5n B and the MK5i comparison respectively. Run `swerve.py`, `swerve_display.py` and `swerve_support.py` in order. Only the selected module pair is packed. For the guards run `armor.py` in a scratch folder with WCP-0230, 1315 and 1317 STEP files and the Library directory on PYTHONPATH. Copy the STEP outputs to `fabrication` and the JSON to `Library`. Run `runners.py` alongside WCP-0912, 1313 and 1314 to regenerate the slide meshes.

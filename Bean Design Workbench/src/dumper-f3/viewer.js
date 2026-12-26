@@ -331,7 +331,7 @@ function arena(){
  field.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
  field.clear()
  const h=sim.hub
- field.visible=tab==='test'&&$('field').checked
+ field.visible=tab==='test'&&sim.mode!=='load'&&$('field').checked
  if(!field.visible)return
  if(sim.mode==='pass'){
   fieldObject(new T.BoxGeometry(140,60,.022),0x36b39a,-188,0,0,.14)
@@ -349,6 +349,9 @@ const pickupCount=()=>sim.balls.length+sim.pending
 const multi=()=>sim.mode==='pickup'&&pickupCount()>1
 const compressionTest=()=>multi()||sim.mode==='burst'||sim.mode==='full'
 let stopAt=7,rpmEdited=false
+const history=new FuelTimeline(sim),hz=FuelTimeline.hz
+let frameDebt=0,extended=false
+const trialState=()=>({stopAt,rpmEdited,extended})
 function setDeadline(t){
  stopAt=t
  if(clip?.fuel)clip.duration=t
@@ -363,9 +366,36 @@ function updateFeed(){
   write($('queueState'),sim.balls.length+' fed · '+sim.pending+' queued')
   $('feedBlocked').hidden=!sim.pending||sim.time-sim.lastRow<=2
  }
- if(!$('compression').hidden){
+ if(!$('compression').hidden||sim.mode==='load'){
   write($('sequence'),'Arm '+Math.round(sim.fold)+'° · Wall '+sim.wall.toFixed(1)+'″ · '+sim.jogs+(sim.jogs===1?' pulse':' pulses'))
-  write($('feedState'),'Stranded '+sim.stats.stranded+' · Peak net contact '+Math.round(sim.stats.netPeak)+' N')
+  write($('feedState'),sim.time>0?'Stranded '+sim.stats.stranded+' · Peak net contact '+Math.round(sim.stats.netPeak)+' N':'')
+  const p=sim.pid
+  $('pidInfo').hidden=!p
+  if(p){
+   const state=!sim.options.compress?'Open':!sim.options.jog?'Pulses off':p.backing?'Backing off':p.interlock?'Interlocked':p.running?'Pulsing':'Idle'
+   write($('pidState'),state)
+   $('pidInfo').classList.toggle('alert',p.backing||p.interlock)
+   write($('pidDrive'),'Drive '+p.torque.toFixed(1)+' N·m')
+   write($('pidLoad'),p.resistance.toFixed(1)+' N·m')
+   write($('pidTarget'),p.target.toFixed(1)+'° · '+sim.stats.backoffs)
+   write($('pidAmplitude'),p.amplitude.toFixed(1)+'°')
+  }
+  const fill=sim.mode==='load'
+  $('watchFill').disabled=fill&&(sim.pending>0||sim.balls.some(b=>b.held))
+  if(fill)$('watchFill').textContent=sim.pending?'Loading · '+sim.pending+' queued':'Discharge this load'
+  const settled=fill?{...sim.packing(),peakPath:sim.peakPath,requested:sim.options.preload,seconds:sim.time}:sim.settled
+  if(settled){
+   $('loadBreakdown').hidden=false
+   write($('retained'),settled.retained+' / '+settled.requested+' retained')
+   write($('settleTime'),settled.seconds.toFixed(2)+' s fill')
+   write($('hopperCount'),'Hopper '+settled.hopper)
+   write($('throatCount'),'Throat '+settled.throat)
+   write($('nipCount'),'Intake nip '+settled.nip)
+   write($('outsideCount'),'Outside '+settled.outside)
+   write($('settled'),(fill?sim.pending+' queued · ':'At 0 s · ')+settled.balls+' touching net · '+settled.contacts+' contacts · '+settled.peak.toFixed(1)+'″ lift')
+   const over=settled.peakPath>30?'Fill exceeded the 30″ reference. ':sim.net.path>30?'Above the 30″ reference. ':''
+   write($('netWarning'),over+'Longest cord · '+settled.peakPath.toFixed(1)+'″ peak fill · '+(fill?'':settled.path.toFixed(1)+'″ at start · ')+sim.net.path.toFixed(1)+'″ now.')
+  }
  }
 }
 function feedControls(){
@@ -377,31 +407,40 @@ function feedControls(){
  }
 }
 function controls(){
- $('play').textContent=playing?'Pause':sim.time>=testLength()?'Replay':sim.time>0?'Resume':'Run test'
+ const running=playing
+ const label=running?'Pause':history.index<history.last?'Resume':atEnd()?'Continue':history.index?'Resume':'Play'
+ write($('play'),label==='Play'?'Run test':label)
  $('cycle').textContent=cycle?'Pause cycle':'Cycle arm'
  mark('roll',rolling);mark('follow',follow)
- if(clip){
-  const done=clipTime()>=clip.duration
-  $('togglePlay').textContent=done?'Done':playing||clip.moving?'Pause':'Resume'
-  $('togglePlay').disabled=done
-  progress()
- }
+ $('transport').hidden=tab!=='test'&&!clip
+ if($('transport').hidden)return
+ write($('togglePlay'),tab==='test'?label:clip.moving?'Pause':clip.time>=clip.duration?'Replay':'Play')
+ progress()
 }
-function pause(){cycle=playing=rolling=false;if(clip)clip.moving=false;dirty=true;controls()}
+function pause(){
+ cycle=playing=rolling=false
+ if(clip)clip.moving=false
+ frameDebt=0;dirty=true;controls()
+}
 function manual(){
  endClip()
- route.visible=$('path').checked=false;pause();q.crown=0;$('pose').value='manual';showBalls();q.fold=+$('fold').value;q.pitch=+$('hood').value;update()
+ route.visible=$('path').checked=false;pause();q.crown=0;delete q.net;delete q.angles;delete q.wall;$('pose').value='manual';showBalls();q.fold=+$('fold').value;q.pitch=+$('hood').value;update()
 }
 $('fold').oninput=$('hood').oninput=manual
 $('pose').onchange=()=>{
  endClip()
  if($('pose').value!=='open')route.visible=$('path').checked=false
- const val=$('pose').value;pause();q.fold={start:108,fold:61,trench:108}[val]||0;q.pitch=val==='pass'?10:0;q.crown=val==='load'?6.55:0
- showBalls(q.crown?DF.load:[]);if($('view').value==='Isometric')view('Isometric');update()
+ const val=$('pose').value;pause();q.fold={start:108,fold:61,trench:108}[val]||0;q.pitch=val==='pass'?10:0;q.crown=0;delete q.wall;delete q.net;delete q.angles
+ if(val==='load'){
+  sim.reset('full')
+  Object.assign(q,{crown:sim.options.crown,wall:sim.wall,net:sim.net.heights,angles:sim.angles,fold:sim.fold})
+  showBalls(sim.balls.map(b=>b.p),true)
+ }else showBalls()
+ if($('view').value==='Isometric')view('Isometric');update()
 }
 $('cycle').onclick=()=>{
  endClip()
- if(!cycle){route.visible=$('path').checked=false;phase=Math.acos(1-q.fold/54);q.crown=0;showBalls();$('pose').value='manual'}
+ if(!cycle){route.visible=$('path').checked=false;phase=Math.acos(1-q.fold/54);q.crown=0;delete q.net;delete q.angles;delete q.wall;showBalls();$('pose').value='manual'}
  cycle=!cycle;controls()
 }
 $('roll').onclick=()=>{rolling=!rolling;controls()}
@@ -418,12 +457,12 @@ function refresh(){
  showBalls(sim.balls.map(b=>b.done?null:b.p),true);update()
  const b=sim.balls.find(b=>!b.done&&!b.landed&&!b.escaped)
  if(follow&&b)focus.set(...b.p)
- write($('title'),$('mode').selectedOptions[0].textContent)
- $('status').textContent=sim.status+'  ·  '+sim.time.toFixed(2)+' s'
+ write($('title'),trialTitle())
+ $('status').textContent=(sim.mode==='load'?(atEnd()?'Fill complete':sim.options.pickup===false?'Settling':'Filling'):sim.status)+'  ·  '+sim.time.toFixed(2)+' s'
  write($('pressure'),s.instant>.03?'Local compression '+s.instant.toFixed(2)+'″  ·  '+(partNames.get(s.surface)||s.surface):'')
  $('pressure').hidden=!(s.instant>.03)
  $('clock').textContent=sim.time.toFixed(2)+' s   ·   '+Math.round(s.rpm)+' rpm'
- const info=[['burst','full'].includes(sim.mode)?['Unreleased',sim.balls.length-s.shots]:['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)],['Peak depth',s.peakDepth.toFixed(2)+'″'],['Peak force',Math.round(s.peakN)+' N']]
+ const info=sim.mode==='load'?[['Presented',sim.balls.length],['Queued',sim.pending],['Net contacts',sim.packing().contacts],['Lift',sim.options.crown.toFixed(2)+'″'],['Peak depth',s.peakDepth.toFixed(2)+'″'],['Peak force',Math.round(s.peakN)+' N']]:[['burst','full'].includes(sim.mode)?['Unreleased',sim.balls.length-s.shots]:['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)],['Peak depth',s.peakDepth.toFixed(2)+'″'],['Peak force',Math.round(s.peakN)+' N']]
  info.forEach(([k,v],i)=>{write(scoreCells[i].key,k);write(scoreCells[i].value,v)})
  $('squish').value=s.instant||0
  write($('surface'),s.instant?s.surface+' · '+s.instant.toFixed(2)+'″':'No active contact')
@@ -434,10 +473,20 @@ function refresh(){
  }
  updateFeed()
  const stranded=$('compression').hidden?'':'   ·   Stranded '+s.stranded
- write($('read'),'Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked+stranded)
+ write($('read'),sim.mode==='load'?sim.balls.length+' presented · '+sim.pending+' queued · '+(atEnd()?'Settled':sim.options.pickup===false?'Settling':'Pickup on'):'Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm'+stranded)
 }
+const loadPresets=document.querySelectorAll('[data-load]')
+let filledLoad=null
+const trialTitle=()=>sim.mode==='full'?'Preload study · '+(sim.settled?.requested??sim.balls.length)+' requested':$('mode').selectedOptions[0].textContent
 function reset(reframe=false){
  pause();q.spin=0;delete q.flywheel
+ const preload=Math.round(Math.max(36,Math.min(60,+$('preload').value||36)))
+ $('preload').value=preload
+ const fill=$('mode').value==='load'
+ $('preloadSetup').hidden=!fill&&$('mode').value!=='full'
+ $('watchFill').textContent=fill?'Start preloaded discharge':'Watch fill and settle'
+ for(const id of ['rpm','pitch','force','field','range'])$(id).disabled=fill
+ for(const btn of loadPresets)btn.classList.toggle('on',+btn.dataset.load===preload)
  const k=$('mode').value,pickup=k==='pickup',prevMulti=multi()
  $('pickupSetup').hidden=$('nipRow').hidden=!pickup
  $('compression').hidden=!pickup&&k!=='burst'&&k!=='full'
@@ -447,20 +496,23 @@ function reset(reframe=false){
  const lanes=+$('lanes').value,approach=+$('approach').value
  const limit=pickup?Math.floor((10-3.05*(lanes-1))*2)/2:14
  $('lat').min=-limit;$('lat').max=limit
- $('lat').closest('label').hidden=k==='burst'||k==='full'
+ $('lat').closest('label').hidden=k==='burst'||k==='full'||fill
  const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,
   compress:$('compress').checked,hopperFirst:$('hopperFirst').checked,hardness:+$('force').value,jog:$('jog').checked}
  if(pickup)Object.assign(o,{count,lanes,approach})
+ if(k==='full'||fill)o.preload=preload
  $('hopperFirst').disabled=$('jog').disabled=!o.compress
  $('compressOptions').classList.toggle('off',!o.compress)
  $('orderState').textContent=!o.compress?'Off':o.hopperFirst?'Hopper → intake':'Intake → hopper'
  $('forceOut').textContent=o.hardness.toFixed(2)+' lbf'
  $('approachOut').textContent=approach+' in/s'
- sim.reset(k,o);clearTrail();arena();feedControls()
- setDeadline(compressionTest()?15:clip?.fuel?3:7)
+ if(k!=='full'||filledLoad?.data.requested!==preload)filledLoad=null
+ sim.reset(k,o,filledLoad);clearTrail();arena();feedControls()
+ setDeadline(fill?Math.ceil(DATA.fixtures[preload].data.seconds*hz-1e-7)/hz:compressionTest()?15:clip?.fuel?3:7)
+ extended=false;frameDebt=0;history.start(trialState())
  if(prevMulti!==multi()&&pickup)reframe=true
  for(let [a,v] of Object.entries({lat:o.offset+'″',pitch:o.pitch+'°',rpm:Math.round(sim.targetRPM)+' rpm',range:o.range+'″'}))$(a+'Out').textContent=v
- if(reframe){if(pickup||k==='full')setPickupView();else view(k==='drop'?'Isometric':'Field')}
+ if(reframe){if(pickup||k==='full'||fill)setPickupView();else view(k==='drop'?'Isometric':'Field')}
  if(clip?.fuel&&reframe)prepareCamera(k)
  refresh();controls()
 }
@@ -469,21 +521,34 @@ $('reset').onclick=()=>reset()
 for(let k of ['range','pitch','lat','compress','hopperFirst','field','jog','force','lanes','approach'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
 $('rpm').oninput=()=>{rpmEdited=true;reset()}
 $('fuelCount').onchange=()=>reset()
+$('watchFill').onclick=()=>{
+ filledLoad=sim.captureLoad()
+ $('mode').value=$('mode').value==='load'?'full':'load'
+ $('mode').onchange();$('play').click()
+}
+$('preload').onchange=()=>reset()
+$('preload').onkeydown=e=>{if(e.key==='Enter')$('preload').blur()}
+for(const btn of loadPresets)btn.onclick=()=>{
+ $('preload').value=btn.dataset.load;reset()
+}
 for(const btn of presets)btn.onclick=()=>{
  $('fuelCount').value=btn.dataset.fuel;reset()
 }
-$('play').onclick=()=>{if(sim.time>=testLength())reset(true);playing=!playing;controls()}
-$('next').onclick=()=>{pause();advance(1/60)}
+$('play').onclick=()=>{
+ if(playing){pause();return}
+ if(history.index===history.last&&atEnd())extendTrial()
+ frameDebt=0;playing=true;controls()
+}
 $('squeeze').onclick=()=>{
  autoCamera=null;follow=false;reset()
- // Find peak pickup compression at the actual setting, then integrate
- // again to that time so Resume continues with the correct shaft state.
- let peak=0,t=0
- for(let i=1;i<=360;i++){
-  sim.step(Fuel.dt)
-  if(sim.stats.instant>peak){t=i;peak=sim.stats.instant}
+ // Inspect the largest recorded patch, keeping the neighboring frames
+ // available for review instead of re-running a second solver pass.
+ advance(23/hz)
+ let peak=0
+ for(let i=1;i<history.frames.length;i++){
+  if(history.frames[i].state.stats.instant>history.frames[peak].state.stats.instant)peak=i
  }
- reset();view('Kicker cutaway');yaw=-1.49;pitch=.07;span=13;advance(t*Fuel.dt);trail.visible=false;controls()
+ jump(peak);view('Kicker cutaway');yaw=-1.49;pitch=.07;span=13;trail.visible=false;controls()
 }
 $('follow').onclick=()=>{follow=!follow;if(follow){span=54;yaw=-1.25;pitch=.32}else view('Field');refresh();controls()}
 $('add').onclick=()=>{
@@ -497,29 +562,69 @@ $('add').onclick=()=>{
  if(first)rpmEdited=true
  feedControls()
  if(first&&clip?.fuel&&!follow)setPickupView()
- setDeadline(sim.time+15)
+ extended=false;setDeadline(sim.time+15)
+ history.edit(trialState())
  refresh();controls()
 }
-function advance(dt){
- const sub=Math.ceil(dt*120),before=trails.length
- for(let i=0;i<sub;i++){
-  sim.step(dt/sub)
-  const b=sim.balls[0]
-  if(b&&!b.done&&!b.held&&(trails.length===0||trails.at(-1).distanceTo(new V(...b.p))>.5))trails.push(new V(...b.p))
+function extendTrial(){
+ extended=true
+ setDeadline(sim.time+15)
+ history.edit(trialState())
+}
+function restoreFrame(index){
+ const state=history.seek(index)
+ setDeadline(state.stopAt);rpmEdited=state.rpmEdited;extended=state.extended
+ if(sim.mode==='pickup'){$('fuelCount').value=pickupCount();feedControls()}
+}
+function showTrial(rebuild=false){
+ // Only draw the trajectory up to the selected instant. Rebuild on a
+ // backward jump, append on continuous playback and never simulate a seek.
+ const before=trails.length
+ if(rebuild)clearTrail()
+ const add=b=>{
+  if(b&&!b.done&&!b.held){
+   const p=new V(...b.p)
+   if(!trails.length||trails.at(-1).distanceTo(p)>.5)trails.push(p)
+  }
  }
- if(trails.length>1&&before!==trails.length){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
+ if(rebuild){
+  for(let i=0;i<=history.index-history.first;i++)add(history.frames[i].pieces[0])
+ }else add(sim.balls[0])
+ if(trails.length>1&&(rebuild||before!==trails.length)){
+  trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true
+ }
  refresh()
  if(autoCamera)transitionCamera()
- if(compressionTest()){
-  if(sim.pending)setDeadline(sim.time+15)
-  else if(sim.balls.every(b=>b.done||b.landed||b.escaped))setDeadline(sim.time)
+ controls()
+}
+function advance(dt,budget=Infinity){
+ // One film frame is exactly 16 of the DEM solver's 960 Hz ticks.
+ frameDebt+=dt*hz
+ let n=Math.floor(frameDebt+1e-9)
+ if(!n)return
+ frameDebt-=n
+ if(history.index<history.last){
+  const replay=Math.min(n,history.last-history.index)
+  restoreFrame(history.index+replay);n-=replay
  }
- if(sim.time>=testLength())pause()
+ while(n-- > 0&&!atEnd()){
+  sim.step(1/hz)
+  if(compressionTest()){
+   if(sim.pending)setDeadline(sim.time+15)
+   else if(!extended&&sim.balls.every(b=>b.done||b.landed||b.escaped))setDeadline(sim.time)
+  }
+  history.capture(trialState())
+  // Yield between integrated frames on slower machines. Avoid spending
+  // several heavy frames in a single callback while the user tries to pause.
+  if(performance.now()>=budget)break
+ }
+ if(atEnd()&&history.index===history.last)pause()
+ showTrial()
 }
 function tabs(t){
  endClip()
  pause();setMode('')
- if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;delete q.wall;delete q.net;clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
+ if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;delete q.wall;delete q.net;history.clear();clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
  tab=t
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
@@ -528,7 +633,7 @@ function tabs(t){
   if(hidden.size)visibility(new Set())
   reset(true)
  }
- dirty=true
+ controls();dirty=true
 }
 for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tabs(b.dataset.tab)
 for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right':'left').classList.remove('show');$(left?'left':'right').classList.toggle('show')}
@@ -541,7 +646,7 @@ $('topics').innerHTML=[
  ['Sliding sides','A fixed 1/16″ rear panel and .030″ moving leaf overlap 0.58″ at full extension. Check loaded flex and the taped return before operating.'],
  ['Compression order','Run the same load twice. Select Hopper first to start with the sliding wall. Clear it to start with the collector. The test assumes independent control of the wall. Verify actuation and follower clearance under load.'],
  ['Shot sensitivity','Thirteen green 35A wheels feed three rows of four into the drum. Contact work slows the flywheel. Compare the 1,590 rpm single shot with the higher burst setting at the same range.'],
- ['Capacity and clearance','Ground pickup presents up to 96 balls in rows. The count includes the queue. Use 36-ball discharge to start with a loaded hopper. Compare stranded fuel with Pulse intake on stall enabled and disabled. Test net tension and travel under load.'],
+ ['Capacity and clearance','Ground pickup presents up to 96 balls in rows. Preloaded discharge settles 36–60 balls before time zero. Compare stranded fuel with PID pulses enabled and disabled. The 30″ net screen is a dimensional check. Verify stretch and strength on hardware.'],
  ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
 ].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 function setMode(v){
@@ -594,7 +699,14 @@ can.onpointermove=e=>{
 can.onpointerup=can.onpointercancel=e=>{
  pointers.delete(e.pointerId)
  const a=gesture;gesture=null;if(!a)return
- if(a.b){a.b.held=false;return}
+ if(a.b){
+  a.b.held=false
+  if(a.moved&&sim.balls.includes(a.b)){
+   extended=false;setDeadline(sim.time+15);history.edit(trialState())
+   showTrial(true)
+  }
+  return
+ }
  if(a.moved||a.pan||e.type==='pointercancel'){dirty=true;return}
  const hit=pick(e)
  if(mode==='measure'&&hit){
@@ -611,6 +723,12 @@ can.ondblclick=e=>{const p=pick(e);if(p){focus.copy(p.point);dirty=true}}
 can.onwheel=e=>{e.preventDefault();const old=span;span=Math.max(.45,Math.min(600,span*Math.exp(e.deltaY*.001)));const a=pick(e);if(a)focus.lerp(a.point,1-span/old);dirty=true}
 document.onkeydown=e=>{
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+ if(tab==='test'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+  const cmd=({ArrowLeft:'prev',ArrowRight:'next',Home:'firstFrame',End:'lastFrame',' ':'togglePlay'})[e.key]
+  if(cmd&&!(e.key===' '&&e.target.tagName==='BUTTON')){
+   e.preventDefault();if(e.key!==' '||!e.repeat)$(cmd).click();return
+  }
+ }
  let cmd=({i:'iso',a:'all',h:'hide',f:'fit',o:'ortho',m:'measure',v:'drag',e:'edges',g:tab==='test'?'grab':null})[e.key.toLowerCase()]
  if(e.ctrlKey||e.metaKey)cmd=({z:'undo',y:'redo'})[e.key]
  if(cmd){e.preventDefault();$(cmd).click()}
@@ -638,13 +756,61 @@ $('csv').onclick=()=>{
 }
 // The embedded player and the standalone model share the simulator, pose
 // transforms, camera presets and STEP exporter. A URL only selects a run.
-const strokes={deploy:['Deployment',.665],return:['Fold and compress',108/105],load:['36-ball layout',2.4]}
+const strokes={deploy:['Deployment',.665],return:['Fold and compress',108/105]}
 const testLength=()=>clip?.fuel?clip.duration:stopAt
-const clipTime=()=>clip.fuel?sim.time:clip.time
+const atEnd=()=>sim.time>=testLength()-1e-9
+const clipTime=()=>tab==='test'?sim.time:clip.time
 function progress(){
- const time=Math.min(clipTime(),clip.duration)
- $('progress').value=time/clip.duration
- $('elapsed').textContent=time.toFixed(2)+' s'
+ const physics=tab==='test',slider=$('progress')
+ const first=physics?history.first:0,last=physics?Math.max(first,history.last):Math.ceil(clip.duration*hz)
+ const index=physics?history.index:Math.min(last,Math.round(clip.time*hz))
+ const time=clipTime()
+ slider.min=first;slider.max=Math.max(first+1,last);slider.value=index
+ slider.disabled=first===last
+ slider.setAttribute('aria-valuetext','Frame '+index+' at '+time.toFixed(3)+' seconds')
+ $('firstFrame').disabled=$('prev').disabled=index===first
+ $('lastFrame').disabled=index>=last
+ $('next').disabled=!physics&&index>=last
+ $('replay').disabled=last===first
+ write($('clipName'),physics?(trialTitle()):clip.title)
+ const kind=physics?(index<last?'Review':playing?'Live':'Paused'):clip.moving?'Playing':'Paused'
+ write($('frameState'),kind+' · '+index+' / '+last+' f')
+ write($('elapsed'),time.toFixed(3)+' s')
+}
+function jump(frame){
+ if(gesture?.b)return
+ pause();autoCamera=null
+ if(tab==='test'){
+  if(!history.frames.length)return
+  if(frame>history.last){
+   if(atEnd())extendTrial()
+   advance(1/hz)
+  }else{
+   restoreFrame(frame);showTrial(true)
+  }
+ }else if(clip){
+  clip.time=Math.max(0,Math.min(clip.duration,frame/hz));stroke(0);controls()
+ }
+}
+$('progress').onpointerdown=()=>{pause();autoCamera=null}
+$('progress').oninput=()=>jump(+$('progress').value)
+$('firstFrame').onclick=()=>jump(+$('progress').min)
+$('lastFrame').onclick=()=>jump(+$('progress').max)
+for(const [id,dir] of [['prev',-1],['next',1]]){
+ const el=$(id)
+ let timer,held=false
+ const step=()=>{if(!el.disabled)jump(+$('progress').value+dir)}
+ el.onpointerdown=e=>{
+  if(e.button!==0)return
+  el.setPointerCapture(e.pointerId);held=false;pause()
+  const repeat=()=>{
+   if(el.disabled||$('transport').hidden)return
+   held=true;step();timer=setTimeout(repeat,65)
+  }
+  timer=setTimeout(repeat,270)
+ }
+ el.onlostpointercapture=el.onpointerup=el.onpointercancel=()=>clearTimeout(timer)
+ el.onclick=e=>{if(!held||!e?.detail)step();held=false}
 }
 function endClip(){
  clip=autoCamera=null
@@ -678,14 +844,7 @@ function stroke(dt){
  const c=clip
  c.time=Math.min(c.duration,c.time+dt)
  const t=c.time/c.duration
- if(c.name==='load'){
-  // Reveal the CAD layers in place. This checks space, not transport.
-  q.crown=6.55*Math.min(1,t*3)
-  const layers=t<.36?1:t<.68?2:3
-  const balls=DF.load.filter(p=>p[2]<14+(layers-1)*6.1)
-  showBalls(balls)
-  $('read').textContent='Static clearance study · '+balls.length+' balls · '+q.crown.toFixed(2)+' in roof lift'
- }else{
+ {
   // 72:1 unloaded deployment estimate. Return uses the contact trial's
   // 105 degrees per second and the same 24-degree follower dwell.
   q.fold=c.name==='deploy'?54*(1+Math.cos(pi*t)):108*t
@@ -700,6 +859,7 @@ function runClip(name){
  if(fuel){
   const param=(name,def,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(Number(params.get(name))||def)))
   $('fuelCount').value=param('count',name==='pickup'?1:24,1,96)
+  $('preload').value=param('preload',name==='full'?param('count',36,36,60):36,36,60)
   $('lanes').value=param('lanes',3,1,4)
   $('approach').value=param('approach',74,40,105)
   for(const key of ['hopperFirst','jog','compress'])if(params.has(key))$(key).checked=params.get(key)!=='0'
@@ -712,24 +872,28 @@ function runClip(name){
   $('pose').value=name==='deploy'?'start':name==='load'?'load':'open'
   $('pose').onchange();view('Isometric')
  }
- const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,compressionTest()?stopAt:3]:strokes[name]
+ const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,(compressionTest()||name==='load')?stopAt:3]:strokes[name]
  clip={name,title,duration,fuel,time:0,moving:!fuel}
  $('clipName').textContent=title;$('transport').hidden=false
  $('clipSpeed').value=$('rate').value
- if(fuel){prepareCamera(name);$('play').click()}
+ if(fuel){
+  setDeadline(duration);history.edit(trialState())
+  prepareCamera(name);$('play').click()
+ }
  else stroke(0)
  controls()
 }
 $('clipSpeed').onchange=()=>{$('rate').value=$('clipSpeed').value}
 $('rate').onchange=()=>{$('clipSpeed').value=$('rate').value}
 $('togglePlay').onclick=()=>{
- if(clip.fuel)$('play').click()
+ if(tab==='test')$('play').click()
+ else if(clip.time>=clip.duration)runClip(clip.name)
  else{clip.moving=!clip.moving;controls()}
 }
 $('replay').onclick=()=>{
- // Retain edited range, speed, offset and compression on replay.
- if(clip.fuel){follow=false;reset(true);$('play').click()}
- else runClip(clip.name)
+ if(tab==='test'){
+  follow=false;jump(history.first);$('play').click()
+ }else runClip(clip.name)
 }
 $('cancelExport').onclick=()=>$('stepDialog').close()
 $('confirmExport').onclick=()=>{
@@ -739,9 +903,9 @@ $('confirmExport').onclick=()=>{
 }
 function tick(now){
  let dt=Math.min(.07,(now-stamp)*.001);stamp=now
- if(playing)advance(dt*+$('rate').value)
+ if(playing)advance(dt*+$('rate').value,performance.now()+14)
  if(clip?.moving)stroke(dt*+$('rate').value)
- if(clip&&(playing||clip.moving))progress()
+ if(clip?.moving)progress()
  if(rolling||cycle){
   if(rolling){q.spin+=dt*.07;delete q.flywheel}
   if(cycle){phase+=dt*1.67;q.fold=54*(1-Math.cos(phase))}

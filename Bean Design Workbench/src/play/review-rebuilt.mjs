@@ -62,6 +62,7 @@ function reset(b,d=0){
  b.contactAngles=null
  if(b.m.id==='dumper'){
   b.hopper.net=null
+  b.hopper.pid=null
   b.pods=Array.from({length:4},()=>({angle:0,roll:0}))
  }
  Object.assign(b,{hang:null,lift:0,skid:0,deploy:d,roller:0,belt:0,rotor:0,turretYaw:0,hoodAngle:b.remy?0:b.m.id==='op26'?16.5*rad:b.m.id==='windup26'?12*rad:b.teamFuel||b.darwin?10*rad:0,rpm:0,spin:0,load:0,cargo:[],feeding:null,intaking:false})
@@ -109,15 +110,15 @@ function contactCycle(b,id){
  return {id,title:id==='fuel'?'Fuel cycle':'Ferry',steps:[
   step('Deploy',.71,'Lower the collector and spin up the opposing kickers.'),
   step('Collect fuel',.94,'Check the squeeze at the ground roller. The contact solver calculates traction and spin.'),
-  step('Hold fuel',.85,'The bed is stopped while the drum spins up. The balls settle against the moving surfaces.'),
-  step('Feed',1.15,'The arm closes and the roller bed starts. Watch the loaded shaft speeds and foam contact patches.'),
+  step('Hold fuel',.85,'The floor banks stage fuel at the feed lip. The primer stays stopped while the drum spins up.'),
+  step('Feed',1.15,'The roller bed starts as the arm begins to pulse. Watch the pulse amplitude respond to fuel resistance.'),
   step('Follow release',1.25,'The exit direction follows the drum and hood contacts. The trace includes gravity and drag.'),
   step('Settle',1.6,'Check the retracted wall while the drum coasts down.')],
   sample(t,options={}){
    const run=trials[max(0,min(3,Math.round(Number(options.count)||3)-1))]
-   const [fold,wall,pitch,rpm,a,balls,net,crown=0]=run.frames[min(run.frames.length-1,max(0,Math.round(t*60)))]
+   const [fold,wall,pitch,rpm,a,balls,net,crown=0,pid]=run.frames[min(run.frames.length-1,max(0,Math.round(t*60)))]
    reset(b,1-fold/108)
-   Object.assign(b.hopper,{angle:fold*rad,front:wall*.0254,net:net?.map(z=>z*.001),crown:f3.rim+crown*.0254})
+   Object.assign(b.hopper,{angle:fold*rad,front:wall*.0254,net:net?.map(z=>z*.001),crown:f3.rim+crown*.0254,pid})
    Object.assign(b,{load:balls.filter(v=>v[1]).length,contactAngles:a,hoodAngle:pitch*rad,rpm,spin:rpm/f3.rpm,
     belt:-(a.bank1||0),rearBelt:-(a.bank2||0),primer:-(a.primer||0),roller:a.pickup||0,rotor:-(a.drum||0)})
    return balls.filter(([pos])=>Math.hypot(...pos)<2.35).map(([pos,held,patches])=>({type:'fuel',pos,held,patches}))
@@ -126,21 +127,21 @@ function contactCycle(b,id){
 function fullHopper(b){
  const run=options=>options?.hopperFirst===false&&b.hopperReplay.intakeFirst||b.hopperReplay
  function stepsFor(options){
-  const {frames,hold,first,last,remaining,departed,spilled,jogs,hopperFirst}=run(options)
+  const {frames,hold,first,last,initial,remaining,departed,spilled,jogs,backoffs,hopperFirst}=run(options)
   return [
-   step('Hold full load',hold/60,'Watch the net settle over '+f3.capacity+' balls. The perimeter stays attached as individual knots move.'),
+   step('Hold settled load',hold/60,initial.hopper+' balls in the hopper, '+initial.throat+' at the throat and '+initial.nip+' at the shooter nip. The net starts with '+initial.contacts+' contact points.'),
    step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
    step('Unload',(last-first)/60,hopperFirst?'Watch the wall press while the collector stays down, then clear the folding arm.':'Watch the collector lift first. The wall follows the arm clearance profile.'),
-   step('Settle',(frames.length-1-last)/60,departed+' cleared the hood, '+remaining+' stayed in the robot and '+spilled+' spilled. Clearing pulses used: '+jogs+'.')
+   step('Settle',(frames.length-1-last)/60,departed+' cleared the hood, '+remaining+' stayed in the robot and '+spilled+' spilled. The intake completed '+jogs+' pulses and backed off '+backoffs+' times.')
   ]
  }
- return {id:'hopper',title:'Full hopper',steps:stepsFor(),stepsFor,
+ return {id:'hopper',title:f3.capacity+'-ball discharge',steps:stepsFor(),stepsFor,
   sample(t,options){
    const {frames}=run(options)
-   const [state,load,positions,contactAngles,patches,net]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
+   const [state,load,positions,contactAngles,patches,net,pid]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
    const [angle,front,crown,belt,rearBelt,primer,rotor,rpm,roller]=state
    reset(b,1-angle/f3.fold)
-   Object.assign(b.hopper,{angle,front,crown,net:net?.map(z=>z*.001)})
+   Object.assign(b.hopper,{angle,front,crown,net:net?.map(z=>z*.001),pid})
    Object.assign(b,{load,belt,rearBelt,primer,rotor,rpm,roller,contactAngles,spin:rpm/f3.rpm})
    return positions.map((pos,i)=>({type:'fuel',pos,held:i<load,patches:patches?.[i]}))
   }}

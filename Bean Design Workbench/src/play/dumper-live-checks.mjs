@@ -8,8 +8,8 @@ import {readModel} from './pack-dumper-f3.cjs'
 import {registerF3,contactState} from './dumper-live.mjs'
 import {fieldShell} from './dumper-shell.mjs'
 import DF from '../dumper-f3/motion.js'
-import {shapeFuel} from './dumper-foam.mjs'
-import {SphereGeometry} from 'three'
+import {shapeFuel,foamSurface} from './dumper-foam.mjs'
+import {SphereGeometry,Vector3} from 'three'
 
 // Optional --dense retains the actual payload from the drive-through and
 // repeats a 118 in fixed shooting test with each compression order.
@@ -81,9 +81,34 @@ function fixture(){
  assert.equal(sim.geometry.items.length,assembly.parts.length)
  assert.equal(sim.stats.shots,8)
  assert.equal(seen.size,8);assert.equal(b.load,0)
+ assert(!sim.pid.running&&sim.pid.amplitude===0,'A released trigger must stop the pulse')
  assert(b.hits>0&&sim.stats.pairs>0&&sim.stats.contacts>0)
  console.log('118 in preload:',b.hits,'scores from',seen.size,'physical launches')
  m.dispose()
+}
+{
+ // Controller unit test only. Apply a known opposing torque directly to
+ // the fold shaft, independently of the free-running contact fixtures.
+ const sim=new globalThis.Fuel(assembly)
+ sim.reset('empty',{field:false,compress:true,jog:true,hopperFirst:false,pickup:false,feeding:false})
+ sim.add([6,0,12])
+ function load(seconds,torque){
+  for(let i=0;i<Math.round(seconds/globalThis.Fuel.dt);i++){
+   sim.time+=globalThis.Fuel.dt;sim.armLoad=-torque;sim.actuate()
+   assert(Math.abs(sim.pid.torque)<=18+1e-9)
+  }
+ }
+ load(.45,0)
+ const start=sim.pid.amplitude
+ assert(start>0)
+ load(.1,18)
+ assert(sim.pid.backing&&sim.pid.amplitude<start&&sim.stats.backoffs>0)
+ load(.25,0)
+ assert(!sim.pid.backing)
+ sim.options.compress=false
+ load(.1,0)
+ assert(!sim.pid.running&&sim.pid.amplitude===0)
+ console.log('Injected 18 N·m opposing torque, verified backoff, recovery and stop')
 }
 for(const [rows,hopperFirst] of [[1,true],[7,true],...(dense?[[7,false]]:[])]){
  const {m,b,place}=fixture()
@@ -97,6 +122,8 @@ for(const [rows,hopperFirst] of [[1,true],[7,true],...(dense?[[7,false]]:[])]){
  for(let i=0;i<100;i++){
   m.step(0,{intake:true,x:1.25/b.speed})
   const sim=contactState(b)
+  assert(!sim.pid.running,'Discharge controller ran while collecting')
+  assert(!sim.options.primer&&!sim.stats.shots,'Feeder released fuel without a trigger')
   if(sim.balls.length){
    kicker ||= sim.balls.some(q=>sim.geometry.query(q.p,2.955).some(h=>h.part.id==='kicker.low.grip'))
    minPickup=Math.min(minPickup,Math.abs(sim.shafts.pickup))
@@ -121,7 +148,7 @@ for(const [rows,hopperFirst] of [[1,true],[7,true],...(dense?[[7,false]]:[])]){
   assert(minPickup<.95*382/1.375,'Dense load never slowed the pickup')
  }
  console.log(rows*ys.length,'presented,',sim.stats.captured,'handoffs,',b.load,'in robot,',m.pieces.length,'on field, pickup minimum',minPickup.toFixed(1),'end',sim.shafts.pickup.toFixed(1),'rad/s')
- if(dense&&rows===7){
+ if(dense){
   // Stop driving after 100 ticks but leave the intake running through
   // three seconds. Clamp the chassis for the next stage so yaw control
   // cannot suppress a shot. Cargo positions, velocities and spins persist.
@@ -132,16 +159,19 @@ for(const [rows,hopperFirst] of [[1,true],[7,true],...(dense?[[7,false]]:[])]){
   b.body.setLinvel({x:0,y:0,z:0},true);b.body.setAngvel({x:0,y:0,z:0},true)
   b.body.setEnabledRotations(false,false,false,true);b.body.setEnabledTranslations(false,false,false,true)
   b.a=m.aim(b,p);b.body.setRotation({x:0,y:0,z:Math.sin(b.a/2),w:Math.cos(b.a/2)},true)
-  let ticks=0
+  let ticks=0,active=0,backing=0
   for(;ticks<720&&b.load;ticks++){
    m.ticks++;m.t+=1/60;b.cool-=1/60
    m.fire(b,p,true)
    m.physics.tick(false)
+   if(sim.pid.running)active++
+   if(sim.pid.backing)backing++
   }
+  assert(active>0,'Active discharge never drove the pulse controller')
   const retained=b.cargo.map(c=>({phase:c.contact.phase,position:c.contact.p,
    surfaces:sim.geometry.query(c.contact.p,2.955).map(q=>q.part.id)}))
   console.log(JSON.stringify({hopperFirst,before,seconds:ticks/60,launched:b.tries,spills:before-b.tries-b.load,
-   transferred:sim.stats.captured,stranded:sim.stats.stranded,pulses:sim.jogs,feederReversals:sim.stats.purges,retained}))
+   transferred:sim.stats.captured,stranded:sim.stats.stranded,pulses:sim.jogs,backingFrames:backing,feederReversals:sim.stats.purges,retained}))
   assert.equal(before,rows*ys.length)
   assert.equal(sim.stats.captured,before)
   assert.equal(sim.stats.stranded,0)
@@ -155,3 +185,12 @@ shapeFuel(g,[[0,0,-1,2.5]])
 assert(Math.min(...a.filter((_,i)=>i%3===2))>=-2.5*.0254-1e-6)
 shapeFuel(g,[])
 assert.deepEqual(a,rest)
+// Bound the unloaded surface approximation independently of DEM accuracy.
+const foam=foamSurface(),t=foam.index.array
+let sag=0
+for(let i=0;i<t.length;i+=3){
+ const [p,q,r]=[0,1,2].map(k=>new Vector3().fromBufferAttribute(foam.attributes.position,t[i+k]))
+ sag=Math.max(sag,.075057-q.sub(p).cross(r.sub(p)).normalize().dot(p))
+}
+assert(sag<.0004,'Resting FUEL display mesh exceeds 0.4 mm chord error')
+console.log('FUEL rest surface sag',(sag*1000).toFixed(3),'mm')

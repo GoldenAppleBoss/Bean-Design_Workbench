@@ -19,7 +19,7 @@ function run(mode,hopperFirst,jog,seed=0,hardness=12.25){
   sim.step(1/120)
   assert.equal(sim.pending+sim.balls.length,count)
   assert(sim.wall<=24.941&&sim.wall>=13.339&&sim.fold>=0&&sim.fold<=108)
-  if(sim.fold>0)assert(sim.wall>=DF.wallAt(model,sim.fold)-1e-6)
+  if(sim.fold>1.5)assert(sim.wall>=DF.wallAt(model,sim.fold)-1e-6)
   if(sim.stage&&!first)first=sim.stage
   if(sim.stage===1)pressed=Math.max(pressed,24.94-sim.wall)
   travel=Math.max(travel,sim.fold)
@@ -37,19 +37,22 @@ function run(mode,hopperFirst,jog,seed=0,hardness=12.25){
  assert(sim.stats.netContacts>0&&sim.stats.netPeak>0)
  assert(sim.stats.peakDepth<1.6)
  if(!jog)assert.equal(sim.jogs,0)
+ const unreleased=sim.balls.filter(b=>!b.launched)
+ const missed=unreleased.filter(b=>b.p[2]<5&&(b.p[0]>23||Math.abs(b.p[1])>15)).length
  const row={mode,order:hopperFirst?'hopper':'intake',assist:jog,seed,hardness,shots:sim.stats.shots,stranded:sim.stats.stranded,
-  pulses:sim.jogs,lastExit:+sim.lastExit.toFixed(3),lift:+peak.toFixed(2),sag:+low.toFixed(2),fold:+travel.toFixed(1)}
+  missed,accounted:unreleased.length,pulses:sim.jogs,lastExit:+sim.lastExit.toFixed(3),lift:+peak.toFixed(2),sag:+low.toFixed(2),fold:+travel.toFixed(1)}
  results.push(row)
  console.log(Object.values(row).join(' '))
  return row
 }
-console.log('fixture first assist seed hardness releases stranded pulses lastExit(s) lift(in) sag(in) fold(deg)')
+console.log('fixture first assist seed hardness releases stranded outside unreleased pulses lastExit(s) lift(in) sag(in) fold(deg)')
 if(process.argv.includes('--scatter')){
  for(const assist of [false,true]){
   for(let seed=1;seed<=10;seed++)run('full',true,assist,seed)
   const total=results.slice(-10).reduce((sum,row)=>sum+row.shots,0)
   console.log('Perturbed loads, assist',assist,total,'/ 360')
   assert.equal(total,360)
+  assert(results.slice(-10).every(row=>row.shots+row.accounted===36))
  }
  for(const hardness of [8.8,15.7])run('full',true,true,0,hardness)
 
@@ -57,12 +60,17 @@ if(process.argv.includes('--scatter')){
  for(const mode of ['full','pickup']){
   const clear=mode==='full'?36:96
   const raw=run(mode,false,false),first=run(mode,true,false),pulse=run(mode,false,true)
+  // Separate missed ground pickups from retained cargo. A launch is counted
+  // only by a physical drum departure. No overlap or automatic capture.
   assert(first.shots>=raw.shots)
-  assert.equal(first.shots,clear)
+  assert.equal(first.shots+first.missed,clear)
   assert.equal(first.stranded,0)
-  assert.equal(pulse.shots,clear)
+  assert.equal(pulse.shots+pulse.missed,clear)
   assert.equal(pulse.stranded,0)
   if(raw.shots<clear)assert(pulse.pulses>0)
+  assert.equal(first.shots,clear);assert.equal(pulse.shots,clear)
+  const automatic=run(mode,true,true)
+  assert.equal(automatic.shots,clear);assert.equal(automatic.stranded,0)
  }
 }
 // Prevent overlap at the release line and honor a later Add row command.

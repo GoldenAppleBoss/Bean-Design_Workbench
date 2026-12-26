@@ -139,11 +139,12 @@ function speeds(o){
 }
 // Vertical degrees of freedom on the laced grid. Rail stations constrain
 // the in-plane coordinates. Loads act back on both ends of each struck
-// span. Gathered edge returns pay out before the stretch term rises.
+// span. In-plane motion is prescribed by the panel and the rim guides.
 const knotMass=.0069
 const interior=k=>k>8&&k<72&&k%9!==0&&k%9!==8
 class Cover{
- constructor(lift){
+ constructor(lift,stiffness=1){
+  this.slopes=new Float64Array(8);this.path=26.32;this.stiffness=stiffness
   this.heights=Array.from({length:81},(_,i)=>interior(i)?lift:0)
   this.v=new Float64Array(81);this.load=new Float64Array(81)
   this.points=root.DF.netPoints()
@@ -158,16 +159,31 @@ class Cover{
  }
  step(wall){
   const h=this.heights,f=this.load,v=this.v,points=root.DF.netPoints(wall)
-  for(const [a,b] of root.DF.netEdges){
-   if(!interior(a)&&!interior(b))continue
-   const rim=!interior(a)||!interior(b),axis=b-a===1?1:0
-   const span=points[b][axis]-points[a][axis],z=h[b]-h[a]
-   const length=Math.sqrt(span*span+z*z),slope=z/length
-   const delta=(v[b]-v[a])*slope+(span-this.points[b][axis]+this.points[a][axis])/DT*span/length
-   const tension=Math.max(0,(rim?.9:3.8)+(rim?100:130)*inch*Math.max(0,length-(rim?6.4:span))+.4*delta*inch)
-   const n=tension*slope
-   f[a]+=n;f[b]-=n
+  // Stitched grid. Estimate strain along each complete cord, with a
+  // progressively rising tangent stiffness near the 30 in stretch screen.
+  // Local heights and forces differ. The fitted ends slide with the gate.
+  let longest=0
+  for(let k=1;k<=9;k+=8)for(let j=0;j<9;j++){
+   const start=j*9/k,axis=k===1?1:0
+   let length=0,rate=0
+   const slopes=this.slopes
+   for(let i=0,a=start;i<8;i++,a+=k){
+    const b=a+k,x=points[b][axis]-points[a][axis],z=h[b]-h[a]
+    const span=Math.sqrt(x*x+z*z)
+    length+=span;slopes[i]=z/span
+    const dx=(x-(this.points[b][axis]-this.points[a][axis]))/DT
+    rate+=slopes[i]*(v[b]-v[a])+dx*x/span
+   }
+   longest=Math.max(longest,length)
+   if(j===0||j===8)continue
+   const excess=Math.max(0,length-27)
+   const tension=clamp(this.stiffness*(.24*Math.max(0,length-15)+1.35*excess**2)+rate*inch*.45,0,48)
+   for(let i=0,a=start;i<8;i++,a+=k){
+    const b=a+k,n=tension*slopes[i]+(v[b]-v[a])*inch*.4
+    f[a]+=n;f[b]-=n
+   }
   }
+  this.path=longest
   let peak=0
   for(let i=10;i<=70;i++)if(interior(i)){
    v[i]+=DT*((f[i]-1.1*v[i]*inch)/(knotMass*inch)-G)
@@ -185,9 +201,12 @@ class Fuel{
   this.geometry=new root.DF.Contacts(this.model)
   this.reset()
  }
- reset(mode='pickup',options={}){
+ reset(mode='pickup',options={},loaded){
   this.mode=mode
   this.options={offset:0,pitch:mode==='pass'?10:0,field:true,speed:1,range:118,mass:.2164,hardness:12.25,damping:.32,fold:0,crown:0,...options}
+  if(mode==='load')Object.assign(this.options,{preload:clamp(Math.round(options.preload||36),36,60),
+   feeding:false,speed:0,field:false,pitch:0,compress:false,hardness:12.25})
+  this.peakPath=0
   const {offset,range,speed}=this.options
   this.hub={x:-range,y:0,z:72.05,r:20.51,outer:23.11,base:56.30,baseH:53.15,neck:19.37,lipZ:62.91}
   this.balls=[];this.time=0;this.left=0;this.log=[]
@@ -196,21 +215,58 @@ class Fuel{
   this.netLoad=this.armLoad=this.wallLoad=this.foldRate=this.wallRate=this.stage=this.startPress=0
   this.pending=this.nextRow=this.lastRow=this.pressSince=0;this.queue=[]
   this.unwinding=false;this.lastExit=0;this.relief=0;this.jogs=0
-  if(mode==='full'){
-   this.options.crown=6.55
-   for(const p of root.DF.load)this.add(p)
-  }
-  this.net=new Cover(this.options.crown)
+  this.settled=null;this.pulses=0
+  this.pid={amplitude:0,target:0,torque:0,resistance:0,backing:false,cycles:0,elapsed:0,integral:0,phase:0,running:false,interlock:false}
+  this.net=new Cover(this.options.crown,this.options.stiffness)
   this.angles={};this.shafts=speeds(this.options);this.load={}
   this.geometry.last=null;this.geometry.at=null
-  this.stats={purges:0,netContacts:0,netPeak:0,stranded:0,captured:0,shots:0,scored:0,misses:0,passes:0,blocked:0,exitSpeed:0,rpm:this.targetRPM,minRPM:this.targetRPM,peakN:0,peakDepth:0,contacts:0,pairs:0}
+  this.stats={backoffs:0,maxResistance:0,purges:0,netContacts:0,netPeak:0,stranded:0,captured:0,shots:0,scored:0,misses:0,passes:0,blocked:0,exitSpeed:0,rpm:this.targetRPM,minRPM:this.targetRPM,peakN:0,peakDepth:0,contacts:0,pairs:0}
   this.status='Ready';this.beams=[false,false,false];this.beamLog=[]
+  if(mode==='full')this.preload(options.preload,loaded)
+  if(mode==='load'){this.enqueue(this.options.preload,4,74,0);this.feedGround()}
   if(mode==='pickup')this.enqueue(options.count??1,options.lanes,options.approach,offset)
   if(mode==='drop')this.add([8,offset,18.5])
   if(mode==='burst')for(const x of [5,11.1,17.2])for(const y of [-9.2,-3.07,3.07,9.2])this.add([x,y,13.08])
   if(mode==='close'||mode==='pass')this.add([8,offset,13.2])
   if(mode==='full'||mode==='burst')for(const b of this.balls)b.preloaded=true
   return this
+ }
+ // The initial state is a reproducible 960 Hz draw from capacity.cjs.
+ // It contains no motion after t=0. Resume the integrator with the stored
+ // contact reactions and velocities instead of imposing an initial crown.
+ // Carry the actual fill across the time reset. Small differences between
+ // JS engines and hand edits can change the packing of an entire layer.
+ captureLoad(){
+  if(this.mode!=='load'||this.pending||this.balls.some(b=>b.held))return null
+  const {fold,foldRate,wall,wallRate,angles,shafts,armLoad,wallLoad,netLoad,net}=this
+  return structuredClone({data:{...this.packing(),requested:this.balls.length,peakPath:this.peakPath,seconds:this.time},
+   fold,foldRate,wall,wallRate,angles,shafts,armLoad,wallLoad,netLoad,
+   balls:this.balls.map(({p,v,w,patches})=>({p,v,w,patches})),
+   net:{heights:net.heights,v:[...net.v],load:[...net.load],path:net.path}})
+ }
+ preload(requested,loaded){
+  const count=clamp(Math.round(+requested||36),36,60)
+  const load=loaded?.data.requested===count?loaded:this.model.fixtures?.[count]
+  if(!load)throw Error('Missing '+count+'-ball ground fixture. Run node capacity.cjs.')
+  const o=this.options
+  this.fold=load.fold;this.wall=load.wall
+  this.foldRate=load.foldRate;this.wallRate=load.wallRate
+  this.net.heights=load.net.heights.slice()
+  this.net.v.set(load.net.v);this.net.load.set(load.net.load)
+  this.net.path=load.net.path;this.net.points=root.DF.netPoints(this.wall)
+  o.crown=Math.max(0,...this.net.heights)
+  this.angles={...load.angles}
+  this.shafts={...load.shafts}
+  for(const k of ['netLoad','armLoad','wallLoad'])this[k]=load[k]
+  for(const {p,v,w,patches} of load.balls){
+   const b=this.add(p,v)
+   b.w=w.slice();b.patches=patches.map(t=>t.slice());b.preloaded=true
+  }
+  const prime=()=>this.geometry.update({fold:this.fold,wall:this.wall,pitch:o.pitch,crown:o.crown,angles:this.angles,net:this.net.heights},this.shafts,DT)
+  prime()
+  this.settled={...load.data,...this.packing()}
+  this.stats.netContacts=this.settled.contacts
+  o.preload=count
  }
  // Meter complete rows onto clear carpet. A jam at the release line
  // pauses the next row. No inference of capture from the queue.
@@ -278,7 +334,54 @@ class Fuel{
   this.left+=dt
   while(this.left>=DT-1e-12){this.left-=DT;this.tick()}
  }
+ // Separate stored fuel from balls staged at the rear, trapped in the
+ // active pickup or left on the carpet. Count by sphere center at rest.
+ packing(){
+  let hopper=0,throat=0,nip=0,outside=0,contacts=0,balls=0
+  for(const b of this.balls){
+   const [x,y,z]=b.p
+   if(b.launched||b.done||x< -7||x>this.wall||Math.abs(y)>13.8||z<5)outside++
+   else if(x<1.52)throat++
+   else if(x>13&&z<10.25)nip++
+   else hopper++
+   const hits=this.geometry.query(b.p,R).filter(c=>c.part.edge)
+   if(hits.length){balls++;contacts+=hits.length}
+  }
+  return {hopper,throat,nip,outside,retained:hopper+throat,contacts,balls,peak:this.options.crown,path:this.net.path}
+ }
  contactPatches(b){return b&&!b.done?b.patches:[]}
+ // Command a progressive stroke from the first discharge tick, including
+ // the high-load phase. A wall-first sweep has mechanical priority. The
+ // demand continues through interlock but the integral cannot wind up.
+ pulse(active,locked){
+  const c=this.pid,dt=DT
+  c.running=active;c.interlock=active&&locked
+  const resistance=Math.max(0,-this.armLoad)
+  c.resistance+=(resistance-c.resistance)*(1-Math.exp(-dt/.024))
+  if(!active){
+   c.amplitude=c.integral=c.elapsed=c.phase=0
+   c.backing=false;c.target=0;c.torque=0
+   return 0
+  }
+  c.elapsed+=dt
+  const limit=Math.min(47,c.elapsed*28)
+  {
+   const blocked=c.resistance>12||c.resistance>7&&this.foldRate<6&&c.target-this.fold>8
+   if(blocked&&!c.backing){
+    this.stats.backoffs++;c.backing=true;c.recover=c.elapsed+.105;c.integral=0
+    c.amplitude=Math.min(c.amplitude,Math.max(2,this.fold-2))
+   }
+   if(c.backing&&c.elapsed>c.recover&&(c.resistance<8||c.elapsed>c.recover+.13))c.backing=false
+   c.amplitude=clamp(c.amplitude+dt*(c.backing?-66:42),0,locked?Math.min(1.5,limit):limit)
+   // Reduce frequency as the commanded stroke grows. This bounds peak
+   // sinusoidal speed without constraining the ball motion.
+   const freq=Math.min(1.78,118/(Math.PI*Math.max(1,c.amplitude)))
+   c.phase+=dt*freq
+   if(c.phase>=1){c.phase--;this.jogs++;if(!locked&&c.amplitude>8)this.pulses++;c.cycles++}
+  }
+  c.target=c.backing?0:c.amplitude*(.5-.5*Math.cos(2*Math.PI*c.phase))
+  return c.target
+ }
  // Position commands are rate and load limited. A wall-first sweep can
  // only return through the arm envelope with the pickup on its down stop.
  actuate(){
@@ -302,31 +405,40 @@ class Fuel{
   if(!auto||!clear)this.pressSince=this.time
   const active=auto&&clear&&(this.stage||left<=20||this.time-Math.max(this.lastExit,this.pressSince||0)>1.2)
   let goal=auto?0:clamp(o.fold||0,0,108),front=auto?24.94:clamp(o.wall??minimum(goal),13.34,24.94)
+  const moving=auto&&clear&&left>0&&o.jog!==false
   if(!active){
-   this.stage=0;this.relief=0;this.pulses=0
-  }else{
-   if(!this.stage){this.pulses=0;this.stage=o.hopperFirst?1:3}
-   if(this.stage===1){
-    front=13.34
-    if(!this.startPress&&this.fold===0)this.startPress=this.time
-    if(this.wall<13.36||this.startPress&&this.time-this.startPress>1.05){this.stage=2;this.startPress=0}
-   }else if(this.stage===2){
-    if(this.wall>24.93)this.stage=3
-   }else{
-    if(o.jog!==false&&left&&this.fold>=46&&this.time-this.lastExit>.36&&this.time>this.relief+.15&&this.pulses<4){
-     this.relief=this.time+.36;this.jogs++;this.pulses++
-    }
-    goal=this.time<this.relief?3:left&&this.fold<78?47:108
-    if(left&&this.pulses&&this.pulses%2===0&&this.time<this.relief&&this.fold<5){
-     this.stage=1;goal=0
-    }
+   this.stage=0;this.startPress=0
+   if(!moving)this.pulses=0
+  }else if(!this.stage)this.stage=o.hopperFirst?1:3
+  if(this.stage===1){
+   front=13.34
+   if(!this.startPress&&this.fold<=1.5)this.startPress=this.time
+   if(this.wall<13.36||this.startPress&&this.time-this.startPress>1.05){
+    this.stage=2;this.startPress=0;this.pulses=0
+   }
+  }else if(this.stage===2){
+   if(this.wall>24.93){this.stage=3;this.pulses=0}
+  }else if(this.stage===3){
+   goal=left&&this.fold<78?47:108
+   front=minimum(goal)
+  }
+  const lock=this.stage===1||this.stage===2
+  const pulse=this.pulse(moving,lock)
+  if(moving){
+   goal=pulse
+   if(!lock){
     front=minimum(goal)
+    if(this.stage===3&&this.pulses>=2&&this.time-this.lastExit>.35&&this.pid.phase<.08){
+     this.pulses=0;this.stage=1
+    }
    }
   }
-  if(!active)this.startPress=0
   // Slider force limit in N and effective translating mass in kg.
   // Start extending before unfolding. Stay on the up side of the cam.
-  if(this.fold>0||goal>0)front=Math.max(front,minimum(this.fold))
+  // The ram can pass over a 1.5° microstroke (minimum measured
+  // clearance 4.4 mm). It must clear a larger stroke before the lift.
+  const passAngle=moving?1.5:0
+  if(this.fold>passAngle||goal>passAngle)front=Math.max(front,minimum(this.fold))
   const diff=front-this.wall
   const target=Math.sign(diff)*Math.min(27,Math.sqrt(2*210*Math.abs(diff)))
   const external=this.wallLoad/(1.6*inch)
@@ -337,28 +449,43 @@ class Fuel{
   if(Math.abs(this.wall-front)<.001&&Math.abs(this.wallRate)<.6){this.wall=front;this.wallRate=0}
   const err=goal-this.fold
   const vel=Math.sign(err)*Math.min(err<0?168:122,Math.sqrt(2*1780*Math.abs(err)))
-  const torque=clamp((vel-this.foldRate)*rad*.45/DT-this.armLoad,-18,18)+this.armLoad
+  let torque
+  if(moving){
+   // Angle loop, radians and seconds. Derivative acts on measured rate.
+   // Motor torque is limited after gravity compensation. Stop integrating
+   // while saturated, resisting the fuel or waiting for the wall.
+   const c=this.pid,e=err*rad
+   const u=225*e+54*c.integral-16*this.foldRate*rad+Math.min(8,c.resistance)*Math.min(1,c.target/4)
+   if(!c.backing&&!lock&&(Math.abs(u)<18||e*u<0))c.integral=clamp(c.integral+e*DT,-.08,.08)
+   c.torque=clamp(u,-18,18)
+   torque=c.torque+this.armLoad
+   this.stats.maxResistance=Math.max(this.stats.maxResistance,c.resistance)
+  }else torque=clamp((vel-this.foldRate)*rad*.45/DT-this.armLoad,-18,18)+this.armLoad
   this.foldRate=clamp(this.foldRate+DT*torque/(.45*rad),-168,122)
   let next=clamp(this.fold+DT*this.foldRate,0,108)
-  if(next>0&&this.wall+1e-7<minimum(next)){
-   if(this.fold===0)next=0
+  if(next>passAngle&&this.wall+1e-7<minimum(next)){
+   if(this.fold<=passAngle)next=passAngle
    else{
     if(next<this.fold)next=this.fold
     this.wall=minimum(next);this.wallRate=Math.max(0,this.wallRate)
    }
    this.foldRate=0
   }
+  if(moving&&goal===0&&next<.035&&Math.abs(this.foldRate)<1)next=0
   this.fold=next
   if(next===108||next===0)this.foldRate=0
   this.wallLoad=this.armLoad=this.netLoad=0
  }
  tick(){
+  // The bench controller samples its stop command once per 60 Hz frame.
+  if(this.mode==='load'&&!this.pending&&Math.round(this.time/DT)%16===0&&this.time>=Math.max(3,this.lastRow+1))this.options.pickup=false
   this.time+=DT
   const o=this.options,s=this.stats
   s.instant=0;s.surface=''
   if(this.pending)this.feedGround()
   this.actuate()
   o.crown=this.net.step(this.wall)
+  this.peakPath=Math.max(this.peakPath,this.net.path)
   s.rpm+=clamp((this.targetRPM-s.rpm)*DT/.105,-7200*DT,7200*DT)
   const goal=speeds(o),drum=-s.rpm*rpm
   // At the throat the arm cannot reach a ball between the two idlers.
@@ -380,7 +507,7 @@ class Fuel{
   const rates={...this.shafts,kicker:o.kicker===false?0:-this.shafts.pickup,drum,live:-2*drum,motor:-drum*80/48}
   for(const k in rates)this.angles[k]=(this.angles[k]||0)+rates[k]*DT
   this.energy=0
-  this.geometry.update({fold:this.fold,wall:this.wall,net:this.net.heights.slice(),pitch:o.pitch,crown:o.crown,angles:this.angles},rates,DT)
+  this.geometry.update({fold:this.fold,wall:this.wall,net:this.net.heights,pitch:o.pitch,crown:o.crown,angles:this.angles},rates,DT)
   const accel=o.accel||zero
   for(const ball of this.balls){
    ball.patches.length=0
@@ -444,7 +571,7 @@ class Fuel{
   if(b.nip&&!b.touching&&z>17&&x<-3&&b.v[2]>0){
    b.launched=true;this.lastExit=this.time;this.stats.shots++;this.stats.exitSpeed=norm(...b.v)/12;this.event(b,'Released')
   }
-  if(!b.blocked&&b.age>1.25&&Math.abs(y)<13&&x>-7&&x<25&&z<21&&norm(...b.v)<6){
+  if(this.mode!=='load'&&!b.blocked&&b.age>1.25&&Math.abs(y)<13&&x>-7&&x<25&&z<21&&norm(...b.v)<6){
    b.blocked=true;this.stats.blocked++;this.event(b,'Blocked')
   }
   if(this.mode==='pickup'&&!b.received&&!b.lost&&b.age>1.3){this.event(b,'Capture missed');b.lost=true}

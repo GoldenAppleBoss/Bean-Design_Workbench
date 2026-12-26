@@ -1,16 +1,20 @@
 // The solver reports support planes in local CAD axes, in inches. Apply
 // those planes to an independent SI mesh, always starting from rest so
 // paused frames and reverse scrubbing yield identical surfaces.
+import {SphereGeometry} from 'three'
+// An indexed sphere keeps vertex deformation inexpensive. The sagitta of
+// any resting triangle is below 0.4 mm, including between latitude rings.
+export const foamSurface=()=>new SphereGeometry(.075057,40,24)
 const rest=new WeakMap()
 export function shapeFuel(g,planes){
- const active=planes?.some(p=>p[3]<2.945)
+ const active=planes?.some(p=>p[3]<2.955)
  if(!active&&!rest.has(g))return
  const {position,normal}=g.attributes,a=position.array,n=normal.array
  if(!rest.has(g))rest.set(g,[a.slice(),n.slice()])
  const [base,n0]=rest.get(g)
  a.set(base);n.set(n0)
  if(active){
-  const edge=.00254
+  const edge=.0006
   for(const [x,y,z,r,radius=0] of planes){
    const limit=r*.0254,roller=radius*.0254
    for(let i=0;i<a.length;i+=3){
