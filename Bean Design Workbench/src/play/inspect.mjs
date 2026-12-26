@@ -26,35 +26,26 @@ function family(year,code){
  return (year===25?[[99,'Chassis'],[199,'Intake'],[299,'Straightenator'],[399,'Elevator'],[599,'Gripper'],[699,'Climber'],[799,'Lighting']]:[[99,'Chassis'],[199,'Turret and feed'],[499,'Roller conveyor'],[579,'Intake'],[799,'Hopper']]).find(a=>n<=a[0])?.[1]||(n>=800?'Bumpers':'Hardware')
 }
 export async function inspect(){
- const params=new URLSearchParams(location.search),id=params.get('inspect')||'op25'
-
-
-
-
-
-
-
-
-
-
-
-
-
+ const params=new URLSearchParams(location.search),id=params.get('inspect')||(window.BIO_LOCAL?'biobean':'op25')
  if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');location.replace('Onyx-24.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
+ const bio=id==='biobean',bioV2=bio&&!window.BIO_LOCAL&&params.get('rev')==='2'
+ const catalog=bio&&!bioV2
+ const title=bioV2?'BioBean v2 · Archive':m?.name
  const pick=$('#robot')
  for(const k of ['op25','op26',...Object.keys(library).filter(k=>!['op25','op26'].includes(k))]){
-  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+t.name,k,false,k===id))
+  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===id?title:t.name),k,false,k===id))
  }
  pick.onchange=()=>location.search='?inspect='+encodeURIComponent(pick.value)
  if(!m)throw Error('Robot unavailable in this browser.')
- document.title=m.name+' · CAD inspector'
+ document.title=title+' · CAD inspector'
  const slots=lineup(m.game);slots[0].id=id
  const sim=new Match(m.game,slots),b=sim.bots[0]
  const dumper=id==='dumper',iso=m.game==='crystal'?[-1.25,-2,.98]:dumper?[Math.sin(-.565),-Math.cos(-.565),Math.tan(.525)]:light?[2,2.26,1.87]:[2,-2,1.45]
  if(dumper)document.body.classList.add('dumper')
+ if(bio)b.bioRevision=bioV2?2:3
  b.team=dumper?0:1
  const file=m.upload?await read(id):null
  chassis.inspect=true
@@ -68,14 +59,23 @@ export async function inspect(){
  const shots=light?[[141,'Straightener'],[232,'Coral in hand'],[373,'Hanger']]:[[89,'Intake'],[233,'Roller bed'],[396,'Turret']]
  const references=op?shots.map(([t,label])=>link(source.btb+'&t='+t+'s',label+' '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0'))).join(' '):''
  $('#sources').innerHTML=(op?link(pkg,'Drawings')+link(source.source,'Binder')+link(source.btb,'Interview')+'<p>BEAN reconstruction · '+sheets.length+' indexed sheets. BOM text uses OCR. Check the linked page before using a quantity or weight. Rows describe individual assemblies and revisions. Dimensions and timing are estimates. Interview previews show individual poses only.</p>'+references:'<p>Dimensions describe the displayed mesh. Motion ranges are simulation values.</p>')
- if(id==='biobean')$('#sources').innerHTML+=link('BioBean-v1.step','Original STEP')
+ if(bio){
+  const {version,count,occurrences,massKg}=root.userData.bio
+  const note=bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
+  const links=window.BIO_LOCAL?'':bioV2?link('?inspect=biobean','Current v3'):'<a href="biobean3.csv" download>Download BOM</a>'+link('?inspect=biobean&rev=2','v2 archive')
+  $('#sources').innerHTML+='<p>BEAN 1833 · v'+version+(bioV2?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
+ }
  if(dumper)$('#sources').innerHTML+=link('../assets/dumper-f-f629f1df82ef.zip','Dumper F assembly')
- if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
- const projectKey=({dumper:'reference',biobean:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
-
- if(projectKey)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
+ if(catalog){
+  $('#colour').options[1].textContent='Part references'
+  $('#colour').options[2].disabled=true
+  $('#find').placeholder='Find a part, supplier or material'
+  $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
+ }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
+ const projectKey=({dumper:'reference',biobean:bioV2?'biobean2':'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
+ if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
-  const model={name:m.name.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
+  const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
   root.updateWorldMatrix(true,true)
   const p=new V(),mat=new T.Matrix4()
   root.traverseVisible(o=>{
@@ -98,7 +98,8 @@ export async function inspect(){
   if(!model.items.length)return alert('Show a component to export it.')
   BeanStep.mesh(model,e.currentTarget)
  },'Export visible geometry in the current pose')
- if(params.has('exportStep'))exportMesh.click()
+ if(window.BIO_LOCAL)exportMesh.remove()
+ else if(params.has('exportStep'))exportMesh.click()
  const halfView=(light?14:19)*D
  const stage=$('main'),render=makeRender(),canvas=render.domElement
  render.setPixelRatio(Math.min(devicePixelRatio,1.7));stage.append(canvas)
@@ -155,6 +156,11 @@ export async function inspect(){
    const bought=/^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(obj.name)&&!code
    const dims=r.size&&!r.holes&&!r.profile?r.size.map(Math.abs):size.toArray()
    const p={i:parts.length,group,name,code,sheet,body,center,size,dims,stock,color,r,series,bought,orig,mat,home:body.position.clone(),single}
+   if(catalog&&r.review){
+    const [,,supplier,native]=r.review
+    if(/^https?:\/\//i.test(native))p.native=native
+    if(supplier!==p.native&&/^https?:\/\//i.test(supplier))p.supplier=supplier
+   }
    const density=/6061|5052|7075/.test(sheet?.mat)?.0975:/lexan/i.test(sheet?.mat)?.0434:null
    if(sheet?.lb&&density&&(r.box||r.holes||r.profile)){
     let volume=size.x*size.y*size.z
@@ -179,6 +185,14 @@ export async function inspect(){
   if(!single){obj.geometry=new T.BufferGeometry();obj.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(0),3));obj.raycast=()=>{}}
  }
  if(!parts.length)throw Error('No visible solids in this revision.')
+ if(id==='biobean'){
+  const ramp=root.userData.ramp=new T.Group()
+  const deck=new T.Mesh(new T.BoxGeometry(1.27,1.35,.016),new T.MeshStandardMaterial({color:0x8194a3,transparent:true,opacity:.38}))
+  deck.rotation.y=Math.atan(.75);deck.position.set(-.9458,0,.3746);ramp.add(deck)
+  const ground=new T.Mesh(new T.BoxGeometry(1.15,1.35,.016),deck.material)
+  ground.position.set(.142,0,-.008);ramp.add(ground)
+  ramp.visible=false;scene.add(ramp)
+ }
  const defaults=light?{elevator:9.7,arm:12,intake:125,float:0,climber:96,drive:0}:op?{turret:0,hood:55,intake:0,drive:0}:file?Object.fromEntries([...new Set(file.joints.map(j=>j.channel))].map(k=>[k,0])):{intake:0,...(m.game==='reef'?{elevator:0,arm:0}:{}),...(b.turret?{turret:0,hood:55}:{}),drive:0}
  if(dumper)Object.assign(defaults,{intake:100,compression:0})
  if(id==='biobean')Object.assign(defaults,{leg:0,pitch:0})
@@ -188,7 +202,7 @@ export async function inspect(){
  if(program&&b.chop)Object.assign(defaults,{extension:33.3,climb:0,elevator:27.5,arm:65,intake:100,hood:58})
  if(program&&b.m.game==='rebuilt'&&!b.turret&&(b.teamFuel||b.remy||b.darwin))defaults.hood=b.remy?74:80
  defaults.explode=0
- let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:true,ortho:dumper,grab:false,measure:false}
+ let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
  let sel=[],focus=null,point=null,first=null,second=null,cam,orbit,bounds,queued=false
  const undo=[],redo=[],keys={},inputs={},buttons=[],rays=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane()
  const visible=()=>parts.filter(p=>p.body.visible)
@@ -353,7 +367,7 @@ export async function inspect(){
   slider(el,v=>{if(k!=='explode')review?.end();state.pose[k]=v;clearMeasure();move();if(state.cut)cut()})
   $('#motions').append(label)
  }
- const presets=dumper?{Stowed:{intake:0},Deployed:{intake:100},'Hopper first':{intake:100,compression:100}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:125},Climbed:{climber:80,intake:125},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
+ const presets=id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},Deployed:{intake:100},'Hopper first':{intake:100,compression:100}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:125},Climbed:{climber:80,intake:125},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
  for(const [name,v] of Object.entries({'As modelled':{},...presets}))button('#poses',name,()=>{review?.stop();change(()=>{state.pose={...defaults,...v};clearMeasure()});fit()})
  function toolbar(){
   back.disabled=!undo.length;forward.disabled=!redo.length
@@ -368,13 +382,15 @@ export async function inspect(){
   document.body.classList.toggle('model-only',v)
   requestAnimationFrame(()=>{resize();fit()})
  }
+ const sourceLegend=catalog?'Blue · FRCDesign    Teal · supplier only    Sand · no link':'Blue · linked sheet    Teal · bought    Sand · inferred'
  const edgeMat=new T.LineBasicMaterial({color:0x132439,transparent:true,opacity:light?.76:.57})
  function paint(){
   const hidden=new Set(state.hide),ghosts=new Set(state.ghost),chosen=new Set(sel)
   for(const p of parts){
    const {body,orig,mat}=p,ghost=ghosts.has(p.i),picked=chosen.has(p.i)
    body.visible=!hidden.has(p.i)
-   const tone=picked?0xff911e:[null,p.sheet?0x137cb3:p.bought?0x06a586:0xb49869,p.error==null?0xadb9c8:Math.abs(p.error)>3?0xd24834:0x07996b,palettes[groups.get(p.group)%palettes.length]][state.colour]
+   const source=(catalog?p.native:p.sheet)?0x137cb3:(catalog?p.supplier:p.bought)?0x06a586:0xb49869
+   const tone=picked?0xff911e:[null,source,p.error==null?0xadb9c8:Math.abs(p.error)>3?0xd24834:0x07996b,palettes[groups.get(p.group)%palettes.length]][state.colour]
    const colors=tone==null&&orig.vertexColors
    if(colors!==mat.vertexColors){mat.vertexColors=colors;mat.needsUpdate=true}
    if(mat.color)mat.color.set(tone??orig.color)
@@ -385,7 +401,7 @@ export async function inspect(){
    }
    if(p.edge)p.edge.visible=state.edges&&!ghost
   }
-  $('#notice').textContent=state.measure?'Pick two points to measure · Esc clears':state.ghost.length?'Ghost view · G restores opacity':['','Blue · linked sheet    Teal · bought    Sand · inferred','Red · >3%    Green · within 3%    Grey · no comparison','Colour by assembly'][state.colour]
+  $('#notice').textContent=state.measure?'Pick two points to measure · Esc clears':state.ghost.length?'Ghost view · G restores opacity':['',sourceLegend,'Red · >3%    Green · within 3%    Grey · no comparison','Colour by assembly'][state.colour]
   draw()
  }
  function rowBlock(parent,title,items,model){
@@ -419,10 +435,11 @@ export async function inspect(){
  }
  function list(){
   const host=$('#list'),frag=document.createDocumentFragment(),q=$('#find').value.trim().toLowerCase(),k=$('#filter').selectedIndex
-  const data=[parts,parts.filter(p=>p.code&&!p.bought),parts.filter(p=>p.bought),parts.filter(p=>!p.sheet&&!p.r.upload),parts.filter(p=>Math.abs(p.error)>3),sheets,bom][k]
+  const data=catalog?(k===0?parts:parts.filter(p=>k===1?p.supplier:k===2?p.native:!p.supplier&&!p.native)):
+   [parts,parts.filter(p=>p.code&&!p.bought),parts.filter(p=>p.bought),parts.filter(p=>!p.sheet&&!p.r.upload),parts.filter(p=>Math.abs(p.error)>3),sheets,bom][k]
   const sets=new Map();let n=0
   for(const p of data){
-   if(q&&![p.label,p.group,p.code,p.sheet?.code,p.title,p.mat,p.sheet?.mat].join(' ').toLowerCase().includes(q))continue
+   if(q&&![p.label,p.group,p.code,p.sheet?.code,p.title,p.r?.mat??p.mat,p.sheet?.mat,p.r?.review?.[1],p.supplier,p.native].join(' ').toLowerCase().includes(q))continue
    if(!sets.has(p.group))sets.set(p.group,[])
    sets.get(p.group).push(p);n++
   }
@@ -443,6 +460,14 @@ export async function inspect(){
   }
   if(p)html+='<p>'+esc(p.group)+' · '+(p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
   else html+='<p>'+(focus?'No separate body linked. See drawing for this item.':'Pick a face or search the assembly. Shift-click to add parts.')+'</p>'
+  if(p?.r.review){
+   const [msg,ref,url]=p.r.review
+   html+='<p>'+esc(p.r.mat)+' · '+Number(p.r.g).toFixed(1)+' g estimated<br>'+esc(p.r.link)+(p.r.spin?' / '+esc(p.r.spin):'')+'</p><p>'+esc(msg)+'</p>'
+   if(ref)html+='<p>'+esc(ref)+'</p>'
+   if(!catalog&&/^https?:\/\//i.test(url))html+=link(url,'Family reference')
+   if(p.supplier)html+=link(p.supplier,'Supplier')
+   if(p.native)html+=link(p.native,'FRCDesign')
+  }
   $('#selected').innerHTML=html+'<div class="actions"></div>'
   if(p)for(const name of ['Fit','Only','Ghost','Hide'])button('.actions',name,()=>act(name))
   $('#face').innerHTML='<h2>Clicked face</h2><p>'+esc(point||'Select a hole, round feature or flat face. Dimensions refer to the displayed mesh.')+'</p>'
@@ -502,6 +527,7 @@ export async function inspect(){
   return rays.intersectObjects(parts.filter(p=>p.body.visible&&!state.ghost.includes(p.i)).map(p=>p.body),false).find(h=>!state.cut||plane.distanceToPoint(h.point)>=0)
  }
  function joint(p){
+  if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
   if(file)return file.joints[p.r.upload?.joint-1]?.channel
   const s=p.series+' '+p.group
   if(dumper&&/Hopper|webbing|slide/i.test(s))return 'compression'

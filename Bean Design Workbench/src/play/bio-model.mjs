@@ -1,94 +1,109 @@
-// CAD is packed from the STEP by src/bio/pack.py. World frame is +Z up.
-// Draw calls are per joint. Reuse vertex buffers across all three seats of each color.
+// BioBean. mm, Z up, +X forward. Same definition as the analytical STEP.
+// Keep per-occurrence identities in inspection and batch by rigid link in play.
 import * as T from 'three'
-import {pivot,stroke} from './bio-pick.mjs'
-import source from '../bio/joints.json' with {type:'json'}
-let data
-const rigs=new Map()
-// Shaft centerlines are in the STEP's zero pose. A reversing gear on the
-// mouth drives the opposing grippy roller. Motor cases and seats stay fixed.
-const shafts=[
- ['Pickup lead',134.8,627.45,1,/^(DLeadTube|D[LR]Lead(Axle|Plug))$/],
- ['Handoff',169.6,445.8,1,/^(DTurnTube|D[LR]Turn(Axle|Plug)|DRBelt(Pulley|Flange)1.*|DLBelt(Pulley|Flange)0.*)$/],
- ['Input pulley',329.05,333.55,1,/^DRBelt(Pulley|Flange)0/],
- ['Reversing spur',280.8,647.15,1,/^DL(Reverse(Shaft|Spur)|Belt(Pulley|Flange)1)/],
- ['Opposed tire',297.3,676.9,-1,/^(DLift(Tube|Grip)|D[LR]Lift(Axle|Plug|Spur))/],
- ['Upper stage',-173.6,384.35,1,/^StageTop(Shell|Stub|Spider|Retain|FreeHub)$/],
- ['Lower stage',-187.9,178.85,-1,/^StageBase(Shell|Stub|Spider|Retain|FreeHub)$/],
- ['Upper stage return',-23.9,373.9,1,/^StageTopTail(Drum|Axle|[LR](Hub|Ring))$/],
- ['Lower stage return',-38.3,168.4,-1,/^StageBaseTail(Drum|Axle|[LR](Hub|Ring))$/],
- ['Upper flywheel',-266.95,412.95,1,/^HighTop(Shell|Tread|Stub|Spider|Retain|FreeHub|[LR](Band|Stripe|Highlight))$/],
- ['Lower flywheel',-284.35,163.55,-1,/^HighBase(Shell|Tread|Stub|Spider|Retain|FreeHub|[LR](Band|Stripe|Highlight))$/]
-]
+const data=new Map(),rigs=new Map(),d=Math.PI/180
+function prep(p,team,inspect){
+ const buckets=new Map(),tally={}
+ for(const [id,name,system,k,paint,mat,link,spin,m,g] of p.parts){
+  const track=/^T\d+$/.test(spin),pc=mat==='Polycarbonate'
+  const phase=track?(tally[spin]=(tally[spin]||0)+1)-1:0
+  if(!inspect&&(/SHCS|BHCS|Flanged bearing|shank|washer|fastener|socket|Rim screw|Bearing shield|Inner race|Beam shim|indicator|lever|rivet|Bearing OD|Tire lock|collar/.test(name)||track&&phase%8))continue
+  const joint=track&&!inspect?'':spin
+  const key=inspect?id:[link,joint,pc].join(':')
+  if(!buckets.has(key))buckets.set(key,{link,joint,pc,phase,rec:{start:0,studyId:id,label:name,drawing:'1833-26o-'+id,assembly:p.assemblies[system],review:p.review?.[id]??p.review?.[name],mat,g,link,spin},positions:[],rgb:[],idx:[]})
+  const {positions,rgb,idx}=buckets.get(key)
+  const [a,b]=(!inspect&&p.play?.[k])||p.mesh[k],base=positions.length/3
+  const c=new T.Color(/Bumper cover|Energy absorber|welt/.test(name)?team:paint)
+  for(let j=0;j<a.length;j+=3){
+   const x=a[j]/100,y=a[j+1]/100,z=a[j+2]/100
+   for(let h=0;h<12;h+=4)positions.push((x*m[h]+y*m[h+1]+z*m[h+2]+m[h+3])*.001)
+   if(joint&&!track&&x>0&&Math.abs(y)<x*.10)rgb.push(1,.68,.2)
+   else rgb.push(c.r,c.g,c.b)
+  }
+  for(const j of b)idx.push(base+j)
+ }
+ return [...buckets.values()].map(({positions,rgb,idx,...meta})=>{
+  const geo=new T.BufferGeometry()
+  for(const [n,v] of [['position',positions],['color',rgb]])geo.setAttribute(n,new T.Float32BufferAttribute(v,3))
+  geo.setIndex(idx);geo.computeVertexNormals()
+  return {...meta,geo}
+ })
+}
+function trackPoint(points,f){
+ let s=((f%1)+1)%1*points.at(-1)[2],j=1
+ while(points[j][2]<s&&j<points.length-1)j++
+ const [x,z,t]=points[j-1],[u,v,w]=points[j],r=(s-t)/(w-t)
+ return [(x+r*(u-x))*.001,0,(z+r*(v-z))*.001,-Math.atan2(v-z,u-x)]
+}
 export async function beanRobot(b,bin,skin,colors,inspect=false){
- const pack=await(data??=bin('biobean').then(x=>JSON.parse(new TextDecoder().decode(x))))
- const {parts,transforms}=pack
- if(source.sha256!==pack.source||source.parts.length!==parts.length)throw Error('BioBean STEP revision mismatch')
- const key=b.team+'-'+inspect
- if(!rigs.has(key)){
-  const buckets=new Map()
-  for(const [index,[joint,color,pos,faces]] of parts.entries()){
-   const id=source.parts[index][0],drive=shafts.find(row=>row[4].test(id))
-   const name=inspect?id:joint+' '+(drive?.[0]||'')
-   if(!buckets.has(name))buckets.set(name,{joint,drive,id,p:[],c:[],i:[]})
-   const {p,c,i}=buckets.get(name),base=p.length/3
-   const rgb=new T.Color(['#D52D45','#A92741','#7E263A'].includes(color)?colors[b.team]:color)
-   const x=drive?drive[1]*.001:0,z=drive?drive[2]*.001:0
-   for(let j=0;j<pos.length;j+=3){
-    const a=pos[j]*.0001-x,h=pos[j+2]*.0001-z
-    p.push(a,pos[j+1]*.0001,h)
-    // A narrow witness mark shows direction without extra bodies.
-    if(drive&&a>0&&Math.abs(h/a)<.15)c.push(.85,.69,.35)
-    else c.push(rgb.r,rgb.g,rgb.b)
-   }
-   for(const k of faces)i.push(base+k)
-  }
-  rigs.set(key,Array.from(buckets.values(),({p,c,i,joint,drive,id})=>{
-   const g=new T.BufferGeometry()
-   g.setIndex(i);g.setAttribute('position',new T.Float32BufferAttribute(p,3))
-   g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals()
-   return {joint,drive,id,g}
-  }))
+ const version=inspect&&b.bioRevision===2?2:3,file='biobean'+version
+ if(!data.has(file))data.set(file,bin(file).then(x=>JSON.parse(new TextDecoder().decode(x))))
+ const p=await data.get(file),key=file+'-'+b.team+'-'+inspect
+ if(!rigs.has(key))rigs.set(key,prep(p,colors[b.team],inspect))
+ const root=new T.Group(),frames=new Map(),events=[]
+ if(inspect)root.userData.bio={version,count:p.solids||p.parts.length,occurrences:p.parts.length,massKg:p.parts.reduce((sum,part)=>sum+part[9],0)/1000}
+ const glass=skin.clone();glass.transparent=true;glass.opacity=.4;glass.depthWrite=false
+ const tracks=p.tracks.map(path=>{let t=0;return path.map(([x,z],i)=>[x,z,i?t+=Math.hypot(x-path[i-1][0],z-path[i-1][1]):0])})
+ function frame(name,parent,pivot,run){
+  const a=new T.Group(),g=new T.Group()
+  a.position.fromArray(pivot);g.position.copy(a.position).negate()
+  a.name=name;parent.add(a);a.add(g);events.push(o=>run(a,o));return g
  }
- const root=new T.Group(),rollers=[],m=new T.Vector3(),q=new T.Quaternion()
- const joints=new Map(),spindles=new Map()
- for(const {joint,drive,id,g} of rigs.get(key)){
-  if(!joints.has(joint)){
-   const pivotFrame=new T.Group(),basis=new T.Group()
-   root.add(pivotFrame);pivotFrame.add(basis)
-   pivotFrame.name=joint==='Pitch'?'Shooter':joint==='Mouth'?'Pickup':joint||'Chassis'
-   if(joint==='Pitch'){
-    pivotFrame.position.fromArray(pivot)
-    basis.position.fromArray(pivot).negate()
-    rollers.push(bot=>{pivotFrame.rotation.y=(bot.deploy||0)*stroke})
-   }else if(transforms[joint]){
-    const rows=transforms[joint]
-    rollers.push(bot=>{
-     const f=(joint==='Mouth'?bot.mouth||0:bot.leg||0)*(rows.length-1),j=Math.min(rows.length-2,Math.floor(f)),u=f-j
-     pivotFrame.position.fromArray(rows[j]).lerp(m.fromArray(rows[j+1]),u).multiplyScalar(.001)
-     pivotFrame.quaternion.fromArray(rows[j],3).slerp(q.fromArray(rows[j+1],3),u)
-    })
-   }
-   joints.set(joint,basis)
+ for(const {link,joint,pc,rec,geo,phase} of rigs.get(key)){
+  if(!frames.has(link)){
+   let l=root
+   if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*160*d)
+   if(link==='Pitch')l=frame('Shooter',root,[-.02374200471,0,.37384179139],(a,o)=>a.rotation.y=(o.deploy||0)*33*d)
+   const s=link.endsWith('L')?1:-1,angle=o=>(o.leg||0)*Math.acos(1-258/218)
+   if(link.startsWith('Truck'))l=frame('Barn carrier',root,[0,0,0],(a,o)=>a.position.set(0,s*.218*Math.sin(angle(o)),.218*(Math.cos(angle(o))-1)))
+   if(link.startsWith('Link'))l=frame('Barn arm',root,link[4]==='0'?[0,s*.267,.240]:[0,s*.294,.194],(a,o)=>a.rotation.x=-s*angle(o))
+   frames.set(link,l)
   }
-  let parent=joints.get(joint)
-  if(drive){
-   const [name,x,z,sign]=drive
-   if(!spindles.has(name)){
-    const axle=new T.Group()
-    axle.name=name;axle.position.set(x*.001,0,z*.001)
-    parent.add(axle);spindles.set(name,axle)
-    rollers.push(bot=>{axle.rotation.y=sign*((joint==='Mouth'?bot.rollerAngle:bot.flyAngle)||0)})
+  let parent=frames.get(link)
+  if(joint){
+   const k=link+joint+':'+phase
+   if(!frames.has(k)){
+    const axle=p.axes[joint]
+    if(axle){
+     const [xyz,ax,drive,f]=axle
+     frames.set(k,frame(joint,parent,xyz.map(v=>v*.001),(a,o)=>{
+      const r=o.rollerAngle||0
+      const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='track'?o.trackTravel/.0235:drive==='wheel'?o.roll:r
+      a.rotation[ax]=f*(angle||0)
+     }))
+    }else{
+     const path=tracks[+joint.slice(1)],t=phase/96,q=trackPoint(path,t)
+     frames.set(k,frame('Crawler tread',parent,q,(a,o)=>{const u=trackPoint(path,t-(o.trackTravel||0)/.6096);a.position.fromArray(u);a.rotation.y=u[3]-q[3]}))
+    }
    }
-   parent=spindles.get(name)
+   parent=frames.get(k)
   }
-  const mesh=new T.Mesh(g,skin)
-  mesh.name=inspect?id.replace(/([a-z])([A-Z])/g,'$1 $2'):drive?.[0]||joint
-  parent.add(mesh)
+  const obj=new T.Mesh(geo,pc?glass:skin);obj.name=rec.label
+  if(inspect){
+   obj.userData.records=[rec]
+   if(['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label)){
+    // The outside loop is the convex hull of the extruded band in side view.
+    const v=geo.attributes.position,pts=[]
+    for(let j=0;j<v.count;j++)pts.push(new T.Vector2(v.getX(j)*1000,v.getZ(j)*1000))
+    pts.sort((a,b)=>a.x-b.x||a.y-b.y)
+    const half=ps=>{const h=[];for(const q of ps){while(h.length>=2){
+     const a=h.at(-2),b=h.at(-1)
+     if((b.x-a.x)*(q.y-a.y)>(b.y-a.y)*(q.x-a.x))break
+     h.pop()
+    }h.push(q)}return h.slice(0,-1)}
+    const path=half(pts).concat(half(pts.reverse()))
+    geo.computeBoundingBox()
+    const box=geo.boundingBox,mid=box.getCenter(new T.Vector3())
+    const pick=link==='Lift',upper=mid.z>.25
+    const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'
+    const speed=(fly||remote) ? .011937:pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:version===3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
+   }
+  }
+  parent.add(obj)
  }
- root.tick=bot=>{for(const update of rollers)update(bot)}
- root.tick(b)
- return root
+ root.tick=o=>{for(const f of events)f(o)}
+ root.tick(b);return root
 }
 import {staged} from './cavern.mjs'
 export async function beanField(bin,skin,id='beforecore'){

@@ -9,7 +9,7 @@ export const otherProof={
  mystic:[rules,'Mystic concept. A dedicated twin-lane feed follows the simulated bubble travel and shot tangent.'],
  strata:['https://www.youtube.com/watch?v=yemH1sbKSQ4','BEAN Onyx v24 engineering preview. Transmission load ratings remain unverified. The linked reveal is a packaging reference only. The previous climb sequence is shown for review.'],
  sounder:['https://www.youtube.com/watch?v=yemH1sbKSQ4','BEAN Sounder uses its own sloped lift, shoulder and wrist model. The linked video shows a related lift layout, not this concept.'],
- biobean:['BioBean-v1.step','1,183 bodies from the BEAN STEP export. Pickup and flywheel axes use the CAD centers. The witness marks show simulated shaft rotation.']
+ biobean:['BioBean-v3.step.json','See the bill of materials for individual part references and estimated masses. Pickup and flywheel axes use the CAD centers. The witness marks show simulated shaft rotation.']
 }
 
 // The three fictional WCP machines use the same panelLift carried by the live

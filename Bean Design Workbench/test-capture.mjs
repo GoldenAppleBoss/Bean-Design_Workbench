@@ -1,13 +1,12 @@
+import {readAsset} from './read-step-asset.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
 const {files,design}=JSON.parse(fs.readFileSync('src/secure.json'))
-import {gunzipSync} from 'node:zlib'
-function asset(url){
- const bytes=fs.readFileSync('dist/'+url)
- return url.endsWith('.step.gz')?gunzipSync(bytes):bytes
-}
+const assets=new Map()
+for(const {url} of Object.values(files))assets.set(url,await readAsset(url))
+const asset=url=>assets.get(url)
 const read=k=>asset(files[k].url).toString('utf8')
 for(let {url,size} of Object.values(files)){
  const v=asset(url)

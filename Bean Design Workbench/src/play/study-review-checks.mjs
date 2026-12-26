@@ -5,7 +5,7 @@ import {profile,prepare,manualPose,applyPose} from './review.mjs'
 import {library,lineup,Match} from './engine.mjs'
 import {gunzipSync} from 'node:zlib'
 import * as T from 'three'
-const file=url=>readFileSync(new URL('../../dist/play/'+url,import.meta.url))
+const file=url=>readFileSync(new URL('../../dist/'+(url.startsWith('/')?url.slice(1):'play/'+url),import.meta.url))
 globalThis.fetch=async url=>new Response(file(url))
 const master=JSON.parse(gunzipSync(file('studies.bin')))
 let count=0,poses=0

@@ -39,7 +39,7 @@ export function dimensions(m){
  if((m.mechanism||m.id)==='chopshop'){hx=.44958;hy=.40513}
  if(m.teamModel)[hx,hy]=m.teamModel.size
  const spec=ratings(m)
- return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?0.7309820:wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
+ return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.696495:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
 }
 export class Physics{
  constructor(match,custom){

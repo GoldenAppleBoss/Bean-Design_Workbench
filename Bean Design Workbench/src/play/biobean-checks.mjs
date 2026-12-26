@@ -11,7 +11,7 @@ const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/di
 const read=n=>fs.readFileSync(new URL(n,root))
 globalThis.fetch=async url=>new Response(read(url))
 for(const [file,mesh,n] of [['BeforeCore.step','beforecore',604],['BioBean-v1.step','biobean',1183]]){
- const hash=createHash('sha256').update(read(file)).digest('hex')
+ const hash=createHash('sha256').update(gunzipSync(read(file+'.gz'))).digest('hex')
  const pack=JSON.parse(gunzipSync(read(mesh+'.bin')))
  assert.equal(pack.sourceSha256||pack.source,hash)
  assert.equal(pack.parts.length,n)
@@ -20,6 +20,20 @@ for(const [file,mesh,n] of [['BeforeCore.step','beforecore',604],['BioBean-v1.st
   assert.equal(pack.parts.filter(([joint])=>joint==='Mouth').length,99)
  }
 }
+const v3=JSON.parse(gunzipSync(read('biobean3.bin')))
+const index=JSON.parse(read('BioBean-v3.step.json'))
+assert.equal(index.sha256,v3.source)
+assert.equal(v3.parts.length,1560)
+assert.equal(v3.solids,2227)
+assert.equal(new Set(v3.parts.map(p=>p[0])).size,1560)
+assert(v3.parts.every(p=>v3.review[p[0]]))
+assert.equal(v3.parts.filter(p=>v3.review[p[0]][2]).length,644)
+assert.equal(v3.parts.filter(p=>p[1].includes('Swerve X2i')).length,4)
+assert.equal(v3.parts.filter(p=>p[1].includes('Launch flex wheel')).length,18)
+const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
+assert.equal(v2.source,createHash('sha256').update(gunzipSync(read('BioBean-v2.step.gz'))).digest('hex'))
+assert.equal(v2.parts.length,2862)
+assert.equal(new Set(v2.parts.map(p=>p[0])).size,2862)
 // The upper idler is the hinge. The front Seed and Door never follow the
 // rear arc. Both free flights start exactly where the driven feed ends.
 const radius=([x,,z])=>Math.hypot(x-pivot[0],z-pivot[2])
@@ -78,15 +92,15 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].empty,60.608159)
-assert.equal(m.bots[0].top,0.7309820)
+assert.equal(m.bots[0].empty,56.400986)
+assert.equal(m.bots[0].top,.696495)
 const field=await cad('beforecore')
 const body=await robot(m.bots[0])
 const size=()=>new Box3().setFromObject(body,true).getSize(new Vector3())
 const checkSize=(x,y,z)=>assert(size().distanceTo(new Vector3(x,y,z))<.001,'CAD envelope in metres')
-checkSize(.8652,.8652,0.7309820)
+checkSize(.8662,.8662,.697273)
 body.tick({...m.bots[0],mouth:1})
-checkSize(1.1156000,.8652,.489)
+checkSize(1.08660,.8662,.48757)
 body.tick(m.bots[0])
 assert.equal(m.inventory(),60);assert.equal(m.pieces.length,0)
 assert(m.bots.every(b=>b.load===1))
@@ -121,7 +135,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · 1183 parts · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · 2227 v3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

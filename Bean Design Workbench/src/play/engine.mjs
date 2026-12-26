@@ -38,7 +38,7 @@ function add(game,group,entries){
   library[id]={id,name,group,game,cap,climb,speed:+(speed*1.037).toFixed(3),rate,type,extra}
 }
 add('crystal','BEAN studies',[['strata','Onyx v24 · Preview',1,1,4.8,0],['sounder','Sounder',1,1,4.6,0]])
-add('beforecore','BEAN studies',[['biobean','BioBean v1',2,1,4.35,1.43]])
+add('beforecore','BEAN studies',[['biobean','BioBean v3',2,1,4.35,1.43]])
 add('heist','BEAN studies',[
  ['summit','Lowline Summit',6,3,4.8,4],['h2','Lowline H2',6,2,4.7,3.8],['hopper','Lowline H',6,0,5.1,3.8],
  ['secure','Lowline C2',6,2,4.6,3.3],['climb','Lowline C',6,2,4.5,3.25],['park','Lowline S',6,0,4.9,3.2],

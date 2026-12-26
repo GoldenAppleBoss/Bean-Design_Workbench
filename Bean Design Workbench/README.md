@@ -65,6 +65,12 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
+## BioBean v3 · beforeCore
+
+The current assembly uses supplier geometry and drilled or trimmed WCP stock. See [the CAD build notes](src/bio/v3/README.md) for specific geometry treatments, the 37-product index, remaining envelopes and test limits. Inspect parts at `play/inspect.html?inspect=biobean`. The v2 archive uses `&rev=2`. The garage retains the older revisions.
+
+Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the full AP214 transfer. The download uses a manifest and 32 volumes. Retain all of dist/play/biobean3-step when deploying.
+
 ## BioBean v1 · beforeCore
 
 The Workbench routes are #biobean, #cad-biobean, #bio-intake, #bio-score, #bio-door, #bio-climb and #beforecore. All four clips use the same assembly with individually selectable solids. The project archive includes the original uploaded AP242 field and the stowed assembly in dist/play. Neither download is rescaled.

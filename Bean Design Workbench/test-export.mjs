@@ -18,6 +18,16 @@ const assets=json('assets')
 for(const [id,name]of projects){
  if(id==='strata')continue
  let bytes
+ if(id==='biobean'){
+  const {assembly}=await import('./dist/step/biobean.mjs')
+  const file=new URL('dist/'+cad[id].url,import.meta.url)
+  const result=await assembly(file)
+  const digest=createHash('sha256')
+  for await(const block of result.stream())digest.update(block)
+  assert.equal(digest.digest('hex'),JSON.parse(read(file)).sha256)
+  console.log(name,result.size)
+  continue
+ }
  if(id==='reference'){
  const worker=plan.split('async function sample(')[1].split('utf(scriptBytes),')[1].split("].join(")[0].trim()
  const context={Uint8Array,Uint16Array,Uint32Array,TextDecoder,TextEncoder,DataView,postMessage:b=>{bytes=b}}

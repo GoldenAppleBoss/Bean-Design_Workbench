@@ -53,12 +53,18 @@
   const label=button.textContent
   button.disabled=true;button.textContent='Preparing...'
   try{
-   const [name,path]=(await (await fetch(new URL('projects.json',root))).json())[id]
+   // The generated project index lists only current models.
+   const archive=id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
+    id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null
+   const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]
+   if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs',root).href)).download(button)
+   const bio=id==='biobean'||id==='biobean2'
    let bytes
-   if(id==='reference'||id==='biobean'){
+   if(id==='reference'||bio){
     const r=await fetch(new URL('../'+path,root))
     if(!r.ok)throw Error('Missing model')
     bytes=new Uint8Array(await r.arrayBuffer())
+    if(bio&&bytes[0]===31)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
     if(id==='reference'){
      const w=new Worker(new URL('dumper.js',root))
      try{bytes=await new Promise((resolve,reject)=>{

@@ -27,10 +27,10 @@ export function families(Hub,Studio,lib,state){
   const id=ids[k]||k,game=lib[id].game
   const key=n.startsWith('Lowline')?'lowline':id
   const f=data[key]||add(key,key==='lowline'?'Lowline':key==='dumper'?'Dumper':key==='biobean'?'BioBean':n,game,d)
-  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=24':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
+  f.builtin.push({id,label:n,description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=24':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
- data.biobean.builtin.push(...archives)
+ data.biobean.builtin.push({id:'biobean2',label:'BioBean v2',description:'Archived two-Seed assembly with pickup, scoring and Barn motion studies.',count:2862,src:origin+'covers/biobean-v2.png'},{id:'bio-G',label:'BioBean v1 · Rev G',description:'Previous guided pickup and climb study',count:1183,src:origin+'bio-G.png',bioG:true},...archives)
  const studio=add('studio','Studio concepts','rebuilt','Working layouts, sketches and imported concepts from Concept Studio.')
  for(const m of Object.values(lib)){
   if(m.group==='BEAN studies'||m.upload)continue
@@ -191,6 +191,9 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
      <div class="rg-actions">${v.project?btn('tab/cad-'+v.project,'View CAD')+btn('tab/'+v.project,'Project'):''}
      ${(v.clips||[]).map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join('')}
      ${v.legacyD?['cad','intake','handoff','low','high','slot','gem','jewel',...(v.legacyD.startsWith('onyx-')?['grip','linkage']:[]),'climb',...(v.legacyD==='onyx-v2'?['traverse','summit']:[])].map(k=>`<a class="hub-action" href="assets/robots/cad-${v.legacyD}.html#${k}">${k.toUpperCase()}</a>`).join('')+'<a class="hub-action" href="assets/robots/'+v.legacyD+'.md">Design record</a>':''}
+    ${v.id==='biobean'?'<a class="hub-action" href="play/biobean3.csv" download>Download BOM</a>':''}
+    ${v.id==='biobean2'?[['','View CAD'],['pair','Intake'],['seed','Silo'],['door','Door'],['climb','Climb']].map(([run,name])=>`<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=biobean&amp;rev=2${run?'&amp;run='+run+'&amp;auto=1':''}">${name}</a>`).join(''):''}
+    ${v.bioG?['cad','intake','score','door','climb'].map(k=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${k}">${k==='cad'?'View CAD':k}</a>`).join(''):''}
     ${v.history?link('archive/'+v.history+'/cad','View CAD')+['intake','score','door','climb'].map((k,j)=>link('archive/'+v.history+'/'+k,glyph('play')+['Intake','Scoring','Door','Climb'][j])).join(''):''}
      ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):''}
      ${v.concept?btn('scrub/'+i,'Preview motion')+(v.studio!=null?btn('organize/'+i,'Move to robot'):''):''}
@@ -240,8 +243,8 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
    out.textContent='Reading assembly…'
    try{
     if(files==='demo'){
-     const r=await fetch('play/BioBean-v1.step');if(!r.ok)throw Error('Sample unavailable.')
-     files=[new File([await r.blob()],'BioBean-v1.step')]
+     const r=await fetch('play/BioBean-v1.step.gz');if(!r.ok)throw Error('Sample unavailable.')
+     files=[new File([gunzipSync(new Uint8Array(await r.arrayBuffer()))],'BioBean-v1.step')]
      if(el.game){el.game.value='beforecore';el.game.onchange()}
     }
     const next=version?await read(version.id):await importModel(files,s=>out.textContent=s)

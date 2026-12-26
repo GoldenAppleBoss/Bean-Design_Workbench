@@ -1,0 +1,79 @@
+﻿System,Type,Description,Material,Occurrences
+Barn,Custom,Arm boss,6061,16
+Barn,Custom,Backstop clutch,Steel,4
+Barn,Custom,Barn carrier,6061,2
+Barn,Custom,Barn root,6061,4
+Barn,Custom,Barn sprocket hub,PA6-CF,12
+Barn,Custom,Carrier strut,6061,4
+Barn,Custom,Cleated tread,Elastomer,384
+Barn,Custom,Crawler carcass,Cord,4
+Barn,Custom,Crawler cheek,6061,8
+Barn,Custom,Crawler cross tie,6061,16
+Barn,Custom,Parallel lift arm,6061,8
+Barn,Custom,Reduction chain,Cord,2
+Barn,Custom,Reduction side plate,6061,2
+Barn,Custom,Reduction sprocket,6061,4
+Barn,Custom,Sealed collar,6061,16
+Barn,Custom,Snap collar,6061,16
+Barn,Custom,Walking yoke,6061,4
+Barn,Envelope,Four bar drive reduction space,Purchased envelope,2
+Electrical,Custom,Battery angle stop,6061,2
+Electrical,Custom,Pull strap,Fabric,2
+Electrical,Custom,Strap return,Fabric,4
+Electrical,Custom,Tiedown eye,6061,4
+Frame,Custom,1833 sewn digit,Fabric,76
+Frame,Custom,Bumper backer,Backer,4
+Frame,Custom,Bumper cover,Bumper foam,4
+Frame,Custom,Cross pan • router profile,6061,1
+Frame,Custom,Energy absorber,Bumper foam,4
+Frame,Custom,Lower welt,Fabric,4
+Frame,Custom,Pan return,6061,2
+Frame,Custom,Upper welt,Fabric,4
+Indexer,Custom,Bridge wear pad,Polycarbonate,1
+Indexer,Custom,Chassis saddle,6061,2
+Indexer,Custom,Common tower,6061,2
+Indexer,Custom,Deck tie,6061,2
+Indexer,Custom,Free return drum,Acetal,6
+Indexer,Custom,IR lens,PA6-CF,4
+Indexer,Custom,Magazine polycarbonate,Polycarbonate,2
+Indexer,Custom,Magazine web,6061,2
+Indexer,Custom,Saddle outrig,6061,4
+Indexer,Envelope,Lower index reduction space,Purchased envelope,1
+Indexer,Envelope,Seed beam,Purchased envelope,4
+Indexer,Envelope,Upper index reduction space,Purchased envelope,1
+Launcher,Custom,Disc shield,Polycarbonate,4
+Launcher,Custom,Exit beam,PA6-CF,2
+Launcher,Custom,Flywheel motor landing,6061,1
+Launcher,Custom,Jackshaft mount,6061,1
+Launcher,Custom,Pitch cheek,6061,2
+Launcher,Custom,Pitch race,Steel,2
+Launcher,Custom,Pitch trunnion,6061,2
+Launcher,Custom,Retention ring,6061,4
+Launcher,Custom,Upper launcher guard,Polycarbonate,1
+Launcher,Envelope,Meter reduction space,Purchased envelope,1
+Launcher,Envelope,Pitch brake reduction space,Purchased envelope,1
+Protection,Custom,Beam shim,6061,12
+Protection,Custom,Belt edge guard,Polycarbonate,2
+Protection,Custom,Bumper hardpoint,6061,16
+Protection,Custom,Glass,Polycarbonate,2
+Protection,Custom,Keeper pin,Steel,32
+Protection,Custom,Outer plate rivet,6061,12
+Protection,Custom,Shield stand,6061,4
+Protection,Custom,Status light,PA6-CF,4
+Protection,Custom,Vision mounting foot,6061,2
+Protection,Custom,Vision ring,6061,2
+Protection,Envelope,Optical housing,Purchased envelope,2
+Slapdown,Custom,Bias pad,Elastomer,120
+Slapdown,Custom,Fold stop,Elastomer,4
+Slapdown,Custom,Hinge bearing,Steel,2
+Slapdown,Custom,Hinge gusset,6061,2
+Slapdown,Custom,Hinge riser,6061,2
+Slapdown,Custom,Hinge stay,6061,2
+Slapdown,Custom,Hinge tower,6061,2
+Slapdown,Custom,Lift sleeve,Elastomer,5
+Slapdown,Custom,Passive squaring rail,PA6-CF,6
+Slapdown,Custom,Ramp cross spacer,6061,4
+Slapdown,Custom,Replaceable inlet shoe,Polycarbonate,2
+Slapdown,Custom,Slapdown truss,6061,2
+Slapdown,Envelope,Fold reduction space,Purchased envelope,1
+Slapdown,Envelope,Lift drive reduction space,Purchased envelope,1

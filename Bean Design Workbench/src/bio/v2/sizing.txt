@@ -1,0 +1,13 @@
+Intake 160 deg travel, X44, 75% efficiency
+ratio 40 | free_speed_deg_s 1.16e+03 | move_s 0.365 | hold_amps 8.56 | hold_watts 3.15 | brake_mode_sink_per_s 35.2
+ratio 45 | free_speed_deg_s 1.03e+03 | move_s 0.357 | hold_amps 7.59 | hold_watts 2.48 | brake_mode_sink_per_s 27.8
+ratio 60 | free_speed_deg_s 776 | move_s 0.357 | hold_amps 5.67 | hold_watts 1.38 | brake_mode_sink_per_s 15.6
+Launcher 33 deg travel with nominal loaded Seed and 72% efficiency
+ratio 90 | free_speed_deg_s 400 | move_s 0.235 | hold_amps 13.2 | hold_watts 5.7 | brake_mode_sink_per_s 13.9
+ratio 120 | free_speed_deg_s 300 | move_s 0.222 | hold_amps 9.82 | hold_watts 3.16 | brake_mode_sink_per_s 7.8
+ratio 150 | free_speed_deg_s 240 | move_s 0.228 | hold_amps 7.83 | hold_watts 2.01 | brake_mode_sink_per_s 4.99
+Stowed tip and pitch-up tip respectively
+tips_at_g 1.26
+tips_at_g 1.12
+Illustrative swerve ratio, no carpet test
+ratio 7.03 | free_speed_ft_s 14.4 | slip_stator_amps 70.1
