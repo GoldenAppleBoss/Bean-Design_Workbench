@@ -239,7 +239,7 @@ function hud(){
  }
  const call=monitor(sim)
  $('#feed').classList.toggle('judgement',!!call)
- $('#feed').textContent=call||(!e?'':short(e.i)+'  ·  '+e.text+(e.n?'  +'+e.n:''))||(!sim.t?(key==='heist'?'20 districts':key==='reef'?'12 branches per level':'Rotating hubs')+'  ·  3 v 3':'')
+ $('#feed').textContent=call||(!e?'':short(e.i)+'  ·  '+e.text+(e.n?'  '+signedPoints(e.n):''))||(!sim.t?(key==='heist'?'20 districts':key==='reef'?'12 branches per level':'Rotating hubs')+'  ·  3 v 3':'')
  field.classList.toggle('disabled-phase',sim.disabled)
  let hint=sim.disabled?'All six robots disabled':sim.done?'Final · Open score breakdown':!sim.t?'Drag to orbit  ·  Scroll to zoom':!playing?'Paused · Edit lineups to reset':player<0?'AI driving all six':sim.t<sim.g.auto?'Takeover in '+Math.ceil(sim.g.auto+3-sim.t)+' s':b.action+' · '+b.load+'/'+capacity(b)+' '+(b.load?b.type:b.mode)+(key==='reef'?' · L'+b.set+(b.ground?' · Ground':''):b.fold?' · Folded':'')
  const seat=sim.bots[player<0?view.seat:player]
@@ -353,6 +353,7 @@ function controls(){
  <p class="note">Connect a standard Xbox-compatible pad and press a button in the active window. The sticks ignore the center 10% of travel. Release the left stick to brake. Moving it in a new direction brakes the sideways motion while driving into the turn. Gamepads require browser support and an active tab.</p>`)
 }
 $('#controls').onclick=controls
+function signedPoints(n){return n>0?'+'+n:n<0?String(n):''}
 function report(){
  pendingReport=null
  const rows=[0,1].map(t=>{let end=sim.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.end,0)
@@ -364,7 +365,7 @@ function report(){
  <table><tr><th>Station</th><th>Model</th><th>Hits</th>${key==='rebuilt'?'<th>Peak BPS in / out</th>':''}<th>Contact</th><th>End</th><th>Pts</th></tr>${sim.bots.map(b=>`<tr><td>${short(b.i)}</td><td>${esc(b.m.name)}</td><td>${b.hits}/${b.tries}</td>${b.inlet?`<td>${b.inlet.peak} / ${b.peakOutput||0}</td>`:''}<td>${b.contact.toFixed(1)} s</td><td>${b.end}</td><td>${b.earned}</td></tr>`).join('')}</table>
  <p class="note">${key==='rebuilt'?'Peak BPS shows pickups and releases, each in its busiest one-second window. ':''}Contact measures time against opposing bumpers. The JSON export includes travel, impact counts and time spent contesting a marked opponent.</p>
  <div class="row"><button id="download">Export JSON</button><button id="runagain" class="primary">New match</button></div><p class="note">New match changes the random seed. Reset on the field uses the current seed.</p><h3>Recent events</h3>
- ${sim.events.slice(0,12).map(e=>`<div>${clock(sim.g.time-e.t)} &nbsp; ${short(e.i)} &nbsp; ${e.text} ${e.n?'+'+e.n:''}</div>`).join('')||'No events yet.'}`)
+ ${sim.events.slice(0,12).map(e=>`<div>${clock(sim.g.time-e.t)} &nbsp; ${short(e.i)} &nbsp; ${e.text} ${signedPoints(e.n)}</div>`).join('')||'No events yet.'}`)
  $('#runagain').onclick=()=>{seed=(seed+1)>>>0;modal.close();reset(false);toggle()}
  $('#download').onclick=()=>{
   let data={game:key,seed,ledger:key==='crystal'?{mine:sim.mine,poles:sim.goals,gemstone:sim.access,standings:[0,1].map(t=>standing(sim,t))}:key==='beforecore'?{bank:sim.bank,returns:sim.returns,leaves:sim.leave,supply:sim.supply,goals:sim.goals,inventory:sim.inventory()}:undefined,player,elapsed:sim.t,physicalSeconds:sim.ticks/60,physicsHz,physicsSteps:sim.physics.steps,final:sim.done,field:custom[key]?.name||'default',auto:sim.auto,autonomous:sim.auton,paths:sim.bots.map(b=>b.plan.map(({x,y,cmd})=>[x,y,cmd])),points:sim.points,penalties:sim.penalties,foulPoints:sim.foulPoints,protectedPoints:sim.protectedPoints,totals:[sim.total(0),sim.total(1)],robots:sim.bots.map(({m,level,i,role,tries,hits,cycles,meters,end,earned,contacts,contact,defended,misses,inlet,peakOutput,empty,payload,mass,mu,force,effort,acceleration,autoTicks,infractions,baseI,inertia,turnRate,turnTorque,angularAccel,measuredAlpha,omega,pushLimited})=>({name:m.name,level,drive:{emptyKg:empty,payloadKg:payload,massKg:mass,tireCoefficient:mu,forceLimitN:force,appliedN:effort,unloadedMps2:acceleration,unloadedInertiaKgM2:baseI,inertiaKgM2:inertia,yawLimitRadS:turnRate,yawRadS:omega,torqueNm:turnTorque,angularMomentumKgM2S:omega*inertia,angularAccelLimitRadS2:angularAccel,angularAccelRadS2:measuredAlpha,pushLimited},infractions,autoTicks,station:station(i),role,tries,hits,cycles,meters,end,earned,contacts,peakIntakeBps:inlet?.peak,peakReleaseBps:inlet?peakOutput||0:undefined,floorIntakes:inlet?.total,opponentSeconds:contact,defenseSeconds:defended,misses})),recent:sim.events}
