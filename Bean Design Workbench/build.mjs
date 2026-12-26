@@ -31,8 +31,8 @@ const logo=emit('team','png',fs.readFileSync('src/team.png'));
 const font=emit('inter','woff2',fs.readFileSync('src/inter.woff2'));
 const bundle=names=>names.map(name=>read(name+'.js')).join('\n;\n');
 const study=emit('experiments','js',bundle(['design-review','stream','study-model','study-worker']));
-const bioBeanSolids=JSON.parse(read('bio/v4/counts.json')).solids
-if(!Number.isInteger(bioBeanSolids)||bioBeanSolids<=0)throw Error('Missing BioBean v4 solid count')
+const bioBeanSolids=JSON.parse(read('bio/v5/counts.json')).solids
+if(!Number.isInteger(bioBeanSolids)||bioBeanSolids<=0)throw Error('Missing BioBean v5 solid count')
 const js='const BIOBEAN_SOLIDS='+bioBeanSolids+';const STRATA_RECORD='+JSON.stringify(record)+';const BEAN_MAP='+JSON.stringify(read('AGENT_MAP.md'))+';const SECURE='+read('secure.json')+';const CLIMB='+read('climb.json')+';const LOW='+read('lowline.json')+';const RELAY_DATA='+read('relay-assets.json')+';const SQUAD_STUDY='+read('squad-study.json')+';const BEAN_GUIDE='+JSON.stringify(read('FRC_BEST_PRACTICES.md'))+';\n'+bundle(['host','reader-core','human-research','design-desk','design-review','stream','studio','matrix','library','precedents','evidence','library-ui','plan','director','heist','squad','native','study-model','study-store','studies','relay','climb','capture','architecture','organize','workbench'])+'\n;bootWorkbench();Workbench.start();handleImageHash();';
 const packed=transformSync(js,{minifyWhitespace:true,charset:'utf8',target:'esnext'}).code;
 const app=emit('studio','js',packed.replace('ROBOT_MANAGER_HASH',createHash('sha256').update(fs.readFileSync('dist/play/garage.js')).digest('hex').slice(0,12)));

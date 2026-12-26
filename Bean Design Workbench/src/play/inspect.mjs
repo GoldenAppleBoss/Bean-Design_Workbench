@@ -39,9 +39,9 @@ export async function inspect(){
  const bio=id==='biobean'
  // The original self-contained package embeds only the v3 asset.
  const revision=window.BIO_LOCAL===true?3:Number(window.BIO_LOCAL||params.get('rev'))
- const bioRevision=revision===3.1?3:[2,3,4].includes(revision)?revision:4
+ const bioRevision=revision===3.1?3:[2,3,4,5].includes(revision)?revision:5
  const revisionLabel=n=>n===3?'3.1':String(n)
- const archive=bio&&bioRevision<4,bioV2=bio&&bioRevision===2
+ const archive=bio&&bioRevision<5,bioV2=bio&&bioRevision===2
  const catalog=bio&&!bioV2
  const title=archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':m?.name
  const pick=$('#robot')
@@ -71,11 +71,11 @@ export async function inspect(){
  $('#sources').innerHTML=(op?link(pkg,'Drawings')+link(source.source,'Binder')+link(source.btb,'Interview')+'<p>BEAN reconstruction · '+sheets.length+' indexed sheets. BOM text uses OCR. Check the linked page before using a quantity or weight. Rows describe individual assemblies and revisions. Dimensions and timing are estimates. Interview previews show individual poses only.</p>'+references:'<p>Dimensions describe the displayed mesh. Motion ranges are simulation values.</p>')
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
-  const note=bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
+  const note=version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
   const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
-  const links=window.BIO_LOCAL?'':bom+[4,3,2,1].filter(n=>n!==version).map(n=>{
+  const links=window.BIO_LOCAL?'':bom+[5,4,3,2,1].filter(n=>n!==version).map(n=>{
    const q=new URLSearchParams(params);q.set('rev',n)
-   return link('?'+q,n===4?'Current v4':'v'+revisionLabel(n)+' archive')
+   return link('?'+q,n===5?'Current v5':'v'+revisionLabel(n)+' archive')
   }).join(' ')
   $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
  }
@@ -553,7 +553,7 @@ export async function inspect(){
   return rays.intersectObjects(parts.filter(p=>p.body.visible&&!state.ghost.includes(p.i)).map(p=>p.body),false).find(h=>!state.cut||plane.distanceToPoint(h.point)>=0)
  }
  function joint(p){
-  if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
+  if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link|LiftDog|LiftSpring|TreadDog|TreadSpring)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
   if(file)return file.joints[p.r.upload?.joint-1]?.channel
   const s=p.series+' '+p.group
   if(dumper){

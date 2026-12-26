@@ -5,10 +5,10 @@ import {instance} from './registry.mjs'
 import {shareLanes,driverLane} from './traffic.mjs'
 import {Physics} from './physics.mjs'
 import {officials} from './referee.mjs'
-import {barnPose,climbDuration} from './bio-barn.mjs'
+import {barnPose,climbDuration,seatedLocks} from './bio-barn.mjs'
 import {releaseSeed,stepShot,launcher} from './bio-shot.mjs'
-import {mouth,opening,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,movePitch,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState,alignedSeed,sectionFits,rearMotion} from './bio-pick.mjs'
-import {diameter} from './bio-channel.mjs'
+import {mouth,opening,rollerReach,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,movePitch,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState,alignedSeed,sectionFits,rearMotion} from './bio-pick.mjs'
+import {diameter,liner} from './bio-channel.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
 const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
@@ -161,11 +161,6 @@ export class BeforeCore{
   }
   return gap
  }
- // Allow a little guide deflection only against a backstop. The
- // passive solver still receives the measured pose and must clear the throat.
- fitAtWall(gap,yaw){
-  return opening(yaw)+(gap>=0&&gap<=.156?.020:0)
- }
  // A 60 kg robot can numerically drive the 170 g capsule through
  // the carpet on a hard approach. When it is wedged between the
  // bumper and a wall, support the load on the field until the roller
@@ -181,7 +176,7 @@ export class BeforeCore{
     const c=cos(b.a),s=sin(b.a),f=x*c+y*s,h=-x*s+y*c
     if(f<.42||abs(h)>.13)continue
     const {yaw,roll}=facing(q,b.a)
-    if(abs(h)>opening(yaw)+.020||abs(roll)>mouth.roll)continue
+    if(abs(h)>opening(yaw)||abs(roll)>mouth.roll)continue
     const depth=.07366+.05334*abs(sin(yaw)),closing=b.vx*c+b.vy*s
     if(f>b.hx+depth+(q.pinned?.048:.021+dt*max(0,closing)))continue
     const gap=this.contactFace(b,q)
@@ -211,16 +206,15 @@ export class BeforeCore{
    const lateral=c*vy-s*vx-b.omega*forward,omega=b.omega-p.body.angvel().z
    // Sweep to the lip at any drive speed. A piece that is already
    // under a roller need not recross a single trigger plane.
-   if(abs(side)>.185||speed<-.10)continue
+   if(abs(side)>liner.open||speed<-.10)continue
    const gap=this.contactFace(b,p)
    if(gap<0)continue
    const backed=gap<=.156
-   // In a corner the bumper can be up against both faces. Test the
-   // actual leading end against the guide tips at 683 mm instead of
-   // requiring the center to cross the open-carpet sampling station.
-   const reach=backed?.683+min(.127,hypot(.127*sin(yaw),.07366*cos(yaw))):passiveLimits.x
+   // Even against a wall the roller must first reach the actual Seed.
+   // The internal liners cannot pick up a Seed ahead of the tread.
+   const reach=rollerReach(yaw,p.z,p.r)
    const delay=forward>reach+1e-6?(forward-reach)/max(.001,speed):0
-   if(delay>dt||abs(side+lateral*delay)>this.fitAtWall(gap,yaw+omega*delay))continue
+   if(delay>dt||abs(side+lateral*delay)>opening(yaw+omega*delay))continue
    if(speed<=.06&&!backed&&forward>mouth.face)continue
    if(!backed&&(forward<b.hx+.028||forward<.57&&speed<.06))continue
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
@@ -433,7 +427,7 @@ export class BeforeCore{
   // The AI uses two waypoints for a clear run through the mouth. A
   // missed pass requires a new run, just as it does for a driver.
   const across=abs((target.y-b.y)*cos(a)-(target.x-b.x)*sin(a))
-  if(target!==prev||distance<passiveLimits.x-.03)b.runIn=false
+  if(target!==prev||distance<mouth.x-.03)b.runIn=false
   if(b.mouth===1&&abs(turn(a-b.a))<.05&&across<.025&&distance>passiveLimits.x+.12)b.runIn=true
   const gap=b.runIn?passiveLimits.x-.24:passiveLimits.x+.31
   let p=shifted(target,a,-gap)
@@ -451,12 +445,12 @@ export class BeforeCore{
    if(d>=-b.hx-o.r&&d<=span+b.hx+o.r&&abs(o.y-b.y)<b.hy+o.r){b.action='Barn lane obstructed';return}
   }
   b.rpm=b.flyRPM=0
-  b.engaged=1;b.action='Lower traction belts';b.climbAt=this.ticks;b.cool=0;b.mouth=b.mouthTo=b.deploy=b.deployTo=0;b.indexing=null
+  b.barnPower=true;b.barnLocked=false;b.engaged=1;b.action='Lower traction belts';b.climbAt=this.ticks;b.cool=0;b.mouth=b.mouthTo=b.deploy=b.deployTo=0;b.indexing=null
   b.entryX=b.x;b.entryY=b.y;b.entryA=b.a;b.goal=b.shotSpot=b.seek=null
   this.log(b,'Barn · deploy')
  }
  ascent(b){
-  if(!b.engaged||b.mouth||b.deploy||b.acquiring||b.indexing||!seated(b))return
+  if(b.barnLocked||b.barnPower===false||!b.engaged||b.mouth||b.deploy||b.acquiring||b.indexing||!seated(b))return
   const seconds=(this.ticks-b.climbAt)/60
   const sample=barnPose(seconds),mix=cap(seconds/.56,0,1)
   const {step}=sample
@@ -467,8 +461,9 @@ export class BeforeCore{
   b.grade=sample.pitch;b.leg=sample.leg;b.trackTravel=sample.tread
   b.body.setTranslation({x:b.x,y:b.y,z:.134+b.gradeZ},true)
   b.body.setRotation({x:0,y:0,z:sin(b.a/2),w:cos(b.a/2)},true)
-  b.action=({Lower:'Lower belts',Approach:'Approach',Transfer:'Bridge the toe',Ascend:'Drive up Barn',Brake:'Brake and hold'})[step]||step
-  if(sample.done&&!b.lift){
+  b.action=({Lower:'Lower belts',Approach:'Approach',Transfer:'Bridge the toe',Ascend:'Drive up Barn',Seat:'Seat the track dogs',Hold:'Verify mechanical hold'})[step]||step
+  if(sample.done&&sample.locked&&!b.lift){
+   b.barnPower=false;b.barnLocked=true;b.action='Locked · motors off'
    b.lift=1;b.lockTick=this.ticks;this.log(b,'Barn · locked')
   }
  }
@@ -627,17 +622,24 @@ export class BeforeCore{
   }
   if(b.mouthTo)b.deployTo=0
   const fold=!b.deploy&&(b.acquiring||seated(b))?b.mouthTo:0
-  // At 91/120 travel X reaches 776.34 mm. Clear the 127 mm half
-  // length of a loose end-on Seed as well before crossing this arc.
+  // The liner tip sweeps beyond the deployed tread. Reserve the extra
+  // 127 mm half-length of an end-on Seed and clearance for the guards.
   const next=moveMouth(b.mouth,fold,dt)
   const c=cos(b.a),s=sin(b.a)
   // With a reachable wall Seed, the compliant outer bands can brush
   // a neighbor. Only the guide sweep must stay clear in that case.
+  // Against a corner, two bumper faces can hit the walls before
+  // the Seed center reaches the usual single-wall distance. Require
+  // both front corners to be inside the 10 mm field contact margin.
+  const cornerStop=()=>[-1,1].every(sign=>{
+   const gap=this.contactFace(b,{x:b.x+c*b.hx-sign*s*b.hy,y:b.y+s*b.hx+sign*c*b.hy})
+   return gap>=0&&gap<=.010
+  })
   const atWall=fold&&b.mouth<1&&next>=mouth.guard&&b.load<2&&this.pieces.some(q=>{
    const x=q.x-b.x,y=q.y-b.y,f=c*x+s*y,h=abs(-s*x+c*y)
    if(f<.4||f>.81||h>.135||q.z<.066||q.z>mouth.ceiling)return false
    const gap=this.contactFace(b,q),{roll,yaw}=facing(q,b.a)
-   return gap>=0&&gap<=.156&&abs(roll)<=mouth.roll&&h<=this.fitAtWall(gap,yaw)
+   return gap>=0&&gap<=.156&&abs(roll)<=mouth.roll&&h<=opening(yaw)
   })
   const blocked=fold&&b.mouth<1&&next>=mouth.guard&&this.pieces.some(q=>{
    const x=q.x-b.x,y=q.y-b.y,f=c*x+s*y
@@ -649,9 +651,9 @@ export class BeforeCore{
     const {yaw,roll}=facing(q,b.a)
     const gap=this.contactFace(b,q)
     if(gap<0)return false
-    if(atWall&&side>.166+.07366+.05334*abs(cos(yaw)))return false
-    if(abs(roll)<=mouth.roll&&side<=this.fitAtWall(gap,yaw)){
-     if(gap<=.156||c*b.vx+s*b.vy>.1)return false
+    if(atWall&&side>liner.half+.004+.07366+.05334*abs(cos(yaw)))return false
+    if(abs(roll)<=mouth.roll&&side<=opening(yaw)){
+     if(gap<=.156||c*b.vx+s*b.vy>.1||f<=rollerReach(yaw,q.z,q.r)&&cornerStop())return false
     }
    }
    return true
@@ -734,7 +736,7 @@ export class BeforeCore{
  finish(){
   if(this.done)return
   for(let b of this.bots){
-   const held=b.engaged&&b.lift&&b.leg===1&&this.ticks-b.lockTick>=180&&
+   const held=b.engaged&&b.lift&&b.barnLocked&&b.barnPower===false&&seatedLocks(b.leg,b.trackTravel)&&this.ticks-b.lockTick>=180&&
     abs(b.x-crest(b))<.01&&abs(b.y-b.dock.y)<.01&&abs(turn(b.a-b.dock.a))<.0174&&
     !b.mouth&&!b.deploy&&seated(b)
    if(held)b.end=10

@@ -1,4 +1,4 @@
-import {riseLanes} from './bio-channel.mjs'
+import {riseLanes,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
@@ -11,6 +11,9 @@ const L=passiveLimits
 // Both rollers have equal speed in rpm, but different working radii.
 const metres=pair=>pair.map(v=>v*.001)
 const [A,B,M]=profile.rollers_mm.map(metres),[,K,T]=profile.ramp_mm.map(metres)
+// WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
+// ±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
+const EI=69e9*PI*(.0254**4-.022225**4)/64
 const leadRadius=.024199,liftRadius=.015875
 const path=profile.track.filter(([x])=>x>=510).map(([x,,z])=>[x*.001,z])
 function track(s){
@@ -21,14 +24,14 @@ function track(s){
  s.tx=-1/sqrt(1+slope*slope);s.tz=-s.tx*slope
 }
 export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
-  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5}={}){
+  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1}={}){
  const a=length/2,b=diameter/2
- const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,
+ const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
   top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
- if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain].every(Number.isFinite)||
-  min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain)<0)fault(s,'Invalid dimensions or state')
+ if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
+  min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
  return s
 }
 function fault(s,why){
@@ -112,41 +115,65 @@ function apply(s,p,dir,mu,share=1){
  s.force+=fx*s.tx+fz*s.tz
  s.lateralForce+=lat
  p.tau=y*fx-x*lat+rad*k*twist
+ if(p===s.bottom){
+  const y0=clip(s.side+y,-.209,.209),left=.209+y0,right=.209-y0
+  // First-order normal correction at the point of application of a
+  // transverse load on a simply supported beam. It vanishes at the
+  // midpoint and at either bearing. No load means no lateral drive.
+  const slope=s.compliance*N*left*right*(right-left)/(3*.418*EI)
+  s.lateralForce+=N*slope
+  p.tau-=x*N*slope
+ }
  s.torque+=p.tau
 }
-// Horizontal support against the straight cheeks and each short flare.
-// The angle at x=.635 is a single continuous corner.
+// At the physical knee the supporting normal turns continuously between
+// the taper and parallel sides. Resolve the finite top and bottom edges
+// at the longitudinal contact point, including an oblique approach.
 function guide(s){
- // Only the part of the ellipsoid between the guide's actual top
- // and bottom edges can develop a reaction.
- const top=.109+.021*clip((.580-s.forward)/.020,0,1)
- const dz=s.z-clip(s.z,.067,top),slice=1-(dz/s.b)**2
- if(slice<=0)return
- const c=(s.a*s.a+s.b*s.b-s.w2)*slice,width=sqrt(c),side=Math.sign(s.side)
- if(abs(s.side)+width<=.1549)return
- const w=side*s.cross*slice,u=s.w2*slice,slope=.0301/.048
- let x=w/width,y=side*width,nx=0,ny=-side
- if(s.forward+x>.635){
-  const d=sqrt(c-2*w*slope+u*slope*slope)
-  x=(w-u*slope)/d
-  y=side*(c-w*slope)/d
-  if(s.forward+x<.635){
-   x=.635-s.forward
-   y=side*(w*x+s.a*s.b*slice*sqrt(max(0,u-x*x)))/u
-   nx=clip((w*side*y-c*x)/(u*y*side-w*x),0,slope)
-  }else nx=slope
-  const l=hypot(nx,ny);nx/=l;ny/=l
+ const {half,knee,tip,end}=liner,slope=(liner.open-half)/(tip-knee)
+ const side=Math.sign(s.side)
+ if(!side||abs(s.side)+sqrt(s.a*s.a+s.b*s.b-s.w2)<=half)return
+ let slice=1,x,y,nx,ny
+ for(let k=0;k<3;k++){
+  const c=(s.a*s.a+s.b*s.b-s.w2)*slice,width=sqrt(c)
+  if(abs(s.side)+width<=half)return
+  const w=side*s.cross*slice,u=s.w2*slice
+  x=w/width;y=side*width;nx=0;ny=-side
+  if(s.forward+x>knee){
+   const d=sqrt(c-2*w*slope+u*slope*slope)
+   x=(w-u*slope)/d
+   y=side*(c-w*slope)/d
+   if(s.forward+x<knee){
+    x=knee-s.forward
+    y=side*(w*x+s.a*s.b*slice*sqrt(max(0,u-x*x)))/u
+    nx=clip((w*side*y-c*x)/(u*y*side-w*x),0,slope)
+   }else nx=slope
+   const l=hypot(nx,ny);nx/=l;ny/=l
+  }
+  const pos=s.forward+x
+  if(pos>tip||pos<end)return
+  const low=pos>=.526?.057-(pos-.526)*11/89:pos>=.510?.064-(pos-.510)*7/16:.098-(pos-end)*34/20
+  const high=pos>=knee?.185-(pos-knee)*71/85:.225-(pos-end)
+  const dz=s.z-clip(s.z,low,high),next=1-(dz/s.b)**2
+  if(next<=0)return
+  if(abs(next-slice)<1e-6)break
+  slice=next
  }
- if(s.forward+x>.683||s.forward+x<.524)return
- const g=-(s.forward+x-.635)*nx-(s.side+y-.1549*side)*ny
+ const g=-(s.forward+x-knee)*nx-(s.side+y-half*side)*ny
  if(g<=0)return
- const vn=(s.v*s.tx+s.omega*y)*nx+(s.vy-s.omega*x)*ny
+ const vx=s.v*s.tx+s.omega*y,vy=s.vy-s.omega*x,vz=s.v*s.tz
+ const vn=vx*nx+vy*ny,vt=vy*nx-vx*ny
  const N=max(0,g*s.stiffness-s.damping*vn)
- s.force+=N*nx*s.tx
- s.lateralForce+=N*ny
- s.torque+=N*(y*nx-x*ny)
+ // Estimated sliding friction, using the same coefficient as the shoe.
+ const k=.10*N/max(s.creep,hypot(vt,vz))
+ const fx=N*nx+ny*k*vt,fy=N*ny-nx*k*vt
+ s.force+=fx*s.tx-k*vz*s.tz
+ s.lateralForce+=fy
+ s.torque+=y*fx-x*fy
  s.sideLoad=max(s.sideLoad,N);s.sideDeflection=max(s.sideDeflection,g)
+ if(s.firstGuide==null){s.firstGuide=s.forward+x;s.guideTick=s.ticks}
 }
+
 function advance(s){
  const {top,bottom,deck,ground}=s
  const flat=s.a*s.a-s.b*s.b,j=sin(s.yaw)
@@ -159,6 +186,7 @@ function advance(s){
  s.torque=s.lateralForce=0
  s.force=-s.mass*9.81*s.tz
  apply(s,top,-1,s.grip)
+ if(top.N>0)s.firstRoller??=s.ticks
  apply(s,ground,1,s.carpet)
  bottom.N=deck.N=bottom.tau=deck.tau=0
  // Approximate the load share of the adjacent ramp and roller by

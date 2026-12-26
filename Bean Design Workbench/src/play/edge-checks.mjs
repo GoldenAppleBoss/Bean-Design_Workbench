@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {bioLayout} from './beforecore.mjs'
-import {seated,mouth} from './bio-pick.mjs'
+import {seated,mouth,rollerReach} from './bio-pick.mjs'
 const {hypot,PI,sin,cos,abs}=Math,rad=PI/180
 const results={}
 function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
@@ -25,7 +25,7 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
  if(neighbor)add(px+neighbor*sin(normal),py-neighbor*cos(normal))
  const p=add(px,py)
  const moving=range>1
- let reason='miss',minD=10,held=0
+ let reason='miss',minD=10,held=0,minGap=Infinity
  // Preserve the existing 111 frames for approach and seating after
  // accounting for the actual deployment stroke. Late starts must have
  // captured the same Seed before the original endpoint.
@@ -35,11 +35,16 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
   m.step(1,{x:moving?cos(a):0,y:moving?sin(a):0,intake:tick>=delay})
   assert.equal(m.inventory(),60)
   if(b.action==='Clear intake arc')held++
-  if(p.body)minD=Math.min(minD,hypot(p.x-b.x,p.y-b.y))
+  if(p.body){
+   minD=Math.min(minD,hypot(p.x-b.x,p.y-b.y))
+   const forward=(p.x-b.x)*cos(b.a)+(p.y-b.y)*sin(b.a)
+   minGap=Math.min(minGap,forward-rollerReach(b.a-orientation,p.z,p.r))
+  }
   if(b.acquiring?.fault)reason=b.acquiring.fault
   if(b.load===2&&seated(b)){reason=p.body?'wrong':'ok';break}
  }
- if(tag==='outside'||tag==='obstructed'){
+ if(tag==='outside'||tag==='obstructed'||tag==='corner beyond reach'){
+  if(tag==='corner beyond reach')assert(minGap>0,'expected a measurable gap between the roller and the corner Seed')
   assert(p.body&&b.load===1&&!b.acquiring,'invalid pickup in '+tag)
   if(tag==='obstructed')assert(held>0,'sweep should stay interlocked')
   reason='ok'
@@ -61,8 +66,10 @@ for(const s of [-1,1]){
  }
  for(const a of [-30,0,30])for(const yaw of [-60,0,90])for(const side of [-.045,.045])
   test('side',0,s*Y,-s*PI/2,a,yaw,1.6,0,side)
- for(const d of [.58,.675,.725,.74,.75])for(const yaw of [0,45,90])
-  test('stopped',0,s*Y,-s*PI/2,0,yaw,d)
+ for(const yaw of [0,45,90]){
+  for(const d of [.58,.64,.675,rollerReach(yaw*rad)-.004])test('stopped',0,s*Y,-s*PI/2,0,yaw,d)
+  for(const d of [.725,.74,.75])test('outside',0,s*Y,-s*PI/2,0,yaw,d)
+ }
  for(const step of [-.38,-.30,.30,.38])for(const yaw of [0,90])test('cluster',0,s*Y,-s*PI/2,0,yaw,.65,0,0,step)
  for(const yaw of [0,45,90])test('outside',0,s*Y,-s*PI/2,0,yaw,.856)
  for(const dir of [-1,1]){
@@ -73,7 +80,16 @@ for(const s of [-1,1]){
  for(const dir of [-1,1])for(const yaw of [0,45,90]){
   const x=silo.x+dir*silo.u,a=Math.atan2(-s,dir),o=a+PI-yaw*rad
   const u=.074+.05334*abs(sin(o)),v=.074+.05334*abs(cos(o)),r=.074+.05334*abs(sin(yaw*rad))
-  for(const delay of [0,50])test('corner',x+dir*u-r*cos(a),s*(Y-v)-r*sin(a),a,0,yaw,1.45,delay)
+  const X=x+dir*u-r*cos(a),Z=s*(Y-v)-r*sin(a)
+  for(const delay of [0,50]){
+   // A perfect bisector in a tight corner stops at both bumpers. Check
+   // actual separation and retain the same loose Seed in the world.
+   test('corner beyond reach',X,Z,a,0,yaw,1.45,delay)
+   // Approach a loose Seed 60 mm farther out on the same bisector.
+   test('near corner',X+.060*cos(a),Z+.060*sin(a),a,0,yaw,1.45,delay)
+  }
+  // A shifted approach can make contact with a deeply pinned end-on Seed.
+  if(yaw===90)for(const offset of [-.05,.05])test('corner offset',X,Z,a,0,yaw,1.45,0,offset)
  }
 }
 for(const d of bioLayout.doors)for(const a of [-22,22])for(const yaw of [0,45,90])for(const delay of [0,55])

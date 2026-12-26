@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {bioLayout} from './beforecore.mjs'
-import {seated,rail} from './bio-pick.mjs'
+import {seated,rail,rollerReach} from './bio-pick.mjs'
 import {moveSystems} from './flow.mjs'
 import {sweep} from './pickup.mjs'
 import {inputs} from './input.mjs'
@@ -38,15 +38,21 @@ function trial([tag,x,y,a],range,yaw,shift=0,delay=0){
  const px=x+r*cos(a),py=y+r*sin(a)
  place(b,px+range*cos(a)-shift*sin(a),py+range*sin(a)+shift*cos(a),a+PI)
  const p=drop(m,px,py,b.a-yaw)
+ // A 710 mm stop is outside the nominal broadside and oblique reach.
+ // Prove that the wall alone cannot pull the Seed in. Approach the
+ // remaining distance at low speed and require the same Seed to seat.
+ const short=range<=.75&&range>rollerReach(yaw)+.002
  const moving=range>.75
  let seen,fail,arc=0
  for(let tick=0;tick<180;tick++){
-  m.step(1,{x:moving?-cos(a):0,y:moving?-sin(a):0,intake:tick>=delay})
+  const command=moving?1:short&&tick>=90?.2:0
+  if(short&&tick===90)assert(p.body&&!b.acquiring&&b.load===1,'stationary pickup beyond the roller')
+  m.step(1,{x:-cos(a)*command,y:-sin(a)*command,intake:tick>=delay})
   assert.equal(m.inventory(),60)
   assert.equal(b.seedCenters[0],rail.rear)
   if(b.action==='Clear intake arc')arc++
   if(b.acquiring){seen??=b.acquiring.initial;fail||=b.acquiring.fault}
-  if(b.load===2&&seated(b))break
+  if(b.load===2&&seated(b)){assert(!short||tick>90);break}
  }
  if(b.load!==2||!seated(b))failures.push([tag,x.toFixed(2),range,yaw.toFixed(2),b.action,arc,fail,seen&&[seen.speed,seen.forward],p.z.toFixed(3),hypot(p.x-b.x,p.y-b.y).toFixed(3)])
  m.dispose()

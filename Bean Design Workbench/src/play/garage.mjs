@@ -22,7 +22,7 @@ const f3Viewer='play/Dumper-F3.html'
 const archivedF={id:'archive-f',label:'Dumper F · archive',description:'Original editable Dumper F layout in Concept Studio.',legacyF:true}
 function projectLinks(v){
  if(v.legacyF)return btn('tab/reference-f','Archived project')
- if(v.id==='biobean2'||v.id==='biobean3'){
+ if(v.id==='biobean2'||v.id==='biobean3'||v.id==='biobean4'){
   const prefix='play/inspect.html?inspect=biobean&amp;rev='+v.id.at(-1)
   const modes=[['','View CAD'],['pair','Intake'],['seed','Silo'],['door','Door'],['climb','Climb']]
   return modes.map(([run,name])=>`<a class="hub-action" target="_blank" rel="noopener" href="${prefix}${run?'&amp;run='+run+'&amp;auto=1':''}">${name}</a>`).join('')
@@ -43,7 +43,8 @@ export function families(Hub,Studio,lib,state){
   f.builtin.push({id,label:n,description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=27':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
- data.biobean.builtin.push({id:'biobean3',label:'BioBean v3.1',description:'Archived X2i assembly with a flat silicone lift sleeve and four WCP-2291 Barn belts.',count:1683,src:origin+'covers/biobean-v3.png'},
+ data.biobean.builtin.push({id:'biobean4',label:'BioBean v4',description:'Archived MK5n assembly with front guide plates and motor braking.',count:1730,src:origin+'covers/biobean-v4.png'},
+  {id:'biobean3',label:'BioBean v3.1',description:'Archived X2i assembly with a flat silicone lift sleeve and four WCP-2291 Barn belts.',count:1683,src:origin+'covers/biobean-v3.png'},
   {id:'biobean2',label:'BioBean v2',description:'Archived two-Seed assembly with pickup, scoring and Barn motion studies.',count:2862,src:origin+'covers/biobean-v2.png'},{id:'bio-G',label:'BioBean v1 · Rev G',description:'Previous guided pickup and climb study',count:1183,src:origin+'bio-G.png',bioG:true},...archives)
  const studio=add('studio','Studio concepts','rebuilt','Working layouts, sketches and imported concepts from Concept Studio.')
  for(const m of Object.values(lib)){
@@ -208,7 +209,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
      <div class="rg-actions">${projectLinks(v)}
      ${(v.clips||[]).map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join('')}
      ${v.legacyD?['cad','intake','handoff','low','high','slot','gem','jewel',...(v.legacyD.startsWith('onyx-')?['grip','linkage']:[]),'climb',...(v.legacyD==='onyx-v2'?['traverse','summit']:[])].map(k=>`<a class="hub-action" href="assets/robots/cad-${v.legacyD}.html#${k}">${k.toUpperCase()}</a>`).join('')+'<a class="hub-action" href="assets/robots/'+v.legacyD+'.md">Design record</a>':''}
-    ${['biobean','biobean3'].includes(v.id)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?4:3}${suffix}.csv" download>${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
+    ${['biobean','biobean4','biobean3'].includes(v.id)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?5:v.id.at(-1)}${suffix}.csv" download>${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
     ${v.bioG?['cad','intake','score','door','climb'].map(k=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${k}">${k==='cad'?'View CAD':k}</a>`).join(''):''}
     ${v.history?link('archive/'+v.history+'/cad','View CAD')+['intake','score','door','climb'].map((k,j)=>link('archive/'+v.history+'/'+k,glyph('play')+['Intake','Scoring','Door','Climb'][j])).join(''):''}
      ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):v.legacyF?btn('archive-f','Open in Studio'):''}

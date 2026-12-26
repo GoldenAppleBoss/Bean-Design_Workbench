@@ -39,8 +39,9 @@ function trackPoint(points,f){
  const [x,z,t]=points[j-1],[u,v,w]=points[j],r=(s-t)/(w-t)
  return [(x+r*(u-x))*.001,0,(z+r*(v-z))*.001,-Math.atan2(v-z,u-x)]
 }
+import {dogStroke} from './bio-barn.mjs'
 export async function beanRobot(b,bin,skin,colors,inspect=false){
- const version=inspect&&[2,3].includes(b.bioRevision)?b.bioRevision:4,file='biobean'+version
+ const version=inspect&&[2,3,4].includes(b.bioRevision)?b.bioRevision:5,file='biobean'+version
  if(!data.has(file))data.set(file,bin(file).then(x=>JSON.parse(new TextDecoder().decode(x))))
  const p=await data.get(file),key=file+'-'+b.team+'-'+inspect
  if(!rigs.has(key))rigs.set(key,prep(p,colors[b.team],inspect))
@@ -61,6 +62,13 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
    const s=link.endsWith('L')?1:-1,angle=o=>(o.leg||0)*Math.acos(1-258/218)
    if(link.startsWith('Truck'))l=frame('Barn carrier',root,[0,0,0],(a,o)=>a.position.set(0,s*.218*Math.sin(angle(o)),.218*(Math.cos(angle(o))-1)))
    if(link.startsWith('Link'))l=frame('Barn arm',root,link[4]==='0'?[0,s*.267,.240]:[0,s*.294,.194],(a,o)=>a.rotation.x=-s*angle(o))
+   if(/^(Lift|Tread)(Dog|Spring)/.test(link))l=frame(link,root,[0,0,0],(a,o)=>{
+    const tread=link.startsWith('Tread'),spring=link.includes('Spring')
+    const stroke=dogStroke(tread,o.leg||0,o.trackTravel||0)
+    a.scale.z=spring?1-stroke/18:1
+    const dz=spring?(tread?.3764734012447073:.304)*(1-a.scale.z):stroke*.001
+    a.position.set(0,tread?s*.218*Math.sin(angle(o)):0,dz+(tread?.218*(Math.cos(angle(o))-1):0))
+   })
    frames.set(link,l)
   }
   let parent=frames.get(link)

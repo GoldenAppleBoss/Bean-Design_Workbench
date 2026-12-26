@@ -5,9 +5,10 @@ import {studyReview,manualStudy} from './review-studies.mjs'
 import {barnPose,climbDuration} from './bio-barn.mjs'
 import {launchTrack,barnTrack} from './bio-motion.mjs'
 import {releaseSeed,launcher,stepShot} from './bio-shot.mjs'
-import {advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rearMotion,rearFeed,seated} from './bio-pick.mjs'
-import {diameter,railContact,beltOverlap,riseLanes,bendLanes,contact,height} from './bio-channel.mjs'
+import {advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
+import {diameter,railContact,beltOverlap,riseLanes,bendLanes,contact,height,liner} from './bio-channel.mjs'
 import {startPassive,stepPassive} from './passive.mjs'
+import profile from './bio-channel.json' with {type:'json'}
 const {hypot,sin,cos,abs}=Math
 const near=(a,b,tolerance=1e-7)=>assert(abs(a-b)<=tolerance,a+' vs '+b)
 const endgame=m=>{m.ticks=8160;m.t=133}
@@ -31,6 +32,47 @@ for(const [forward,speed] of [[.730,1],[.635,.35],[.635,1],[.635,3.5]]){
    assert.equal(stepPassive(sample,1.25),'ready',[forward,speed,degrees,mm,sample.fault].join(' '))
   }
  }
+}
+// The internal liner cannot initiate a pickup. Vary yaw, lateral
+// placement and speed from first roller contact, using the CAD profiles.
+const [[leadX,leadZ],[kickX,kickZ]]=profile.rollers_mm
+near(kickZ-15.875,30.125)
+near(hypot(leadX-kickX,leadZ-kickZ),168.14)
+near(leadZ-24.199,129.201)
+assert(liner.tip<mouth.x&&liner.open<.2074125)
+near(rollerReach(0),.686029,.000001)
+near(rollerReach(Math.PI/2),.718238,.000001)
+near(opening(0),.075);near(opening(Math.PI/2),.12834)
+let count=0,pinch=0,sideClosure=0,load=0,worst=0
+for(const speed of [.35,1,2.25,3.5,4.35]){
+ for(let angle=-90;angle<=90;angle+=10){
+  const yaw=angle*Math.PI/180,forward=rollerReach(yaw)
+  for(const f of [-.995,-.85,-.70,-.45,-.25,-.125,0,.125,.25,.45,.70,.85,.995]){
+   const sample=startPassive({speed,forward,yaw,side:f*opening(yaw)})
+   assert.equal(stepPassive(sample,1.25),'ready',[speed,angle,f,sample.fault].join(' '))
+   assert(sample.firstRoller!=null)
+   if(sample.firstGuide!=null){
+    assert(sample.firstGuide<=liner.tip&&sample.firstGuide>=liner.end)
+    assert(sample.guideTick>sample.firstRoller,'liner cannot be the first contact')
+   }
+   assert(sample.peakClosure<.020&&sample.sideDeflection<.020)
+   count++
+   pinch=Math.max(pinch,sample.peakClosure)
+   sideClosure=Math.max(sideClosure,sample.sideDeflection)
+   load=Math.max(load,sample.sideLoad);worst=Math.max(worst,sample.age)
+  }
+ }
+}
+console.log(count,'roller-first entries. Peak opposed / side compression (mm), side force (N), longest time (s)',
+ ...[1000*pinch,1000*sideClosure,load,worst].map(x=>+x.toFixed(3)))
+// A perfectly rigid roller at an exact symmetry point can stall. With
+// estimated tube compliance there is a small real lateral reaction.
+for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
+ const fixture={side:mm*.001,yaw:Math.PI/2}
+ const rigid=startPassive({...fixture,compliance:0})
+ assert.equal(stepPassive(rigid,1.25),'fault')
+ assert.equal(rigid.fault,'Feed timeout')
+ for(const compliance of [.1,1,10])assert.equal(stepPassive(startPassive({...fixture,compliance}),1.25),'ready')
 }
 assert(Math.min(...riseLanes.flatMap(a=>bendLanes.map(b=>abs(a-b))))>=19)
 let minOverlap=Infinity

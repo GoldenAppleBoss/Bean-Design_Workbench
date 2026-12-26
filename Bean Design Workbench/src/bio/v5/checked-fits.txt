@@ -1,0 +1,26 @@
+4220 No. 10 washer 4218 No. 10 washer 0
+6186 Pitch race 5063 Common tower 0
+7164 Carrier strut 7021 Pod BHCS 0
+7169 Arm boss 7168 Parallel lift arm 0
+7172 Upper knee 7174 Flanged bearing 0
+5007 Upper index belt 5005 Free return drum 0
+4083 Fold swage pin 4070 Slapdown truss 0
+5150 Upper index fitted stud 5099 Magazine web 0
+6172 Meter fitted stud 6128 Pitch cheek 0
+7005 Idler spacer 7003 Tractor axle 0
+7170 Arm thrust spacer 7214 Synchronizer 0
+4136 Passive squaring rail 4134 Replaceable inlet shoe 0
+4137 Internal Seed liner 4094 10-32 SHCS 0
+4138 Liner 10-32 insert 4092 10-32 SHCS 0
+4138 Liner 10-32 insert 4137 Internal Seed liner 0
+4182 Hinge riser 2006 Front R • MK5nB gearbox, plates and mounts 0
+5146 Hopper through tie 4185 Hinge stay 0
+5146 Hopper through tie 5076 Rail saddle and nut bar 0
+5145 Hopper through tie 5043 Magazine web 0
+5076 Rail saddle and nut bar 4185 Hinge stay 0
+5076 Rail saddle and nut bar 5063 Common tower 0
+7151 Barn lift lock return spring 7145 Barn lift lock guide 0
+7161 Barn tread lock return spring 7155 Barn tread lock guide 0
+8021 LL4 window bracket 6263 Formed aluminum camera bridge 0
+3022 PDH • REV-11-1850 enclosure, board and display 1041 Cross pan • integral bent flanges 0
+3023 roboRIO • NI 2.0 1041 Cross pan • integral bent flanges 0

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
 import {Match} from './engine.mjs'
 import {inputs} from './input.mjs'
-import {passiveLimits as L,rail,mouth,seated,pickPose,facing,feedRPM} from './bio-pick.mjs'
+import {passiveLimits as L,rollerReach,rail,mouth,seated,pickPose,facing,feedRPM} from './bio-pick.mjs'
 const {abs,cos,sin,hypot,PI,max,atan,tan}=Math,rad=PI/180
 const near=(x,y,tol=1e-6)=>assert(abs(x-y)<tol,x+' vs '+y)
 const residual=a=>abs(atan(tan(a)))/rad
@@ -51,7 +51,7 @@ function approach(heading,yaw,mm,j,controller){
   if(!f){
    f=b.acquiring;first=i
    assert(!p.body)
-   near(f.initial.forward,L.x)
+   near(f.initial.forward,rollerReach(f.initial.yaw,p.z,p.r),.00005)
    near(f.initial.side,mm*.001,.0002)
    assert(residual(f.initial.yaw-yaw*rad)<.05)
    prevYaw=f.initial.yaw;prevPos=[f.initial.forward,f.initial.side,.07366]
@@ -88,7 +88,7 @@ function approach(heading,yaw,mm,j,controller){
  rows.push([heading,yaw,mm,j,controller?'LT':'F',outcome,first,throat,tick,f?fix(f.initial.speed):'',f?fix(f.yaw/rad):'',f?fix(residual(f.yaw)):'',f?fix(f.side*1000):'',fix(turn),fix(maxTurn),fix(maxStep),fix(travel*1000),f?fix(speed):'',f?fix(f.passive.sideDeflection*1000):'',f?fix(f.passive.sideLoad):''])
  m.dispose()
 }
-const offsets=process.env.QUICK?[0]:[-50,-40,-25,-20,-10,0,10,20,25,40,50]
+const offsets=process.env.QUICK?[0]:[-74,-60,-50,-40,-25,-20,-10,-4,0,10,20,25,40,50,60,74]
 for(const heading of process.env.QUICK?[0]:[0,-10,10])for(let yaw=-90;yaw<=90;yaw+=15)for(const mm of offsets)
  approach(heading,yaw,mm,heading<0?0:1,rows.length%2)
 for(const mm of offsets){

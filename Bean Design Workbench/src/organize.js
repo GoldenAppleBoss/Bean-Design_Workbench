@@ -6,7 +6,7 @@ const Hub=(()=>{
  const dumperStep=dumperViewer+'?export=step'
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Watch the compliant rollers grip a ring, inspect the paired latex hold-downs and export the complete solid assembly.','strata',3821],
-  ['biobean','BioBean v4','beforeCore','SDS MK5n swerve, two Seed pockets, a tilting rear launcher and four WCP-2291 Barn belts. Select a part to inspect its source.','biobean',typeof BIOBEAN_SOLIDS==='number'?BIOBEAN_SOLIDS:null],
+  ['biobean','BioBean v5','beforeCore','SDS MK5n swerve, two Seed pockets, a tilting rear launcher and four WCP-2291 Barn belts. Select a part to inspect its source.','biobean',typeof BIOBEAN_SOLIDS==='number'?BIOBEAN_SOLIDS:null],
   ['summit','Lowline Summit','Hero Heist','Fold-flat climber, six-ball hopper and two hang heights.','summit',716],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
@@ -25,10 +25,10 @@ const Hub=(()=>{
   ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1'},'Live',"Follow the gripper at the top of the Cave."],
   ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1'},'Live',"Inspect the hooks and lift at the low bar."],
   ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1'},'Live',"Follow the climb between bars."],
-  ['bio-intake','BioBean v4','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=4&run=pair&auto=1'},'3.53 s','Fill the rear pocket, stop the meter and bring a second Seed over the bumper.'],
-  ['bio-score','BioBean v4','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=4&run=seed&auto=1'},'4.42 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
-  ['bio-door','BioBean v4','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=4&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
-  ['bio-climb','BioBean v4','Barn climb','biobean-barn','biobean',{url:'play/inspect.html?inspect=biobean&rev=4&run=climb&auto=1'},'6.10 s','Lower the four crawlers, drive over the toe and hold on the Barn slope.'],
+  ['bio-intake','BioBean v5','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=5&run=pair&auto=1'},'3.53 s','Fill the rear pocket, stop the meter and bring a second Seed over the bumper.'],
+  ['bio-score','BioBean v5','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=5&run=seed&auto=1'},'4.42 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
+  ['bio-door','BioBean v5','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=5&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
+  ['bio-climb','BioBean v5','Barn climb','biobean-barn','biobean',{url:'play/inspect.html?inspect=biobean&rev=5&run=climb&auto=1'},'6.25 s','Lower the four crawlers, drive over the toe and hold on the Barn slope.'],
 
   ['summit-climb','Lowline Summit','High & medium climb','summit-lift','summit',{url:'assets/robots/summit-climb.html',size:215996},'5.56 s','Select high or medium. Try Lost grip signal to inhibit both. Motion targets start after alignment.'],
   ['summit-shot','Lowline Summit','Pickup & shot','summit','summit',{url:'assets/robots/summit-shot.html',size:224767},'7.35–8.10 s','Compare three paired releases with six aimed singles. The 12 ft shot uses estimated drum recovery and ignores drag.'],
@@ -118,7 +118,7 @@ const Hub=(()=>{
   if(local)Plan.saved()
   else refreshRuns(false).then(()=>{if(state.tab==='runs')$('#plan-runs').innerHTML=runList(WB.runs)})
  }
- const cadFiles={biobean:{url:'play/BioBean-v4.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
+ const cadFiles={biobean:{url:'play/BioBean-v5.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
   if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,821 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
@@ -339,18 +339,18 @@ const Hub=(()=>{
  }
  function biobean(){
   const link=(href,label)=>`<a class="hub-action" href="${href}" download>${label}</a>`
-  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v4</small><b>${title}</b></span></button>`)
+  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v5</small><b>${title}</b></span></button>`)
   $('#view').innerHTML=`<div class="hub bio-project">
-   ${head('BioBean v4',jump('cad-biobean','View CAD')+jump('beforecore','Play beforeCore','play','primary'))}
-   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> v4</div>
-    <h2>Drive straight in</h2><p>Four SDS MK5n modules drive the chassis. A single drive powers the intake belts and silicone sleeve. Fixed guides turn the Seed broadside. Select a part in the CAD viewer to see its material, estimated mass and available supplier and FRCDesign links.</p>
-    <div class="hf-actions">${jump('bio-intake','Watch intake','play','primary')}${link('play/biobean4.csv','Download BOM')}${link('play/biobean4-custom.csv','Custom parts')}</div></div>
-    <button class="hf-stage" aria-label="Inspect BioBean v4" onclick="tab('cad-biobean')">${pic('biobean')}</button></section>
-   <dl class="bio-metrics"><div><dt>Intake</dt><dd>Passive guides</dd></div><div><dt>Possession</dt><dd>2 Seeds</dd></div><div><dt>CAD files</dt><dd>STEP + BOM</dd></div><div><dt>Climb from alignment</dt><dd>6.10 s</dd></div></dl>
+   ${head('BioBean v5',jump('cad-biobean','View CAD')+jump('beforecore','Play beforeCore','play','primary'))}
+   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> v5</div>
+    <h2>Roller first</h2><p>Four SDS MK5n modules drive the chassis. A single drive powers the intake belts and silicone sleeve. The full 404 mm opening stays clear until the roller grabs the Seed. Recessed liners then guide it broadside. Select a part in the CAD viewer to see its material, estimated mass and available supplier and FRCDesign links.</p>
+    <div class="hf-actions">${jump('bio-intake','Watch intake','play','primary')}${link('play/biobean5.csv','Download BOM')}${link('play/biobean5-custom.csv','Custom parts')}</div></div>
+    <button class="hf-stage" aria-label="Inspect BioBean v5" onclick="tab('cad-biobean')">${pic('biobean')}</button></section>
+   <dl class="bio-metrics"><div><dt>Intake</dt><dd>404 mm opening</dd></div><div><dt>Possession</dt><dd>2 Seeds</dd></div><div><dt>CAD files</dt><dd>STEP + BOM</dd></div><div><dt>Climb from alignment</dt><dd>6.25 s</dd></div></dl>
    <div class="hub-reels">${cards.join('')}</div>
-   <section class="bio-notes"><div><h2>Keep moving</h2><p>Hold F or LT to deploy and run the intake. Allow 0.95 s for the full stroke. Drive through the Seed with the center of the mouth. You control direction and heading. The flared guides steer the tips toward the center of the channel. The beams tell you when each seat fills.</p></div><div><h2>Back onto the Barn</h2><p>Hold G or Y in the final 20 seconds. Two linked lifts lower four tracks. The intake and launcher must be stowed before the tracks can descend. Watch the climb to inspect the ramp transition.</p></div></section>
-   <div class="cad-links"><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=4" target="_blank" rel="noopener">Inspect v4 ↗</a>${exportLink('biobean','BioBean v4')}<a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=3" target="_blank" rel="noopener">v3.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=2" target="_blank" rel="noopener">v2 archive ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html#orient" target="_blank" rel="noopener">Rev G pickup study ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html" target="_blank">Rev G viewer ↗</a><a class="hub-action" href="assets/robots/BioBean-RevG.zip" download>Rev G files</a></div>
-   <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Test foam grip across the rear handoff and check ramp clearance under load. The 6.10 s climb is a simulated target from alignment.</p></div>`
+   <section class="bio-notes"><div><h2>Keep moving</h2><p>Hold F or LT to deploy and run the intake. Allow 0.95 s for the full stroke. Sweep the roller across the Seed. The guides begin behind its axle so the tips can enter at an angle. Two crossmembers tie the magazine walls to the rail-mounted towers. The beams tell you when each seat fills.</p></div><div><h2>Back onto the Barn</h2><p>Hold G or Y in the final 20 seconds. Two linked lifts lower four tracks. The intake and launcher must be stowed before the tracks can descend. Spring-loaded dogs catch both lifts and both track drives. At the crest the tracks ease into the next tooth and the motors switch off.</p></div></section>
+   <div class="cad-links"><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5" target="_blank" rel="noopener">Inspect v5 ↗</a>${exportLink('biobean','BioBean v5')}<a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=4" target="_blank" rel="noopener">v4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=3" target="_blank" rel="noopener">v3.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=2" target="_blank" rel="noopener">v2 archive ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html#orient" target="_blank" rel="noopener">Rev G pickup study ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html" target="_blank">Rev G viewer ↗</a><a class="hub-action" href="assets/robots/BioBean-RevG.zip" download>Rev G files</a></div>
+   <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Verify foam grip, ratchet seating and ramp traction under load. The 6.25 s climb is a simulated target from alignment.</p></div>`
  }
  const screens={strata,biobean,reference,summit,h2,hopper,...Object.fromEntries(projects.map(([k])=>['cad-'+k,()=>assembly(k)])),projects:projectHome,concepts,animations,park,runs,...Object.fromEntries(clips.map(([k])=>[k,()=>motion(k)]))}
  async function downloadFieldSTEP(link){

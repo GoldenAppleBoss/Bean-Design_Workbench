@@ -1,5 +1,5 @@
 // BioBean. SI. Shared capture curve with the CAD viewer.
-import {approach,contact,diameter,height,leadRoller,section,railContact,stationAt,rearSpan,beltOverlap} from './bio-channel.mjs'
+import {approach,contact,diameter,height,leadRoller,liner,section,railContact,stationAt,rearSpan,beltOverlap} from './bio-channel.mjs'
 import {passiveLimits,stepPassive} from './passive.mjs'
 export {approach,passiveLimits}
 const {hypot,cos,sin,min,max,abs,atan2}=Math
@@ -13,10 +13,26 @@ export const mouth={
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
  clear:.905,wait:.960,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
-// The 370 mm flare accepts a different center offset for an end-on
-// Seed than for a broadside one. Use the same projected ellipsoid as
-// the side contacts. Once inside, those actual contacts determine drift.
-export const opening=yaw=>.185-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
+// Before contact, the projected width must clear the 404 mm entry.
+// The working surface of each liner narrows only behind the lead roller.
+export const opening=yaw=>liner.open-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
+// Compute the first roller contact in the sagittal plane by maximizing
+// the horizontal extent of the ellipsoid and tread at a common height.
+// The outermost point on the tread alone overstates reach on the floor.
+export function rollerReach(yaw,z=.07366,r=.07366){
+ const dz=mouth.z-z,R=mouth.radius
+ let lo=max(0,dz-R),hi=min(dz,r)
+ if(lo>hi)return 0
+ const w=hypot(.127*sin(yaw),r*cos(yaw))
+ const half=h=>Math.sqrt(max(0,1-(h/r)**2))
+ const round=h=>Math.sqrt(max(0,R*R-(dz-h)**2))
+ for(let i=0;i<18;i++){
+  const h=(lo+hi)/2
+  if((dz-h)*r*r*half(h)>w*h*round(h))lo=h
+  else hi=h
+ }
+ return mouth.x+w*half(hi)+round(hi)
+}
 export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
 // Coordinates along the 4° feed path. Rear hardware and its Seed rotate
 // about the last upper idler. The front pocket and Door remain fixed.

@@ -173,10 +173,10 @@ function seeds(b){
     if(f<=0)list.push(egg(seedPose(forward,0),true))
     else list.push(...flight('door',f))
     return list
-  }},{id:'climb',title:'Barn ascent',steps:[step('Deploy',1.24,'Set both parallel arms and take up chassis weight.'),step('Approach',.66,'Creep toward the ramp toe.'),step('Bridge',2.7,'Transfer from the floor onto the slope.'),step('Ascend',1.0,'Advance all four tracks on the incline.'),step('Hold',.50,'Inspect the final pitch and brake position.')],
+  }},{id:'climb',title:'Barn ascent',steps:[step('Deploy',(b.bioRevision??5)>=5?1.45:1.24,'Set both parallel arms and take up chassis weight.'),step('Approach',(b.bioRevision??5)>=5?.60:.66,'Creep toward the ramp toe.'),step('Bridge',2.7,'Transfer from the floor onto the slope.'),step('Ascend',1.0,'Advance all four tracks on the incline.'),step('Hold',.50,(b.bioRevision??5)>=5?'Advance to the next tooth. Both lift and tread dogs seat under spring preload.':'Inspect the final pitch and brake position.')],
    sample(t){
     reset(b)
-    const {rise,forward,pitch,leg,tread}=barnPose(t)
+    const {rise,forward,pitch,leg,tread}=barnPose(t,(b.bioRevision??5)>=5)
     b.leg=leg;b.trackTravel=tread
     b.hang={up:rise,forward,pitch,barn:true};return []
    }}]
@@ -184,6 +184,6 @@ function seeds(b){
   const [angle,scale]=seedShape(pos[0],0,pos[2])
   return {pos,type:'seed',scale:[1,1,scale],rotation:[0,angle,0],held}
  }
- return {runs,summary:'Two independently metered seats. Review the assumed 147.32 mm Seed, the 4° to 37° pitch stroke and the nominal 6.10 s Barn route. All timings are simulated.'}
+ return {runs,summary:'Two independently metered seats. Review the assumed 147.32 mm Seed, the 4° to 37° pitch stroke and the nominal '+((b.bioRevision??5)>=5?'6.25':'6.10')+' s Barn route. All timings are simulated.'}
 }
 export const studyReview=b=>b.m.game==='crystal'?crystals(b):b.m.game==='beforecore'?seeds(b):b.m.game==='heist'?heist(b):null

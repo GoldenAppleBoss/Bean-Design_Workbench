@@ -1,9 +1,12 @@
-// BioBean v3.1 and v4 sagittal contact model in millimetres. Each belt is the offset
+// BioBean v5 sagittal contact model in millimetres. Each belt is the offset
 // of its pulley centerline. Deck and finger coordinates are working faces.
 import profile from './bio-channel.json' with {type:'json'}
 const {track,rollers_mm:[lead,lift,elbow,pivot],ramp_mm:[heel,knee,toe],bridge_mm,crown_mm,lip_mm}=profile
 export const approach=track,diameter=147.32
 export const leadRoller=lead
+// Working faces of the bolt-on liners, in robot coordinates (SI).
+// The leading edge sits behind the roller, entirely within the truss.
+export const liner=Object.freeze({half:.1535,open:.202,knee:.530,tip:.615,end:.490})
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])

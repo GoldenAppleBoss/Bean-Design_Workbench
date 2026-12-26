@@ -69,9 +69,13 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v4 · beforeCore
+## BioBean v5 · beforeCore
 
-Open `play/inspect.html?inspect=biobean` for the MK5n assembly. The [build and verification notes](src/bio/v4/README.md) include the [product register](src/bio/v4/product-index.csv), [custom parts](src/bio/v4/exceptions.csv), test limits, setup and release checks. Use the Garage for the STEP file, parts and mechanism studies. Keep the manifest and all volumes under `dist/play/biobean4-step/` together. Run `npm run test:beforecore` from `src/play` after building.
+Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, bolted deck, magazine ties and mechanical climb locks. See the [parts list](dist/play/biobean5.csv) and [custom parts](src/bio/v5/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5-step/`. From `src/play` run `npm run test:beforecore` after building.
+
+## BioBean v4 archive · beforeCore
+
+Open `play/inspect.html?inspect=biobean&rev=4` for the previous MK5n assembly. The [build and verification notes](src/bio/v4/README.md) include the [product register](src/bio/v4/product-index.csv), [custom parts](src/bio/v4/exceptions.csv), test limits, setup and release checks. Use the Garage for the STEP file, parts and mechanism studies. Keep the manifest and all volumes under `dist/play/biobean4-step/` together. Run `npm run test:beforecore` from `src/play` after building.
 
 ## BioBean v3.1 archive · beforeCore
 

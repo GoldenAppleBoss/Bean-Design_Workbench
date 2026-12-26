@@ -1,0 +1,26 @@
+Parts / closest distance (mm) / overlap (mm^3)
+1001 Drilled 2 × 1 rail 5076 Rail saddle and nut bar 0.0 0
+5076 Rail saddle and nut bar 5063 Common tower 0.0 0
+5145 Hopper through tie 5063 Common tower 0.0 0
+5145 Hopper through tie 5043 Magazine web 0.045 0
+5085 Magazine locating collar 5043 Magazine web 0.0 0
+5086 Magazine locating collar 5043 Magazine web 0.0 0
+5146 Hopper through tie 5063 Common tower 0.0 0
+5146 Hopper through tie 5043 Magazine web 0.045 0
+5087 Magazine locating collar 5043 Magazine web 0.0 0
+5088 Magazine locating collar 5043 Magazine web 0.0 0
+7184 Barn root 5076 Rail saddle and nut bar 0.0 0
+7209 Barn root 5076 Rail saddle and nut bar 0.0 0
+1002 Drilled 2 × 1 rail 5130 Rail saddle and nut bar 0.0 0
+5130 Rail saddle and nut bar 5117 Common tower 0.0 0
+5145 Hopper through tie 5117 Common tower 0.0 0
+5145 Hopper through tie 5099 Magazine web 0.045 0
+5139 Magazine locating collar 5099 Magazine web 0.0 0
+5140 Magazine locating collar 5099 Magazine web 0.0 0
+5146 Hopper through tie 5117 Common tower 0.0 0
+5146 Hopper through tie 5099 Magazine web 0.045 0
+5141 Magazine locating collar 5099 Magazine web 0.0 0
+5142 Magazine locating collar 5099 Magazine web 0.0 0
+7424 Barn root 5130 Rail saddle and nut bar 0.0 0
+7449 Barn root 5130 Rail saddle and nut bar 0.0 0
+8 rail anchors, 8 tower screws, 4 tie ends, 8 locating collars, 8 Barn root screws

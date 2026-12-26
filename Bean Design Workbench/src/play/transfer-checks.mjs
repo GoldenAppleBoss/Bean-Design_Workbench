@@ -91,7 +91,7 @@ function fixture(){
  const m=new Match('beforecore'),b=m.bots[1]
  m.ticks=1080;m.t=15;b.mouth=1
  b.vx=1
- const seed=m.drop(b.x+passiveLimits.x,b.y,.07366)
+ const seed=m.drop(b.x+mouth.face,b.y,.07366)
  m.supply[0]--;m.pickup(b)
  assert.equal(b.load,2);assert.equal(seed.body,null)
  for(let i=0;i<72&&b.acquiring&&!b.acquiring.transferred;i++){

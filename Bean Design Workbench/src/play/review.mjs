@@ -155,6 +155,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===4?['BioBean-v4.step.json','Archived v4 with external guides and powered hold.']
   :id==='biobean'&&b.bioRevision===3?['BioBean-v3.step.json','Archived v3.1 assembly. Witness marks show simulated shaft rotation.']
   :evidence[id]||[null,'BEAN assembly. Roller spans and joint origins use the study coordinates.']
  const sourceList=[{url:detailURL,label:/youtu/.test(detailURL)?'Video reference':'Model reference'},...(data.sources||[]),...[['Interview',ref?.btb],['Design source',ref?.source],['Additional source',ref?.extra],['Reveal',ref?.reveal]].map(([label,url])=>({label,url}))]

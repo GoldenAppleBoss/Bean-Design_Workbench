@@ -1,0 +1,7962 @@
+{
+ "origin": {
+  "1001": [
+   "0921",
+   "Machined stock",
+   "495.30 mm cut, 5.08 mm \u00d7 45\u00b0 bevels on both sides of each end, 74 lateral and 4 vertical bores"
+  ],
+  "1002": [
+   "0921",
+   "Machined stock",
+   "495.30 mm cut, 5.08 mm \u00d7 45\u00b0 bevels on both sides of each end, 74 lateral and 4 vertical bores"
+  ],
+  "1003": [
+   "0921",
+   "Machined stock",
+   "495.30 mm cut, 5.08 mm \u00d7 45\u00b0 bevels on both sides of each end, 74 lateral and 4 vertical bores"
+  ],
+  "1004": [
+   "0921",
+   "Machined stock",
+   "495.30 mm cut, 5.08 mm \u00d7 45\u00b0 bevels on both sides of each end, 74 lateral and 4 vertical bores"
+  ],
+  "1005": [
+   "2497",
+   "Machined stock",
+   "WCP 3 lb foam cut to 865.2 by 120 by 52.0625 mm. Rip to depth before wrapping."
+  ],
+  "1014": [
+   "2497",
+   "Machined stock",
+   "WCP 3 lb foam cut to 759.1 by 120 by 52.0625 mm. Rip to depth before wrapping."
+  ],
+  "1023": [
+   "2497",
+   "Machined stock",
+   "WCP 3 lb foam cut to 865.2 by 120 by 52.0625 mm. Rip to depth before wrapping."
+  ],
+  "1032": [
+   "2497",
+   "Machined stock",
+   "WCP 3 lb foam cut to 759.1 by 120 by 52.0625 mm. Rip to depth before wrapping."
+  ],
+  "1042": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1043": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1044": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1045": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1048": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1049": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1050": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1051": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1052": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1053": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1054": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1055": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1056": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1057": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1058": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1059": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1060": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1061": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1062": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1063": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1064": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1065": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1066": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1067": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1068": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1069": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1070": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1071": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1072": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1073": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1074": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1075": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1076": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1077": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1078": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1079": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1082": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1083": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1084": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1085": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1086": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1087": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1088": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1089": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1090": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1091": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1092": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1093": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1094": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1095": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1096": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1097": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1098": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1099": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1100": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1101": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1102": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1103": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1104": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1105": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1106": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1107": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1108": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1109": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1110": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1111": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1112": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1113": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1116": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1117": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1118": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1119": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1120": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1121": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1122": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1123": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1124": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1125": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1126": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1127": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1128": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1129": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1130": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1131": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1132": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1133": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1134": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1135": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1136": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1137": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1138": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1139": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1140": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1141": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1142": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1143": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1144": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1145": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1146": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1147": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1150": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1151": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1152": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1153": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1154": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1155": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1156": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1157": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1158": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1159": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1160": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1161": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1162": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1163": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1164": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1165": [
+   "0226",
+   "Machined stock",
+   "22.225 mm cut"
+  ],
+  "1166": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1167": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "1168": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1169": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1170": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1171": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1172": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1173": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1174": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1175": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "1176": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "1177": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "2001": [
+   "MK5nA",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2002": [
+   "MK5nAF",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2003": [
+   "MK5nAW",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2004": [
+   "0940H",
+   "Repaired STEP",
+   "SDS MK5n assembly guide step 26. Remove the shaft-side cooling port screw and tape over the port. Tape omitted in CAD."
+  ],
+  "2005": [
+   "0941",
+   "Supplier STEP",
+   ""
+  ],
+  "2006": [
+   "MK5nB",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2007": [
+   "MK5nBF",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2008": [
+   "MK5nBW",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2009": [
+   "0940H",
+   "Repaired STEP",
+   "SDS MK5n assembly guide step 26. Remove the shaft-side cooling port screw and tape over the port. Tape omitted in CAD."
+  ],
+  "2010": [
+   "0941",
+   "Supplier STEP",
+   ""
+  ],
+  "2011": [
+   "MK5nA",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2012": [
+   "MK5nAF",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2013": [
+   "MK5nAW",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2014": [
+   "0940H",
+   "Repaired STEP",
+   "SDS MK5n assembly guide step 26. Remove the shaft-side cooling port screw and tape over the port. Tape omitted in CAD."
+  ],
+  "2015": [
+   "0941",
+   "Supplier STEP",
+   ""
+  ],
+  "2016": [
+   "MK5nB",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2017": [
+   "MK5nBF",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2018": [
+   "MK5nBW",
+   "Supplier Parasolid",
+   "SDS supplier external geometry, converted and repaired"
+  ],
+  "2019": [
+   "0940H",
+   "Repaired STEP",
+   "SDS MK5n assembly guide step 26. Remove the shaft-side cooling port screw and tape over the port. Tape omitted in CAD."
+  ],
+  "2020": [
+   "0941",
+   "Supplier STEP",
+   ""
+  ],
+  "3001": [
+   "1492",
+   "Supplier STEP",
+   ""
+  ],
+  "3006": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3007": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3010": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3011": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3016": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3017": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3020": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3021": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3022": [
+   "PDH",
+   "Supplier STEP",
+   ""
+  ],
+  "3023": [
+   "am-3000a",
+   "Supplier STEP",
+   ""
+  ],
+  "3024": [
+   "2212",
+   "Supplier STEP",
+   ""
+  ],
+  "3025": [
+   "am-0282",
+   "Supplier STEP",
+   ""
+  ],
+  "3026": [
+   "CANivore",
+   "Supplier STEP",
+   ""
+  ],
+  "3027": [
+   "Pigeon",
+   "Supplier STEP",
+   ""
+  ],
+  "3028": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "3029": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "3030": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "3031": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "3032": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3033": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3034": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3035": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3036": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3037": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "3038": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "3039": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "4001": [
+   "0914",
+   "Machined stock",
+   "448.800 mm cut"
+  ],
+  "4002": [
+   "0914",
+   "Machined stock",
+   "460.000 mm cut"
+  ],
+  "4003": [
+   "0914",
+   "Machined stock",
+   "465.000 mm cut"
+  ],
+  "4004": [
+   "1270",
+   "Machined stock",
+   "398.000 mm cut"
+  ],
+  "4005": [
+   "1239",
+   "Supplier STEP",
+   ""
+  ],
+  "4006": [
+   "0914",
+   "Machined stock",
+   "73.000 mm cut"
+  ],
+  "4007": [
+   "1239",
+   "Supplier STEP",
+   ""
+  ],
+  "4008": [
+   "0914",
+   "Machined stock",
+   "33.000 mm cut"
+  ],
+  "4009": [
+   "0914",
+   "Machined stock",
+   "56.000 mm cut"
+  ],
+  "4010": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4011": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4012": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4013": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4014": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4015": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4016": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4017": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4018": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4019": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4020": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4021": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4022": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4023": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4024": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4025": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4026": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4027": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4028": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4029": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4030": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4031": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4032": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4033": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4034": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4035": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4036": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4037": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4038": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "4039": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4040": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4041": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4042": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4043": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4044": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4045": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4046": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4047": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4048": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4049": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4050": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4051": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4052": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4053": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4054": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4055": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4056": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4057": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4058": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4059": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4060": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4061": [
+   "SIL",
+   "Cut stock",
+   "374 mm cut of 1 x 1.25 inch tubing. Fit and bonding trial required."
+  ],
+  "4062": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4063": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4064": [
+   "0625",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 9 mm wide, 190.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4065": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4066": [
+   "0564",
+   "Supplier STEP",
+   ""
+  ],
+  "4067": [
+   "0620",
+   "Routed belt",
+   "75T \u00d7 5 mm pitch, 9 mm wide, 127.500 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "4068": [
+   "0707",
+   "Supplier STEP",
+   ""
+  ],
+  "4069": [
+   "0707",
+   "Supplier STEP",
+   ""
+  ],
+  "4071": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4072": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4073": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4074": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4075": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4076": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4077": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4078": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4079": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4082": [
+   "0914",
+   "Machined stock",
+   "20.200 mm cut"
+  ],
+  "4087": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4088": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4089": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4090": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4091": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4092": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4093": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4094": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4095": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4096": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4097": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4098": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4099": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4100": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4101": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4102": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4103": [
+   "1281",
+   "Supplier STEP",
+   ""
+  ],
+  "4107": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4108": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4109": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4110": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4111": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4112": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "4113": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "4114": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4115": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4116": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4117": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4118": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4119": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4120": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4121": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4122": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4123": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4124": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4125": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4126": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4127": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4128": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4129": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4130": [
+   "1281",
+   "Supplier STEP",
+   ""
+  ],
+  "4151": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4152": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4153": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4154": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4156": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4157": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4158": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4159": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4161": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4162": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4163": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4164": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4168": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4169": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4170": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4171": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4173": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4174": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4175": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4176": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4178": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4179": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4180": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4181": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4186": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4187": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "4188": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4189": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "4190": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4191": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4192": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4193": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4195": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4196": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4197": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4198": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4199": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4200": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4201": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4202": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4205": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "4206": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "4207": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "4208": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "4209": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "4210": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "4211": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "4216": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4217": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "4218": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4219": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "4220": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4221": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4222": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4223": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4225": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4226": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4227": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4228": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4229": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4230": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4231": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "4232": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "4235": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "4236": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "4237": [
+   "1473",
+   "Supplier STEP",
+   ""
+  ],
+  "4238": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "4239": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "4240": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "5001": [
+   "0914",
+   "Machined stock",
+   "339.800 mm cut"
+  ],
+  "5002": [
+   "0914",
+   "Machined stock",
+   "339.800 mm cut"
+  ],
+  "5003": [
+   "0914",
+   "Machined stock",
+   "322.000 mm cut"
+  ],
+  "5004": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5007": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5008": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5011": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5012": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5015": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5016": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5019": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5020": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5023": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5024": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5027": [
+   "2297",
+   "Routed belt",
+   "140T \u00d7 5 mm pitch, 15 mm wide, 274.834 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5028": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5029": [
+   "0562",
+   "Supplier STEP",
+   ""
+  ],
+  "5030": [
+   "2295",
+   "Routed belt",
+   "130T \u00d7 5 mm pitch, 15 mm wide, 260.714 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5031": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5032": [
+   "0562",
+   "Supplier STEP",
+   ""
+  ],
+  "5033": [
+   "2295",
+   "Routed belt",
+   "130T \u00d7 5 mm pitch, 15 mm wide, 260.714 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5034": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5035": [
+   "0562",
+   "Supplier STEP",
+   ""
+  ],
+  "5036": [
+   "2295",
+   "Routed belt",
+   "130T \u00d7 5 mm pitch, 15 mm wide, 260.714 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5037": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5038": [
+   "0562",
+   "Supplier STEP",
+   ""
+  ],
+  "5039": [
+   "2295",
+   "Routed belt",
+   "130T \u00d7 5 mm pitch, 15 mm wide, 260.714 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5040": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "5041": [
+   "0562",
+   "Supplier STEP",
+   ""
+  ],
+  "5042": [
+   "2295",
+   "Routed belt",
+   "130T \u00d7 5 mm pitch, 15 mm wide, 260.714 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "5044": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5045": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5046": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5047": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5048": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5049": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5051": [
+   "CANrange",
+   "Supplier STEP",
+   ""
+  ],
+  "5059": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5060": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5061": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5062": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5064": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5065": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5066": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5067": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5068": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5069": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5070": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5071": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5072": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5073": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5074": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5075": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5077": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5078": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5079": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5080": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5081": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5082": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5083": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5084": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5085": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5086": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5087": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5088": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5091": [
+   "CANrange",
+   "Supplier STEP",
+   ""
+  ],
+  "5094": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5095": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5097": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5098": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5100": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5101": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5102": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5103": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5104": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "5105": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5106": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5107": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5108": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5109": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5113": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5114": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5115": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5116": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5118": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5119": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5120": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5121": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5122": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5123": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5124": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5125": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5126": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5127": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5128": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5129": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5131": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5132": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5133": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5134": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5135": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5136": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5137": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5138": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "5139": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5140": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5141": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5142": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "5145": [
+   "0914",
+   "Machined stock",
+   "486.825 mm cut Tap both ends #10-32 to 11 mm. Capture each web between two WCP-0799 collars."
+  ],
+  "5146": [
+   "0914",
+   "Machined stock",
+   "486.825 mm cut Tap both ends #10-32 to 11 mm. Capture each web between two WCP-0799 collars."
+  ],
+  "5154": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5155": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5156": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5157": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5158": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5159": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5160": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5161": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5168": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5169": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5170": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5171": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5172": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5173": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5174": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "5175": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "5176": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "5177": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "5178": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "5179": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "5180": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "5181": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "5182": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "5183": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "5184": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "5185": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "5186": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "5187": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "6001": [
+   "0914",
+   "Machined stock",
+   "362.000 mm cut"
+  ],
+  "6002": [
+   "0914",
+   "Machined stock",
+   "397.300 mm cut"
+  ],
+  "6003": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6004": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6005": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6006": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6007": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6008": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6009": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6010": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6011": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6012": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6013": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6014": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6015": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6016": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6017": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6018": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6019": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6020": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6021": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6022": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6023": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6024": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6025": [
+   "1271",
+   "Machined stock",
+   "306.000 mm cut"
+  ],
+  "6026": [
+   "1238",
+   "Supplier STEP",
+   ""
+  ],
+  "6027": [
+   "0914",
+   "Machined stock",
+   "44.000 mm cut"
+  ],
+  "6028": [
+   "1238",
+   "Supplier STEP",
+   ""
+  ],
+  "6029": [
+   "1118",
+   "Supplier STEP",
+   ""
+  ],
+  "6030": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6031": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6032": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6033": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6034": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6035": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6036": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6037": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6038": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6039": [
+   "0940H",
+   "Supplier STEP",
+   ""
+  ],
+  "6040": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "6041": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "6042": [
+   "1473",
+   "Supplier STEP",
+   ""
+  ],
+  "6043": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "6044": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "6045": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "6046": [
+   "0914",
+   "Machined stock",
+   "362.000 mm cut"
+  ],
+  "6047": [
+   "0914",
+   "Machined stock",
+   "381.500 mm cut"
+  ],
+  "6048": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6049": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6050": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6051": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6052": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6053": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6054": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6055": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6056": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6057": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6058": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6059": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6060": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6061": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6062": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6063": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6064": [
+   "0994",
+   "Supplier STEP",
+   ""
+  ],
+  "6065": [
+   "2288",
+   "Routed belt",
+   "100T \u00d7 5 mm pitch, 15 mm wide, 160.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6066": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6067": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6068": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6069": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6070": [
+   "1271",
+   "Machined stock",
+   "306.000 mm cut"
+  ],
+  "6071": [
+   "1238",
+   "Supplier STEP",
+   ""
+  ],
+  "6072": [
+   "0914",
+   "Machined stock",
+   "58.000 mm cut"
+  ],
+  "6073": [
+   "1238",
+   "Supplier STEP",
+   ""
+  ],
+  "6074": [
+   "0914",
+   "Machined stock",
+   "58.000 mm cut"
+  ],
+  "6075": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6076": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6077": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6078": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6079": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6080": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6081": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6082": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6083": [
+   "1361",
+   "Supplier STEP",
+   ""
+  ],
+  "6084": [
+   "0940H",
+   "Supplier STEP",
+   ""
+  ],
+  "6085": [
+   "1118",
+   "Supplier STEP",
+   ""
+  ],
+  "6086": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6087": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6088": [
+   "0620",
+   "Routed belt",
+   "75T \u00d7 5 mm pitch, 9 mm wide, 150.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6095": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6096": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6097": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6098": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6099": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6100": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6101": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6102": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6103": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6104": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6105": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6106": [
+   "0617",
+   "Routed belt",
+   "60T \u00d7 5 mm pitch, 9 mm wide, 112.500 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6107": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6108": [
+   "1420",
+   "Supplier STEP",
+   ""
+  ],
+  "6109": [
+   "0162",
+   "Routed belt",
+   "45T \u00d7 5 mm pitch, 9 mm wide, 75.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "6110": [
+   "0914",
+   "Machined stock",
+   "48.200 mm cut"
+  ],
+  "6111": [
+   "0707",
+   "Supplier STEP",
+   ""
+  ],
+  "6112": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6113": [
+   "0914",
+   "Machined stock",
+   "48.200 mm cut"
+  ],
+  "6114": [
+   "0707",
+   "Supplier STEP",
+   ""
+  ],
+  "6115": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6118": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6119": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6122": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6123": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6126": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6127": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6129": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6130": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6131": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6132": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6133": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6134": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6135": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6136": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6137": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6138": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6139": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6140": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6141": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6142": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6143": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6144": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6145": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6146": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6147": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6148": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6149": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6150": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6151": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6152": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6153": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6154": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6155": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6156": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6157": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6158": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6159": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6160": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6161": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6162": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6163": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6176": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6177": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6178": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6179": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6180": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6181": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6182": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6183": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6191": [
+   "CANrange",
+   "Supplier STEP",
+   ""
+  ],
+  "6194": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6195": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6196": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6197": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6199": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6200": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6201": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6202": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6203": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6204": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6205": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6206": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6207": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "6208": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "6209": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6210": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6211": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6212": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6213": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6214": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6215": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6216": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6217": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6218": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6219": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6220": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6221": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6222": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6223": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6224": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6225": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6226": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6227": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6228": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6229": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6230": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6231": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6232": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6245": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6246": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6247": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6248": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6249": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6250": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6251": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6252": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "6253": [
+   "0914",
+   "Machined stock",
+   "52.800 mm cut"
+  ],
+  "6270": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6271": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6272": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6273": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6274": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6275": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6276": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "6277": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "6278": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "6279": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "6280": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "6281": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "6282": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "6283": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "6284": [
+   "0940H",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement. Exterior repair per source register."
+  ],
+  "7001": [
+   "2291",
+   "Routed belt",
+   "110T, 550 mm pitch path, three 30T WCP-0993s. Tooth detail omitted."
+  ],
+  "7002": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7003": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7004": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7005": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7006": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7007": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7008": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7009": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7010": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7011": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7012": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7013": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7014": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7015": [
+   "0914",
+   "Machined stock",
+   "98.331 mm cut"
+  ],
+  "7016": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7017": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7020": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7021": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7022": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7023": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7024": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7025": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7026": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7027": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7028": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7029": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7030": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7031": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7032": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7033": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7034": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7035": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7036": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7037": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7038": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7039": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7040": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7041": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7042": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7043": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7044": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7045": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "7046": [
+   "2291",
+   "Routed belt",
+   "110T, 550 mm pitch path, three 30T WCP-0993s. Tooth detail omitted."
+  ],
+  "7047": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7048": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7049": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7050": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7051": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7052": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7053": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7054": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7055": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7056": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7057": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7058": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7059": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7060": [
+   "0914",
+   "Machined stock",
+   "116.931 mm cut"
+  ],
+  "7061": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7062": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7065": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7066": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7067": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7068": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7069": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7070": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7071": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7072": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7073": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7074": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7075": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7076": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7077": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7078": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7079": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7080": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7081": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7082": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7083": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7084": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7085": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7086": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7087": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7088": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7089": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7092": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "7093": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "7094": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7095": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7096": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "7097": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "7098": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "7099": [
+   "0914",
+   "Machined stock",
+   "62.400 mm cut"
+  ],
+  "7100": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7101": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7102": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7103": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7104": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7105": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7106": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7107": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7108": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7109": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7110": [
+   "1787",
+   "Routed belt",
+   "230T \u00d7 5 mm pitch, 15 mm wide, 515.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "7111": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7112": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7113": [
+   "0645",
+   "Routed belt",
+   "70T \u00d7 5 mm pitch, 15 mm wide, 115.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "7116": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7117": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7119": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7120": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7122": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7126": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7132": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7133": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7134": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7135": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7136": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7137": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7139": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7140": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7141": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7142": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7143": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7144": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7165": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7166": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7170": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7172": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7173": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7174": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7175": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7178": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7180": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7181": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7182": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7183": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7185": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7186": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7187": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7188": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7190": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7191": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7195": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7197": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7198": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7199": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7200": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7203": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7205": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7206": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7207": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7208": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7210": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7211": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7212": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7213": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7214": [
+   "0914",
+   "Machined stock",
+   "262.000 mm cut"
+  ],
+  "7215": [
+   "0914",
+   "Machined stock",
+   "44.000 mm cut"
+  ],
+  "7216": [
+   "0914",
+   "Machined stock",
+   "44.000 mm cut"
+  ],
+  "7217": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "7218": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "7219": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "7220": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "7221": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7222": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "7223": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "7224": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "7225": [
+   "0738",
+   "Supplier STEP",
+   ""
+  ],
+  "7226": [
+   "1431",
+   "Supplier STEP",
+   ""
+  ],
+  "7227": [
+   "0914",
+   "Machined stock",
+   "44.800 mm cut"
+  ],
+  "7230": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7231": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7232": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7233": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7234": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7235": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7236": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7237": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7239": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7240": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7241": [
+   "2291",
+   "Routed belt",
+   "110T, 550 mm pitch path, three 30T WCP-0993s. Tooth detail omitted."
+  ],
+  "7242": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7243": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7244": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7245": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7246": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7247": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7248": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7249": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7250": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7251": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7252": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7253": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7254": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7255": [
+   "0914",
+   "Machined stock",
+   "98.331 mm cut"
+  ],
+  "7256": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7257": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7260": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7261": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7262": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7263": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7264": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7265": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7266": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7267": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7268": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7269": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7270": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7271": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7272": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7273": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7274": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7275": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7276": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7277": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7278": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7279": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7280": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7281": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7282": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7283": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7284": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7285": [
+   "0799",
+   "Supplier STEP",
+   ""
+  ],
+  "7286": [
+   "2291",
+   "Routed belt",
+   "110T, 550 mm pitch path, three 30T WCP-0993s. Tooth detail omitted."
+  ],
+  "7287": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7288": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7289": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7290": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7291": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7292": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7293": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7294": [
+   "0914",
+   "Machined stock",
+   "43.000 mm cut"
+  ],
+  "7295": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7296": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7297": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7298": [
+   "0787",
+   "Supplier STEP",
+   ""
+  ],
+  "7299": [
+   "0993",
+   "Supplier STEP",
+   ""
+  ],
+  "7300": [
+   "0914",
+   "Machined stock",
+   "116.931 mm cut"
+  ],
+  "7301": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7302": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7305": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7306": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7307": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7308": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7309": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7310": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7311": [
+   "0259",
+   "Supplier STEP",
+   ""
+  ],
+  "7312": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7313": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7314": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7315": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7316": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7317": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7318": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7319": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7320": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7321": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7322": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7323": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7324": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7325": [
+   "0226",
+   "Supplier STEP",
+   ""
+  ],
+  "7326": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "7327": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7328": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7329": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "7332": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "7333": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "7334": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7335": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7336": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "7337": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "7338": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "7339": [
+   "0914",
+   "Machined stock",
+   "62.400 mm cut"
+  ],
+  "7340": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7341": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7342": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7343": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7344": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7345": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7346": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7347": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7348": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7349": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7350": [
+   "1787",
+   "Routed belt",
+   "230T \u00d7 5 mm pitch, 15 mm wide, 515.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "7351": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7352": [
+   "0992",
+   "Supplier STEP",
+   ""
+  ],
+  "7353": [
+   "0645",
+   "Routed belt",
+   "70T \u00d7 5 mm pitch, 15 mm wide, 115.000 mm centers. Smooth path, tooth detail omitted."
+  ],
+  "7356": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7357": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7359": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7360": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7362": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7366": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7372": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7373": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7374": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7375": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7376": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7377": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7379": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7380": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7381": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7382": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7383": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7384": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7405": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7406": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7410": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7412": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7413": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7414": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7415": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7418": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7420": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7421": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7422": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7423": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7425": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7426": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7427": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7428": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7430": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7431": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7435": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7437": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7438": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7439": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7440": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7443": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7445": [
+   "0914",
+   "Machined stock",
+   "38.000 mm cut"
+  ],
+  "7446": [
+   "0788",
+   "Supplier STEP",
+   ""
+  ],
+  "7447": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7448": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7450": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7451": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7452": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7453": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "7454": [
+   "0914",
+   "Machined stock",
+   "262.000 mm cut"
+  ],
+  "7455": [
+   "0914",
+   "Machined stock",
+   "44.000 mm cut"
+  ],
+  "7456": [
+   "0914",
+   "Machined stock",
+   "44.000 mm cut"
+  ],
+  "7457": [
+   "PXout",
+   "Supplier STEP",
+   ""
+  ],
+  "7458": [
+   "PXsocket",
+   "Supplier STEP",
+   ""
+  ],
+  "7459": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "7460": [
+   "1474",
+   "Supplier STEP",
+   ""
+  ],
+  "7461": [
+   "1475",
+   "Supplier STEP",
+   ""
+  ],
+  "7462": [
+   "PXin",
+   "Supplier STEP",
+   ""
+  ],
+  "7463": [
+   "PXcoupler",
+   "Supplier STEP",
+   ""
+  ],
+  "7464": [
+   "0941",
+   "Rephased STEP",
+   "Supplier housing held fixed. Exposed rotor clocked -6 deg at its circular shoulder for 15-spline engagement."
+  ],
+  "7465": [
+   "0738",
+   "Supplier STEP",
+   ""
+  ],
+  "7466": [
+   "1431",
+   "Supplier STEP",
+   ""
+  ],
+  "7467": [
+   "0914",
+   "Machined stock",
+   "44.800 mm cut"
+  ],
+  "7470": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7471": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7472": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7473": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7474": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7475": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7476": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "7477": [
+   "0265",
+   "Supplier STEP",
+   ""
+  ],
+  "7479": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "7480": [
+   "2057",
+   "Supplier STEP",
+   ""
+  ],
+  "8012": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8013": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8014": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8015": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8017": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8018": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8019": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8020": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8022": [
+   "LL4",
+   "Supplier STEP",
+   ""
+  ],
+  "8023": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8024": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8025": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8026": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8027": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8028": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8029": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8030": [
+   "0266",
+   "Supplier STEP",
+   ""
+  ],
+  "8031": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8032": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8033": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "8034": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "8035": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8036": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8037": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "8038": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "8039": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8040": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8041": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "8042": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "8043": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8044": [
+   "0197",
+   "Supplier STEP",
+   ""
+  ],
+  "8045": [
+   "0258",
+   "Supplier STEP",
+   ""
+  ],
+  "8046": [
+   "0326",
+   "Supplier STEP",
+   ""
+  ],
+  "1006": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1007": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1008": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1009": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1010": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1011": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1012": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1013": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1015": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1016": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1017": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1018": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1019": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1020": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1021": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1022": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1024": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1025": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1026": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1027": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1028": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1029": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1030": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1031": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1033": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1034": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1035": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1036": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1037": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1038": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1039": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1040": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1041": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1046": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1047": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1080": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1081": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1114": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1115": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1148": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1149": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1178": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1179": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1180": [
+   "",
+   "Custom",
+   ""
+  ],
+  "1181": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3002": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3003": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3004": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3005": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3008": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3009": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3012": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3013": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3014": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3015": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3018": [
+   "",
+   "Custom",
+   ""
+  ],
+  "3019": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4070": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4080": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4081": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4083": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4084": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4085": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4086": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4104": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4105": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4106": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4131": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4132": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4133": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4134": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4135": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4136": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4137": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4138": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4139": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4140": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4141": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4142": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4143": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4144": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4145": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4146": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4147": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4148": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4149": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4150": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4155": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4160": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4165": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4166": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4167": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4172": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4177": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4182": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4183": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4184": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4185": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4194": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4203": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4204": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4212": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4213": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4214": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4215": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4224": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4233": [
+   "",
+   "Custom",
+   ""
+  ],
+  "4234": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5005": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5006": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5009": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5010": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5013": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5014": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5017": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5018": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5021": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5022": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5025": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5026": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5043": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5050": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5052": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5053": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5054": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5055": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5056": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5057": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5058": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5063": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5076": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5089": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5090": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5092": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5093": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5096": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5099": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5110": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5111": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5112": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5117": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5130": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5143": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5144": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5147": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5148": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5149": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5150": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5151": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5152": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5153": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5162": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5163": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5164": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5165": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5166": [
+   "",
+   "Custom",
+   ""
+  ],
+  "5167": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6089": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6090": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6091": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6092": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6093": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6094": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6116": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6117": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6120": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6121": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6124": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6125": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6128": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6164": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6165": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6166": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6167": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6168": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6169": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6170": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6171": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6172": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6173": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6174": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6175": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6184": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6185": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6186": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6187": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6188": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6189": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6190": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6192": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6193": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6198": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6233": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6234": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6235": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6236": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6237": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6238": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6239": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6240": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6241": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6242": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6243": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6244": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6254": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6255": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6256": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6257": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6258": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6259": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6260": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6261": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6262": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6263": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6264": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6265": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6266": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6267": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6268": [
+   "",
+   "Custom",
+   ""
+  ],
+  "6269": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7018": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7019": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7063": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7064": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7090": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7091": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7114": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7115": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7118": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7121": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7123": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7124": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7125": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7127": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7128": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7129": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7130": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7131": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7138": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7145": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7146": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7147": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7148": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7149": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7150": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7151": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7152": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7153": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7154": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7155": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7156": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7157": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7158": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7159": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7160": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7161": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7162": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7163": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7164": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7167": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7168": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7169": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7171": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7176": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7177": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7179": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7184": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7189": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7192": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7193": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7194": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7196": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7201": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7202": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7204": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7209": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7228": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7229": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7238": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7258": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7259": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7303": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7304": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7330": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7331": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7354": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7355": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7358": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7361": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7363": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7364": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7365": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7367": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7368": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7369": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7370": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7371": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7378": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7385": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7386": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7387": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7388": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7389": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7390": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7391": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7392": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7393": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7394": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7395": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7396": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7397": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7398": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7399": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7400": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7401": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7402": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7403": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7404": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7407": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7408": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7409": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7411": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7416": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7417": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7419": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7424": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7429": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7432": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7433": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7434": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7436": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7441": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7442": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7444": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7449": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7468": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7469": [
+   "",
+   "Custom",
+   ""
+  ],
+  "7478": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8001": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8002": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8003": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8004": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8005": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8006": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8007": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8008": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8009": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8010": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8011": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8016": [
+   "",
+   "Custom",
+   ""
+  ],
+  "8021": [
+   "",
+   "Custom",
+   ""
+  ]
+ },
+ "native": {
+  "13": "0197",
+  "14": "0266",
+  "15": "0326",
+  "19": "0259",
+  "21": "MK5nA",
+  "22": "MK5nAF",
+  "23": "MK5nAW",
+  "24": "0940P",
+  "25": "0941",
+  "26": "MK5nB",
+  "27": "MK5nBF",
+  "28": "MK5nBW",
+  "29": "1492",
+  "37": "PDH",
+  "38": "am-3000a",
+  "39": "2212",
+  "40": "am-0282",
+  "41": "CANivore",
+  "42": "Pigeon",
+  "47": "1239",
+  "51": "0992",
+  "53": "0564",
+  "58": "0707",
+  "60": "2057",
+  "61": "0799",
+  "66": "0265",
+  "67": "1281",
+  "95": "PXout",
+  "96": "PXsocket",
+  "97": "1475",
+  "98": "PXin",
+  "99": "PXcoupler",
+  "100": "0941RX",
+  "101": "1473",
+  "104": "0994",
+  "108": "0562",
+  "112": "CANrange",
+  "131": "1474",
+  "136": "1238",
+  "138": "1118",
+  "139": "1361",
+  "140": "0940H",
+  "144": "1420",
+  "178": "0940HRX",
+  "180": "0993",
+  "182": "0787",
+  "185": "0226",
+  "186": "0258",
+  "219": "0788",
+  "224": "0738",
+  "225": "1431",
+  "247": "LL4"
+ },
+ "solids": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  8,
+  1,
+  1,
+  6,
+  2,
+  8,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  4,
+  4,
+  11,
+  10,
+  19,
+  7,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  4,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1,
+  18,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  6,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  7,
+  1,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "belts": [
+  {
+   "run": "Rise",
+   "count": 10,
+   "part": "WCP-2288",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 100,
+   "pitch_length_mm": 500,
+   "width_mm": 15,
+   "centers_mm": 190.0
+  },
+  {
+   "run": "Bend",
+   "count": 7,
+   "part": "WCP-0625",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 100,
+   "pitch_length_mm": 500,
+   "width_mm": 9,
+   "centers_mm": 190.0
+  },
+  {
+   "run": "Elbow to pickup",
+   "count": 1,
+   "part": "WCP-0625",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 100,
+   "pitch_length_mm": 500,
+   "width_mm": 9,
+   "centers_mm": 190.0
+  },
+  {
+   "run": "Lift input",
+   "count": 1,
+   "part": "WCP-0620",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 75,
+   "pitch_length_mm": 375,
+   "width_mm": 9,
+   "centers_mm": 127.5
+  },
+  {
+   "run": "Upper index",
+   "count": 6,
+   "part": "WCP-2297",
+   "pulleys": [
+    36,
+    24
+   ],
+   "teeth": 140,
+   "pitch_length_mm": 700,
+   "width_mm": 15,
+   "centers_mm": 274.834085
+  },
+  {
+   "run": "Lower index",
+   "count": 5,
+   "part": "WCP-2295",
+   "pulleys": [
+    36,
+    15
+   ],
+   "teeth": 130,
+   "pitch_length_mm": 650,
+   "width_mm": 15,
+   "centers_mm": 260.714237
+  },
+  {
+   "run": "Rear meter",
+   "count": 6,
+   "part": "WCP-2288",
+   "pulleys": [
+    36,
+    36
+   ],
+   "teeth": 100,
+   "pitch_length_mm": 500,
+   "width_mm": 15,
+   "centers_mm": 160.0
+  },
+  {
+   "run": "Rear meter",
+   "count": 6,
+   "part": "WCP-2288",
+   "pulleys": [
+    36,
+    36
+   ],
+   "teeth": 100,
+   "pitch_length_mm": 500,
+   "width_mm": 15,
+   "centers_mm": 160.0
+  },
+  {
+   "run": "Lower flywheel",
+   "count": 1,
+   "part": "WCP-0620",
+   "pulleys": [
+    15,
+    15
+   ],
+   "teeth": 75,
+   "pitch_length_mm": 375,
+   "width_mm": 9,
+   "centers_mm": 150.0
+  },
+  {
+   "run": "Remote meter",
+   "count": 1,
+   "part": "WCP-0617",
+   "pulleys": [
+    15,
+    15
+   ],
+   "teeth": 60,
+   "pitch_length_mm": 300,
+   "width_mm": 9,
+   "centers_mm": 112.5
+  },
+  {
+   "run": "Upper companion",
+   "count": 1,
+   "part": "WCP-0162",
+   "pulleys": [
+    15,
+    15
+   ],
+   "teeth": 45,
+   "pitch_length_mm": 225,
+   "width_mm": 9,
+   "centers_mm": 75.0
+  },
+  {
+   "run": "Barn traction R-1",
+   "count": 1,
+   "part": "WCP-2291",
+   "pulleys": [
+    30,
+    30,
+    30
+   ],
+   "teeth": 110,
+   "pitch_length_mm": 550,
+   "width_mm": 15,
+   "centers_mm": [
+    131,
+    134.5,
+    134.5
+   ]
+  },
+  {
+   "run": "Barn traction R1",
+   "count": 1,
+   "part": "WCP-2291",
+   "pulleys": [
+    30,
+    30,
+    30
+   ],
+   "teeth": 110,
+   "pitch_length_mm": 550,
+   "width_mm": 15,
+   "centers_mm": [
+    131,
+    134.5,
+    134.5
+   ]
+  },
+  {
+   "run": "Tandem",
+   "count": 1,
+   "part": "WCP-1787",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 230,
+   "pitch_length_mm": 1150,
+   "width_mm": 15,
+   "centers_mm": 515.0
+  },
+  {
+   "run": "Track input",
+   "count": 1,
+   "part": "WCP-0645",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 70,
+   "pitch_length_mm": 350,
+   "width_mm": 15,
+   "centers_mm": 115.0
+  },
+  {
+   "run": "Barn traction L-1",
+   "count": 1,
+   "part": "WCP-2291",
+   "pulleys": [
+    30,
+    30,
+    30
+   ],
+   "teeth": 110,
+   "pitch_length_mm": 550,
+   "width_mm": 15,
+   "centers_mm": [
+    131,
+    134.5,
+    134.5
+   ]
+  },
+  {
+   "run": "Barn traction L1",
+   "count": 1,
+   "part": "WCP-2291",
+   "pulleys": [
+    30,
+    30,
+    30
+   ],
+   "teeth": 110,
+   "pitch_length_mm": 550,
+   "width_mm": 15,
+   "centers_mm": [
+    131,
+    134.5,
+    134.5
+   ]
+  },
+  {
+   "run": "Tandem",
+   "count": 1,
+   "part": "WCP-1787",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 230,
+   "pitch_length_mm": 1150,
+   "width_mm": 15,
+   "centers_mm": 515.0
+  },
+  {
+   "run": "Track input",
+   "count": 1,
+   "part": "WCP-0645",
+   "pulleys": [
+    24,
+    24
+   ],
+   "teeth": 70,
+   "pitch_length_mm": 350,
+   "width_mm": 15,
+   "centers_mm": 115.0
+  }
+ ]
+}
