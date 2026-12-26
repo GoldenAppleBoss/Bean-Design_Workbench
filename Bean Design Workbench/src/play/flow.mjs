@@ -8,6 +8,7 @@ import {reefHeight} from './teams.mjs'
 import {rackTilt,remyPath,rackAngle,remySafety} from './meco.mjs'
 import {set6328,handleManta,rotateHood,darwinFront,maxSlam,minSlam,darwinPoints} from './advantage.mjs'
 import {cadPaths,rigData} from './paths.mjs'
+import {f3} from './dumper-f3.mjs'
 const {abs,min,max,hypot,cos,sin,PI}=Math
 const {pivot,parts,wall}=rigData.compactor
 const [px,,pz]=pivot,D=.150114,R=D/2,dt=1/120
@@ -20,13 +21,15 @@ export const isDumper=b=>(b.m.mechanism||b.m.id)==='dumper'
 export const isTrench=(x,y)=>abs(abs(x)-3.645)<.66&&abs(y)>2.735
 export const laneY=i=>(i-1.5)*.153162
 export const desiredWall=angle=>{
- const k=clip(angle*90/PI,0,53.999999),j=Math.floor(k)
+ const k=clip(angle*90/PI,0,54),j=min(53,Math.floor(k))
  return wall[j]+(wall[j+1]-wall[j])*(k-j)
 }
 export function setup(b){
  set6328(b)
  b.remy=(b.m.mechanism||b.m.id)==='remy';b.note=(b.m.mechanism||b.m.id)==='note'
- if(b.remy)b.hoodAngle=b.hoodTarget=0
+ b.f3=isDumper(b)
+ if(b.f3)b.rearBelt=b.primer=0
+ if(b.remy||b.f3)b.hoodAngle=b.hoodTarget=0
  b.teamFuel=b.m.teamModel?.year===2026?b.m.teamModel:null
  b.chop=(b.m.mechanism||b.m.id)==='chopshop'
  b.turret=b.chop||b.teamFuel?.style==='turret'||b.m.id==='shooter';b.turretYaw=0
@@ -35,9 +38,9 @@ export function setup(b){
   b.panelExtension=b.panelRoll=b.upfeed=0
  }
  if(b.teamFuel)b.hoodAngle=b.hoodTarget=.18
- const dumper=isDumper(b)||b.darwin||b.remy||!!b.teamFuel
+ const dumper=b.f3||b.darwin||b.remy||!!b.teamFuel
  Object.assign(b,{dumper,deploy:0,spin:0,rotor:0,roller:0,belt:0,rpm:0,goalRpm:0,wantFire:null,spinHold:0,transit:false})
- if(dumper)b.hopper={angle:b.remy?0:b.darwin||b.teamFuel?maxSlam:108*PI/180,front:b.teamFuel?.33:b.remy?.33:b.darwin?darwinFront(maxSlam):wall[54],crown:.55,pressure:0,locks:[0,0,0,0],
+ if(dumper)b.hopper={angle:b.remy?0:b.darwin||b.teamFuel?maxSlam:f3.fold,front:b.teamFuel?.33:b.remy?.33:b.darwin?darwinFront(maxSlam):f3.stow,crown:b.f3?f3.rim:.55,pressure:0,locks:[0,0,0,0],
   candidates:[],intake:[],rowTime:0,peak:0,relief:0,stall:0,bursts:0,widest:0,highest:0,
   lastVx:0,lastVy:0,lastW:0}
  if(b.teamFuel?.id==='cyclone')b.hopper.dye=initRotor()
@@ -70,14 +73,19 @@ function constraints(alpha){
    w:p.cylinder?0:p.size[0]/2,h:p.size[2]/2,live:p===parts.pickup}
  })
 }
-const floor=x=>.29972+.168*(clip(x,-.0254,.254)-.11684)
+// Beyond the first driven roller the ball rests on the moving apron.
+const floor=x=>x>.298?.275:.29972+.168*(clip(x,-.0254,.254)-.11684)
 const inbound=darwinPoints(0,0),rackPath=remyPath(0,0)
 function advancePick(c,b){
  const q=c.pick,path=b.teamFuel?b.teamFuel.guide:b.remy?rackPath:b.darwin?inbound:cadPaths.dumper[0]
  q.t+=dt
- const v=min(7,q.t/(b.teamFuel?.assembly.travel*.57||.239)*7),i=Math.floor(v),u=v-i,a=i===0?q.start:path[i],z=path[i+1]
+ const v=min(7,q.t/(b.f3?f3.transfer:b.teamFuel?.assembly.travel*.57||.239)*7),i=Math.floor(v),u=v-i,a=i===0?q.start:path[i],z=path[i+1]
  c.ball.x=a[0]+u*(z[0]-a[0]);c.ball.y=q.y;c.ball.z=a[2]+u*(z[2]-a[2])
- if(v>=7){c.pick=null;c.ball.vx=-.7;c.ball.vz=.28}
+ if(v>=7){
+  c.pick=null
+  // Contact trial, t=0.352 s. The ball is falling onto the front bank.
+  c.ball.vx=b.f3?-1.308:-.7;c.ball.vz=b.f3?-1.299:.28
+ }
 }
 function substep(b,ax,ay,angular){
  const ma=b.darwin||b.remy||b.teamFuel,base=b.teamFuel?x=>bedHeight(b.teamFuel.assembly,x):b.remy?x=>.25+.151*clip(x+.106,0,.421):ma?x=>.273+.115*clip(x+.111,0,.413):floor
@@ -92,43 +100,34 @@ function substep(b,ax,ay,angular){
  // Arm and carriage use the measured 2-degree CAD stroke, including the initial dwell.
 
  const occupied=b.cargo.some(c=>c.pick)
- const top=ma?maxSlam:108*PI/180,low=ma?minSlam:0
- let goal=loading||occupied||b.load>32&&!enabled?low:top
- if(h.relief>0){goal=max(0,h.angle-.24);h.relief-=dt}
+ const top=ma?maxSlam:f3.fold,low=ma?minSlam:0
  if(b.remy){
   const stow=b.load>14?remySafety:0
   const ext=loading||occupied?.30:max(stow,clip((b.load-13)/17,0,1)*.30)
   h.angle=approach(h.angle,ext,(ext>h.angle?.84:.54)*dt)
   b.deploy=h.angle/.30
   h.front=.330+h.angle*cos(rackTilt)
- }else{
- // Dumper F, independent 12-inch slide (Workbench hopper-first mode).
- // The deployed arm stays clear while the wall meters the falling pile.
- // Reopen completely before merging back into the coupled stow path.
- if(!ma&&run&&!b.fold&&b.load>8)goal=low
- const pressing=!ma&&run&&!occupied&&b.load>0&&!b.fold&&h.angle<.002
- if(!ma&&(pressing||h.compacting)){
-  h.angle=0;b.deploy=1
-  const room=.338836+.3048*clip((b.load-24)/32,0,1)
-  const release=!pressing||h.relief>0
-  const speed=release?.559:.4064/(1+h.pressure*.47)
-  h.front=approach(h.front,release?.643636:room,speed*dt)
-  h.compacting=pressing||h.front<.643635
+ }else if(b.f3){
+  // The arm and the 11.6 in slide are one degree of freedom. Leave room
+  // for a loaded pile and back off briefly if contact stalls the last row.
+  let goal=loading||occupied?0:top*(1-clip((b.load-12)/(f3.capacity-12),0,1))
+  if(h.relief>0){goal=max(0,h.angle-.24);h.relief-=dt}
+  const effort=1/(1+min(14,h.pressure)*.53)
+  h.angle=approach(h.angle,goal,dt*(goal<h.angle?f3.open:f3.close*effort))
+  h.front=desiredWall(h.angle)
+  b.deploy=1-h.angle/top
  }else{
  const old=h.angle,oldFront=h.front
  let effort=1/(1+min(14,h.pressure)*.53)
- const required=clip((b.load-10)/(b.transit?18:46),0,1)
- goal=min(goal,108*PI/180*(1-required*.86))
- if(ma)goal=clip(loading||occupied?low:top-(top-low)*clip(b.teamFuel?.id==='reblitz'?(b.load-10)/24:(b.load-13)/32,0,1),low,top)
+ const goal=clip(loading||occupied?low:top-(top-low)*clip(b.teamFuel?.id==='reblitz'?(b.load-10)/24:(b.load-13)/32,0,1),low,top)
  h.angle=approach(h.angle,goal,dt*(goal<old?(b.teamFuel?(top-low)/b.teamFuel.assembly.travel:3.39):1.833*effort))
- const wallX=b.teamFuel?a=>.332+.297*(top-a)/(top-low):ma?darwinFront:desiredWall
+ const wallX=b.teamFuel?a=>.332+.297*(top-a)/(top-low):darwinFront
  h.front=wallX(h.angle)
  if(h.front<oldFront-.56*dt){
   // Never pull the slide faster than the return mechanism can follow.
   h.angle=old+(h.angle-old)*.56*dt/(oldFront-h.front);h.front=wallX(h.angle)
  }
  b.deploy=clip((top-h.angle)/(top-low),0,1)
- }
  }
  const obs=ma?[]:constraints(h.angle),hem=h.front-.0023-R
  // The hard shell is driven by the lift, not deformed by individual balls.
@@ -141,21 +140,23 @@ function substep(b,ax,ay,angular){
  // Tensioned covers have finite travel. Do not use the highest ball
  // to raise the lid that constrains it on the following solver step.
  const key=b.teamFuel?.id
- const rim=({reblitz:.538,op26:.506,cyclone:.526,bear26:.541,omega26:.516,windup26:.526,ripcurrent:.538})[key]??.55
- const stroke=({reblitz:.076,op26:.101,cyclone:.076,ripcurrent:.109,poofs26:.064,omega26:.086,bear26:.094,windup26:.086})[key]??(b.remy?.006:b.darwin?.077:.092)
+ const rim=({reblitz:.538,op26:.506,cyclone:.526,bear26:.541,omega26:.516,windup26:.526,ripcurrent:.538})[key]??(b.f3?f3.rim:.55)
+ const stroke=({reblitz:.076,op26:.101,cyclone:.076,ripcurrent:.109,poofs26:.064,omega26:.086,bear26:.094,windup26:.086})[key]??(b.remy?.006:b.darwin?.077:f3.stroke)
  const fill=clip((b.load-13)/max(1,b.m.cap-13),0,1)
- const cover=b.transit?min(.55,rim+.011):rim+stroke*fill*(2-fill)
+ const cover=b.transit?(b.f3?rim:min(.55,rim+.011)):rim+stroke*fill*(2-fill)
  if(!rigid)h.crown=approach(h.crown,cover,dt*(cover>h.crown?.4:.55))
  const limit=rigid?h.crown-.026:h.crown
  const corner=b.teamFuel?.assembly.pivotY
  let load=0,overlap=0
- // Dumper F uses an estimated 2.4 m/s belt for hopper-first compression.
- const belt=enabled?(b.teamFuel?.rate||(ma?1.39:2.4)):loading?.96:.06
+ const belt=enabled?(b.teamFuel?.rate||1.39):loading?.96:.06
  for(const c of free){
   const f=c.ball
   f.ox=f.x;f.oy=f.y;f.oz=f.z
-  if(f.z<base(f.x)+.013){
-   const speed=f.x<.13?belt*1.47:belt
+  if(f.z<base(f.x)+.013&&(!b.f3||f.x<=.298)){
+   // Behind the last driven bank the two idlers hand off to the primer.
+   // A ball stranded ahead of the first bank needs the moving arm/wall.
+   const speed=b.f3?(!enabled&&!loading?0:f.x<-.035?f3.primer*.028575*.76:
+    (f.x<.12?f3.bank2:f3.bank1)*.015875*.47):f.x<.13?belt*1.47:belt
    if(b.teamFuel&&enabled&&!b.turret){
     // Roller traction follows the tangent of the inclined bed.
     f.vz+=(-speed*b.teamFuel.assembly.slope-f.vz)*.4
@@ -234,12 +235,12 @@ function substep(b,ax,ay,angular){
     const dx=a.x-b.teamFuel.x,r=hypot(dx,a.y)
     if(r<.249){a.x=b.teamFuel.x+.249*dx/(r||1);a.y*=.249/(r||1)}
    }
-   const half=h.dye?.302:high?.258:ma?.228:.27736
+   const half=h.dye?.302:high?.258:ma?.228:.257175
    a.x=clip(a.x,h.dye?-.296:b.remy?-.106:high&&a.z>.394?-.173:ma?-.113:entry,hem);a.y=clip(a.y,-half,half)
    // Constrain the crown near its tied edges and under the sloped nose.
    const end=key==='reblitz'?.424:key==='omega26'?.468:rim
    const bevel=max(0,1-(h.front-a.x)/.12)
-   const binding=rigid?0:max(0,limit-rim)*max(0,(abs(a.y)-.196)*7)
+   const binding=rigid||b.f3?0:max(0,limit-rim)*max(0,(abs(a.y)-.196)*7)
    const roof=rigid?limit-max(0,limit-.54)*clip((a.x-.241)/.174,0,1):limit-binding-(rim-end)*bevel
    a.z=clip(a.z,base(a.x),roof-R)
   }
@@ -247,9 +248,10 @@ function substep(b,ax,ay,angular){
  let candidates=ma?[]:[null,null,null,null]
  for(const c of free){
   const a=c.ball
-  a.vx=clip((a.x-a.ox)/dt*.895,-2.53,1.41)
+  const airborne=b.f3&&a.z>base(a.x)+.013
+  a.vx=clip((a.x-a.ox)/dt*(airborne?.998:.895),-2.53,1.41)
   a.vy=clip((a.y-a.oy)/dt*.855,-1.75,1.75)
-  a.vz=clip((a.z-a.oz)/dt*.932,-3.8,1.61)
+  a.vz=clip((a.z-a.oz)/dt*(airborne?.998:.932),-3.8,1.61)
 
   const j=clip(Math.round(a.y/.153162+1.5),0,3)
   if(ma){
@@ -288,7 +290,7 @@ function substep(b,ax,ay,angular){
  h.peak=max(h.peak,h.pressure)
  h.rowTime=enabled&&h.candidates.length?h.rowTime+dt:0
  h.stall=enabled&&free.length&&!h.candidates.length&&!b.feeding?h.stall+dt:0
- if(h.stall>.37){h.relief=.118;h.stall=0}
+ if(h.stall>.37&&(!b.f3||h.angle>f3.fold-.02||h.pressure>1)){h.relief=.118;h.stall=0}
 }
 export function moveSystems(b,m){
  const h=b.hopper,sec=1/60
@@ -337,6 +339,10 @@ export function moveSystems(b,m){
  }
  if(b.hang)b.deploy=b.hang.arm
  const target=b.wantFire||b.feeding?.p||b.goal
+ if(b.f3){
+  b.hoodTarget=target?.ferry||b.feeding?.feed?f3.pass:0
+  b.hoodAngle=approach(b.hoodAngle,b.hoodTarget,1.1*sec)
+ }
  if(b.darwin||b.teamFuel)rotateHood(b,target)
  if(b.turret&&(!b.feeding||b.type==='fuel')){
   const fire=target?.z!=null&&b.type!=='panel'
@@ -367,7 +373,7 @@ export function moveSystems(b,m){
   const plan=b.live&&target.net?{speed:m.physics.bargeSpeed(b)}:m.physics.solution(b,target)
   if(isSummit(b))b.summitArmed=plan.armed||[]
   const v=clip(plan.speed,2.4,14)
-  b.goalRpm=isSummit(b)?requiredRPM(v,plan.count||1):v*60/(2*PI*(b.teamFuel?.assembly.flywheel||(b.dumper||b.note?.0508:b.type==='bubble'?.0381:.066))*.84)
+  b.goalRpm=b.f3?v/f3.metresPerRpm:isSummit(b)?requiredRPM(v,plan.count||1):v*60/(2*PI*(b.teamFuel?.assembly.flywheel||(b.dumper||b.note?.0508:b.type==='bubble'?.0381:.066))*.84)
  }else b.spinHold-=sec
  if(isSummit(b)){
   if(!spinning)b.summitArmed=[]
@@ -379,11 +385,18 @@ export function moveSystems(b,m){
   }
  }
  if(b.spinHold<=0)b.goalRpm=0
- b.rpm=approach(b.rpm,b.goalRpm,(b.rpm>b.goalRpm?3700:5080)*sec)
+ b.rpm=b.f3?b.goalRpm+(b.rpm-b.goalRpm)*Math.exp(-sec/f3.recovery):approach(b.rpm,b.goalRpm,(b.rpm>b.goalRpm?3700:5080)*sec)
  b.spin=b.goalRpm?b.rpm/b.goalRpm:0
  b.rotor+=b.rpm*PI/30*sec
- if((b.intaking||b.acquire)&&b.deploy>.2)b.roller+=(b.chop?6.7056:b.m.id==='undertow'?4.572:2.55)*sec/(b.m.teamModel?.assembly?.radius||.044)
- if(b.chop)b.belt=b.upfeed
- else if(b.intaking||b.feeding||b.wantFire||b.acquire||b.placing)b.belt+=(b.teamFuel?.rate||(b.m.id==='undertow'?9.144:isDumper(b)?2.4:1.22))*sec/.036
+ if(b.f3){
+  if((b.intaking||b.cargo.some(c=>c.pick))&&b.deploy>.2)b.roller+=f3.pickup*sec
+  if(b.intaking||b.feeding||b.spinHold>0&&b.spin>.55){
+   b.belt+=f3.bank1*sec;b.rearBelt+=f3.bank2*sec;b.primer+=f3.primer*sec
+  }
+ }else{
+  if((b.intaking||b.acquire)&&b.deploy>.2)b.roller+=(b.chop?6.7056:b.m.id==='undertow'?4.572:2.55)*sec/(b.m.teamModel?.assembly?.radius||.044)
+  if(b.chop)b.belt=b.upfeed
+  else if(b.intaking||b.feeding||b.wantFire||b.acquire||b.placing)b.belt+=(b.teamFuel?.rate||(b.m.id==='undertow'?9.144:1.22))*sec/.036
+ }
  b.wantFire=null
 }

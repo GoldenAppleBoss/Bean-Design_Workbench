@@ -33,4 +33,3 @@ Worst-case residual gap is half the minimum diametral play minus the combined ra
 | Sheave and tray idler | 0.1895 ±0.00025 | 0.1875 ±0.0002 | 0.00155–0.00245 | 0.0003 | 0.000475 |
 | Tray drive | 0.2305 ±0.00025 | 0.228 ±0.0002 | 0.00205–0.00295 | 0.00035 | 0.000675 |
 | Return | 0.2765 ±0.00025 | 0.274 ±0.0002 | 0.00205–0.00295 | 0.00035 | 0.000675 |
-

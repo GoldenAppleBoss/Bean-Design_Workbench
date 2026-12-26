@@ -1,3 +1,4 @@
+import {readAsset} from './read-step-asset.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -6,15 +7,25 @@ const read=n=>fs.readFileSync('src/'+n,'utf8'),asset=n=>JSON.parse(read(n+'.json
 const main={},nodes={'#view':main},ctx={LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
 vm.runInNewContext(read('organize.js')+';this.hub=Hub',ctx)
 const hub=ctx.hub
-assert.equal(hub.clips.length,29)
+assert.equal(hub.clips.length,31)
+assert.deepEqual(Array.from(hub.clips.filter(c=>c[4]==='strata'),c=>c[0].split('-')[1]),['intake','low','high','slot','gem','climb','summit'])
+assert.deepEqual(Array.from(hub.clips.filter(c=>c[4]==='biobean'),c=>c[0]),['bio-intake','bio-score','bio-door','bio-climb'])
 assert.equal(hub.projects.length,11)
 for(const [route,name,game,descr,img] of hub.projects){
  hub.screens['cad-'+route]()
- const src='assets/robots/cad-'+route+'.html'
+ const src=route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-25.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
  assert(main.innerHTML.includes(src))
- const data=fs.readFileSync('dist/'+src,'utf8')
- if(route==='strata')assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/strata-parts.json.gz'))).length,2656)
- else assert.equal(route==='biobean'?JSON.parse(data.split('const DATA=')[1].split(';</script>')[0]).master.parts.length:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
+ const data=fs.readFileSync('dist/'+src.split('?')[0],'utf8')
+ if(route==='reference'){
+  assert.equal(name,'Dumper F3')
+  assert(main.innerHTML.includes('play/Dumper-F3.html?export=step'))
+  assert(!main.innerHTML.includes('cad-reference.html'))
+  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz'))).parts.length,hub.projects.find(p=>p[0]===route)[5])
+ }else if(route==='strata'){
+  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3800)
+  assert.match(data,/<title>Onyx v25/)
+ }
+ else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean3.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
  for(let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
  assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
  assert(typeof hub.screens[route]==='function'||read('workbench.js').includes(route+':'))
@@ -25,9 +36,20 @@ for(const [key,name,title,img,target,file] of hub.clips){
  if(!file)continue
  hub.screens[key]()
  assert(main.innerHTML.includes('src="'+file.url+'"'))
- if(target==='biobean'||target==='strata')assert(fs.existsSync('dist/'+file.url.split('#')[0]))
+ if(['biobean','strata','reference'].includes(target))assert(fs.existsSync('dist/'+file.url.split(/[?#]/)[0]))
  else assert.equal(fs.statSync('dist/'+file.url).size,file.size)
 }
+const scenes=hub.clips.filter(c=>c[4]==='reference')
+assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup','burst','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
+hub.screens.reference()
+for(const clip of scenes)assert(main.innerHTML.includes("tab('"+clip[0]+"')"))
+assert(main.innerHTML.includes('href="#playground/rebuilt/dumper"'))
+assert(main.innerHTML.includes("tab('reference-f')"))
+assert(main.innerHTML.includes('play/Dumper-F3.html?export=step'))
+let exportUrl
+ctx.window={open:url=>{exportUrl=url}}
+await hub.exportStep({},'reference')
+assert.equal(exportUrl,'play/Dumper-F3.html?export=step')
 nodes['#st-partners']={value:1};nodes['#st-cycle']={value:6.3};nodes['#st-coop']={checked:true};nodes['#st-hang']={checked:true}
 for(const [key,value] of Object.entries({value:4,cycle:5.3,time:6.5,rate:90}))nodes['#exit-'+key]={value}
 nodes['#exit-loaded']={checked:false}
@@ -48,15 +70,17 @@ assert.match(nodes['#st-score'].textContent,/71–75  ·  2 RP/)
 nodes['#st-cycle'].value=6.5;nodes['#st-cycle'].oninput()
 assert.match(nodes['#st-score'].textContent,/1 RP  ·  Coopertition/)
 hub.screens.projects()
-assert(main.innerHTML.includes('BEAN Onyx V3'))
-assert(nodes['#hub-projects'].innerHTML.includes('BioBean v1'))
+assert(main.innerHTML.includes(hub.projects.find(p=>p[0]==='strata')[1]))
+assert(nodes['#hub-projects'].innerHTML.includes('BioBean v3'))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline Summit'))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline C2'))
 const game=nodes['#game-filter'];game.value='REBUILT';game.onchange()
 assert(!nodes['#hub-projects'].innerHTML.includes('Lowline'))
-assert(nodes['#hub-projects'].innerHTML.includes('Dumper F'))
+assert(nodes['#hub-projects'].innerHTML.includes('Dumper F3'))
 hub.screens.animations()
 const filter=nodes['#motion-filter']
+filter.value='Dumper F3';filter.onchange()
+assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,8)
 filter.value='Lowline C2';filter.onchange()
 assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,3)
 hub.screens.runs()
@@ -103,7 +127,7 @@ assert.match(nodes['#sum-viz'].innerHTML,/High fits/)
 nodes['#sum-x'].value=.4;nodes['#sum-x'].oninput()
 assert.match(nodes['#sum-viz'].innerHTML,/Realign/)
 for(const pose of ['Stowed','Intake','Feed','Medium','High']){
- const step=gunzipSync(fs.readFileSync('dist/assets/robots/summit-'+pose+'.step.gz'))
+ const step=await readAsset('assets/robots/summit-'+pose+'.step.gz')
  assert(step.subarray(0,13).toString()==='ISO-10303-21;')
 }
 console.log('Summit motion, stops, grip inhibits, fit study and five STEP files verified.')

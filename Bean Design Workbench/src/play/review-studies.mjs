@@ -1,3 +1,4 @@
+import {barnTrack} from './bio-motion.mjs'
 import {summitReview} from './summit-review.mjs'
 // Inspection samples use the same independent joint coordinates, piece
 // centerlines and climb controller as the match. Time is deterministic.
@@ -11,10 +12,10 @@ const smooth=x=>x*x*(3-2*x),ease=(x,t,d)=>smooth(s(x,t,d))
 const step=(title,duration,note)=>({title,duration,note})
 function reset(b){
  if(b.m.id==='summit'){b.gates=[0,0];b.inletGate=0}
- Object.assign(b,{deploy:0,rollerDown:0,leg:0,mouth:0,roll:0,roller:0,rollerAngle:0,flyAngle:0,belt:0,rotor:0,hang:null,feeding:null,job:null,exitPose:null,rpm:0,lift:0,sequence:0,traverse:0})
+ Object.assign(b,{indexAngle:0,meterAngle:0,trackTravel:0,deploy:0,rollerDown:0,leg:0,mouth:0,roll:0,roller:0,rollerAngle:0,flyAngle:0,belt:0,rotor:0,hang:null,feeding:null,job:null,exitPose:null,rpm:0,lift:0,sequence:0,traverse:0})
 }
 export function manualStudy(b,p){
- if(b.m.game==='beforecore')Object.assign(b,{mouth:p.intake/100,deploy:(p.pitch||0)/100,leg:p.leg/100,rollerAngle:b.roller,flyAngle:b.rotor})
+ if(b.m.game==='beforecore')Object.assign(b,{mouth:p.intake/100,deploy:(p.pitch||0)/100,leg:p.leg/100,indexAngle:b.roller*.57,meterAngle:b.roller*.57,trackTravel:0,rollerAngle:b.roller,flyAngle:b.rotor})
  if(b.m.game==='crystal')Object.assign(b,{exitPose:null,job:null,rollerDown:b.deploy,roll:b.roller,sequence:p.sequence,traverse:p.traverse})
 }
 function heist(b){
@@ -101,7 +102,7 @@ function seeds(b){
   step('Reset',.85,'Coast the flywheels and flatten the rear stage.')],
   sample(t){
    reset(b);const k=t-.56-mouth.rear,p=k-.60-rail.pitchTime,f=Math.max(0,p-rail.feedTime)
-   b.mouth=ease(t,0,.56)-ease(k,0,.56);b.roller=b.rollerAngle=39*s(t,.56,mouth.rear)
+   b.mouth=ease(t,0,.56)-ease(k,0,.56);b.roller=b.rollerAngle=112.5*mouth.rear*s(t,.56,mouth.rear);b.indexAngle=b.roller*.57;b.meterAngle=b.indexAngle+4.86*s(p,0,rail.feedTime)
    b.deploy=ease(k,.60,rail.pitchTime)-ease(f,.25,.55)
    b.flyAngle=b.rotor=124*s(k,.34,1.14);b.rpm=1750*(ease(k,.34,.65)-ease(f,0,.32))
    if(f>.17)return []
@@ -109,7 +110,44 @@ function seeds(b){
    const [angle,scale]=seedShape(pos[0],b.deploy,pos[2])
    pos[0]-=f*5.6;pos[2]+=f*4.22-4.905*f*f
    return [{pos,type:'seed',scale:[1,1,f?1:scale],rotation:[0,angle,0],held:k>=0&&!f}]
-  }},{id:'climb',title:'Climber travel',steps:[step('Deploy leg',1.24,'Check clearance at the stroke limit.'),step('Retract leg',1.24,'Watch the return to stow.')],sample(t){reset(b);b.leg=ease(t,0,1.24)-ease(t,1.24,1.24);return []}}]
- return {runs,summary:'The mouth, two Seed pockets and rear pitch split follow the BioBean transfer model. This sequence uses one Seed.'}
+  }},{id:'pair',title:'Two Seed pickup',steps:[
+    step('Deploy',.56,'Lower the light cartridge clear of the frame.'),
+    step('Rear pocket',mouth.rear,'Drive both intervals to the rear beam.'),
+    step('Queue',.32,'Hold the first Seed on the tilted belt centerline.'),
+    step('Front pocket',mouth.front,'Brake the rear meter while feeding the forward seat.'),
+    step('Fold',.77,'Both Seeds stay inboard during recovery.')],
+   sample(t){
+    reset(b)
+    const u=t-.56,v=u-mouth.rear-.32
+    b.mouth=ease(t,0,.56)-ease(v,mouth.front,.56)
+    b.roller=b.rollerAngle=112.5*(s(u,0,mouth.rear)*mouth.rear+s(v,0,mouth.front)*mouth.front)
+    b.indexAngle=b.roller*.57;b.meterAngle=64*mouth.rear*s(u,0,mouth.rear)
+    return [u,v].flatMap((age,j)=>{
+     if(age<-.25)return []
+     const duration=j?mouth.front:mouth.rear,held=age>=duration
+     const pos=held?seedPose(j?rail.front:rail.rear,0):pickPose({age:Math.max(0,age),j,side:0,forward:mouth.face,z:.07366})
+     if(age<0)pos[0]-=age
+     return [egg(pos,held)]
+    })
+  }},{id:'door',title:'Barn Door',steps:[step('Front seat',.32,'Keep the rear drive stationary.'),step('Reverse',.16,'Run the front belts toward the door.'),step('Clear',.55,'Release through the fixed lip.'),step('Reload',.79,'Transfer the remaining Seed to the front.')],
+   sample(t){
+    reset(b);const v=s(t,.32,.16),f=Math.max(0,t-.48),u=s(t,1.03,.20)
+    b.indexAngle=-4.11*v-7.57*u;b.meterAngle=-7.57*u
+    const p=seedPose(rail.front+(rail.door-rail.front)*v,0)
+    p[0]+=f*1.84;p[2]=Math.max(.07366,p[2]-.1*f-4.905*f*f)
+    const list=[egg(seedPose(rail.rear+(rail.front-rail.rear)*u,0),true)]
+    if(f<.59)list.push(egg(p,!f,f>0))
+    return list
+  }},{id:'climb',title:'Barn ascent',steps:[step('Deploy',1.24,'Set both parallel arms and take up chassis weight.'),step('Approach',.66,'Creep toward the ramp toe.'),step('Bridge',2.7,'Transfer from the floor onto the slope.'),step('Ascend',1.0,'Advance all four tracks on the incline.'),step('Hold',.50,'Inspect the final pitch and brake position.')],
+   sample(t){
+    reset(b);const [,x,z,pitch,leg]=barnTrack[Math.min(barnTrack.length-1,Math.round(t*100))]
+    b.leg=leg;b.trackTravel=(433-x)*.001
+    b.hang={up:z*.001,forward:-b.trackTravel,pitch:pitch*Math.PI/180,barn:true};return []
+   }}]
+ function egg(pos,held,free=false){
+  const [angle,scale]=seedShape(pos[0],0,pos[2])
+  return {pos,type:'seed',scale:[1,1,free?1:scale],rotation:[0,angle,0],held}
+ }
+ return {runs,summary:'Two independently metered seats. Review the assumed 147 mm Seed, the 4° to 37° pitch stroke and the nominal 6.10 s Barn route. All timings are simulated.'}
 }
 export const studyReview=b=>b.m.game==='crystal'?crystals(b):b.m.game==='beforecore'?seeds(b):b.m.game==='heist'?heist(b):null

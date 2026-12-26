@@ -1,10 +1,11 @@
+import {readAsset} from './read-step-asset.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import {createHash} from 'node:crypto'
 const data=JSON.parse(fs.readFileSync('src/relay-assets.json'))
 for(const {url,size} of Object.values(data.files)){
- const buf=fs.readFileSync('dist/'+url)
+ const buf=await readAsset(url)
  assert.equal(buf.length,size)
  assert.ok(url.includes(createHash('sha256').update(buf).digest('hex').slice(0,12)))
 }

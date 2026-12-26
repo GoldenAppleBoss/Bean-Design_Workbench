@@ -8,7 +8,7 @@ export const mouth={
  // The carpet approach and the older curved feed have separate bounds.
  face:.680,back:.574,ceiling:.084,roll:5*Math.PI/180,
  // Lead roller center and radius.
- x:leadRoller[0]/1000,z:leadRoller[1]/1000,radius:.020,
+ x:leadRoller[0]/1000,z:leadRoller[1]/1000,radius:.024199,
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
  clear:.905,wait:.960,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }

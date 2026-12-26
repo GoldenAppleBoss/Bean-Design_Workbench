@@ -4,6 +4,8 @@ import {createRequire} from 'node:module'
 import {gunzipSync} from 'node:zlib'
 const require=createRequire(import.meta.url)
 const S=require('./src/crystal/model.js'),M=require('./src/crystal/motion.js'),C=require('./src/crystal/step.js')
+const armDatum=JSON.parse(gunzipSync(fs.readFileSync('src/crystal/onyx-r9.bin'))).home.a
+assert.equal(armDatum,-0.16021326679624617)
 const parts=S.make(),catalog=require('./dist/play/catalog.json')
 assert.equal(parts.length,2656)
 assert.deepEqual(parts,JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/strata-parts.json.gz'))))
@@ -214,7 +216,11 @@ for(const mode of Object.keys(M.length)){
  for(let j=0;j<=1000;j++){
   const q=M.sample(mode,j/1000*M.length[mode])
   assert(abs(Math.hypot(q.wx-q.sx,q.wz-q.h)-8.4)<1e-8)
-  assert(abs(22*q.pitch+q.a-9.17*S.D)<1e-8)
+  assert(abs(22*q.pitch+q.a-armDatum)<1e-8)
+  if(mode==='jewel'&&j>=460&&j<490){
+   assert(abs(q.cone[0]-29)<1e-6&&abs(q.cone[2]-2)<1e-6,'center placement registration')
+   assert(q.drop/4<4&&q.a>-45*S.D,'center placement travel')
+  }
   if(prior)assert(Math.hypot(q.x-prior.x,q.z-prior.z)<.6,'discontinuous '+[mode,j])
   prior=q
  }

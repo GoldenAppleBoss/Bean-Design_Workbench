@@ -16,4 +16,3 @@
 - [5M pitch and outside diameter](https://misbelt.com/wp-content/uploads/2018/01/htd.pdf#page=2)
 
 The models use custom link contours, tooth pockets and machining allowances. No supplier qualification of the finished drives is implied. Pololu and NI parts were transformed into the assembly coordinate frame. The display tessellation of the controller has twelve small nonmanifold edges. The four supplier solids passed the OpenCascade validity and STEP round-trip checks.
-

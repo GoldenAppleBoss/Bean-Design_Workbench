@@ -170,7 +170,7 @@ function flowPlan(m,q,recordFrames=true){
 }
 function flowPanel(){
  return `<dialog id="fuel-lab" aria-label="Fuel flow simulation">
- <div class="fl-title"><div><div class="fl-kicker">BEAN 1833 &nbsp; / &nbsp; DUMPER F</div><h2>Fuel flow <span>Model estimate</span></h2></div><button id="flow-close" aria-label="Close simulation">Close &nbsp; ✕</button></div>
+ <div class="fl-title"><div><div class="fl-kicker">BEAN 1833 &nbsp; / &nbsp; DUMPER F ARCHIVE</div><h2>Fuel flow <span>Model estimate</span></h2></div><button id="flow-close" aria-label="Close simulation">Close &nbsp; ✕</button></div>
  <div class="fl-main"><div class="fl-left">
  <div class="fl-metrics" id="fl-stats"></div>
  <div class="flow-bar"><div id="fl-modes"><button data-mode="Robot" class="on">3D robot</button><button data-mode="Intake">Intake</button><button data-mode="Field">3D field</button><button data-mode="Profile">2D</button></div><div id="fl-layers"><button data-mode="Section">Section</button><button data-mode="Net" class="on">Net</button></div></div>
@@ -556,7 +556,7 @@ function saveSample(){Plan.sample().catch(e=>toast(e.message))}
 function showExample(expand=false){
  Studio.leave();
  const j=DB.designExample;
- $('#view').innerHTML=heading('28 × 27 trench dumper.','Revision F · Live hex primer, separated hopper and powered hood.',`<button class="btn" onclick="tab('home')">Concept Studio</button>`)+`<section class="panel joint"><button class="btn teal" onclick="saveSample()">Save assembly · STEP, source & checks</button>
+ $('#view').innerHTML=heading('Dumper F · archive','Original split-floor design and fuel-flow estimates.',`<button class="btn" onclick="tab('reference')">Open Dumper F3</button><button class="btn" onclick="tab('home')">Concept Studio</button>`)+`<section class="panel joint"><button class="btn teal" onclick="saveSample()">Save assembly · STEP, source & checks</button>
  ${modelView(j)}${wallEvidence()}${burstPanel(j)}
  <div class="measurements"><div><small>Pickup OD</small><b>2 in · rubber</b></div><div><small>Pickup to bumper</small><b>5.125 in gap</b></div><div><small>Peak sampled extension</small><b>11.98 in</b></div><div><small>Drum to hood</small><b>5.21 in gap</b></div></div>
  <p>All 20 motors are electric, including the eight drive motors. A slotted follower and elastic return are proposed for the separate sliding wall. The guides are modeled. The cam drive, preload and fabric tension still need bench work. At peak extension only 0.02 in remains under the nominal 12 in limit. The two floor motors drive rollers 1–4 and 5–8 separately from opposite sides. The side drives show the packaging envelope. Final reductions, tensioners, guard clearance and bearing loads need validation.</p>

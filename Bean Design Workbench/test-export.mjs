@@ -3,6 +3,9 @@ import vm from 'node:vm'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {restore} from './dist/step/decode.mjs'
+import {gunzipSync} from 'node:zlib'
+import DF from './src/dumper-f3/motion.js'
+import stepF3 from './src/dumper-f3/step.js'
 const read=p=>fs.readFileSync(p,'utf8'),json=f=>JSON.parse(read('src/'+f+'.json'))
 globalThis.fetch=async url=>new Response(fs.readFileSync(url),{headers:{'Content-Type':'application/wasm'}})
 const parts=JSON.parse(read('dist/step/catalog.json'))
@@ -18,12 +21,30 @@ const assets=json('assets')
 for(const [id,name]of projects){
  if(id==='strata')continue
  let bytes
+ if(id==='biobean'){
+  const {assembly}=await import('./dist/step/biobean.mjs')
+  const file=new URL('dist/'+cad[id].url,import.meta.url)
+  const result=await assembly(file)
+  const digest=createHash('sha256')
+  for await(const block of result.stream())digest.update(block)
+  assert.equal(digest.digest('hex'),JSON.parse(read(file)).sha256)
+  console.log(name,result.size)
+  continue
+ }
  if(id==='reference'){
  const worker=plan.split('async function sample(')[1].split('utf(scriptBytes),')[1].split("].join(")[0].trim()
  const context={Uint8Array,Uint16Array,Uint32Array,TextDecoder,TextEncoder,DataView,postMessage:b=>{bytes=b}}
  context.self=context
  vm.runInNewContext(read('dist/'+assets.fflate)+'\n'+Function('stepOnly','return '+worker)(true),context)
  context.onmessage({data:fs.readFileSync('dist/'+assets.assembly)})
+ assert.match(Buffer.from(bytes.subarray(0,64)).toString(),/ISO-10303-21;/)
+ assert.match(Buffer.from(bytes.subarray(-128)).toString(),/END-ISO-10303-21;/)
+ console.log('Dumper F archive',bytes.length)
+ const assembly=JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz')))
+ const poses=DF.pose(assembly,{fold:108})
+ const text=stepF3(DF.forStep(assembly,poses),poses)
+ assert.equal(text.match(/NEXT_ASSEMBLY_USAGE_OCCURRENCE\(/g).length,assembly.parts.length)
+ bytes=Buffer.from(text)
  }else{
  const path=cad[id]?.url||('assets/robots/'+id+'-Stowed.step.gz')
  const p=parts[path];bytes=p?await restore(fs.readFileSync('dist/step/'+p.name),p):fs.readFileSync('dist/'+path)

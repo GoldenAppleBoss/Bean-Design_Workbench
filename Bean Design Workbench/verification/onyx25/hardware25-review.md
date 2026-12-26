@@ -6,7 +6,7 @@ On the v24 reference, a triangle screen around fasteners, side rails and the pan
 
 The hardware revision changes 171 placements, including 39 new STEP definitions. All 39 pass the OpenCascade single-solid validity check. Their display meshes have two incident triangles on each undirected edge. The part count remains unchanged.
 
-The repeat check covers all 188 original positive-volume pairs. It also checks adjacent material at the changed placements. All 514 frame and hardware pairs and 168 stowed carrier and riser pairs report 0.000000 mm³ at six-decimal precision. [Pair register](hardware25-intersections.csv) lists the 188 original positive pairs by ID. 
+The repeat check covers all 188 original positive-volume pairs. It also checks adjacent material at the changed placements. All 514 frame and hardware pairs and 168 stowed carrier and riser pairs report 0.000000 mm³ at six-decimal precision. [Pair register](hardware25-intersections.csv) lists the 188 original positive pairs by ID.
 A second check used the integrated v25 stowed geometry. It tested 210 changed or additional pairs around the helical screws, bearing and tower revisions, transfer motor, pilot and drive parts. These revisited 48 pairs from the earlier checks and added 162. The last tower revision received a further 24-pair check. All returned zero common volume at seven decimal places in mm³, including both H0682 and H0683 against R0015 and T0220.
 
 The [combined ledger](hardware25-ledger.csv) identifies 844 distinct tested pairs across these checks and records which checks used the merged model. Values are nominal static CAD intersections. The tests cannot establish a physical load rating, a toolpath or full-range clearance for every component.

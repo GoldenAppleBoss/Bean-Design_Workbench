@@ -9,6 +9,7 @@ import R from '@dimforge/rapier3d-compat'
 import {climbOrigin} from './climbing.mjs'
 import {moveSystems} from './flow.mjs'
 import {hubHalf,processHubs} from './hub.mjs'
+import {f3,afterRow} from './dumper-f3.mjs'
 import {bore,drum,channels,summitRow,advanceCargo,worldPoint,robotVector,insertPose,panelPose,aligned,mailbox,panelRadius,panelHalf,reach,dockError} from './mechanisms.mjs'
 await R.init()
 
@@ -32,14 +33,14 @@ import {ride} from './terrain.mjs'
 export {bumpHeight} from './terrain.mjs'
 export function dimensions(m){
  let hh=m.game==='heist',wide=m.type==='panel',long=m.id==='kit25'
- let hx=long?.489:hh&&!wide?.422:m.game==='rebuilt'?({dumper:.429,darwin:.432,kit26:.416,note:.226,remy:.4255}[m.mechanism||m.id]||.411):.443,hy=long?.43:(m.mechanism||m.id)==='dumper'?.441:hx
+ let hx=long?.489:hh&&!wide?.422:m.game==='rebuilt'?({dumper:.428625,darwin:.432,kit26:.416,note:.226,remy:.4255}[m.mechanism||m.id]||.411):.443,hy=long?.43:(m.mechanism||m.id)==='dumper'?.441325:hx
  const compactCave=(m.mechanism||m.id)==='strata'
  if(m.game==='crystal')hx=hy=compactCave?.41275:.45085
  if(m.type==='seed')hx=hy=.4326
  if((m.mechanism||m.id)==='chopshop'){hx=.44958;hy=.40513}
  if(m.teamModel)[hx,hy]=m.teamModel.size
  const spec=ratings(m)
- return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?0.7309820:wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
+ return {hx,hy,...spec,mass:spec.empty,top:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.696495:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
 }
 export class Physics{
  constructor(match,custom){
@@ -448,7 +449,7 @@ export class Physics{
   const spread=(f.type==='fuel'?[.066,.052,.04,.033]:[.033,.021,.012,.007])[skill]+.006*hypot(b.vx,b.vy)+.004*abs(b.omega)+.055*b.impact+.026*(s.lift>0)
   const angle=b.a+s.offset+this.normal()*spread
   const pitch=s.pitch+this.normal()*spread*.53
-  const commanded=isSummit(b)&&b.rpm>0?exitSpeed(b.rpm,b.feeding?.summitRow?.length||1):b.rpm>0?b.rpm*2*PI*(b.teamFuel?.assembly.flywheel||(b.dumper||b.note?.0508:b.type==='bubble'?.0381:.066))*.84/60:s.speed
+  const commanded=b.f3&&b.rpm>0?b.rpm*f3.metresPerRpm:isSummit(b)&&b.rpm>0?exitSpeed(b.rpm,b.feeding?.summitRow?.length||1):b.rpm>0?b.rpm*2*PI*(b.teamFuel?.assembly.flywheel||(b.dumper||b.note?.0508:b.type==='bubble'?.0381:.066))*.84/60:s.speed
   const v=clamp(commanded,2.4,14)*clamp(1+this.normal()*spread*(f.type==='fuel'?1.1:.58),.76,1.24)
   const vx=s.ux+v*cos(pitch)*cos(angle),vy=s.uy+v*cos(pitch)*sin(angle),vz=s.uz+v*sin(pitch)
   Object.assign(f,{x:s.x,y:s.y,z:s.z,vx,vy,vz,age:0,trail:[],spread,origin:[s.x,s.y,s.z],velocity:[vx,vy,vz]})
@@ -665,7 +666,8 @@ export class Physics{
    }
    syncPayload(b)
    for(const shot of batch)transfer(b,shot,false)
-   b.rpm*=1-(b.teamFuel?.022*batch.length:b.dumper?.036*batch.length:isSummit(b)?.08*batch.length:.08)
+   if(b.f3)b.rpm=afterRow(b.rpm,batch.length,pieceKg.fuel)
+   else b.rpm*=1-(b.teamFuel?.022*batch.length:b.dumper?.036*batch.length:isSummit(b)?.08*batch.length:.08)
    if(f.summitRow)b.lastSummitLane=batch.length===1?batch[0].lane:null
    b.feeding=null;b.lastShot=m.ticks
    if(!b.load){b.goal=b.seek=null;b.think=0}

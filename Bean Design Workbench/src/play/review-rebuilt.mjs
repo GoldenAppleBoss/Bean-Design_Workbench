@@ -8,6 +8,7 @@ import {maxSlam,minSlam,darwinFront,rad} from './advantage.mjs'
 import {rackTilt} from './meco.mjs'
 import {dye} from './dye-rotor.mjs'
 import {desiredWall,laneY} from './flow.mjs'
+import {f3} from './dumper-f3.mjs'
 const {sin,cos,PI,max,min,hypot}=Math
 const tau=2*PI,clip=x=>min(1,max(0,x)),ramp=(t,a,d)=>clip((t-a)/d)
 function ease(t,a,d){const u=ramp(t,a,d);return u*u*(3-2*u)}
@@ -25,7 +26,7 @@ function pathAt(points,u){
 // Pickup system, feed stage, launch geometry, hub and pass deflection angles
 // from vertical. Fixed outlets reuse their actual terminal tangent.
 const profiles={
- dumper:['Slapdown','Independent 12-inch wall','Four-wide drum',0,0],
+ dumper:['Slapdown','11.6-inch hopper slide','Four-wide live hood',0,f3.pass/rad],
  darwin:['Linked slam pivot','Cam-driven front wall','Movable hood',26,38],
  kit26:['Pivot pickup','Narrow transfer','Fixed-angle shot',0,0],
  remy:['7.5° intake rack','Kicker and live floor','Encoder hood',6.84,17.64],
@@ -44,7 +45,7 @@ const profiles={
  bear26:['Sliding collector','S-shaped feeder','Rollerless hood',29,54],
  cyclone:['Full-width slide','Eight-pocket dye rotor','Centerline turret',26,38]
 }
-const coverHeight={reblitz:.538,op26:.506,cyclone:.526,bear26:.541,omega26:.516,windup26:.526,ripcurrent:.538,dumper:.55499}
+const coverHeight={reblitz:.538,op26:.506,cyclone:.526,bear26:.541,omega26:.516,windup26:.526,ripcurrent:.538,dumper:f3.rim}
 export function rebuiltManual(b,deploy){
  const u=b.deploy=clip(deploy),h=b.hopper
  if(!h)return
@@ -53,11 +54,12 @@ export function rebuiltManual(b,deploy){
   h.angle=maxSlam+(minSlam-maxSlam)*u
   h.front=b.darwin?darwinFront(h.angle):.332+.297*u
  }else{
-  h.angle=108*rad*(1-u)
+  h.angle=f3.fold*(1-u)
   h.front=desiredWall(h.angle)
  }
 }
 function reset(b,d=0){
+ if(b.m.id==='dumper')b.pods=Array.from({length:4},()=>({angle:0,roll:0}))
  Object.assign(b,{hang:null,lift:0,skid:0,deploy:d,roller:0,belt:0,rotor:0,turretYaw:0,hoodAngle:b.remy?0:b.m.id==='op26'?16.5*rad:b.m.id==='windup26'?12*rad:b.teamFuel||b.darwin?10*rad:0,rpm:0,spin:0,load:0,cargo:[],feeding:null,intaking:false})
  if(b.hopper){
   b.hopper.candidates=[]
@@ -67,6 +69,14 @@ function reset(b,d=0){
  rebuiltManual(b,d)
 }
 function spin(b,t,start,stop,speed){
+ if(b.m.id==='dumper'){
+  // Integrate the match's first-order recovery analytically for reversible scrubs.
+  const up=span(t,start,stop),down=max(0,t-stop),tauM=f3.recovery
+  b.spin=(1-Math.exp(-up/tauM))*Math.exp(-down/tauM)
+  b.rpm=b.spin*f3.rpm
+  b.rotor=f3.rpm*tau/60*(up-tauM*b.spin)
+  return
+ }
  const r=b.teamFuel?.assembly.flywheel||((b.dumper||b.note)?.0508:.066)
  const w=speed/(r*.84),up=.61,down=.54
  const rampUp=span(t,start,start+up),roll=span(t,start+up,stop),coast=span(t,stop,stop+down)
@@ -90,34 +100,60 @@ function climb(b){
    return []
   }}
 }
+function fullHopper(b){
+ const {frames,hold,first,last}=b.hopperReplay
+ return {id:'hopper',title:'Full hopper',steps:[
+  step('Hold full load',hold/60,'Inspect the 36 CAD positions and the raised net as the load settles.'),
+  step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
+  step('Unload',(last-first)/60,'Watch the primer release each row as the flywheel recovers. This replay uses the match contact model with shot spread disabled.'),
+  step('Retract',(frames.length-1-last)/60,'The wall follows the collector home as the final shots leave.')],
+  sample(t){
+   const [state,load,positions]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
+   const [angle,front,crown,belt,rearBelt,primer,rotor,rpm]=state
+   reset(b,1-angle/f3.fold)
+   Object.assign(b.hopper,{angle,front,crown})
+   Object.assign(b,{load,belt,rearBelt,primer,rotor,rpm,spin:rpm/f3.rpm})
+   return positions.map((pos,i)=>({type:'fuel',pos,held:i<load}))
+  }}
+}
 export function rebuiltReview(b){
  const id=b.m.id,ref=interviews[id],team=b.teamFuel,spec=team?.assembly
  const [pick,feed,head,hub,pass]=profiles[id]
- const summary=ref?.detail||({dumper:'BEAN study. The wall compresses the hopper while the intake stays deployed, then reopens before the arm folds.',shooter:'Practice turret with a moving collector, narrow feed and separate tower lift.',runner:'Practice cycler with a tall hopper, roller floor and fixed launcher.',tower:'Climb practice chassis with a shallow magazine, fixed shot and three-stage lift.'})[id]
+ const summary=ref?.detail||({dumper:'Dumper F3. The wall retracts with the collector. Two roller banks feed four lanes through the primer and live hood.',shooter:'Practice turret with a moving collector, narrow feed and separate tower lift.',runner:'Practice cycler with a tall hopper, roller floor and fixed launcher.',tower:'Climb practice chassis with a shallow magazine, fixed shot and three-stage lift.'})[id]
  const sources=[]
  for(const [label,url] of [['Design reference',ref?.source],['Technical reference',ref?.extra],['Team archive',team?.source?.binder],['Team CAD',team?.source?.cad],['Interview',ref?.btb]]){
   if(url&&!sources.some(s=>s.url.split('?')[0]===url.split('?')[0]&&s.url.includes('drive.google')||s.url===url))sources.push({label,url})
  }
- const travel=spec?.travel||(b.remy?.357:b.darwin?.662:id==='dumper'?.556:.4065)
- const roller=2.55/(spec?.radius||.044),floor=(team?.rate||(id==='dumper'?2.4:1.22))/.036
  const wide=b.dumper&&!b.turret,ring=id==='cyclone',vane=id==='ripcurrent',corner=id==='op26',bean=id==='dumper'
+ const travel=spec?.travel||(b.remy?.357:b.darwin?.662:bean?f3.fold/f3.open:.4065)
+ const roller=bean?f3.pickup:2.55/(spec?.radius||.044),floor=bean?f3.bank1:(team?.rate||1.22)/.036
+ const close=bean?f3.fold/f3.close:.95
+ function feedF3(primerTime){
+  b.rearBelt=b.belt*f3.bank2/f3.bank1
+  b.primer=f3.primer*primerTime
+ }
  const rim=coverHeight[id]??.55
  const test={id:'check',title:'System check',steps:[
   step(pick,travel,'Open at the modeled deployment rate with rollers off.'),
   step('Intake rollers',.86,'Check which shafts pull fuel over the bumper. Reverse briefly to clear the mouth.'),
-  step(feed,.91,ring?'Rotate the wedge hook separately from its feed wheels.':bean?'Run the hopper wall in before folding the arm.':id==='citrus26'?'Raise the rigid upper shell through its full 182 mm stroke.':'Follow the feeder shafts with the launcher stopped.'),
-  step(head,1.32,b.turret?'Sweep the bearing in both directions with the chassis fixed.':hub?'Sweep the hood while the drive wheels accelerate.':'Check the fixed launch tangent as speed builds.'),
-  step('Coast and retract',1.34,'Stop the flywheel and return the collection mechanism to travel position.')],
+  step(feed,.91,ring?'Rotate the wedge hook separately from its feed wheels.':bean?'Run the two floor banks and primer. Check the linked wall as the collector folds.':id==='citrus26'?'Raise the rigid upper shell through its full 182 mm stroke.':'Follow the feeder shafts with the launcher stopped.'),
+  step(head,1.32,b.turret?'Sweep the bearing in both directions with the chassis fixed.':bean?'Watch the sector gear trim the hood by 10° as the drum accelerates.':hub?'Sweep the hood while the drive wheels accelerate.':'Check the fixed launch tangent as speed builds.'),
+  step('Coast and retract',1.34,'Stop the flywheel and return the collection mechanism to travel position.'),
+  ...(bean?[step('Swerve modules',2.4,'Bench test. Turn the forks 90° in both directions while each wheel completes one revolution.')]:[])],
   sample(t){
    const k=t-travel,osc=sin(PI*ramp(k,1.77,1.32)),stroke=ease(k,.86,.46)-ease(k,1.32,.45)
-   reset(b,ease(t,0,travel)-ease(k,3.15,1.18))
+   reset(b,bean?ramp(t,0,travel)-ramp(k,3.15,close):ease(t,0,travel)-ease(k,3.15,1.18))
    b.roller=roller*(span(k,.03,.53)-span(k,.59,.83))
    b.belt=floor*span(k,.86,1.77)
    if(ring){
     b.hopper.dye.angle=-tau*dye.hookRps*span(k,.86,1.31)
     b.hopper.dye.wheels=tau*dye.wheelRps*span(k,1.31,1.77)
    }
-   if(bean)b.hopper.front-=stroke*.3048
+   if(bean){
+    feedF3(span(k,.86,1.77))
+    const roll=tau*ease(k,4.43,2.4)
+    for(const pod of b.pods){pod.roll=roll;pod.angle=PI/2*sin(roll)}
+   }
    if(id==='citrus26')b.hopper.crown=rim+.182*stroke
    if(b.turret)b.turretYaw=sin(tau*ramp(k,1.77,1.32))*1.25
    b.hoodAngle+=(pass*rad-b.hoodAngle)*osc
@@ -125,28 +161,30 @@ export function rebuiltReview(b){
    return []
   }}
  function cycle(ferry){
-  const speed=ferry?10.4:7.3,angle=rad*(ferry?pass:hub),yaw=b.turret?(ferry?-1.24:.65):0
+  const speed=bean?f3.rpm*f3.metresPerRpm:ferry?10.4:7.3,angle=rad*(ferry?pass:hub),yaw=b.turret?(ferry?-1.24:.65):0
   const stageAt=travel+1.45,prime=stageAt+.66,send=prime+.78,resetAt=send+1.68
+  const bore=bean?drum(0,{...b,hoodAngle:angle}):null
+  const feedTime=bean?.040+(bore.length-bore.s[22])/speed:.33
   const steps=[
    step(pick,travel,'Check ground clearance as the collector opens.'),
    step('Collect fuel',1.45,'The floor roller lifts each ball into the modeled transfer path.'),
    step('Hold fuel',.66,feed+' holds the sample load with the launch wheel idle.'),
-   step(b.turret?'Aim and spin up':'Spin up',.78,b.turret?'Track a '+Math.round(yaw/rad)+'° bearing before feeding.':hub?'Set the hood for the '+(ferry?'pass':'hub shot')+'.':'Vary wheel speed at the fixed firing angle.'),
-   step(feed,.33,ring?'The hook reaches each sector before feed wheels push fuel up the center.':corner?'The silicone floor narrows the queue into the quarter-pipe belts.':bean?'Keep the pickup open while the slide meters the row.':wide?'Watch the row enter the wheel contact arc.':'The next ball waits until the previous throat clears.'),
-   step(ferry?'Ferry release':'Hub release',1.35,'Follow the tangent out of the hood. Free flight uses an estimated '+speed+' m/s and gravity.'),
-   step('Stow',1.45,bean?'Reopen the wall to clear the returning slapdown.':'Allow the wheels to coast before returning to the starting pose.')]
+   step(b.turret?'Aim and spin up':'Spin up',.78,b.turret?'Track a '+Math.round(yaw/rad)+'° bearing before feeding.':bean||hub?'Set the hood for the '+(ferry?'pass':'hub shot')+'.':'Vary wheel speed at the fixed firing angle.'),
+   step(feed,feedTime,ring?'The hook reaches each sector before feed wheels push fuel up the center.':corner?'The silicone floor narrows the queue into the quarter-pipe belts.':bean?'The returning arm draws the hopper wall inward as the primer feeds the row.':wide?'Watch the row enter the wheel contact arc.':'The next ball waits until the previous throat clears.'),
+   step(ferry?'Ferry release':'Hub release',1.68-feedTime,'Follow the tangent out of the hood. Free flight uses an estimated '+speed.toFixed(1)+' m/s and gravity.'),
+   step('Stow',1.45,bean?'Check the folded collector and retracted wall as the drum coasts down.':'Allow the wheels to coast before returning to the starting pose.')]
   return {id:ferry?'ferry':'fuel',title:ferry?'Ferry':'Fuel cycle',steps,sample(t,options={}){
    const count=max(1,min(b.note?1:id==='omega26'?3:4,Math.round(Number(options.count)||3)))
    const packing=ease(t,prime,.72)-ease(t,resetAt,.46)
-   const stow=ease(t,resetAt+.48,.95),aim=ease(t,prime,.57)-ease(t,resetAt,.7)
-   reset(b,ease(t,0,travel)-stow)
+   const stow=bean?ramp(t,prime,close):ease(t,resetAt+.48,close),aim=ease(t,prime,.57)-ease(t,resetAt,.7)
+   reset(b,(bean?ramp:ease)(t,0,travel)-stow)
    b.hoodAngle+=(angle-b.hoodAngle)*aim
    b.turretYaw=yaw*aim
    b.intaking=t>travel&&t<stageAt
    b.roller=roller*span(t,travel*.72,stageAt)
    const run=span(t,send-.11,send+1.19)
    b.belt=floor*(span(t,travel,stageAt)+run)
-   if(bean)b.hopper.front-=packing*.3048
+   if(bean)feedF3(run)
    else if(b.hopper&&!b.turret)rebuiltManual(b,b.deploy*(1-.55*packing))
    if(vane)b.belt=floor*span(t,travel,stageAt)+PI/4*span(t,send,send+.23*count)/(.23*.139)
    if(ring){
@@ -183,10 +221,15 @@ export function rebuiltReview(b){
     const start=travel+(wide?0:i*(ring?.206:.16)),inDur=wide?.79:.82
     const gap=wide?0:ring?.2:vane?.23:.235
     const depart=send+i*gap
-    const push=wide?.22:ring?.13:vane?.108:.31
+    const push=bean?feedTime:wide?.22:ring?.13:vane?.108:.31
     const fly=t-depart-push
     let pos,held=false
     if(t<start)pos=[mouth[0]+.13*(1-ease(t,start-.3,.3)),mouth[1],mouth[2]]
+    else if(bean&&t<start+f3.transfer){
+     // Match advancePick traverses the first seven CAD spans in equal time.
+     const progress=(t-start)*7/f3.transfer,index=min(6,Math.floor(progress))
+     pos=mix(lead[index],lead[index+1],progress-index)
+    }else if(bean&&t<start+inDur)pos=pathAt(lead.slice(7),ramp(t,start+f3.transfer,inDur-f3.transfer))
     else if(t<start+inDur)pos=pathAt(lead,ease(t,start,inDur))
     else if(t<depart){
      pos=lead.at(-1)
@@ -197,7 +240,7 @@ export function rebuiltReview(b){
      }
     }else if(fly<0){
      const u=clip((t-depart)/push)
-     pos=pathAt(after,.34*u+.66*u*u)
+     pos=pathAt(after,bean?.19*u+.81*u*u:.34*u+.66*u*u)
     }else{
      const v=speed*cos(path.pitch),[x,y,z]=path.exit
      pos=[x+v*fly*cos(path.offset),y+v*fly*sin(path.offset),z+speed*sin(path.pitch)*fly-4.905*fly*fly]
@@ -211,6 +254,7 @@ export function rebuiltReview(b){
   }}
  }
  const runs=[cycle(false),cycle(true),test]
+ if(bean&&b.hopperReplay)runs.push(fullHopper(b))
  if(b.m.climb)runs.push(climb(b))
  return {summary,sources,runs}
 }

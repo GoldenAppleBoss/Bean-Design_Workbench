@@ -429,7 +429,7 @@ export class BeforeCore{
   b.y=b.entryY
   b.a=b.entryA+turn(b.dock.a-b.entryA)*mix
   b.gradeZ=z*.001+max(0,barn(b.s).toeCenter[2]*.001)*mix
-  b.grade=a*rad;b.leg=leg
+  b.grade=a*rad;b.leg=leg;b.trackTravel=(433-x)*.001
   b.body.setTranslation({x:b.x,y:b.y,z:.134+b.gradeZ},true)
   b.body.setRotation({x:0,y:0,z:sin(b.a/2),w:cos(b.a/2)},true)
   b.action=({Lower:'Lower belts',Approach:'Approach',Transfer:'Bridge the toe',Ascend:'Drive up Barn',Brake:'Brake and hold'})[step]||step
@@ -628,6 +628,8 @@ export class BeforeCore{
    b.mouth===1&&b.mouthTo&&b.load<2?feedRPM:b.mouth?0:b.goal?.door?910:b.goal?2300:0
   if(b.m.upload||b.m.id==='biobean'){
    const dr=b.rpm*dt*Math.PI/30
+   b.indexAngle=(b.indexAngle||0)+(b.indexing||b.acquiring?dt*1.50/.035*(b.acquiring?.reverse||b.goal?.door?-1:1):0)
+   b.meterAngle=(b.meterAngle||0)+(b.indexing||b.acquiring&&!b.load?dt*1.50/.035:0)
    if(b.mouth)b.rollerAngle=(b.rollerAngle||0)+dr
    else b.flyAngle=(b.flyAngle||0)+dr
   }

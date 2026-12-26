@@ -18,6 +18,14 @@ const uuid=()=>crypto.randomUUID()
 const title=(f)=>games[f.game]||f.custom||'Unassigned'
 const gameName=f=>title(f)+(f.year?' · '+f.year:'')
 const origin='assets/robots/'
+const f3Viewer='play/Dumper-F3.html'
+const archivedF={id:'archive-f',label:'Dumper F · archive',description:'Original editable Dumper F layout in Concept Studio.',legacyF:true}
+function projectLinks(v){
+ if(v.legacyF)return btn('tab/reference-f','Archived project')
+ if(!v.project)return ''
+ const cad=v.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'">View CAD</a><a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'?export=step">Export STEP</a>':btn('tab/cad-'+v.project,'View CAD')
+ return cad+btn('tab/'+v.project,'Project')
+}
 let catalog
 const browse={mine:{term:'',filter:'',scroll:0},models:{term:'',filter:'',scroll:0}}
 export function families(Hub,Studio,lib,state){
@@ -27,10 +35,10 @@ export function families(Hub,Studio,lib,state){
   const id=ids[k]||k,game=lib[id].game
   const key=n.startsWith('Lowline')?'lowline':id
   const f=data[key]||add(key,key==='lowline'?'Lowline':key==='dumper'?'Dumper':key==='biobean'?'BioBean':n,game,d)
-  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=25':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
+  f.builtin.push({id,label:n,description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=25':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
- data.biobean.builtin.push(...archives)
+ data.biobean.builtin.push({id:'biobean2',label:'BioBean v2',description:'Archived two-Seed assembly with pickup, scoring and Barn motion studies.',count:2862,src:origin+'covers/biobean-v2.png'},{id:'bio-G',label:'BioBean v1 · Rev G',description:'Previous guided pickup and climb study',count:1183,src:origin+'bio-G.png',bioG:true},...archives)
  const studio=add('studio','Studio concepts','rebuilt','Working layouts, sketches and imported concepts from Concept Studio.')
  for(const m of Object.values(lib)){
   if(m.group==='BEAN studies'||m.upload)continue
@@ -41,12 +49,13 @@ export function families(Hub,Studio,lib,state){
  for(const [id,f] of Object.entries(state.families))if(!data[id])data[id]={...f,builtin:[]}
  const concepts=Studio.board().list
  concepts.forEach((c,i)=>{
-  if(c.name==='Dumper F'&&c.detail&&c.revision==='F'&&!state.studio[c.id]){
-   data.dumper.builtin[0].studio=i;return
+  if(c.name==='Dumper F'&&c.detail&&c.revision==='F'&&!state.studio[c.id]&&!data.dumper.builtin.some(v=>v.legacyF)){
+   data.dumper.builtin.push({...archivedF,studio:i,concept:c});return
   }
   const target=(Object.hasOwn(data,state.studio[c.id])&&data[state.studio[c.id]])||(c.detail?data.dumper:studio)
   target.builtin.push({id:'concept-'+i,label:c.name,studio:i,concept:c,description:c.reason||c.note||'Concept Studio · '+c.motors+' motors'})
  })
+ if(!data.dumper.builtin.some(v=>v.legacyF))data.dumper.builtin.push({...archivedF,concept:Studio.preset(0)})
  if(!concepts.some(c=>c.detail&&c.revision==='E'))data.dumper.builtin.push({id:'archive-e',label:'Dumper E',description:'Archived assembly · open an editable copy in Studio.',archive:true,concept:{...Studio.preset(0),name:'Dumper E',revision:'E'}})
  for(const f of Object.values(data)){
   f.all=[...f.versions,...f.builtin]
@@ -169,30 +178,35 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
  function detail(f,selected){
   detailId=f.id
   const active=selected||f.current,ref=interviews[active.id],r=readings[active.id]
+  const preview=v=>v.id==='dumper'?'<a class="rg-art" target="_blank" rel="noopener" href="'+f3Viewer+'" aria-label="View Dumper F3 CAD">'+art(v)+'</a>':'<div class="rg-art">'+art(v)+'</div>'
   const evidence=ref?`<div class="rg-research"><small>${active.id==='chopshop'?'CADathon reconstruction':'Design references'} · Motion needs video verification</small>
   <p>${e(ref.metrics||'Drive and mechanism settings are simulator estimates.')}</p>
   <p><b>Simulator test</b> · ${r.acc} m/s² over the first 0.25 s · ${r.ms} ms to 2 m/s${r.bps?' · '+r.bps+' BPS over '+r.n+' fuel':''}</p>
   <div class="rg-actions">${[[ref.btb,'Behind the Bumpers'],[ref.source,'Design source'],[ref.extra,active.id==='chopshop'?'Onshape':'Additional source'],[ref.reveal,'Reveal']].filter(([url])=>url).map(([url,label])=>`<a class="hub-action" target="_blank" rel="noopener" href="${e(url)}">${label} ↗</a>`).join('')}</div></div>`:''
   host.innerHTML=destinations()+head(f.name,link('edit/'+f.id,'Edit details')+link('add/'+f.id,glyph('plus')+'Add version','primary'))+
-  `<section class="rg-summary"><div class="rg-art">${art(active)}</div><div><small>${e(gameName(f))}</small><h2>${e(active.label)}</h2><p>${e(ref?.detail||(active!==f.current&&active.description)||f.description||active.description)}</p>
+  `<section class="rg-summary">${preview(active)}<div><small>${e(gameName(f))}</small><h2>${e(active.label)}</h2><p>${e(ref?.detail||(active!==f.current&&active.description)||f.description||active.description)}</p>
    ${lib[active.id]&&!lib[active.id].hidden?btn('play/'+active.id,glyph('play')+'Try in Playground','primary'):''}
    ${lib[active.id]&&active.id!=='strata'&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
    ${lib[active.id]?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'">Inspect CAD</a>':''}
    ${active.id==='strata'?btn('exportOnyx','Solid STEP'):''}
-   ${active.project?btn('tab/cad-'+active.project,'View CAD')+btn('tab/'+active.project,'Project'):''}
+   ${projectLinks(active)}
+   ${active.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=dumper&amp;run=hopper">Full hopper</a>':''}
    ${active.clips?.length?btn('tab/'+active.clips[0][0],glyph('play')+'Animations'):''}
    ${games[f.game]?link('rosters/'+f.game,'Edit roster'):''}</div></section>
    ${referenceStrip(active.id,"",e)}${evidence}<h2 class="rg-heading">Version history <small>${f.all.length}</small></h2><div class="rg-history">${f.all.map((v,i)=>{
     const m=lib[v.id],uploaded=!!v.created
-    return `<div class="rg-version"><div class="rg-art">${art(v)}</div><div class="rg-record">
+    return `<div class="rg-version">${preview(v)}<div class="rg-record">
      <div class="rg-line"><h3>${e(v.label)}</h3>${v===f.current?'<em>Current</em>':btn('active/'+i,'Make current','rg-quiet')}</div>
      <small>${[uploaded?new Date(v.created).toLocaleDateString():null,v.count?v.count.toLocaleString()+' bodies':null,uploaded?v.joints+' joints':null,m?m.hidden?'Hidden in Playground':'In Playground':null].filter(Boolean).join('  ·  ')}</small>
      <p>${e(v.description)}</p>
-     <div class="rg-actions">${v.project?btn('tab/cad-'+v.project,'View CAD')+btn('tab/'+v.project,'Project'):''}
+     <div class="rg-actions">${projectLinks(v)}
      ${(v.clips||[]).map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join('')}
      ${v.legacyD?['cad','intake','handoff','low','high','slot','gem','jewel',...(v.legacyD.startsWith('onyx-')?['grip','linkage']:[]),'climb',...(v.legacyD==='onyx-v2'?['traverse','summit']:[])].map(k=>`<a class="hub-action" href="assets/robots/cad-${v.legacyD}.html#${k}">${k.toUpperCase()}</a>`).join('')+'<a class="hub-action" href="assets/robots/'+v.legacyD+'.md">Design record</a>':''}
+    ${v.id==='biobean'?'<a class="hub-action" href="play/biobean3.csv" download>Download BOM</a>':''}
+    ${v.id==='biobean2'?[['','View CAD'],['pair','Intake'],['seed','Silo'],['door','Door'],['climb','Climb']].map(([run,name])=>`<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=biobean&amp;rev=2${run?'&amp;run='+run+'&amp;auto=1':''}">${name}</a>`).join(''):''}
+    ${v.bioG?['cad','intake','score','door','climb'].map(k=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${k}">${k==='cad'?'View CAD':k}</a>`).join(''):''}
     ${v.history?link('archive/'+v.history+'/cad','View CAD')+['intake','score','door','climb'].map((k,j)=>link('archive/'+v.history+'/'+k,glyph('play')+['Intake','Scoring','Door','Climb'][j])).join(''):''}
-     ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):''}
+     ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):v.legacyF?btn('archive-f','Open in Studio'):''}
      ${v.concept?btn('scrub/'+i,'Preview motion')+(v.studio!=null?btn('organize/'+i,'Move to robot'):''):''}
      ${uploaded?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(v.id)+'">Inspect CAD</a>'+link('motion/'+f.id+'/'+v.id,glyph('play')+'CAD & motion')+btn('download/'+i,'Original files')+link('copy/'+f.id+'/'+v.id,'Duplicate')+btn('discard/'+i,'Delete','rg-quiet'):''}
      ${m&&!m.hidden?btn('play/'+v.id,'Playground'):m?link('rosters/'+m.game,'Roster'):''}
@@ -240,8 +254,8 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
    out.textContent='Reading assembly…'
    try{
     if(files==='demo'){
-     const r=await fetch('play/BioBean-v1.step');if(!r.ok)throw Error('Sample unavailable.')
-     files=[new File([await r.blob()],'BioBean-v1.step')]
+     const r=await fetch('play/BioBean-v1.step.gz');if(!r.ok)throw Error('Sample unavailable.')
+     files=[new File([gunzipSync(new Uint8Array(await r.arrayBuffer()))],'BioBean-v1.step')]
      if(el.game){el.game.value='beforecore';el.game.onchange()}
     }
     const next=version?await read(version.id):await importModel(files,s=>out.textContent=s)
@@ -313,6 +327,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
    if(cmd==='tab')tab(id)
    if(cmd==='exportOnyx')await window.BeanStep.solid(ev.target.closest('[data-act]'))
    if(cmd==='studio')Hub.choose(+id)
+   if(cmd==='archive-f'){tab('home');Studio.act('latest')}
    if(cmd==='archive'){
     tab('home')
     const c=Studio.preset(0);c.name='Dumper E';c.revision='E'

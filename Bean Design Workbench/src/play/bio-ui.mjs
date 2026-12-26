@@ -1,5 +1,5 @@
 import {opening} from './bio-pick.mjs'
-export const bioFiles=`<div class="biofiles"><a href="BioBean-v1.step" download>BioBean v1 STEP ↓</a><a href="BeforeCore.step" download>Field STEP ↓</a><a href="../assets/robots/cad-biobean.html" target="_blank" rel="noopener">Inspect 1,183 bodies ↗</a></div>`
+export const bioFiles=`<div class="biofiles"><a href="BioBean-v3.step.json" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">BioBean v3 STEP ↓</a><a href="biobean3.csv" download>Parts BOM ↓</a><a href="BeforeCore.step.gz" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">Field STEP ↓</a><a href="inspect.html?inspect=biobean" target="_blank" rel="noopener">Inspect BioBean ↗</a></div>`
 export const bioRules=`<p><b>beforeCore · 7691</b> &nbsp; 15 seconds of auto, a 3-second transition, then 135 seconds of teleop. Score assessment runs for 3 seconds after the buzzer.</p>
  ${bioFiles}
  <h3>Play for the release</h3><p>All six BioBeans begin on the colored L lines with one preload apiece. The remaining 54 Seeds are split equally behind the two alliance ends. Human players feed untouched stock automatically. Each robot can carry two.</p>
@@ -31,4 +31,19 @@ export function bioScore(m){
  })
  return `<h3>Seed ledger</h3><table><tr><th>Team</th><th>Leaves</th><th>In / back</th><th>Bank</th><th>Dumps</th><th>South · North</th><th>Thresholds met</th></tr>${totals.join('')}</table>
  <p class="note">${m.inventory()} / 60 Seeds accounted for. Stock remaining, red ${m.supply[0]} and blue ${m.supply[1]}. Each pocket shows accepted Seeds and its current trigger. Thresholds use the interpretations in Rules &amp; models.</p>`
+}
+
+if(typeof window!=="undefined")window.downloadFieldSTEP=async function downloadFieldSTEP(link){
+ const label=link.textContent
+ try{
+ link.textContent='Preparing…'
+ if(link.href.endsWith('BioBean-v3.step.json'))return await (await import(new URL('../step/biobean.mjs',document.baseURI).href)).download(link)
+ const r=await fetch(link.href)
+ if(!r.ok)throw Error('Missing field')
+ const b=await r.blob(),data=new Uint8Array(await b.slice(0,2).arrayBuffer())
+ const file=data[0]===31?await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).blob():b
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download=new URL(link.href).pathname.split('/').pop().replace(/\.gz$/,'')
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch(e){alert(e.message)}finally{link.textContent=label}
 }

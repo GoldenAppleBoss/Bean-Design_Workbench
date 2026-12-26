@@ -7,8 +7,8 @@ const Workbench=(()=>{
  const library=[['robots','Dossiers'],['tree','Knowledge tree'],['architectures','Design lessons'],['bench','Benchmarks'],['binders','Binders']];
  const research=[['matrix','Decision matrix'],['agent','Evidence search'],['games','Game context'],['context','Documents'],['replay','Videos'],['einstein','Matches'],['sources','Sources'],['audit','Coverage']];
  const design=[['process','Design process'],['examples','Worked studies'],['heist','Hero Heist'],['architecture','Architecture'],['explore','Variations'],['review','Review'],['cad','Onshape']];
- const pages=Object.fromEntries([['beforecore','beforeCore'],...layout.flatMap(x=>x[1]),...library.slice(1),...design,...research,...Hub.projects.flatMap(([k,n])=>[[k,n],['cad-'+k,n+' · CAD']]),...Hub.clips.map(([k,n,t])=>[k,n+' · '+t]),['concepts','My concepts'],['create','Game brief'],['runs','Saved runs'],['run','Design run']]);
- const parent=t=>t==='beforecore'?'playground':Hub.projects.some(([k])=>k===t||'cad-'+k===t)||t==='concepts'?'projects':Hub.clips.some(([k])=>t===k)?'animations':library.some(([k])=>k===t)?'robots':design.some(([k])=>k===t)?'process':research.some(([k])=>k===t)||['run','create','runs'].includes(t)?'runs':t;
+ const pages=Object.fromEntries([['beforecore','beforeCore'],...layout.flatMap(x=>x[1]),...library.slice(1),...design,...research,...Hub.projects.flatMap(([k,n])=>[[k,n],['cad-'+k,n+' · CAD']]),...Hub.clips.map(([k,n,t])=>[k,n+' · '+t]),['concepts','My concepts'],['reference-f','Archived Dumper F'],['create','Game brief'],['runs','Saved runs'],['run','Design run']]);
+ const parent=t=>t==='reference-f'?'projects':t==='beforecore'?'playground':Hub.projects.some(([k])=>k===t||'cad-'+k===t)||t==='concepts'?'projects':Hub.clips.some(([k])=>t===k)?'animations':library.some(([k])=>k===t)?'robots':design.some(([k])=>k===t)?'process':research.some(([k])=>k===t)||['run','create','runs'].includes(t)?'runs':t;
  const symbols={
   simulation:'<path d="M2 2v16h16M6 14V9m5 5V5m5 9V2"/>',
   playground:'<path d="M6 5h8c3 0 4 5 4.8 9 .5 2-1.6 3-3.1 1.5L13 13H7l-2.7 2.5c-1.5 1.5-3.6.5-3.1-1.5C2 10 3 5 6 5ZM5 9h4M7 7v4m5-1h.1m2-2h.1"/>',
@@ -142,7 +142,7 @@ const Workbench=(()=>{
   WB.mode=group==='runs'?'agent':'human';
   const board=Studio.board(),c=board.list[board.i];
   try{
-   const screens={simulation:()=>{mount.innerHTML='<iframe class="bean-playground" title="Season simulation" src="play/simulation.html" allow="gamepad; fullscreen" allowfullscreen></iframe>'},beforecore:()=>{mount.innerHTML='<iframe class="bean-playground" title="Playground" src="play/index.html?game=beforecore" allow="gamepad; fullscreen" allowfullscreen></iframe>'},playground:playScreen,home:Studio.start,process:Studies.render,examples:Studies.examples,explore:Desk.explore,heist:Heist.render,lowline:LowlineStudy.render,climb:ClimbStudy.render,capture:CaptureStudy.render,architecture:Architecture.render,relay:RelayStudy.render,create:createBrief,runs:runLibrary,run:renderRun,reference:()=>showExample(),review:()=>{
+   const screens={simulation:()=>{mount.innerHTML='<iframe class="bean-playground" title="Season simulation" src="play/simulation.html" allow="gamepad; fullscreen" allowfullscreen></iframe>'},beforecore:()=>{mount.innerHTML='<iframe class="bean-playground" title="Playground" src="play/index.html?game=beforecore" allow="gamepad; fullscreen" allowfullscreen></iframe>'},playground:playScreen,home:Studio.start,process:Studies.render,examples:Studies.examples,explore:Desk.explore,heist:Heist.render,lowline:LowlineStudy.render,climb:ClimbStudy.render,capture:CaptureStudy.render,architecture:Architecture.render,relay:RelayStudy.render,create:createBrief,runs:runLibrary,run:renderRun,'reference-f':()=>showExample(),review:()=>{
     reviewScreen();
     const h=$('.workspace-heading');h.querySelector('h1').textContent='Design review';h.querySelector('p').textContent='Log decisions for a concept or review a full recommendation.';
     h.insertAdjacentHTML('afterend',Desk.meeting()+Evidence.cadPanel(c));
@@ -152,7 +152,7 @@ const Workbench=(()=>{
    },tree:LibraryUI.tree,matrix:LibraryUI.matrix,robots,architectures,bench,games,binders,context,replay,einstein,sources,audit:auditWithExpansion,agent,...Hub.screens,projects:openGarage};
    screens[t]();
    const clip=Hub.clips.find(([k])=>k===t)
-   const project=Hub.projects.find(([k])=>k===t||'cad-'+k===t||clip?.[4]===k)
+   const project=Hub.projects.find(([k])=>k===t||'cad-'+k===t||clip?.[4]===k||t==='reference-f'&&k==='reference')
    const choices=group==='robots'?library:group==='process'?design:group==='runs'&&t!=='runs'?
     [['runs','Saved runs'],...research,...(t==='create'?[['create','Game brief']]:[])]:null
    if(choices||project){
@@ -227,7 +227,7 @@ const Workbench=(()=>{
   const d=$('#wb-guide');
   d.innerHTML=`<div class="wb-line"><h2 id="wb-guide-title">Workbench guide</h2><button aria-label="Close guide" onclick="this.closest('dialog').close()">${glyph('close')}</button></div>
    <h3>Find your work</h3><p>Robots &amp; projects contains assembled robots and your Studio concepts. Animations opens the motion players. Agent groups game briefs, saved runs and evidence search.</p><h3>Inspect a concept</h3><p>Choose a concept on Design process. Drag to orbit or scrub deployment. Run a study to compare the modeled cases and save a dated result. Each study records assumptions, sources, sampled bounds and a proposed next test.</p>
-   <h3>Inspect a completed study</h3><p>Worked studies includes the Dumper F and pivot arm results. Open What if to see where a ranking changes. Choose Open as branch to make an editable copy.</p>
+   <h3>Inspect a completed study</h3><p>Open Dumper F3 in Robots &amp; projects for the current model and motion tests. Worked studies retains the archived Dumper F and pivot arm results. Open What if to see where a ranking changes. Choose Open as branch to make an editable copy.</p>
    <h3>Start from a manual</h3><p>Open Game brief, add the manual and download the independent task. Attach it in ChatGPT, then import the reply. The first pass stays separate from team concepts and archive research. Review the proposed priorities before the next pass.</p>
    <h3>Finish a design</h3><p>Branch a concept in Studio, pin evidence in Variations and log measured results in Review. Onshape prepares a modeling package and checks a returned assembly record. An authorized modeler builds the assembly in Onshape.</p>
    <h3>Shortcuts</h3><p><kbd>Ctrl K</kbd> Search &nbsp; <kbd>Esc</kbd> Close &nbsp; <kbd>D</kbd> Duplicate in Studio &nbsp; <kbd>F</kbd> Fit &nbsp; <kbd>C</kbd> Compare</p>

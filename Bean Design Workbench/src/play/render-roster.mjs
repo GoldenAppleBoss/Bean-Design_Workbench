@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process'
 import * as T from 'three'
 import {Match,lineup,library} from './engine.mjs'
 import {robot} from './models.mjs'
+import {f3} from './dumper-f3.mjs'
 import {interviews} from './interviews.mjs'
 const root=new URL('../../dist/play/',import.meta.url),out=process.env.DEST?new URL('file://'+process.env.DEST+'/'):new URL(process.env.PARK?'parked/':'looks/',root)
 mkdirSync(out,{recursive:true})
@@ -66,12 +67,12 @@ for(const id of Object.keys(process.env.ALL?library:interviews)){
  const parkAngle=b.hopper?.angle
  b.deploy=1;b.elevator=.525
  if(b.hopper){b.hopper.front=.609;b.hopper.angle=.32}
- if(id==='dumper'){b.hopper.front=.643636;b.hopper.angle=0}
+ if(id==='dumper'){b.hopper.front=f3.deploy;b.hopper.angle=0}
  if(id==='citrus26'&&!process.env.PARK)b.hopper.crown=.732
  if(b.turret)b.turretYaw=1.02
  if(b.ma&&!process.env.PARK)b.ma.ground=5*Math.PI/180
  if(process.env.PARK){b.deploy=0;b.elevator=.38;b.turretYaw=0
-  if(b.hopper){b.hopper.front=.332;b.hopper.angle=parkAngle}}
+  if(b.hopper){b.hopper.front=id==='dumper'?f3.stow:.332;b.hopper.angle=parkAngle}}
  if(process.env.BARGE){
   b.load=1;b.type=b.mode='algae';b.goal={net:true};b.deploy=0;b.elevator=1.7;b.bargeLift=1;b.wristAngle=-.91
   if(b.ma){b.ma.travel=1.584;b.ma.wrist=0}
@@ -80,7 +81,7 @@ for(const id of Object.keys(process.env.ALL?library:interviews)){
   const {loadCargo}=await import('./mechanisms.mjs'),{cadPaths}=await import('./paths.mjs')
   const group=new T.Group(),sphere=new T.SphereGeometry(.075,20,14)
   sphere.setAttribute('color',new T.Float32BufferAttribute(Array.from({length:sphere.attributes.position.count},()=>[.99,.79,.027]).flat(),3))
-  b.intaking=true;b.hopper.angle=0;b.hopper.front=.643636;b.load=0;b.cargo=[]
+  b.intaking=true;b.hopper.angle=0;b.hopper.front=id==='dumper'?f3.deploy:.643636;b.load=0;b.cargo=[]
   for(let i=0;i<Number(process.env.FULL)&&i<b.m.cap;i++){
    loadCargo(b,true);b.load++
    const [x,y,z]=id==='dumper'?cadPaths.fuel[i]:[-.111+.152*(Math.floor(i/4)%5),(i%4-1.5)*.151,.276+.151*Math.floor(i/20)]

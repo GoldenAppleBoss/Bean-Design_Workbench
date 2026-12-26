@@ -81,10 +81,21 @@ function chopTrack(b){
  const a=b.turretYaw,h=b.hoodAngle,p=(d,z)=>[-.116-d*cos(a),-d*sin(a),z]
  return track([[.681,0,.105],[.574,0,.141],[.483,0,.229],[.362,0,.318],[.224,0,.306],[.011,0,.275],[-.116,0,.37],[-.116,0,.579],p(0,.768),p(.18*sin(h),.768+.18*cos(h))],7)
 }
-export const channels=b=>b.chop?[chopTrack(b)]:b.teamFuel?[teamBore(b,0)]:b.turret?[practiceTurret(b)]:b.m.game==='reef'&&!b.manta&&b.type==='algae'?[teamThrow(b)]:b.remy?[track(remyPath(b.hoodAngle,0),12)]:b.darwin?[darwinBore(b,0)]:b.manta&&b.type==='algae'?[track(mantaThrow(b),0)]:tracks[b.m.mechanism||b.m.id]||(b.type==='bubble'?genericHH:b.type==='fuel'?genericFuel:algae)
+export const channels=b=>b.f3&&b.hoodAngle?[f3Bore(b,0)]:b.chop?[chopTrack(b)]:b.teamFuel?[teamBore(b,0)]:b.turret?[practiceTurret(b)]:b.m.game==='reef'&&!b.manta&&b.type==='algae'?[teamThrow(b)]:b.remy?[track(remyPath(b.hoodAngle,0),12)]:b.darwin?[darwinBore(b,0)]:b.manta&&b.type==='algae'?[track(mantaThrow(b),0)]:tracks[b.m.mechanism||b.m.id]||(b.type==='bubble'?genericHH:b.type==='fuel'?genericFuel:algae)
+function f3Bore(b,y){
+ // The first contact stays fixed. Extend the rolling arc around the
+ // drum, then follow its tangent through the shell to the field.
+ const path=cadPaths.dumper[0].slice(0,18).map(([x,,z])=>[x,y,z])
+ const r=4.605*.0254,a=PI/6+b.hoodAngle
+ for(let j=1;j<=5;j++)path.push([-.209296+r*cos(a*j/5),y,.379984+r*sin(a*j/5)])
+ const [x,,z]=path.at(-1),d=(.6096-z)/cos(a)
+ path.push([x-d*sin(a),y,.6096])
+ return track(path,10)
+}
 const four=Array.from({length:4},(_,i)=>track(cadPaths.dumper[0].map(([x,y,z])=>[x,laneY(i),z]),10))
 function darwinBore(b,y){return track(darwinPoints(b.hoodAngle,y),12)}
 export function drum(i,b=null){
+ if(b?.f3&&b.hoodAngle)return f3Bore(b,laneY(i))
  if(!b?.darwin&&!b?.remy&&!b?.teamFuel)return four[i]
  const y=b.feeding?.batch?.find(f=>f.lane===i)?.piece?.origin?.[1]??b.hopper.candidates[i]?.ball.y??laneY(i)*.983
  if(b.teamFuel)return teamBore(b,y)
@@ -164,7 +175,7 @@ export function ready(b){
  if(isSummit(b))return summitRow(b,b.goal).length>0
  if(b.dumper){
   const h=b.hopper
-  return (!(b.darwin||b.remy||b.teamFuel)||Math.abs(b.hoodAngle-b.hoodTarget)<.012)&&h.candidates.length>0&&(!!h.dye||h.rowTime>(b.teamFuel?.032:b.darwin||b.remy?.047:.087)||h.candidates.length>=Math.min(4,b.load))
+  return Math.abs(b.hoodAngle-b.hoodTarget)<.012&&h.candidates.length>0&&(!!h.dye||h.rowTime>(b.teamFuel?.032:b.darwin||b.remy?.047:.087)||h.candidates.length>=Math.min(4,b.load))
  }
  const c=b.cargo[0]
  return !!c&&c.s>=channels(b)[c.lane].stage-1e-6&&(!c.park||c.blend>=1)

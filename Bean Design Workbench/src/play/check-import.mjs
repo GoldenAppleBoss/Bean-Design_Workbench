@@ -6,7 +6,7 @@ import {stepSolids} from './solids.mjs'
 import {importModel} from './cad-manager.mjs'
 import {assemble} from './articulate.mjs'
 import * as T from 'three'
-const src=readFileSync('../../dist/play/BioBean-v1.step')
+const src=gunzipSync(readFileSync('../../dist/play/BioBean-v1.step.gz'))
 const file=new File([src],'BioBean-v1.step')
 const ref=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean.bin')))
 const worker=await occt()

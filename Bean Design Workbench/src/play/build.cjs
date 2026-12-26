@@ -51,7 +51,10 @@ if(prep){
  fs.writeFileSync(dst+'studies.bin',gzipSync(JSON.stringify(studies)))
  for(let id of ['reef','rebuilt','manta-rig','darwin-rig','remy-rig','note-rig','citrus25-rig','baja25-rig','windup26-rig','citrus26-rig','kit25','kit26'])fs.copyFileSync(id+'.bin',dst+id+'.bin')
 }
-if(!prep)require("./study-profiles.cjs")
+if(!prep){
+ require('../dumper-f3/bundle.cjs')
+ require("./study-profiles.cjs")
+}
 esbuild.buildSync({absWorkingDir:__dirname,entryPoints:{play:'app.mjs',series:'series.mjs'},bundle:true,splitting:true,chunkNames:'physics-core',format:'esm',platform:'browser',target:'es2022',minify:true,outdir:dst,legalComments:'eof'})
 for(let [f,out] of [['step','step']])esbuild.buildSync({absWorkingDir:__dirname,entryPoints:[f+'.mjs'],bundle:true,platform:'browser',target:'es2021',minify:true,outfile:dst+out+'.js',legalComments:'eof'})
 for(let f of ['index.html','style.css'])fs.copyFileSync(f,dst+f)
@@ -90,3 +93,5 @@ for(const [output,imports] of [['garage.js',['step.js','catalog.json']]]){
 for(const code of ['op25','op26'])fs.writeFileSync(dst+code+'.bin',gzipSync(fs.readFileSync(code+'.json')))
 fs.copyFileSync('inspect.css',dst+'inspect.css')
 fs.writeFileSync(dst+'inspect.html',fs.readFileSync('inspect.html','utf8').replace('play.js"', 'play.js?v='+id('play.js')+'"').replace('inspect.css"','inspect.css?v='+id('inspect.css')+'"'))
+
+fs.writeFileSync(dst+'BeforeCore.step.gz',gzipSync(fs.readFileSync('BeforeCore.step'),{level:9}))

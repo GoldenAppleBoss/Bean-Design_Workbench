@@ -17,11 +17,30 @@ runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
-assert.equal(data.biobean.all.length,7)
+assert.equal(data.biobean.all.length,9)
+assert.equal(data.biobean.current.id,'biobean')
+assert.equal(data.biobean.current.label,'BioBean v3')
+assert.equal(library.biobean.name,data.biobean.current.label)
+assert.equal(data.biobean.all[1].id,'biobean2')
+assert.equal(data.biobean.all[1].count,2862)
+assert.equal(data.biobean.all[2].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
 const clips=versions.flatMap(v=>v.clips||[])
 assert.deepEqual(clips.map(c=>c[0]).sort(),Array.from(ctx.Hub.clips,c=>c[0]).sort())
 assert.equal(new Set(clips.map(c=>c[0])).size,clips.length)
+assert.equal(data.dumper.current.id,'dumper')
+assert.equal(data.dumper.current.label,'Dumper F3')
+assert.equal(data.dumper.current.studio,undefined)
+assert.equal(data.dumper.builtin.filter(v=>v.legacyF).length,1)
+const modes=['pickup','burst','pass','close','drop','deploy','return','load']
+assert.deepEqual(Array.from(data.dumper.current.clips,c=>c[5].url),modes.map(mode=>'play/Dumper-F3.html?run='+mode))
+const old={id:'saved-f',name:'Dumper F',detail:true,revision:'F'}
+const withOld=families(ctx.Hub,{...fixtures,board:()=>({list:[old]})},library,{families:{},studio:{}}).dumper
+assert.equal(withOld.current.id,'dumper')
+assert.equal(withOld.current.studio,undefined)
+assert.equal(withOld.builtin.filter(v=>v.legacyF).length,1)
+assert.equal(withOld.builtin.find(v=>v.legacyF).studio,0)
+assert.equal(withOld.builtin.find(v=>v.legacyF).concept,old)
 assert.equal(versions.filter(v=>v.project).length,11)
 for(const v of versions.filter(v=>v.history)){
  const html=gunzipSync(read('../../dist/assets/robots/'+v.id+'.gz'))
@@ -31,7 +50,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries,',clips.length,'current animations and six prior BioBean viewers checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v3 checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)

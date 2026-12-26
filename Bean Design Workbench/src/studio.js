@@ -663,9 +663,9 @@ function display(){
  const c=cur(),comp=mode==='compare',r=stats(c),p=comp?stats(peer()):null;
  scanned=[r,p];
  compareCorners=comp?jointBounds(c,peer()):[];
- const row=(v,i)=>`<button class="st-card ${i===board.i?'chosen':comp&&i===board.j?'second':''}" onclick="Studio.act('choose',${i})"><span class="st-index">${String(i+1).padStart(2,'0')}</span>${thumb(v)}<span><strong>${esc(v.name)}</strong><small>${v.origin?'Agent layout':v.revision==='E'?'Archived CAD · E':isRef(v)?'Reference CAD · F':v.detail?'CAD edit':'Block model'}</small></span></button>`;
+ const row=(v,i)=>`<button class="st-card ${i===board.i?'chosen':comp&&i===board.j?'second':''}" onclick="Studio.act('choose',${i})"><span class="st-index">${String(i+1).padStart(2,'0')}</span>${thumb(v)}<span><strong>${esc(v.name)}</strong><small>${v.origin?'Agent layout':v.revision==='E'?'Archived CAD · E':isRef(v)?'Archived CAD · F':v.detail?'CAD edit':'Block model'}</small></span></button>`;
  $('#view').innerHTML=`<section id="studio">
- <div class="st-bar"><div class="st-flex"><strong>Concepts</strong><span class="st-chip">${board.list.length}</span>${btn('Dumper F','latest','','id="st-latest" title="Open the split-floor reference model"')}${btn('＋ New','new')}${btn('Branch','fork','','title="Duplicate selected concept (D)"')}${btn('↶','undo','','title="Undo" aria-label="Undo" '+(!back.length?'disabled':''))}${btn('↷','redo','','title="Redo" aria-label="Redo" '+(!forward.length?'disabled':''))}</div>
+ <div class="st-bar"><div class="st-flex"><strong>Concepts</strong><span class="st-chip">${board.list.length}</span>${btn('Dumper F3','sample','','id="st-latest" title="Open the current Dumper F3 project"')}${btn('＋ New','new')}${btn('Branch','fork','','title="Duplicate selected concept (D)"')}${btn('↶','undo','','title="Undo" aria-label="Undo" '+(!back.length?'disabled':''))}${btn('↷','redo','','title="Redo" aria-label="Redo" '+(!forward.length?'disabled':''))}</div>
  <div class="st-flex"><button type="button" class="st-btn study-jump" onclick="tab('process')">${typeof Workbench!=='undefined'?Workbench.glyph('pulse'):''} Study</button>${btn('Compare','compare',comp?'on':'',board.list.length===1?'disabled':'')}${btn('Import','import')}${btn('Export','export','deep')}</div></div>
  <div class="st-wrap"><label class="st-chooser">Active concept<select onchange="Studio.act('choose',Number(this.value))">${board.list.map((v,i)=>`<option value="${i}" ${i===board.i?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><div class="st-tray">${board.list.map(row).join('')}</div>
  <div class="st-center"><div class="st-tools"><select aria-label="Isolate mechanism" onchange="Studio.act('focus',this.value)"><option value="">All mechanisms</option>${Object.entries({...roles,feeder:'Feeder',drive:'Drive',frame:'Frame',bumper:'Bumpers',power:'Power',control:'Controls'}).map(([k,v])=>`<option value="${k}" ${k===focus?'selected':''}>${v}</option>`).join('')}</select>
@@ -677,7 +677,7 @@ function display(){
  ${comp?`<div class="st-compare"><table><thead><tr><th>Layout estimates</th><th>${esc(c.name)}</th><th><select aria-label="Compare with" onchange="Studio.act('peer',this.value)">${options(board.i)}</select></th></tr></thead><tbody>${comparisonRows(c,r,peer(),p)}</tbody></table></div>`:''}
  </div>
  <div id="st-right"></div></div>
- <div class="st-status"><span id="st-saved"><button id="st-save-state" ${conflict||!storage?'data-alert':''} onclick="Studio.act('recovery')" title="Board recovery">${storeLabel()}</button> · ${isRef(c)?'Dumper F reference':c.revision==='E'?'Dumper E archive':'Concept geometry'} · ${source(c).parts.length} parts</span><span>Pose preview · Verify motion and clearances</span><button onclick="Studio.act('units')">${units==='in'?'Inches':'Millimeters'} ⇄</button></div>
+ <div class="st-status"><span id="st-saved"><button id="st-save-state" ${conflict||!storage?'data-alert':''} onclick="Studio.act('recovery')" title="Board recovery">${storeLabel()}</button> · ${isRef(c)?'Dumper F archive':c.revision==='E'?'Dumper E archive':'Concept geometry'} · ${source(c).parts.length} parts</span><span>Pose preview · Verify motion and clearances</span><button onclick="Studio.act('units')">${units==='in'?'Inches':'Millimeters'} ⇄</button></div>
  <dialog id="st-pop" aria-labelledby="st-pop-heading"></dialog>${isRef(c)?'<button id="open-flow" hidden></button>'+flowPanel():''}</section>`;
  if(!document.body)return;
  const rail=$('.st-tray');rail.querySelector('.chosen')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -748,7 +748,7 @@ function checks(c){
 }
 function inspector(){
  const c=cur(),r=scanned[0],root=$('#st-right'),y=root.scrollTop;
- const header=`<span class="st-small">${mode==='compare'?'EDITING LEFT CONCEPT':isRef(c)?'REFERENCE ASSEMBLY':'CONCEPT LAYOUT'}</span><input aria-label="Concept name" class="st-name" value="${esc(c.name)}" onchange="Studio.edit('name',this.value)">
+ const header=`<span class="st-small">${mode==='compare'?'EDITING LEFT CONCEPT':isRef(c)?'ARCHIVED ASSEMBLY':'CONCEPT LAYOUT'}</span><input aria-label="Concept name" class="st-name" value="${esc(c.name)}" onchange="Studio.edit('name',this.value)">
  <div class="st-switch">${[['edit','Design'],['check','Checks'],['notes','Notes']].map(([k,v])=>btn(v,k,activeTab===k?'on':'flat')).join('')}</div>`;
  let html='';
  if(activeTab==='edit'){
@@ -756,9 +756,9 @@ function inspector(){
   if(!selected&&r.f)html+=`<div class="st-kpis"><div><small>${c.q.burst?'Burst':'Sustained'} · est.</small><strong>${r.f.rate.toFixed(1)} <i>BPS</i></strong></div><div><small>Entries · 3 s</small><strong>${r.entries} <i>/ 56</i></strong></div></div>
   ${c.q.burst?`<label>Compression<select class="motion-choice" aria-label="Compression" onchange="Studio.edit('compression',+this.value)">${compressionOptions(c.q)}</select></label>${compressionMode(c.q)===2?'<small>Independent slide study · intake stays down while firing.</small>':''}`:''}
   ${c.q.burst&&usesArm(c.q)?`<label>Intake control<select class="motion-choice" aria-label="Intake control" onchange="Studio.edit('control',+this.value)">${liftControlOptions(c.q)}</select></label>`:''}
-  ${btn('▶ Animate 3D fuel flow','flow','mint wide')}${btn('Open sample CAD & studies','sample','flat wide')}
+  ${btn('▶ Animate 3D fuel flow','flow','mint wide')}${btn('Archived CAD & studies','archive-f','flat wide')}
   <div class="st-two"><label>Hood travel °${fnum('hood',c.q.hood,'n')}</label><label>HUB gap · in${fnum('gap',c.q.gap,'n')}</label></div><label ${c.q.burst&&!usesArm(c.q)?'hidden':''}>${c.q.burst?'Lift limit':'Ground pickup nip'} · <output>${c.q.burst?c.q.lift+'°':(c.q.nip/100).toFixed(2)+' in'}</output><input aria-label="Intake setting" type="range" min="0" max="${c.q.burst?108:125}" value="${c.q.burst?c.q.lift:c.q.nip}" oninput="this.previousElementSibling.textContent=${c.q.burst?"this.value+'°'":"(this.value/100).toFixed(2)+' in'"}" onchange="Studio.edit('${c.q.burst?'lift':'nip'}',+this.value)"></label><small>${c.q.burst?'Unassisted '+r.f.burstRate.toFixed(1)+' BPS · longest gap '+r.f.schedule.gap.toFixed(2)+' s':r.f.inlet.gap.toFixed(2)+' in gap · '+r.f.limit+' limited'}. Closing the simulation saves its settings here.</small>`;
-  if(!selected&&c.revision==='E')html+=`<div class="st-tip">Archived Dumper E geometry. Open Dumper F for the split floor and updated fuel simulation.</div>${btn('Open Dumper F','latest','mint wide')}`;
+  if(!selected&&c.revision==='E')html+=`<div class="st-tip">Archived Dumper E geometry. Open the archived F revision to compare the split floor and fuel simulation.</div>${btn('Open archived F','latest','mint wide')}`;
   else if(!selected&&!r.f)html+=`<p>${esc(c.reason)}</p>${c.detail?'<div class="st-tip">Geometry changed. Original flow and packing results are disabled.</div>':''}`;
   html+=editor(c)
  }else if(activeTab==='check'){
@@ -966,7 +966,7 @@ function act(k,v){
   }
   return i===board.i?display():choose(i)
  }
- if(k==='new')return popup('New concept',`<div class="st-menu">${btn('Start from a game manual','brief','mint')}${[5,0,1,2,3,4].map(i=>btn(i===5?'Blank chassis':preset(i).name,'start-'+i)).join('')}</div><p>Use a starter model or a blank chassis. Studio saves your work in this browser.</p>`);
+ if(k==='new')return popup('New concept',`<div class="st-menu">${btn('Start from a game manual','brief','mint')}${[5,0,1,2,3,4].map(i=>btn(i===5?'Blank chassis':i===0?'Dumper F · archive':preset(i).name,'start-'+i)).join('')}</div><p>Use a starter model or a blank chassis. Studio saves your work in this browser.</p>`);
  if(k==='brief'||k==='research'){if(d.open)d.close();return tab(k==='brief'?'create':'robots')}
  if(k.startsWith('start-')){d.close();mode='design';return commit(()=>append(preset(+k.slice(6))),true)}
  if(k==='choose')return choose(+v);
@@ -978,6 +978,7 @@ function act(k,v){
  if(k==='confirm'){d.close();return commit(()=>{board.list.splice(board.i,1);board.i=0;board.j=board.list.length>1?1:0},true)}
  if(k==='units'){units=units==='in'?'mm':'in';return display()}
  if(k==='sample')return tab('reference');
+ if(k==='archive-f')return tab('reference-f');
  if(k==='flow'){stop();$('#st-play').textContent='▶';return $('#open-flow').click()}
  if(k==='focus'){
   const match=v==='feeder'?feeder:b=>b.role===v;

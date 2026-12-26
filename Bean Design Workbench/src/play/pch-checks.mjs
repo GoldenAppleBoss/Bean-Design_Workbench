@@ -24,12 +24,12 @@ for(const [i,e] of s.events.slice(0,5).entries()){
   const a=m.sides[Math.floor(seat/3)]
   assert.equal(a.pts[seat%3],a.design.points)
   assert.equal(a.design.fuel,a.design.bursts.reduce((v,b)=>v+b.made,0))
-  assert(a.design.bursts.every(b=>b.count<=56&&b.count>=b.made))
+  assert(a.design.bursts.every(b=>b.count<=library.dumper.cap&&b.count>=b.made))
   assert.equal(a.design.end,0)
  }
 }
 const m=library.dumper
-assert.equal(m.cap,56);assert.equal(m.rate,21.8)
+assert.equal(m.cap,36);assert.equal(m.rate,13.73)
 for(const x of [{...m,rate:4},{...m,cap:18}]){
  assert(fuelRun(m,.75,2,()=>.5).fuel>fuelRun(x,.75,2,()=>.5).fuel)
 }
