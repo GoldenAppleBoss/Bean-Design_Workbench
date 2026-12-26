@@ -1,0 +1,558 @@
+{
+  "design": "A08 Onyx 25 · 44T cartridge",
+  "scope": "Isolated climber revision, v24 chassis. The reduced replay uses a planar body. The ten full-solver checks include the new lock geometry.",
+  "reduced": [
+    {
+      "configuration": "summit",
+      "modulusMPa": 4.6,
+      "dampingNmSecPerRad": 4.2,
+      "returnMs": 30,
+      "increments": 32,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 58.5554,
+        "atSeconds": 11.15
+      },
+      "twistDeg": {
+        "peak": 17.2826,
+        "atSeconds": 11.15
+      },
+      "effectiveReactionN": {
+        "peak": 1047.2892,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.733,
+        "atSeconds": 9.71667
+      },
+      "approachRadPerSec": {
+        "peak": 6.7119,
+        "atSeconds": 5.65
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.02566,
+      "projectedPressureAt100NmMPa": 418
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 4.6,
+      "dampingNmSecPerRad": 4.2,
+      "returnMs": 30,
+      "increments": 32,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 65.8746,
+        "atSeconds": 11.3
+      },
+      "twistDeg": {
+        "peak": 19.528,
+        "atSeconds": 11.3
+      },
+      "effectiveReactionN": {
+        "peak": 1203.2132,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 0.7982,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 6.9843,
+        "atSeconds": 5.71667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.02464,
+      "projectedPressureAt100NmMPa": 436
+    },
+    {
+      "configuration": "summit",
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 63.2417,
+        "atSeconds": 11.6
+      },
+      "twistDeg": {
+        "peak": 23.9899,
+        "atSeconds": 11.6
+      },
+      "effectiveReactionN": {
+        "peak": 1079.8982,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.9283,
+        "atSeconds": 9.71667
+      },
+      "approachRadPerSec": {
+        "peak": 7.4253,
+        "atSeconds": 5.73333
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.0152,
+      "projectedPressureAt100NmMPa": 706
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 70.0119,
+        "atSeconds": 11.78333
+      },
+      "twistDeg": {
+        "peak": 26.5849,
+        "atSeconds": 11.78333
+      },
+      "effectiveReactionN": {
+        "peak": 1244.5761,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 1.0188,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 7.7542,
+        "atSeconds": 5.76667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.01453,
+      "projectedPressureAt100NmMPa": 739
+    },
+    {
+      "configuration": "summit",
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 74.6159,
+        "atSeconds": 11.6
+      },
+      "twistDeg": {
+        "peak": 19.0119,
+        "atSeconds": 11.6
+      },
+      "effectiveReactionN": {
+        "peak": 1182.7747,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.7551,
+        "atSeconds": 9.71667
+      },
+      "approachRadPerSec": {
+        "peak": 7.4253,
+        "atSeconds": 5.73333
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.0152,
+      "projectedPressureAt100NmMPa": 706
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 82.5156,
+        "atSeconds": 11.78333
+      },
+      "twistDeg": {
+        "peak": 21.0812,
+        "atSeconds": 11.78333
+      },
+      "effectiveReactionN": {
+        "peak": 1356.9853,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 0.8193,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 7.7542,
+        "atSeconds": 5.76667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.01453,
+      "projectedPressureAt100NmMPa": 739
+    },
+    {
+      "configuration": "summit",
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 6.3,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 64.981,
+        "atSeconds": 11.6
+      },
+      "twistDeg": {
+        "peak": 14.4184,
+        "atSeconds": 11.6
+      },
+      "effectiveReactionN": {
+        "peak": 1038.6064,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.6365,
+        "atSeconds": 11.11667
+      },
+      "approachRadPerSec": {
+        "peak": 7.4253,
+        "atSeconds": 5.73333
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.0152,
+      "projectedPressureAt100NmMPa": 706
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 6.3,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 71.4878,
+        "atSeconds": 11.78333
+      },
+      "twistDeg": {
+        "peak": 16.0061,
+        "atSeconds": 11.78333
+      },
+      "effectiveReactionN": {
+        "peak": 1189.0866,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 0.6706,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 7.7542,
+        "atSeconds": 5.76667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.01453,
+      "projectedPressureAt100NmMPa": 739
+    },
+    {
+      "configuration": "summit",
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 6.3,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 55.2809,
+        "atSeconds": 11.6
+      },
+      "twistDeg": {
+        "peak": 17.374,
+        "atSeconds": 11.15
+      },
+      "effectiveReactionN": {
+        "peak": 941.1624,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.7318,
+        "atSeconds": 11.11667
+      },
+      "approachRadPerSec": {
+        "peak": 7.4253,
+        "atSeconds": 5.73333
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.0152,
+      "projectedPressureAt100NmMPa": 706
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 6.3,
+      "returnMs": 45,
+      "increments": 32,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 60.7343,
+        "atSeconds": 11.78333
+      },
+      "twistDeg": {
+        "peak": 19.7736,
+        "atSeconds": 11.3
+      },
+      "effectiveReactionN": {
+        "peak": 1080.0973,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 0.7967,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 7.7542,
+        "atSeconds": 5.76667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.01453,
+      "projectedPressureAt100NmMPa": 739
+    },
+    {
+      "configuration": "summit",
+      "modulusMPa": 4.6,
+      "dampingNmSecPerRad": 4.2,
+      "returnMs": 30,
+      "increments": 64,
+      "cuts": 691,
+      "failures": 0,
+      "lockNm": {
+        "peak": 58.4441,
+        "atSeconds": 11.15
+      },
+      "twistDeg": {
+        "peak": 17.2475,
+        "atSeconds": 11.15
+      },
+      "effectiveReactionN": {
+        "peak": 1045.7813,
+        "atSeconds": 11.15
+      },
+      "dropIn": {
+        "peak": 0.7318,
+        "atSeconds": 9.71667
+      },
+      "approachRadPerSec": {
+        "peak": 6.6984,
+        "atSeconds": 5.65
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.31667
+      },
+      "estimatedNoseContactIn": 0.02572,
+      "projectedPressureAt100NmMPa": 417
+    },
+    {
+      "configuration": "heavysag",
+      "modulusMPa": 4.6,
+      "dampingNmSecPerRad": 4.2,
+      "returnMs": 30,
+      "increments": 64,
+      "cuts": 703,
+      "failures": 0,
+      "lockNm": {
+        "peak": 65.7584,
+        "atSeconds": 11.3
+      },
+      "twistDeg": {
+        "peak": 19.4909,
+        "atSeconds": 11.3
+      },
+      "effectiveReactionN": {
+        "peak": 1201.5757,
+        "atSeconds": 11.3
+      },
+      "dropIn": {
+        "peak": 0.797,
+        "atSeconds": 10
+      },
+      "approachRadPerSec": {
+        "peak": 6.9846,
+        "atSeconds": 5.71667
+      },
+      "stopNm": {
+        "peak": 0,
+        "atSeconds": 14.51667
+      },
+      "estimatedNoseContactIn": 0.02463,
+      "projectedPressureAt100NmMPa": 436
+    }
+  ],
+  "full": [
+    {
+      "simulation": "heavysagcut7.28",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 22.4842,
+      "lockNm": 58.92773,
+      "dropIn": 0.71356,
+      "effectiveReactionN": 987.65455
+    },
+    {
+      "simulation": "heavysagcut11.76",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 25.47281,
+      "lockNm": 66.99479,
+      "dropIn": 0.2279,
+      "effectiveReactionN": 1049.38286
+    },
+    {
+      "simulation": "heavysagcut9.96",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 25.64637,
+      "lockNm": 67.32928,
+      "dropIn": 0.97326,
+      "effectiveReactionN": 1088.40003
+    },
+    {
+      "simulation": "heavysagcut7.28",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 16.0309,
+      "lockNm": 62.55292,
+      "dropIn": 0.5214,
+      "effectiveReactionN": 1114.72669
+    },
+    {
+      "simulation": "heavysagcut11.76",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 19.99868,
+      "lockNm": 78.50584,
+      "dropIn": 0.17926,
+      "effectiveReactionN": 1194.07055
+    },
+    {
+      "simulation": "heavysagcut11.28",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 18.01818,
+      "lockNm": 70.07019,
+      "dropIn": 0.7398,
+      "effectiveReactionN": 1264.72159
+    },
+    {
+      "simulation": "heavysagcut11.78",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 26.68782,
+      "lockNm": 70.24243,
+      "dropIn": 0.32322,
+      "effectiveReactionN": 1081.17098
+    },
+    {
+      "simulation": "heavysagcut10.0",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 3.68,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 26.1503,
+      "lockNm": 68.68125,
+      "dropIn": 1.021,
+      "effectiveReactionN": 1100.88063
+    },
+    {
+      "simulation": "heavysagcut11.78",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 21.16236,
+      "lockNm": 82.83454,
+      "dropIn": 0.26252,
+      "effectiveReactionN": 1237.88006
+    },
+    {
+      "simulation": "heavysagcut11.30",
+      "massKg": 79.35,
+      "volts": 10.5,
+      "modulusMPa": 5.52,
+      "dampingNmSecPerRad": 2.1,
+      "returnMs": 45,
+      "held": true,
+      "twistDeg": 19.84904,
+      "lockNm": 77.26149,
+      "dropIn": 0.78564,
+      "effectiveReactionN": 1359.3483
+    }
+  ]
+}

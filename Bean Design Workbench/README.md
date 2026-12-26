@@ -1,10 +1,10 @@
-## Onyx 24
+## Onyx 25
 
-Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v24 and **Solid STEP** for the 2,808-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
+Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v25 and **Solid STEP** for the 3,800-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
 
-With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-24.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
+With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-25.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
 
-[Engineering validation](src/onyx.md) · [CAD register](dist/step/Onyx-24.csv) · [Test summaries](onyx24-tests.json)
+[Engineering validation](src/onyx.md) · [CAD register](dist/step/Onyx-25.csv) · [Test summaries](onyx25-tests.json) · [Engineering checks](verification/onyx25/)
 
 # Team BEAN Design Workbench
 

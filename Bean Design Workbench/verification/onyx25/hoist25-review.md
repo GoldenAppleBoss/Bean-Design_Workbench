@@ -1,0 +1,9 @@
+# Hoist transfer — Onyx 25
+
+The old 1.60 × 0.35 × 2.40 in solid representing the chain crossed the 36-tooth pinion. The revised transmission occupies a separate plane at Y = −6.246 in. The existing motor, two planetary stages and 36T output gear retain their axes. The 32-tooth input pinion drives a 48-tooth idler, which drives the 32-tooth pinion on the keyed R0001 shaft. Both centers measure 1.250 in. The two reversals preserve the 1∶1 overall direction and ratio. At 32 diametral pitch and 20° pressure angle, the pitch diameters are 1.000, 1.500 and 1.000 in. The 0.108 in faces leave 0.017 and 0.012 in nominal clearance in the available 0.137 in space. The theoretical transverse backlash allowance is 0.0032 in per mesh.
+
+The H0534 truss retains its original foot and now seats two bronze journals with 0.00125 in nominal radial running clearance and shaft-end collars. The upper shaft retains the H0248 keyway. The lower pinion and pilot form one solid. Its 0.254 in round pilot requires a permanent torque-transmitting joint to Q0013. Obtain supplier approval for the joining process, concentricity and distortion control before release.
+
+All eight new STEP definitions passed solid validity, round-trip volume and mesh edge checks. Six seated interfaces returned zero common volume with OpenCascade. The input hub clears the preceding carrier by 0.020 in. Mesh screens at 17 phase positions covering one tooth pitch found no overlap. In both directions a 0.007 rad end-gear perturbation against a held idler produced flank contact at the first, middle and last samples. The idler is a geared follower with −2/3 shaft ratio.
+
+These are kinematic and geometric checks. Tooth stress, tolerance stack under shaft flex, truss strength, impact, axial collar retention, lubrication and the carrier torque joint require engineering validation. The tests do not establish safe operating torque or loaded fatigue life.

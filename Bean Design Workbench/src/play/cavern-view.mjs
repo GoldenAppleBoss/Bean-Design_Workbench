@@ -26,7 +26,7 @@ function onyxDrive(data){
  }
 }
 export async function onyxPreview(b,colors,inspect){
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=24')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=25')
  const root=new T.Group(),rig=globalThis.BeanR9.rig(T,data,{color:colors[b.team],inspect,lite:!inspect})
  rig.scale.setScalar(inch);root.add(rig)
  if(typeof document!=='undefined'){

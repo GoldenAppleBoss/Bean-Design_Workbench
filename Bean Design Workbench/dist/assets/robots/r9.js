@@ -3,10 +3,10 @@ const systems=['','Chassis','Swerve','Electrical','Guards','Elevator','Arm','Gri
 const cache=new Map(),templates=new Map()
 async function load(url){
  if(!cache.has(url))cache.set(url,(async()=>{
-  const res=await fetch(url);if(!res.ok)throw Error('Onyx v24 asset '+res.status)
+  const res=await fetch(url);if(!res.ok)throw Error('Onyx v25 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==2808)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3800)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -95,7 +95,7 @@ function angles(e,t){
       for (let S = 1; S <= l; S++) E[r + S] = D;
       E[r + "Drum"] = w * ((r==="Low"?e.lowDrum23:e.highDrum23)??D) / .569, E[r + "Pinion"] = -3 * E[r + "Drum"];
     }
-    E.Index = a % 0.71, E.TransferIn = E.TransferOut = E.Return = a * Math.PI * 25.4 / 50, E.Feed = -(e.feed??a)/.89, E.FeedGear = -E.Feed, E.HoistOut = n * Math.PI * 25.4 / 85, E.HoistIn = -E.HoistOut;
+    E.FoldReturn=E.Elbow-.588; E.Index = a % 0.71, E.TransferIn = E.TransferOut = E.Return = a * Math.PI * 25.4 / 50, E.Feed = -(e.feed??a)/.89, E.FeedGear = -E.Feed, E.HoistOut = n * Math.PI * 25.4 / 85, E.HoistIn = -E.HoistOut;
     for (let r in t.links) r.includes("Pulley") && (E[r] = E.HoistOut * (r.startsWith("Frame") ? 1 : 0.5));
     for (let [r, [l, h]] of Object.entries(t.followers)) E[r] = (E[l] || 0) * h;
     for (const side of ['L','R']){
@@ -106,25 +106,25 @@ function angles(e,t){
     E.CommonLift=(e.drop||0)/.405; E.LiftInput=-6*E.CommonLift; for(let i=0;i<4;i++){E["Wheel"+i]=e["wheel"+i]||0; E["Steer"+i]=e["steer"+i]||0} 
     {
       function dogTravel24(angle){
-       const pitch=Math.PI/18,a=(angle%pitch+pitch)%pitch
+       const pitch=Math.PI/22,a=(angle%pitch+pitch)%pitch
        let r=1.16
        for(let j=-2;j<=1;j++){
          const c=Math.cos(a+j*pitch),s=Math.sin(a+j*pitch)
          const C=Math.cos(a+(j+1)*pitch),S=Math.sin(a+(j+1)*pitch)
-         let x=-.05*c+1.15*s,z=-.05*s-1.15*c
+         let x=-.042*c+1.15*s,z=-.042*s-1.15*c
          function edge(b,d){
            let l=0,h=1
-           if(Math.abs(b-x)<1e-12){if(Math.abs(x)>.05)h=-1}
+           if(Math.abs(b-x)<1e-12){if(Math.abs(x)>.042)h=-1}
            else{
-             const p=(-.05-x)/(b-x),q=(.05-x)/(b-x)
+             const p=(-.042-x)/(b-x),q=(.042-x)/(b-x)
              l=Math.max(l,Math.min(p,q));h=Math.min(h,Math.max(p,q))
            }
            if(l<h-1e-10)r=Math.max(r,-z-(d-z)*(d>z?l:h))
            x=b;z=d
          }
-         edge(.054*c+1.15*s,.054*s-1.15*c)
-         edge(-.071*C+1.21*S,-.071*S-1.21*C)
-         edge(-.05*C+1.21*S,-.05*S-1.21*C)
+         edge(.048*c+1.15*s,.048*s-1.15*c)
+         edge(-.058*C+1.21*S,-.058*S-1.21*C)
+         edge(-.042*C+1.21*S,-.042*S-1.21*C)
        }
        return Math.max(0,r-1.16)
       }

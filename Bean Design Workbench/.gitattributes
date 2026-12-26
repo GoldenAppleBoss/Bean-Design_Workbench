@@ -18,3 +18,8 @@ src/*.md text eol=lf
 dist/step/Onyx-24.delta.bin binary
 dist/play/Onyx-24.html text eol=lf
 src/crystal/Onyx-24.html text eol=lf
+
+# Onyx 25
+dist/step/Onyx-25.delta.bin binary
+dist/play/Onyx-25.html text eol=lf
+src/crystal/Onyx-25.html text eol=lf

@@ -11,7 +11,7 @@ for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
  let count=0;root.traverse(o=>{if(o.isMesh){count+=o.userData.records.length;assert(o.geometry.attributes.position.count>0);if(inspect)assert(o.userData.records.at(-1).start<o.geometry.attributes.position.array.length)}})
- assert.equal(count,2808)
+ assert.equal(count,3800)
  const rig=root.children[0],arm=rig.getObjectByName('Arm')
  checkAssembly21(rig,root,b)
  let changed=false

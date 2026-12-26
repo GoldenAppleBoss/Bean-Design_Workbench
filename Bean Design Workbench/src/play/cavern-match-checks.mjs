@@ -149,7 +149,7 @@ for(const seat of [0,1,3,4]){
  assert(Math.abs(car.x-.0127*Math.cos(car.a)-car.s*[4.699,5.316][rung])<.012)
  sim.dispose()
 }
-console.log('BEAN Onyx v24 driver climb passed on both alliances and both rungs')
+console.log('BEAN Onyx v25 driver climb passed on both alliances and both rungs')
 assert(pad(15).traverse&&pad(15).climb&&inputs(game,new Set(['KeyT'])).traverse)
 for(const seat of [0,1,3,4])for(const miss of [false,true]){
  const sim=new Match(game,bots,1833,[],0),car=sim.bots[seat]

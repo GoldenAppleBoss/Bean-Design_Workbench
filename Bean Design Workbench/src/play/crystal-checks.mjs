@@ -45,7 +45,7 @@ for(let i=0;i<1080;i++)sprint.step()
 const driver=sprint.bots[1],startX=driver.x
 let frames=0
 while(startX-driver.x<6.4*.3048&&frames<120){sprint.step(1,{x:-1});frames++}
-assert.equal(driver.m.name,'Onyx v24 · Preview')
+assert.equal(driver.m.name,'Onyx v25 · Preview')
 console.log('Sprint',frames);assert(frames>=32&&frames<=42)
 sprint.dispose()
 // Exercise the original no-scoring line explicitly.

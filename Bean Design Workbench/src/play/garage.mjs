@@ -27,7 +27,7 @@ export function families(Hub,Studio,lib,state){
   const id=ids[k]||k,game=lib[id].game
   const key=n.startsWith('Lowline')?'lowline':id
   const f=data[key]||add(key,key==='lowline'?'Lowline':key==='dumper'?'Dumper':key==='biobean'?'BioBean':n,game,d)
-  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=24':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
+  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=25':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
  data.biobean.builtin.push(...archives)
