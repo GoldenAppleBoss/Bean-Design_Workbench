@@ -13,13 +13,24 @@ for s in [-1,1]:
   for n,d,w,h,c,mat in [('Bumper backer',371.6,15.875,115,steel,'Backer'),('Energy absorber',397,34.5,117,blue,'Bumper foam'),('Bumper cover',423.5,18.2,120,blue,'Bumper foam'),('Upper welt',423.5,18.2,4,sky,'Fabric'),('Lower welt',423.5,18.2,4,dark,'Fabric')]:
    z=145 if n.startswith('Upper') else 21 if n.startswith('Lower') else 83
    box(n,(s*d,0,z) if ax else (0,s*d,z),(w,2*half,h) if ax else (2*half,w,h),c,mat,fil=2)
-  # Team number in an athletic block stencil, on all four faces.
-  for j,digit in enumerate('1833'):
-   x=(j-1.5)*55;strokes={'1':'bc','8':'abcdefg','3':'abcdg'}[digit]
-   for v in strokes:
-    X,Z,W,Ht={'a':(0,36,40,8),'b':(16,18,8,27.8),'c':(16,-18,8,27.8),'d':(0,-36,40,8),'e':(-16,-18,8,27.8),'f':(-16,18,8,27.8),'g':(0,0,40,8)}[v]
-    d=(x+X)*s*(1 if ax else -1)
-    box('1833 sewn digit',(432.85*s,d,Z+83) if ax else (d,432.85*s,Z+83),(.5,W,Ht) if ax else (W,.5,Ht),white,'Fabric')
+  # Heat-transfer athletic numerals. One continuous outline per digit,
+  # with closed counters and a forward shear in local reading direction.
+  def oval(x,y,w,h,r):
+   return poly([(x-w/2+r,y-h/2),(x+w/2-r,y-h/2),(x+w/2,y-h/2+r),
+    (x+w/2,y+h/2-r),(x+w/2-r,y+h/2),(x-w/2+r,y+h/2),
+    (x-w/2,y+h/2-r),(x-w/2,y-h/2+r)])
+  digits={
+   "1":poly([(-21,28),(-6,42),(11,42),(11,-27),(20,-27),(20,-42),
+             (-21,-42),(-21,-27),(-7,-27),(-7,20),(-21,11)]),
+   "8":oval(0,0,59,84,10).difference(unary_union([oval(0,y,24,19,3) for y in (-17,17)])),
+   "3":poly([(-29,42),(19,42),(30,31),(30,9),(22,0),(30,-8),
+           (30,-31),(19,-42),(-29,-42),(-29,-26),(10,-26),(13,-23),
+           (13,-11),(10,-8),(-13,-8),(-13,8),(10,8),(13,11),(13,23),
+           (10,26),(-29,26)])}
+  for offset,n in zip([-108,-44,24,92],"1833"):
+   digit=affinity.skew(digits[n],xs=10,origin=(0,0))
+   point=(432.85*s,offset*s,83) if ax else (-offset*s,432.85*s,83)
+   add("BEAN 1833 numeral "+n,shape2(digit,.5),point,white,"Fabric",(90,0,90*s if ax else 90+90*s))
 # A single open service tray leaving space for all four steering sweeps.
 o=unary_union([rect(-326,-145,326,145),rect(-135,-330,135,330)])
 for s in [-1,1]:

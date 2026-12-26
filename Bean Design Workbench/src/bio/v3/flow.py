@@ -50,19 +50,15 @@ def rout(n,X,Y,ys,s1,s2,t,u,teeth,width,code,coat=False,free=False):
 sN=axle('Hinge input',N,202,244,0,'pickup')
 sE=axle('Elbow',E,200,240,0,'pickup')
 sA=axle('Lead',A,201,245,0,'pickup')
-sB=axle('Helical lift',B,199,260,14,'pickup',-1)
+sB=axle('Sleeve lift',B,199,260,14,'pickup',-1)
 sC=pic('Reverser',C,1)
 hexrod('Reverser stub',(C[0],-232,C[1]),12.7,56,steel,spin=sC)
 rout('Rise',A,E,[(i+.5)*38 for i in range(-5,5)],sA,sE,24,24,100,15,'2288',True)
 rout('Bend',E,N,[i*38 for i in range(-3,4)],sE,sN,24,24,100,9,'0625')
-for y in range(-150,151,75):
- sleeve('Lift sleeve',B,y,13.8,74,blue,12.7,RUB,spin=sB)
- # Replaceable handed tread keys the Seed sideways with no sensing.
- for k in range(8):
-  ang=pi*k/4
-  for i in range(3):
-   h=ang+(i-1)*.17*(1 if y>=0 else -1)
-   box('Bias pad',(B[0]+14.8*cos(h),y+(i-1)*24,B[1]+14.8*sin(h)),(2.5,23.8,7.9),mint,RUB,(0,-deg(h),0),spin=sB)
+# One serviceable 1 in ID tube replaces five sleeves and 120 bonded keys.
+# Keep the side guides. The sleeve supplies longitudinal grip, not lateral bias.
+sleeve('Lift roller silicone',B,0,15.875,374,'#dde1df',12.7,RUB,spin=sB)
+reg(items[-1],'SIL','Cut stock','374 mm cut of 1 x 1.25 inch tubing. Fit and bonding trial required.')
 # The seven Bend belts carry hinge torque. No duplicate outboard run.
 rout('Elbow to pickup',E,A,[-226],sE,sA,24,24,100,9,'0625')
 rout('Lift input',A,C,[-241],sA,sC,24,24,75,9,'0620')

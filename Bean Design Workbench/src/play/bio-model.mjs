@@ -13,11 +13,11 @@ function prep(p,team,inspect){
   if(!buckets.has(key))buckets.set(key,{link,joint,pc,phase,rec:{start:0,studyId:id,label:name,drawing:'1833-26o-'+id,assembly:p.assemblies[system],review:p.review?.[id]??p.review?.[name],mat,g,link,spin},positions:[],rgb:[],idx:[]})
   const {positions,rgb,idx}=buckets.get(key)
   const [a,b]=(!inspect&&p.play?.[k])||p.mesh[k],base=positions.length/3
-  const c=new T.Color(/Bumper cover|Energy absorber|welt/.test(name)?team:paint)
+  const c=new T.Color(!inspect&&/Bumper cover|Energy absorber|welt/.test(name)?team:paint)
   for(let j=0;j<a.length;j+=3){
    const x=a[j]/100,y=a[j+1]/100,z=a[j+2]/100
    for(let h=0;h<12;h+=4)positions.push((x*m[h]+y*m[h+1]+z*m[h+2]+m[h+3])*.001)
-   if(joint&&!track&&x>0&&Math.abs(y)<x*.10)rgb.push(1,.68,.2)
+   if(!inspect&&joint&&!track&&x>0&&Math.abs(y)<x*.10)rgb.push(1,.68,.2)
    else rgb.push(c.r,c.g,c.b)
   }
   for(const j of b)idx.push(base+j)
@@ -68,7 +68,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
      const [xyz,ax,drive,f]=axle
      frames.set(k,frame(joint,parent,xyz.map(v=>v*.001),(a,o)=>{
       const r=o.rollerAngle||0
-      const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='track'?o.trackTravel/.0235:drive==='wheel'?o.roll:r
+      const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='track'?o.trackTravel/(version===3?30*.005/(2*Math.PI):.0235):drive==='wheel'?o.roll:r
       a.rotation[ax]=f*(angle||0)
      }))
     }else{
@@ -81,7 +81,8 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
   const obj=new T.Mesh(geo,pc?glass:skin);obj.name=rec.label
   if(inspect){
    obj.userData.records=[rec]
-   if(['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label)){
+   const traction=rec.label==='Barn traction loop'
+   if(traction||['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label)){
     // The outside loop is the convex hull of the extruded band in side view.
     const v=geo.attributes.position,pts=[]
     for(let j=0;j<v.count;j++)pts.push(new T.Vector2(v.getX(j)*1000,v.getZ(j)*1000))
@@ -97,7 +98,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     const pick=link==='Lift',upper=mid.z>.25
     const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'
     const speed=(fly||remote) ? .011937:pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
-    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:version===3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
+    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:traction?'trackTravel':fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:traction?-1:version===3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
    }
   }
   parent.add(obj)

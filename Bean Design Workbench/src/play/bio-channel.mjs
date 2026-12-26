@@ -1,4 +1,4 @@
-// BioBean v3 sagittal contact model in millimetres. Each belt is the offset
+// BioBean v3.1 sagittal contact model in millimetres. Each belt is the offset
 // of its pulley centerline. Deck and finger coordinates are working faces.
 import profile from './bio-channel.json' with {type:'json'}
 const {track,rollers_mm:[lead,lift,elbow,pivot],ramp_mm:[heel,knee,toe],bridge_mm,crown_mm,lip_mm}=profile
@@ -6,7 +6,7 @@ export const approach=track,diameter=147.32
 export const leadRoller=lead
 const {hypot,min,max,atan2}=Math
 const upper=[[lead,elbow,24.199],[elbow,pivot,20.199],[pivot,pivot,24.199],[...crown_mm,0]]
-const lower=[[lift,lift,16.05],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
+const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
 function nearest(x,z,surfaces,ground){
  let gap=ground?z:Infinity,face=ground?0:-1
  for(let i=0;i<surfaces.length;i++){

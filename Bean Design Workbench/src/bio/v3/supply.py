@@ -1,3 +1,4 @@
+import shutil
 """Import individual STEP products by ID, retaining nested solids. All distances in mm."""
 from surfaces import surface
 from pathlib import Path
@@ -21,7 +22,7 @@ def source(k,key,part,full=False):
  return idx
 def purch(n,id,p,c,r=(0,0,0),kg=None,spin=None):
  k=source(id,id,None,True)
- kg=kg or {'0260':.0086,'0940H':.54431,'0941':.34019,'0799':.00862,'2057':.00998,'0264':.00236,'0265':.0028,'0266':.0032,'0197':.00032,'1361':.13245,'1281':.01361,'1238':.01542,'1239':.00771,'0564':.03175,'0992':.04536,'0707':.0313,'1754':.01996,'1420':.012,'1118':.01542}.get(id) or {'0994':.07394,'0562':.022}.get(id)
+ kg=kg or {'0260':.0086,'0940H':.54431,'0941':.34019,'0799':.00862,'2057':.00998,'0264':.00236,'0265':.0028,'0266':.0032,'0197':.00032,'1361':.13245,'1281':.01361,'1238':.01542,'1239':.00771,'0564':.03175,'0992':.04536,'0707':.0313,'1754':.01996,'1420':.012,'1118':.01542}.get(id) or {'0993':.05398,'0994':.07394,'0562':.022}.get(id)
  i=add(n,k,p,c,'Supplier STEP',r,kg,spin)
  if id=='0799':i[8]=i[8]@T(r=(0,0,30))
  if id=='1118':i[8]=i[8]@T(r=(30,0,0))
@@ -54,13 +55,27 @@ def motor(n,p,axis,s,typ='44',gear=0):
   R=22 if typ=='44' else 30
   cyl(n+' reduction space',at(gear/2),R,gear,gray,ASS,axis,10,kg=.19)
  return purch(n+' Kraken X'+typ,'0940H' if typ=='60' else '0941',at(gear+(31.241 if typ=='60' else 0)),dark,xyz(axis,-s))
+def finishes():
+ # Uncoated stock. Do not change material to vary a display color.
+ for item in items:
+  key=provenance.get(item[0],[None])[0]
+  if item[5] in (AL,'7075'):item[4]='#b8bfc4'
+  if item[5]==PC:item[4]=clear
+  if item[5]==NY:item[4]='#303338'
+  if key in {'0564','0992','0993','0994','0562','0707','1420','0799','1238','1239','1118'}:item[4]='#b8bfc4'
+  if key in {'1281','1361','0941','0940H','0260','0264','0265','0266'}:item[4]='#202329'
+  if key=='2212':item[4]='#252a2d'
+  if item[5]=='Cord':item[4]='#24272a'
+  if item[1] in ('Energy absorber','Bumper cover','Upper welt','Lower welt'):item[4]='#1253bb'
+  if item[5]=='Backer':item[4]='#c49c6d'
 def finish():
+ finishes()
  print('Instances',len(items),'templates',len(shapes),counts,flush=True)
  solids=[];os.makedirs('brep',exist_ok=True)
  for k,s in enumerate(shapes):
   if k in native:
    key=native[k];m,q,num=surface(None if Path('cache/'+key+'.pkl').exists() else loadpart(key),key);mesh.append(m);props.append(q);solids.append(num)
-   t=Path('brep/%s.brep'%k); t.unlink(missing_ok=True);t.symlink_to('../cache/'+key+'.brep')
+   t=Path('brep/%s.brep'%k); t.unlink(missing_ok=True);shutil.copyfile(Path('cache')/(key+'.brep'),t)
   else:
    t=Path('brep/%s.brep'%k);t.unlink(missing_ok=True);s.exportBrep(str(t))
    pm=Path('cache/derived-'+hashlib.sha256(t.read_bytes()).hexdigest()+'.pkl')

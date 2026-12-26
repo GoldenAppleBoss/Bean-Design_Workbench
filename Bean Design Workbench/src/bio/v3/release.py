@@ -5,7 +5,7 @@ meta=json.load(open('provenance.json'))
 expected=sum(meta['solids'][i[3]] for i in items)
 poses={'stowed':(0,0,0),'pickup':(1,0,0),'silo':(0,1,0),'barn':(0,0,1)}
 def step(mode):
- root=cq.Assembly(name='1833-26o-0000 BioBean v3')
+ root=cq.Assembly(name='1833-26o-0000 BioBean v3.1')
  libs=[cq.Shape.importBrep('brep/%s.brep'%i) for i in range(len(mesh))]
  name='BioBean-v3'+('' if mode=='stowed' else '-'+mode)+'.step'
  mats=state(poses[mode])
@@ -32,7 +32,7 @@ def pack():
  path=Path('BioBean-v3.step')
  data={'source':hashlib.file_digest(path.open('rb'),'sha256').hexdigest(),'mesh':[[np.rint(v*100).astype(int).flatten().tolist(),f.flatten().tolist()] for v,f in mesh],'parts':[],'assemblies':assemblies,'axes':axes,'tracks':json.load(open('tracks.json')),'review':{},'solids':expected}
  stats=collections.Counter();parts=collections.defaultdict(int)
- with open('BOM.csv','w',encoding='utf-8-sig') as stream:
+ with open('BOM.csv','w',encoding='utf-8-sig',newline='') as stream:
   w=csv.writer(stream);w.writerow(['Occurrence','Description','System','Profile','Material','Link','Axis','Mass estimate g','Type','SKU','Description from source','Treatment','STEP solids','STEP or ZIP','Drawing','Source SHA256','FRCDesign family','FRCDesign id','Onshape'])
   for i in items:
    id,n,a,k,c,mat,link,spin,m,kg=i;g=round(mass(i)*1000,3)

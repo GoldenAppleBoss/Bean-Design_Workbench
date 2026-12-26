@@ -26,17 +26,17 @@ function onyxDrive(data){
  }
 }
 export async function onyxPreview(b,colors,inspect){
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=25')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=26')
  const root=new T.Group(),rig=globalThis.BeanR9.rig(T,data,{color:colors[b.team],inspect,lite:!inspect})
  rig.scale.setScalar(inch);root.add(rig)
  if(typeof document!=='undefined'){
   const trim=new T.Group();trim.scale.setScalar(inch);root.add(trim)
  }
- const wheels21=onyxDrive(data)
+ const wheels21=onyxDrive(data),driveChain=globalThis.BeanR9.matchChains26()
  root.tick=bot=>{
   const run=inspect&&(bot.traverse>0?'summit':bot.sequence>0?'high':null)
   const q=root.pose=run?onyxMotion.sample(run,onyxMotion.length[run]*(bot.traverse||bot.sequence)/100):pose(bot)
-  root.position.z=(q.lift||0)*inch;rig.updatePose({...data.home,...q,...wheels21(bot)})
+  root.position.z=(q.lift||0)*inch;rig.updatePose(driveChain({...data.home,...q,...wheels21(bot)},bot.cadTick))
  }
  root.tick(b);return root
 }

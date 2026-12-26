@@ -6,6 +6,7 @@ doc=json.loads(gzip.decompress((src/'biobean3.bin').read_bytes()))
 doc['play']=json.load(open('play.json'))
 (dest/'biobean3.bin').write_bytes(gzip.compress(json.dumps(doc,separators=(',',':')).encode(),7,mtime=0))
 shutil.copyfile(src/'BOM.csv',dest/'biobean3.csv')
+shutil.copyfile(src/'exceptions.csv',dest/'biobean3-custom.csv')
 d=dest/'biobean3-step';d.mkdir(exist_ok=True)
 parts=[]
 with open(src/'BioBean-v3.step.gz','rb') as f:

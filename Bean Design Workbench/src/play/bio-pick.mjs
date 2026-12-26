@@ -84,7 +84,8 @@ function feedX(forward,u){
 export function seedShape(x,deploy,z){
  if(x>.30226)return section(x*1000,z==null?undefined:z*1000)
  const s=stationAt(1000*x)
- if(s>=-30)return [4*Math.PI/180,1-railContact(s).pinch/diameter]
+ // At rest the rear pocket is still on the horizontal-transfer contact model.
+ if(s>=-30||(!deploy&&s>=1000*rail.rear-1e-6))return [4*Math.PI/180,1-railContact(s).pinch/diameter]
  return [(4+33*deploy)*Math.PI/180,(136-6*bound((-.226-x)/.018,0,1))/diameter]
 }
 export function feedStation({j,age}){

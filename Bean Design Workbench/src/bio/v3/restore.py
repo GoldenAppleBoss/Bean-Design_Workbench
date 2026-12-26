@@ -114,7 +114,7 @@ def restore(rows, vendor, output):
         expected = []
         for key, row in rows.items():
             operation = row['operation']
-            if operation == 'routed':
+            if operation in ('routed', 'dimensioned'):
                 continue
             if not key.replace('-', '').isalnum():
                 raise ValueError(f'Invalid component key {key}')
@@ -163,7 +163,7 @@ def main():
     rows = json.loads((HERE / 'sources.json').read_text(encoding='utf-8'))
     seen = {}
     for key, row in rows.items():
-        if row['operation'] == 'routed' and not args.drawings:
+        if row['operation'] == 'dimensioned' or (row['operation'] == 'routed' and not args.drawings):
             continue
         dest = row.get('local_file', row['drawing_url'])
         digest = row['sha256'] or row['drawing_sha256']

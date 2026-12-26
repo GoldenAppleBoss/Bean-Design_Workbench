@@ -1,0 +1,946 @@
+{
+  "units": "Time and delay in s and ms, positions in in, forces in N, moments in N m, twist in degrees, angular speeds in rad/s. Maxes contain the worst [cut time, output] for reaction, twist, line, drop, landing rate and hard-stop torque respectively.",
+  "traversals": [
+    {
+      "v": "summit",
+      "done": true,
+      "t": 12.8,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 31.39893,
+        "amps": 45,
+        "pivot": 42.97582,
+        "speed": 2.57618,
+        "slapN": 375.2958,
+        "lowN": 489.64597,
+        "indexN": 0,
+        "foldN": 3.03503,
+        "skips": 0,
+        "flex": 0,
+        "highN": 514.84998,
+        "winchSpeed": 0.73,
+        "tension": 808.97717
+      },
+      "clipped": 0,
+      "minClear": -0.00176,
+      "end": 12.8,
+      "margin": 2.2,
+      "drop": null,
+      "lift": 22.6,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.533,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          1.633,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          1.983,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.25,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          3.233,
+          "Insert",
+          1,
+          6.616
+        ],
+        [
+          3.533,
+          "Seat",
+          1,
+          6.658
+        ],
+        [
+          3.783,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          3.883,
+          "Transfer",
+          2,
+          6.647
+        ],
+        [
+          5.883,
+          "Withdraw",
+          2,
+          11.239
+        ],
+        [
+          6.267,
+          "Clear",
+          2,
+          11.288
+        ],
+        [
+          6.717,
+          "Stage",
+          2,
+          11.285
+        ],
+        [
+          8.833,
+          "Insert",
+          2,
+          21.483
+        ],
+        [
+          9.133,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          9.4,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          9.5,
+          "Transfer",
+          3,
+          21.474
+        ],
+        [
+          11.5,
+          "Withdraw",
+          3,
+          22.595
+        ],
+        [
+          11.883,
+          "Clear",
+          3,
+          22.6
+        ],
+        [
+          12.217,
+          "Stow",
+          3,
+          22.6
+        ]
+      ],
+      "envelope": 53.52837
+    },
+    {
+      "v": "heavysag",
+      "done": true,
+      "t": 13.2,
+      "field": true,
+      "mass": 79.35,
+      "volts": 10.5,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 31.39893,
+        "amps": 45,
+        "pivot": 43.00396,
+        "speed": 2.48228,
+        "slapN": 375.2958,
+        "lowN": 489.6963,
+        "indexN": 0,
+        "foldN": 3.03503,
+        "skips": 0,
+        "flex": 0,
+        "highN": 515.32493,
+        "winchSpeed": 0.73,
+        "tension": 902.15857
+      },
+      "clipped": 0,
+      "minClear": -0.0017,
+      "end": 13.2,
+      "margin": 1.8,
+      "drop": null,
+      "lift": 22.6,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.533,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          1.633,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          1.983,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.267,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          3.25,
+          "Insert",
+          1,
+          6.605
+        ],
+        [
+          3.55,
+          "Seat",
+          1,
+          6.659
+        ],
+        [
+          3.8,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          3.9,
+          "Transfer",
+          2,
+          6.647
+        ],
+        [
+          5.9,
+          "Withdraw",
+          2,
+          11.24
+        ],
+        [
+          6.3,
+          "Clear",
+          2,
+          11.288
+        ],
+        [
+          6.817,
+          "Stage",
+          2,
+          11.285
+        ],
+        [
+          9.167,
+          "Insert",
+          2,
+          21.482
+        ],
+        [
+          9.467,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          9.75,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          9.85,
+          "Transfer",
+          3,
+          21.475
+        ],
+        [
+          11.85,
+          "Withdraw",
+          3,
+          22.595
+        ],
+        [
+          12.233,
+          "Clear",
+          3,
+          22.6
+        ],
+        [
+          12.6,
+          "Stow",
+          3,
+          22.6
+        ]
+      ],
+      "envelope": 53.52913
+    }
+  ],
+  "denseCuts": {
+    "thresholdIn": 1.1,
+    "G": "MPa",
+    "C": "N m s/rad",
+    "D": "ms",
+    "N": "integration steps per 60 Hz frame",
+    "parameters": [
+      {
+        "s": "summit",
+        "G": 4.6,
+        "C": 4.2,
+        "D": 30,
+        "N": 32,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 8,
+          "low": 1,
+          "returned": 4
+        },
+        "maxes": [
+          [
+            10,
+            59.1909
+          ],
+          [
+            9.56667,
+            17.3249
+          ],
+          [
+            9.56667,
+            1049.5788
+          ],
+          [
+            8.41667,
+            0.733
+          ],
+          [
+            4.45,
+            6.6597
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 4.6,
+        "C": 4.2,
+        "D": 30,
+        "N": 32,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 8,
+          "low": 1,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            9.91667,
+            65.9261
+          ],
+          [
+            9.91667,
+            19.5848
+          ],
+          [
+            9.91667,
+            1205.4872
+          ],
+          [
+            8.71667,
+            0.7982
+          ],
+          [
+            4.46667,
+            6.89
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "summit",
+        "G": 3.68,
+        "C": 2.1,
+        "D": 45,
+        "N": 32,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 7,
+          "low": 1,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            9.98333,
+            62.3036
+          ],
+          [
+            9.98333,
+            23.6642
+          ],
+          [
+            9.56667,
+            1084.1755
+          ],
+          [
+            8.41667,
+            0.9283
+          ],
+          [
+            4.43333,
+            7.1777
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 3.68,
+        "C": 2.1,
+        "D": 45,
+        "N": 32,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 7,
+          "low": 1,
+          "returned": 6
+        },
+        "maxes": [
+          [
+            10.36667,
+            70.6155
+          ],
+          [
+            10.36667,
+            26.8206
+          ],
+          [
+            9.95,
+            1236.3829
+          ],
+          [
+            8.71667,
+            1.0188
+          ],
+          [
+            4.45,
+            7.4451
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "summit",
+        "G": 5.52,
+        "C": 2.1,
+        "D": 45,
+        "N": 32,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 8,
+          "low": 0,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            10.06667,
+            73.4851
+          ],
+          [
+            9.98333,
+            18.6976
+          ],
+          [
+            9.56667,
+            1186.0866
+          ],
+          [
+            8.41667,
+            0.7551
+          ],
+          [
+            4.43333,
+            7.1777
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 5.52,
+        "C": 2.1,
+        "D": 45,
+        "N": 32,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 8,
+          "low": 1,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            10.36667,
+            83.0201
+          ],
+          [
+            10.36667,
+            21.2012
+          ],
+          [
+            9.91667,
+            1357.5919
+          ],
+          [
+            8.71667,
+            0.8193
+          ],
+          [
+            4.45,
+            7.4451
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "summit",
+        "G": 5.52,
+        "C": 6.3,
+        "D": 45,
+        "N": 32,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 8,
+          "low": 1,
+          "returned": 4
+        },
+        "maxes": [
+          [
+            10.1,
+            63.9751
+          ],
+          [
+            9.98333,
+            14.1305
+          ],
+          [
+            9.56667,
+            1041.5438
+          ],
+          [
+            9.53333,
+            0.6231
+          ],
+          [
+            4.43333,
+            7.1777
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 5.52,
+        "C": 6.3,
+        "D": 45,
+        "N": 32,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 8,
+          "low": 2,
+          "returned": 4
+        },
+        "maxes": [
+          [
+            10.36667,
+            71.7767
+          ],
+          [
+            10.36667,
+            16.1246
+          ],
+          [
+            9.91667,
+            1192.834
+          ],
+          [
+            9.91667,
+            0.6723
+          ],
+          [
+            4.45,
+            7.4451
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "summit",
+        "G": 3.68,
+        "C": 6.3,
+        "D": 45,
+        "N": 32,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 8,
+          "low": 1,
+          "returned": 4
+        },
+        "maxes": [
+          [
+            10.1,
+            54.3951
+          ],
+          [
+            9.56667,
+            17.417
+          ],
+          [
+            9.56667,
+            943.6483
+          ],
+          [
+            8.41667,
+            0.7281
+          ],
+          [
+            4.43333,
+            7.1777
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 3.68,
+        "C": 6.3,
+        "D": 45,
+        "N": 32,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 8,
+          "low": 1,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            10.36667,
+            61.0044
+          ],
+          [
+            9.91667,
+            19.8321
+          ],
+          [
+            9.91667,
+            1083.3473
+          ],
+          [
+            8.71667,
+            0.7967
+          ],
+          [
+            4.45,
+            7.4451
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "summit",
+        "G": 4.6,
+        "C": 4.2,
+        "D": 30,
+        "N": 64,
+        "first": 2.4667,
+        "count": 620,
+        "failures": 0,
+        "launch": {
+          "checks": 13,
+          "held": 8,
+          "low": 1,
+          "returned": 4
+        },
+        "maxes": [
+          [
+            10,
+            59.1414
+          ],
+          [
+            9.56667,
+            17.306
+          ],
+          [
+            9.56667,
+            1048.8992
+          ],
+          [
+            8.41667,
+            0.7318
+          ],
+          [
+            4.45,
+            6.647
+          ],
+          [
+            12.78333,
+            0
+          ]
+        ]
+      },
+      {
+        "s": "heavysag",
+        "G": 4.6,
+        "C": 4.2,
+        "D": 30,
+        "N": 64,
+        "first": 2.5,
+        "count": 642,
+        "failures": 0,
+        "launch": {
+          "checks": 14,
+          "held": 8,
+          "low": 1,
+          "returned": 5
+        },
+        "maxes": [
+          [
+            9.91667,
+            65.7913
+          ],
+          [
+            9.91667,
+            19.5496
+          ],
+          [
+            9.91667,
+            1203.9721
+          ],
+          [
+            8.71667,
+            0.797
+          ],
+          [
+            4.46667,
+            6.8755
+          ],
+          [
+            13.18333,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "fullCuts": {
+    "kg": 79.35,
+    "voltage": 10.5,
+    "returnMs": 45,
+    "dampingNmSecPerRad": 2.1,
+    "results": [
+      {
+        "cutSec": 4.45,
+        "shearMPa": 3.68,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0,
+        "lockNm": 57.76642,
+        "twistDeg": 21.66586,
+        "lineN": 1020.6396,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 8.71667,
+        "shearMPa": 3.68,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 1.021,
+        "lockNm": 68.68127,
+        "twistDeg": 26.15031,
+        "lineN": 1100.88077,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 9.95,
+        "shearMPa": 3.68,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.92744,
+        "lockNm": 69.58608,
+        "twistDeg": 26.64851,
+        "lineN": 1238.69039,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 10.36667,
+        "shearMPa": 3.68,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.31325,
+        "lockNm": 70.73946,
+        "twistDeg": 26.88773,
+        "lineN": 1098.8065,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 11.85,
+        "shearMPa": 3.68,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.30445,
+        "lockNm": 37.51501,
+        "twistDeg": 14.24441,
+        "lineN": 868.90853,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 4.45,
+        "shearMPa": 5.52,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0,
+        "lockNm": 68.62857,
+        "twistDeg": 17.28563,
+        "lineN": 1138.87156,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 8.71667,
+        "shearMPa": 5.52,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.82093,
+        "lockNm": 75.99326,
+        "twistDeg": 19.43472,
+        "lineN": 1168.38058,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 9.91667,
+        "shearMPa": 5.52,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.79615,
+        "lockNm": 77.18365,
+        "twistDeg": 19.82002,
+        "lineN": 1360.28753,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 10.36667,
+        "shearMPa": 5.52,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.25604,
+        "lockNm": 83.20526,
+        "twistDeg": 21.24837,
+        "lineN": 1255.58711,
+        "stopNm": 0,
+        "skips": 0
+      },
+      {
+        "cutSec": 11.85,
+        "shearMPa": 5.52,
+        "held": true,
+        "blocked": 0,
+        "dropIn": 0.22668,
+        "lockNm": 40.42576,
+        "twistDeg": 10.32431,
+        "lineN": 942.13178,
+        "stopNm": 0,
+        "skips": 0
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ function paint(color){
  return stock.get(color)
 }
 const root=new T.Group();stage.add(root);
-const assembly=await BeanR9.load('onyx-r9.bin?v=25'),rig=BeanR9.rig(T,assembly);root.add(rig);
+const assembly=await BeanR9.load('onyx-r9.bin?v=26'),rig=BeanR9.rig(T,assembly);root.add(rig);
 const labels=new T.Group();root.add(labels);
 
 const floor=new T.GridHelper(470,94,0x608595,0x6d8c9f);
@@ -209,7 +209,7 @@ function download(name,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 for(const id of ['step','frameStep'])$(id).onclick=()=>BeanStep.full($(id));
-$('bom').onclick=()=>{const a=document.createElement('a');a.href='r9-parts.csv';a.download='1833-Onyx-v25.csv';a.click()}
+$('bom').onclick=()=>{const a=document.createElement('a');a.href='r9-parts.csv';a.download='1833-Onyx-v26.csv';a.click()}
 new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);dirty=true}).observe($('view'));
 change(practice?'intake':location.hash.slice(1)||'cad');
 const response=await fetch('strata-field.gz');

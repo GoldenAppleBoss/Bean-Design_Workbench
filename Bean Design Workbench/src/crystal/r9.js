@@ -3,10 +3,10 @@ const systems=['','Chassis','Swerve','Electrical','Guards','Elevator','Arm','Gri
 const cache=new Map(),templates=new Map()
 async function load(url){
  if(!cache.has(url))cache.set(url,(async()=>{
-  const res=await fetch(url);if(!res.ok)throw Error('Onyx v25 asset '+res.status)
+  const res=await fetch(url);if(!res.ok)throw Error('Onyx v26 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3800)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3804)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -56,12 +56,135 @@ function panelArt23(T,geo,side){
  mat.userData.shield23=true
  return mat
 }
+// Onyx 26. Tangential dynamics of the driver, two moving wraps and driven shaft.
+// SI. All pitch-line displacements have the sign of rotation about the CAD +Y axis.
+function BeanChains26(){
+ const P=.00635,TAU=2*Math.PI
+ // Pitch count and sections from the stowed B-rep. Mirrored drives share the shaft pair.
+ const drives={
+  low:[16,138,2,'T0018','T0023'],high:[16,122,2,'T0029','T0035'],
+  slap:[22,218,1,'T0064'],tray:[16,178,1,'T0075'],fold:[16,40,1,'T0085'],index:[16,36,1,'R0020']
+ }
+ function make(key,Ji,Jo,angle=0){
+  const [n,N,parallel]=drives[key],double=n===22,rows=parallel*(double?2:1)
+  const R=P/(2*Math.sin(Math.PI/n)),mass=N*parallel*(double?.0018908:.0009814),length=P*(N-n)/2
+  const x=new Float64Array(4).fill(angle*R),v=new Float64Array(4)
+  // Effective axial rigidity includes the pins, bushings and plate eyes in series.
+  // EA, seating compliance, damping and installation slack are commissioning inputs.
+  const K=rows*570000/length,seat=rows*6800000
+  return {key,x,v,R,n,rows,mass,Ji,Jo,inv:[R*R/Ji,2/mass,2/mass,R*R/Jo],
+    stiffness:[seat,K,seat],damping:[650*rows,350*rows,650*rows],
+    play:[.0008*.0254,.00004*length,.0008*.0254],imp:new Float64Array(3),base:new Float64Array(3),
+    A:new Float64Array(3),D:new Float64Array(3),peak:0,skips:0,tooth:[0,0,0]}
+ }
+ function run(s,input,load,dt){
+  const {x,v,inv,R,imp,base,A,D,play}=s
+  const steps=Math.max(1,Math.ceil(dt*3600-1e-8)),h=dt/steps
+  let torque=0
+  for(let step=0;step<steps;step++){
+   v[0]+=h*input/R*inv[0];v[3]-=h*load/R*inv[3]
+   for(let i=0;i<3;i++){
+    let d=x[i]-x[i+1]
+    if(i!==1){
+     const pocket=Math.round(d/P)
+     if(pocket!==s.tooth[i]){s.skips+=Math.abs(pocket-s.tooth[i]);s.tooth[i]=pocket}
+     d-=P*pocket
+    }
+    const k=s.stiffness[i]
+    base[i]=d
+    A[i]=h*(s.damping[i]+h*k)
+    D[i]=1/(1+A[i]*(inv[i]+inv[i+1]))
+    imp[i]=0
+   }
+   // Backward Euler complementarity solve. A link pulls on one strand only.
+   // Each bushing can load either tooth flank, with free travel between flanks.
+   for(let it=0;it<14;it++){
+    let residual=0
+    for(let j=0;j<3;j++){
+     const i=(it&1)?2-j:j,k=h*s.stiffness[i],delta=base[i],w=v[i]-v[i+1]
+     const bias=k*delta+A[i]*(w+(inv[i]+inv[i+1])*imp[i])
+     const next=D[i]*(Math.max(0,bias-k*play[i])+Math.min(0,bias+k*play[i]))
+     const change=next-imp[i]
+     v[i]-=inv[i]*change;v[i+1]+=inv[i+1]*change
+     imp[i]=next;residual=Math.max(residual,Math.abs(change))
+    }
+    if(residual<1e-9)break
+   }
+   for(let i=0;i<4;i++)x[i]+=h*v[i]
+   torque+=imp[2]*R
+   s.tight=Math.max(imp[1],0)/h/s.rows;s.returnN=Math.max(-imp[1],0)/h/s.rows
+   s.peak=Math.max(s.peak,s.tight,s.returnN)
+  }
+  s.out=torque/dt
+  return s.out
+ }
+ function frame(s,sign=1){
+  const r=sign/s.R,x=s.x
+  return [r*(x[0]-x[3]),r*(x[1]-x[3]),r*(x[2]-x[3]),s.tight,s.returnN,s.skips]
+ }
+ function pose(q,a){
+  const c=q.chain26||{}
+  return {T0018:[a.LowPivotDrive,c.low],T0023:[a.LowPivotDrive,c.low],
+    T0029:[a.HighPivotDrive,c.high],T0035:[a.HighPivotDrive,c.high],
+    T0064:[a.Shoulder+.309,c.slap],T0075:[a.Tray,c.tray],T0085:[a.Elbow-.588,c.fold],R0020:[a.TransferOut,c.index]}
+ }
+ // Closed equal-sprocket polygon. A common angular phase gives exactly 0.25 in
+ // between adjacent pins, including over the transition from a span to a wrap.
+ function path(spec,angle,state){
+  const {n,links:N,centerIn:L}=spec,l=(N-n)/2,a=TAU/n,R=.125/Math.sin(Math.PI/n)
+  // First wrap is the driven side for the four pivot paths.
+  const left=angle+(state?.[['T0085','T0064','T0075','R0020'].includes(spec.id)?1:2]||0),right=angle+(state?.[['T0085','T0064','T0075','R0020'].includes(spec.id)?2:1]||0)
+  const t=Math.round((right+left)*.5/a),b=left-t*a,c=right-t*a
+  const X=R*Math.sin(b),Y=R*Math.cos(b),U=R*Math.sin(c),V=R*Math.cos(c)
+  return (i,p)=>{
+   let j=((i+t)%N+N)%N
+   if(j<l){p.x=X+(L+U-X)*j/l;p.y=-Y+(Y-V)*j/l}
+   else if((j-=l)<n/2){p.x=L+R*Math.sin(j*a+c);p.y=-R*Math.cos(j*a+c)}
+   else if((j-=n/2)<l){p.x=L-U+(U-X-L)*j/l;p.y=V+(Y-V)*j/l}
+   else {j-=l;p.x=-R*Math.sin(j*a+b);p.y=R*Math.cos(j*a+b)}
+   return p
+  }
+ }
+ function layout(T,d,parts){
+  const records=new Map(d.items.map(i=>[i[0],i])),left={},right={},matrix=new T.Matrix4()
+  const rows=d.chain25.map(spec=>{
+   const root=records.get(spec.id),frame=new T.Matrix4().makeRotationFromEuler(new T.Euler(...root[6],'ZYX'))
+   frame.setPosition(...root[5]);const R=.125/Math.sin(Math.PI/spec.n)
+   frame.multiply(new T.Matrix4().makeTranslation(0,R,0))
+   const nodes=Array.from({length:spec.links},(_,i)=>{
+    const id=i?spec.id+'-L'+String(i+1).padStart(3,'0'):spec.id
+    const a=records.get(id),inv=new T.Matrix4().makeRotationFromEuler(new T.Euler(...a[6],'ZYX')).setPosition(...a[5]).invert()
+    return {id,part:parts.get(id),inv,i}
+   })
+   return {frame,nodes,spec}
+  })
+  return function(q,a,apply){
+   const phases=pose(q,a)
+   for(const row of rows){
+    const [angle,state]=phases[row.spec.id]
+    if(row.last===angle&&row.e1===state?.[1]&&row.e2===state?.[2])continue
+    row.last=angle;row.e1=state?.[1];row.e2=state?.[2]
+    const pin=path(row.spec,angle,state)
+    for(const node of row.nodes){
+     if(!node.part)continue
+     pin(node.i,left);pin(node.i+1,right)
+     matrix.makeRotationZ(Math.atan2(right.y-left.y,right.x-left.x)).setPosition(left.x,left.y,0).premultiply(row.frame)
+     apply(node,matrix)
+    }
+   }
+  }
+ }
+ return {drives,make,run,frame,path,layout,pose}
+}
+
+
 function prepare(T,data,lite){
  const batches=new Map(),v=new T.Vector3(),rot=new T.Euler()
  for(const [id,label,k,index,color,p,a,mat,sys] of data.items){
   const [vs,fs]=data.mesh[index],side23=/^Sponsor face/.test(label)?Math.sign(p[1]):0,glass=!side23&&/polycarbonate|shield040/i.test(mat),bumper=sys==='A01'&&['#1052c3','#073d9d'].includes(color.toLowerCase())
-  const key=[k,sys,glass,bumper,side23].join('/')
-  if(!batches.has(key))batches.set(key,{k,sys,glass,bumper,side23,pts:[],rgb:[],faces:[],records:[]})
+  const strand=/#25 (single|duplex) (Inner|Outer) link/.test(label)?id.slice(0,5):''
+  const key=[k,sys,glass,bumper,side23,strand].join('/')
+  if(!batches.has(key))batches.set(key,{k,sys,glass,bumper,side23,strand,pts:[],rgb:[],faces:[],records:[]})
   const b=batches.get(key),base=b.pts.length/3,c=new T.Color(bumper?0xffffff:color)
   rot.set(...a,'ZYX')
   const start=b.faces.length*3
@@ -70,7 +193,7 @@ function prepare(T,data,lite){
    b.pts.push(v.x+p[0],v.y+p[1],v.z+p[2]);b.rgb.push(c.r,c.g,c.b)
   }
   for(const j of fs)b.faces.push(j+base)
-  b.records.push({start,label:id+' · '+label})
+  b.records.push({start,base,count:vs.length/3,id,label:id+' · '+label})
  }
  for(const b of batches.values()){
   const g=new T.BufferGeometry()
@@ -97,7 +220,13 @@ function angles(e,t){
     }
     E.FoldReturn=E.Elbow-.588; E.Index = a % 0.71, E.TransferIn = E.TransferOut = E.Return = a * Math.PI * 25.4 / 50, E.Feed = -(e.feed??a)/.89, E.FeedGear = -E.Feed, E.HoistOut = n * Math.PI * 25.4 / 85, E.HoistIn = -E.HoistOut;
     for (let r in t.links) r.includes("Pulley") && (E[r] = E.HoistOut * (r.startsWith("Frame") ? 1 : 0.5));
-    for (let [r, [l, h]] of Object.entries(t.followers)) E[r] = (E[l] || 0) * h;
+    const drive26=e.chain26||{}
+    E.TransferIn+=drive26.index?.[0]||0
+    E.FoldReturn+=drive26.fold?.[0]||0
+    for (let [r, [l, h]] of Object.entries(t.followers)) {
+      let delta=r==='LowBridge'?drive26.low:r==='HighBridge'?drive26.high:r==='Output788'?drive26.slap:r==='Output796'?drive26.tray:null
+      E[r] = (E[l] || 0) * h + (delta?.[0]||0)
+    }
     for (const side of ['L','R']){
       const drive=E.Return*.689+E.Tray*.5883
       E['RampRoll'+side+'0']=-drive/.5883
@@ -133,10 +262,10 @@ function angles(e,t){
         E[K+'Dog23']=Math.max(.088*Math.min(1,Math.max(0,open||0)),dogTravel24(theta*w));
       }
     }
-;return E;
+E.chainState26=e.chain26;return E;
 }
 function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
- const root=new T.Group(),links={},meshes=[],mats={}
+ const root=new T.Group(),links={},meshes=[],mats={},chains=new Map()
  for(const [k,d] of Object.entries(data.links)){
   const g=links[k]=new T.Group();g.name=k;g.matrixAutoUpdate=false
   ;(links[d.parent]||root).add(g)
@@ -145,11 +274,32 @@ function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
  for(const b of templates.get(data)){
   const key=b.side23?'panel'+b.side23:b.bumper?'b':b.glass?'g':'m'
   const mat=mats[key]??=b.side23?panelArt23(T,b.geometry,b.side23):new T.MeshStandardMaterial({vertexColors:true,color:b.bumper?color:0xffffff,roughness:.52,metalness:.23,flatShading:true,side:T.DoubleSide,transparent:b.glass,depthWrite:!b.glass,opacity:b.glass?.38:1})
-  const obj=new T.Mesh(inspect?b.geometry.toNonIndexed():b.geometry,mat);obj.name=b.sys+' '+b.k;obj.userData.records=b.records;links[b.k].add(obj);meshes.push([obj,b.sys])
+  const obj=new T.Mesh(inspect?b.geometry.toNonIndexed():b.strand?b.geometry.clone():b.geometry,mat);obj.name=b.sys+' '+b.k;obj.userData.records=b.records;links[b.k].add(obj);meshes.push([obj,b.sys])
+  if(b.strand){
+    const attr=obj.geometry.attributes.position,rest=attr.array.slice()
+    obj.frustumCulled=false
+    for(let i=0;i<b.records.length;i++){
+      const {id,start,base,count}=b.records[i],first=inspect?start:3*base
+      const end=inspect?(b.records[i+1]?.start??rest.length):first+3*count
+      chains.set(id,{attr,rest,first,end,obj})
+    }
+  }
  }
  const axis=new T.Vector3(),center=new T.Vector3(),temp=new T.Vector3()
+ const walk26=BeanChains26().layout(T,data,chains),delta=new T.Matrix4()
  root.updatePose=(pose,filter='')=>{
   const q={...data.home,...pose},v=angles(q,data)
+  walk26(q,v,({part:{attr,rest,first,end,obj},inv},m)=>{
+   const a=delta.multiplyMatrices(m,inv).elements,b=attr.array
+   for(let i=first;i<end;i+=3){
+    const x=rest[i],y=rest[i+1],z=rest[i+2]
+    b[i]=a[0]*x+a[4]*y+a[8]*z+a[12]
+    b[i+1]=a[1]*x+a[5]*y+a[9]*z+a[13]
+    b[i+2]=a[2]*x+a[6]*y+a[10]*z+a[14]
+   }
+   attr.needsUpdate=true
+   obj.geometry.boundingSphere=null
+  })
   for(const [k,d] of Object.entries(data.links)){
    const g=links[k],a=Number.isFinite(v[k])?v[k]:0
    axis.fromArray(d.axis);center.fromArray(d.center)
@@ -161,5 +311,41 @@ function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
  }
  root.updatePose(data.home);return root
 }
-globalThis.BeanR9={load,rig,systems}
+// Playground supplies the arm and index trajectories. Solve the driving sprocket,
+// both wraps and the opposing span load with those moving output constraints.
+// This observer is separate for each match robot. Scrubbing resets the drive.
+function matchChains26(){
+ const system=BeanChains26(),states={}
+ const spec={low:[.421,36],high:[.421,36],slap:[.0375,17.2],tray:[.01408,6.7],index:[.000495,1.56],fold:[.000055,.05]}
+ let last
+ return (pose,tick)=>{
+  if(!Number.isFinite(tick))return pose
+  const frames=tick-last
+  const goal={low:-(pose.lean||0)*48/18,high:-(pose.tilt||0)*48/18,
+   slap:-1.631*(pose.deploy||0)+(pose.shoulder||0),
+   tray:-(pose.tray??(pose.deploy||0)*2.0494),
+   fold:-.418*(pose.deploy||0)+(pose.elbow||0),
+   index:(pose.belt||0)*Math.PI*25.4/50}
+  const q={...pose,chain26:{}}
+  for(const [key,angle] of Object.entries(goal)){
+   const [J,max]=spec[key]
+   let s=states[key]
+   if(!s||frames<0||frames>15||Math.abs(angle-s.x[3]/s.R)>4){
+    s=states[key]=system.make(key,J,Infinity,angle)
+   }else if(frames>0&&(Math.abs(angle-s.x[3]/s.R)>1e-7||s.v.some(v=>Math.abs(v)>1e-5))){
+    const rate=(angle-s.x[3]/s.R)*60/frames
+    s.v[3]=rate*s.R
+    for(let i=0;i<frames*5;i++){
+     const torque=J*(rate-s.v[0]/s.R)*60
+     system.run(s,Math.min(max,Math.max(-max,torque)),0,1/300)
+    }
+   }
+   q.chain26[key]=system.frame(s)
+  }
+  last=tick
+  return q
+ }
+}
+
+globalThis.BeanR9={load,rig,systems,matchChains26}
 })()

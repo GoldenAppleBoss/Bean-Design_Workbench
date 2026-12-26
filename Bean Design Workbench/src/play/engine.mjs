@@ -38,8 +38,8 @@ function add(game,group,entries){
  for(const [id,name,cap,climb,speed,rate,type=games[game].piece,extra=''] of entries)
   library[id]={id,name,group,game,cap,climb,speed:+(speed*1.037).toFixed(3),rate,type,extra}
 }
-add('crystal','BEAN studies',[['strata','Onyx v25 · Preview',1,1,4.8,0],['sounder','Sounder',1,1,4.6,0]])
-add('beforecore','BEAN studies',[['biobean','BioBean v3',2,1,4.35,1.43]])
+add('crystal','BEAN studies',[['strata','Onyx v26 · Preview',1,1,4.8,0],['sounder','Sounder',1,1,4.6,0]])
+add('beforecore','BEAN studies',[['biobean','BioBean v3.1',2,1,4.35,1.43]])
 add('heist','BEAN studies',[
  ['summit','Lowline Summit',6,3,4.8,4],['h2','Lowline H2',6,2,4.7,3.8],['hopper','Lowline H',6,0,5.1,3.8],
  ['secure','Lowline C2',6,2,4.6,3.3],['climb','Lowline C',6,2,4.5,3.25],['park','Lowline S',6,0,4.9,3.2],
@@ -856,7 +856,7 @@ export class Match{
   }
   if(this.key!=='crystal'&&enabled&&this.ticks>stop&&(this.left>this.g.end||player>=0))shareLanes(this,this.left<=this.g.end)
   this.physics.tick(!enabled)
-  if(this.key==='crystal')caveTick(this)
+  if(this.key==='crystal'){caveTick(this);for(const b of this.bots)b.cadTick=this.ticks}
   if(this.ticks===start)for(let b of this.bots){
    if(this.key==='crystal'&&Math.abs(b.x-b.spawn)>b.hx*Math.abs(cos(b.a))+b.hy*Math.abs(sin(b.a))+.026)this.award(b,2,'Leave')
    if(this.key==='reef'&&Math.abs(b.x-b.spawn)>b.hx*Math.abs(cos(b.a))+b.hy*Math.abs(sin(b.a))+.026)this.award(b,3,'Leave')

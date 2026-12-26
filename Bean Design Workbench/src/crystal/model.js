@@ -1,4 +1,4 @@
-// BEAN Onyx v25 • Team 1833 • inches, X scoring direction, Z up
+// BEAN Onyx v26 • Team 1833 • inches, X scoring direction, Z up
 (function(root){
 const PI=Math.PI,half=PI/2,D=PI/180,gun='#21272d',rubber='#13171d',silver='#acbac2',ice='#ecf3f5',
  gold='#b99756',jade='#1988ed',dark='#174e96',ink='#101419',white='#cffff2'

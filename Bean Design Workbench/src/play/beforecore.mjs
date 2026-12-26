@@ -684,6 +684,16 @@ export class BeforeCore{
    this.human()
    // Publish the human command first, regardless of station number.
    const driver=this.t>=15?this.bots[player]:null
+   // All three Barn lanes earn the same points. Once per endgame, keep
+   // partners in their approach order instead of forcing crossed paths.
+   if(this.left<=20&&!this.assignedBarn){
+    this.assignedBarn=true
+    for(const team of [0,1]){
+     const free=this.bots.filter(b=>b.team===team&&b!==driver&&!b.engaged)
+     const docks=free.map(b=>b.dock).sort((a,b)=>a.y-b.y)
+     free.sort((a,b)=>a.y-b.y||a.i-b.i).forEach((b,i)=>{b.dock=docks[i]})
+    }
+   }
    for(const b of this.bots)if(b!==driver)b.live=b.collecting=false
    if(driver)this.drive(driver,u)
    for(const b of this.bots)if(b!==driver)this.drive(b,null)

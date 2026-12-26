@@ -26,7 +26,7 @@ from scipy.spatial import ConvexHull
 group=collections.defaultdict(list)
 for i in items:
  n=i[1];v=mesh[i[3]][0]@i[8][:3,:3].T+i[8][:3,3]
- key='tread' if n=='Cleated tread' else 'wheel' if 'X2i wheel' in n else 'rigid'
+ key='tread' if n=='Barn traction loop' else 'wheel' if 'X2i wheel' in n else 'rigid'
  group[i[6],key].append(v)
 for k,arr in group.items():
  v=np.vstack(arr)
@@ -38,7 +38,7 @@ for t,x,z,a,leg,phase in route:
   A=M@pose(k,0,0,leg);v=vs@A[:3,:3].T+A[:3,3]
   g[part].append(min(v[:,2].min(),(v[:,0]*.6+v[:,2]*.8).min()))
  rows.append([t,phase,*[round(min(g[j]),4) for j in ['wheel','tread','rigid']]])
-with open('route-clearance.csv','w') as f:
+with open('route-clearance.csv','w',newline='') as f:
  w=csv.writer(f);w.writerow(['time','phase','drive mm','tread mm','structure mm']);w.writerows(rows)
 results['minimum clearance']=[min(row[i] for row in rows) for i in [2,3,4]]
 results['peak unsupported gap']=max(min(row[2:4]) for row in rows)
@@ -51,7 +51,7 @@ def dist(a,b,r=0):
  return np.hypot(x-u-t*l,z-v-t*j)-r
 A,B,E,N=D['rollers_mm'];h,k,t=D['ramp_mm'];l=D['lip_mm']
 top=np.minimum.reduce([dist(A,E,24.199),dist(E,N,20.199),dist(*D['crown_mm']),dist(D['rear_mm'],D['rear_mm'],33.748),dist(P[::2],D['meter_mm'][0],33.748)])
-bt=np.minimum.reduce([z,dist(B,B,16.05),dist(h,k),dist(k,t),dist(*D['bridge_mm']),dist(*D['floor_mm']),dist(D['base_mm'],D['base_mm'],33.748),dist(l,l,17.037),dist((-38.11,168.35),D['meter_mm'][1],33.748)])
+bt=np.minimum.reduce([z,dist(B,B,15.875),dist(h,k),dist(k,t),dist(*D['bridge_mm']),dist(*D['floor_mm']),dist(D['base_mm'],D['base_mm'],33.748),dist(l,l,17.037),dist((-38.11,168.35),D['meter_mm'][1],33.748)])
 for d in [124.46,147.32,170.18]:
  vals=(min((d*.5-top).min(),(d*.5-bt).min()),(d-top-bt).max(),float(np.mean((top<d/2)&(bt<d/2))))
  print(d,vals);results[str(d)]=vals

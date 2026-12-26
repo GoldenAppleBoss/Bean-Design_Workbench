@@ -1,14 +1,10 @@
-﻿System,Type,Description,Material,Occurrences
+System,Type,Description,Material,Occurrences
 Barn,Custom,Arm boss,6061,16
 Barn,Custom,Backstop clutch,Steel,4
 Barn,Custom,Barn carrier,6061,2
 Barn,Custom,Barn root,6061,4
-Barn,Custom,Barn sprocket hub,PA6-CF,12
 Barn,Custom,Carrier strut,6061,4
-Barn,Custom,Cleated tread,Elastomer,384
-Barn,Custom,Crawler carcass,Cord,4
 Barn,Custom,Crawler cheek,6061,8
-Barn,Custom,Crawler cross tie,6061,16
 Barn,Custom,Parallel lift arm,6061,8
 Barn,Custom,Reduction chain,Cord,2
 Barn,Custom,Reduction side plate,6061,2
@@ -21,7 +17,9 @@ Electrical,Custom,Battery angle stop,6061,2
 Electrical,Custom,Pull strap,Fabric,2
 Electrical,Custom,Strap return,Fabric,4
 Electrical,Custom,Tiedown eye,6061,4
-Frame,Custom,1833 sewn digit,Fabric,76
+Frame,Custom,BEAN 1833 numeral 1,Fabric,4
+Frame,Custom,BEAN 1833 numeral 3,Fabric,8
+Frame,Custom,BEAN 1833 numeral 8,Fabric,4
 Frame,Custom,Bumper backer,Backer,4
 Frame,Custom,Bumper cover,Bumper foam,4
 Frame,Custom,Cross pan • router profile,6061,1
@@ -52,7 +50,6 @@ Launcher,Custom,Retention ring,6061,4
 Launcher,Custom,Upper launcher guard,Polycarbonate,1
 Launcher,Envelope,Meter reduction space,Purchased envelope,1
 Launcher,Envelope,Pitch brake reduction space,Purchased envelope,1
-Protection,Custom,Beam shim,6061,12
 Protection,Custom,Belt edge guard,Polycarbonate,2
 Protection,Custom,Bumper hardpoint,6061,16
 Protection,Custom,Glass,Polycarbonate,2
@@ -63,14 +60,12 @@ Protection,Custom,Status light,PA6-CF,4
 Protection,Custom,Vision mounting foot,6061,2
 Protection,Custom,Vision ring,6061,2
 Protection,Envelope,Optical housing,Purchased envelope,2
-Slapdown,Custom,Bias pad,Elastomer,120
 Slapdown,Custom,Fold stop,Elastomer,4
 Slapdown,Custom,Hinge bearing,Steel,2
 Slapdown,Custom,Hinge gusset,6061,2
 Slapdown,Custom,Hinge riser,6061,2
 Slapdown,Custom,Hinge stay,6061,2
 Slapdown,Custom,Hinge tower,6061,2
-Slapdown,Custom,Lift sleeve,Elastomer,5
 Slapdown,Custom,Passive squaring rail,PA6-CF,6
 Slapdown,Custom,Ramp cross spacer,6061,4
 Slapdown,Custom,Replaceable inlet shoe,Polycarbonate,2

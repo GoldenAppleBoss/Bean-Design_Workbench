@@ -29,7 +29,7 @@ for(const [age,x] of [[.0363,mouth.x],[.0683,.585],[.1421,.520],[.1993,.470],[.2
  const pose=pickPose({j:0,age,side:0,z:.07366,forward:mouth.face})
  assert(Math.abs(pose[0]-x)<1e-6)
 }
-for(const [x,gap] of [[mouth.x,129.2],[.158610248,131.188],[-.27,130]]){
+for(const [x,gap] of [[mouth.x,129.2],[.158610248,129.186],[-.27,130]]){
  assert(Math.abs(seedShape(x,0)[1]*147.32-gap)<.05)
 }
 // Do not drop the intake onto a Seed, even if a driver holds intake

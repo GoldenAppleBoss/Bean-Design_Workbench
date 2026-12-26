@@ -11,7 +11,9 @@ const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/di
 const read=n=>fs.readFileSync(new URL(n,root))
 globalThis.fetch=async url=>new Response(read(url))
 for(const [file,mesh,n] of [['BeforeCore.step','beforecore',604],['BioBean-v1.step','biobean',1183]]){
- const hash=createHash('sha256').update(gunzipSync(read(file+'.gz'))).digest('hex')
+ // The beforeCore source hash uses LF while the distributed field STEP uses CRLF.
+ const raw=gunzipSync(read(file+'.gz'))
+ const hash=createHash('sha256').update(mesh==='beforecore'?Buffer.from(raw.toString('latin1').replaceAll('\r\n','\n'),'latin1'):raw).digest('hex')
  const pack=JSON.parse(gunzipSync(read(mesh+'.bin')))
  assert.equal(pack.sourceSha256||pack.source,hash)
  assert.equal(pack.parts.length,n)
@@ -23,13 +25,25 @@ for(const [file,mesh,n] of [['BeforeCore.step','beforecore',604],['BioBean-v1.st
 const v3=JSON.parse(gunzipSync(read('biobean3.bin')))
 const index=JSON.parse(read('BioBean-v3.step.json'))
 assert.equal(index.sha256,v3.source)
-assert.equal(v3.parts.length,1560)
-assert.equal(v3.solids,2227)
-assert.equal(new Set(v3.parts.map(p=>p[0])).size,1560)
+assert.equal(v3.parts.length,992)
+assert.equal(v3.solids,1683)
+assert.equal(new Set(v3.parts.map(p=>p[0])).size,992)
 assert(v3.parts.every(p=>v3.review[p[0]]))
-assert.equal(v3.parts.filter(p=>v3.review[p[0]][2]).length,644)
+assert.equal(v3.parts.filter(p=>v3.review[p[0]][2]).length,689)
 assert.equal(v3.parts.filter(p=>p[1].includes('Swerve X2i')).length,4)
 assert.equal(v3.parts.filter(p=>p[1].includes('Launch flex wheel')).length,18)
+// One installed belt per Barn pod. No separately modeled cleats, lift keys or faux digit strokes.
+for(const [name,n] of [['Barn traction loop',4],['Barn traction 30T HTD',12],['Pod cross spacer',20],['Pod locking nut',20],['Pod BHCS',20],['Lift roller silicone',1],['Cleated tread',0],['Bias pad',0],['1833 sewn digit',0]]){
+ assert.equal(v3.parts.filter(p=>p[1]===name).length,n,name)
+}
+assert.equal(v3.parts.filter(p=>p[1].startsWith('BEAN 1833 numeral')).length,16)
+assert(v3.parts.filter(p=>p[1]==='Bumper cover').every(p=>p[4]==='#1253bb'))
+assert(v3.parts.filter(p=>p[5]==='6061').every(p=>p[4]==='#b8bfc4'))
+assert.equal(v3.parts.filter(p=>v3.review[p[0]][0].startsWith('Custom')).length,289)
+for(const track of v3.tracks){
+ const length=track.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-track[i][0],z-track[i][1]),0)
+ assert(Math.abs(length-550)<.02)
+}
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
 assert.equal(v2.source,createHash('sha256').update(gunzipSync(read('BioBean-v2.step.gz'))).digest('hex'))
 assert.equal(v2.parts.length,2862)
@@ -92,15 +106,15 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].empty,56.400986)
+assert.equal(m.bots[0].empty,56.930276)
 assert.equal(m.bots[0].top,.696495)
 const field=await cad('beforecore')
 const body=await robot(m.bots[0])
 const size=()=>new Box3().setFromObject(body,true).getSize(new Vector3())
 const checkSize=(x,y,z)=>assert(size().distanceTo(new Vector3(x,y,z))<.001,'CAD envelope in metres')
-checkSize(.8662,.8662,.697273)
+checkSize(.8662,.8662,.696358)
 body.tick({...m.bots[0],mouth:1})
-checkSize(1.08660,.8662,.48757)
+checkSize(1.08660,.8662,.486654)
 body.tick(m.bots[0])
 assert.equal(m.inventory(),60);assert.equal(m.pieces.length,0)
 assert(m.bots.every(b=>b.load===1))
@@ -135,7 +149,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · 2227 v3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · 1683 v3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

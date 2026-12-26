@@ -544,5 +544,92 @@
     "operation": "electric",
     "drawing_url": "",
     "id": "283a3e78-b348-4ff8-8b93-8b32dd495556"
+  },
+  "0993": {
+    "sku": "WCP-0993",
+    "description": "30t x 15mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-0993.step",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-5mm%20HTD%20Pulleys.PDF",
+    "supplier_onshape_url": "https://cad.onshape.com/documents/98da840926f598cfe391305f/w/072c20126fc27627268af914/e/d03b455bfe6196bfc6684880",
+    "local_file": "WCP-0993.step",
+    "sha256": "8133c3e09eb974360b5d61c1242a09b8fbcd562f23148702d9f900ee4bf97537",
+    "geometry": "Full supplier STEP.",
+    "operation": "import",
+    "family": "HTD 5mm Pulley - 1/2\" Hex Bore (WCP)",
+    "id": "0e5ac0be-dc09-480a-a3c0-e2b62446faa7",
+    "onshape_url": "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/29cae36ae62d76ea35cdb937/e/b568cf62768f549c2f067e7c"
+  },
+  "SIL": {
+    "sku": "ZUSA-HT-2438",
+    "description": "Silicone tubing, 1 inch ID x 1-1/4 inch OD",
+    "step_url": "",
+    "drawing_url": "https://www.fixsupply.com/zusa-ht-2438-3a-fda-silicone-tubing-1-id-x-1-1-4-od-x-25-ft-long",
+    "operation": "dimensioned",
+    "sha256": "",
+    "geometry": "Catalog dimensions. Cut to 374 mm and bond to roller."
+  },
+  "0258": {
+    "sku": "WCP-0258",
+    "description": "#10-32 x 1.750\" L BHCS (Steel, Black Oxide) (50-Pack)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-0258.step",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-WCP%20Bolts.PDF",
+    "supplier_onshape_url": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/2ceeb99629d25759c297d3f3",
+    "local_file": "WCP-0258.step",
+    "sha256": "a4edcf68326a5051bc762d88219e9ca0da0f9fd1cd04bca4fda9db8a84802110",
+    "geometry": "Full supplier STEP.",
+    "operation": "import",
+    "family": "#10-32 Bolt (WCP)",
+    "id": "a808aede-2c9d-4ec2-94af-5a57de7d8531",
+    "onshape_url": "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351/v/9dc50e5092e6c52392b34c02/e/bc4827d8008def3cccff3e06"
+  },
+  "0326": {
+    "sku": "WCP-0326",
+    "description": "#10-32 Thin Lock Nut (100-Pack)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-0326.step",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-WCP%20Thin%20Lock%20Nuts.PDF",
+    "supplier_onshape_url": "https://cad.onshape.com/documents/cc2340607935872c197bbc10/w/c168408fcb24afe73c14f58c/e/50ea3f98dc76c8f6c2e0ddfe",
+    "local_file": "WCP-0326.step",
+    "sha256": "3223f58820d368842511ac43a72a78310b729ec05beeb264b48865b517684fd1",
+    "geometry": "Full supplier STEP.",
+    "operation": "import"
+  },
+  "0226": {
+    "sku": "WCP-0226",
+    "description": "1-1/8\" WD x .196\" ID x 3/8\" OD Aluminum Spacers (5-Pack)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-0226.step",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-Aluminum%20Spacers.PDF",
+    "supplier_onshape_url": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/701b63b6b275f8f2c937ea69",
+    "local_file": "WCP-0226.step",
+    "sha256": "e0d3dae0138ffd010adbe72d23f39a79a83f0db7173d4c89d2c883e698639c16",
+    "geometry": "Full supplier STEP.",
+    "operation": "import"
+  },
+  "0259": {
+    "sku": "WCP-0259",
+    "description": "#10-32 x 2.000\" L BHCS (Steel, Black Oxide) (50-Pack)",
+    "step_url": "https://wcproducts.info/files/frc/cad/WCP-0259.step",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-WCP%20Bolts.PDF",
+    "supplier_onshape_url": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/4623a6425403d7f6f33663ba",
+    "local_file": "WCP-0259.step",
+    "sha256": "d3c4b589469679350bbf45a4e896d9b7a31effe006b7024f3115d47531c145be",
+    "geometry": "Full supplier STEP.",
+    "operation": "import",
+    "family": "#10-32 Bolt (WCP)",
+    "id": "a808aede-2c9d-4ec2-94af-5a57de7d8531",
+    "onshape_url": "https://cad.onshape.com/documents/77461d97ef7c9d816f0c7351/v/9dc50e5092e6c52392b34c02/e/bc4827d8008def3cccff3e06"
+  },
+  "2291": {
+    "sku": "WCP-2291",
+    "description": "110t x 15mm Wide Rubber Coated Timing Belt (HTD 5mm, 45A)",
+    "step_url": "",
+    "drawing_url": "https://wcproducts.info/files/frc/drawings/Web-Rubber%20Coated%20HTD%20Timing%20Belts.pdf",
+    "supplier_onshape_url": "",
+    "sha256": "",
+    "drawing_sha256": "6fc2fbf438e8253856d47cdfceba60f1fe0d2e2aad10e1aeeb55e722e3e7cf52",
+    "geometry": "Routed belt from catalog tooth count, 5 mm pitch and width. Smooth path without individual teeth. No supplier STEP.",
+    "operation": "routed",
+    "family": "Generic Belt",
+    "id": "696f45de-2550-4c0a-bb53-f8478311ad5f",
+    "onshape_url": "https://cad.onshape.com/documents/3b1327a7833c100083f0c653/v/1d3f1baa433a509f7f53e673/e/08ec6b96e716b1b767ec5db3"
   }
 }

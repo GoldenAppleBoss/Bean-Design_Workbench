@@ -1,5 +1,5 @@
 import {opening} from './bio-pick.mjs'
-export const bioFiles=`<div class="biofiles"><a href="BioBean-v3.step.json" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">BioBean v3 STEP ↓</a><a href="biobean3.csv" download>Parts BOM ↓</a><a href="BeforeCore.step.gz" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">Field STEP ↓</a><a href="inspect.html?inspect=biobean" target="_blank" rel="noopener">Inspect BioBean ↗</a></div>`
+export const bioFiles=`<div class="biofiles"><a href="BioBean-v3.step.json" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">BioBean v3.1 STEP ↓</a><a href="biobean3.csv" download>Parts BOM ↓</a><a href="BeforeCore.step.gz" download onclick="event.preventDefault();window.downloadFieldSTEP(this)">Field STEP ↓</a><a href="inspect.html?inspect=biobean" target="_blank" rel="noopener">Inspect BioBean ↗</a></div>`
 export const bioRules=`<p><b>beforeCore · 7691</b> &nbsp; 15 seconds of auto, a 3-second transition, then 135 seconds of teleop. Score assessment runs for 3 seconds after the buzzer.</p>
  ${bioFiles}
  <h3>Play for the release</h3><p>All six BioBeans begin on the colored L lines with one preload apiece. The remaining 54 Seeds are split equally behind the two alliance ends. Human players feed untouched stock automatically. Each robot can carry two.</p>

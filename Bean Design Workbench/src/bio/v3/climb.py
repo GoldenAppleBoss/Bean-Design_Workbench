@@ -3,44 +3,63 @@ a=7
 track=[]
 for s,side in [(-1,'R'),(1,'L')]:
  link='Truck'+side
- # triangular drive drums, 96 traction bars on a nominal quarter inch pitch
- h=math.sqrt(((609.6-131-2*pi*27.5)/2)**2-65.5**2)
+ # Three equal stock pulleys. Belt pitch line = triangle perimeter + 30 pitches.
+ # Leave the two lower axes in place. Solve upper axis height for 110 teeth.
+ teeth=30
+ h=math.sqrt(((550-131-5*teeth)/2)**2-65.5**2)
  for u in [-1,1]:
   x=257.5*u;pts=[(x-65.5,207),(x+65.5,207),(x,207+h)]
   y=s*338
-  loop('Crawler carcass',pts,y,16,25.91,2.41,black)
-  rim=MultiPoint(pts).convex_hull.buffer(27.5,quad_segs=20).exterior
-  track.append([list(p) for p in rim.coords])
-  for j in range(96):
-   k=rim.length*j/96;pt=rim.interpolate(k);dx,dz=np.subtract(rim.interpolate((k+.4)%rim.length).coords[0],rim.interpolate((k-.4)%rim.length).coords[0])
-   box('Cleated tread', (pt.x,y,pt.y),(4.4,16,3),dark if j%8 else mint,RUB,(0,-deg(atan2(dz,dx)),0),spin='T'+str(len(track)-1))
+  axis=MultiPoint(pts).convex_hull
+  assert abs(axis.length+5*teeth-550)<1e-8
+  rim=axis.buffer(pitch(teeth),quad_segs=48)
+  track.append([list(p) for p in rim.exterior.coords])
+  # Match coated runs in flow.py. Belt thickness includes a backing allowance.
+  o=axis.buffer(pitch(teeth)+5.1,quad_segs=48).difference(axis.buffer(pitch(teeth)-.48,quad_segs=48))
+  item=plane('Barn traction loop',o,15,(0,y,0),black,'Cord',kg=.067)
+  reg(item,'2291','Routed belt','110T, 550 mm pitch path, three 30T WCP-0993s. Tooth detail omitted.')
+  lengths.append(dict(run='Barn traction '+side+str(u),count=1,part='WCP-2291',pulleys=[30,30,30],
+    teeth=110,pitch_length_mm=550,width_mm=15,centers_mm=[131,134.5,134.5]))
+  # 22.225 pulley body + bearing intrusions on both sides. Check axial stack.
+  half=(28.575+3.175)/2
+  assert half-(7.142-3.175)-11.1125>.5
   for i,(xx,z) in enumerate(pts):
    spin=J('Pod '+side+str(u)+'-'+str(i),(xx,0,z),'y','track',1)
-   spoke('Barn sprocket',xx,z,y,23.5,16,23.5,7,sky,7,NY,spin=spin)
+   purch('Barn traction 30T HTD','0993',(xx,y,z),steel,(90,0,0),spin=spin)
    if i==2:purch('Pod SplineXS adapter','1118',(xx,y,z),steel,(0,0,90),spin=spin)
-   else:hexrod('Tractor axle',(xx,y,z),12.7,36,steel,spin=spin)
+   else:hexrod('Tractor axle',(xx,y,z),12.7,43,steel,spin=spin)
    for sign in [-1,1]:
-    bearing((xx,s*(338+sign*12),z),sign=s*sign)
-    if i!=2:sleeve('Sealed collar',(xx,z),s*(338+sign*16.5),10,1.8,gold,7,spin=spin)
+    bearing((xx,s*(338+sign*half),z),sign=s*sign)
+    if i!=2:sleeve('Sealed collar',(xx,z),s*(338+sign*20.1),10,1.8,gold,7,spin=spin)
   for sign in [-1,1]:
-   v=338+sign*12
+   v=338+sign*half
    o=hull(pts,16).difference(window([(x-38,224),(x+38,224),(x,207+h-28)],6))
    holes=[hole(p) for p in pts]
-   ties=[(x-34,207),(x+34,207),(x-14,207+h-30),(x+14,207+h-30)]
+   ties=[(u*t,207) for t in (226,244,289)]+[(x-14,207+h-30),(x+14,207+h-30)]
    plane('Crawler cheek',o,3.175,(0,s*v,0),gray if sign<0 else blue,AL,'y',holes+[hole(p,2.4892) for p in ties])
-   for p in ties:
-    if sign<0 and abs(p[0])<235 and p[1]==207:continue
-    screw((p[0],s*(v+sign*1.59),p[1]),'y',s*sign,12.7)
-    if sign>0:sleeve('Crawler cross tie',p,y,5,20.8,gray,2.52)
-  motor('Barn traction',(x,316*s,207+h),'y',-s,'44')
-  sleeve('Backstop clutch',pts[-1],318*s,16,4,gold,7,ST)
+  # Stock spacers carry clamp load. Two of the through bolts on each
+  # pod clamp the carrier directly. Heads face the field, nuts inboard.
+  for xx,zz in ties:
+   clamp=zz==207 and abs(xx)<250
+   outer=338+half+1.5875
+   inner=338-half-1.5875-(4.7625 if clamp else 0)
+   def at(y):return xx,s*y,zz
+   purch('Pod cross spacer','0226',at(338),steel,(0,0,90),kg=.00408)
+   purch('Pod BHCS','0259' if clamp else '0258',at(outer+.7874+2.5654),dark,xyz('y',s),kg=.00635 if clamp else .00544)
+   for yc in [outer+.3937,inner-.3937]:purch('No. 10 washer','0197',at(yc),steel,ydir('y',s))
+   purch('Pod locking nut','0326',at(inner-.7874-2.3749),steel,ydir('y',-s),kg=.00136)
+   assert 2*25.4/32 < (50.8 if clamp else 44.45)-(outer-inner)-2*.7874-4.7498 < 5
+  motor('Barn traction',(x,315*s,207+h),'y',-s,'44')
+  sleeve('Backstop clutch',pts[-1],317*s,16,4,gold,7,ST)
  # Rail ties the two wheel pods to the four-bar knees.
- rail('Barn carrier',(-154,207),(154,207),31,326*s,4.7625,blue,holes=[(k*154,207,2.4892) for k in [-1,1]],light=True)
+ rail('Barn carrier',(-154,207),(154,207),31,322.91875*s,4.7625,blue,holes=[(k*154,207,2.4892) for k in [-1,1]],light=True)
  for u in [-1,1]:
-  o=line([(u*85,396),(u*154,207),(u*222,207)],28)
+  o=line([(u*85,396),(u*154,207),(u*244,207)],28)
   o=o.difference(line([(u*95,369),(u*144,234)],12))
-  plane('Carrier strut',o,4.7625,(0,s*316,0),steel,AL,'y',[(x*u,207,2.4892) for x in [154,209,222]])
-  for x in [154,209,222]:screw((x*u,s*313.61,207),'y',-s,12.7)
+  # Relief around the inner tractor bearing and axle. Keep 6 mm of web.
+  o=unary_union([o,circle(u*192,207,19.5)])
+  plane('Carrier strut',o,4.7625,(0,s*318.15625,0),steel,AL,'y',[(x*u,207,2.4892) for x in [154,226,244]]+[(192*u,207,13.5)])
+  for x in [154]:screw((x*u,s*315.775,207),'y',-s,12.7)
   # Bridge between the two upper bearings
   q=[(s*267,458),(s*294,412),(307*s,235)]
   o=unary_union([line(q,28),line([q[0],q[-1]],18)]+[circle(*p,18) for p in q[:2]])
@@ -85,8 +104,7 @@ a=8
 for s in [-1,1]:
  for u in [-1,1]:
   link=('TruckL' if s>0 else 'TruckR')
-  for x in [154,209,222]:
-   sleeve('Beam shim',(x*u,207),s*321,5,5.2,steel,2.6)
+
   link='Base'
   for z in [57.15,82.55]:
    for x in [204,242]:

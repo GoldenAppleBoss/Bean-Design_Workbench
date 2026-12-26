@@ -1,43 +1,41 @@
-# 1833-26o-0000 · Onyx v25
+# 1833-26o-0000 · Onyx v26
 
 ## Engineering preview
 
-The stowed STEP contains 3,800 placements in ten subsystem assemblies. Select Solid STEP for the full robot or Visible pose for a faceted snapshot of the moving mechanism. The master assembly uses millimetres with the intake facing minus Y.
+The exact stowed STEP contains 3,804 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
-The original 20 Kraken motors remain. The revised model includes 992 individual links across eight runs. Link plates, bushings and pins use the RS25 dimensional series. The transfer stage now has a 2.500 in center distance, a 36-link loop and a corrected rotational axis. The fold return carries a flanged bronze sleeve on a shoulder post. The jack pulleys have 20 tooth spaces and a 0.450 in keyed bore. The sensor and controller bodies come from the Pololu 4054 and AndyMark am-3000a STEP files.
+## Wrist and mechanical detail
 
-## Mounts and journals
+The upper Kraken X44 (H0839) winds the common jaw lift. The lower X44 (H0830) drives the feed roller. The four small rectangular units are one roller servo and one jaw servo per side. Both X44s use WCP-0941 solids, with the terminals, housing and moving shafts separated. The sun gear now uses the matching 15-tooth SplineXS section. Recheck actual shortened shafts and retention before machining.
 
-All 188 previously identified positive-volume pairs cleared the revised hardware check. The ledger covers 844 distinct pairs across the hardware and integration passes, including 210 rechecked on the integrated model. These results apply to the tested joints. They do not certify every possible contact on the robot.
+The model also includes lined planet gears, ground pins, bearing races and cages, rivet shells with retained mandrels, threaded hardware and matching panel hardware. Four 25-tooth servo outputs now use a fitted profile and M3 × 6 retainers with 2.52 mm nominal engagement. Verify engagement and retention on the actual servos. The mechanical review covers 149 selected installed pairs. Custom race geometry and nominal supplier threads require confirmation. The battery is still a packaging model. Verify terminal clearance, power distribution and servo protection.
 
-Changes include revised rail and pan holes, shoulder clearances, carrier threads, fastener lands and relocated riser stacks. Selected 10-32 and 1/4-20 screw shanks have helical threads. Purchased parts and several tapped or riveted interfaces still use nominal or minor diameters. The assembly has no native Onshape mates.
+## Ring pickup
 
-The bearing review tested 15 tolerance classes and checked 118 selected solid pairs. The tower shoulders were lowered 0.063 in with a 1/16 in radius. The modeled eye-to-web clearance is at least 0.029 in over the checked pivot range. Inspect production bores and shaft finishes before assembly.
+A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented polycarbonate boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-## Hoist and climber
+Across 18 field pickups and one flat pickup, ground to confirmed handoff took 1.13–1.67 s. The flat start took 1.40 s. The largest measured residual against the instrumented guides was 0.0178 mm. The largest residual overlap at a compliant wheel was 2.113 mm. The two values are separate. They describe sampled solver residuals. Manufactured clearances require separate measurements. Both posts and the Classifier scored in the field tests. The same three releases fell to the carpet in the open-floor tests.
 
-The old hoist block is replaced by a 32T input, 48T idler and 32T output on two 1.250 in centers. The two reversals preserve the 1∶1 ratio. The idler runs on a revised truss. The nominal tooth mesh passed 17 positions over a tooth pitch. The narrow gear faces, carrier joint, retaining collars and post weld require load testing.
+## Eight #25 chains
 
-The winch uses 44-tooth locks, a revised bonded torsion sleeve, mechanical stops at 29° and a first transfer target of 11.285 in. The 45 A stator limit is retained. Tests use 69 kg as the assumed operating mass. The heavy case uses 79.35 kg. Neither value is a measured robot weight.
+The 992 links follow the polygon formed by tangent spans and the wrapped pin centers. Six drive groups share two mirrored pairs of pivot runs. The reduced model integrates the input shaft, two wrap masses and output shaft at 3,600 Hz with two tension-only spans, free travel and unilateral pocket contact. The driver sees reaction torque. The constrained pivot calculation solves relative to the engaged arm. Free pivots integrate both inertias. The fold idler follows the elbow. The drive and return loads switch on reversal. The tests exercise a jam, reversal, momentum transfer, an induced skipped tooth, pitch accuracy and backlash.
 
-| Scenario | Supply V | Seconds | Margin to 15 s | Peak pivot N·m |
-| --- | --- | --- | --- | --- |
-| Low rung | 12.00 | 3.27 | 11.73 | 57.21 |
-| Traversal | 12.00 | 14.33 | 0.67 | 71.72 |
-| Heavy | 12.00 | 14.35 | 0.65 | 71.72 |
-| Voltage sag | 10.50 | 14.52 | 0.48 | 71.72 |
-| Heavy with sag | 10.50 | 14.53 | 0.47 | 71.72 |
+Peak calculated strand forces in N were index 297.1, slap 523.1, tray 201.7, fold 4.1, low 490.0, high 539.0. These are model estimates. The model assumes 0.0008 in effective loaded flank play per wrap, 0.004% free span, 570 kN axial rigidity per row and equal load sharing. Values require measurements. The solver does not resolve individual tooth stresses, out-of-plane whip, wear or fatigue. Playground uses the same link geometry with prescribed output trajectories and a separate match solver. Use the inspector for dynamic transmission tests.
 
-All 21 integrated power interruptions retained support for two simulated seconds. The largest sampled reaction was 65.96 N·m. Peak twist was 19.57° and maximum drop was 0.775 in. Separate sensitivity tests challenged the cartridge with material and spring variation. Those tests reached 26.69° and 82.83 N·m. Verify spring return, capture timing, stiffness, bond integrity and shock survival on a restrained fixture.
+## Climber
 
-## Simulation results
+| Case | Assumed kg | V | Time s | Margin to 15 s | Peak transmitted N·m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| low | 69 | 12 | 2.97 | 12.03 | 31.44 |
+| summit | 69 | 12 | 12.80 | 2.20 | 42.98 |
+| heavy | 79.35 | 12 | 12.80 | 2.20 | 43.00 |
+| sag | 69 | 10.5 | 13.20 | 1.80 | 42.98 |
+| heavysag | 79.35 | 10.5 | 13.20 | 1.80 | 43.00 |
 
-The full run passed 59 scenarios at 120 physics steps per second. These cover 30 climb and fault runs, 22 field runs and seven floor runs. The 18 field pickups took 1.15–1.52 s from ground contact to handoff. Floor intake took 1.38 s. Intentional rung misses and slips lost support. Releases without scoring fixtures fell to the floor.
+The controller overlaps unloaded staging with the approach, waits for confirmed seats and uses the tighter of the commanded and measured hook height limits. All 21 scheduled power cuts held. Of 7,572 additional replay starts above 1.1 in lift, all held. Among 162 near-floor starts, 56 returned to the carpet and 12 missed the 0.10 in clearance criterion. Ten full-solver corner cases held with the 45 ms lock return. The modeled winch reaches 45 A. Confirm the dog springs, damping, hook and line strength and lock response with a restrained bench setup. The solver constrains chassis roll and yaw.
 
-The solver uses simplified contact bodies for speed. It recognizes only registered chain and sprocket contacts meeting plane and pitch criteria. Links are placed at assembly phase. The model does not solve chain whip or tooth loads. The fold return guides the chain and adds no independent actuator. The elbow still uses the coupled deployment model. The climb solver constrains roll and yaw. Playground uses the shared geometry with its own match solver.
+## Verification
 
-## Inspection status
+The 22 field scenarios and seven open-floor scenarios completed 8,063 self-contact sweeps. The 30 climb cases include two induced misses. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-The STEP stream passed the full checksum, reference and assembly scan. OpenCascade reimport checks covered revised components. A complete Onshape import, assembled hardware tests, weld and collar strength, actual bearing fits, dynamic line tension and fatigue life remain unverified. This is a CAD review configuration.
-
-SHA-256 b652683c5a35f9e1f99011731b756c33dd6aaf0f6dbd0570888ccd8485e1930c
+STEP SHA-256 9fe27e8388d38d873201489da125e52915afd4f99355db8d4c4fbdba27c1ed5b

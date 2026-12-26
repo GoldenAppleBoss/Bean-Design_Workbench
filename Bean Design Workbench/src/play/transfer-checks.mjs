@@ -24,8 +24,9 @@ for(let i=0;i<=4000;i++){
  if(!bed)near(scale*diameter,2*z)
  else if(x>303)near(scale*diameter,diameter-pinch)
 }
-assert.deepEqual([...roofs],[0,1,3]);assert.deepEqual([...beds],[0,1,2,3,4,5])
-near(peak,18.12,.01)
+// v3 uses a separate 24.199 mm hinge contact between the bend run and crown.
+assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,2,3,4,5])
+near(peak,19.395,.01)
 console.log('4001 sections from first contact to the fixed receiver. Peak pinch, minimum pinch aft of lead, minimum upper and lower overlap (mm)',...[peak,low,leastUpper,leastLower].map(x=>+x.toFixed(3)))
 // Check the 72 mm split separately. A nominal Seed can lose contact
 // here even if the first handoff into the fixed belts worked.
@@ -36,7 +37,7 @@ for(let j=0;j<=4090;j++){
  least=Math.min(least,above,below);greatest=Math.max(greatest,pinch)
  near(seedShape(seedPose(s*.001,0)[0],0)[1]*diameter,diameter-pinch,1e-6)
 }
-near(least,1.275,.01);near(greatest,19.32,.01)
+near(least,.218,.01);near(greatest,19.632,.01)
 assert(railContact(.5,143).above<0)
 console.log('4091 rail sections. Minimum one-sided overlap and peak pinch (mm)',least.toFixed(3),greatest.toFixed(3))
 // Restart at different X samples. Nominal, half-speed and stopped rollers

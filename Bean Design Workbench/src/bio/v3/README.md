@@ -1,56 +1,52 @@
-# BioBean v3 • BEAN 1833 • beforeCore
+# BioBean v3.1 | BEAN 1833 | beforeCore
 
-**Design review model, 26 December 2026.** The stowed AP214 assembly contains 2,227 solid instances across 1,560 selectable part records in eight systems. Open the STEP for exact surfaces or the offline HTML for inspection and motion. In Workbench use the CAD inspector to select an occurrence, open a supplier reference, isolate its system or play the pickup, Silo, Door and Barn studies. The STEP is 390,586,507 bytes. Its compressed transfer is about 73 MiB.
+This review assembly keeps the two independently served Seed pockets, folding intake, tilting launcher and four Barn pods. It fits the existing v3 asset path. Eight subsystems contain 992 selectable occurrences and 1,683 solid instances. The [test report](validation.md) covers the model limits and remaining work.
 
-## Where the geometry came from
+## What changed
 
-The FRCDesign library index supplies the family IDs and versioned Onshape references. Supplier STEP files supply the geometry. No private Onshape export or mate tree is implied. The BOM separates each geometry treatment. Each displayed ID matches an occurrence in the neutral file. Product references in product-index.csv cover 37 distinct products used here. Each X2i is one module, divided into three motion groups.
+The design now uses **289 custom occurrences**, down from 902. That is a 68% reduction in placed custom components. Repeated parts count once per placement. The 14 reserved spaces remain separate. See the [exception register](exceptions.csv) for a breakdown by subsystem.
 
-| Geometry | Records | Scope |
-|---|---:|---|
-| Direct supplier STEP | 537 | Includes X44 motors, flanged bearings, collars, fasteners, roller hubs, flex wheels, hex pulleys and reversal gears |
-| Supplier subassemblies | 12 | Four WCP-1702 Swerve X2i corner modules, 102 solids each with geared drives and motors. Separate forks and driven wheels |
-| Repaired supplier models | 4 | Three standalone X60 motors and the main breaker |
-| STEP subset | 1 | Four exterior REV PDH solids |
-| Machined stock | 46 | Four drilled WCP-0921 2 × 1 rails cut to 495.3 mm, 39 rounded WCP-0914 shafts, three WCP round roller tubes |
-| Routed belts | 44 | Six WCP belt SKUs. Tangent runs solved from 5 mm pitch and pulley tooth counts. The catalog gives drawings, so these are smooth installed paths without molded teeth |
-| Custom | 902 | Includes 384 cleats, 120 angled lift pads, 76 digit strokes and robot-specific guides, structure, tracks and fittings |
-| Reserved space | 14 | Eight reducer spaces, four Seed sensors and two optical housings |
-
-Each fixed X2i module passed Open Cascade validation with 66 solids after retaining the exterior shells of its two Kraken housings and removing invalid interior voids. The site assembles the two corrected AP214 definitions from the transfer manifest after decompression. The offline STEP already contains the corrected definitions. The SHA-256 in step-verify.txt covers the finished file.
-
-The standalone WCP-0940 file gave a solid validity error on import. The repair retains the largest exterior shell and five other solids, excluding 13 nested shells. The resulting six-solid compound passed Open Cascade validity. The AndyMark breaker was sewn and capped from the supplier surface file, excluding two open nut and washer pairs. The PDH omits its internal terminal detail. See exceptions.csv for the complete custom and reserved-space list. Several pins, retainers, chain components and optical details remain design geometry. Select and fit those items before purchasing.
-
-## Packaging and motion
-
-The lower flywheel motor moved up and inward on a 1:1 belt drive to clear the rear module and climb drive. The upper/lower transfer belts have staggered lanes at the split. Seven central belts carry torque through the fold. The guides and canted pads aim to orient a football broadside without adding actuators. The rear pocket tilts through 33° from its 4° starting angle. The two pockets feed independently. Both intake and pitch remain interlocked during the four-track Barn sequence.
-
-| Check | Result | Limits |
+| Interface | Part choice | Design consequence |
 |---|---|---|
-| Stowed | 866.2 mm square over bumpers, approximately 696.5 mm high above nominal ground | Wheel tessellation extends about 0.78 mm below the nominal floor |
-| Running estimate | 56.40 kg with battery and bumpers, estimated CG height 196 mm, yaw inertia 5.74 kg·m² | CAD densities, assembly allowances and approximate rotating inertia. Wiring and build allowances remain open |
-| Transfer | 147.32 mm broadside section has 0.22 mm minimum one-sided engagement and 19.63 mm peak combined squeeze | A prescribed centerline sampled at 0.1 mm. The margin is small. A 124.46 mm section loses contact and 170.18 mm needs 42.49 mm squeeze |
-| Motion | 61 positions each for deployment, pitch and climb. Remaining cross-link flags are at the hinge collar and upper knee bearings | Triangle screen with nominal geometry, separate joint commands, 0.22 mm broad-phase filter and slight mesh contraction. The static log includes mating surfaces and possible interference |
-| Barn | 611 samples on the nominal 6.1 s aligned route, 3.09 mm minimum rigid clearance | Tread engagement and tire compression are estimates. Validate grip, braking, structural loads and synchronizer torque |
-| Playground | 429 nominal pickup cases seated. Full match conserved all 60 Seeds. Both release paths and climb preview exercised | Scripted physics trials do not establish real foam alignment or performance |
+| Barn traction | Four [WCP-2291 coated belts](https://wcproducts.info/files/frc/drawings/Web-Rubber%20Coated%20HTD%20Timing%20Belts.pdf) on twelve [WCP-0993 pulleys](https://wcproducts.info/files/frc/cad/WCP-0993.step) | Replaces the four carcasses, 384 tread blocks and twelve made-to-order drums. Three equal 30T pulleys give a 150 mm wrapped pitch length. The straight center distances sum to 400 mm, closing the 110T loop at 550 mm. |
+| Pod plates | 20 WCP-0226 through spacers, 20 WCP-0326 nuts, 12 WCP-0258 and 8 WCP-0259 button heads | Two longer bolts at each pod clamp the carrier. The 28.575 mm spacer fixes the plate separation. Concentric relief clears the axle and flanged bearing. |
+| Lift | One 374 mm length of [ZUSA-HT-2438 silicone tube](https://www.fixsupply.com/zusa-ht-2438-3a-fda-silicone-tubing-1-id-x-1-1-4-od-x-25-ft-long) on the WCP-1270 tube | Replaces five sleeves and 120 bonded pads. The passive side guides now provide the alignment. Nominal ID equals roller OD. Validate the bond and grip on foam. |
+| Finish | Unpainted aluminum, black wheels and belts, clear guards, blue bumpers with white forward-slanted numbers | Each numeral is a closed outline, including the counters in the 8. All four sides read 1833. In matches the bumper color follows the alliance. The review view keeps blue. |
 
-Before fabrication, check hex fit and spline engagement at the driven shafts, shaft-end retention, reducer and backstop geometry, screw clearances, continuous steering, wire routing and combined sweeps. Validate both pockets on foam at speed. The tests check the exported hierarchy and the modeled motions. They do not certify every supplier solid, fabrication fit, or game legality.
+The [product index](product-index.csv) covers 44 products and the [BOM](../../../dist/play/biobean3.csv) lists all occurrences. Exactly 689 are linked to supplier CAD or dimensions. FRCDesign family URLs are provided only when matched. The WCP spacer, thin nut and silicone tube have direct manufacturer or catalog links without an asserted FRCDesign family. The silicone model is dimensioned stock. Uncoated metal and elastomer colors are rendered finish approximations.
 
-## Regenerate the assembly
+| Treatment | Records |
+|---|---:|
+| Supplier STEP | 577 |
+| Supplier X2i motion groups | 12 |
+| Repaired models | 4 |
+| REV PDH exterior subset | 1 |
+| Drilled or cut stock | 46 |
+| Cut silicone tube | 1 |
+| Installed timing belt profiles | 48 |
+| Custom | 289 |
+| Reserved space | 14 |
 
-Use Python 3.12 in this folder. The pinned supplier manifest includes hash checks. A supplier revision or missing download stops the import. The first build needs several GB of free space. Coordinates are millimeters with forward X, left Y and Z up, rotated −90° about Z for STEP.
+The X2i groups retain the supplier solids, with invalid nested X60 cavities removed in import1702.py before export. The three other X60s retain the exterior and five leads. The repaired breaker omits two open nut/washer pairs. The PDH retains four exterior solids. Installed belts follow pitch geometry with an allowance for coating and omit individual teeth. The compressed STEP contains the corrected shapes directly.
+
+## Rebuild
+
+Use a clean Python 3.12 directory and UTF-8 mode on Windows. Keep a few GB free for intermediate files. The pinned supplier fetch fails if a changed file does not match its recorded SHA-256. Use the original sources or review a new revision before updating a digest.
 
 ```sh
 python -m pip install -r requirements.txt
-python restore.py
-python build.py
-python release.py stowed pack
-python step_audit.py BioBean-v3.step
-python audit.py
-python check.py
-python check.py all
-python lod.py
-python publish_assets.py . ../../../dist/play
+python -X utf8 restore.py
+python -X utf8 build.py
+python -X utf8 release.py stowed pack
+python -X utf8 step_audit.py BioBean-v3.step
+python -X utf8 review.py
+python -X utf8 audit.py
+python -X utf8 check.py
+python -X utf8 check.py all
+python -X utf8 lod.py
+python -X utf8 render.py
+python -X utf8 thumbnails.py
+python -X utf8 publish_assets.py . ../../../dist/play
 ```
 
-Use the final command only in a Workbench tree, or substitute an empty destination for the staged files. Run the normal Playground and Workbench builds afterward. Use python render.py with a working VTK rendering backend for stills. Additional STEP poses are available via python release.py pickup silo barn. The 32 network blocks reassemble into a gzip stream. The full SHA-256 appears in counts.json. Regeneration can change export timestamps and entity numbering.
+The last command writes the Workbench assets. Use a staging directory instead for an isolated build. The image exports are biobean.png, biobean-stowed.png, biobean-barn.png, biobean-launch.png and thumb.png. The cover goes in src/covers/biobean.png. Run the Playground build after the model or drive constants change. Coordinates are millimeters with forward X, left Y and up Z before a −90° rotation about Z for STEP.
