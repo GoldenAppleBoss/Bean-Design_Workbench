@@ -18,9 +18,10 @@ export const norms=game=>history[game==='reef'?2025:2026]
 export const bonuses={reef:['Auto','Coral','Barge'],rebuilt:['Energized','Supercharged','Traversal'],heist:['Opening','Control','Climb'],beforecore:['Opening','Seeds','Barn']}
 export function ranking(game,w,a,b){
  const coop=a.processor>=2&&b.processor>=2
- const tasks=game==='reef'?[(a.allLeft??(a.left===(a.enabled??3)))&&a.autoCoral>0,a.levels.filter(v=>v>=5).length>=(coop?3:4),a.end>=14||!!a.bargeAward]:
+ const tasks=game==='reef'?[(a.allLeft??(a.left===(a.enabled??3)))&&a.autoCoral>0,a.levels.filter(v=>v>=5).length>=(coop?3:4)||!!a.coralAward,a.end>=14||!!a.bargeAward]:
   game==='rebuilt'?[a.fuel>=(w===6?240:100),a.fuel>=360,a.end>=50]:
-  game==='heist'?[a.auto>=22,a.score-a.end>=100,a.end>=70]:[a.auto>=12,a.score-a.end>=62,a.end>=20]
+  game==='heist'?[a.auto>=22,a.score-a.end-(a.foul||0)>=100,a.end>=70]:
+  [a.auto>=25,a.returned!=null?a.returned>=5:a.score-a.end>=62,a.end>=14||!!a.barnAward]
  return {tasks,coop:game==='reef'&&coop,rp:(a.score>b.score?3:a.score===b.score?1:0)+tasks.filter(Boolean).length}
 }
 // The season roster is independent of the CAD picker. Each numbered team
@@ -186,7 +187,7 @@ export function spec(c,teams,w,label,nums){
   return r()<a*.78?0:r()<.58?1:2
  })
  const selection=c.game==='beforecore'?styles[0]:styles
- return {game:c.game,w,label,seed,selection,slots,nums,key:['pch3',c.skill,seed,...nums,...slots.map(x=>x.id)].join('-')}
+ return {game:c.game,w,label,seed,selection,slots,nums,key:['referee1',c.skill,seed,...nums,...slots.map(x=>x.id)].join('-')}
 }
 function blank(){return {auto:0,left:0,autoCoral:0,end:0,processor:0,fuel:0,levels:[0,0,0,0],score:0,pts:[]}}
 export function physical(f){
@@ -198,14 +199,18 @@ export function physical(f){
   return [0,1].map(i=>{
    const a=blank(),team=m.bots.filter(b=>b.team===i)
    a.score=m.total(i);a.foul=m.foulPoints?.[i]||0;a.pts=team.map(b=>b.earned)
-   const penalties=(m.penalties||[]).filter(p=>!p.void&&p.credit===i)
+   const penalties=m.penalties.filter(p=>p.credit===i)
    a.auto=m.auto[i]-sum(penalties,p=>p.auto?p.points:0)
-   a.bargeAward=f.game==='reef'&&penalties.some(p=>p.rule==='G428')
+   a.bargeAward=f.game==='reef'&&penalties.some(p=>p.rule==='G418'||p.rule==='G428')
+   a.coralAward=f.game==='reef'&&penalties.some(p=>p.rule==='G410')
+   a.barnAward=f.game==='beforecore'&&penalties.some(p=>p.rule==='G416'||p.rule==='G424')
+   if(f.game==='beforecore')a.returned=m.returns[i]
    a.end=m.protectedPoints?.[i]||0
    for(const b of team){
     a.left+=+!!b.leftLine;a.autoCoral+=+!!b.autoCoral
     a.end+=b.end||0;a.processor+=b.processed||0;a.fuel+=b.fuelPoints||0
    }
+   if(f.game==='rebuilt')a.fuel=m.goals[i].scored
    for(const p of m.placed||[])if(p.b.team===i)a.levels[p.set-1]++
    return a
   })

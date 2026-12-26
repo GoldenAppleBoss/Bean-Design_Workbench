@@ -124,7 +124,13 @@ export function frameCamera(v,player,low,dt=1/60){
   }
   if(b.hang)height+=up*(inspect?.54:.75)
   target.set(x+reach*cos(b.a),y+reach*sin(b.a),height+attitude(b).lift)
-  if(inspect&&sim.trial){
+  if(inspect&&reef&&(b.hang||sim.demo)){
+   // Look below the truss from the open side of the assigned cage.
+   // At the innermost cage the centre truss would hide the bumper.
+   target.set(x*.67,b.dock.cy,.58+up*.63)
+   a=v.yaw+v.flip*PI+(b.s>0?PI:0)+(Math.abs(b.dock.cy)<1.5?PI-.88:.85)
+   pitch=clamp(v.pitch-spec.angle+.15,.05,1.2);d=2.74;bias=.036
+  }else if(inspect&&sim.trial){
    target.set(b.s*5.008,3.49,.93)
    a=v.yaw+v.flip*PI+.06;pitch=clamp(v.pitch-spec.angle+.17,.04,1.28);d=4.85;bias=0
   }else if(inspect&&sim.key==='crystal'&&(b.exitPose||sim.demo&&!sim.cycle)){

@@ -4,6 +4,7 @@ import {lightningFork,lightningDress,lightningAux,spars,crossPlate} from './op-h
 import {webPlate} from './hardware.mjs'
 import {lettering} from './drums.mjs'
 import {grip,carried} from './teams.mjs'
+import {mounts} from './reef-cage.mjs'
 
 const metal=0xcdd1d7, steel=0x79838e, ink=0x151820, tire=0x0c0d10,
  white=0xfffdf0, gold=0xe49310, sand=0xdac787, blue=0x0749b4,
@@ -35,7 +36,7 @@ export function reefFlora(b,root,updates,kit,tools){
    })
   })
   wheel.name=kind;wheel.position.set(x,y,z)
-  updates.push(q=>wheel.rotation[axis]=sign*(kind==='pickup'?q.roller:kind==='feed'?q.belt:kind==='common'?q.roller+q.rotor+q.belt:q.rotor+q.belt))
+  updates.push(q=>wheel.rotation[axis]=sign*(kind==='capture'?15*(q.hang?.close||0):kind==='pickup'?q.roller:kind==='feed'?q.belt:kind==='common'?q.roller+q.rotor+q.belt:q.rotor+q.belt))
  }
  function cog(put,x,y,z,r,c){
   barY(put,x,y,z,.009,r,c)
@@ -408,6 +409,9 @@ export function reefFlora(b,root,updates,kit,tools){
   attach(slider,(put,bar)=>{
    for(const s of sides){
     const y=.068*s
+    truss(put,-.064,y,-.253,.054,-.095,.031,.009,metal,5)
+    bar(.061,y,-.253,-.067,y,-.095,.015,metal)
+    bar(.061,y,-.253,-.064,y,-.253,.021,ink)
     truss(put,-.063,y,-.142,-.067,-.011,.05,.008,metal,4)
     truss(put,.064,y,-.14,.013,-.02,.054,.009,metal,4)
     truss(put,.061,y,-.135,-.07,-.135,.038,.009,metal,4)
@@ -421,7 +425,7 @@ export function reefFlora(b,root,updates,kit,tools){
    barY(put,-.056,0,-.047,.159,.009,ink)
    put(-.017,0,-.032,.118,.135,.011,metal)
   })
-  for(const s of sides)drum(slider,-.015,.066*s,-.016,.031,.046,[tire],'feed','z',s,.84)
+  for(const s of sides)drum(slider,-.015,.066*s,-.016,.031,.046,[tire],'capture','z',s,.84)
   attach(pawl,(put,bar)=>{
    for(const s of sides){
     bar(-.058,.066*s,.012,-.012,.021*s,.012,.013,metal)
@@ -437,14 +441,11 @@ export function reefFlora(b,root,updates,kit,tools){
    const dz=Z+(.099+rear)*Math.sin(a)+.038*Math.cos(a)-h
    const len=Math.sqrt(Math.max(.01,dx*dx+dz*dz-offset*offset))
    const normal=Math.atan2(dz,dx)+Math.atan2(offset,len)
-   const r=q.hang?.reach||0,f=q.hang?.lift||0
+   const r=q.hang?.reach||0
    // Rear pickup while raised, then the carriage returns to the pivot.
-   const cx=-.465+.39*f-axle,cz=(q.dock?.z??.6755)-(q.hang?.up||0)-h
-   const track=Math.sqrt(Math.max(.01,cx*cx+cz*cz-.055**2))
-   const climbing=Math.atan2(cz,cx)-Math.atan2(.055,track)
-   const angle=normal+(climbing-normal)*r
+   const track=q.hang?.slide??.161,angle=normal+((q.hang?.shoulder??normal)-normal)*r
    boom.rotation.y=-angle
-   slider.position.set(.161+(track-.161)*r,0,.055)
+   slider.position.set(.161+(track-.161)*r,0,.252)
    pawl.rotation.y=-(q.hang?.close||0)*.61
    const span=len+(.555-len)*r
    const travel=span-.537
@@ -574,7 +575,8 @@ export function reefFlora(b,root,updates,kit,tools){
   updates.push(q=>{
    const {x,z,fold}=transfer(q,.842,.255)
    coral.rotation.y=-1.87*fold
-   algae.rotation.y=-1.32*fold+(q.hang?.reach?.38:q.type==='algae'?.22:-.21)*(1-fold)
+   const brace=q.hang?.reach||0
+   algae.rotation.y=(-1.32*fold+(q.type==='algae'?.22:-.21)*(1-fold))*(1-brace)+.30*brace
    // Solve tilt and slide together so the tool follows the carried piece.
    const dx=x+.053-.133*Math.cos(pitch(q)),h=z+.133*Math.sin(pitch(q))-.198
    const L=Math.sqrt(Math.max(.014,dx*dx+h*h-.307**2))
@@ -583,7 +585,7 @@ export function reefFlora(b,root,updates,kit,tools){
    carriage.position.set(.156,0,L)
    hand.position.set(x,0,z);hand.rotation.y=pitch(q)
   })
-  capture('hoop',.005,.208,.262)
+  capture('hoop')
  }
  // Firefly. The gold single moving frame carries a separate double-faced
  // pivot. A narrow sideways belt redirects the piece behind the wide axle.
@@ -732,11 +734,12 @@ export function reefFlora(b,root,updates,kit,tools){
    yoke.position.set(-.041+.041*yoke.scale.x,0,wristZ-.009)
    hand.position.set(x,0,z);hand.rotation.y=pitch(q)
   })
-  capture('magnet',-.083,.219,.371)
+  capture('magnet')
  }
  // Separate cage interfaces. Each tracks the common simulation's contact
  // target through approach, close and lift. Their linkage paths are inferred.
- function capture(kind,x,y,z){
+ function capture(kind){
+  const p=mounts[t.id],x=-p.offset,y=p.pivot,z=p.height
   const head=tag(group(root),'Cage hook'), latch=group(head)
   const prongs=kind==='prongs', hoop=kind==='hoop'
   const finish=hoop?ink:prongs?metal:white
@@ -784,20 +787,19 @@ export function reefFlora(b,root,updates,kit,tools){
     put(-.066,0,.071,.067,2*w,.022,gold)
    }
   })
-  if(!prongs&&!hoop)for(const s of sides)drum(head,.047,w*s,-.036,.043,.056,[white],'feed','z',s,.88)
+  if(!prongs&&!hoop)for(const s of sides)drum(head,.047,w*s,-.036,.043,.056,[white],'capture','z',s,.88)
   attach(latch,(put,bar)=>{
    for(const s of sides)bar(-.023,w*s,.029,.054,w*.57*s,.044,.012,prongs?ink:finish)
   })
+  const a=Math.atan2(p.z-z,p.reach-y)
+  support.scale.x=p.length
   updates.push(q=>{
-   const r=q.hang?.reach||0,h=q.hang?.up||0
-   const X=x+.082*(1-r)+(.512-x)*r,Y=y*(1-r)
-   const Z=z+.069*(1-r)+((q.dock?.z??.6755)-z)*r-h
-   head.position.set(X,Y,Z)
-   head.rotation.y=(hoop?1.54:0)*(1-r)
+   const r=q.hang?.reach||0
+   const angle=1.51*(1-r)+a*r+(q.hang?.swing||0)
+   head.position.set(x,y+p.length*Math.cos(angle),z+p.length*Math.sin(angle))
+   head.rotation.set(0,(hoop?1.54:0)*(1-r)+(q.hang?.gripPitch||0),p.a,'ZYX')
    latch.rotation.y=-(q.hang?.close||0)*1.1
-   const dx=X-x,dy=Y-y,dz=Z-z
-   support.rotation.set(0,-Math.atan2(dz,Math.hypot(dx,dy)),Math.atan2(dy,dx),'ZYX')
-   support.scale.x=Math.hypot(dx,dy,dz)
+   support.rotation.set(0,-angle,p.a,'ZYX')
   })
  }
 }

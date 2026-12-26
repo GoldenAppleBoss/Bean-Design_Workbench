@@ -1,5 +1,6 @@
 import {caveItems,hand} from './cavern-view.mjs'
 import {shades} from './cavern.mjs'
+import {hubPosition} from './hub.mjs'
 import {reefFinish} from './reef-items.mjs'
 import {troughPoint} from './reef-play.mjs'
 import {read} from './registry.mjs'
@@ -112,7 +113,9 @@ export class Arena{
   })
   const uploads=new Map()
   let floor=custom?Promise.resolve(custom.clone()):sim.key==='heist'?Promise.resolve(heist(sim)):cad(sim.key)
-  await Promise.all([floor.then(obj=>{if(scene===this.scene){obj.traverse(n=>{
+  await Promise.all([floor.then(obj=>{if(scene===this.scene){
+    if(sim.key==='reef'&&!custom)obj.tick?.(sim)
+    obj.traverse(n=>{
      if(!n.isMesh)return
      n.receiveShadow=true
      // The field stays opaque. Cutaway is local to the inspected robot.
@@ -164,6 +167,7 @@ export class Arena{
    }
   }
   for(const p of sim.netBalls||[])this.item('algae',p.team,p.x,p.y,p.z,1,0,0,0,p.q)
+  if(sim.hubQueue)for(const q of sim.hubQueue)this.item('fuel',q.p.team,...hubPosition(q,sim.ticks))
   for(let p of sim.pieces)this.item(p.type,p.team,p.x,p.y,p.z||({coral:.078,algae:.21,panel:.00635,bubble:.102,fuel:.09})[p.type],1,p.id*1.21,p.type==='coral'&&!p.body&&p.z>0?pi/2:0,0,p.q)
   this.dots.count=0
   let count=0
@@ -215,7 +219,7 @@ export class Arena{
    let p=sim.goals[i]
    leds.forEach((l,j)=>l.material.color.set(j<Math.abs(p.own)?colors[p.own>0?0:1]:0x6b8192))
   }
-  this.hubs.forEach((h,j)=>h.material.color.set(sim.active(j)?colors[j]:0x48515a))
+  this.hubs.forEach((h,j)=>h.material.color.set(sim.assessing?0xffffff:sim.active(j)?colors[j]:0x48515a))
   this.rangeMark.visible=this.target.visible=false
   let width=this.el.clientWidth,height=this.el.clientHeight
   for(let b of this.shown){
@@ -250,14 +254,14 @@ export class Arena{
    }
    const [bx,by,up]=climbOrigin(b)
    const pose=attitude(b),z=up+pose.lift
-   body.rotation.set(pose.roll+(b.hang?.roll||0),pose.pitch,b.a,'ZYX')
+   body.rotation.set(pose.roll+(b.hang?.roll||0),pose.pitch+(b.hang?.pitch||0),b.a,'ZYX')
    body.position.set(bx,by,z+(['beforecore','crystal'].includes(b.m.game)?.001:b.m.game==='rebuilt'?.004:.017))
    if(b.panelReserve){
     vec.set(.15,0,1.06).applyQuaternion(body.quaternion).add(body.position)
     this.item('panel',b.team,vec.x,vec.y,vec.z,1,b.a,0,0)
    }
-   pad.position.set(b.x+.063,b.y+.056,.019)
-   marker.position.set(b.x,b.y,b.lift?.026:z+.026);marker.material.color.set(sim.disabled?0x8a9baa:b.bump>.05?0xffb853:player===b.i?0xffea92:colors[b.team])
+   pad.position.set(bx+.063,by+.056,.019)
+   marker.position.set(bx,by,b.lift?.026:z+.026);marker.material.color.set(sim.disabled?0x8a9baa:b.bump>.05?0xffb853:player===b.i?0xffea92:colors[b.team])
    if(player===b.i&&b.goal&&!inspect){
     let p=b.goal
     if(b.shotSpot){
@@ -318,7 +322,7 @@ export class Arena{
     vec.set(...cargoPos(b,c)).applyQuaternion(body.quaternion).add(body.position)
     this.item(b.type,b.team,vec.x,vec.y,vec.z,1,b.a)
    }
-   vec.set(b.x,b.y,z+h+.26).project(this.camera)
+   vec.set(bx,by,z+h+.26).project(this.camera)
    tag.hidden=this.mode==='Mechanism'||!this.tags||vec.z>1||vec.z<0||Math.abs(vec.x)>1||Math.abs(vec.y)>1||(['Chase','Follow'].includes(this.mode)&&b.i===(player<0?this.seat:player))
    if(!tag.hidden){
     tag.style.transform='translate('+Math.round((vec.x+1)*width*.5)+'px,'+Math.round((1-vec.y)*height*.5)+'px) translate(-50%,-100%)'

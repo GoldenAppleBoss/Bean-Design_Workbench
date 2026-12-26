@@ -10,6 +10,7 @@ import {reefPiece} from './reef-items.mjs'
 import {beanRobot,beanField,football} from './bio-model.mjs'
 import {rackTilt,notePivot} from './meco.mjs'
 import {studyLift} from './climbing.mjs'
+import {splitCages,cageRig} from './reef-cage-view.mjs'
 import {rad,maxSlam,darwinFront,stageX,stageZ} from './advantage.mjs'
 import {lightning} from './lightning.mjs'
 import {grip} from './teams.mjs'
@@ -75,7 +76,8 @@ export async function cad(id,team){
    c[j++]=col.r;c[j++]=col.g;c[j++]=col.b
   }
  }
- return mesh(p,c)
+ const body=mesh(p,c)
+ return id==='reef'?splitCages(body):body
 }
 const radial=[],shapes={box:cubes,post:cyl,roller:cyl.clone().rotateX(-pi/2),wheel:cyl.clone().rotateY(pi/2)}
 // Each rigid group shares one pivot. Recover the pivot from CAD's stowed and
@@ -369,7 +371,10 @@ export async function robot(b,local){
   if(!local)accessory(b,root,updates)
  }
  if(!local&&b.m.game==='reef'&&b.m.id!=='op25')reefDetail(root,b,updates,{chassis,shapes})
- if(!b.chop&&b.m.climb&&b.m.id!=='citrus25'&&(!studyLift(b)&&!b.manta&&!b.remy||local))climbKit(b,root,updates)
+ if(b.m.game==='reef'&&b.m.climb){
+  if(['citrus25','baja25','bread25','undertow','daisy25','vortex25'].includes(b.m.id))cageRig(root,b,updates,{chassis,shapes})
+  else if(['coral','algae','flex'].includes(b.m.id))cageHooks(b,root,updates)
+ }else if(!b.chop&&b.m.climb&&(!studyLift(b)&&!b.remy||local))climbKit(b,root,updates)
  if(!local&&b.m.game==='rebuilt'&&!['op26','dumper'].includes(b.m.id))fuelDetail(root,b,updates,{chassis,shapes})
  root.tick=bot=>{for(const update of updates)update(bot)}
  root.tick(b)
@@ -767,7 +772,7 @@ async function advantageRig(b,updates){
    }
    for(let j=0;j<6;j++)put(-.177,.253,.45+.033*j,.084+j%3*.018,.003,.008,0x797b8c)
   }))
-  const hook=joint(1,-.303,0,.178),wrist=joint(4,-.17,0,.47)
+  const algae=joint(1,-.303,0,.178),wrist=joint(4,-.17,0,.47)
   const backLink=joint(5,.144,0,.236),frontLink=joint(6,.272,0,.182)
   root.add(parts[2],parts[3],parts[7],parts[8])
   shaft(parts[7],updates,.283,0,.382,.036,.596,'pickup',0x252930)
@@ -784,7 +789,7 @@ async function advantageRig(b,updates){
   updates.push(q=>{
    const lift=(q.elevator??.49)-.49
    const ext=grip(q)[0]-.195
-   hook.rotation.y=-1.79*(q.hang?.reach||0)
+   algae.rotation.y=q.type==='algae'&&!q.hang?-1.79*q.deploy:0
    parts[2].position.z=.5*lift;parts[3].position.z=lift
    wrist.position.set(-.17+ext,0,.47+lift)
    wrist.rotation.y=(q.wristAngle??-.15)+.15
@@ -933,7 +938,7 @@ function cageHooks(b,root,updates){
  const paint=b.m.teamModel?.assembly?.accent||dark
  const x=.125,z=.214,L=.377
  for(const k of [-1,1]){
-  const y=k*(b.hy-.115),arm=group(root,x,y,z),fore=group(arm,L,0,0),hook=group(fore,L,0,0)
+  const y=k*.058,arm=group(root,x,y,z),fore=group(arm,L,0,0),hook=group(fore,L,0,0)
   arm.name='Cage shoulder';hook.name='Cage hook'
   attach(root,put=>{
    motor(put,x,y-.049*k,z,k)
@@ -953,7 +958,8 @@ function cageHooks(b,root,updates){
   attach(latch,put=>put(.028,k*.019,0,.064,.012,.013,amber))
   updates.push(q=>{
    const t=q.hang?.reach||0
-   const dx=.15+.29*t,dz=.09+(q.dock.z-z-.09)*t-(q.hang?.up||0)
+   const dx=.15+((q.hang?.grip?.[0]??.475)-x-.15)*t
+   const dz=.09+((q.hang?.grip?.[2]??.6585)-z-.09)*t
    const a=Math.acos(Math.min(1,Math.hypot(dx,dz)/(2*L)))
    arm.rotation.y=-Math.atan2(dz,dx)-a
    fore.rotation.y=2*a
@@ -983,8 +989,6 @@ function climbKit(b,root,updates){
   updates.push(q=>{boom.rotation.y=-2.86*(1-(q.hang?.reach||0))+.61*(q.hang?.lift||0)})
   return
  }
- if(['op25','spectre','aurelia','firefly','bread25','undertow','daisy25','vortex25'].includes(b.m.id))return
- if(b.m.game==='reef')return cageHooks(b,root,updates)
  const hh=b.m.game==='heist'
  const team=colors[b.team],rail=hh?.259:.073,base=hh?0:.301
  const seat=hh?.681:.421,stages=hh?3:5

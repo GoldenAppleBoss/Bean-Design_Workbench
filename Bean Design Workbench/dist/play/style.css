@@ -258,11 +258,28 @@ article a{color:#93d7fe}
 .ruling h3{margin:0 0 12px;display:flex;justify-content:space-between}
 .ruling h3 span{color:#ffc179;font-weight:500;font-size:12px}
 .ruling summary{cursor:pointer;color:var(--warm);margin-top:8px}
-.ruling .row{flex-wrap:wrap}
 .calls{max-height:186px;overflow:auto}
-.call{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #314150;font-size:12px}
-.call.void span{text-decoration:line-through;opacity:.62}
-.call button{font-size:11px;min-height:24px}
+.call{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #314150;font-size:14px;line-height:1.45}
+.award0,.award1{white-space:nowrap;color:#ff9da4;font-variant-numeric:tabular-nums}
+.award1{color:#9fc6ff}
+#penalty-popup{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(390px,94vw);pointer-events:none}
+.ref-card{display:flex;gap:11px;align-items:center;text-align:left;margin-top:7px;padding:8px 13px 8px 11px;border-radius:9px;color:#fff;background:#0a1626f5;border:1px solid #647186;border-left:4px solid #ff525d;box-shadow:0 5px 14px #030c1b4d}
+.ref-team1{border-left-color:#548fff}
+.ref-card svg{color:#ffca58;width:20px;height:20px}
+.ref-card span{flex:1;min-width:0;line-height:1.25}
+.ref-card small{display:block;color:#ffdb8a;font-weight:700;letter-spacing:.035em;font-size:12px;text-transform:uppercase}
+.ref-card b{font-size:14px;font-weight:620;overflow-wrap:anywhere}
+.ref-card strong{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .ref-card{animation:flag-in .18s ease-out}
+ @keyframes flag-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
+@media(max-width:700px){
+ #penalty-popup{top:calc(100% + 41px)}
+ .ref-card{padding:6px 9px;gap:7px}
+ .ref-card strong{font-size:14px}
+ body.driving.quiet #penalty-popup,:fullscreen body.running.quiet #penalty-popup{top:100%}
+}
 @media(max-width:600px){#source,.footer .spacer{display:none}.footer{gap:3px}.numbers div{padding:8px}.numbers strong{font-size:15px}.numbers small{font-size:11px}article{padding-inline:14px}}
 .biofiles{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .biofiles a{border:1px solid #405061;background:#203341;border-radius:7px;padding:10px 12px;text-decoration:none;color:#dcf4ff;font-weight:600}

@@ -35,7 +35,7 @@ export function manualPose(b,p,spin={}){
 }
 export function applyPose(root,b){
  root.position.set(b.hang?.forward||0,b.hang?.side||0,b.hang?.up||0)
- root.rotation.x=b.hang?.roll||0
+ root.rotation.set(b.hang?.roll||0,b.hang?.pitch||0,0,'ZYX')
  root.tick(b)
  root.updateMatrixWorld(true)
 }

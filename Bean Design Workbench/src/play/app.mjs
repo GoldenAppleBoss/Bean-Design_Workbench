@@ -5,10 +5,10 @@ import {index,populate,allowed} from './registry.mjs'
 import {bioRules,bioControls,bioFiles,bioScore} from './bio-ui.mjs'
 import {Match,games,library,lineup,skills,station,short,dt,clamp} from './engine.mjs'
 import {clock,scoreboard} from './scoreboard.mjs'
+import {shiftGrace} from './hub.mjs'
 import {autoMenu} from './routes.mjs'
 import {autos} from './auto.mjs'
-import {review,penalty,label} from './referee.mjs'
-import {monitor,guide,calls,sheet} from './officials-ui.mjs'
+import {monitor,guide,calls,sheet,refereeDisplay} from './officials-ui.mjs'
 import {physicsHz,SUBSTEPS} from './physics.mjs'
 import {room} from './flow.mjs'
 import {roles} from './defense.mjs'
@@ -212,6 +212,8 @@ $('#reset').onclick=()=>{reset(false);lineupOpen(true)}
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Open the simulator in a separate tab to use full screen.')}}
 $('#full').onclick=full
 const capacity=b=>room(b)
+const showPenalty=refereeDisplay($('#penalty-popup'))
+let pendingReport
 function hud(){
  if(!sim)return
  $('#red').textContent=sim.total(0);$('#blue').textContent=sim.total(1)
@@ -222,8 +224,19 @@ function hud(){
  document.body.classList.toggle('driving',driving)
  document.body.classList.toggle('running',playing&&!sim.demo)
  $('#progress').style.width=Math.min(sim.t/sim.g.time*100,100)+'%'
- for(let t=0;t<2;t++)$(t?'.blue':'.red').classList.toggle('inactive',!sim.active(t))
- let b=sim.bots[player],e=sim.events[0]
+ for(let t=0;t<2;t++){
+  const cell=$(t?'#report .blue':'#report .red'),label=t?'Blue':'Red'
+  const grace=key==='rebuilt'?Math.ceil(shiftGrace(sim,t)):0
+  cell.classList.toggle('inactive',!sim.active(t)&&!sim.assessing&&!sim.done)
+  cell.querySelector('small').textContent=grace?label+' +'+grace+'s':label
+  cell.title=grace?'Hub off · exit counter open for '+grace+' s':''
+ }
+ let b=sim.bots[player],e=sim.events.find(event=>!event.penaltyId)
+ showPenalty(sim)
+ if(pendingReport){
+  if(pendingReport!==sim||modal.open)pendingReport=null
+  else if(!$('#penalty-popup').firstChild){pendingReport=null;report()}
+ }
  const call=monitor(sim)
  $('#feed').classList.toggle('judgement',!!call)
  $('#feed').textContent=call||(!e?'':short(e.i)+'  ·  '+e.text+(e.n?'  +'+e.n:''))||(!sim.t?(key==='heist'?'20 districts':key==='reef'?'12 branches per level':'Rotating hubs')+'  ·  3 v 3':'')
@@ -336,50 +349,43 @@ function controls(){
  <p>Select a seat from <b>Watch AI</b>. After auto and the 3-second disabled period, drive relative to the camera. Press the right stick to reverse the view. Intake and scoring keep your chosen view. ${key==='rebuilt'?'Hold RT to ferry to your side outside the alliance zone or shoot at the hub inside it. The right stick turns the chassis while the turret tracks. On fixed shooters, release the right stick to resume aiming.':''} Lead the intake into pieces. Hold score to aim and fire. Slow down and let the chassis settle for a tighter group. Release the drive stick to let vision bring you into range. Hold climb during endgame to approach your assigned position.</p>
  <p class="note">Follow centers your robot and keeps the field steady as you turn. Chase rotates with the chassis. Driver places you at your station. Drag to change the angle and scroll to zoom. Reset camera restores the preset.</p>
  <table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>${help(key).map(row=>'<tr>'+row.map(str=>'<td>'+str+'</td>').join('')+'</tr>').join('')}</table>
- <p>${key==='reef'?'A, B, X and Y move the elevator anywhere to L1, L2, L3 and L4. Hold LT to deploy the pickup before driving over a piece. Hold LB or RB to line up on the left or right branch of the nearest face. Press RT to place. An occupied branch keeps your selection. With an empty robot near the reef, hold LT to remove algae. B selects low algae and X selects high. On A or Y, the intake reads the face height. Use A for the processor. For the net, select Y, hold RT to lift, aim with the right stick and release RT to shoot. Start about 2.5 m from midfield. Movement carries into the shot. Releasing early cancels. LT by either station calls for coral. Point the receiving end toward the chute or press D-pad right for a floor pass. On L1, strafe along the trough to find space. Press A to clear a branch selection.':key==='rebuilt'?'RT feeds toward your zone when outside it. In your zone, time your shots for the active hub. Hold hood and score for a manual shot.':'Hold RT to lock the closest District. Center the left stick to drive to the green ring. Vision uses the fixed shooter angle, waits for the chassis to settle and fires. Release RT to cancel or press again to choose a new District. Commander squares to the mailbox. Gadgeteer switches piece type while empty.'}</p>
+ <p>${key==='reef'?'A, B, X and Y move the elevator anywhere to L1, L2, L3 and L4. Hold LT to deploy the pickup before driving over a piece. Hold LB or RB to line up on the left or right branch of the nearest face. Press RT to place. An occupied branch keeps your selection. With an empty robot near the reef, hold LT to remove algae. B selects low algae and X selects high. On A or Y, the intake reads the face height. Use A for the processor. For the net, select Y, hold RT to lift, aim with the right stick and release RT to shoot. Start about 2.5 m from midfield. Movement carries into the shot. Releasing early cancels. LT by either station calls for coral. Point the receiving end toward the chute or press D-pad right for a floor pass. On L1, strafe along the trough to find space. Press A to clear a branch selection.':key==='rebuilt'?'RT feeds toward your zone when outside it. In your zone, time your shots for the active hub. Hold hood and score for a manual shot. A shot into the hub from outside your zone draws a major.':'Hold RT to lock the closest District. Center the left stick to drive to the green ring. Vision uses the fixed shooter angle, waits for the chassis to settle and fires. Release RT to cancel or press again to choose a new District. Commander squares to the mailbox. Gadgeteer switches piece type while empty.'}</p>
  <p class="note">Connect a standard Xbox-compatible pad and press a button in the active window. The sticks ignore the center 10% of travel. Release the left stick to brake. Moving it in a new direction brakes the sideways motion while driving into the turn. Gamepads require browser support and an active tab.</p>`)
 }
 $('#controls').onclick=controls
-function report(offender=0){
+function report(){
+ pendingReport=null
  const rows=[0,1].map(t=>{let end=sim.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.end,0)
  return `<tr><td>${t?'Blue':'Red'}</td><td>${sim.auto[t]}</td><td>${sim.points[t]-end}</td><td>${sim.control(t)}</td><td>${end+sim.protectedPoints[t]}</td><td>${sim.foulPoints[t]}</td><td><b>${sim.total(t)}</b></td></tr>`}).join('')
  show(sim.done?winner():'Match report',`<p><b>${games[key].name}</b>  ·  ${clock(sim.left)} left  ·  Seed ${seed}</p>
  <table><tr><th>Team</th><th>At auto</th><th>Play</th><th>Control</th><th>End</th><th>Fouls +</th><th>Total</th></tr>${rows}</table>
  <p class="note">Play includes auto. The auto column is a snapshot. Fouls are points received. End includes protected climbs.</p>
- ${key==='crystal'?caveReport(sim):key==='beforecore'?bioScore(sim):''}${calls(sim,offender)}
+ ${key==='crystal'?caveReport(sim):key==='beforecore'?bioScore(sim):''}${calls(sim)}
  <table><tr><th>Station</th><th>Model</th><th>Hits</th>${key==='rebuilt'?'<th>Peak BPS in / out</th>':''}<th>Contact</th><th>End</th><th>Pts</th></tr>${sim.bots.map(b=>`<tr><td>${short(b.i)}</td><td>${esc(b.m.name)}</td><td>${b.hits}/${b.tries}</td>${b.inlet?`<td>${b.inlet.peak} / ${b.peakOutput||0}</td>`:''}<td>${b.contact.toFixed(1)} s</td><td>${b.end}</td><td>${b.earned}</td></tr>`).join('')}</table>
  <p class="note">${key==='rebuilt'?'Peak BPS shows pickups and releases, each in its busiest one-second window. ':''}Contact measures time against opposing bumpers. The JSON export includes travel, impact counts and time spent contesting a marked opponent.</p>
  <div class="row"><button id="download">Export JSON</button><button id="runagain" class="primary">New match</button></div><p class="note">New match changes the random seed. Reset on the field uses the current seed.</p><h3>Recent events</h3>
  ${sim.events.slice(0,12).map(e=>`<div>${clock(sim.g.time-e.t)} &nbsp; ${short(e.i)} &nbsp; ${e.text} ${e.n?'+'+e.n:''}</div>`).join('')||'No events yet.'}`)
- for(const button of $$('[data-call]'))button.onclick=()=>{
-  const i=+$('#offender').value,major=!!+button.dataset.call
-  penalty(sim,sim.bots[i],'Manual',label(sim,major),major,null,0,true)
-  hud();report(i)
- }
- for(const button of $$('[data-review]'))button.onclick=()=>{
-  const i=+$('#offender').value
-  review(sim,+button.dataset.review);hud();report(i)
- }
  $('#runagain').onclick=()=>{seed=(seed+1)>>>0;modal.close();reset(false);toggle()}
  $('#download').onclick=()=>{
   let data={game:key,seed,ledger:key==='crystal'?{mine:sim.mine,poles:sim.goals,gemstone:sim.access,standings:[0,1].map(t=>standing(sim,t))}:key==='beforecore'?{bank:sim.bank,returns:sim.returns,leaves:sim.leave,supply:sim.supply,goals:sim.goals,inventory:sim.inventory()}:undefined,player,elapsed:sim.t,physicalSeconds:sim.ticks/60,physicsHz,physicsSteps:sim.physics.steps,final:sim.done,field:custom[key]?.name||'default',auto:sim.auto,autonomous:sim.auton,paths:sim.bots.map(b=>b.plan.map(({x,y,cmd})=>[x,y,cmd])),points:sim.points,penalties:sim.penalties,foulPoints:sim.foulPoints,protectedPoints:sim.protectedPoints,totals:[sim.total(0),sim.total(1)],robots:sim.bots.map(({m,level,i,role,tries,hits,cycles,meters,end,earned,contacts,contact,defended,misses,inlet,peakOutput,empty,payload,mass,mu,force,effort,acceleration,autoTicks,infractions,baseI,inertia,turnRate,turnTorque,angularAccel,measuredAlpha,omega,pushLimited})=>({name:m.name,level,drive:{emptyKg:empty,payloadKg:payload,massKg:mass,tireCoefficient:mu,forceLimitN:force,appliedN:effort,unloadedMps2:acceleration,unloadedInertiaKgM2:baseI,inertiaKgM2:inertia,yawLimitRadS:turnRate,yawRadS:omega,torqueNm:turnTorque,angularMomentumKgM2S:omega*inertia,angularAccelLimitRadS2:angularAccel,angularAccelRadS2:measuredAlpha,pushLimited},infractions,autoTicks,station:station(i),role,tries,hits,cycles,meters,end,earned,contacts,peakIntakeBps:inlet?.peak,peakReleaseBps:inlet?peakOutput||0:undefined,floorIntakes:inlet?.total,opponentSeconds:contact,defenseSeconds:defended,misses})),recent:sim.events}
   let a=document.createElement('a');a.download='BEAN-'+key+'-'+seed+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
 }
-$('#referee').onclick=$('#report').onclick=()=>report(player>=0?player:view.seat)
-$('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Caverns</b><p>'+games.crystal.info+'</p><p>Field dimensions and bumper contacts come from the supplied AP242 field assembly. Onyx R14 is an engineering preview with 20 Krakens and six wrist servos. Three rollers carry 21 WCP Flex wheels. Inboard guards cover the chain drives. The viewer follows commanded motion. Bench validation and supplier belt ratings remain open. Do not fabricate from this preview. Low lifts four inches. High takes the next brown rung. Traversal moves again to the outermost rung. Try Three Onyx from Mechanism view to stage an alliance. This experimental configuration exceeds the original weight budget and rises above 54 inches from the floor while suspended. The simulated score is 20 for either finish. Use Y for the top cone and A for center placement. Hold RT to align and execute. Both robots use estimated drive parameters. The ring contact model uses flat cylinders. Pickup, wrist timing and scoring assists are estimates. The two low rungs are closer together than two Sounder chassis widths. Manual foul values are practice settings.</p><p>Complete matching stacks of four in every color, send two rings to the opposite Classifier and aim for 26 movement points. Classifier totals break the Gemstone tie first, then total score, then a seeded draw.</p>'):key==='beforecore'?show('Rules & models',bioRules):show('Rules & models',`<b>${games[key].name}</b> · ${sim.g.auto} s auto · 3 s disabled · ${sim.g.time-sim.g.auto} s teleop
+$('#referee').onclick=$('#report').onclick=()=>report()
+$('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Caverns</b><p>'+games.crystal.info+'</p><p>Field dimensions and bumper contacts come from the supplied AP242 field assembly. Onyx R14 is an engineering preview with 20 Krakens and six wrist servos. Three rollers carry 23 WCP Flex wheels. Inboard guards cover the chain drives. The viewer follows commanded motion. Bench validation and supplier belt ratings remain open. Do not fabricate from this preview. Low lifts four inches. High takes the next brown rung. Traversal moves again to the outermost rung. Try Three Onyx from Mechanism view to stage an alliance. This experimental configuration exceeds the original weight budget and rises above 54 inches from the floor while suspended. The simulated score is 20 for either finish. Use Y for the top cone and A for center placement. Hold RT to align and execute. Both robots use estimated drive parameters. The ring contact model uses flat cylinders. Pickup, wrist timing and scoring assists are estimates. The two low rungs are closer together than two Sounder chassis widths. Automatic foul values are simulation estimates. Open Referee for the call history.</p><p>Complete matching stacks of four in every color, send two rings to the opposite Classifier and aim for 26 movement points. Classifier totals break the Gemstone tie first, then total score, then a seeded draw.</p>'):key==='beforecore'?show('Rules & models',bioRules):show('Rules & models',`<b>${games[key].name}</b> · ${sim.g.auto} s auto · 3 s disabled · ${sim.g.time-sim.g.auto} s teleop
  <p>${sim.g.info}</p><p>AI level changes reaction time, acceleration, speed, accuracy, handling and climb time. Robots choose open objectives, avoid traffic and return to their own endgame positions.</p>
- <table><tr><th>Robot</th><th>Capacity</th><th>m/s</th><th>Climb</th></tr>${Object.values(library).filter(m=>m.game===key&&!m.hidden).map(m=>`<tr><td>${esc(m.name)}</td><td>${m.cap}</td><td>${m.speed}</td><td>${(['Park','Low','Medium','High'])[m.climb]}</td></tr>`).join('')}</table>
+ <table><tr><th>Robot</th><th>Capacity</th><th>m/s</th><th>Climb</th></tr>${Object.values(library).filter(m=>m.game===key&&!m.hidden).map(m=>`<tr><td>${esc(m.name)}</td><td>${m.cap}</td><td>${m.speed}</td><td>${(key==='reef'?['Park','Shallow','Deep']:['Park','Low','Medium','High'])[m.climb]}</td></tr>`).join('')}</table>
  <h3>Referee</h3>${guide(sim)}
- <p>Open Referee or click the score to add, overturn or restore a call. Active calls count in matches and series. The export includes every decision.</p>
+ <p>Open Referee or click the score to see every call. The same rules apply in matches and series. Export JSON for the full record.</p>
  <h3>Defense</h3>
  <p><b>Cycle</b> focuses on scoring. <b>Flex</b> switches to interception during inactive hub shifts or selected reloads. <b>Defend</b> shadows an opponent during teleop and backs off after sustained contact. Everyone runs auto and returns for endgame. DEF labels mark defenders. An amber ring indicates bumper contact.</p>
  <h3>Autonomous routes</h3>
  ${key==='rebuilt'?'<p><b>Split openings</b> send two leads toward midfield from opposite sides. The third robot takes depot fuel or waits for a lead to clear the outside bank. These routes use <a href="https://www.chiefdelphi.com/t/middle-auto-meta-strategy/518735" target="_blank" rel="noopener">2026 two-pass strategies</a> and <a href="https://www.chiefdelphi.com/t/triple-neutral-zone-autos-an-update/519765" target="_blank" rel="noopener">117’s follow-up sweeps</a>. Set assignments, travel speed, pickup speed and start delay independently for both alliances in Autos.</p><p><b>Trench–bump double sweep</b> sends a low robot through the trench to gather neutral fuel, then back over the bump. Turrets can fire while returning to the trench. Two low robots are needed per alliance. Adapted from <a href="https://www.chiefdelphi.com/t/frc-3061-huskie-robotics-2026-build-thread/509957/36" target="_blank" rel="noopener">3061’s account of 2056’s route</a>. Waypoints are simulated.</p>':''}
  <p>Autos runs a physics preview of all six routes. Scrub the timeline to check intake, turning, placement and shooting. Solid lines show driven paths and dashed lines show planned routes. Choose an opening or shuffle the two alliances independently. The match seed reproduces the choices. Hero Heist starts inside the Tower Zone. Both FIRST games start with bumper overlap on the starting line. The routes stay on their own half of the field.</p>
+ ${key==='rebuilt'?'<p><b>Hub timing</b> Fuel scores at one of the four exits. The dimmed alliance label counts down the 3 seconds its counter stays open after a shift. Fuel also has 3 seconds to clear after auto and teleop. The simulated transit time uses the <a href="https://firstfrc.blob.core.windows.net/frc2026/FieldAssets/2026-fuel-counter-assessment.pdf" target="_blank" rel="noopener">1.32-second average measured by FIRST</a>. Lane spacing and timing variation are estimates.</p>':''}
  <p>The BEAN Einstein database contains 16 matches per FIRST season. Alliance auto medians were 65 in 2025 and 153 in 2026. These are reference scores. Routes earn each point in the simulation.</p>
  <p>REEFSCAPE uses short station cycles inspired by <a href="https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Technical-Binder.pdf" target="_blank" rel="noopener">2056</a>. The center robot waits for partners to clear before taking more algae. REBUILT uses an outpost refill and a final return shot, informed by <a href="https://2026.team4414.com/" target="_blank" rel="noopener">4414</a>. Hero Heist pairs Commander deliveries for full ownership.</p>
- <p>Start and movement checks follow the WCP Hero Heist manual, pages 18–22, and the <a href="https://firstfrc.blob.core.windows.net/frc2025/Manual/HTML/2025GameManual.htm" target="_blank" rel="noopener">REEFSCAPE</a> and <a href="https://firstfrc.blob.core.windows.net/frc2026/Manual/HTML/2026GameManual.htm" target="_blank" rel="noopener">REBUILT</a> manuals. Inspection, cards, ranking points and human-player conduct are outside this model.</p>
+ <p>Start and movement checks follow the WCP Hero Heist manual, pages 18–22, and the <a href="https://firstfrc.blob.core.windows.net/frc2025/Manual/HTML/2025GameManual.htm" target="_blank" rel="noopener">REEFSCAPE</a> and <a href="https://firstfrc.blob.core.windows.net/frc2026/Manual/HTML/2026GameManual.htm" target="_blank" rel="noopener">REBUILT</a> manuals. The referee can flag a card incident and award modeled ranking bonuses. Inspection, human-player conduct and tournament discipline require event officials.</p>
  <h3>6328 mechanisms</h3>
  <p><a href="https://github.com/Mechanical-Advantage/RobotCode2025Public" target="_blank" rel="noopener">Manta</a> receives coral at the rear. Use ground mode for the folding intake. The tunnel advances to the stop, reverses, then rises on the angled elevator. The wrist places coral or carries algae to the processor or barge.</p>
  <p><a href="https://www.chiefdelphi.com/t/frc-6328-mechanical-advantage-2026-build-thread/509595/926" target="_blank" rel="noopener">Darwin</a> uses the late short drum configuration. The intake moves the front wall. Rollers feed a continuous drum across its width. Staging depends on where fuel settles. The <a href="https://github.com/Mechanical-Advantage/RobotCode2026Public" target="_blank" rel="noopener">team’s hood map</a> sets the angle. This configuration has no tower climber.</p>
@@ -389,7 +395,7 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
  <h3>254 CHOPSHOP</h3>
  <p>In Mechanism view, select Run mechanisms before starting a match. The preview skips driving between the floor pickup, district, panel station and tower. Select Cutaway to see the feed path. Pause and use +1f to step through the release. Preview climb goes straight to the suction lift.</p>
  <h3>Climb preview</h3>
- <p>Before a match choose Mechanism and a climb-capable station. Preview climb runs its endgame motion at the assigned fixture. The load has to transfer to a closed grip before the chassis can rise. Summit uses the fold-flat study. Manta rolls on its side arm. Filler designs use telescoping jaws or winch hooks.</p>
+ <p>Before a match choose Mechanism and a climb-capable station. Preview climb runs its endgame motion at the assigned fixture. The load has to transfer to a closed grip before the chassis can rise. Summit uses the fold-flat study. Manta’s side arm captures and rotates the deep cage. Filler designs use telescoping jaws or winch hooks.</p>
  <h3>Inside Dumper F</h3>
  <p>The 120 Hz hopper model uses the study’s arm pivot, slide positions, compliant primer and two roller banks. Four positions can feed in parallel when fuel reaches the drum. Hopper-first compression holds the intake down while the independent slide presses the pile toward the drum. The wall reopens before the intake stows. The tensioned net follows the fuel and lowers for a trench. With a large load, use the bump. Capacity is a geometric ceiling. Grip, spin recovery, net tension and foam compliance are estimates.</p>
  <h3>Inspect a shot</h3>
@@ -398,7 +404,7 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
  ${key==='heist'?'<p>Commanders square up before insertion. Downtown takes a flat panel, Uptown takes an angled panel and the Foothills receive a vertical panel from above. The rollers engage after about 8 inches of travel. The 24-inch, 2.75-pound panel has a half-inch web. Slot heights, pitch, lifts and pocket depths are estimates.</p>':''}
  <h3>Physics</h3>
  <p>Rapier updates contacts, wheel forces and flying game pieces at ${physicsHz} Hz. Controllers and match rules run at 60 Hz. Braking slows each wheel before position hold engages. Drive force depends on the motors, wheel speed and carpet grip. Turning uses some of the same traction as acceleration and braking. Each pickup changes chassis mass and rotational inertia. Incoming pieces transfer momentum and shots produce recoil. Press the period key during play for loaded mass, speed, wheel force, slip, yaw rate, angular acceleration, inertia, angular momentum and torque. The match export includes the drive estimates. Balls bounce off the field, chassis, goal rims and one another. Release speed, aim, robot motion and recent impacts affect where a shot lands. Scoring requires a downward crossing of a goal opening. Clock time holds between auto and teleop while loose balls and shots keep moving.</p>
- <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Lift and feeder motion follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. Use Referee for other calls. Deformation is omitted. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
+ <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Lift and feeder motion follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. Deformation is omitted. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
  ${key==='rebuilt'?'<p>Try the BUMP in Mechanism view at 0.1× speed. Each wheel follows the ramp independently. A fast approach can lift all four wheels. The robot coasts until traction returns. The readout shows airtime, rise, pitch and roll. The model estimates tire compliance, damping and center of mass. The collision box follows chassis height and yaw, with no rollover simulation.</p>':''}
  <h3>Model library</h3><p>Open Robot specs for season-specific models and drive settings. Three team assemblies are adapted from public assets by 1678 and 3467. Seventeen BEAN team studies reconstruct mechanisms from team design references. <a href="licenses.txt" target="_blank" rel="noopener">Team assembly sources, credits and conversion notes</a>. The Lowline series, Relay and Dumper F come from the project CAD masters. The 2025 and 2026 fields, KitBots, Manta and Darwin use simplified meshes bundled from the <a href="https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/tag/archive-v1" target="_blank" rel="noopener">AdvantageScope asset archive</a>. Online models are cached with this release. <a href="licenses.txt" target="_blank">Credits and licenses</a></p><p>Controller defaults follow the <a href="https://frsim.com/reefscape" target="_blank" rel="noopener">2025</a> and <a href="https://frsim.com/rebuilt" target="_blank" rel="noopener">2026</a> FRS settings. The simulation and filler robots are independent BEAN models.</p>`)
 
@@ -522,7 +528,7 @@ function loop(now){
     for(let k of pulse)action[k]=queued[k]=0
     if(++steps%6===0&&performance.now()>=deadline){acc=Math.min(acc,.25);break}
    }
-   if(sim.done){pause();view.dirty=true;if(!sim.demo)report()}
+  if(sim.done){pause();view.dirty=true;if(!sim.demo)pendingReport=sim}
   }
  }
  prev=u

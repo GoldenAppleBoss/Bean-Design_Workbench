@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
-import {officiate,penalty,review,tariffs} from './referee.mjs'
+import {officiate,tariffs} from './referee.mjs'
 for(const key of ['heist','reef','rebuilt']){
  const m=new Match(key),b=m.bots[0],v=m.bots[3]
  for(const q of m.pieces)m.physics.remove(q)
@@ -25,18 +25,13 @@ for(const key of ['heist','reef','rebuilt']){
  assert.equal(m.foulPoints[1],key==='heist'?major:minor+major,key+' pin '+JSON.stringify(m.penalties))
  assert.equal(m.total(1),m.foulPoints[1])
  assert(b.pushLimited)
- const total=m.total(1)
- review(m,1);assert.equal(m.total(1),total-(key==='heist'?major:minor))
- review(m,1);assert.equal(m.total(1),total)
  b.x-=3
  for(let i=0;i<183;i++)officiate(m,[])
  assert.equal(m.ref.pins.size,0)
  const before=m.penalties.length
  for(let i=0;i<10;i++)m.physics.tick(true)
  assert.equal(m.penalties.length,before)
- const f=penalty(m,v,'Manual','Manual check',false,null,0,true)
- assert.equal(m.total(0),minor);review(m,f.id);assert.equal(m.total(0),0)
- console.log(key,'pin and release, review, disabled and manual calls')
+ console.log(key,'solver pin, release, disabled and score attribution')
  m.dispose()
 }
 for(const key of ['heist','reef','rebuilt']){
@@ -56,7 +51,6 @@ for(const key of ['heist','reef','rebuilt']){
   v.end=10;m.points[1]=10;officiate(m,pair)
   assert.equal(m.total(1),floor+m.foulPoints[1])
  }
- review(m,1);assert.equal(m.total(1),m.points[1]);assert.equal(m.protectedPoints[1],0)
  console.log(key,m.penalties[0].rule,'single protection call and no duplicate climb points')
  m.dispose()
 }
@@ -67,8 +61,7 @@ for(const key of ['heist','reef','rebuilt']){
  for(let i=0;i<10;i++)officiate(m,[{b,v,nx:b.s,ny:0}])
  assert.equal(m.penalties.length,n,key+' auto crossing calls')
  assert.equal(m.total(1),tariffs[key][1]*n)
- m.auto[1]=m.total(1);m.ticks=1901
- review(m,1);assert.equal(m.auto[1],m.total(1))
+ assert(m.penalties.every(f=>f.auto))
  m.dispose()
 }
 

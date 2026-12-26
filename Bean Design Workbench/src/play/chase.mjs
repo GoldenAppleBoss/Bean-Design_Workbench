@@ -10,7 +10,7 @@ export function fieldVolume(root){
  const {a,b,c}=tri
  root.updateMatrixWorld(true)
  root.traverse(child=>{
-  if(!child.isMesh||!child.visible)return
+  if(!child.isMesh||!child.visible||child.userData.mobile)return
   const g=child.geometry,p=g.attributes.position,idx=g.index?.array,w=child.matrixWorld
   for(let k=0;k<(idx?.length||p.count);k+=3){
    a.fromBufferAttribute(p,idx?idx[k]:k).applyMatrix4(w)

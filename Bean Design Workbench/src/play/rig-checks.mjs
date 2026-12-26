@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {Box3} from 'three'
 import assert from 'node:assert/strict'
 const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/dist/play/':'../../dist/play/',import.meta.url)
-globalThis.fetch=async url=>new Response(readFileSync(new URL(url,root)))
+globalThis.fetch=async url=>new Response(readFileSync(new URL(url.startsWith('/')?'..'+url:url,root)))
 let bad=0,n=0
 function verify(mesh,id){
  mesh.updateMatrixWorld(true)

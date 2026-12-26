@@ -3,7 +3,6 @@ import {Match,lineup} from './engine.mjs'
 import {standing,exitDock} from './cavern.mjs'
 import model from '../crystal/model.js'
 import {inputs} from './input.mjs'
-import {penalty,review} from './referee.mjs'
 const game='crystal',bots=lineup(game)
 function inventory(m){
  const n=m.mine.flat().reduce((a,b)=>a+b,0)+m.bots.reduce((s,b)=>s+b.load,0)+m.goals.reduce((s,g)=>s+g.stack.length,0)+m.pieces.length
@@ -46,11 +45,11 @@ assert.equal(b.caveLane,0);assert.equal(b.autoSpeed,2.25);assert.equal(b.pickSpe
 for(let i=0;i<22;i++)m.step()
 assert(Math.hypot(b.vx,b.vy)<.01)
 while(m.ticks<1080)m.step()
-assert.deepEqual(m.auto,[34,29])
+assert.deepEqual(m.points,[34,29])
+assert.deepEqual(m.auto,m.points.map((n,i)=>n+m.foulPoints[i]))
 m.step(1,{set:1,x:1,intake:true})
 assert.equal(b.set,1);assert(b.requestX>2.7)
-const total=m.total(1),f=penalty(m,b,'Manual','Test')
-assert.equal(m.total(1),total+5);review(m,f.id);assert.equal(m.total(1),total)
+assert.equal(m.total(1),m.points[1]+m.foulPoints[1]+m.protectedPoints[1])
 m.dispose()
 for(const which of ['previewClimb','previewMechanisms']){
  const demo=new Match(game)
@@ -64,7 +63,7 @@ for(const which of ['previewClimb','previewMechanisms']){
 const blocked=new Match(game,bots,1833,[{x:4.13,y:-3.45,r:.14}],1)
 assert(blocked.auton.errors.length>0)
 blocked.dispose()
-console.log('Pads, assignments, speeds, delays, review, inventory, preview and start checks passed')
+console.log('Pads, assignments, speeds, delays, scoring, inventory, preview and start checks passed')
 // Isolate each driver command in a fixed approach pose, with live drivetrain,
 // game-piece bodies and the same advancing clock as a match.
 const previous=bots.map(bot=>({...bot,id:"sounder"}))

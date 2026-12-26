@@ -4,17 +4,19 @@ import {stationRequest,dispense,troughPoint} from './reef-play.mjs'
 import {instance} from './registry.mjs'
 import {shareLanes,driverLane} from './traffic.mjs'
 import {BeforeCore} from './beforecore.mjs'
-import {officials,tally} from './referee.mjs'
+import {officials,tally,judgeHubEntry} from './referee.mjs'
+import {assessmentSeconds,enterHub,hubActive} from './hub.mjs'
 import {branchFor,reefPickup,shotPose} from './assist.mjs'
 import {syncPayload,transfer} from './drive.mjs'
 import {fuelIntake,hasSpace,recordPickup,sweep} from './pickup.mjs'
 import {advanceHang,dockControl,lineUp,docks} from './climbing.mjs'
+import {settleBarge} from './reef-cage.mjs'
 import {mantaPiece,mantaIndex,mantaDock,mantaZ} from './advantage.mjs'
 import {worldPoint,bore,ready,summitRow,loadCargo,aligned,mailbox} from './mechanisms.mjs'
 import {room,setup,fuelPos} from './flow.mjs'
 import {plans,autonomous} from './auto.mjs'
 import {Physics,dimensions} from './physics.mjs'
-import {defend} from './defense.mjs'
+import {defend,reefWaypoint} from './defense.mjs'
 import {reefStart,fuelStart} from './layout.mjs'
 // Z up. All dimensions in metres. Red starts on +X in Heist.
 import {startExitTrial,exitDock,initCavern,cavernDrive,caveTick,caveDemo} from './cavern.mjs'
@@ -64,6 +66,9 @@ export class Match{
   Object.assign(this,{key,g:games[key],seed,t:0,ticks:0,done:false,points:[0,0],auto:[0,0],first:0,events:[],pieces:[],flights:[],goals:[],imported:custom,obstacles:[...custom],placed:[],netBalls:[],next:0})
   officials(this)
   const hh=key==='heist',reef=key==='reef',cavern=key==='crystal'
+  this.buzzerTick=(this.g.time+3)*60
+  this.finishTick=this.buzzerTick+((reef||key==='rebuilt')?assessmentSeconds*60:0)
+  if(key==='rebuilt')this.hubQueue=[]
   this.supply=Array(2).fill(reef?57:hh?Infinity:24)
   if(hh){
    for(let a of [-1,1]){
@@ -102,7 +107,7 @@ export class Match{
     }
    }else{
     this.obstacles.push({x:s*3.645,y:0,r:.89},{x:s*3.6,y:2.7,r:.15},{x:s*3.6,y:-2.7,r:.15})
-    this.goals.push({x:s*3.645,y:0,z:1.83,team:t})
+    this.goals.push({x:s*3.645,y:0,z:1.83,team:t,exits:[0,0,0,0],scored:0})
     if(!t)for(let [x,y] of fuelStart)this.drop(x,y,'fuel',-1)
    }
   }
@@ -120,12 +125,13 @@ export class Match{
   this.physics=new Physics(this,custom)
  }
  dispose(){this.physics.dispose()}
- get disabled(){return this.ticks>=this.g.auto*60&&this.ticks<(this.g.auto+3)*60}
- get remainingDelay(){return this.disabled?this.g.auto+3-this.ticks/60:0}
+ get assessing(){return !this.done&&this.ticks>=this.buzzerTick&&this.ticks<this.finishTick}
+ get disabled(){return this.assessing||this.ticks>=this.g.auto*60&&this.ticks<(this.g.auto+3)*60}
+ get remainingDelay(){return this.assessing?(this.finishTick-this.ticks)/60:this.disabled?this.g.auto+3-this.ticks/60:0}
  rand(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296}
  get left(){return Math.max(0,this.g.time-this.t)}
- get phase(){return this.done?'Final':this.disabled?'Disabled':this.t<this.g.auto?'Auto':this.left<=this.g.end?'Endgame':this.key!=='rebuilt'?'Teleop':this.t<30?'Open hubs':'Shift '+(1+Math.floor((this.t-30)/25))}
- active(team){return this.key!=='rebuilt'||this.t<30||this.left<=30||(Math.floor((this.t-30)/25)+this.first)%2===team}
+ get phase(){return this.done?'Final':this.assessing?'Assessing':this.disabled?'Disabled':this.t<this.g.auto?'Auto':this.left<=this.g.end?'Endgame':this.key!=='rebuilt'?'Teleop':this.t<30?'Open hubs':'Shift '+(1+Math.floor((this.t-30)/25))}
+ active(team){return this.key!=='rebuilt'||hubActive(this,team)}
  total(t){return this.points[t]+this.control(t)+this.foulPoints[t]+this.protectedPoints[t]}
  control(t){return this.goals.reduce((p,g)=>p+(g.own*sign(t)>=4?25:g.own*sign(t)>=2?10:0),0)}
  drop(x,y,type,team,vx=0,vy=0,z=0,vz=0){
@@ -223,7 +229,7 @@ export class Match{
   if(!p||!b.load)return false
   if(b.type==='panel')return aligned(b,p)
   if(this.key!=='reef'){
-   if(!this.zone(b))return false
+   if(!this.zone(b)&&!(this.key==='rebuilt'&&b.live&&b.hood))return false
    if(b.hood)return true
    const arc=this.physics.solution(b,p)
    return arc.speed<14&&arc.descending<-.6&&dist(b,p)<8.7
@@ -383,9 +389,10 @@ export class Match{
    if(coral){if(set>1)p.slots[set]=2;this.placed.push(f)}
    this.award(b,coral?[0,2,3,4,5][set]+(auto?(set===4?2:1):0):p.net?4:6,coral?'Coral L'+set:p.net?'Net':'Processor')
   }else{
-   if(this.active(t))this.award(b,1,'Hub')
-   else this.log(b,'Inactive hub')
-   this.drop(b.s*2.72,(this.rand()-.5)*1.02,'fuel',-1,-b.s*(1.4+this.rand()*2.1),(this.rand()-.5)*3.8,.68,.55+this.rand()).fromHub=true
+   // A descending rim crossing admits the ball. Only its exit scores.
+   judgeHubEntry(this,f)
+   enterHub(this,f)
+   return
   }
   b.hits++
   if(!b.live&&b.driver?.telePoints!=null&&this.key==='reef'){
@@ -395,6 +402,7 @@ export class Match{
  }
  // Plan a short detour around the first blocked segment, then steer around moving traffic.
  steer(b,p){
+  if(this.key==='reef'&&!b.live&&this.ticks>(this.g.auto+3)*60)p=reefWaypoint(this,b,p)
   if(this.key==='heist'&&Math.abs(b.x)>3.49&&Math.abs(b.x)<5.1&&Math.abs(b.y)>(b.clearWall?2.20:2.61)&&
      (Math.abs(p.x)<3.49||p.x*b.x<0||b.stuck>.68||b.clearWall)){
    // A bumper around the end of the mailbox row cannot cut the corner.
@@ -591,7 +599,7 @@ export class Match{
    if(u.pole||u.set||u.choice||b.type==='coral'&&b.set>1&&p?.slots?.[b.set])p=this.target(b,true)
    b.goal=p
    if(p){
-    let feed=this.key==='rebuilt'&&!this.zone(b)
+    let feed=this.key==='rebuilt'&&!this.zone(b)&&!u.hood
     if(this.key==='rebuilt'){
      // Keep a real landing target through spin-up, indexing and recovery.
      // Pick a side once to prevent a target flip while crossing midfield.
@@ -633,7 +641,11 @@ export class Match{
     if(b.load===count&&rf)stationRequest(this,b)
     else if(b.load===count&&!b.ground&&b.mode!=='algae')this.takePiece(b,this.stock(b))
    }
-   if(u.eject&&b.load&&b.cool<=0&&!b.pickup){const out=this.drop(b.x+.81*cos(b.a),b.y+.81*sin(b.a),b.type,this.key==='rebuilt'?-1:b.team,b.vx+3*cos(a),b.vy+3*sin(a),.32,1.25);b.cool=.17;b.load--;b.cargo.pop();syncPayload(b);transfer(b,out,false);b.action='Outtake'}
+   if(u.eject&&b.load&&b.cool<=0&&!b.pickup){
+    const out=this.drop(b.x+.81*cos(b.a),b.y+.81*sin(b.a),b.type,this.key==='rebuilt'?-1:b.team,b.vx+3*cos(a),b.vy+3*sin(a),.32,1.25)
+    if(out.type==='fuel'){out.ejectedBy=b;out.ejectedTick=this.ticks}
+    b.cool=.17;b.load--;b.cargo.pop();syncPayload(b);transfer(b,out,false);b.action='Outtake'
+   }
   }
   if(dest&&hyp(x,y)<.22){
    if((rf||dest===b.shotSpot)&&dist(b,dest)<.55){
@@ -714,7 +726,7 @@ export class Match{
    if(p.hold&&d<.34){b.action='Hold';return}
    if(p===b.dock&&d<.6){this.climb(b);return}
    ;[x,y]=this.steer(b,p)
-   a=Math.atan2(p.y-b.y,p.x-b.x)
+   a=this.key==='reef'&&p===b.dock&&d<2.1?p.a:Math.atan2(p.y-b.y,p.x-b.x)
    if(b.driver?.design&&!b.goal&&p!==b.dock&&this.key==='rebuilt'){
     const forward=Math.max(.1,Math.cos(delta(a-b.a)))
     const scale=forward/Math.max(.32,hyp(x,y))
@@ -790,7 +802,7 @@ export class Match{
   for(const p of this.pieces)this.physics.remove(p)
   this.pieces=[]
   for(const car of this.bots){
-   const {x,y,a}=car===b?car.dock:{x:car.s*5.48,y:car.lane*1.46,a:0}
+   const {x,y,a}=car===b?this.key==='reef'?{x:car.dock.x+car.s*.27,y:car.dock.y+.09*car.s,a:car.dock.a-.16}:car.dock:{x:car.s*5.48,y:car.lane*1.46,a:0}
    car.x=x;car.y=y;car.a=a;car.load=0;car.cargo=[]
    if(car.chop)car.panelReserve=false
    car.body.setTranslation({x,y,z:.134},true)
@@ -810,14 +822,15 @@ export class Match{
    return
   }
   if(this.done||this.auton.errors.length)return
-  // ticks advance in physical time. The field clock holds for exactly 180 steps.
+  // Freeze field time at each buzzer while pieces continue in physical time.
   let start=this.g.auto*60,stop=start+180
   this.ticks++
   this.t=(this.ticks-clamp(this.ticks-start,0,180))/60
-  const gap=this.ticks>start&&this.ticks<=stop,enabled=!gap&&this.t<=this.g.time
+  if(this.finishTick>this.buzzerTick)this.t=Math.min(this.t,this.g.time)
+  const gap=this.ticks>start&&this.ticks<=stop,enabled=!gap&&this.ticks<=this.buzzerTick
   for(let i=0;i<6;i++){
    let b=this.bots[(i+this.ticks)%6]
-   if(!enabled){b.requestX=b.requestY=b.requestYaw=0;if(gap)b.action='Disabled';continue}
+   if(!enabled){b.requestX=b.requestY=b.requestYaw=0;b.intaking=false;b.action='Disabled';continue}
    if(this.ticks<=start)b.autoTicks=(b.autoTicks||0)+1
    b.intaking=false
    if(b.panelReserve&&!b.load&&!b.feeding){
@@ -845,13 +858,14 @@ export class Match{
     b.supportUntil=this.t+Math.max(0,this.rand()*period-6)
    }
    // REBUILT table 6-3 uses fuel alone to assign the first active hub.
-   const scored=this.key==='rebuilt'?this.points:this.auto
+   const scored=this.key==='rebuilt'?this.goals.map(g=>g.scored):this.auto
    this.first=scored[0]===scored[1]?+(this.rand()>.5):+(scored[0]>scored[1])
    for(let b of this.bots){b.think=0;b.action=b.i===player?'Drive':'Teleop'}
   }
-  if(this.t>=this.g.time&&!this.flights.length){
-   for(let b of this.bots)if(!b.end&&dist(b,b.dock)<.78){
-    b.end=this.key==='heist'?5:this.key==='reef'?2:0
+  if(this.finishTick>this.buzzerTick?this.ticks>=this.finishTick:this.t>=this.g.time&&!this.flights.length){
+   if(this.key==='reef')settleBarge(this)
+   else for(let b of this.bots)if(!b.end&&dist(b,b.dock)<.78){
+    b.end=this.key==='heist'?5:0
     if(b.end)this.award(b,b.end,'Park')
    }
    tally(this)

@@ -2,7 +2,6 @@ import Motion from '../crystal/motion.js'
 import {mineGap} from './mine.mjs'
 // SI coordinates measured from parts 0–30, 148–201, 322–345, 644–696 and 1025–1035.
 // Each ring exists in exactly one of the Mine, the field, a hand or a stack.
-import {penalty} from './referee.mjs'
 export const shades=['Yellow','Orange','Green','Purple']
 export const dyes=[0xffdc26,0xff6818,0x19df6d,0xab4dea]
 export const openings=[
@@ -79,7 +78,9 @@ export function initCavern(m,selection,custom){
    b.stage=1;b.dock=exitDock(s,lane===0?1:0,b)
    if(k===0)add(3.17,b.y)
    else{
-    if(lane===2&&k===4){add(5.96,1.97);score(slot(s))}
+    // Stay below the staged ring at (±6.67, 2.04) going both ways.
+    // Driving straight into the slot used to plow it into the wall.
+    if(lane===2&&k===4){add(5.96,1.14);score(slot(s))}
     else{
      add([5.44,2.8,2.8][lane],lane===0?-2.13:lane===1?-1.86:1.86)
      score(first)
@@ -88,7 +89,7 @@ export function initCavern(m,selection,custom){
     const x=local?6.67:0,y=local?mine[color]:middle[color]*(lane===1?-1:1)
     if(lane===0)add(5.85,-1.99)
     if(lane===2&&k===3)add(4.35,1.98)
-    if(lane===2&&k===4)add(5.95,1.93)
+    if(lane===2&&k===4)add(5.95,1.20)
     if(!local)add(2.22,lane===1?-1.78:1.84)
     const p={x:x*s,y}
     list.push(point(s,x+(local?-1:1)*(onyx(b)?.77:.828),y,'collect',{p,a:local?(s===1?PI:0):(s===1?0:PI)}))
@@ -658,28 +659,12 @@ export function cavernDrive(m,b,u){
 }
 export function caveTick(m){
  for(const t of [0,1])if(m.gems[t]==='practice'&&m.t>=m.restoreCone[t])m.gems[t]='cave'
- // Use the bumper contact midpoint for protected-zone review. A sustained
- // push is a single incident until the pair separates.
- for(const {a,b} of m.physics.impacts.values())if(a.team!==b.team&&m.ticks>1080){
-  const x=(a.x+b.x)/2,y=(a.y+b.y)/2
-  for(const [owner,other] of [[a,b],[b,a]]){
-   const u=x*owner.s
-   const zone=hypot(u-4.129,y)<1.44?'Cave':u>3.14&&u<6.9&&y>2.66?'Cave Exit':u< -6.53&&y< -3.07?'Mine':u>8.07&&abs(y-1.44)<.815?'Classifier':null
-   if(!zone)continue
-   const id=owner.i*6+other.i
-   if(!m.ref.pairs.has(id)||m.ticks-m.ref.pairs.get(id)>45)penalty(m,other,'Contact',zone+' protection')
-   m.ref.pairs.set(id,m.ticks)
-  }
- }
  if(m.ticks===135*60+180){
   const lead=m.classified[0]-m.classified[1]||m.total(0)-m.total(1)
   m.access=lead?+(lead<0):+(m.rand()>.5)
   m.log(m.bots[m.access*3],'Gemstone access')
  }
  for(const b of m.bots){
-  if(m.ticks<=900&&b.s*b.x<abs(cos(b.a))*b.hx+abs(sin(b.a))*b.hy&&!b.crossed){
-   penalty(m,b,'Auto','Midline crossing',true);b.crossed=true
-  }
   if(m.ticks===900&&b.job?.auto){
    if(b.job.mode==='intake')b.job.auto=false
    else {b.job=null;b.goal=null}

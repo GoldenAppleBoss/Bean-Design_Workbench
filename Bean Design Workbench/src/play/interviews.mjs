@@ -2,7 +2,7 @@ export const interviews={
  "citrus25": {
   "btb": "https://www.youtube.com/watch?v=gUJUAoHRq8I",
   "source": "https://github.com/frc1678/C2025-Public/tree/413a90e6e4c61083dc9497a07ede19749744192e/src/main/assets/Robot_Beta",
-  "detail": "SubLime folds a broad four-bar intake inward. A string-driven lift carries the shared tool. Later cage guides and capture wheels changed the climb sequence.",
+  "detail": "SubLime folds a broad four-bar intake inward. A string-driven lift carries the shared tool. A reconstructed pair of capture wheels and a latch engage a deep cage pipe.",
   "metrics": "The team describes reducing the overall climb process from about 20 s toward 10 s. The Beta mesh may predate that revision.",
   "review": "description",
   "extra": "https://www.citruscircuits.org/our-robots"

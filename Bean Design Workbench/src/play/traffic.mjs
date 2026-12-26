@@ -14,6 +14,10 @@ function priority(b){
 // Stable pass side for the duration of an encounter. Prefer a route
 // behind a crossing robot, and leave enough space for both bumper boxes.
 function yieldTo(m,b,o){
+ // Adjacent cage lanes are only 1.09 m apart. The passing buffer is
+ // wider than that, so it must yield to the final square approach.
+ if(m.key==='reef'&&b.seek===b.dock&&(o.engaged||o.action==='Climb'||o.seek===o.dock)&&
+    abs(b.y-b.dock.y)<.18&&abs(o.y-o.dock.y)<.18&&abs(o.y-b.y)>max(o.hx,o.hy)+max(b.hx,b.hy)+.035)return
  const rx=o.x-b.x,ry=o.y-b.y,d=hypot(rx,ry)
  if(d>3.9||d<.001)return
  const nx=rx/d,ny=ry/d

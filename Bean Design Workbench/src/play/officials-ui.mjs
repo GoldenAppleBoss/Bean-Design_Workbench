@@ -7,33 +7,67 @@ import {tariffs,label} from './referee.mjs'
 import {library,station,short} from './engine.mjs'
 
 const official={
- beforecore:'Opposing Barn contact and interference with an endgame climb are checked automatically. Use manual calls for zone interpretation and other judgment calls.',
- reef:'G403 checks auto contact beyond the barge. G425 counts pins. G427 protects the reef and barge zones. G428 protects cage climbs in the last 20 seconds.',
- rebuilt:'G403 checks auto crossings and opposing contact. G418 counts pins. G420 protects the tower in the final 30 seconds. A protected robot already off the floor gets at least L3 credit.',
- heist:'G04 checks auto contact on the opposing side. G11 counts pins against a barrier or a third robot. G14 protects Home, Collector and the final 20 seconds at the tower. Tower interference gives the affected robot at least a high climb.'
+ beforecore:'The referee checks the opposing start line, Seed limits, Barn access, endgame interference and coordinated blockades. A pin exceeding 15 s triggers an egregious-play warning.',
+ reef:'The referee checks auto contact, possession, the one-defender limit, blockades, reef and barge access, cage interference and dislodged trough coral. A pin over 3 s costs a minor, then a major every 3 s. Clear by 1.83 m for over 3 s.',
+ rebuilt:'G403 covers auto crossings and contact. G404 checks repeated manual targeting. G405 covers deliberate ejections. G407 uses the bumper position at release. G408 checks catches directly from a hub. Fuel scores at the hub exit, with a 3 s grace window after deactivation. G413 checks sustained expansion. G418 calls a minor after 3 s of pinning and a major every 3 s thereafter. Move 1.83 m from the start or separate by 1.83 m to pause the count. Playground resets it after 1.5 s clear. The published rule specifies over 3 s. G419 covers coordinated blockades, including both bumps or both trenches. G420 protects tower contact during the last 30 s and grants an airborne climber Level 3.',
+ heist:'G04 covers auto contact across midfield. G11 calls a technical foul for a pin against a barrier or third robot lasting over 3 s. G12 covers blockades. G14 protects Home and the Collector throughout play and the Tower in the final 20 s. G15 and G21 check possession and launches.',
+ crystal:'The referee checks autonomous crossings, plowing, possession, protected areas, pins and coordinated blockades. Crystal Caverns foul values are simulation estimates.'
 }
 const alliance=t=>t?'Blue':'Red'
+const stations=f=>(f.members||[f.i]).map(short).join(' + ')
+const severity=(m,f)=>f.card?(f.points?label(m,f.major)+' + ':'')+f.card+' card':label(m,f.major)
+const credit=f=>f.points?alliance(f.credit)+' +'+f.points:'No points'
+const protection=f=>f.endFloor?' · Climb guaranteed '+f.endFloor:''
 export function guide(m){
- if(m.key==='crystal')return '<p>Auto crossings and protected-zone impacts are estimated from bumper positions. Review plowing, possession and close calls by hand. Minor +5 and major +15 are simulator estimates.</p>'
  const [a,b]=tariffs[m.key]
- if(m.key==='beforecore')return '<p>'+official.beforecore+' Minor +5 and major +11 to the opponent.</p>'
- return `<p class="note">${official[m.key]} ${label(m,false)} +${a} and ${label(m,true).toLowerCase()} +${b} go to the other alliance. ${m.key==='heist'?'A sustained pin draws a technical foul after 3 seconds.':'A pin over 3 seconds earns a minor and each additional 3 seconds earns a major. Break clear by 1.83 m for over 3 seconds to reset the count.'}</p>`
+ return '<p class="note">'+official[m.key]+'</p><p>'+label(m,false)+' +'+a+' · '+label(m,true)+' +'+b+' to the opposing alliance.</p>'
 }
-export function calls(m,selected){
+export function calls(m){
  if(m.demo)return ''
  const events=[...m.penalties].reverse()
- return `<div class="ruling"><h3>Referee <span>${events.filter(f=>!f.void).length} active</span></h3>
- <div class="row"><select id="offender" aria-label="Offending robot">${m.bots.map(b=>`<option value="${b.i}" ${b.i===selected?'selected':''}>${station(b.i)}</option>`).join('')}</select>
- ${tariffs[m.key].map((n,i)=>`<button data-call="${i}">${label(m,!!i)} +${n}</button>`).join('')}</div>
- <p class="note">Select the robot that committed the foul. Points go to the opposing alliance.</p>
- <div class="calls">${events.map(f=>`<div class="call ${f.void?'void':''}"><span><b>${short(f.i)} · ${f.rule} · ${f.reason}</b><br>${f.time.toFixed(1)} s · ${alliance(f.credit)} +${f.points}${f.endFloor?' · climb protected':''}</span><button data-review="${f.id}">${f.void?'Restore':'Overturn'}</button></div>`).join('')||'No calls yet.'}</div>
- <details><summary>Automatic calls</summary>${guide(m)}<p class="note">${m.key==='crystal'?'Review automatic calls or add a manual ruling.':'Contact, field position and motion are used to infer fouls.'} You can review each call or add one by hand. Cards, disqualification and ranking points are outside the simulation.</p></details></div>`
+ return `<div class="ruling"><h3>Automatic referee <span>${events.length} ${events.length===1?'call':'calls'}</span></h3>
+ <div class="calls">${events.map(f=>`<div class="call"><span><b>${stations(f)} · ${f.rule} · ${f.reason}</b><br>${f.time.toFixed(1)} s · ${severity(m,f)}${f.victim!=null?' · against '+short(f.victim):''}${protection(f)}</span><strong class="award${f.credit}">${credit(f)}</strong></div>`).join('')||'No penalties.'}</div>
+ <details><summary>How calls work</summary>${guide(m)}<p class="note">Calls use positions, contacts and timing. The simulator estimates intent from motion. Inspection, damage and human conduct require evidence outside the field simulation.</p></details></div>`
+}
+
+// Use real time so that calls remain legible even at 16× playback. Queue
+// simultaneous calls, but keep a single, click-through card on the field.
+export function refereeDisplay(node){
+ let match,cursor=0,until=0,last='',shown=null
+ const paint=(html,id)=>{
+  if(last===id)return
+  last=id;node.innerHTML=html
+ }
+ return (m,now=performance.now())=>{
+  if(match!==m){
+   match=m;cursor=0;until=0;shown=null;last='';node.replaceChildren()
+  }
+  if(m.demo)return
+  const queued=m.penalties.length-cursor
+  if(queued>0&&(!shown||now>=Math.min(until,shown.start+1450))){
+   const f=m.penalties[cursor++]
+   shown={f,start:now};until=now+3550
+  }
+  if(shown&&now<until){
+   const f=shown.f
+   paint(`<div class="ref-card ref-team${f.team}">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2h2v1c5-3 8 4 15 0v11c-7 4-10-3-15 0v8H4z"/></svg>
+    <span><small>${severity(m,f)} · ${f.rule} · ${stations(f)}</small><b>${f.reason}${protection(f)}</b></span>
+    <strong class="award${f.credit}">${credit(f)}</strong>
+   </div>`,'penalty'+f.id+':'+f.endFloor)
+  }else{
+   shown=null
+   paint('','empty')
+  }
+ }
 }
 export function monitor(m){
- const pin=m.bots.reduce((found,b)=>b.pinClock>.5&&(!found||b.pinClock>found.pinClock)?b:found,null)
- const f=m.penalties.at(-1)
- if(f&&!f.void&&m.t-f.time<3.1)return short(f.i)+' · '+f.rule+' · '+f.reason+' · '+alliance(f.credit)+' +'+f.points
- if(pin&&!m.disabled&&!m.done)return short(pin.i)+' · Pin '+pin.pinClock.toFixed(1)+' s'
+ if(m.disabled||m.done||m.demo)return ''
+ const pin=m.bots.reduce((found,b)=>b.pinClock>.45&&(!found||b.pinClock>found.pinClock)?b:found,null)
+ if(pin)return short(pin.i)+' · Pin '+pin.pinClock.toFixed(1)+' s'
+ const clear=m.bots.find(b=>b.pinClear>0)
+ if(clear)return short(clear.i)+' · Clearing '+clear.pinClear.toFixed(1)+' s'
+ return ''
 }
 export function sheet({game,id,seat,menu,esc,show,assign}){
  const m=library[id],r=ratings(m),t=m.teamModel,src=t?.source

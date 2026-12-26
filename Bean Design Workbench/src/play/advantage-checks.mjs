@@ -30,6 +30,13 @@ for(const t of Object.values(library)){
  m.previewClimb(0)
  if(!t.climb){assert(!m.demo);m.dispose();continue}
  assert.equal(m.demo===b,true)
+ if(t.game==='crystal'){
+  // The Cave Exit uses job progress and its own hanging flag.
+  while(!m.done&&m.ticks<600)m.step()
+  assert(m.done&&b.hanging&&b.lift===1&&b.end===20,t.id)
+  assert.equal(m.penalties.length,0)
+  count++;m.dispose();continue
+ }
  if(t.game==='beforecore'){
   // A drive-on Barn has no hanging clamp. Demand full deployment and the supported pose.
   while(!m.done&&m.ticks<600){
@@ -57,10 +64,14 @@ for(const t of Object.values(library)){
  }
  count++;m.dispose()
 }
-console.log(count,'docked climbs, grip before hoist and no points in preview')
+console.log(count,'docked climbs and game-specific preview poses')
 {
- const m=new Match('rebuilt'),b=m.bots[1],flights=new Set(),spans=new Map()
+ // Trench relay opens with Darwin's eight preloaded balls. A random
+ // neutral rush collects more fuel before shooting and changes the rows.
+ const m=new Match('rebuilt',lineup('rebuilt'),1833,[],1),b=m.bots[1],flights=new Set(),spans=new Map()
  assert(b.darwin&&b.dumper&&!b.m.climb)
+ assert.equal(b.plan[1].cmd,'score')
+ assert.equal(b.load,8)
  for(let i=0;i<163;i++){
   m.step()
   for(const c of b.cargo)assert(cargoPos(b,c).every(Number.isFinite))
