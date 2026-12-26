@@ -135,7 +135,7 @@ function fullHopper(b){
    step('Settle',(frames.length-1-last)/60,departed+' cleared the hood, '+remaining+' stayed in the robot and '+spilled+' spilled. The intake completed '+jogs+' pulses and backed off '+backoffs+' times.')
   ]
  }
- return {id:'hopper',title:f3.capacity+'-ball discharge',steps:stepsFor(),stepsFor,
+ return {id:'hopper',title:f3.reviewLoad+'-ball discharge',steps:stepsFor(),stepsFor,
   sample(t,options){
    const {frames}=run(options)
    const [state,load,positions,contactAngles,patches,net,pid]=frames[min(frames.length-1,max(0,Math.round(t*60)))]

@@ -3,7 +3,7 @@
 import {rigData} from './paths.mjs'
 const {PI}=Math
 export const f3=Object.freeze({
- capacity:36,rate:13.73,speed:4.572,
+ capacity:52,reviewLoad:36,rate:13.73,speed:4.572,
  stow:.338836,deploy:.633476,rim:.55499,stroke:.16637,
  fold:108*PI/180,close:105*PI/180,open:3.39,pass:PI/18,
  pickup:382/1.375,bank1:2050*PI/30,bank2:2250*PI/30,primer:1100*PI/30,

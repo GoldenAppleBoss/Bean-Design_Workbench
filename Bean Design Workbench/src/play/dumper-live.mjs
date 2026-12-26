@@ -12,8 +12,17 @@ const clip=(a,l,h)=>max(l,min(h,a))
 const states=new WeakMap()
 let assembly
 export const liveModel=()=>assembly
-// Shared with the visible rig. Headless, many-match workers deliberately
-// retain the reduced model and never download the display mesh.
+// Workers have no visible rig to register the contact assembly.
+export async function prepareF3(slots){
+ if(assembly||!slots.some(s=>s.id==='dumper'))return
+ const response=await fetch('dumper-f3.bin')
+ if(!response.ok)throw Error('Dumper F3 CAD unavailable ('+response.status+')')
+ const bytes=await response.arrayBuffer()
+ const data=new Uint8Array(bytes)[0]===31
+  ?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')))
+  :new Response(bytes)
+ registerF3(await data.json())
+}
 export function registerF3(model){
  if(!model?.profile?.length||!model.mesh?.length)throw Error('Dumper F3 requires its CAD and slide profile')
  assembly=model
@@ -61,7 +70,7 @@ function copyMechanism(b,sim){
 // Loaded inspector fixture only. Keep the settled DEM instance intact:
 // the first frame already contains the local imprints, knot deflections,
 // residual velocities and passive shaft motion of the loaded assembly.
-export function settleF3(b,preload=f3.capacity){
+export function settleF3(b,preload=f3.reviewLoad){
  if(!liveF3(b)||b.cargo.length||!Number.isInteger(preload)||preload<1||preload>f3.capacity)throw Error('Invalid F3 hopper fixture')
  const sim=create(b,preload)
  if(sim.balls.length!==preload)throw Error('Incomplete F3 settled load')

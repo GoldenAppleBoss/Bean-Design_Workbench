@@ -19,7 +19,7 @@ function record(m,hopperFirst){
  b.body.setTranslation({x:b.x,y:b.y,z:.134},true)
  b.body.setRotation({x:0,y:0,z:Math.sin(b.a/2),w:Math.cos(b.a/2)},true)
  h.hopperFirst=hopperFirst
- const sim=settleF3(b)
+ const sim=settleF3(b,f3.reviewLoad)
  const frames=[],hold=60,rounded=n=>Math.round(n*1e5)/1e5
  let first=0,last=0
  for(let tick=0;tick<=600;tick++){
@@ -47,10 +47,10 @@ function record(m,hopperFirst){
   m.physics.tick(false);m.t=++m.ticks/60
   if(b.load<before&&b.lastShot===tick){first||=tick+1;last=tick+1}
  }
- if(!first||frames[0][1]!==f3.capacity)throw Error('Incomplete F3 hopper trial')
- const {hopper,throat,nip,contacts}=sim.model.fixtures[f3.capacity].data
+ if(!first||frames[0][1]!==f3.reviewLoad)throw Error('Incomplete F3 hopper trial')
+ const {hopper,throat,nip,contacts}=sim.model.fixtures[f3.reviewLoad].data
  return {hopperFirst,frames,hold,first,last,initial:{hopper,throat,nip,contacts},
-  remaining:b.load,departed:b.tries,spilled:f3.capacity-b.load-b.tries,
+  remaining:b.load,departed:b.tries,spilled:f3.reviewLoad-b.load-b.tries,
   stranded:sim.stats.stranded,jogs:h.jogs||0,backoffs:sim.stats.backoffs}
 }
 const slots=lineup('rebuilt')

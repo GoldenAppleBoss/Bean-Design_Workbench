@@ -1,6 +1,8 @@
 import {Match,library} from './engine.mjs'
-self.onmessage=({data})=>{
+import {prepareF3} from './dumper-live.mjs'
+self.onmessage=async({data})=>{
  const {game,slots,models,seed,custom,count}=data
+ try{await prepareF3(slots)}catch(error){setTimeout(()=>{throw error});return}
  Object.assign(library,models)
  for(let i=0;i<count;i++){
   const m=new Match(game,slots,(seed+i)>>>0,custom,data.selection)
