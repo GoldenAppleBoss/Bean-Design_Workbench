@@ -59,6 +59,7 @@ export function rebuiltManual(b,deploy){
  }
 }
 function reset(b,d=0){
+ b.contactAngles=null
  if(b.m.id==='dumper')b.pods=Array.from({length:4},()=>({angle:0,roll:0}))
  Object.assign(b,{hang:null,lift:0,skid:0,deploy:d,roller:0,belt:0,rotor:0,turretYaw:0,hoodAngle:b.remy?0:b.m.id==='op26'?16.5*rad:b.m.id==='windup26'?12*rad:b.teamFuel||b.darwin?10*rad:0,rpm:0,spin:0,load:0,cargo:[],feeding:null,intaking:false})
  if(b.hopper){
@@ -100,20 +101,39 @@ function climb(b){
    return []
   }}
 }
+function contactCycle(b,id){
+ const trials=b.hopperReplay.cycles[id]
+ return {id,title:id==='fuel'?'Fuel cycle':'Ferry',steps:[
+  step('Deploy',.71,'Lower the collector and spin up the opposing kickers.'),
+  step('Collect fuel',.94,'Check the squeeze at the ground roller. The contact solver calculates traction and spin.'),
+  step('Hold fuel',.85,'The bed is stopped while the drum spins up. The balls settle against the moving surfaces.'),
+  step('Feed',1.15,'The arm closes and the roller bed starts. Watch the loaded shaft speeds and foam contact patches.'),
+  step('Follow release',1.25,'The exit direction follows the drum and hood contacts. The trace includes gravity and drag.'),
+  step('Settle',1.6,'Check the retracted wall while the drum coasts down.')],
+  sample(t,options={}){
+   const run=trials[max(0,min(3,Math.round(Number(options.count)||3)-1))]
+   const [fold,wall,pitch,rpm,a,balls]=run.frames[min(run.frames.length-1,max(0,Math.round(t*60)))]
+   reset(b,1-fold/108)
+   Object.assign(b.hopper,{angle:fold*rad,front:wall*.0254})
+   Object.assign(b,{load:balls.filter(v=>v[1]).length,contactAngles:a,hoodAngle:pitch*rad,rpm,spin:rpm/f3.rpm,
+    belt:-(a.bank1||0),rearBelt:-(a.bank2||0),primer:-(a.primer||0),roller:a.pickup||0,rotor:-(a.drum||0)})
+   return balls.filter(([pos])=>Math.hypot(...pos)<2.35).map(([pos,held,patches])=>({type:'fuel',pos,held,patches}))
+  }}
+}
 function fullHopper(b){
- const {frames,hold,first,last}=b.hopperReplay
+ const {frames,hold,first,last,remaining,departed,spilled,jogs}=b.hopperReplay
  return {id:'hopper',title:'Full hopper',steps:[
   step('Hold full load',hold/60,'Inspect the 36 CAD positions and the raised net as the load settles.'),
   step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
-  step('Unload',(last-first)/60,'Watch the primer release each row as the flywheel recovers. This replay uses the match contact model with shot spread disabled.'),
-  step('Retract',(frames.length-1-last)/60,'The wall follows the collector home as the final shots leave.')],
+  step('Unload',(last-first)/60,'Watch the feed and flywheel respond to each contact. A stalled feed commands a short jog of the intake.'),
+  step('Settle',(frames.length-1-last)/60,departed+' balls cleared the hood. '+remaining+' remained in the robot and '+spilled+' spilled. The intake ran '+jogs+' clearing jogs.')],
   sample(t){
-   const [state,load,positions]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
-   const [angle,front,crown,belt,rearBelt,primer,rotor,rpm]=state
+   const [state,load,positions,contactAngles,patches]=frames[min(frames.length-1,max(0,Math.round(t*60)))]
+   const [angle,front,crown,belt,rearBelt,primer,rotor,rpm,roller]=state
    reset(b,1-angle/f3.fold)
    Object.assign(b.hopper,{angle,front,crown})
-   Object.assign(b,{load,belt,rearBelt,primer,rotor,rpm,spin:rpm/f3.rpm})
-   return positions.map((pos,i)=>({type:'fuel',pos,held:i<load}))
+   Object.assign(b,{load,belt,rearBelt,primer,rotor,rpm,roller,contactAngles,spin:rpm/f3.rpm})
+   return positions.map((pos,i)=>({type:'fuel',pos,held:i<load,patches:patches?.[i]}))
   }}
 }
 export function rebuiltReview(b){
@@ -253,7 +273,7 @@ export function rebuiltReview(b){
    return pieces
   }}
  }
- const runs=[cycle(false),cycle(true),test]
+ const runs=bean&&b.hopperReplay?.cycles?[contactCycle(b,'fuel'),contactCycle(b,'ferry'),test]:[cycle(false),cycle(true),test]
  if(bean&&b.hopperReplay)runs.push(fullHopper(b))
  if(b.m.climb)runs.push(climb(b))
  return {summary,sources,runs}

@@ -60,7 +60,9 @@ export const ratings=m=>{
  const restI=baseI+(m.teamModel?.year===2025?carriageShift(m.teamModel,grip({m})[0]):0)
  return {pushScale:m.game==='rebuilt'?1.055:1,empty,continuous,force,mu,baseI,restI,axleX,axleY,turnRate,turnUse,radius,acceleration:Math.min(mu*9.81,force/empty),angularAccel:Math.min(force,empty*mu*9.81)*radius*turnUse/restI*(m.type==='panel'?1-.039*1.44:1)}
 }
-export const pieceKg={crystal:3.851*.45359237,seed:.17,fuel:.215,bubble:.14175,algae:.68,panel:1.24738,coral:.62}
+// Mean of 210 sampled FUEL, FIRST/AndyMark Scoring Element Testing Report.
+// https://www.firstinspires.org/hubfs/blog/frc/2026-scoring-element-whitepaper-am.pdf
+export const pieceKg={crystal:3.851*.45359237,seed:.17,fuel:.2164,bubble:.14175,algae:.68,panel:1.24738,coral:.62}
 const {min,max,hypot,abs,cos,sin,sqrt,atan2,PI}=Math,G=9.81
 const cap=(x,r)=>min(r,max(-r,x))
 // Estimated sustained drawbar force after current foldback. The slip

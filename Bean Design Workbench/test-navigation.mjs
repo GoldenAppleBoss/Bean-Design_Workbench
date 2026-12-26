@@ -7,10 +7,13 @@ const read=n=>fs.readFileSync('src/'+n,'utf8'),asset=n=>JSON.parse(read(n+'.json
 const main={},nodes={'#view':main},ctx={BIOBEAN_SOLIDS:asset('bio/v5.1/counts').solids,LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
 vm.runInNewContext(read('organize.js')+';this.hub=Hub',ctx)
 const hub=ctx.hub
-assert.equal(hub.clips.length,31)
+assert.equal(hub.clips.length,32)
 assert.deepEqual(Array.from(hub.clips.filter(c=>c[4]==='strata'),c=>c[0].split('-')[1]),['intake','low','high','slot','gem','climb','summit'])
 assert.deepEqual(Array.from(hub.clips.filter(c=>c[4]==='biobean'),c=>c[0]),['bio-intake','bio-score','bio-door','bio-climb'])
 assert.equal(hub.projects.length,11)
+for(const cover of fs.readdirSync('src/covers').filter(path=>path.endsWith('.png'))){
+ assert(fs.readFileSync('src/covers/'+cover).equals(fs.readFileSync('dist/assets/robots/covers/'+cover)),cover)
+}
 for(const [route,name,game,descr,img] of hub.projects){
  hub.screens['cad-'+route]()
  const src=route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
@@ -40,7 +43,7 @@ for(const [key,name,title,img,target,file] of hub.clips){
  else assert.equal(fs.statSync('dist/'+file.url).size,file.size)
 }
 const scenes=hub.clips.filter(c=>c[4]==='reference')
-assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup','burst','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
+assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
 hub.screens.biobean()
 for(const rev of [2,3,4,5,5.1])assert(main.innerHTML.includes('rev='+rev+'"'))
 for(const suffix of ['.csv','-custom.csv'])assert(main.innerHTML.includes('play/biobean5.1'+suffix))
@@ -84,7 +87,7 @@ assert(nodes['#hub-projects'].innerHTML.includes('Dumper F3'))
 hub.screens.animations()
 const filter=nodes['#motion-filter']
 filter.value='Dumper F3';filter.onchange()
-assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,8)
+assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,9)
 filter.value='Lowline C2';filter.onchange()
 assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,3)
 hub.screens.runs()

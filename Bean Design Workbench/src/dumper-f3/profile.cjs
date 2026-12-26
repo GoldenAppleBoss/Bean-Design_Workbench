@@ -2,28 +2,28 @@
 // Reduce the 960 Hz bench to a pickup and a primer/hood trajectory for the
 // 120 Hz match model. Keep the other teams' generated paths unchanged.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-require('./fuel.js')
+require('./motion.js');require('./contact.js');require('./fuel.js')
 module.exports=function updateProfile(m){
- const sim=new globalThis.Fuel(),b=sim.balls[0],frames=[b.p.slice()]
+ const sim=new globalThis.Fuel(m),b=sim.balls[0],frames=[b.p.slice()]
  for(let i=0;i<960&&!b.launched;i++){
   sim.step(1/960)
   frames.push(b.p.slice())
  }
  const event=name=>sim.log.find(e=>e.phase===name),tick=name=>Math.round(event(name).time*960)
- assert(b.launched&&b.primerWork>0&&b.lower&&b.upper&&b.bumperGap>.12,'Incomplete fuel path')
+ assert(b.launched&&b.primerWork>0&&b.lower&&b.upper&&!b.bumperContact,'Incomplete fuel path')
  const start=tick('Intake contact'),handoff=tick('Captured'),infeed=tick('Primer engaged'),nip=tick('Drum contact')
  const line=[],samples=(a,b,n)=>{for(let i=0;i<n;i++)line.push(frames[Math.round(a+(b-a)*i/n)])}
  samples(start,handoff,7)
  samples(handoff,infeed,5)
  samples(infeed,nip,3)
  samples(nip,frames.findIndex((p,i)=>i>nip&&p[2]>=14.96),2)
- const radius=4.605
- for(let j=0;j<=5;j++){
-  const a=Math.PI*j/30
-  line.push([-8.24+radius*Math.cos(a),0,14.96+radius*Math.sin(a)])
- }
- const [x,,z]=line.at(-1)
- line.push([x-(24-z)*Math.tan(Math.PI/6),0,24])
+ // Sample the remaining drum contacts and the free trajectory. This
+ // reduction only serves unattended season projections.
+ const mid=frames.findIndex((p,i)=>i>nip&&p[2]>=14.96)
+ samples(mid,tick('Released'),5)
+ line.push(frames.at(-1))
+ while(b.p[2]<24&&sim.time<1)sim.step(1/960)
+ line.push(b.p.slice())
  assert.equal(line.length,24)
  m.route=line
  const file=path.resolve(__dirname,'../play/paths.mjs')

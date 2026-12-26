@@ -167,14 +167,23 @@ for(const run of runs){
  if(run.id==='hopper'){
   assert.equal(run.sample(0).length,f3.capacity)
   assert.equal(run.sample(capture).filter(p=>p.held).length,f3.capacity)
-  assert.equal(run.sample(release).filter(p=>p.held).length,0)
-  assert.equal(run.sample(length).length,0)
+  const {departed,remaining,spilled}=b.hopperReplay
+  assert.equal(departed+remaining+spilled,f3.capacity)
+  assert(departed>0)
+  if(!remaining)assert.equal(run.sample(release).filter(p=>p.held).length,0)
+  else assert.equal(release,null)
+  assert.equal(run.sample(length).filter(p=>p.held).length,remaining)
  }else if(run.id!=='check'){
   assert.equal(run.sample(capture,opt).filter(p=>p.held).length,4)
   run.sample(release,opt)
-  const pitch=drum(0,b).pitch*180/Math.PI
-  assert(Math.abs(pitch-(run.id==='fuel'?60:50))<.1,run.id+' launch '+pitch)
-  assert(Math.abs(b.rpm-f3.rpm)<2)
+  const pitch=b.hoodAngle*180/Math.PI
+  assert(Math.abs(pitch-(run.id==='fuel'?0:10))<.1,run.id+' hood '+pitch)
+  assert(b.rpm<f3.rpm&&b.rpm>f3.rpm*.7,'Loaded drum should lose speed')
+  for(const [i,trial] of b.hopperReplay.cycles[run.id].entries()){
+   assert.equal(trial.captured,i+1);assert.equal(trial.shots,i+1)
+   assert(trial.frames.some(f=>f[5].some(p=>p[2].length>0)))
+   assert(trial.frames.at(-1)[5].every(p=>p[3]))
+  }
  }
  for(let i=0;i<=100;i++){
   const pieces=run.sample(length*i/100,opt)

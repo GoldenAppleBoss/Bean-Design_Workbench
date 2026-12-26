@@ -1031,7 +1031,8 @@ body #main .hub-head{display:flex;gap:16px;align-items:center;justify-content:sp
 html[data-theme=dark] #main .hub-action.primary{color:#201108}
 #main .hub-action.primary:hover{filter:brightness(1.1)}
 #main .hub-action svg{width:17px;height:17px}
-.hub-feature{isolation:isolate;position:relative;display:grid;grid-template-columns:46% 54%;overflow:hidden;align-items:center;min-height:288px;height:clamp(288px,24vw,370px);background:linear-gradient(107deg,#171d26 0%,#202936 90%);border-radius:17px;border:1px solid #364151}
+/* Grow with the caption so wrapped actions cannot push the CAD below the crop. */
+.hub-feature{isolation:isolate;position:relative;display:grid;grid-template-columns:46% 54%;overflow:hidden;align-items:center;min-height:clamp(288px,24vw,370px);background:linear-gradient(107deg,#171d26 0%,#202936 90%);border-radius:17px;border:1px solid #364151}
 .hub-feature[hidden]{display:none}
 .hub-feature:before,.hub-scene:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#a3bbd34a .85px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(100deg,transparent 23%,#000b 60%,black)}
 .hub-feature:after{content:"";z-index:-1;position:absolute;inset:0;background:radial-gradient(ellipse 36% 105% at 74% 46%,#607c9b61,transparent)}
@@ -1138,7 +1139,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
  #main .hub-switch .hub-action{margin-bottom:5px}
 }
 @media(min-width:541px) and (max-width:700px){
- #main .hub-feature{display:grid;grid-template-columns:55% 45%;height:244px;min-height:244px}
+ #main .hub-feature{display:grid;grid-template-columns:55% 45%;min-height:244px}
  #main .hf-stage{height:100%;margin:0}
  .hf-caption{padding:22px 0 22px 22px}
  .hf-meta{font-size:.75rem}
@@ -1220,8 +1221,6 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 #main:has(.bean-playground){width:100%;max-width:none;margin:0;padding:0!important}
 @media(max-width:440px){#mini-nav button[data-route=runs]{display:block}#mini-nav{gap:4px}#mini-nav button{font-size:10.5px}}
 
-.hf-stage:has(img[src*="biobean"]),.hub-scene:has(img[src*="biobean"]){background:#dde2e5;overflow:hidden}
-.hf-stage img[src*="biobean"],.hub-scene img[src*="biobean"]{width:100%;height:100%;object-fit:contain;filter:none}
 .bio-metrics,.bio-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:24px 0 30px}
 .bio-metrics div{padding:13px 0;border-bottom:1px solid var(--line)}
 .bio-metrics dt,.bio-caveat{font-size:.82rem;color:var(--muted)}
@@ -1231,17 +1230,14 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .bio-notes h2{font-size:1.1rem}
 @media(min-width:960px){#main .bio-project .hub-reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 @media(max-width:680px){.bio-metrics{grid-template-columns:1fr 1fr;gap:10px}.bio-notes{grid-template-columns:1fr;gap:4px}}
-/* Let the BioBean copy determine the hero height when the buttons wrap. */
-#main .hub-feature:has(.hf-stage img[src*="biobean"]){height:auto;min-height:clamp(290px,24vw,370px)}
-#main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-stage{padding:0}
 #main .bio-project .hf-caption{padding-right:20px}
 #main .bio-project .hf-caption h2{font-size:clamp(2rem,3.3vw,3.35rem)}
 #main .bio-project .hf-caption p{max-width:380px}
 #main .bio-project .hf-actions{margin-top:17px}
 @media(max-width:720px){
- #main .hub-feature:has(.hf-stage img[src*="biobean"]){display:flex;flex-direction:column-reverse;min-height:0}
- #main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-stage{height:clamp(190px,57vw,295px);margin:0}
- #main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-caption{padding:22px 18px}
+ #main .bio-project .hub-feature{display:flex;flex-direction:column-reverse;min-height:0}
+ #main .bio-project .hf-stage{height:clamp(190px,57vw,295px);margin:0}
+ #main .bio-project .hf-caption{padding:22px 18px}
 }
 .strata-plan{padding:18px 22px;border:1px solid #8395aa55;border-radius:12px;margin-top:20px}
 .strata-plan h2{margin:0 0 14px;font-size:19px}
@@ -1296,7 +1292,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .rg-card:hover img{transform:scale(1.035)}
 .rg-art>svg{width:80%;height:80%}
 .rg-art>svg.wb-icon{width:48px;height:48px;color:#7791a5;stroke-width:1}
-.rg-art:has(img[src$="biobean.png"]){background:#dde2e5}
+.rg-art:has(img[src*="/covers/"]){background:#dde2e5}
 .rg-card .rg-art{height:clamp(164px,14.6vw,231px)}
 .rg-body{padding:17px 19px 14px;flex:1;display:flex;flex-direction:column;gap:5px}
 .rg-body p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:13px}
@@ -1351,7 +1347,9 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .rg-options{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:6px}
 .rg-options label{padding:10px;border-radius:8px;background:var(--soft);overflow-wrap:anywhere}
 .rg-options label:has(:checked){color:var(--ink)}
-.rg-options label:has(:not(:checked)){color:var(--muted)}
+.rg-options label:has(input:not(:checked)){color:var(--muted)}
+.rg-options .rg-art{width:76px;height:51px;flex:none;border-radius:5px}
+.rg-options label:has(input:not(:checked)) .rg-art{opacity:.6}
 .rg-line>span,.rg-line>label,.rg-tools .rg-line>b{flex:1}
 .rg-editor{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr);gap:18px}
 .rg-stage{position:sticky;top:78px;align-self:start}
@@ -1380,7 +1378,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .rg-parts label:hover{background:var(--hover)}
 @media(max-width:1150px){.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-editor{grid-template-columns:minmax(0,1fr) minmax(270px,.91fr)}}
 @media(max-width:800px){.rg-editor{grid-template-columns:1fr}.rg-stage{position:relative;top:0}.rg-canvas{height:350px}.rg-version{grid-template-columns:97px 1fr;padding:15px;gap:14px}.rg-version .rg-art{height:80px}.rg-meta{grid-template-columns:1fr 1fr}.rg-meta>label:first-child{grid-column:1/-1}.rg-filters>div{flex-wrap:wrap}}
-@media(max-width:580px){.rg-grid,.rg-summary,.rg-version{grid-template-columns:1fr}.rg-version .rg-art{display:none}.rg-filters>div{width:100%}#main .rg .rg-filters input{flex:1}.rg-card .rg-art{height:194px}.rg-form{padding:12px}.rg-canvas{height:284px}.rg-timeline{gap:5px}#main .rg-timeline select{max-width:112px}.rg-form .rg-save{flex-wrap:wrap}.rg-line{flex-wrap:wrap}.rg-float span{display:none}.rg-summary .rg-art{min-height:182px}}
+@media(max-width:580px){.rg-grid,.rg-summary,.rg-version{grid-template-columns:1fr}.rg-version .rg-art{height:clamp(106px,32vw,148px)}.rg-filters>div{width:100%}#main .rg .rg-filters input{flex:1}.rg-card .rg-art{height:194px}.rg-form{padding:12px}.rg-canvas{height:284px}.rg-timeline{gap:5px}#main .rg-timeline select{max-width:112px}.rg-form .rg-save{flex-wrap:wrap}.rg-line{flex-wrap:wrap}.rg-float span{display:none}.rg-summary .rg-art{min-height:182px}}
 #snapshot iframe{width:100%;height:clamp(500px,73vh,1000px);background:var(--paper);display:block;margin:18px 0 12px;border:1px solid var(--line);border-radius:12px}
 .rg-form .rg-tools button[data-cmd=assign]:enabled{color:var(--accent)!important}
 .rg-compact .rg-art:has(img){display:flex;height:182px}
@@ -1475,6 +1473,16 @@ body[data-page=robots] #detail:empty{display:none}
  #mini-nav button:not([aria-current]) span{display:none}
  #mini-nav button{font-size:10px}
 }
+#robot-list .row{display:grid;grid-template-columns:min(31%,88px) minmax(0,1fr);align-items:center;column-gap:12px}
+#robot-list .row :is(img,.dossier-number){grid-row:1/3;width:100%;height:68px;border-radius:6px;object-fit:contain;background:var(--soft)}
+#robot-list .dossier-number{display:grid;place-items:center;color:#78dfd1}
+#robot-list .dossier-number[data-season="2023"]{color:#ffcc92}
+#robot-list .dossier-number[data-season="2024"]{color:#ff9477}
+#robot-list .dossier-number[data-season="2025"]{color:#93c4ff}
+#robot-list .dossier-number svg{width:100%;height:100%;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-anchor:middle}
+#robot-list .row .small{align-self:end;margin-bottom:1px}
+#robot-list .row strong{align-self:start;line-height:1.25;overflow-wrap:anywhere}
+#robot-list .row .subtitle{grid-column:1/-1;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.rg-card,.hub-reel,#rail,.bean-shell{transition:none!important}}
 
 .pr-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.7rem;margin:1rem 0}

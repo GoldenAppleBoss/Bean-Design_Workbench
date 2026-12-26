@@ -27,7 +27,7 @@
 .rg-card:hover img{transform:scale(1.035)}
 .rg-art>svg{width:80%;height:80%}
 .rg-art>svg.wb-icon{width:48px;height:48px;color:#7791a5;stroke-width:1}
-.rg-art:has(img[src$="biobean.png"]){background:#dde2e5}
+.rg-art:has(img[src*="/covers/"]){background:#dde2e5}
 .rg-card .rg-art{height:clamp(164px,14.6vw,231px)}
 .rg-body{padding:17px 19px 14px;flex:1;display:flex;flex-direction:column;gap:5px}
 .rg-body p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:13px}
@@ -82,7 +82,9 @@
 .rg-options{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:6px}
 .rg-options label{padding:10px;border-radius:8px;background:var(--soft);overflow-wrap:anywhere}
 .rg-options label:has(:checked){color:var(--ink)}
-.rg-options label:has(:not(:checked)){color:var(--muted)}
+.rg-options label:has(input:not(:checked)){color:var(--muted)}
+.rg-options .rg-art{width:76px;height:51px;flex:none;border-radius:5px}
+.rg-options label:has(input:not(:checked)) .rg-art{opacity:.6}
 .rg-line>span,.rg-line>label,.rg-tools .rg-line>b{flex:1}
 .rg-editor{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr);gap:18px}
 .rg-stage{position:sticky;top:78px;align-self:start}
@@ -111,7 +113,7 @@
 .rg-parts label:hover{background:var(--hover)}
 @media(max-width:1150px){.rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-editor{grid-template-columns:minmax(0,1fr) minmax(270px,.91fr)}}
 @media(max-width:800px){.rg-editor{grid-template-columns:1fr}.rg-stage{position:relative;top:0}.rg-canvas{height:350px}.rg-version{grid-template-columns:97px 1fr;padding:15px;gap:14px}.rg-version .rg-art{height:80px}.rg-meta{grid-template-columns:1fr 1fr}.rg-meta>label:first-child{grid-column:1/-1}.rg-filters>div{flex-wrap:wrap}}
-@media(max-width:580px){.rg-grid,.rg-summary,.rg-version{grid-template-columns:1fr}.rg-version .rg-art{display:none}.rg-filters>div{width:100%}#main .rg .rg-filters input{flex:1}.rg-card .rg-art{height:194px}.rg-form{padding:12px}.rg-canvas{height:284px}.rg-timeline{gap:5px}#main .rg-timeline select{max-width:112px}.rg-form .rg-save{flex-wrap:wrap}.rg-line{flex-wrap:wrap}.rg-float span{display:none}.rg-summary .rg-art{min-height:182px}}
+@media(max-width:580px){.rg-grid,.rg-summary,.rg-version{grid-template-columns:1fr}.rg-version .rg-art{height:clamp(106px,32vw,148px)}.rg-filters>div{width:100%}#main .rg .rg-filters input{flex:1}.rg-card .rg-art{height:194px}.rg-form{padding:12px}.rg-canvas{height:284px}.rg-timeline{gap:5px}#main .rg-timeline select{max-width:112px}.rg-form .rg-save{flex-wrap:wrap}.rg-line{flex-wrap:wrap}.rg-float span{display:none}.rg-summary .rg-art{min-height:182px}}
 #snapshot iframe{width:100%;height:clamp(500px,73vh,1000px);background:var(--paper);display:block;margin:18px 0 12px;border:1px solid var(--line);border-radius:12px}
 .rg-form .rg-tools button[data-cmd=assign]:enabled{color:var(--accent)!important}
 .rg-compact .rg-art:has(img){display:flex;height:182px}

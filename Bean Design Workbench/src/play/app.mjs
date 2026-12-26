@@ -11,6 +11,7 @@ import {autos} from './auto.mjs'
 import {monitor,guide,calls,sheet,refereeDisplay} from './officials-ui.mjs'
 import {physicsHz,SUBSTEPS} from './physics.mjs'
 import {room} from './flow.mjs'
+import {liveF3} from './dumper-live.mjs'
 import {roles} from './defense.mjs'
 import {Arena} from './view.mjs'
 import {inputs,help} from './input.mjs'
@@ -137,7 +138,10 @@ function reset(load=true){
   roster()
   const version=++loadId
   $('#hint').textContent='Loading CAD…'
-  view.load(sim,custom[key]?.mesh,local).then(()=>{if(version===loadId)hud()})
+  // Load the contact mesh before advancing even one F3 frame. Reset
+  // reuses the same rig and the same indexed collision geometry.
+  view.awaitingF3=sim.bots.some(b=>b.m.id==='dumper')
+  view.load(sim,custom[key]?.mesh,local).then(()=>{if(version===loadId){view.awaitingF3=false;hud()}})
  }else{view.sim=sim;view.dirty=true;view.snap=true}
  refresh()
 }
@@ -197,7 +201,7 @@ $('#section').onclick=e=>{
  view[prop]=!view[prop];e.currentTarget.setAttribute('aria-pressed',view[prop]);view.dirty=true
 }
 $('#stepFrame').onclick=()=>{
- if(playing||player>=0||sim.done)return
+ if(playing||player>=0||sim.done||view.awaitingF3)return
  sim.step();view.dirty=true;refresh()
 }
 $('#track').onchange=e=>{view.seat=+e.target.value;view.dirty=true;view.snap=true;hud()}
@@ -283,7 +287,8 @@ function hud(){
    key==='reef'?Math.round((selected.elevator??.49)*100+11)+' cm wrist · '+(selected.type==='coral'?'L'+selected.set:'Algae')+' · '+Math.round(selected.deploy*100)+'% intake':
    selected.m.id==='summit'?(fireMode+' · '+(selected.releaseTicks||[]).filter(t=>sim.ticks-t<60).length+' out/s'):
    selected.type==='panel'?'Gripper · '+selected.action:Math.round(selected.deploy*100)+'% intake'
-  meters.textContent=(selected.hang||selected.type==='panel'||selected.ma||key==='reef'&&selected.type==='coral'?'':Math.round(selected.rpm)+' rpm · ')+(selected.darwin||selected.remy||selected.teamFuel||selected.chop&&selected.type==='bubble'?Math.round(selected.hoodAngle*180/Math.PI+(selected.remy?16:0))+'° hood · ':'')+detail+(selected.inlet&&!selected.hang?' · '+selected.inlet.recent.length+' BPS in · '+(selected.releaseTicks||[]).filter(t=>sim.ticks-t<60).length+' out':selected.panelReserve?' · 1 panel held':'')
+  const intakeRate=liveF3(selected)?(selected.inlet.confirmed||[]).filter(t=>sim.ticks-t<60).length:selected.inlet?.recent.length
+  meters.textContent=(selected.hang||selected.type==='panel'||selected.ma||key==='reef'&&selected.type==='coral'?'':Math.round(selected.rpm)+' rpm · ')+(selected.darwin||selected.remy||selected.teamFuel||selected.chop&&selected.type==='bubble'?Math.round(selected.hoodAngle*180/Math.PI+(selected.remy?16:0))+'° hood · ':'')+detail+(selected.inlet&&!selected.hang?' · '+intakeRate+' BPS in · '+(selected.releaseTicks||[]).filter(t=>sim.ticks-t<60).length+' out':selected.panelReserve?' · 1 panel held':'')
  }
  if(key==='beforecore'&&!meters.hidden)meters.textContent=selected.engaged?selected.action+' · '+(selected.grade*180/Math.PI).toFixed(1)+'°':selected.load+'/2 Seeds · '+(selected.goal?.door||selected.scoreDoor?'Door':'Silo')+' · '+(selected.mouth>.01?'Intake '+Math.round(selected.mouth*100)+'%':'Rear '+(4+selected.deploy*33).toFixed(0)+'°')
  if(key==='beforecore'&&!meters.hidden&&!selected.engaged&&selected.mouth===1)
@@ -362,13 +367,13 @@ function report(){
  <table><tr><th>Team</th><th>At auto</th><th>Play</th><th>Control</th><th>End</th><th>Fouls +</th><th>Total</th></tr>${rows}</table>
  <p class="note">Play includes auto. The auto column is a snapshot. Fouls are points received. End includes protected climbs.</p>
  ${key==='crystal'?caveReport(sim):key==='beforecore'?bioScore(sim):''}${calls(sim)}
- <table><tr><th>Station</th><th>Model</th><th>Hits</th>${key==='rebuilt'?'<th>Peak BPS in / out</th>':''}<th>Contact</th><th>End</th><th>Pts</th></tr>${sim.bots.map(b=>`<tr><td>${short(b.i)}</td><td>${esc(b.m.name)}</td><td>${b.hits}/${b.tries}</td>${b.inlet?`<td>${b.inlet.peak} / ${b.peakOutput||0}</td>`:''}<td>${b.contact.toFixed(1)} s</td><td>${b.end}</td><td>${b.earned}</td></tr>`).join('')}</table>
+ <table><tr><th>Station</th><th>Model</th><th>Hits</th>${key==='rebuilt'?'<th>Peak BPS in / out</th>':''}<th>Contact</th><th>End</th><th>Pts</th></tr>${sim.bots.map(b=>`<tr><td>${short(b.i)}</td><td>${esc(b.m.name)}</td><td>${b.hits}/${b.tries}</td>${b.inlet?`<td>${b.inlet.peakConfirmed??b.inlet.peak} / ${b.peakOutput||0}</td>`:''}<td>${b.contact.toFixed(1)} s</td><td>${b.end}</td><td>${b.earned}</td></tr>`).join('')}</table>
  <p class="note">${key==='rebuilt'?'Peak BPS shows pickups and releases, each in its busiest one-second window. ':''}Contact measures time against opposing bumpers. The JSON export includes travel, impact counts and time spent contesting a marked opponent.</p>
  <div class="row"><button id="download">Export JSON</button><button id="runagain" class="primary">New match</button></div><p class="note">New match changes the random seed. Reset on the field uses the current seed.</p><h3>Recent events</h3>
  ${sim.events.slice(0,12).map(e=>`<div>${clock(sim.g.time-e.t)} &nbsp; ${short(e.i)} &nbsp; ${e.text} ${signedPoints(e.n)}</div>`).join('')||'No events yet.'}`)
  $('#runagain').onclick=()=>{seed=(seed+1)>>>0;modal.close();reset(false);toggle()}
  $('#download').onclick=()=>{
-  let data={game:key,seed,ledger:key==='crystal'?{mine:sim.mine,poles:sim.goals,gemstone:sim.access,standings:[0,1].map(t=>standing(sim,t))}:key==='beforecore'?{bank:sim.bank,returns:sim.returns,leaves:sim.leave,supply:sim.supply,goals:sim.goals,inventory:sim.inventory()}:undefined,player,elapsed:sim.t,physicalSeconds:sim.ticks/60,physicsHz,physicsSteps:sim.physics.steps,final:sim.done,field:custom[key]?.name||'default',auto:sim.auto,autonomous:sim.auton,paths:sim.bots.map(b=>b.plan.map(({x,y,cmd})=>[x,y,cmd])),points:sim.points,penalties:sim.penalties,foulPoints:sim.foulPoints,protectedPoints:sim.protectedPoints,totals:[sim.total(0),sim.total(1)],robots:sim.bots.map(({m,level,i,role,tries,hits,cycles,meters,end,earned,contacts,contact,defended,misses,inlet,peakOutput,empty,payload,mass,mu,force,effort,acceleration,autoTicks,infractions,baseI,inertia,turnRate,turnTorque,angularAccel,measuredAlpha,omega,pushLimited})=>({name:m.name,level,drive:{emptyKg:empty,payloadKg:payload,massKg:mass,tireCoefficient:mu,forceLimitN:force,appliedN:effort,unloadedMps2:acceleration,unloadedInertiaKgM2:baseI,inertiaKgM2:inertia,yawLimitRadS:turnRate,yawRadS:omega,torqueNm:turnTorque,angularMomentumKgM2S:omega*inertia,angularAccelLimitRadS2:angularAccel,angularAccelRadS2:measuredAlpha,pushLimited},infractions,autoTicks,station:station(i),role,tries,hits,cycles,meters,end,earned,contacts,peakIntakeBps:inlet?.peak,peakReleaseBps:inlet?peakOutput||0:undefined,floorIntakes:inlet?.total,opponentSeconds:contact,defenseSeconds:defended,misses})),recent:sim.events}
+  let data={game:key,seed,ledger:key==='crystal'?{mine:sim.mine,poles:sim.goals,gemstone:sim.access,standings:[0,1].map(t=>standing(sim,t))}:key==='beforecore'?{bank:sim.bank,returns:sim.returns,leaves:sim.leave,supply:sim.supply,goals:sim.goals,inventory:sim.inventory()}:undefined,player,elapsed:sim.t,physicalSeconds:sim.ticks/60,physicsHz,physicsSteps:sim.physics.steps,final:sim.done,field:custom[key]?.name||'default',auto:sim.auto,autonomous:sim.auton,paths:sim.bots.map(b=>b.plan.map(({x,y,cmd})=>[x,y,cmd])),points:sim.points,penalties:sim.penalties,foulPoints:sim.foulPoints,protectedPoints:sim.protectedPoints,totals:[sim.total(0),sim.total(1)],robots:sim.bots.map(({m,level,i,role,tries,hits,cycles,meters,end,earned,contacts,contact,defended,misses,inlet,peakOutput,empty,payload,mass,mu,force,effort,acceleration,autoTicks,infractions,baseI,inertia,turnRate,turnTorque,angularAccel,measuredAlpha,omega,pushLimited})=>({name:m.name,level,drive:{emptyKg:empty,payloadKg:payload,massKg:mass,tireCoefficient:mu,forceLimitN:force,appliedN:effort,unloadedMps2:acceleration,unloadedInertiaKgM2:baseI,inertiaKgM2:inertia,yawLimitRadS:turnRate,yawRadS:omega,torqueNm:turnTorque,angularMomentumKgM2S:omega*inertia,angularAccelLimitRadS2:angularAccel,angularAccelRadS2:measuredAlpha,pushLimited},infractions,autoTicks,station:station(i),role,tries,hits,cycles,meters,end,earned,contacts,peakIntakeBps:inlet?.peakConfirmed??inlet?.peak,peakReleaseBps:inlet?peakOutput||0:undefined,floorIntakes:inlet?.handedOff??inlet?.total,opponentSeconds:contact,defenseSeconds:defended,misses})),recent:sim.events}
   let a=document.createElement('a');a.download='BEAN-'+key+'-'+seed+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
 }
@@ -399,14 +404,14 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
  <p>Before a match choose Mechanism and a climb-capable station. Preview climb runs its endgame motion at the assigned fixture. The load has to transfer to a closed grip before the chassis can rise. Summit uses the fold-flat study. Manta’s side arm captures and rotates the deep cage. Filler designs use telescoping jaws or winch hooks.</p>
  <h3>Inside Dumper F3</h3>
  <p>The pickup pivots 108°. As it folds, the hopper wall pauses for the first 24° and then retracts 11.6 inches. Two roller banks feed the primer and up to four balls can enter the drum together. The live hood changes the launch angle from 60° for a hub shot to 50° for a pass.</p>
- <p>The 120 Hz hopper model holds up to 36 balls. Use the bump with a large load. The trench limit is 20 balls. Grip, flywheel recovery and net deflection are estimates. <a href="inspect.html?inspect=dumper&amp;run=hopper" target="_blank" rel="noopener">Watch the full hopper unload</a> or <a href="Dumper-F3.html" target="_blank" rel="noopener">open the F3 assembly</a>.</p>
+ <p>In a live match, Dumper F3 tests foam contacts against its CAD at 960 Hz. The load includes balls at the mouth. BPS in counts successful handoffs. A dense row can stall the pickup. After 0.62 seconds without an exit, the feeder jogs the arm to clear a bridge. Keep the load at 20 balls or fewer for the trench. Grip and high-speed compression are estimates. The arm and net follow commanded travel. Batch matches, autonomous rehearsals and season projections use the faster 120 Hz hopper approximation. <a href="inspect.html?inspect=dumper&amp;run=hopper" target="_blank" rel="noopener">Review the full hopper trial</a> or <a href="Dumper-F3.html" target="_blank" rel="noopener">open the F3 assembly</a>.</p>
  <h3>Inspect a shot</h3>
  <p>Select Mechanism and a station. Watch at 0.1× or pause and use +1f for one control frame (${SUBSTEPS} physics steps). Toggle Cutaway to see the complete BEAN robot or expose its feed path. Dashed lines follow the shot channels. The thin trail shows the recent flight, including rebounds. The ball inherits velocity from chassis travel and rotation.</p>
  <p>BEAN centerlines come from the working CAD. Rollers constrain the piece until release. 6328 uses separate CAD assemblies with inferred contact surfaces. Filler robots and the KitBots use estimated paths. Imported models inherit the chosen robot’s mechanism. Hood settings, feed speeds and shot spread are estimates.</p>
  ${key==='heist'?'<p>Commanders square up before insertion. Downtown takes a flat panel, Uptown takes an angled panel and the Foothills receive a vertical panel from above. The rollers engage after about 8 inches of travel. The 24-inch, 2.75-pound panel has a half-inch web. Slot heights, pitch, lifts and pocket depths are estimates.</p>':''}
  <h3>Physics</h3>
  <p>Rapier updates contacts, wheel forces and flying game pieces at ${physicsHz} Hz. Controllers and match rules run at 60 Hz. Braking slows each wheel before position hold engages. Drive force depends on the motors, wheel speed and carpet grip. Turning uses some of the same traction as acceleration and braking. Each pickup changes chassis mass and rotational inertia. Incoming pieces transfer momentum and shots produce recoil. Press the period key during play for loaded mass, speed, wheel force, slip, yaw rate, angular acceleration, inertia, angular momentum and torque. The match export includes the drive estimates. Balls bounce off the field, chassis, goal rims and one another. Release speed, aim, robot motion and recent impacts affect where a shot lands. Scoring requires a downward crossing of a goal opening. Clock time holds between auto and teleop while loose balls and shots keep moving.</p>
- <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Lift and feeder motion follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. Deformation is omitted. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
+ <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Some mechanisms follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. Live F3 shows foam compression at contact points. Field balls use rigid spheres. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
  ${key==='rebuilt'?'<p>Try the BUMP in Mechanism view at 0.1× speed. Each wheel follows the ramp independently. A fast approach can lift all four wheels. The robot coasts until traction returns. The readout shows airtime, rise, pitch and roll. The model estimates tire compliance, damping and center of mass. The collision box follows chassis height and yaw, with no rollover simulation.</p>':''}
  <h3>Model library</h3><p>Open Robot specs for season-specific models and drive settings. Three team assemblies are adapted from public assets by 1678 and 3467. Seventeen BEAN team studies reconstruct mechanisms from team design references. <a href="licenses.txt" target="_blank" rel="noopener">Team assembly sources, credits and conversion notes</a>. The Lowline series, Relay and Dumper F3 come from the project CAD masters. The 2025 and 2026 fields, KitBots, Manta and Darwin use simplified meshes bundled from the <a href="https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/tag/archive-v1" target="_blank" rel="noopener">AdvantageScope asset archive</a>. Online models are cached with this release. <a href="licenses.txt" target="_blank">Credits and licenses</a></p><p>Controller defaults follow the <a href="https://frsim.com/reefscape" target="_blank" rel="noopener">2025</a> and <a href="https://frsim.com/rebuilt" target="_blank" rel="noopener">2026</a> FRS settings. The simulation and filler robots are independent BEAN models.</p>`)
 
@@ -513,7 +518,7 @@ function loop(now){
   if(u.report&&!prev.report)report()
   if(u.gear)gear=[0,.42,.74,1][u.gear]
   if(u.low!==prev.low)view.ease()
-  if(playing){
+  if(playing&&!view.awaitingF3){
    acc+=elapsed*(player>=0?1:+$('#rate').value)
    let action={...u,speed:gear}
    const pulse=key==='crystal'?['set']:taps

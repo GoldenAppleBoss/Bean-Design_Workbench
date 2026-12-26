@@ -1,6 +1,7 @@
 import {bioName} from './bio-version.mjs'
 import {isSummit,recovered,requiredRPM} from './summit-fire.mjs'
 import {f3} from './dumper-f3.mjs'
+import {liveF3,inboundF3} from './dumper-live.mjs'
 import {startCycle,stepCycle} from './chop-cycle.mjs'
 import {stationRequest,dispense,troughPoint} from './reef-play.mjs'
 import {instance} from './registry.mjs'
@@ -256,6 +257,11 @@ export class Match{
   }
   if(b.m.teamModel?.year===2025&&p.body&&p.z<.25&&Math.abs(side)>b.m.teamModel.width/2+.034)return
   if(b.inlet&&!p.source&&!hasSpace(b,front,side,p.z,this.ticks))return
+  if(liveF3(b)&&!p.source){
+   // A late transfer behind the front axle inserts a ball through the
+   // lower kicker. Leave a blocked ball with the field solver instead.
+   if(front<.564||b.cargo.some(({ball:q})=>Math.hypot(front-q.x,side-q.y,p.z-.004-q.z)<.143))return
+  }
   if(p.body&&!p.caught){
    if(b.type!=='panel'&&this.key!=='reef'&&b.deploy<.82)return
    const reach=(b.m.id==='undertow'||b.m.id==='op25')&&p.type==='coral'?-front:front
@@ -268,6 +274,8 @@ export class Match{
     this.stockpile[b.team][p.type]--
    }else{if(!this.supply[b.team])return;this.supply[b.team]--}
   }
+  if(liveF3(b)&&p.droppedBy===b&&this.ticks-p.dropTick<6)return
+  const incomingSpin=liveF3(b)&&p.body?.angvel()
   if(!p.source){let j=this.pieces.indexOf(p);if(j<0)return;this.physics.remove(p);this.pieces.splice(j,1)}
   if(!b.load)b.cycles++
   b.type=p.type;b.load++
@@ -277,6 +285,7 @@ export class Match{
   if(b.manta)mantaIndex(b,p.caught?{...p,source:true}:p)
   if(panel)b.pickup={age:0,start:[...pickup,0]}
   else loadCargo(b,false,pickup)
+  if(liveF3(b))inboundF3(b,b.cargo.at(-1),p,incomingSpin)
   if(this.key==='reef')b.cool=Math.max(b.cool,[1.95,1.5,1.2,.85][b.level])
   b.take=(p.source?.24:b.inlet?0:.087)*(1.48-.17*b.level);b.seek=null
   if(!b.live&&this.key==='heist'&&this.t>this.g.auto&&p.source){
@@ -309,6 +318,15 @@ export class Match{
   if(!b.hood&&(error>(direct?.17:b.turret&&b.type==='fuel'?.052:.026)||!direct&&!(b.turret&&b.type==='fuel')&&Math.abs(b.omega)>.34))return
   if(!direct){
    b.wantFire=p
+   if(liveF3(b)){
+    // The command enables rollers. Only a solved departure from the
+    // physical hood creates a flight, regardless of row size or timing.
+    if(!b.goalRpm||b.spin<.93||b.spin>1.08){b.action='Spin up';return}
+    if(Math.abs(b.hoodAngle-(feed||p.ferry?f3.pass:0))>.012){b.action='Set hood';return}
+    b.contactTrigger={p,feed,manual,bearing:a}
+    b.action='Feeding'
+    return
+   }
    // Predict the speed when the next row actually leaves the live hood.
    // A cold start still waits for lock. A second row needs >=95% speed at
    // release, including recovery during its primer and drum transit.

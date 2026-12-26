@@ -1,16 +1,18 @@
 // Moving collision envelope measured in the intake-forward chassis frame.
 // A powered mouth consumes fuel via sweep(). The external structure still
 // collides with the field and with both bumpers and collectors of other bots.
+import R from '@dimforge/rapier3d-compat'
+import {liveF3} from './dumper-live.mjs'
 import {bumpHeight} from './terrain.mjs'
 const {max,min,sin,cos,abs}=Math
 export function pickupFootprint(b){
  const d=b.deploy||0,t=b.teamFuel?.assembly
  if(b.f3){
-  // Sweep the 2.75 in roller about the common jackshaft. The sliding
+  // Sweep the 2 in roller about the common jackshaft. The sliding
   // webbing can remain ahead of the roller as the arm lifts.
   const {angle,front}=b.hopper,c=cos(angle),s=sin(angle)
-  const x=12+10.5*c+2.95*s,z=9+10.5*s-2.95*c
-  return {front:max(b.hx,front,(x+1.375)*.0254),half:.3523,low:max(0,(z-1.375)*.0254-.025)}
+  const x=12+10.519383*c+2.95*s,z=9+10.519383*s-2.95*c
+  return {front:max(b.hx,front,(x+1)*.0254),half:.3523,low:max(0,(z-1)*.0254-.025)}
  }
  const end=t?t.nose+t.radius:b.remy?.637:b.note?.402:b.darwin?.684:b.m.id==='kit26'?.57:.599
  const slide=t?.kind==='slide'||b.remy
@@ -23,7 +25,7 @@ export function extension(b,dt){
  const c=b.extension,r=b.ride
  const {front,half,low}=pickupFootprint(b)
  const extended=front>b.hx+.003&&!b.hang&&b.col.collisionGroups()!==0
- const group=extended?(b.intaking&&b.load<b.m.cap?0x00010003:0x00010007):0
+ const group=extended?(liveF3(b)||b.intaking&&b.load<b.m.cap?0x00010003:0x00010007):0
  if(c.collisionGroups()!==group)c.setCollisionGroups(group)
  // A powered slide grows without rigid-body velocity. Resolve its
  // stroke against the last static contact before integrating wheel forces.
@@ -67,7 +69,16 @@ export function extension(b,dt){
  const l=front-b.hx,x=b.hx+l/2,z=.118+low+b.skid-x*pitch
  // Keep a small overlap with our own bumper at the hinge.
  if(abs((b.lastLength||0)-l)>.0002){
-  c.setHalfExtents({x:l/2+.006,y:half,z:.093})
+  if(liveF3(b)){
+   // Chamfer the swept guard from the low mouth up to the beam.
+   // Only robots and the perimeter use this support hull. Loose field
+   // fuel uses the separate moving cheek, tread and beam triangles.
+   const u=l/2+.006,a=min(l*.25,.04),points=[]
+   for(const s of [-1,1])for(const [x,z] of [[-u,-.093],[u-a,-.093],[u,-.048],[u,.068],[u-a,.093],[-u,.093]]){
+    points.push(x,s*(half-(x===u?.012:0)),z)
+   }
+   c.setShape(new R.ConvexPolyhedron(Float32Array.from(points)))
+  }else c.setHalfExtents({x:l/2+.006,y:half,z:.093})
   b.lastLength=l
  }
  if(abs((b.lastZ??9)-z)>.0002||b.lastFront!==front){

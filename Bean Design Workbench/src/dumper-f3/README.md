@@ -58,9 +58,27 @@ The programmed speed is 4.572 m/s. The nominal shooter setpoint is 1,590 rpm. Ea
 - `sweep.cjs` samples the 108° arm travel with its coupled wall, 0–10° hood and up to 6.55 in of net rise. At half-degree arm steps the 265 poses have zero unexpected mesh crossings. The only crossings were the two urethane stops at full fold. This test excludes static pairs, pairs moving together, independent shaft spin, containment, elastic deflection and motion between samples.
 - Height is 21.95 in with the hood down and the net flat, 22.33 in with the hood raised and up to 28.46 in at full simulated net rise. Front extension reaches 11.58 in beyond the frame. Check clearance in the actual pose.
 - The [36-ball check](load-check.cjs) measures sphere-to-triangle clearances in the deployed CAD. Minimum clearances are .087 in at the pickup motor and .101 in at the net. The largest nominal side opening along the full-height panels is 5.35 in versus a 5.91 in ball. A passing static check cannot establish retention in a collision.
-- In the 960 Hz centered test, the first kicker contacts fuel at .159 s, handoff occurs at .297 s, primer contact at .509 s and drum contact at .541 s. The minimum modeled ball-to-bumper gap is .428 in. Braking the isolated kicker prevents pickup. Braking the isolated primer stalls the same single ball at the tower. These are diagnostic cases. The pickup and kickers share a drive on the actual machine. The ball uses estimated contact stiffness, effective roller slip and a 55 N drum traction limit. The viewer approximates local flattening at roller contacts. Prototype the two deep intake pinches before cutting production plates.
-- `fuel-check.cjs` tests capture, feed, launch and sensitivity to aim and speed. The folding wall produced 12 nominal HUB entries versus eight with the arm open. Ten perturbed bursts yielded 111 entries in 120 releases. These are simulation results. Playground credits scores through the match engine's HUB sensors.
-- The rig checks compare part transforms, four wheel and azimuth axes, motor shafts, the folding intake, hood, net deformation and replay against the CAD. Playground uses reduced collision geometry for real-time play.
+- `contact-check.cjs` samples a transformed face on each of the 2,269 parts in three configurations. It also checks the primer bore and free space beside a curved pickup. The 6,807 probes are coverage tests, not certification of the manufactured assembly.
+
+## Fuel physics
+
+Open **Fuel tests → Ground pickup → Inspect pickup compression**. The viewer finds the deepest contact in the first 375 ms at the chosen settings. Step through the cutaway and check the loaded roller speed, compression, contact force and ball path. The 36-ball discharge can briefly reopen the arm if feed stalls. Disable **Reverse arm on jam** for comparison.
+
+The discrete element solver advances at 960 Hz. Every CAD occurrence has its own transform, including the shoe linkage, sliding sheets, hood and net. The collision trees in `contact.js` use bounds for early rejection, then query the closest triangle on each candidate. The solver combines adjacent or buried patches and computes damped normal force, Coulomb traction, rolling resistance and angular impulse. Ball-to-ball contacts share the compression. The pickup and two reversed kickers share a drive. Roller loads react against estimated shaft inertias, passive rollers freewheel, and contact work slows the drum. No trajectory or release angle is imposed on the ball. A mesh cap shows the compressed foam at a section cut.
+
+| Input | Source or assumption |
+| --- | --- |
+| Diameter and mass | [AndyMark FUEL](https://andymark.com/products/official-rebuilt-fuel) lists 5.91 in. The [FIRST testing report, page 7](https://www.firstinspires.org/hubfs/blog/frc/2026-scoring-element-whitepaper-am.pdf) reports an average of 216.4 g. |
+| Foam force | [Team 1540](https://www.chiefdelphi.com/t/team-1540-flaming-chickens-2026-build-thread/508155/44) measured 8.8–15.7 lbf for half an inch of diametral compression. The default uses the midpoint, 12.25 lbf. Two opposed contacts each indent a quarter inch at that load. |
+| Extrapolation | The 1.2 power law, 0.32 damping ratio, roller grip, effective tread compliance, rolling drag, one-axis net spring and shaft inertias are estimates. Local contact deformation does not model permanent set, temperature, strain-rate dependence or three-dimensional foam stress. |
+| Drive | The assumed torque limit per feed motor is 1.125 N m, approximately the [Kraken X60 FOC torque constant](https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/motor-performance) at 60 A with losses. No battery, thermal or breaker simulation is implied. |
+
+### Reproducible trials
+
+- The nominal centered pickup reached the hopper at 0.311 s, engaged the primer at 0.594 s and released at 0.685 s. Peak local indentation was 0.96 in. The pickup and lower kicker leave about 4.12 in between them. This squeeze is well outside the measured calibration point. Verify with real fuel before relying on force estimates.
+- At 118 in, the baseline 1,590 rpm burst released 12 balls with compression enabled and eight with it disabled. Wheel droop led to two HUB entries in the baseline moving-wall run. The burst preset commands 107% speed. Ten perturbed trials at that setting produced 120 releases and 104 entries. The results are sensitive to initial spacing, hardness and speed.
+- The stationary 36-ball bench cleared 35 without relief and 36 with three arm reversals. The live match fixture released 34, retained two and spilled none. It uses a different controlled slide, net height, trigger logic, range command, field contacts and chassis recoil. The 118 in eight-ball preload scored eight. A dense four-wide approach at 1.25 m/s stalled the pickup and completed only three handoffs out of 28 balls presented. These are model predictions. Do not infer guaranteed throughput.
+- Interactive Playground uses Rapier at 120 Hz outside the robot and passes measured position, velocity and spin across the collector boundary. The live F3 uses a convex bumper perimeter, external CAD surface groups, moving cords and a swept nose hull. The DEM handles internal contacts against all 2,954,426 placed triangles. The reversible inspector uses captured solver runs. The standalone HUB is simplified. Bulk season simulations and other robot designs retain their reduced models. Parts follow their mechanism constraints, with no general part-to-part flex or structural stress solver.
 
 ## Rebuild
 
@@ -72,16 +90,18 @@ node assemble.cjs
 node budget.cjs
 node load-check.cjs
 node Library/kicker-check.cjs 1
-node render.cjs
+node ../render-covers.cjs reference
 node build-check.cjs
 node verify.cjs
 node verify.cjs --stowed
 node verify.cjs --unique --occt --batch=36
 node sweep.cjs .5
+node contact-check.cjs
 node fuel-check.cjs model.json.gz
 cd ../..
 node src/play/build.cjs
 node build.mjs
+node src/play/dumper-live-checks.mjs
 node src/play/dumper-rig-checks.mjs
 node src/play/dumper-f3-checks.mjs
 node src/play/hopper-checks.mjs
@@ -89,6 +109,6 @@ node test-navigation.mjs
 node test-export.mjs
 ```
 
-`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz` and `supplier-audit.csv`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js` and `fuel.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
+`assemble.cjs` starts with the archived layout in `baseline.json.gz`, installs the catalog meshes and writes `model.json.gz` and `supplier-audit.csv`. The build packs that model into both `dist/play/Dumper-F3.html` and `dist/play/dumper-f3.bin`. If the count changes, update the F3 entry in `src/organize.js`. The viewer uses `motion.js`, `contact.js` and `fuel.js`. Playground integration lives in `src/play/dumper-*.mjs` and `pack-dumper-f3.cjs`.
 
 The checked-in mesh caches allow offline rebuilds. To change the supplier geometry use the Python converters in `Library` with the corresponding STEP exports, OCP, NumPy and manifold3d v4. Run from that directory. The module converter expects `SDS0.step`, `SDS1.step` and `SDS2.step` for MK5n A, MK5n B and the MK5i comparison respectively. Run `swerve.py`, `swerve_display.py` and `swerve_support.py` in order. Only the selected module pair is packed. For the guards run `armor.py` in a scratch folder with WCP-0230, 1315 and 1317 STEP files and the Library directory on PYTHONPATH. Copy the STEP outputs to `fabrication` and the JSON to `Library`. Run `runners.py` alongside WCP-0912, 1313 and 1314 to regenerate the slide meshes.

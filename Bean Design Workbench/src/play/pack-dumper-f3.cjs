@@ -13,7 +13,7 @@ function readModel(input=source){
 }
 function packDumper(input=source){
  const model=readModel(input)
- const {name,parts,mesh}=model
+ const {name,parts,mesh,profile}=model
  if(!Array.isArray(parts)||!parts.length||!Array.isArray(mesh))throw Error('Missing F3 assembly in '+input)
  const ids=new Set()
  for(const p of parts){
@@ -23,8 +23,9 @@ function packDumper(input=source){
  for(const [i,[v,t]] of mesh.entries()){
   if(v.length%3||!v.every(Number.isFinite)||t.length%3||!t.every(j=>Number.isInteger(j)&&j>=0&&j<v.length/3))throw Error('Invalid F3 mesh '+i)
  }
- const replay=JSON.parse(execFileSync(process.execPath,[resolve(__dirname,'dumper-replay.mjs')],{windowsHide:true}))
- return gzipSync(JSON.stringify({name,parts,mesh,replay}),{level:9})
+ const replay=JSON.parse(execFileSync(process.execPath,[resolve(__dirname,'dumper-replay.mjs'),input],{windowsHide:true,maxBuffer:8*1024*1024}))
+ replay.cycles=require('./f3-cycles.cjs')(model)
+ return gzipSync(JSON.stringify({name,parts,mesh,profile,replay}),{level:9})
 }
 if(require.main===module){
  const data=packDumper(process.argv[2]),output=process.argv[3]||dest

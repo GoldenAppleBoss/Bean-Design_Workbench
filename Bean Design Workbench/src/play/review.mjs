@@ -9,6 +9,7 @@ import {reefManual,reefReview,reefHeld} from './review-reef.mjs'
 import {rebuiltManual,rebuiltReview} from './review-rebuilt.mjs'
 import {chopManual,chopReview} from './review-chop.mjs'
 import {itemShape,itemColor} from './models.mjs'
+import {shapeFuel} from './dumper-foam.mjs'
 import {interviews} from './interviews.mjs'
 import {referenceStrip} from './comparisons.mjs'
 
@@ -111,6 +112,7 @@ export function playerPieces(scene){
     objects.push(mesh);scene.add(mesh)
    }
    mesh.position.set(...p.pos)
+   if(p.type==='fuel')shapeFuel(mesh.geometry,p.patches)
    mesh.rotation.set(...(p.rotation||[0,0,0]),'ZYX')
    mesh.scale.set(...(p.scale||[1,1,1]));mesh.visible=true
   }

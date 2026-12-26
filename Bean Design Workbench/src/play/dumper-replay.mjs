@@ -4,6 +4,10 @@ import {Match,lineup} from './engine.mjs'
 import {cadPaths} from './paths.mjs'
 import {loadCargo,cargoPos} from './mechanisms.mjs'
 import {f3} from './dumper-f3.mjs'
+import {registerF3} from './dumper-live.mjs'
+import {readModel} from './pack-dumper-f3.cjs'
+
+registerF3(readModel(process.argv[2]))
 
 function record(m){
  const b=m.bots[0],target=m.goals[0],h=b.hopper
@@ -29,19 +33,22 @@ function record(m){
    const x=shot.x-b.x,y=shot.y-b.y,z=shot.z-.004,c=Math.cos(b.a),s=Math.sin(b.a)
    if(Math.hypot(x,y,z)<2.35)pieces.push([x*c+y*s,y*c-x*s,z].map(rounded))
   }
-  const angles=[h.angle,h.front,h.crown,b.belt,b.rearBelt,b.primer,b.rotor,b.rpm].map(rounded)
-  frames.push([angles,b.load,pieces])
-  if(!b.load&&tick>=last+75)break
-  if(tick>=hold&&b.load){
+  const angles=[h.angle,h.front,h.crown,b.belt,b.rearBelt,b.primer,b.rotor,b.rpm,b.roller].map(rounded)
+  const surfaces=Object.fromEntries(Object.entries(b.contactAngles||{}).map(([id,a])=>[id,rounded(a)]))
+  const patches=b.cargo.map(c=>c.contact?.patches.filter(p=>p[3]<2.91).map(p=>p.map(rounded))||[])
+  frames.push([angles,b.load,pieces,surfaces,patches])
+  if(!b.load&&tick>=last+75&&Math.abs(b.rpm)<.05&&Math.abs(h.angle-f3.fold)<1e-6)break
+  if(tick>=hold&&tick<480&&b.load){
    b.goal=target;b.cool-=1/60
    m.fire(b,target,true)
   }
+  if(tick===480)b.goal=null
   const before=b.load
   m.physics.tick(false);m.t=++m.ticks/60
-  if(b.load<before){first||=tick+1;last=tick+1}
+  if(b.load<before&&b.lastShot===tick){first||=tick+1;last=tick+1}
  }
- if(!first||b.load||frames[0][1]!==f3.capacity)throw Error('Incomplete F3 hopper trial')
- return {frames,hold,first,last}
+ if(!first||frames[0][1]!==f3.capacity)throw Error('Incomplete F3 hopper trial')
+ return {frames,hold,first,last,remaining:b.load,departed:b.tries,spilled:f3.capacity-b.load-b.tries,jogs:h.jogs||0}
 }
 const slots=lineup('rebuilt')
 slots[0].id='dumper'

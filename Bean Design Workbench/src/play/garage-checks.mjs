@@ -29,6 +29,17 @@ assert.deepEqual(data.biobean.all.slice(1,5).map(v=>[v.id,v.label,v.count]),[
 ])
 assert.equal(data.biobean.all[5].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
+for(const id of Object.keys(library)){
+ const row=versions.find(v=>v.id===id)
+ assert(row?.src?.match(/\?v=[0-9a-f]+$/),'Missing or stale roster cover for '+id)
+}
+const projectCovers=versions.filter(v=>v.src?.startsWith('assets/robots/covers/'))
+assert.equal(new Set(projectCovers.map(v=>v.src)).size,28)
+for(const v of projectCovers){
+ const png=read('../covers/'+v.src.split('/').at(-1))
+ assert.equal(png.toString('ascii',1,4),'PNG',v.id)
+}
+console.log(Object.keys(library).length,'roster entries and',projectCovers.length,'distinct project and archive covers checked.')
 const clips=versions.flatMap(v=>v.clips||[])
 assert.deepEqual(clips.map(c=>c[0]).sort(),Array.from(ctx.Hub.clips,c=>c[0]).sort())
 assert.equal(new Set(clips.map(c=>c[0])).size,clips.length)
@@ -36,7 +47,7 @@ assert.equal(data.dumper.current.id,'dumper')
 assert.equal(data.dumper.current.label,'Dumper F3')
 assert.equal(data.dumper.current.studio,undefined)
 assert.equal(data.dumper.builtin.filter(v=>v.legacyF).length,1)
-const modes=['pickup','burst','pass','close','drop','deploy','return','load']
+const modes=['pickup','burst','full','pass','close','drop','deploy','return','load']
 assert.deepEqual(Array.from(data.dumper.current.clips,c=>c[5].url),modes.map(mode=>'play/Dumper-F3.html?run='+mode))
 const old={id:'saved-f',name:'Dumper F',detail:true,revision:'F'}
 const withOld=families(ctx.Hub,{...fixtures,board:()=>({list:[old]})},library,{families:{},studio:{}}).dumper

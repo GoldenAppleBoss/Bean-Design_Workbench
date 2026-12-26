@@ -74,4 +74,14 @@ body[data-page=robots] #detail:empty{display:none}
  #mini-nav button:not([aria-current]) span{display:none}
  #mini-nav button{font-size:10px}
 }
+#robot-list .row{display:grid;grid-template-columns:min(31%,88px) minmax(0,1fr);align-items:center;column-gap:12px}
+#robot-list .row :is(img,.dossier-number){grid-row:1/3;width:100%;height:68px;border-radius:6px;object-fit:contain;background:var(--soft)}
+#robot-list .dossier-number{display:grid;place-items:center;color:#78dfd1}
+#robot-list .dossier-number[data-season="2023"]{color:#ffcc92}
+#robot-list .dossier-number[data-season="2024"]{color:#ff9477}
+#robot-list .dossier-number[data-season="2025"]{color:#93c4ff}
+#robot-list .dossier-number svg{width:100%;height:100%;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-anchor:middle}
+#robot-list .row .small{align-self:end;margin-bottom:1px}
+#robot-list .row strong{align-self:start;line-height:1.25;overflow-wrap:anywhere}
+#robot-list .row .subtitle{grid-column:1/-1;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){.rg-card,.hub-reel,#rail,.bean-shell{transition:none!important}}

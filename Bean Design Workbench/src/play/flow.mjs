@@ -10,6 +10,7 @@ import {set6328,handleManta,rotateHood,darwinFront,maxSlam,minSlam,darwinPoints}
 import {cadPaths,rigData} from './paths.mjs'
 import DF from '../dumper-f3/motion.js'
 import {f3} from './dumper-f3.mjs'
+import {liveF3,moveF3,f3Setpoint} from './dumper-live.mjs'
 const {abs,min,max,hypot,cos,sin,PI}=Math
 const {pivot,parts,wall}=rigData.compactor
 const [px,,pz]=pivot,D=.150114,R=D/2,dt=1/120
@@ -304,6 +305,7 @@ function substep(b,ax,ay,angular){
 }
 export function moveSystems(b,m){
  const h=b.hopper,sec=1/60
+ let frame
  const manual=b.live&&b.manualHeight&&!b.intaking&&!b.goal&&!b.engaged&&!b.acquire
  if(b.acquire&&(b.acquire.age+=sec)>=(b.m.teamModel?.assembly?.handoff||.34))b.acquire=null
  if(b.manta)handleManta(b)
@@ -316,7 +318,9 @@ export function moveSystems(b,m){
   b.transit=near<1.36&&abs(b.y)>2.77&&b.load<=(b.teamFuel?.trench||20)
   const dx=(b.vx-h.lastVx)*60,dy=(b.vy-h.lastVy)*60
   const ax=clip(dx*cos(b.a)+dy*sin(b.a),-12,12),ay=clip(dy*cos(b.a)-dx*sin(b.a),-12,12)
-  for(let j=0;j<2;j++)substep(b,ax,ay,clip((b.omega-h.lastW)*60,-32,32))
+  const alpha=clip((b.omega-h.lastW)*60,-32,32)
+  if(liveF3(b))frame=[ax,ay,alpha]
+  else for(let j=0;j<2;j++)substep(b,ax,ay,alpha)
   h.lastVx=b.vx;h.lastVy=b.vy;h.lastW=b.omega
  }else if(!b.manta){
   const extended=!(b.chop&&b.mode==='panel')&&!b.fold&&(b.intaking&&!b.reefPickup||b.acquire?.point[2]<.2||b.cargo.some(c=>c.from&&c.s<.46))
@@ -384,6 +388,7 @@ export function moveSystems(b,m){
   if(isSummit(b))b.summitArmed=plan.armed||[]
   const v=clip(plan.speed,2.4,14)
   b.goalRpm=b.f3?v/f3.metresPerRpm:isSummit(b)?requiredRPM(v,plan.count||1):v*60/(2*PI*(b.teamFuel?.assembly.flywheel||(b.dumper||b.note?.0508:b.type==='bubble'?.0381:.066))*.84)
+  if(frame)b.goalRpm=f3Setpoint(v)
  }else b.spinHold-=sec
  if(isSummit(b)){
   if(!spinning)b.summitArmed=[]
@@ -395,6 +400,11 @@ export function moveSystems(b,m){
   }
  }
  if(b.spinHold<=0)b.goalRpm=0
+ if(frame){
+  moveF3(b,m,...frame)
+  b.wantFire=null
+  return
+ }
  b.rpm=b.f3?b.goalRpm+(b.rpm-b.goalRpm)*Math.exp(-sec/f3.recovery):approach(b.rpm,b.goalRpm,(b.rpm>b.goalRpm?3700:5080)*sec)
  b.spin=b.goalRpm?b.rpm/b.goalRpm:0
  b.rotor+=b.rpm*PI/30*sec

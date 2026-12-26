@@ -107,6 +107,7 @@ function cut(){
  if(a)normalV.setComponent(a-1,a===2?1:-1)
  section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
  for(let m of [normal,...glassByOpacity.values(),edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ for(const b of fuelMeshes)if(b.visible)sectionBall(b)
  dirty=true
 }
 $('cut').onchange=$('plane').oninput=()=>{presetCut=null;cut()}
@@ -245,9 +246,51 @@ function clearTrail(){trail.visible=false;trails.length=0}
 sc.add(field)
 function sphere(i){
  if(!fuelMeshes[i]){
-  let b=new T.Mesh(new T.SphereGeometry(2.955,28,20),new T.MeshStandardMaterial({color:0xffc51b,roughness:.85}));sc.add(b);b.userData.ball=i;fuelMeshes.push(b)
+  let b=new T.Mesh(new T.SphereGeometry(Fuel.radius,52,40),new T.MeshStandardMaterial({color:0xffc51b,roughness:.85}));sc.add(b);b.userData.ball=i;fuelMeshes.push(b)
  }
  return fuelMeshes[i]
+}
+// Intersect the displayed, compressed shell with the same CAD section.
+// A midplane cap keeps the near half of the ball from hiding the contact.
+function sectionBall(b){
+ const active=!!section
+ if(b.userData.section!==section){
+  b.material.clippingPlanes=active?[section]:[]
+  b.material.needsUpdate=true;b.userData.section=section
+ }
+ let cap=b.userData.cap
+ if(cap)cap.visible=false
+ if(!active)return
+ const h=section.distanceToPoint(b.position)
+ if(Math.abs(h)>=Fuel.radius)return
+ const n=section.normal,v=b.geometry.attributes.position.array,index=b.geometry.index.array
+ const axis=n.y?1:n.z?2:0,u=(axis+1)%3,w=(axis+2)%3
+ const dir=n.getComponent(axis),points=[]
+ for(let i=0;i<index.length;i+=3){
+  for(let k=0;k<3;k++){
+   const a=index[i+k]*3,c=index[i+(k+1)%3]*3
+   const s=h+v[a+axis]*dir,t=h+v[c+axis]*dir
+   if(s>=0||t<0)continue
+   const f=s/(s-t)
+   points.push([v[a+u]*(1-f)+v[c+u]*f,v[a+w]*(1-f)+v[c+w]*f])
+  }
+ }
+ if(points.length<3)return
+ if(!cap){
+  cap=b.userData.cap=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xffce48,side:T.DoubleSide}))
+  cap.frustumCulled=false;b.add(cap)
+ }
+ const count=points.length,cx=points.reduce((x,p)=>x+p[0],0)/count,cy=points.reduce((y,p)=>y+p[1],0)/count
+ points.sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx))
+ let attr=cap.geometry.attributes.position
+ if(!attr||attr.count<3*count)cap.geometry.setAttribute('position',attr=new T.BufferAttribute(new Float32Array(Math.max(512,count)*9),3))
+ for(let i=0;i<count;i++){
+  let j=i*9
+  for(const [x,y] of [[cx,cy],points[i],points[(i+1)%count]]){
+   attr.array[j+axis]=-h*dir;attr.array[j+u]=x;attr.array[j+w]=y;j+=3
+  }
+ }
+ cap.visible=true;cap.geometry.setDrawRange(0,count*3);attr.needsUpdate=true
 }
 function shapeFuel(b,contacts){
  const data=b.userData,g=b.geometry,attr=g.attributes.position
@@ -255,11 +298,14 @@ function shapeFuel(b,contacts){
  data.rest??=attr.array.slice()
  const v=attr.array
  v.set(data.rest)
- // Flatten the local contact patch against each roller tangent and blend
- // the edge into the undeformed foam. Always start from the rest mesh.
- for(const [nx,ny,nz,limit] of contacts){
+ // Contact is deepest at the normal. Ease the material around the
+ // roller, keeping the skin outside its local cylindrical profile.
+ for(const [nx,ny,nz,limit,radius=0] of contacts){
   for(let j=0;j<v.length;j+=3){
-   const d=v[j]*nx+v[j+1]*ny+v[j+2]*nz-limit
+   const span=v[j]*nz-v[j+2]*nx
+   const bend=Math.max(.001,(Fuel.radius-limit)*.58)
+   const relief=radius?bend*Math.tanh((Math.sqrt(radius*radius+span*span)-radius)/bend):0
+   const d=v[j]*nx+v[j+1]*ny+v[j+2]*nz-limit-relief
    if(d<=-.1)continue
    const push=d>=.1?d:(d+.1)**2/.4
    v[j]-=nx*push;v[j+1]-=ny*push;v[j+2]-=nz*push
@@ -269,7 +315,7 @@ function shapeFuel(b,contacts){
 }
 function showBalls(a=[],live=false){
  fuelMeshes.forEach(b=>b.visible=false)
- a.forEach((p,i)=>{if(p){let b=sphere(i);b.visible=true;b.position.set(...p);shapeFuel(b,live?sim.contactPatches(sim.balls[i]):[])}})
+ a.forEach((p,i)=>{if(p){let b=sphere(i);b.visible=true;b.position.set(...p);shapeFuel(b,live?sim.contactPatches(sim.balls[i]):[]);sectionBall(b)}})
  dirty=true
 }
 function fieldObject(geo,col,x,y,z,alpha=1){
@@ -323,15 +369,19 @@ $('cycle').onclick=()=>{
 $('roll').onclick=()=>{rolling=!rolling;controls()}
 function refresh(){
  const s=sim.stats
- q.fold=sim.fold;q.pitch=sim.options.pitch;q.crown=0
+ q.fold=sim.fold;q.pitch=sim.options.pitch;q.crown=sim.options.crown;q.angles=sim.angles
  showBalls(sim.balls.map(b=>b.done?null:b.p),true);update()
  const b=sim.balls.find(b=>!b.done)
  if(follow&&b)focus.set(...b.p)
  $('title').textContent=$('mode').selectedOptions[0].textContent
  $('status').textContent=sim.status+'  ·  '+sim.time.toFixed(2)+' s'
+ $('pressure').textContent=s.instant>.03?'Local compression '+s.instant.toFixed(2)+'″  ·  '+(M.parts.find(p=>p.id===s.surface)?.label||s.surface):''
+ $('pressure').hidden=s.instant<=.03||!s.instant
  $('clock').textContent=sim.time.toFixed(2)+' s   ·   '+Math.round(s.rpm)+' rpm'
- const info=[['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)]]
+ const info=[['burst','full'].includes(sim.mode)?['Unreleased',sim.balls.length-s.shots]:['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)],['Peak depth',s.peakDepth.toFixed(2)+'″'],['Peak force',Math.round(s.peakN)+' N']]
  $('scores').innerHTML=info.map(([k,v])=>'<div class="tile"><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ $('squish').value=s.instant||0
+ $('surface').textContent=(s.instant?s.surface+' · '+s.instant.toFixed(2)+'″':'No active contact')+(sim.mode==='full'?' · '+sim.jogs+' reversals':'')
  $('beams').textContent=['Entry','Split','Throat'].map((a,i)=>(sim.beams[i]?'● ':'○ ')+a).join('    ')
  $('history').innerHTML=sim.log.slice(-6).reverse().map(v=>'<div class="event"><b class="num">'+v.time.toFixed(3)+'</b>  #'+v.id+' · '+v.phase+'</div>').join('')
  $('read').textContent='Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked
@@ -339,19 +389,32 @@ function refresh(){
 function reset(reframe=false){
  pause();q.spin=0;delete q.flywheel
  const k=$('mode').value
- $('compression').hidden=k!=='burst'
- const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,compress:$('compress').checked}
+ $('compression').hidden=k!=='burst'&&k!=='full'
+ $('jogRow').hidden=k!=='full';$('nipRow').hidden=k!=='pickup'
+ $('forceOut').textContent=(+$('force').value).toFixed(2)+' lbf'
+ const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,compress:$('compress').checked,hardness:+$('force').value,jog:$('jog').checked}
  sim.reset(k,o);clearTrail();arena()
  for(let [a,v] of Object.entries({lat:o.offset+'″',pitch:o.pitch+'°',rpm:Math.round(sim.targetRPM)+' rpm',range:o.range+'″'}))$(a+'Out').textContent=v
  if(reframe){view(k==='pickup'||k==='drop'?'Isometric':'Field');if(k==='pickup'){focus.x=7;span=Math.max(52,74*stage.clientHeight/stage.clientWidth)}}
  if(clip?.fuel&&reframe)prepareCamera(k)
  refresh();controls()
 }
-$('mode').onchange=()=>{endClip();$('pitch').value=$('mode').value==='pass'?10:0;reset(true)}
+$('mode').onchange=()=>{endClip();$('rpm').value=['burst','full'].includes($('mode').value)?107:100;$('pitch').value=$('mode').value==='pass'?10:0;reset(true)}
 $('reset').onclick=()=>reset()
-for(let k of ['range','pitch','rpm','lat','compress','field'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
+for(let k of ['range','pitch','rpm','lat','compress','field','jog','force'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
 $('play').onclick=()=>{if(sim.time>=testLength())reset(true);playing=!playing;controls()}
 $('next').onclick=()=>{pause();advance(1/60)}
+$('squeeze').onclick=()=>{
+ autoCamera=null;follow=false;reset()
+ // Find peak pickup compression at the actual setting, then integrate
+ // again to that time so Resume continues with the correct shaft state.
+ let peak=0,t=0
+ for(let i=1;i<=360;i++){
+  sim.step(Fuel.dt)
+  if(sim.stats.instant>peak){t=i;peak=sim.stats.instant}
+ }
+ reset();view('Kicker cutaway');yaw=-1.49;pitch=.07;span=13;advance(t*Fuel.dt);trail.visible=false;controls()
+}
 $('follow').onclick=()=>{follow=!follow;if(follow){span=54;yaw=-1.25;pitch=.32}else view('Field');refresh();controls()}
 $('add').onclick=()=>{if(sim.balls.length>=48)return notify('Reset to start a new group');sim.add([33,+$('lat').value,6],[-74,0,0]);refresh()}
 function advance(dt){
@@ -362,14 +425,14 @@ function advance(dt){
   if(b&&!b.done&&!b.held&&(trails.length===0||trails.at(-1).distanceTo(new V(...b.p))>.5))trails.push(new V(...b.p))
  }
  if(trails.length>1){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
- q.spin+=dt;q.flywheel=(q.flywheel??0)+dt*sim.stats.rpm/1590;refresh()
+ refresh()
  if(autoCamera)transitionCamera()
  if(sim.time>=testLength())pause()
 }
 function tabs(t){
  endClip()
  pause();setMode('')
- if(tab==='test'&&t!=='test'){clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
+ if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
  tab=t
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
@@ -389,9 +452,9 @@ $('topics').innerHTML=[
  ['Pickup and transfer','The 2″ pickup feeds two counter-rotating kickers. The lower one lifts fuel off the carpet. The upper one carries it over a separate bridge ahead of the bumper.'],
  ['Inside the tower','Two 65T belts drive the 35A primer row. The wheels lift fuel against the first tower roller before it touches the 4″ drum. Use Tower cutaway to inspect the contact.'],
  ['Sliding sides','A fixed 1/16″ rear panel and .030″ moving leaf overlap 0.58″ at full extension. Check loaded flex and the taped return before operating.'],
- ['Guided return','The overlapping clear sides follow the pressure wall after 24° of arm lift. Test with compression on, then off. The nominal simulation released 12 versus 8. Validate the follower and return force under load.'],
- ['Shot sensitivity','Thirteen green 35A wheels feed three rows of four into the drum. At 118″ and 1,590 rpm the nominal model scored 12. Increasing the command by 5% cut that to 4. Tune with measured wheel speed and real fuel.'],
- ['Capacity and clearance','36 balls is a static space check. The elastic roof slopes down toward the sliding sides. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
+ ['Guided return','The overlapping clear sides follow the pressure wall after 24° of arm lift. Test with compression on, then off. The wall can free the last row or trap fuel against the mesh. Validate the follower and return force under load.'],
+ ['Shot sensitivity','Thirteen green 35A wheels feed three rows of four into the drum. Contact work slows the flywheel. Compare the 1,590 rpm single shot with the higher burst setting at the same range.'],
+ ['Capacity and clearance','Run 36-ball discharge for the loaded test. Reverse arm on jam reopens the hopper when the exit stays quiet. The elastic roof slopes down toward the sliding sides. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
  ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
 ].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 function setMode(v){
@@ -421,7 +484,7 @@ can.onpointerdown=e=>{
   let p=pick(e);if(p){let j=P[p.i].motion;if(j){a.axis=j==='hood'||j==='pinion'?'hood':'fold';pause()}}
  }else if(mode==='grab'){
   pointer(e)
-  const hit=ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false)[0]
+  const hit=ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false).find(hit=>!section||section.distanceToPoint(hit.point)>=0)||ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false)[0]
   if(hit){
    pause();a.b=sim.balls[hit.object.userData.ball];a.b.held=true
    a.plane=new T.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new V()),new V(...a.b.p))
@@ -436,7 +499,7 @@ can.onpointermove=e=>{
  if(Math.abs(dx)+Math.abs(dy)<3&&!a.moved)return
  a.moved=true;a.x=e.clientX;a.y=e.clientY
  if(a.axis){$(a.axis).value=+$(a.axis).value-dy*(a.axis==='hood'?.07:.44);manual()}
- else if(a.b){pointer(e);const p=ray.ray.intersectPlane(a.plane,new V());if(p){a.b.p=[p.x,p.y,Math.max(p.z,2.955)];a.b.v=[0,0,0];refresh()}}
+ else if(a.b){pointer(e);const p=ray.ray.intersectPlane(a.plane,new V());if(p){sim.drag(a.b,[p.x,p.y,Math.max(p.z,Fuel.radius)]);refresh()}}
  else if(a.pan){focus.addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,0),-dx*span/stage.clientHeight).addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,1),dy*span/stage.clientHeight)}
  else{yaw-=dx*.008;pitch=Math.min(1.57,Math.max(-1.57,pitch+dy*.008))}
  dirty=true
@@ -549,6 +612,7 @@ function runClip(name){
  if(!fuel&&!Object.hasOwn(strokes,name))return
  if(fuel){
   $('mode').value=name
+  $('rpm').value=['burst','full'].includes(name)?107:100
   $('pitch').value=name==='pass'?10:0
   follow=false;tabs('test')
  }else{
@@ -556,7 +620,7 @@ function runClip(name){
   $('pose').value=name==='deploy'?'start':name==='load'?'load':'open'
   $('pose').onchange();view('Isometric')
  }
- const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,3]:strokes[name]
+ const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,name==='full'?8:name==='burst'?4:3]:strokes[name]
  clip={name,title,duration,fuel,time:0,moving:!fuel}
  $('clipName').textContent=title;$('transport').hidden=false
  $('clipSpeed').value=$('rate').value

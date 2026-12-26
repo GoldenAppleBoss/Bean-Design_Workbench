@@ -1,5 +1,5 @@
 import {currentBio} from './bio-version.mjs'
-import {referenceStrip} from './comparisons.mjs'
+import {referenceStrip,rosterView} from './comparisons.mjs'
 import {interviews} from './interviews.mjs'
 import {readings} from './readings.mjs'
 import archives from '../bio/history.json' with {type:'json'}
@@ -20,7 +20,6 @@ const title=(f)=>games[f.game]||f.custom||'Unassigned'
 const gameName=f=>title(f)+(f.year?' · '+f.year:'')
 const origin='assets/robots/'
 const f3Viewer='play/Dumper-F3.html'
-const archivedF={id:'archive-f',label:'Dumper F · archive',description:'Original editable Dumper F layout in Concept Studio.',legacyF:true}
 function projectLinks(v){
  if(v.legacyF)return btn('tab/reference-f','Archived project')
  if(['biobean2','biobean3','biobean4','biobean5'].includes(v.id)){
@@ -35,25 +34,27 @@ function projectLinks(v){
 let catalog
 const browse={mine:{term:'',filter:'',scroll:0},models:{term:'',filter:'',scroll:0}}
 export function families(Hub,Studio,lib,state){
+ const {projectCover}=Hub
+ const archivedF={id:'archive-f',label:'Dumper F · archive',description:'Original editable Dumper F layout in Concept Studio.',legacyF:true,src:projectCover('archive-f')}
  const data={}
  const add=(id,name,game,description)=>data[id]={id,name,game,year:years[game],description,versions:[],builtin:[],...state.families[id]}
  for(const [k,n,g,d,pic,parts] of Hub.projects){
   const id=ids[k]||k,game=lib[id].game
   const key=n.startsWith('Lowline')?'lowline':id
   const f=data[key]||add(key,key==='lowline'?'Lowline':key==='dumper'?'Dumper':key==='biobean'?'BioBean':n,game,d)
-  f.builtin.push({id,label:n,description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=27':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
+  f.builtin.push({id,label:n,description:d,src:projectCover(k),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
- if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
- data.biobean.builtin.push({id:'biobean5',label:'BioBean v5',description:'Guarded pickup, mechanical Barn locks and one independent pan clamp per rail.',count:1941,src:origin+'covers/biobean-v5.png'},
-  {id:'biobean4',label:'BioBean v4',description:'Archived MK5n assembly with front guide plates and motor braking.',count:1730,src:origin+'covers/biobean-v4.png'},
-  {id:'biobean3',label:'BioBean v3.1',description:'Archived X2i assembly with a flat silicone lift sleeve and four WCP-2291 Barn belts.',count:1683,src:origin+'covers/biobean-v3.png'},
-  {id:'biobean2',label:'BioBean v2',description:'Archived two-Seed assembly with pickup, scoring and Barn motion studies.',count:2862,src:origin+'covers/biobean-v2.png'},{id:'bio-G',label:'BioBean v1 · Rev G',description:'Previous guided pickup and climb study',count:1183,src:origin+'bio-G.png',bioG:true},...archives)
+ if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:projectCover('onyx-v2')},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:projectCover('onyx-v1')},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:projectCover('sounder')},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:projectCover('keystone')},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:projectCover('strata-d')})
+ data.biobean.builtin.push({id:'biobean5',label:'BioBean v5',description:'Guarded pickup, mechanical Barn locks and one independent pan clamp per rail.',count:1941,src:projectCover('biobean-v5')},
+  {id:'biobean4',label:'BioBean v4',description:'Archived MK5n assembly with front guide plates and motor braking.',count:1730,src:projectCover('biobean-v4')},
+  {id:'biobean3',label:'BioBean v3.1',description:'Archived X2i assembly with a flat silicone lift sleeve and four WCP-2291 Barn belts.',count:1683,src:projectCover('biobean-v3')},
+  {id:'biobean2',label:'BioBean v2',description:'Archived two-Seed assembly with pickup, scoring and Barn motion studies.',count:2862,src:projectCover('biobean-v2')},{id:'bio-G',label:'BioBean v1 · Rev G',description:'Previous guided pickup and climb study',count:1183,src:projectCover('bio-G'),bioG:true},...archives.map(v=>({...v,src:projectCover(v.id)})))
  const studio=add('studio','Studio concepts','rebuilt','Working layouts, sketches and imported concepts from Concept Studio.')
  for(const m of Object.values(lib)){
   if(m.group==='BEAN studies'||m.upload)continue
   const ref=interviews[m.id]
   const f=add(m.id,m.name,m.game,ref?.detail||m.group)
-  f.external=true;f.builtin.push({id:m.id,label:m.name,description:ref?.detail||m.group,src:'play/looks/'+m.id+'.webp'})
+  f.external=true;f.builtin.push({id:m.id,label:m.name,description:ref?.detail||m.group,src:rosterView(m.id)})
  }
  for(const [id,f] of Object.entries(state.families))if(!data[id])data[id]={...f,builtin:[]}
  const concepts=Studio.board().list
@@ -140,11 +141,13 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
  }
  function roster(game){
   const key=games[game]?game:'rebuilt',rows=Object.values(lib).filter(m=>m.game===key)
+  // Select the exact version by robot ID, even for families with a custom default.
+  const versions=new Map(Object.values(data).flatMap(f=>f.all.map(v=>[v.id,v])))
   host.innerHTML=destinations()+head('Playground rosters',link('new/'+key,'Import robot'))+
    `<div class="rg-filters"><div class="hub-tabs">${Object.entries(games).map(([k,g])=>`<a href="#projects/rosters/${k}" ${k===key?'aria-current="page"':''}>${g}</a>`).join('')}</div></div>
    <form class="rg-form rg-roster"><div class="rg-line"><b id="count"></b><span></span>${btn('every','Show all')}${btn('mine','Only my robots')}</div>
    <p>Checked versions appear in all six station menus. Hidden selections are replaced when you open Playground. Season simulation uses its own lineups.</p>
-   ${[...new Set(rows.map(m=>m.group))].map(group=>`<h3>${e(group)}</h3><div class="rg-options">${rows.filter(m=>m.group===group).map(m=>`<label><input type="checkbox" value="${m.id}" ${m.hidden?'':'checked'}>${e(m.name)}</label>`).join('')}</div>`).join('')}
+   ${[...new Set(rows.map(m=>m.group))].map(group=>`<h3>${e(group)}</h3><div class="rg-options">${rows.filter(m=>m.group===group).map(m=>`<label><input type="checkbox" value="${m.id}" ${m.hidden?'':'checked'}><span class="rg-art">${art(versions.get(m.id))}</span>${e(m.name)}</label>`).join('')}</div>`).join('')}
    <div class="rg-save"><output id="error"></output><button class="hub-action primary" type="submit">Save roster</button>${btn('launch','Save & open Playground')}</div></form>`
   const checks=all('.rg-options input')
   const update=()=>{

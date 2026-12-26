@@ -1,3 +1,9 @@
+import revisions from './roster-rev.json' with {type:'json'}
+
+export function rosterView(id,pose='looks'){
+ const key=pose+'/'+id
+ return 'play/'+key+'.webp?v='+revisions[key]
+}
 export const comparisons={
  "ripcurrent": [
   "The chamfered rear, smoke panels and turquoise bridge follow the team assembly. The rotor and launcher figures show development versions. Net shape, hose routing and final clearances are approximate.",
@@ -441,6 +447,6 @@ export function referenceStrip(id,base='',escape=x=>x){
  const [note,refs]=row
  const tile=(url,title)=>`<a href="${escape(url)}" target="_blank" rel="noopener"><img loading="lazy" alt="${escape(title)}" src="${escape(url)}"><span>${escape(title)} ↗</span></a>`
  return `<section class="rig-compare"><h3>${refs.length?'Model and library references':'Model views'}</h3>
- <div class="rig-row">${tile(base+'play/looks/'+id+'.webp','Intake deployed')}${tile(base+'play/parked/'+id+'.webp','Stowed · rear view')}${refs.map(([url,title])=>tile(base+url,title)).join('')}</div>
+ <div class="rig-row">${tile(base+rosterView(id),'Intake deployed')}${tile(base+rosterView(id,'parked'),'Stowed · rear view')}${refs.map(([url,title])=>tile(base+url,title)).join('')}</div>
  <p>${escape(note)}</p></section>`
 }

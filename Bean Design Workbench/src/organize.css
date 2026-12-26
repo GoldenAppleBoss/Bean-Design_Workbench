@@ -29,7 +29,8 @@ body #main .hub-head{display:flex;gap:16px;align-items:center;justify-content:sp
 html[data-theme=dark] #main .hub-action.primary{color:#201108}
 #main .hub-action.primary:hover{filter:brightness(1.1)}
 #main .hub-action svg{width:17px;height:17px}
-.hub-feature{isolation:isolate;position:relative;display:grid;grid-template-columns:46% 54%;overflow:hidden;align-items:center;min-height:288px;height:clamp(288px,24vw,370px);background:linear-gradient(107deg,#171d26 0%,#202936 90%);border-radius:17px;border:1px solid #364151}
+/* Grow with the caption so wrapped actions cannot push the CAD below the crop. */
+.hub-feature{isolation:isolate;position:relative;display:grid;grid-template-columns:46% 54%;overflow:hidden;align-items:center;min-height:clamp(288px,24vw,370px);background:linear-gradient(107deg,#171d26 0%,#202936 90%);border-radius:17px;border:1px solid #364151}
 .hub-feature[hidden]{display:none}
 .hub-feature:before,.hub-scene:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#a3bbd34a .85px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(100deg,transparent 23%,#000b 60%,black)}
 .hub-feature:after{content:"";z-index:-1;position:absolute;inset:0;background:radial-gradient(ellipse 36% 105% at 74% 46%,#607c9b61,transparent)}
@@ -136,7 +137,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
  #main .hub-switch .hub-action{margin-bottom:5px}
 }
 @media(min-width:541px) and (max-width:700px){
- #main .hub-feature{display:grid;grid-template-columns:55% 45%;height:244px;min-height:244px}
+ #main .hub-feature{display:grid;grid-template-columns:55% 45%;min-height:244px}
  #main .hf-stage{height:100%;margin:0}
  .hf-caption{padding:22px 0 22px 22px}
  .hf-meta{font-size:.75rem}
@@ -218,8 +219,6 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 #main:has(.bean-playground){width:100%;max-width:none;margin:0;padding:0!important}
 @media(max-width:440px){#mini-nav button[data-route=runs]{display:block}#mini-nav{gap:4px}#mini-nav button{font-size:10.5px}}
 
-.hf-stage:has(img[src*="biobean"]),.hub-scene:has(img[src*="biobean"]){background:#dde2e5;overflow:hidden}
-.hf-stage img[src*="biobean"],.hub-scene img[src*="biobean"]{width:100%;height:100%;object-fit:contain;filter:none}
 .bio-metrics,.bio-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:24px 0 30px}
 .bio-metrics div{padding:13px 0;border-bottom:1px solid var(--line)}
 .bio-metrics dt,.bio-caveat{font-size:.82rem;color:var(--muted)}
@@ -229,17 +228,14 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .bio-notes h2{font-size:1.1rem}
 @media(min-width:960px){#main .bio-project .hub-reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 @media(max-width:680px){.bio-metrics{grid-template-columns:1fr 1fr;gap:10px}.bio-notes{grid-template-columns:1fr;gap:4px}}
-/* Let the BioBean copy determine the hero height when the buttons wrap. */
-#main .hub-feature:has(.hf-stage img[src*="biobean"]){height:auto;min-height:clamp(290px,24vw,370px)}
-#main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-stage{padding:0}
 #main .bio-project .hf-caption{padding-right:20px}
 #main .bio-project .hf-caption h2{font-size:clamp(2rem,3.3vw,3.35rem)}
 #main .bio-project .hf-caption p{max-width:380px}
 #main .bio-project .hf-actions{margin-top:17px}
 @media(max-width:720px){
- #main .hub-feature:has(.hf-stage img[src*="biobean"]){display:flex;flex-direction:column-reverse;min-height:0}
- #main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-stage{height:clamp(190px,57vw,295px);margin:0}
- #main .hub-feature:has(.hf-stage img[src*="biobean"]) .hf-caption{padding:22px 18px}
+ #main .bio-project .hub-feature{display:flex;flex-direction:column-reverse;min-height:0}
+ #main .bio-project .hf-stage{height:clamp(190px,57vw,295px);margin:0}
+ #main .bio-project .hf-caption{padding:22px 18px}
 }
 .strata-plan{padding:18px 22px;border:1px solid #8395aa55;border-radius:12px;margin-top:20px}
 .strata-plan h2{margin:0 0 14px;font-size:19px}

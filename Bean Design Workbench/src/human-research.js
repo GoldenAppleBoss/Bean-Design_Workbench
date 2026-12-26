@@ -34,12 +34,73 @@ function librarySection(name) {
   WB.libraryView = name;
   tab({robots:'robots',lessons:'architectures',benchmarks:'bench'}[name]);
 }
+// Keep the preferred view linked to the dossier's original evidence ID.
+// Binder pages often begin with a small component or a detail drawing.
+const dossierLead={
+  "2018-971":"history-2018-971-p13",
+  "2018-1610":"history-2018-1610-p12",
+  "2018-2898":"history-2018-2898-p9",
+  "2019-1610":"history-2019-1610-p11",
+  "2022-254":"binder-f93f8ab32955ff8090-p17-1",
+  "2022-971":"binder-786e3d5aabeae7d675-p6-3",
+  "2022-2910":"64a7498bcd8f4d7aab",
+  "2023-125":"8c2c1e877164070623",
+  "2023-2056":"7c83ea51d023e730ee",
+  "2024-604":"01e7f0030fe23008de",
+  "2024-1690":"e2a353d98ecdf53a82",
+  "2024-1778":"f5a1c179e82e03b346",
+  "2024-2056":"binder-fd6ffec203a0f28f66-p17-1",
+  "2024-2910":"85982e84bda5d22598",
+  "2024-3005":"2803d70c44497ae8c1",
+  "2024-3847":"c89706a05719568475",
+  "2024-5940":"a2d8fbef805ca6ed60",
+  "2025-118":"binder-fea3938f462d86d32d-p16-1",
+  "2025-604":"b23e8ab82dc90d9fd4",
+  "2025-1678":"8f5182ea3fc2d50536",
+  "2025-2056":"binder-cb12c402d721aad7df-p16-1",
+  "2025-4946":"binder-3dfd18a3f5f1ef7749-p8-2",
+  "2025-5940":"binder-dd729524010212768b-p4-1",
+  "2026-604":"604-source-2026-hopper",
+  "2026-1678":"physical-1678-whole",
+  "2026-1768":"2afddaccc0895bc2f1",
+  "2026-1987":"ef178510472c04f85c",
+  "2026-2046":"binder-9edf90221b2e646336-p29-1",
+  "2026-2056":"binder-86ae539d8a57982e4c-p11-1",
+  "2026-4414":"87a35415e4b148ecb8",
+  "2026-5687":"862cb0aec96d485cef",
+  "2026-9470":"binder-web-9470-12baca1f867c694d51",
+  "2026-9496":"cab72a1b471748d2bc"
+}
+function dossierPictures(a){
+ const pictures=(a.images||[]).filter(i=>!i.human_hidden&&DB.hostImages[i.id])
+ const lead=pictures.findIndex(i=>i.id===dossierLead[a.id])
+ if(lead>0)pictures.unshift(...pictures.splice(lead,1))
+ return pictures
+}
+function dossierThumbnail(a){
+ const first=dossierPictures(a)[0]
+ if(first)return `<img loading="lazy" decoding="async" src="${esc(imageSrc(first))}" alt="" width="88" height="68">`
+ const year=esc(a.year),team=esc(a.team)
+ // In the absence of a matching image, identify the season and team explicitly.
+ return `<span class="dossier-number" data-season="${year}" title="No photo supplied for team ${team} in ${year}" aria-hidden="true">
+  <svg viewBox="0 0 88 68" width="88" height="68" focusable="false">
+   <path fill="#222d39" stroke="#556676" d="M10 5.5h68l6.5 6.5v44L78 62.5H10L3.5 56V12Z"/>
+   <path fill="currentColor" d="M19 6h50l-3.5 4H22.5Z"/>
+   <g fill="#96aaba" stroke="#0c121a" stroke-width="1.2">
+    <circle cx="10" cy="13" r="2.1"/><circle cx="78" cy="13" r="2.1"/>
+    <circle cx="10" cy="55" r="2.1"/><circle cx="78" cy="55" r="2.1"/>
+   </g>
+   <text x="44" y="38" fill="#f8fafc" font-size="24" font-weight="850">${team}</text>
+   <path stroke="currentColor" d="M13 49h10m42 0h10"/>
+   <text x="44" y="53" fill="currentColor" font-size="11" font-weight="700" letter-spacing="1">${year}</text>
+  </svg></span>`
+}
 const sourceDossier = robotDetail;
 robotDetail = function(a) {
   if (!a) return '<p>Select a robot dossier.</p>';
   const review = dossierReviews[a.id];
   const original = DB.technicalNotes.filter(n => n.robot_id === a.id);
-  const pictures = (a.images || []).filter(i => !i.human_hidden);
+  const pictures = dossierPictures(a);
   const sections = [['overview','Whole robot'],['flow','Piece flow'],['mechanisms','Mechanisms'],['versions','Versions'],['sources','Sources']];
   const mechanisms = (review?.subsystems || original.map(n=>({name:n.title,construction:n.construction,team_rationale:n.team_stated_reason,engineering_analysis:n.engineering_analysis,unknowns:n.limitations,source_urls:[n.source_url]})));
   return `<div class="dossier-title"><div class="eyebrow">${a.year} · ${esc(a.game)}</div><h2>${a.team} · ${esc(a.team_name)}</h2><p class="lede">${esc(a.robot||a.architecture)}</p></div><nav class="dossier-jumps" aria-label="Dossier sections"><a href="#tree/${a.id}">Knowledge tree</a>${sections.map(([k,l])=>`<a href="#dossier-${k}" onclick="event.preventDefault();this.closest('article, #research-drawer-body').querySelector('#dossier-${k}').scrollIntoView({behavior:'smooth'})">${l}</a>`).join('')}</nav>
@@ -56,7 +117,7 @@ robotList = function() {
   const found = DB.robots.filter(a => (!state.year||a.year==state.year) && (!state.family||a.tags.includes(state.family)) && words.every(w => robotSearchText(a).includes(w)||JSON.stringify(dossierReviews[a.id]||{}).toLowerCase().includes(w))).sort((a,b)=>b.year-a.year||a.team-b.team);
   if (found.length && !found.some(a=>a.id===state.robot)) state.robot = found[0].id;
   $('#count').textContent = `${found.length} robot dossiers · team-number order`;
-  $('#robot-list').innerHTML = found.map(a=>`<button class="row ${a.id===state.robot?'chosen':''}" data-robot="${a.id}" aria-pressed="${a.id===state.robot}"><span class="small">${a.year} · ${esc(a.robot||a.game)}</span><strong>${a.team} ${esc(a.team_name)}</strong><span class="subtitle">${esc(a.architecture)}</span></button>`).join('') || '<p>No matching robots. <button class="hub-action" id="clear-dossier">Clear filters</button></p>';
+  $('#robot-list').innerHTML = found.map(a=>`<button class="row ${a.id===state.robot?'chosen':''}" data-robot="${a.id}" aria-pressed="${a.id===state.robot}">${dossierThumbnail(a)}<span class="small">${a.year} · ${esc(a.robot||a.game)}</span><strong>${a.team} ${esc(a.team_name)}</strong><span class="subtitle">${esc(a.architecture)}</span></button>`).join('') || '<p>No matching robots. <button class="hub-action" id="clear-dossier">Clear filters</button></p>';
   if($('#clear-dossier'))$('#clear-dossier').onclick=()=>{state.query=state.family=state.year='';robots();$('#search').focus()}
   document.querySelectorAll('[data-robot]').forEach(b=>b.onclick=()=>{
     const list=$('#robot-list'),top=list.scrollTop

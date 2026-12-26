@@ -63,13 +63,17 @@
   return {dy:(p.zig||0)*gather/2,dz:crown-(p.rimDrop||0)*k,pitch:0,yaw:0,
    roll:p.rim?-p.rim*Math.atan2(h,p.size[0]):0,scale:p.rim?Math.hypot(1,h/p.size[0]):1}
  }
- function pose(m,q){
+ function pose(m,q){return m.parts.map(placement(m,q))}
+ function shaft(p){
+  return p.spin==='idler'&&p.id.startsWith('throat')?'throat':p.spin
+ }
+ function placement(m,q){
   const {fold=0,pitch=0,spin=0,crown=0}=q
   const i=m.profile.findIndex(p=>p[0]>=fold),a=m.profile[Math.max(0,i-1)],b=m.profile[Math.max(0,i)]
   const wall=a[1]+(b[1]-a[1])*(fold-a[0])/(b[0]-a[0]||1)
   const {toe,rod}=linkage(fold*D),chain=chainPath(fold*D),drum=-1590*6*D
   const rate={pickup:382/1.375,kicker:-382/1.375,bank1:-2050*6*D,bank2:-2250*6*D,idler:-108,tower:108,primer:-1100*6*D,drum,motor:-drum*80/48,live:-2*drum}
-  return m.parts.map(p=>{
+  return p=>{
    let [x,y,z]=p.pos,[u,v,w]=p.angle
    const turn=(ang,X,Z)=>{
     const c=Math.cos(ang),s=Math.sin(ang),dx=x-X,dz=z-Z
@@ -98,10 +102,10 @@
    if(rate[p.spin]){
      const t=['motor','drum','live'].includes(p.spin)?q.flywheel??spin:spin
      // Unity pitch ratio about the moving pivot preserves absolute speed.
-     v+=t*rate[p.spin]+(p.shoe&&p.spin==='kicker'?toe:0)
+     v+=(q.angles?.[shaft(p)]??(t*rate[p.spin]))+(p.shoe&&p.spin==='kicker'?toe:0)
    }
    return {pos:[x,y,z],angle:[u,v,w],scale}
-  })
+  }
  }
  function forStep(m,poses){
   let mesh=m.mesh.slice(),parts=m.parts.map((p,i)=>{
@@ -114,6 +118,6 @@
  }
  const load=[]
  for(let x of [5,11.1,17.2])for(let y of [-9.3,-3.1,3.1,9.3])for(let z of [13.08,19.075,25.07])load.push([x,y,z])
- root.DF={roof,shoe,linkage,pose,forStep,load,chainPath,chainAxis}
+ root.DF={shaft,placement,roof,shoe,linkage,pose,forStep,load,chainPath,chainAxis}
  if(typeof module!=='undefined')module.exports=root.DF
 })(globalThis)

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {Match,lineup,dt} from './engine.mjs'
 import {loadCargo} from './mechanisms.mjs'
 import {syncPayload,brakeGrip} from './drive.mjs'
+import {cadPaths} from './paths.mjs'
 import {f3} from './dumper-f3.mjs'
 function rig(ids){
  const slots=lineup('rebuilt')
@@ -17,6 +18,14 @@ function rig(ids){
 function place(b,x,y,load=0){
  Object.assign(b,{x,y,a:0,live:true,stickRate:0,load:0,cargo:[],vx:0,vy:0,omega:0})
  while(b.load<load){loadCargo(b,true);b.load++}
+ // The standard preload helper only knows eight seats. Repeating its
+ // last row 28 times injected coincident balls into the impact test.
+ if(b.f3&&load===f3.capacity){
+  Object.assign(b.hopper,{angle:0,front:f3.deploy,crown:f3.rim+f3.stroke})
+  b.deploy=1
+  for(const [i,[x,y,z]] of cadPaths.fuel.entries())Object.assign(b.cargo[i].ball,{x,y,z})
+  assert.equal(new Set(b.cargo.map(c=>JSON.stringify(c.ball))).size,load)
+ }
  syncPayload(b)
  b.body.setTranslation({x,y,z:.134},true)
  b.body.setRotation({x:0,y:0,z:0,w:1},true)
@@ -25,6 +34,9 @@ function hit(id,n,v,offset=0,hold=false,target='dumper',targetLoad=0,cross=false
  const m=rig([id,target]),[a,b]=m.bots
  const end=cross?6.95:.05,y=cross?1.68:0
  place(a,cross?-5.95:-2.61,y+offset,n);place(b,end,y,targetLoad)
+ // Present the same pair of bumpers at every load. Otherwise the
+ // deployed intake hits first only in the full-load run.
+ if(a.f3){a.a=Math.PI;a.body.setRotation({x:0,y:0,z:1,w:0},true)}
  let peak=0,contact=-1,approach=0,dist=0
  for(let i=0;i<330;i++){
   if(contact<0)approach=a.vx

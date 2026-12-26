@@ -10,6 +10,8 @@ import {climbOrigin} from './climbing.mjs'
 import {moveSystems} from './flow.mjs'
 import {hubHalf,processHubs} from './hub.mjs'
 import {f3,afterRow} from './dumper-f3.mjs'
+import {fieldShell} from './dumper-shell.mjs'
+import {liveF3} from './dumper-live.mjs'
 import {bore,drum,channels,summitRow,advanceCargo,worldPoint,robotVector,insertPose,panelPose,aligned,mailbox,panelRadius,panelHalf,reach,dockError} from './mechanisms.mjs'
 await R.init()
 
@@ -322,6 +324,7 @@ export class Physics{
    const z=.134+(r?.lift||0)
    if(!b.hang&&abs(z-b.body.translation().z)>.0001)b.body.setTranslation(vec(b.x,b.y,z),true)
   }
+  if(liveF3(b))fieldShell(b,this.world)
   if(b.extension)extension(b,sub)
   if(disabled||b.engaged>0){
    this.setLocked(b,true)
@@ -337,7 +340,7 @@ export class Physics{
    return
   }
   this.setLocked(b,false)
-  if(b.roof){
+  if(b.roof&&!liveF3(b)){
    // A disabled compound collider can remain in the CCD sweep. Filter its
    // contacts explicitly so a retracted roof always clears the crossbar.
    const mask=b.hopper.crown+.004>.565?0x00100020:0
@@ -443,6 +446,31 @@ export class Physics{
    plan.count=plan.armed.length||1
   }
   return plan
+ }
+ // Transfer the actual exit state. Do not regenerate speed or direction
+ // from the targeting solution, or charge energy against the drum twice.
+ launchF3(f){
+  const {b,exit}=f,r=b.ride
+  const [x,y,z]=worldPoint(b,exit.p.map(v=>v*.0254))
+  const [vx,vy,vz]=robotVector(b,exit.v.map(v=>v*.0254))
+  const [sx,sy,sz]=robotVector(b,exit.w)
+  const wx=r?r.wr*cos(b.a)-r.wp*sin(b.a):0,wy=r?r.wr*sin(b.a)+r.wp*cos(b.a):0
+  const dx=x-b.x,dy=y-b.y,dz=z-(r?.lift||0)-.004
+  const velocity=[vx+b.vx+wy*dz-b.omega*dy,vy+b.vy+b.omega*dx-wx*dz,vz+(r?.vz||0)+wx*dy-wy*dx]
+  const [u,v,w]=velocity
+  let out=f
+  if(f.lost){
+   out=this.m.drop(x,y,'fuel',-1,u,v,z,w)
+   out.droppedBy=b;out.dropTick=this.m.ticks
+  }else{
+   judgeRelease(this.m,f)
+   Object.assign(f,{x,y,z,vx:u,vy:v,vz:w,age:0,trail:[],spread:0,origin:[x,y,z],velocity})
+   this.spawn(f,true)
+   this.m.flights.push(f)
+  }
+  out.body.setAngvel(vec(sx+wx,sy+wy,sz+b.omega),true)
+  delete f.exit;delete f.piece
+  return out
  }
  launch(f){
   judgeRelease(this.m,f)
@@ -652,13 +680,17 @@ export class Physics{
    if(b.pickup&&(b.pickup.age+=step)>=.56)b.pickup=null
    moveSystems(b,m)
    if(b.extension)containTips(b,m.g)
-   const f=advanceCargo(b,step)
+   const live=liveF3(b)
+   const f=live?b.hopper.release:advanceCargo(b,step)
    if(!f)continue
+   if(live)b.hopper.release=null
    const batch=f.batch||[f]
+   const transfers=[]
    for(let shot of batch){
     const piece=shot.piece
-    this.launch(shot);m.flights.push(shot)
-    if(b.type==='fuel'||isSummit(b)){
+    if(live)transfers.push(this.launchF3(shot))
+    else{this.launch(shot);m.flights.push(shot)}
+    if(!shot.lost&&(b.type==='fuel'||isSummit(b))){
      b.releaseTicks=(b.releaseTicks||[]).filter(t=>m.ticks-t<60)
      b.releaseTicks.push(m.ticks)
      b.peakOutput=Math.max(b.peakOutput||0,b.releaseTicks.length)
@@ -666,7 +698,12 @@ export class Physics{
     b.cargo.splice(b.cargo.indexOf(piece),1);b.load--
    }
    syncPayload(b)
-   for(const shot of batch)transfer(b,shot,false)
+   for(const shot of live?transfers:batch)transfer(b,shot,false)
+   if(live){
+    if(batch.some(x=>!x.lost))b.lastShot=m.ticks
+    if(!b.load){b.goal=b.seek=null;b.think=0}
+    continue
+   }
    if(b.f3)b.rpm=afterRow(b.rpm,batch.length,pieceKg.fuel)
    else b.rpm*=1-(b.teamFuel?.022*batch.length:b.dumper?.036*batch.length:isSummit(b)?.08*batch.length:.08)
    if(f.summitRow)b.lastSummitLane=batch.length===1?batch[0].lane:null

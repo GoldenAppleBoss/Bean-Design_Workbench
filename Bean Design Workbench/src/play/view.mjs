@@ -1,4 +1,6 @@
 import {caveItems,hand} from './cavern-view.mjs'
+import {shapeFuel} from './dumper-foam.mjs'
+import {contactPlanes} from './dumper-live.mjs'
 import {shades} from './cavern.mjs'
 import {hubPosition} from './hub.mjs'
 import {reefFinish} from './reef-items.mjs'
@@ -71,6 +73,7 @@ export class Arena{
   let deck=add(scene,new T.Mesh(geom,lambert(0x1d2a37)))
   deck.scale.set(sim.g.x*2+.3,sim.g.y*2+.3,.216);deck.position.z=-.138
   this.pool={}
+  this.foam=[]
   this.up=new V(0,0,1)
   this.volume=null;this.fieldMesh=null
   const trails=new T.BufferGeometry()
@@ -158,6 +161,8 @@ export class Arena{
   this.shown=sim.bots.map(b=>b.live&&b.i===player?b:displayBot(b,phase??1))
   frameCamera(this,player,low,elapsed);this.dirty=performance.now()<this.settleUntil
   for(let m of Object.values(this.pool))m.count=0
+  let deformed=0
+  for(const mesh of this.foam)mesh.visible=false
   this.fieldMesh?.tick?.(sim)
   if(sim.key==='crystal')caveItems(this,sim)
   if(sim.key==='beforecore'&&!this.custom)for(const g of sim.goals){
@@ -320,6 +325,19 @@ export class Arena{
    }else if(b.type==='crystal')hand(this,node,b)
    else for(const c of b.cargo){
     vec.set(...cargoPos(b,c)).applyQuaternion(body.quaternion).add(body.position)
+    const patches=b.f3&&contactPlanes(b,c)
+    if(patches?.length&&patches.some(p=>p[3]<2.945)){
+     let mesh=this.foam[deformed]
+     if(!mesh){
+      mesh=add(this.scene,new T.Mesh(itemShape('fuel',b.team),lambert(itemColor('fuel',b.team))))
+      mesh.castShadow=true
+      this.foam.push(mesh)
+     }
+     deformed++;mesh.visible=true
+     mesh.quaternion.copy(body.quaternion);mesh.position.copy(vec)
+     shapeFuel(mesh.geometry,patches)
+     continue
+    }
     this.item(b.type,b.team,vec.x,vec.y,vec.z,1,b.a)
    }
    vec.set(bx,by,z+h+.26).project(this.camera)

@@ -35,7 +35,8 @@ close(second,1341,3)
  assert(b.cargo[0].ball.x<14*.0254)
  close(b.rearBelt/b.belt,2250/2050)
  close(b.primer/b.belt,1100/2050)
- close(bore(b).pitch,Math.PI/3)
+ // Projected direction from the last two DEM samples includes gravity.
+ close(bore(b).pitch,Math.PI/3,.5*Math.PI/180)
  b.intaking=false;b.goal={x:5.92,y:-2.26,z:.16,ferry:true}
  for(let i=0;i<12;i++)moveSystems(b,m)
  close(b.hoodAngle,f3.pass)

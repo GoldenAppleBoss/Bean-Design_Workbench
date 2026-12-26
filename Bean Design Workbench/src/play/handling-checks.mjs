@@ -12,7 +12,8 @@ function trial(id,load){
  b.body.setTranslation({x:0,y:1.8,z:.134},true)
  b.body.setRotation({x:0,y:0,z:0,w:1},true)
  syncPayload(b)
- assert(Math.abs(b.body.mass()-b.empty-load*.215)<.001)
+ assert.equal(pieceKg.fuel,.2164)
+ assert(Math.abs(b.body.mass()-b.empty-load*pieceKg.fuel)<.001)
  b.requestX=4
  for(let i=0;i<15;i++)m.physics.tick(false)
  const accel=b.vx*4

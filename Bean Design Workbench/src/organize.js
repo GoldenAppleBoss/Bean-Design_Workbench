@@ -1,6 +1,6 @@
 // Project and motion indexes. All studies retain their own public URLs.
 const Hub=(()=>{
- const art=id=>'assets/robots/'+id+(id.startsWith('strata')?'.jpg':'.png')
+ const projectCover=id=>'assets/robots/covers/'+id+'.png?v=20261226'
  const icon=k=>Workbench.glyph(k)
  const dumperViewer='play/Dumper-F3.html'
  const dumperStep=dumperViewer+'?export=step'
@@ -41,12 +41,13 @@ const Hub=(()=>{
   ...[
    ['pickup','Ground intake','Follow the ground kicker, lift roller and primer. Try both cutaway cameras and vary the pickup offset.'],
    ['burst','Four-wide burst','Watch three rows feed. Compare the final row with the wall held open and with the intake folding.'],
-   ['pass','Pass','The hood turns 10° to flatten the shot from 60° to 50°. Follow the first landing.'],
+   ['full','36-ball discharge','Inspect the settled hopper and test clearing a jam by briefly reversing the arm.'],
+   ['pass','Pass','The hood turns 10°. Check the actual exit direction and first landing.'],
    ['close','Hub shot','Track one ball from the roller bed through the primer and live hood into the hub.'],
    ['drop','Hopper handoff','Drop a ball onto the roller bed and follow the handoff to the primer.'],
    ['deploy','Deployment','Lower the intake and extend the sliding wall through its 11.6 in stroke.'],
    ['return','Fold and compress','Watch the intake lift through a 24° dwell before the wall sweeps the hopper.'],
-   ['load','36-ball layout','Inspect the packing study with the cover raised 6.55 in. Full-load operation still needs testing.']
+   ['load','36-ball layout','Inspect the packing study with the cover raised 6.55 in. Use 36-ball discharge to test the loaded feed.']
   ].map(([mode,title,description])=>[mode==='deploy'?'dumper':'dumper-'+mode,'Dumper F3',title,'dumper','reference',{url:dumperViewer+'?run='+mode},'Interactive',description]),
   ['relay-shot','Relay','Pickup & shot','relay','relay',RELAY_DATA.files.shot,'Shot cycle','Watch the original raised conveyor feed both lanes.'],
   ['low-shot','Lowline','Pickup & shot','lowline','lowline',LOW.files.shot,'Shot cycle','Inspect the low deck and the original shooter.'],
@@ -54,10 +55,10 @@ const Hub=(()=>{
   ['c-climb','Lowline C','Clamp & lift','clamp','climb',CLIMB.files.Climb,'12 s','Inspect the original climb sequence.']
  ]
  const tabs=(items,selected)=>`<div class="hub-tabs">${items.map(([id,n])=>`<button aria-pressed="${id===selected}" onclick="tab('${id}')">${n}</button>`).join('')}</div>`
- const pic=(id,cls='')=>`<img class="${cls}" src="${art(id)}" alt="" draggable="false">`
+ const pic=(id,cls='')=>`<img class="${cls}" src="${projectCover(id)}" alt="" draggable="false">`
  const jump=(dest,label,k='',extra='')=>`<button class="hub-action ${extra}" onclick="tab('${dest}')">${k?icon(k):''}${label}</button>`
  const head=(title,actions='')=>`<div class="hub-head"><h1>${title}</h1><div>${actions}</div></div>`
- const cover=(id,name)=>'<img src="assets/robots/covers/'+id+'.png'+(id==='strata'?'?v=27':'')+'" alt="'+name+' CAD" draggable="false">'
+ const cover=(id,name)=>`<img src="${projectCover(id)}" alt="${name} CAD" draggable="false">`
  const hero=([id,name,game,desc,preview,count])=>`<section class="hub-feature">
  <div class="hf-caption"><div class="hf-meta">${game} <span></span> ${['biobean','strata'].includes(id)?'BEAN 1833':'Mystic'}</div><h2>${name}</h2><p>${desc}</p>
  <div class="hf-actions">${jump(id,'Open project','','primary')}<span class="model-tools">${cadLink(id,name)}${exportLink(id,name)}</span></div></div>
@@ -91,7 +92,7 @@ const Hub=(()=>{
   <div class="hub-reels" id="motion-grid"></div></div>`
   const sel=$('#motion-filter')
   sel.value=motionFilter
-  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,img,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
+  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
   sel.onchange()
  }
  function motion(key){
@@ -261,7 +262,7 @@ const Hub=(()=>{
   update()
  }
  function strata(){
-  const cards=clips.filter(c=>c[4]==='strata').map(([k,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${k}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx v27</small><b>${title}</b></span></button>`).join('')
+  const cards=clips.filter(c=>c[4]==='strata').map(([k,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${k}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx v27</small><b>${title}</b></span></button>`).join('')
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head('BEAN Onyx v27',jump('cad-strata','View CAD')+exportLink('strata','BEAN Onyx v27')+'<a class="hub-action primary" href="#playground/crystal/strata">Playground</a>')}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Crystal Caverns <span></span> Team 1833 · Onyx v27</div>
@@ -322,24 +323,24 @@ const Hub=(()=>{
  }
  function reference(){
   const [,name,,,,count]=projects.find(p=>p[0]==='reference')
-  const cards=clips.filter(c=>c[4]==='reference').map(([key,,title,img,,,,desc])=>
-   `<button class="hub-reel" onclick="tab('${key}')" title="${esc(desc)}"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i></span><span class="hub-reel-title"><small>${name}</small><b>${title}</b></span></button>`)
+  const cards=clips.filter(c=>c[4]==='reference').map(([key,,title,,id,,,desc])=>
+   `<button class="hub-reel" onclick="tab('${key}')" title="${esc(desc)}"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i></span><span class="hub-reel-title"><small>${name}</small><b>${title}</b></span></button>`)
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head(name,jump('cad-reference','View CAD')+exportLink('reference',name)+'<a class="hub-action primary" href="#playground/rebuilt/dumper">Play REBUILT</a>')}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">REBUILT <span></span> BEAN 1833</div>
     <h2>One arm feeds the last row</h2><p>A 2 in pickup and two driven kickers lift fuel over a separate bridge. Clear sides telescope with the front wall. The roller floor feeds a row of compliant wheels at the tower entrance.</p>
     <div class="hf-actions">${jump('dumper-pickup','Watch intake','play','primary')}${jump('dumper-burst','Watch burst','play')}</div></div>
-    <button class="hf-stage" aria-label="Inspect Dumper F3" onclick="tab('cad-reference')">${pic('dumper')}</button></section>
-   <dl class="bio-metrics"><div><dt>Stowed height</dt><dd>21.92 in</dd></div><div><dt>Layout study</dt><dd>36 balls</dd></div><div><dt>CAD assembly</dt><dd>${count.toLocaleString('en-US')} parts</dd></div><div><dt>Shot elevation</dt><dd>50°–60°</dd></div></dl>
+    <button class="hf-stage" aria-label="Inspect Dumper F3" onclick="tab('cad-reference')">${pic('reference')}</button></section>
+   <dl class="bio-metrics"><div><dt>Stowed height</dt><dd>21.92 in</dd></div><div><dt>Full load test</dt><dd>36 balls</dd></div><div><dt>CAD assembly</dt><dd>${count.toLocaleString('en-US')} parts</dd></div><div><dt>Shot elevation</dt><dd>50°–60°</dd></div></dl>
    <div class="hub-reels">${cards.join('')}</div>
-   <section class="bio-notes"><div><h2>Test the pickup</h2><p>Use Kicker cutaway to see the lower roller lift fuel off the carpet. Switch to Tower cutaway to watch the primer feed the drum. In the centered test the ball entered the hopper in 0.30 s.</p></div>
-    <div><h2>Compare the last four balls</h2><p>With the intake down, eight of twelve balls reached the hub in the nominal simulation. Folding the intake moved the last row onto the conveyor and all twelve scored.</p></div></section>
+   <section class="bio-notes"><div><h2>Test the pickup</h2><p>Use Kicker cutaway to see the lower roller lift fuel off the carpet. Switch to Tower cutaway to watch the primer feed the drum. In the centered test the ball reached the hopper in 0.31 s. Use Inspect pickup compression to stop at the greatest squeeze.</p></div>
+    <div><h2>Compare the last four balls</h2><p>Run the 12-ball burst with the wall moving, then hold it open. At 1,590 rpm the fixed wall stranded four balls. Folding the intake fed all twelve. Scoring also depends on speed and contact losses.</p></div></section>
    <div class="cad-links"><a class="hub-action" href="${dumperViewer}" target="_blank" rel="noopener">Open full model ↗</a>${jump('reference-f','Archived Dumper F')}${jump('examples','Worked studies')}</div>
-   <p class="bio-caveat">The 36-ball layout checks clearance. The contact test uses 12 balls. Playground adjusts wheel speed for range and includes field collisions.</p></div>`
+   <p class="bio-caveat">The solver uses CAD triangles and estimated foam dynamics. Compare the standalone 36-ball discharge with the Playground inspector. The match uses a different arm controller and includes recoil. Dense pickups can stall the drive.</p></div>`
  }
  function biobean(){
   const link=(href,label)=>`<a class="hub-action" href="${href}" download>${label}</a>`
-  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v5.1</small><b>${title}</b></span></button>`)
+  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v5.1</small><b>${title}</b></span></button>`)
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head('BioBean v5.1',jump('cad-biobean','View CAD')+jump('beforecore','Play beforeCore','play','primary'))}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> v5.1</div>
@@ -366,5 +367,5 @@ const Hub=(()=>{
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }catch(e){alert(e.message)}finally{link.textContent=label}
 }
- return {downloadFieldSTEP,exportStep,saveH2,downloadStep,cadLink,screens,clips,create,choose,tabs,projects}
+ return {projectCover,downloadFieldSTEP,exportStep,saveH2,downloadStep,cadLink,screens,clips,create,choose,tabs,projects}
 })()
