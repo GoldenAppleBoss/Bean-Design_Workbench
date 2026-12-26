@@ -13,7 +13,47 @@ function part(p,i) {
   for(let k=0;k<3;k++){b[k]=Math.min(b[k],pt[k]);b[k+3]=Math.max(b[k+3],pt[k])}
   vec.push(pt)
  }
- return {b,vec,t,id:m.parts[i].id,i}
+ return {b,vec,t,id:m.parts[i].id,i,pos:p.pos}
+}
+// Reject provably clear chain pairs before the expensive edge tests.
+// A leaf can reach only the hub, while pins and bushes are bounded by
+// cylinders about Y. Project the actual sprocket triangles into XZ.
+function clearsSprocket(link,gear){
+ if(!gear.id.endsWith('.sprocket'))return false
+ const [x,,z]=link.pos,[gx,gy,gz]=gear.pos
+ if(m.parts[link.i].plate){
+  const axial=Math.max(link.b[1]-gy,gy-link.b[4])
+  const key=axial.toFixed(6)
+  gear.hubs??=new Map()
+  if(!gear.hubs.has(key)){
+   let outer=0
+   for(let i=0;i<gear.t.length;i+=3){
+    const a=gear.vec[gear.t[i]],b=gear.vec[gear.t[i+1]],c=gear.vec[gear.t[i+2]]
+    if(Math.max(Math.abs(a[1]-gy),Math.abs(b[1]-gy),Math.abs(c[1]-gy))<axial-.000002)continue
+    for(const v of [a,b,c])outer=Math.max(outer,Math.hypot(v[0]-gx,v[2]-gz))
+   }
+   gear.hubs.set(key,outer)
+  }
+  const dx=x-gx,dz=z-gz,limit=gear.hubs.get(key)*Math.hypot(dx,dz)
+  return link.vec.every(v=>(v[0]-gx)*dx+(v[2]-gz)*dz>limit)
+ }
+ let r=0
+ for(const v of link.vec)r=Math.max(r,Math.hypot(v[0]-x,v[2]-z))
+ for(let i=0;i<gear.t.length;i+=3){
+  const a=gear.vec[gear.t[i]],b=gear.vec[gear.t[i+1]],c=gear.vec[gear.t[i+2]]
+  if(Math.min(a[0],b[0],c[0])>x+r||Math.max(a[0],b[0],c[0])<x-r||
+     Math.min(a[2],b[2],c[2])>z+r||Math.max(a[2],b[2],c[2])<z-r)continue
+  // An edge normal or a ray to a vertex can separate a disc and triangle.
+  let clear=false
+  for(let j=0;j<3&&!clear;j++){
+   const u=j===0?a:j===1?b:c,v=j===0?b:j===1?c:a,w=j===0?c:j===1?a:b
+   const dx=u[0]-x,dz=u[2]-z,nx=u[2]-v[2],nz=v[0]-u[0],d=dx*nx+dz*nz
+   if(Math.min(Math.abs(d),Math.sign(d)*((w[0]-x)*nx+(w[2]-z)*nz))>r*Math.hypot(nx,nz))clear=true
+   else if(Math.min(dx*dx+dz*dz,(v[0]-x)*dx+(v[2]-z)*dz,(w[0]-x)*dx+(w[2]-z)*dz)>r*Math.hypot(dx,dz))clear=true
+  }
+  if(!clear)return false
+ }
+ return true
 }
 const gap=(a,b)=>Math.min(a[3]-b[0],b[3]-a[0],a[4]-b[1],b[4]-a[1],a[5]-b[2],b[5]-a[2])
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
@@ -34,9 +74,13 @@ function prep(a){
  }
 }
 function hit(a,b){
+ // A small chain bushing can overlap the box of a detailed sprocket.
+ // Only faces touching the bushing's box can meet any of its edges.
+ const planes=b.planes.length>256?b.planes.filter(t=>gap(a.b,t.b)>=0):b.planes
+ if(!planes.length)return
  for(const e of a.edges){
   if(gap(e.b,b.b)<0)continue
-  for(const t of b.planes){
+  for(const t of planes){
    if(gap(e.b,t.b)<0)continue
    const u=dot(e.x,t.n)-t.s,v=dot(e.y,t.n)-t.s
    if(u*v>=0||Math.min(Math.abs(u),Math.abs(v))<1e-10)continue
@@ -48,7 +92,7 @@ function hit(a,b){
  }
 }
 const rest=pose(m,{}).map(part)
-const classOf=p=>p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
+const classOf=p=>p.motion==='chain'?'chain':p.spin==='fold'?'fold':p.motion==='arm'||p.motion==='hood'||p.motion==='pinion'?p.motion:p.motion==='warp'||p.motion==='net'?'net':p.slide?'wall'+p.slide:null
 const groups=m.parts.map(classOf),tracked=groups.flatMap((g,i)=>g?[i]:[])
 const conflicts=new Map(),ext={},saved=new Map()
 let poses=0
@@ -78,6 +122,7 @@ function run(fold,pitch,crown){
    }).join(':')
    if(saved.has(idPose))continue
    saved.set(idPose,true)
+   if((groups[i]==='chain'&&clearsSprocket(a,b))||(groups[b.i]==='chain'&&clearsSprocket(b,a)))continue
    prep(a);prep(b)
    const at=hit(a,b)||hit(b,a)
    if(at)conflicts.set(id,[q,at])

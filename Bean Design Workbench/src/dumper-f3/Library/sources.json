@@ -57,7 +57,7 @@
     "match": "Round Tube",
     "id": "175613b4-c275-4f33-878b-ea4af1386056",
     "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f",
-    "config": "WCP tube. 1.25 in OD × 1.125 in ID blanks cut for the pickup, kicker and hood. 1 in OD × 0.875 in ID × 24.3 in for the conveyor.",
+    "config": "WCP tube. Cut 1.25 in OD × 1.125 in ID blanks for the pickup, kicker and hood. Trim the 1 × 0.875 × 24.3 in conveyor blanks to 23.32 in for the two banks and 24.12 in for the rear feed.",
     "stepSHA256": {
       "Bank243.step": "f1cc9be23b490c34e2e54f4afc8ba1eb8d33cb25df66a720ccb914c9cfe3b80a",
       "Round26.step": "e825ec07653e0d80908424bed0c9d9c047c75efc9d45cdc0fe9ef57647e34a65"
@@ -68,7 +68,7 @@
     "match": "Generic Belt",
     "id": "696f45de-2550-4c0a-bb53-f8478311ad5f",
     "url": "https://cad.onshape.com/documents/3b1327a7833c100083f0c653/v/1d3f1baa433a509f7f53e673/e/08ec6b96e716b1b767ec5db3",
-    "config": "9 mm wide. Diameter and center distances in mm are 31.831 / 140 and 38.1972 / 277.5. Backing fitted to drive geometry, including reduced-width variants. Smooth envelope.",
+    "config": "9 mm wide. Template diameters and center distances in mm are 31.831 / 140 and 38.1972 / 277.5. Smooth backing fitted to drive geometry including reduced-width runs and the two 15T bank drives (38 and 43 pitches).",
     "stepSHA256": {
       "PrimerFinal.step": "d37b46422cc985ba38f4894862a95ac8aebc53c4481385372946960261f3a16d",
       "PickupFinal.step": "398b8805b223f74f889372320d4c626fa38ee29c4c534b4db6854e5c07d2e40f"

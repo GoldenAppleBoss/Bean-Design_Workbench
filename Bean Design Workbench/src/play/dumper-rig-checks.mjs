@@ -52,6 +52,23 @@ function compare(label,ref,poses=ref.parts,include=()=>true){
 }
 manualPose(b,home)
 compare('deployed',master)
+// Each side has two leaves, a pivot pin and a bushing at every pitch.
+// Pin location changes continuously by one pitch per 20° of arm travel.
+const chain=master.parts.filter(p=>p.motion==='chain')
+assert.equal(chain.length,2*44*4)
+assert(chain.every(p=>p.source?.includes('WCP-0764')))
+const deployed=DF.chainPath(0),next=DF.chainPath(Math.PI/9)
+let pitchError=0
+for(let k=0;k<=1080;k++){
+ const links=DF.chainPath(k*Math.PI/1800)
+ for(const [i,a] of links.entries()){
+  const j=(i+1)%44,c=links[j]
+  pitchError=Math.max(pitchError,Math.abs(Math.hypot(a.x-c.x,a.z-c.z)-.25))
+  if(!k)assert(Math.hypot(next[i].x-deployed[j].x,next[i].z-deployed[j].z)<1e-8)
+ }
+}
+assert(pitchError<.00006,'Check pin spacing on the free chain spans')
+console.log('Two #25 loops, 1,081 poses, worst pitch error',pitchError.toFixed(7),'in')
 // The SDS wheel and azimuth have separate bearings. Inspect their actual
 // mounted transforms, including offsets from individual part origins.
 const swerve=master.parts.filter(p=>Number.isInteger(p.module))
@@ -95,10 +112,33 @@ Object.assign(b,{roller:spin*f3.pickup,belt:spin*f3.bank1,rearBelt:spin*f3.bank2
 const poses=DF.pose(master,{fold:54,pitch:10,spin})
 const vertical=p=>p.spin==='drive'||p.spin==='steer'
 compare('fold + pass + spin',master,poses,p=>!vertical(p))
+// External 80T/48T mesh. Compare angular travel, independent of tooth phase.
+for(const side of ['L','R']){
+ const turn=(id,spin)=>{
+  const i=master.parts.findIndex(p=>p.id===side+id)
+  assert(i>=0&&master.parts[i].spin===spin,side+id+' animation')
+  return poses[i].angle[1]-master.parts[i].angle[1]
+ }
+ const wheel=turn('60T','drum')
+ assert(Math.abs(wheel-b.rotor)<1e-7)
+ for(const motor of ['036T','136T'])assert(Math.abs(turn(motor,'motor')*48+wheel*80)<1e-6)
+}
 for(const p of master.parts.filter(p=>p.source?.includes('Generic Belt'))){
  const {record}=parts.get(p.id)
  assert(record.beltPath.length>=4&&record.beltPath.flat().every(Number.isFinite),p.id+' path')
  assert(Number.isFinite(record.beltTravel(b))&&record.beltTravel(b)!==0,p.id+' belt travel')
+}
+for(const [side,number,bank,teeth] of [['r',4,'bank1',43],['l',5,'bank2',38]]){
+ const part=id=>master.parts.find(p=>p.id===id),key=side+'_bank_'
+ const a=part(key+'input'),c=part(key+'output'),belt=part(key+'drive')
+ const roll=part('floor_'+number+'.tube')
+ assert.equal(a.spin,bank);assert.equal(c.spin,bank);assert.equal(belt.bankDrive,bank)
+ assert.equal(c.pos[1],a.pos[1])
+ assert(Math.hypot(c.pos[0]-roll.pos[0],c.pos[2]-roll.pos[2])<1e-6)
+ const centers=Math.hypot(...a.pos.map((v,i)=>v-c.pos[i]))
+ assert(Math.abs(2*centers*25.4+15*5-teeth*5)<1e-6)
+ const trace=parts.get(belt.id).record.beltTravel(b)
+ assert(Math.abs(trace-(bank==='bank1'?b.belt:b.rearBelt)*.464*inch)<1e-8)
 }
 if(master.parts.some(vertical)){
  b.pods=Array.from({length:4},()=>({roll:spin*f3.speed/.0508,angle:spin}))

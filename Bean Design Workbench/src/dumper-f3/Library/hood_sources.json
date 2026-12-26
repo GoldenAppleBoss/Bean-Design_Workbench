@@ -1,0 +1,89 @@
+{
+  "hood0914": {
+    "name": "WCP-0914 · .500\" OD x .159\" ID Rounded Hex Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d442748547efca76e655c5b7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
+    "match": "Hood · WCP-0914",
+    "kind": "Cut stock",
+    "config": "Two rounded-hex through shafts cut to 27.60 in.",
+    "stepSHA256": {
+      "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+    }
+  },
+  "hood2058": {
+    "name": "WCP-2058 · 13.75mm (1/2\" Rounded Hex) ID x 1.000\" OD x 0.281\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/f67a3a22897ffaa6e67d5332",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2058.step",
+    "match": "Hood · WCP-2058",
+    "kind": "Supplier CAD",
+    "config": "Flanged bearings fitted into 1.004 in machined sector bores.",
+    "stepSHA256": {
+      "WCP-2058.step": "bf8d7abdbb01df28c1b3f3dd38567c649959dea7be1642a1ac58c22e86361e09"
+    }
+  },
+  "hood1238": {
+    "name": "WCP-1238 · 1/2\" Hex ID 1-1/8\" OD x 1/2\" WD Aluminum Roller Hub",
+    "url": "https://cad.onshape.com/documents/ae5175c3047917ecd97fe096/w/086a8897c54ef7f070a88028/e/dcd2d91173eb137d5709719a",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1238.step",
+    "match": "Hood · WCP-1238",
+    "kind": "Supplier CAD",
+    "config": "Four 3/8 in insertion hubs, 1/8 in shoulder projection at each tube end.",
+    "stepSHA256": {
+      "WCP-1238.step": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+    }
+  },
+  "hood1802": {
+    "name": "WCP-1802 · 16t x 9mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)",
+    "url": "https://cad.onshape.com/documents/6efc06b6c8b4621c5d8984e1/w/c29866ad6226d250723fc896/e/56b6fc3f006b1c0de75bd120",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1802.STEP",
+    "match": "Hood · WCP-1802",
+    "kind": "Machined hardware",
+    "config": "16T, 9 mm wide. Machine the SplineXS bore to a D profile. The .378 and .504 in input and output bores use flats .169 and .201 in from center respectively. Verify axial retention before fabrication.",
+    "stepSHA256": {
+      "WCP-1802.step": "31cc897140e6069c536ed45f96e9f193e329f714fe04c20a9fd4df98973cc5ef"
+    }
+  },
+  "hood0910": {
+    "name": "WCP-0910 · .375\" OD x .196\" ID Aluminum Round Tube Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d08ad53fa997eb7e8db9d12a",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0910.step",
+    "match": "Hood · WCP-0910",
+    "kind": "Machined stock",
+    "config": "Cut to 1.845 in and mill the last .600 in to a flat .167 in from center for the trim motor output.",
+    "stepSHA256": {
+      "WCP-0910.step": "49b50829d67f890bf68bbd1512066fa72bd23d2231672060fba33ecb17f9f42b"
+    }
+  },
+  "hood0913": {
+    "name": "WCP-0913 · .500\" OD x .196\" ID Aluminum Round Tube Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/4e9d0046b22c5068d9e3347c",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0913.step",
+    "match": "Hood · WCP-0913",
+    "kind": "Machined stock",
+    "config": "Cut to 27.13 in and mill the outboard .560 in to a flat .199 in from center for the synchronizer pulley.",
+    "stepSHA256": {
+      "WCP-0913.step": "23392c470aabf9e5224b30496ddb2ea4d7c0a3ff280463f9bc5ee7ee32c0ab9a"
+    }
+  },
+  "hood1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "match": "Hood · WCP-1317",
+    "kind": "Machined stock",
+    "config": "Profile both sectors to the F3 tooth outline and bore for both live shafts.",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    }
+  },
+  "hoodtube": {
+    "name": "WCP 1.25 in OD × 1.125 in ID roller stock",
+    "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f",
+    "match": "Hood · Round26",
+    "kind": "Cut stock",
+    "config": "FRCDesignLib 26 in blank cut to 25.39 in between hub shoulders.",
+    "stepSHA256": {
+      "Round26.step": "e825ec07653e0d80908424bed0c9d9c047c75efc9d45cdc0fe9ef57647e34a65"
+    }
+  }
+}

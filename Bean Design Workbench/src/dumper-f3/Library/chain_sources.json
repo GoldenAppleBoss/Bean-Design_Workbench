@@ -1,0 +1,37 @@
+{
+  "chain25": {
+    "name": "WCP-0764 · #25 roller chain",
+    "url": "https://store.ctr-electronics.com/products/25-roller-chain-10-feet",
+    "match": "WCP-0764",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0764.step",
+    "kind": "Supplier CAD",
+    "config": "Two 44-pitch loops. Split the vendor STEP's joined chain into two waisted plate profiles, a pin and a bush. Continue the supplier bore through the leaves for motion. Each strand uses 11 in of chain.",
+    "stepSHA256": {
+      "WCP-0764.step": "e180454bab6086122ac089ebe738485ee51ed55f0b251ec93d193987ab9013d1"
+    }
+  },
+  "sprocket12": {
+    "name": "WCP-0576 · 12T steel #25 double hub sprocket",
+    "url": "https://wcproducts.com/products/wcp-0576",
+    "match": "WCP-0576",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0576.step",
+    "onshape": "https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/69c145cf4f87758547276957",
+    "kind": "Machined hardware",
+    "config": "1/2 in rounded hex bore. Face both hub ends from 0.375 in overall to 0.150 in overall. Retain the stock teeth and bore.",
+    "stepSHA256": {
+      "WCP-0576.step": "3e8b2d8bfc39f554737d651d2e67c89703ffa78944a37b47b9970aee113338f2"
+    }
+  },
+  "sprocket18": {
+    "name": "WCP-0559 · 18T aluminum #25 double hub sprocket",
+    "url": "https://wcproducts.com/products/wcp-0559",
+    "match": "WCP-0559",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0559.step",
+    "onshape": "https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/69c145cf4f87758547276957",
+    "kind": "Machined hardware",
+    "config": "1/2 in hex bore. Face both hub ends from 0.375 in overall to 0.150 in overall. Retain the stock teeth and bore.",
+    "stepSHA256": {
+      "WCP-0559.step": "36be32f416d0bd01268fd0d80703c79806195234dd790783bd493688a0d618d3"
+    }
+  }
+}

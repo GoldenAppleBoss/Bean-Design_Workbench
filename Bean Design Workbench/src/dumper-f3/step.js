@@ -211,7 +211,9 @@
         const ref=k=>refs[k]??=point(points[k].map(v=>v*.0254))
         const solid=shells.every(s=>s.closed)
         for(const shell of shells){
-          const faces=(shell.closed?polygons(points,shell.faces):shell.faces).map(f=>{
+          // Some supplier housings contain nested reliefs on coplanar faces.
+          // Retain their individual triangles when merging would fill a pocket.
+          const faces=(shell.closed&&!p.keepFacets?polygons(points,shell.faces):shell.faces).map(f=>{
             const a=points[f[0]],u=sub(points[f[1]],a)
             let normal
             for(let n=2;n<f.length;n++){

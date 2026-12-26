@@ -1,0 +1,352 @@
+{
+  "hardware0034": {
+    "name": "WCP-0034 · #10-32 x .375\" L SHCS",
+    "url": "https://wcproducts.com/products/wcp-0034",
+    "match": "WCP hardware · WCP-0034",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0034.step",
+    "stepSHA256": {
+      "WCP-0034.step": "11ee7c545fad53c1f25e34a90a8c8f0ecf284f820b4085a5bb019f3fea37f5c5"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/878ae93dc4a806711d680227"
+  },
+  "hardware0038": {
+    "name": "WCP-0038 · .012\" WD x #10 ID x 3/8\" OD Steel Washer",
+    "url": "https://wcproducts.com/products/wcp-0038",
+    "match": "WCP hardware · WCP-0038",
+    "config": "Thin steel washer.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0038.step",
+    "stepSHA256": {
+      "WCP-0038.step": "0c3641c41e1a958abffaf75b779598d0d265c9b8f8b6154214f578c366ce2db3"
+    },
+    "onshape": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/09e176aa6dc4d4dc95f9aca2"
+  },
+  "hardware0039": {
+    "name": "WCP-0039 · .012\" WD x 1/4\" ID x 3/8\" OD Steel Washer",
+    "url": "https://wcproducts.com/products/wcp-0039",
+    "match": "WCP hardware · WCP-0039",
+    "config": "Steel washer under the shield screws.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0039.step",
+    "stepSHA256": {
+      "WCP-0039.step": "ace55e83ac9636db7088f1728cdb1b1f494cb65fff5a78dda02f4ee0bab0a7c4"
+    },
+    "onshape": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/f6e0b8c485be2b762bb6da90"
+  },
+  "hardware0135": {
+    "name": "WCP-0135 · #10-32 x .750\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-0135",
+    "match": "WCP hardware · WCP-0135",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0135.step",
+    "stepSHA256": {
+      "WCP-0135.step": "ea914ddaf1b4d922bfeb5a86352ba64321c279431d1f9f338605170f9f3f18d7"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/58a011287949a8607f0f7d05"
+  },
+  "hardware0188": {
+    "name": "WCP-0188 · 48t Aluminum Spur Gear",
+    "url": "https://wcproducts.com/products/wcp-0188",
+    "match": "WCP hardware · WCP-0188",
+    "config": "48 teeth at 20 DP. Clocked to the output gear.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0188.step",
+    "stepSHA256": {
+      "WCP-0188.step": "4c7dab6bdb391bdd933e54cef92447c08e9b98a0ff798fbf07e4bd0da5b1c9d2"
+    },
+    "onshape": "https://cad.onshape.com/documents/2620f7a9f09d330bd6ff2b24/w/676633a87ecebe3e4f9d532a/e/6541e4d0de804c55e21ca259"
+  },
+  "hardware0202": {
+    "name": "WCP-0202 · 1/2\" WD x .196\" ID x 3/8\" OD Aluminum Spacers",
+    "url": "https://wcproducts.com/products/wcp-0202",
+    "match": "WCP hardware · WCP-0202",
+    "config": "Trimmed to the local stand-off length. Reduced OD at station 3 to clear gear tips.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0202.step",
+    "stepSHA256": {
+      "WCP-0202.step": "e159a974aa072507fbcf7e92b5f905bfe34ce30310b089b1d10e6c096f407004"
+    },
+    "onshape": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/9ce5b2004ede423659c98e0f"
+  },
+  "hardware0217": {
+    "name": "WCP-0217 · 3/4\" WD x .196\" ID x 3/8\" OD Aluminum Spacers",
+    "url": "https://wcproducts.com/products/wcp-0217",
+    "match": "WCP hardware · WCP-0217",
+    "config": "Bored to .255 in and cut to .660 in for the beam support.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0217.step",
+    "stepSHA256": {
+      "WCP-0217.step": "023a515716a30246ebbfb0bb6b518b9c399d7361238155ed8f40323d25e84160"
+    },
+    "onshape": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/a1443b7a1b8381d65b9208e0"
+  },
+  "hardware0230": {
+    "name": "WCP-0230 · 2\" WD x #10-32 ID x 3/8\" OD Aluminum Threaded Hex Standoffs",
+    "url": "https://wcproducts.com/products/wcp-0230",
+    "match": "WCP hardware · WCP-0230",
+    "config": "Trimmed to 1.47375 in. Threads shown at clearance diameter.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0230.step",
+    "stepSHA256": {
+      "WCP-0230.step": "2e7a979c0c53c22022df68725b17c9398d873188a71e21f66f6b3a8a06d1a043"
+    },
+    "onshape": "https://cad.onshape.com/documents/972c36463156773c01fdf488/w/5a8ef3694cc56b9072760c76/e/45a7e981a03090bd752eec1a"
+  },
+  "hardware0253": {
+    "name": "WCP-0253 · #10-32 x .500\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-0253",
+    "match": "WCP hardware · WCP-0253",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0253.step",
+    "stepSHA256": {
+      "WCP-0253.step": "bdbf470f0a3a1920865088c20a7ed878f3b49c485f4e35b0433e7ad07698bf2a"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/a702503123014b15e6a104eb"
+  },
+  "hardware0308": {
+    "name": "WCP-0308 · 1/4\" WD x .196\" ID x 3/8\" OD Aluminum Spacers",
+    "url": "https://wcproducts.com/products/wcp-0308",
+    "match": "WCP hardware · WCP-0308",
+    "config": "Faced to .225 in for slide clamps.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0308.step",
+    "stepSHA256": {
+      "WCP-0308.step": "d1786ee12ce3fb04200647ae569c22f8209d4b5ba8b4074a05ac00845fa6d7a4"
+    },
+    "onshape": "https://cad.onshape.com/documents/3ecea4021af482a9cb9ae8a6/w/5f7844da8326fa3d3bf2db46/e/828c968f7d52f5a2689b7d64"
+  },
+  "hardware0326": {
+    "name": "WCP-0326 · #10-32 Thin Lock Nut",
+    "url": "https://wcproducts.com/products/wcp-0326",
+    "match": "WCP hardware · WCP-0326",
+    "config": "Nut threads shown at clearance diameter.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0326.step",
+    "stepSHA256": {
+      "WCP-0326.step": "3223f58820d368842511ac43a72a78310b729ec05beeb264b48865b517684fd1"
+    },
+    "onshape": "https://cad.onshape.com/documents/cc2340607935872c197bbc10/w/c168408fcb24afe73c14f58c/e/50ea3f98dc76c8f6c2e0ddfe"
+  },
+  "hardware0445": {
+    "name": "WCP-0445 · .030\" - .125\" Grip Length, 5/32\" Blind Rivet",
+    "url": "https://wcproducts.com/products/wcp-0445",
+    "match": "WCP hardware · WCP-0445",
+    "config": "Factory rivet profile with draw stem removed and free tail trimmed for installed view. Upset not simulated.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0445.step",
+    "stepSHA256": {
+      "WCP-0445.step": "a17f0321d6abaff9f326b2d64c27e2f732c0e169715ca8cc07b18aae613dff9a"
+    },
+    "onshape": "https://cad.onshape.com/documents/6c731ff221e1509bf7e4411d/w/8c3a6f864cb82a65677f4ca0/e/3f99c8d06e567b9f965c8979"
+  },
+  "hardware0447": {
+    "name": "WCP-0447 · .159\" - .250\" Grip Length, 5/32\" Blind Rivet",
+    "url": "https://wcproducts.com/products/wcp-0447",
+    "match": "WCP hardware · WCP-0447",
+    "config": "Factory rivet profile with draw stem removed and free tail trimmed for installed view. Upset not simulated.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0447.step",
+    "stepSHA256": {
+      "WCP-0447.step": "003081f85cfefab43e420888dc77ca954e1c3145d58afed63435187c64d8af5c"
+    },
+    "onshape": "https://cad.onshape.com/documents/6c731ff221e1509bf7e4411d/w/8c3a6f864cb82a65677f4ca0/e/e0835db3dfa38f0463aa7545"
+  },
+  "hardware0473": {
+    "name": "WCP-0473 · #10-32 x 3/8\" L x 1/4\" Round Shoulder Bolt",
+    "url": "https://wcproducts.com/products/wcp-0473",
+    "match": "WCP hardware · WCP-0473",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0473.step",
+    "stepSHA256": {
+      "WCP-0473.step": "45567b4fe5ca8f01f9ea3f7cc5d32c99420bbbeca4531c24fa5a90311c658198"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/0aae0e9eb94280c1bcfc0c54"
+  },
+  "hardware0523": {
+    "name": "WCP-0523 · .031\" WD x #10 ID x 5/8\" OD Steel Washer",
+    "url": "https://wcproducts.com/products/wcp-0523",
+    "match": "WCP hardware · WCP-0523",
+    "config": "Retainer washer with a .203 in bore relief at the screw fillet.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0523.step",
+    "stepSHA256": {
+      "WCP-0523.step": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+    },
+    "onshape": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/c20345c33c3e5d6d3d2b92c6"
+  },
+  "hardware0524": {
+    "name": "WCP-0524 · #10-32 x 21/32\" L Shoulder Bolt x 1/4\" Round",
+    "url": "https://wcproducts.com/products/wcp-0524",
+    "match": "WCP hardware · WCP-0524",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0524.STEP",
+    "stepSHA256": {
+      "WCP-0524.step": "6a286dfe940ff8044a220a3407dc66175bd69c22d3292c5fe3c4361052646f58"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/569dd99ce7f0989d89478c05"
+  },
+  "hardware0728": {
+    "name": "WCP-0728 · 80t Aluminum Spur Gear",
+    "url": "https://wcproducts.com/products/wcp-0728",
+    "match": "WCP hardware · WCP-0728",
+    "config": "80 teeth at 20 DP. Bosses faced to .408 in overall width.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0728.step",
+    "stepSHA256": {
+      "WCP-0728.step": "ca1dea6f8a64ac56caed7d099cc4498a3799f62c0a0b83348412e80551bc7b6f"
+    },
+    "onshape": "https://cad.onshape.com/documents/2620f7a9f09d330bd6ff2b24/w/676633a87ecebe3e4f9d532a/e/b277df6a73cafb623a0d21b1"
+  },
+  "hardware0788": {
+    "name": "WCP-0788 · 1/8\" WD x 1/2\" Hex ID x 3/4\" OD Plastic Spacer",
+    "url": "https://wcproducts.com/products/wcp-0788",
+    "match": "WCP hardware · WCP-0788",
+    "config": "Factory width. Combined with 1/8, 1/4 and 1/2 in stack members to span one wheel gap.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0788.step",
+    "stepSHA256": {
+      "WCP-0788.step": "ab1b41bb5037b3ce4f991ceb9586bf9f99c13d6b29b0de1d3057d78b13955c1a"
+    },
+    "onshape": "https://cad.onshape.com/documents/0a501fbdae9981b70be55e48/w/9a56162b9008b2cd907e1e6f/e/1d9a372f24373ceaba3de2a2"
+  },
+  "hardware0789": {
+    "name": "WCP-0789 · 1/4\" WD x 1/2\" Hex ID x 3/4\" OD Plastic Spacer",
+    "url": "https://wcproducts.com/products/wcp-0789",
+    "match": "WCP hardware · WCP-0789",
+    "config": "Factory width. Combined with 1/8, 1/4 and 1/2 in stack members to span one wheel gap.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0789.step",
+    "stepSHA256": {
+      "WCP-0789.step": "d873d65ecce86903d2b0479c2676c95e505374383e49791d09389436e7eefbf9"
+    },
+    "onshape": "https://cad.onshape.com/documents/0a501fbdae9981b70be55e48/w/9a56162b9008b2cd907e1e6f/e/dbf2d99c81a5e08429385bc3"
+  },
+  "hardware0790": {
+    "name": "WCP-0790 · 1/2\" WD x 1/2\" Hex ID x 3/4\" OD Plastic Spacer",
+    "url": "https://wcproducts.com/products/wcp-0790",
+    "match": "WCP hardware · WCP-0790",
+    "config": "Factory width. Combined with 1/8, 1/4 and 1/2 in stack members to span one wheel gap.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0790.step",
+    "stepSHA256": {
+      "WCP-0790.step": "17ed5251ab75e831452d3549e85003ebfc74c66267801f3efb201f36b18dba5c"
+    },
+    "onshape": "https://cad.onshape.com/documents/0a501fbdae9981b70be55e48/w/9a56162b9008b2cd907e1e6f/e/c2ec8107bb1824e11c5c267b"
+  },
+  "hardware0856": {
+    "name": "WCP-0856 · Tinted polycarbonate sheet · 1/16 in",
+    "url": "https://wcproducts.com/products/wcp-0856",
+    "match": "WCP hardware · WCP-0856",
+    "config": "Side guards and backing strips from 1/16 in tinted sheet.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0856.step",
+    "stepSHA256": {
+      "WCP-0856.step": "c887d12b96d5d99fa82ceec70a1686ba69e130bb25348e994ae74e2c35425c25"
+    },
+    "onshape": "https://cad.onshape.com/documents/04b88f4e5adabb0d040498ce/w/eba4335691221f2c4bf070a6/e/bf22f3b85418637750b63843"
+  },
+  "hardware1142": {
+    "name": "WCP-1142 · .75\" OD x .500\" Hex ID Aluminum Round Tube Stock",
+    "url": "https://wcproducts.com/products/wcp-1142",
+    "match": "WCP hardware · WCP-1142",
+    "config": "Cut and turned sleeves for drum hub and pivot. Cut bank drive sleeves to 0.1625 and 0.58875 in.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1142.step",
+    "stepSHA256": {
+      "WCP-1142.step": "82c4231b8f80a5b155ec811155d47902cfcd1285bf32501303124fd1aed0fc74"
+    },
+    "onshape": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/3cbf2b657b4a7dd87a616928"
+  },
+  "hardware1313": {
+    "name": "WCP-1313 · 1/16\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1313",
+    "match": "WCP hardware · WCP-1313",
+    "config": "Custom profile in WCP 6061-T6 plate. Faced to local thickness and bored at the mounting stations.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1313.step",
+    "stepSHA256": {
+      "WCP-1313.step": "1042cf789c850b46aa0145cfaf0d912abdc9a236af54d3280524b98e5b8c56a8"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/44a016ac53493d414daaba07"
+  },
+  "hardware1314": {
+    "name": "WCP-1314 · 3/32\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1314",
+    "match": "WCP hardware · WCP-1314",
+    "config": "Custom profile in WCP 6061-T6 plate. Faced to local thickness and bored at the mounting stations.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1314.step",
+    "stepSHA256": {
+      "WCP-1314.step": "c82d9d26393632cd68a594556a4b42587f3859cb5b1c54915f27c912549fd8b1"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/30b96dcea5c664f5bdfc65a0"
+  },
+  "hardware1315": {
+    "name": "WCP-1315 · 1/8\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1315",
+    "match": "WCP hardware · WCP-1315",
+    "config": "Custom profile in WCP 6061-T6 plate. Faced to local thickness and bored at the mounting stations.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1315.step",
+    "stepSHA256": {
+      "WCP-1315.step": "a3d5911656d6be505ac6740f46f886cb644316be53d9e01e5bd1af54cf11d842"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/c6d8e3d956c7c584830202fd"
+  },
+  "hardware1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1316",
+    "match": "WCP hardware · WCP-1316",
+    "config": "Custom profile in WCP 6061-T6 plate. Faced to local thickness and bored at the mounting stations.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8"
+  },
+  "hardware1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet",
+    "url": "https://wcproducts.com/products/wcp-1317",
+    "match": "WCP hardware · WCP-1317",
+    "config": "Custom profile in WCP 6061-T6 plate. Faced to local thickness and bored at the mounting stations.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    },
+    "onshape": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded"
+  },
+  "hardware1463": {
+    "name": "WCP-1463 · #10-32 x .875\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-1463",
+    "match": "WCP hardware · WCP-1463",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1463.step",
+    "stepSHA256": {
+      "WCP-1463.step": "1248e88ef7c6cf1915a316b1e717bc39fbefbb5ed67c9ecf2378d6fe1b0b2e3e"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/15b38c28d7d5d866a9ece83a"
+  },
+  "hardware1631": {
+    "name": "WCP-1631 · #10-32 x .625\" L BHCS",
+    "url": "https://wcproducts.com/products/wcp-1631",
+    "match": "WCP hardware · WCP-1631",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1631.step",
+    "stepSHA256": {
+      "WCP-1631.step": "79f92c20916687c30f52dc96516e90fc0549237a0916f5d8af69d3a4cff7983b"
+    }
+  },
+  "hardware2053": {
+    "name": "WCP-2053 · .500 in OD × .159 in ID hex stock",
+    "url": "https://wcproducts.com/products/wcp-2053",
+    "match": "WCP hardware · WCP-2053",
+    "config": "1/2 in hex stock. Cut to length, tapped thread representation and corners rounded on the drum shaft.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2053.step",
+    "stepSHA256": {
+      "WCP-2053.step": "adfbee9bde8eccf1ef6234847ab041a12f39138e1d89175952fe64fffe887076"
+    }
+  },
+  "hardware2353": {
+    "name": "WCP-2353 · #6-32 x 1/4\" BHCS",
+    "url": "https://wcproducts.com/products/wcp-2353",
+    "match": "WCP hardware · WCP-2353",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2353.step",
+    "stepSHA256": {
+      "WCP-2353.step": "00baf76c5f9e8d23b1a16610858b7f5fdf9dc6d25cafe16fe9e6f19b1bf5218e"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/ee1077b648c357f84955d5df"
+  },
+  "hardware2354": {
+    "name": "WCP-2354 · #4-40 x 1/4\" BHCS",
+    "url": "https://wcproducts.com/products/wcp-2354",
+    "match": "WCP hardware · WCP-2354",
+    "config": "Nominal thread envelope. Driver and head detail from supplier STEP.",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2354.step",
+    "stepSHA256": {
+      "WCP-2354.step": "c58e9c881cf2668e57d483cbd9ea4f6046b26ad21f94f387f631c9a6cf9197c2"
+    },
+    "onshape": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/502fc9b030b992ab6920501e"
+  }
+}

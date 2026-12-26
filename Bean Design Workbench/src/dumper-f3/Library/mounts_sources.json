@@ -1,0 +1,57 @@
+{
+  "mounts1109": {
+    "name": "WCP-1109 · Cone Bumper Mount (4-Pack)",
+    "url": "https://cad.onshape.com/documents/19e2ee8123162018c4be84f2/w/9d7def9dc41ab42e091e2f75/e/0344f113c5079d5344756fa1",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1109.step",
+    "match": "Mounts · WCP-1109",
+    "kind": "Supplier CAD",
+    "config": "Complete cone mount on the upper chassis hole pattern. End brackets are full length. Trim the side brackets to 2.50 in at the central cone. Each pack provides four sets.",
+    "stepSHA256": {
+      "WCP-1109.step": "e0f71f74eff70c2b3df31a170b44e849eb3bd9b21c495607463a5713e9386220"
+    }
+  },
+  "mounts2497": {
+    "name": "WCP-2497 · Sharp Corner Crosslinked Polyethylene Bumper Foam (3lb, 2.5\" x 5\" x 36\")",
+    "url": "https://cad.onshape.com/documents/19e2ee8123162018c4be84f2/w/9d7def9dc41ab42e091e2f75/e/40f17a630270625f8dd84780",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2497.STEP",
+    "match": "Mounts · WCP-2497",
+    "kind": "Cut stock",
+    "config": "Sharp corner polyethylene foam trimmed to 26.95 or 34.70 inches. Fabric cover and backing are separate.",
+    "stepSHA256": {
+      "WCP-2497.step": "69290ac82aeb6e2677c902129ed7f48093bddf9cd1a45dee24bd70ad6063175b"
+    }
+  },
+  "mounts1313": {
+    "name": "WCP-1313 · 1/16\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/44a016ac53493d414daaba07",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1313.step",
+    "match": "Mounts · WCP-1313",
+    "kind": "Machined stock",
+    "config": "Cut and slot 1/16 in 6061-T6 for the mid and tip stages and trim the moving upright.",
+    "stepSHA256": {
+      "WCP-1313.step": "1042cf789c850b46aa0145cfaf0d912abdc9a236af54d3280524b98e5b8c56a8"
+    }
+  },
+  "mounts1314": {
+    "name": "WCP-1314 · 3/32\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/30b96dcea5c664f5bdfc65a0",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1314.step",
+    "match": "Mounts · WCP-1314",
+    "kind": "Cut stock",
+    "config": "Cut braces, stays and stationary supports from 3/32 in 6061-T6 sheet.",
+    "stepSHA256": {
+      "WCP-1314.step": "c82d9d26393632cd68a594556a4b42587f3859cb5b1c54915f27c912549fd8b1"
+    }
+  },
+  "mounts1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "match": "Mounts · WCP-1316",
+    "kind": "Machined stock",
+    "config": "Trim and face the lip blocks to .170 in.",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    }
+  }
+}

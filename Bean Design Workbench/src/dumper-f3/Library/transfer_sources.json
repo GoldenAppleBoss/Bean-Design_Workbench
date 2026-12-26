@@ -1,0 +1,189 @@
+{
+  "transfer1239": {
+    "name": "WCP-1239 · 1/2\" Hex ID x 7/8\" OD x 1/2\" WD Aluminum Roller Hub",
+    "url": "https://cad.onshape.com/documents/ae5175c3047917ecd97fe096/w/086a8897c54ef7f070a88028/e/13be884b71e2ac748c640f7c",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1239.step",
+    "match": "Transfer · WCP-1239",
+    "kind": "Supplier CAD",
+    "config": "Flanged 7/8 in hubs with 1/2 in hex bores inserted 3/8 in into the bank and feeder tubes.",
+    "stepSHA256": {
+      "WCP-1239.step": "8746c09d831570000c05e2aa3264c7aa15c7732b4996501c3098b2f880d9b682"
+    }
+  },
+  "transfer1238": {
+    "name": "WCP-1238 · 1/2\" Hex ID 1-1/8\" OD x 1/2\" WD Aluminum Roller Hub",
+    "url": "https://cad.onshape.com/documents/ae5175c3047917ecd97fe096/w/086a8897c54ef7f070a88028/e/dcd2d91173eb137d5709719a",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1238.step",
+    "match": "Transfer · WCP-1238",
+    "kind": "Supplier CAD",
+    "config": "Two 1-1/8 in roller hubs on the pickup, clocked to the 24T pulleys.",
+    "stepSHA256": {
+      "WCP-1238.step": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+    }
+  },
+  "transfer2057": {
+    "name": "WCP-2057 · 13.75mm (1/2\" Rounded Hex) ID x 0.875\" OD x 0.281\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/97bf0bc4516bc3c49123ad81",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2057.step",
+    "match": "Transfer · WCP-2057",
+    "kind": "Supplier CAD",
+    "config": "Seated against the outside of the conveyor and feed rails. Minor bore chord correction for display.",
+    "stepSHA256": {
+      "WCP-2057.step": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+    }
+  },
+  "transfer2058": {
+    "name": "WCP-2058 · 13.75mm (1/2\" Rounded Hex) ID x 1.000\" OD x 0.281\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/f67a3a22897ffaa6e67d5332",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-2058.step",
+    "match": "Transfer · WCP-2058",
+    "kind": "Supplier CAD",
+    "config": "Seated in the axial recess on the pickup cheeks. Minor bore chord correction for display.",
+    "stepSHA256": {
+      "WCP-2058.step": "bf8d7abdbb01df28c1b3f3dd38567c649959dea7be1642a1ac58c22e86361e09"
+    }
+  },
+  "transfer0783": {
+    "name": "WCP-0783 · 0.500\" Hex ID x 1.125\" OD x 0.313\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/16929312ff4a72805c6398f8",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0783.step",
+    "match": "Transfer · WCP-0783",
+    "kind": "Supplier CAD",
+    "config": "Primer shaft flanged bearing. The housing represents the complete bearing.",
+    "stepSHA256": {
+      "WCP-0783.step": "cf4820ba57cfc6d71088e2328e0bdddfda2e707a5f4e3460bd527eafcf725f3b"
+    }
+  },
+  "transfer0780": {
+    "name": "WCP-0780 · 0.375\" ID x 1.125\" OD x 0.313\" WD (Flanged Bearing)",
+    "url": "https://cad.onshape.com/documents/c1f95feab8b05f8a109a1d0d/w/26d8a345656ac5ccdc822964/e/4c76b4c3a0409ebc2aa46837",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0780.step",
+    "match": "Transfer · WCP-0780",
+    "kind": "Supplier CAD",
+    "config": "Hood trim flanged bearing. Minor bore chord correction for display.",
+    "stepSHA256": {
+      "WCP-0780.step": "233aaf9db234ea029b70cb3db35a7b83902f74e2d4463bf607694330581b7a0c"
+    }
+  },
+  "transfer0914": {
+    "name": "WCP-0914 · .500\" OD x .159\" ID Rounded Hex Stock (36\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/d442748547efca76e655c5b7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0914.step",
+    "match": "Transfer · WCP-0914",
+    "kind": "Cut stock",
+    "config": "Conveyor stubs 1.370 and 0.800 in. Bank drive shafts 1.15125 and 2.095 in. Pickup spindle 1.30125 in, extended at the root to 1.568 in with a turned 3/8 in journal. 0.230 in sleeve bored 0.379 in. Fold shaft 27.770 in. Tap the outboard pilots #10-32.",
+    "stepSHA256": {
+      "WCP-0914.step": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+    }
+  },
+  "transfer1269": {
+    "name": "WCP-1269 · 0.75\" OD x .625\" ID Aluminum Round Tube Stock (47\")",
+    "url": "https://cad.onshape.com/documents/ed0fa33550705f62b1efa1ba/w/6bb25386d4f1e4f604ea51c1/e/308ab606b3c47af2c625853c",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1269.step",
+    "match": "Transfer · WCP-1269",
+    "kind": "Cut stock",
+    "config": "Pivot tie tube cut to 17.76 in.",
+    "stepSHA256": {
+      "WCP-1269.step": "936797c6f08217112a420b6ca39806c5d1844c8950a1a44e439ee9812eb31990"
+    }
+  },
+  "transfer1420": {
+    "name": "WCP-1420 · 15t x 9mm Wide Aluminum Pulley (HTD 5mm, 1/2\" Hex Bore)",
+    "url": "https://cad.onshape.com/documents/98da840926f598cfe391305f/w/072c20126fc27627268af914/e/49b664cec42d41d9d6f54ea3",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1420.step",
+    "match": "Transfer · WCP-1420",
+    "kind": "Supplier CAD",
+    "config": "Complete 15-tooth 9 mm pulley. Each purchase contains both flanges and the hex pulley.",
+    "stepSHA256": {
+      "WCP-1420.step": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+    }
+  },
+  "transfer0034": {
+    "name": "WCP-0034 · #10-32 x .375\" L SHCS (Steel, Ultra Low Profile) (2-Pack)",
+    "url": "https://cad.onshape.com/documents/f201b5e7aeca4a11df20c629/w/30bbeb6b37b5d9910547796f/e/878ae93dc4a806711d680227",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0034.step",
+    "match": "Transfer · WCP-0034",
+    "kind": "Supplier CAD",
+    "config": "Retain the roller shafts. The display mesh simplifies thread detail.",
+    "stepSHA256": {
+      "WCP-0034.step": "11ee7c545fad53c1f25e34a90a8c8f0ecf284f820b4085a5bb019f3fea37f5c5"
+    }
+  },
+  "transfer0523": {
+    "name": "WCP-0523 · .031\" WD x #10 ID x 5/8\" OD Steel Washer (20-Pack)",
+    "url": "https://cad.onshape.com/documents/cdd3f00244dea622554f4199/w/56c65112b39eae249993a8d7/e/c20345c33c3e5d6d3d2b92c6",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0523.step",
+    "match": "Transfer · WCP-0523",
+    "kind": "Machined hardware",
+    "config": "End retention washer. Relieve center to 0.201 in for screw fillet. Thrust washers at the pickup pivot are bored to 0.379 in.",
+    "stepSHA256": {
+      "WCP-0523.step": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+    }
+  },
+  "transfer1263": {
+    "name": "WCP-1263 · 1.25\" OD x 1.125\" ID x 0.0625\" Silicone Round Tube Stock (47\" L, 45A)",
+    "url": "https://cad.onshape.com/documents/3b5401640ef22de2734a0291/w/8cd1d32d3c685d7f083a288b/e/ffa438b941b78de6425b5d5f",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1263.step",
+    "match": "Transfer · WCP-1263",
+    "kind": "Cut stock",
+    "config": "Cut stock to 3.86267 or 8.016 in treads. Slit another length and shorten its circumference to wrap underneath. Test sleeve retention before service.",
+    "stepSHA256": {
+      "WCP-1263.step": "dd20926292e9e782b2bf991d4e195d953670c511701beede9c5eefc732979549"
+    }
+  },
+  "transfer1264": {
+    "name": "WCP-1264 · 1.5\" OD x 1.375\" ID x 0.0625\" Silicone Round Tube Stock (47\" L, 45A)",
+    "url": "https://cad.onshape.com/documents/3b5401640ef22de2734a0291/w/8cd1d32d3c685d7f083a288b/e/390547759f85681f691cf921",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1264.step",
+    "match": "Transfer · WCP-1264",
+    "kind": "Cut stock",
+    "config": "Cut 3.1785 in tread sections. Slit stock to form the continuous inner layer. Test grip and retention.",
+    "stepSHA256": {
+      "WCP-1264.step": "270b650f53f6ec880b33dd1cd6c4087f65c00230c173eb9b1106f0583b834034"
+    }
+  },
+  "transfer1316": {
+    "name": "WCP-1316 · 3/16\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/2ef42959a90bfdfbd0c443e8",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1316.step",
+    "match": "Transfer · WCP-1316",
+    "kind": "Machined stock",
+    "config": "Profile and bore the conveyor rails and feed supports from 3/16 in 6061-T6. Clearance seats need retention.",
+    "stepSHA256": {
+      "WCP-1316.step": "c212fdc525427b23bd603bee19d8adb85474968b8beefe8da19ea3e7f8b84e63"
+    }
+  },
+  "transfer1317": {
+    "name": "WCP-1317 · 1/4\" 6061-T6 Aluminum Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/0cfbf1f4d8088f6169c0d81b/w/855ddf38baf0fa6a2f49e6f3/e/a87f765c891575cbc3f01ded",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-1317.step",
+    "match": "Transfer · WCP-1317",
+    "kind": "Machined stock",
+    "config": "Bore and counterbore the 1/4 in pickup cheeks. Face front towers to 0.240 in. Cut paired floor-drive support plates.",
+    "stepSHA256": {
+      "WCP-1317.step": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d"
+    }
+  },
+  "transfer0856": {
+    "name": "WCP-0856 · 1/16\" Gray Tinted Polycarbonate Sheet (36\" x 48\")",
+    "url": "https://cad.onshape.com/documents/04b88f4e5adabb0d040498ce/w/eba4335691221f2c4bf070a6/e/bf22f3b85418637750b63843",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0856.step",
+    "match": "Transfer · WCP-0856",
+    "kind": "Machined stock",
+    "config": "Cut and drill the pressure wall and the two gear shields from tinted 1/16 in polycarbonate.",
+    "stepSHA256": {
+      "WCP-0856.step": "c887d12b96d5d99fa82ceec70a1686ba69e130bb25348e994ae74e2c35425c25"
+    }
+  },
+  "transfer0294": {
+    "name": "WCP-0294 · 1/8\" Clear Polycarbonate Sheet (24\" x 48\")",
+    "url": "https://cad.onshape.com/documents/04b88f4e5adabb0d040498ce/w/eba4335691221f2c4bf070a6/e/9643bd64fe01d8eeacd4cfc7",
+    "stepUrl": "https://wcproducts.info/files/frc/cad/WCP-0294.step",
+    "match": "Transfer · WCP-0294",
+    "kind": "Cut stock",
+    "config": "Cut the 1/8 in bulkhead to 25.59 × 7.15 in.",
+    "stepSHA256": {
+      "WCP-0294.step": "48a07d1cc2cc9a6ebc2151a9a27164ed6deb9bf0834cd7e84ef4b676ee154ae5"
+    }
+  }
+}
