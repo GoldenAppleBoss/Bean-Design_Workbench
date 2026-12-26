@@ -2,13 +2,13 @@
 
 Select **Dumper F3** in Robots & Projects or the REBUILT garage. [Open the sourcing notes, CAD checks and rebuild instructions](src/dumper-f3/README.md) or download the [standalone CAD viewer](dist/play/Dumper-F3.html) to run locally. The viewer exports deployed and stowed STEP assemblies. The previous Dumper F is available in version history.
 
-## Onyx 26
+## Onyx 27
 
-Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v26 and **Solid STEP** for the 3,804-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
+Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v27 and **Solid STEP** for the 3,821-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
 
-With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-26.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
+With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-27.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
 
-[Engineering validation](src/onyx.md) · [CAD register](dist/step/Onyx-26.csv) · [Test summaries](onyx26-tests.json) · [Engineering checks](verification/onyx26/)
+[Engineering validation](src/onyx.md) · [CAD register](dist/step/Onyx-27.csv) · [Test summaries](onyx27-tests.json) · [Engineering checks](verification/onyx27/)
 
 # Team BEAN Design Workbench
 

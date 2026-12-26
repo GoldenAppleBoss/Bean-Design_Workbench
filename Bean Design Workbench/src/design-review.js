@@ -100,13 +100,13 @@ function flowPlan(m,q,recordFrames=true){
  const flight=(v,da=0,y=0,side=0)=>fuelFlight(x,z,angle+da,v,q.gap,y,mass,side);
  const d=.150114,width=Math.floor(by.drum.size[1]/150.114),N=m.payload.centres_mm.length;
  const rim=pi*.1016/60,per=rim*.875*q.coupling/100;
- let low=850,high=3804;
+ let low=850,high=3821;
  for(let j=0;j<18;j++){const mid=(low+high)/2,shot=flight(mid*per);if(shot.stop!=="Long"&&(shot.cross===null||shot.cross>0))low=mid;else high=mid}
  let ideal=Math.round(high);
  // If centering hits a lip, search the nearby window for a clean descending entry.
  if(q.auto&&!flight(ideal*per).hit){
   let best=Infinity;
-  for(let i=1050;i<=3804;i+=5){
+  for(let i=1050;i<=3821;i+=5){
    const test=flight(i*per);
    if(test.hit&&Math.abs(test.cross)<best){ideal=i;best=Math.abs(test.cross)}
   }
@@ -340,7 +340,7 @@ function flowDraw(canvas,f,t,mode){
 }
 function bindFlow(master,getHood,setHood,initial,save){
  const modal=$('#fuel-lab'),go=$('#fl-go'),seek=$('#fl-time');
- const fields=[['trip','Resistance threshold','%',40,95,1,60],['drop','Backoff angle','°',1,12,1,3],['lift','Lift limit','°',2,108,2,108],['slew','Lift speed','°/s',20,160,5,105],['sweep','Push strength','%',0,100,1,65],['liftA','Extra lift load','A',0,80,1,18],['nip','Ground pickup nip','in',0,125,1,73],['pickrpm','Intake roller','rpm',300,4000,25,2250],['coverage','Pickup occupancy','%',10,100,1,65],['traction','Pickup coupling','%',20,100,1,60],['drag','Packing drag','%',0,100,1,45],['seed','Load seed','',1,9999,1,1833],['gap','Bumper to HUB','in',30,114,1,72],['hood','Hood travel','°',0,10,1,0],['rpm','Drum','rpm',900,3804,1,1637],['floor','Front bank','rpm',400,2250,25,2050],['accel','Rear bank','rpm',400,2250,25,2250],['prime','Primer','rpm',300,1100,25,1100],['fill','Floor occupancy','%',20,85,1,51],['coupling','Speed coupling','%',65,100,1,90],['mass','Fuel mass','g',203,227,1,215],['wallSpeed','Hopper return','in/s',4,22,1,16],['other','Other load','A',35,190,5,100]];
+ const fields=[['trip','Resistance threshold','%',40,95,1,60],['drop','Backoff angle','°',1,12,1,3],['lift','Lift limit','°',2,108,2,108],['slew','Lift speed','°/s',20,160,5,105],['sweep','Push strength','%',0,100,1,65],['liftA','Extra lift load','A',0,80,1,18],['nip','Ground pickup nip','in',0,125,1,73],['pickrpm','Intake roller','rpm',300,4000,25,2250],['coverage','Pickup occupancy','%',10,100,1,65],['traction','Pickup coupling','%',20,100,1,60],['drag','Packing drag','%',0,100,1,45],['seed','Load seed','',1,9999,1,1833],['gap','Bumper to HUB','in',30,114,1,72],['hood','Hood travel','°',0,10,1,0],['rpm','Drum','rpm',900,3821,1,1637],['floor','Front bank','rpm',400,2250,25,2050],['accel','Rear bank','rpm',400,2250,25,2250],['prime','Primer','rpm',300,1100,25,1100],['fill','Floor occupancy','%',20,85,1,51],['coupling','Speed coupling','%',65,100,1,90],['mass','Fuel mass','g',203,227,1,215],['wallSpeed','Hopper return','in/s',4,22,1,16],['other','Other load','A',35,190,5,100]];
  $('#fl-knobs').innerHTML=fields.map(([k,n,u,min,max,step,value])=>'<label>'+n+'<output id="v-'+k+'"></output><input aria-label="'+n+'" type="range" id="kn-'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('');
  if(!document.body)return;
  for(const k of ['trip','drop','lift','slew','sweep','liftA','wallSpeed'])$('#crowd-settings').append($('#kn-'+k).parentElement);

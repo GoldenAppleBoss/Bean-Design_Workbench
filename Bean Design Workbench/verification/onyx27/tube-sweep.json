@@ -1,0 +1,158 @@
+{
+  "steps": 4097,
+  "stepBoundIn": 0.0008740971316327542,
+  "scope": "Paired intake tubes under nominal shoulder travel. Measurements in inches. H0802 and T0067 use full swept radial extents plus an additional 0.005 inch. Other margins use solid envelopes, excluding intended mating surfaces.",
+  "radii": {
+    "H0802": {
+      "meshMax": 0.4547988566388442,
+      "inflated": 0.46,
+      "center": [
+        -12.13427009,
+        7.6822214751884035
+      ]
+    },
+    "T0067": {
+      "meshMax": 0.289,
+      "inflated": 0.294,
+      "center": [
+        -11.35,
+        9.22
+      ]
+    },
+    "H0095": {
+      "meshMax": 0.2256014184352572,
+      "inflated": 0.231,
+      "center": [
+        -11.35,
+        9.22
+      ]
+    },
+    "H0105": {
+      "meshMax": 0.2256014184352572,
+      "inflated": 0.231,
+      "center": [
+        -11.35,
+        9.22
+      ]
+    }
+  },
+  "routed": [
+    {
+      "deploy": 0,
+      "angle": 0.40566171626811015,
+      "end": [
+        -11.303971861440038,
+        11.414674867930794
+      ],
+      "length": 4.804609962499653,
+      "stretch": 3.157392278845887,
+      "positiveMomentArmIn": 0.8237850874391632
+    },
+    {
+      "deploy": 0.25,
+      "angle": 0.23582247376259566,
+      "end": [
+        -12.1780323654194,
+        11.25299748334431
+      ],
+      "length": 4.374060520781953,
+      "stretch": 2.826200400601502,
+      "positiveMomentArmIn": 1.2801096758526453
+    },
+    {
+      "deploy": 0.5,
+      "angle": 0.07534437707702366,
+      "end": [
+        -12.916321017812624,
+        10.75797101228364
+      ],
+      "length": 3.7686628788071497,
+      "stretch": 2.3605099067747304,
+      "positiveMomentArmIn": 1.6776451583989758
+    },
+    {
+      "deploy": 0.75,
+      "angle": -0.06559709593008857,
+      "end": [
+        -13.397781176963328,
+        10.010764577318067
+      ],
+      "length": 3.0172538398342024,
+      "stretch": 1.782502953718617,
+      "positiveMomentArmIn": 1.9915423096212566
+    },
+    {
+      "deploy": 1,
+      "angle": -0.1595893810080259,
+      "end": [
+        -13.543468178383987,
+        9.133897062284902
+      ],
+      "length": 2.161362316223393,
+      "stretch": 1.1241248586333792,
+      "positiveMomentArmIn": 2.1792778035798266
+    }
+  ],
+  "clearances": {
+    "Tang to T0067": {
+      "inches": 2.22715053100762,
+      "deploy": 0
+    },
+    "Tang to H0802": {
+      "inches": 0.3555960044699403,
+      "deploy": 0
+    },
+    "Tube swivel envelope to T0067": {
+      "inches": 0.36478508743916355,
+      "deploy": 0
+    },
+    "Upper shoulder hardware to T0067": {
+      "inches": 1.7361574807895517,
+      "deploy": 0.00634765625
+    },
+    "Tube swivel envelope to H0802": {
+      "inches": 0.08501391634655348,
+      "deploy": 0
+    },
+    "Upper shoulder hardware to H0802": {
+      "inches": 1.39816614801579,
+      "deploy": 1
+    },
+    "Upper mounting hardware to tang": {
+      "inches": 1.7566846424527167,
+      "deploy": 1
+    },
+    "Upper hardware to shoulder mount": {
+      "inches": 1.2187081817794045,
+      "deploy": 0.35986328125
+    },
+    "Upper hardware to bumper": {
+      "inches": 2.3488970622849026,
+      "deploy": 1
+    },
+    "Lower swivel to bumper": {
+      "inches": 0.21499999999999986,
+      "deploy": 0
+    },
+    "Upper hardware to hanger": {
+      "inches": 0.8879718614400387,
+      "deploy": 0
+    },
+    "Tube to gripper-side hanger": {
+      "inches": 0.1880000000000006,
+      "deploy": 0
+    },
+    "Ferrule to relieved tang with full play": {
+      "inches": 0.020000000000000226,
+      "deploy": 0
+    },
+    "Tube to tang with full play": {
+      "inches": 0.012000000000000682,
+      "deploy": 0
+    },
+    "Tube to spar stock": {
+      "inches": 0.6310000000000002,
+      "deploy": 0
+    }
+  }
+}

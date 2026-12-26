@@ -7,7 +7,7 @@ export const otherProof={
  captain:[rules,'Commander concept. The magazine, lift and gripper follow the simulated panel sizes and district insertion poses.'],
  hybrid:[rules,'Gadgeteer concept. The panel stage shares its base with a twin-lane bubble conveyor. Packaging and timing are estimates.'],
  mystic:[rules,'Mystic concept. A dedicated twin-lane feed follows the simulated bubble travel and shot tangent.'],
- strata:['https://www.youtube.com/watch?v=yemH1sbKSQ4','BEAN Onyx v26 engineering preview. Transmission load ratings remain unverified. The linked reveal is a packaging reference only. The previous climb sequence is shown for review.'],
+ strata:['https://www.youtube.com/watch?v=yemH1sbKSQ4','BEAN Onyx v27 engineering preview. Transmission load ratings remain unverified. The linked reveal is a packaging reference only. Open Ring pickup to inspect tread flex and tube tension.'],
  sounder:['https://www.youtube.com/watch?v=yemH1sbKSQ4','BEAN Sounder uses its own sloped lift, shoulder and wrist model. The linked video shows a related lift layout, not this concept.'],
  biobean:['BioBean-v3.step.json','See the bill of materials for individual part references and estimated masses. Pickup and flywheel axes use the CAD centers. The witness marks show simulated shaft rotation.']
 }

@@ -1,0 +1,126 @@
+{
+  "runs": [
+    {
+      "id": "T0018",
+      "n": 16,
+      "links": 138,
+      "centerIn": 15.25,
+      "maxPitchErrorIn": 8.326672684688674e-16
+    },
+    {
+      "id": "T0023",
+      "n": 16,
+      "links": 138,
+      "centerIn": 15.25,
+      "maxPitchErrorIn": 8.326672684688674e-16
+    },
+    {
+      "id": "T0029",
+      "n": 16,
+      "links": 122,
+      "centerIn": 13.25,
+      "maxPitchErrorIn": 8.326672684688674e-16
+    },
+    {
+      "id": "T0035",
+      "n": 16,
+      "links": 122,
+      "centerIn": 13.25,
+      "maxPitchErrorIn": 8.326672684688674e-16
+    },
+    {
+      "id": "T0064",
+      "n": 22,
+      "links": 218,
+      "centerIn": 24.5,
+      "maxPitchErrorIn": 6.661338147750939e-16
+    },
+    {
+      "id": "T0075",
+      "n": 16,
+      "links": 178,
+      "centerIn": 20.25,
+      "maxPitchErrorIn": 2.1649348980190553e-15
+    },
+    {
+      "id": "T0085",
+      "n": 16,
+      "links": 40,
+      "centerIn": 3,
+      "maxPitchErrorIn": 1.1102230246251565e-16
+    },
+    {
+      "id": "R0020",
+      "n": 16,
+      "links": 36,
+      "centerIn": 2.5,
+      "maxPitchErrorIn": 1.1102230246251565e-16
+    }
+  ],
+  "crowns": {
+    "tooth-T0018": {
+      "phase": 0.153384355,
+      "n": 16,
+      "names": [
+        "T0019",
+        "T0020",
+        "T0024",
+        "T0025"
+      ],
+      "maxResidual": 1.4735226168668086e-9
+    },
+    "tooth-T0029": {
+      "phase": 0.074700199,
+      "n": 16,
+      "names": [
+        "T0030",
+        "T0031",
+        "T0036",
+        "T0037"
+      ],
+      "maxResidual": 6.8220189447667245e-9
+    },
+    "tooth-T0064": {
+      "phase": -0.052410132,
+      "n": 22,
+      "names": [
+        "T0065",
+        "T0066"
+      ],
+      "maxResidual": 9.008462440925421e-9
+    },
+    "tooth-T0075": {
+      "phase": 0.009986412,
+      "n": 16,
+      "names": [
+        "T0076",
+        "T0077"
+      ],
+      "maxResidual": 8.767666733790173e-9
+    },
+    "tooth-T0085": {
+      "phase": -0.1319134,
+      "n": 16,
+      "names": [
+        "T0087"
+      ],
+      "maxResidual": 3.5687825544755022e-9
+    },
+    "tooth-R0018": {
+      "phase": 0.136604497,
+      "n": 16,
+      "names": [
+        "R0018"
+      ],
+      "maxResidual": 1.7053803868949061e-10
+    },
+    "tooth-R0019": {
+      "phase": 0.136604497,
+      "n": 16,
+      "names": [
+        "R0019"
+      ],
+      "maxResidual": 1.7053728810422806e-10
+    }
+  }
+}

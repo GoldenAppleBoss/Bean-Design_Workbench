@@ -8,4 +8,4 @@ let bytes=0,refs=0
 console.log(await facets(d,b=>{bytes+=b.length;refs+=(Buffer.from(b).toString().match(/NEXT_ASSEMBLY_USAGE_OCCURRENCE/g)||[]).length}))
 console.log({bytes,refs})
 
-if(refs!==3804)throw Error('Component count')
+if(refs!==3821)throw Error('Component count')

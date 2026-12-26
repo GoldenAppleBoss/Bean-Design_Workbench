@@ -3,10 +3,10 @@ const systems=['','Chassis','Swerve','Electrical','Guards','Elevator','Arm','Gri
 const cache=new Map(),templates=new Map()
 async function load(url){
  if(!cache.has(url))cache.set(url,(async()=>{
-  const res=await fetch(url);if(!res.ok)throw Error('Onyx v26 asset '+res.status)
+  const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3804)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3821)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -56,7 +56,7 @@ function panelArt23(T,geo,side){
  mat.userData.shield23=true
  return mat
 }
-// Onyx 26. Tangential dynamics of the driver, two moving wraps and driven shaft.
+// Onyx 27. Tangential dynamics of the driver, two moving wraps and driven shaft.
 // SI. All pitch-line displacements have the sign of rotation about the CAD +Y axis.
 function BeanChains26(){
  const P=.00635,TAU=2*Math.PI
@@ -234,8 +234,8 @@ function angles(e,t){
     }
     E.CommonLift=(e.drop||0)/.405; E.LiftInput=-6*E.CommonLift; for(let i=0;i<4;i++){E["Wheel"+i]=e["wheel"+i]||0; E["Steer"+i]=e["steer"+i]||0} 
     {
-      function dogTravel24(angle){
-       const pitch=Math.PI/22,a=(angle%pitch+pitch)%pitch
+      function dogTravel24(angle,low){
+       const pitch=Math.PI/(low?28:22),a=(angle%pitch+pitch)%pitch
        let r=1.16
        for(let j=-2;j<=1;j++){
          const c=Math.cos(a+j*pitch),s=Math.sin(a+j*pitch)
@@ -259,11 +259,126 @@ function angles(e,t){
       }
       for(let [K,w,open,free] of [['Low',-1,e.lowRelease23,e.lowRim24],['High',1,e.highRelease23,e.highRim24]]){
         const theta=E[K+'Rim24']=free==null?(E[K+'Drum']||0):w*free/.569;
-        E[K+'Dog23']=Math.max(.088*Math.min(1,Math.max(0,open||0)),dogTravel24(theta*w));
+        if(K==='Low')E.LowCollar27=(E.LowDrum||0)+(e.lowSlip27||0); E[K+'Dog23']=Math.max(.088*Math.min(1,Math.max(0,open||0)),dogTravel24(theta*w,K==='Low'));
       }
     }
-E.chainState26=e.chain26;return E;
+
+    {
+      const k=(function elastic27(a){
+ const c=Math.cos(a),s=Math.sin(a)
+ const x=.711262286563838*c+2.076733571062576*s,z=2.076733571062576*c-.711262286563838*s
+ const dx=x+1.85,dz=z+2.22,L=Math.hypot(dx,dz)
+ // Subtract both rigid barb lengths. Uniaxial incompressible rubber.
+ // Nominal area in mm², assumed shear modulus in MPa. No compressive force.
+ const ratio=Math.max(1,(L-.70)/1.30),area=Math.PI*(6.35**2-3.175**2)/4
+ const N=area*.28*(ratio-1/(ratio*ratio)),arm=(z*dx-x*dz)/L
+ return {L,ratio,N,arm,torque:2*.0254*arm*N,theta:Math.atan2(dx,dz)-.40566171626811015}
+})(E.Shoulder)
+      E.Tube27Base=E.Tube27Hose=k.theta
+      E.Tube27End=k.theta-E.Shoulder-.309
+      E.span27=k.L
+    }
+    E.chainState26=e.chain26;return E;
 }
+function strain27(){
+ const t=.40566171626811015,c=Math.cos(t),s=Math.sin(t),L0=4.804609962497707
+ const table=new WeakMap()
+ return (attr,L)=>{
+   let data=table.get(attr)
+   if(!data)table.set(attr,data={rest:attr.array.slice()})
+   if(Math.abs(L-data.last)<1e-7)return
+   data.last=L
+   const v=attr.array,r=data.rest,ratio=Math.sqrt((L0-.7)/Math.max(1.3,L-.7))
+   for(let i=0;i<r.length;i+=3){
+     const x=r[i]+13.20,z=r[i+2]-7,y=r[i+1]>0?11.99:-11.99
+     const u=x*s+z*c,dist=Math.min(u,L0-u)
+     // Captured ends stay over their barbs. Taper stations follow their ends.
+     const w=dist<.415?1:ratio
+     const a=dist<.425?(u<L0/2?u:L-(L0-u)):.42+(u-.42)*(L-.84)/(L0-.84)
+     const b=w*(x*c-z*s)
+     v[i]=-13.20+a*s+b*c;v[i+1]=y+(r[i+1]-y)*w;v[i+2]=7+a*c-b*s
+   }
+   attr.needsUpdate=true
+ }
+}
+
+// Six-robot views sample a posed torus rather than running six inspector solvers.
+// Resolve local interference with each finite-width roller. Keep the hub rigid.
+// Instance-local position attributes avoid coupling two Onyx robots in a match.
+function matchTreads27(T,data,meshes,links,inspect){
+ const byId=new Map(data.items.map(r=>[r[0],r]))
+ const rows=[],temp=new T.Vector3(),q=new T.Matrix4(),inverse=new T.Matrix4()
+ for(const [o] of meshes){
+  const r=o.userData.records
+  if(!r?.length||!/^Roll[012]$/.test(o.parent.name))continue
+  const wheels=[]
+  for(let i=0;i<r.length;i++){
+   const row=byId.get(r[i].id)
+   if(!row||!(/Straight Flex/.test(row[1])||/^V19-Sleeve/.test(row[0])))continue
+   const first=inspect?r[i].start:3*r[i].base
+   wheels.push({first,end:inspect?(r[i+1]?.start??o.geometry.attributes.position.array.length):first+3*r[i].count,
+     center:row[5],r:row[2]==='Roll0'?1.50:Math.abs(Math.abs(row[5][1])-3.87)<.001?1.21875:1})
+  }
+  if(wheels.length)rows.push({o,wheels,rest:o.geometry.attributes.position})
+ }
+ const x=new Float32Array(96),y=new Float32Array(96),z=new Float32Array(96)
+ const arc=Array.from(x,(_,i)=>[4.5*Math.cos(i*Math.PI/48),4.5*Math.sin(i*Math.PI/48)])
+ return pose=>{
+  const ring=pose.ring,angle=pose.angle||0
+  for(const row of rows){
+   const {o,wheels,rest}=row
+   if(!ring&&!row.changed)continue
+   if(ring){
+    q.identity()
+    for(let g=o.parent;g&&g!==links.Frame;g=g.parent)q.premultiply(g.matrix)
+    inverse.copy(q).invert()
+    for(let i=0;i<arc.length;i++){
+     const [u,v]=arc[i]
+     temp.set(ring[0]+u*Math.cos(angle),ring[1]+v,ring[2]-u*Math.sin(angle)).applyMatrix4(inverse)
+     x[i]=temp.x;y[i]=temp.y;z[i]=temp.z
+    }
+   }
+   let touched=false
+   for(const w of wheels){
+    const [cx,cy,cz]=w.center
+    let radial=0,ux=0,uz=0,side=0
+    if(ring)for(let i=0;i<x.length;i++){
+     const dy=cy-y[i]
+     if(Math.abs(dy)>=1.5)continue
+     const dx=x[i]-cx,dz=z[i]-cz,r=Math.hypot(dx,dz),h=Math.max(0,Math.abs(dy)-.5)
+     const depth=Math.sqrt(1-h*h)+w.r-r
+     if(r>1e-6&&depth>radial){radial=depth;ux=dx/r;uz=dz/r;side=dy}
+    }
+    if(!radial&&!w.active)continue
+    if(!row.attr){
+      // Share the immutable index, color and normal buffers.
+      const geo=new T.BufferGeometry(),base=o.geometry
+      geo.setIndex(base.index)
+      for(const [k,a] of Object.entries(base.attributes))geo.setAttribute(k,k==='position'?a.clone():a)
+      row.attr=geo.attributes.position
+      o.geometry=geo;o.frustumCulled=false
+    }
+    const v=row.attr.array,a=rest.array
+    w.active=radial>0;touched=true
+    v.set(a.subarray(w.first,w.end),w.first)
+    if(!radial)continue
+    const crush=Math.min(.12,radial),bend=Math.min(.075,crush*.62)*Math.max(-1,Math.min(1,side*2))
+    for(let j=w.first;j<w.end;j+=3){
+     const dx=a[j]-cx,dz=a[j+2]-cz,r2=dx*dx+dz*dz
+     if(r2<.575*.575)continue
+     const r=Math.sqrt(r2),score=(dx*ux+dz*uz)/r
+     if(score<.40)continue
+     const g=Math.min(1,(r-.575)/(Math.min(w.r,1.50)-.575)),f=(score-.40)/.60
+     const weight=g*g*(3-2*g)*f*f*(3-2*f)
+     v[j]-=weight*crush*ux;v[j+1]+=weight*bend;v[j+2]-=weight*crush*uz
+    }
+   }
+   if(touched){row.attr.needsUpdate=true;o.geometry.boundingSphere=null}
+   row.changed=wheels.some(w=>w.active)
+  }
+ }
+}
+
 function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
  const root=new T.Group(),links={},meshes=[],mats={},chains=new Map()
  for(const [k,d] of Object.entries(data.links)){
@@ -274,7 +389,7 @@ function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
  for(const b of templates.get(data)){
   const key=b.side23?'panel'+b.side23:b.bumper?'b':b.glass?'g':'m'
   const mat=mats[key]??=b.side23?panelArt23(T,b.geometry,b.side23):new T.MeshStandardMaterial({vertexColors:true,color:b.bumper?color:0xffffff,roughness:.52,metalness:.23,flatShading:true,side:T.DoubleSide,transparent:b.glass,depthWrite:!b.glass,opacity:b.glass?.38:1})
-  const obj=new T.Mesh(inspect?b.geometry.toNonIndexed():b.strand?b.geometry.clone():b.geometry,mat);obj.name=b.sys+' '+b.k;obj.userData.records=b.records;links[b.k].add(obj);meshes.push([obj,b.sys])
+  const obj=new T.Mesh(inspect?b.geometry.toNonIndexed():(b.strand||b.k==='Tube27Hose')?b.geometry.clone():b.geometry,mat);obj.name=b.sys+' '+b.k;obj.userData.records=b.records;links[b.k].add(obj);meshes.push([obj,b.sys])
   if(b.strand){
     const attr=obj.geometry.attributes.position,rest=attr.array.slice()
     obj.frustumCulled=false
@@ -286,9 +401,14 @@ function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
   }
  }
  const axis=new T.Vector3(),center=new T.Vector3(),temp=new T.Vector3()
+ const stretch27=strain27(),tread27=matchTreads27(T,data,meshes,links,inspect)
  const walk26=BeanChains26().layout(T,data,chains),delta=new T.Matrix4()
  root.updatePose=(pose,filter='')=>{
   const q={...data.home,...pose},v=angles(q,data)
+  for(const m of links.Tube27Hose?.children||[]){
+   stretch27(m.geometry.attributes.position,v.span27)
+   m.frustumCulled=false;m.geometry.boundingSphere=null
+  }
   walk26(q,v,({part:{attr,rest,first,end,obj},inv},m)=>{
    const a=delta.multiplyMatrices(m,inv).elements,b=attr.array
    for(let i=first;i<end;i+=3){
@@ -307,6 +427,7 @@ function rig(T,data,{color=0x1052c3,lite=false,inspect=false}={}){
    if(d.type==='slide')g.matrix.makeTranslation(...axis.multiplyScalar(a).toArray())
    g.matrixWorldNeedsUpdate=true
   }
+  tread27(q)
   for(const [obj,sys] of meshes)obj.visible=!filter||sys===filter
  }
  root.updatePose(data.home);return root

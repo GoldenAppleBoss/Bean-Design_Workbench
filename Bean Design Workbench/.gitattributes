@@ -28,3 +28,8 @@ src/crystal/Onyx-25.html text eol=lf
 dist/step/Onyx-26.delta.bin binary
 dist/play/Onyx-26.html text eol=lf
 src/crystal/Onyx-26.html text eol=lf
+
+# Onyx 27
+dist/step/Onyx-27.delta.bin binary
+dist/play/Onyx-27.html text eol=lf
+src/crystal/Onyx-27.html text eol=lf

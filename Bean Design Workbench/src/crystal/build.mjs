@@ -58,7 +58,7 @@ export const record=guide.split(/^## /m).slice(1).map((section,i)=>{
 }).join('')
 
 // Current Onyx inspector is the exact self-contained standalone build.
-fs.copyFileSync('src/crystal/Onyx-26.html','dist/play/Onyx-26.html')
+fs.copyFileSync('src/crystal/Onyx-27.html','dist/play/Onyx-27.html')
 fs.copyFileSync('src/crystal/strata.jpg',out+'strata.jpg')
 
 fs.copyFileSync('src/crystal/onyx-stowed.json','dist/step/onyx-stowed.json')

@@ -13,7 +13,7 @@ assert.deepEqual(Array.from(hub.clips.filter(c=>c[4]==='biobean'),c=>c[0]),['bio
 assert.equal(hub.projects.length,11)
 for(const [route,name,game,descr,img] of hub.projects){
  hub.screens['cad-'+route]()
- const src=route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-26.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
+ const src=route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
  assert(main.innerHTML.includes(src))
  const data=fs.readFileSync('dist/'+src.split('?')[0],'utf8')
  if(route==='reference'){
@@ -22,8 +22,8 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert(!main.innerHTML.includes('cad-reference.html'))
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz'))).parts.length,hub.projects.find(p=>p[0]===route)[5])
  }else if(route==='strata'){
-  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3804)
-  assert.match(data,/<title>Onyx v26/)
+  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3821)
+  assert.match(data,/<title>Onyx v27/)
  }
  else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean3.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
  for(let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
