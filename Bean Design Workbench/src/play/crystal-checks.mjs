@@ -28,11 +28,24 @@ for(const [i,h] of [[646,29],[644,42],[1033,44.125]])assert(Math.abs(bounds(i,2)
 assert.equal(lineup('crystal').filter(s=>s.id==='strata').length,6)
 assert(unpack('../../dist/play/strata.bin').length>100000)
 const sprint=new Match('crystal',undefined,1833,[],0)
+// Check the actual Rapier contacts, not the displayed torus.
+{
+ const body=sprint.pieces[0].body,center=body.translation()
+ assert(Math.abs(body.mass()-3.851*.45359237)<1e-5)
+ for(const a of [0,Math.PI/20,Math.PI/2]){
+  for(const [radius,expected] of [[0,false],[.088,false],[.1143,true],[.141,false]]){
+   const test={x:center.x+radius*Math.cos(a),y:center.y+radius*Math.sin(a),z:center.z}
+   let hit=false
+   for(let i=0;i<body.numColliders();i++)hit||=body.collider(i).containsPoint(test)
+   assert.equal(hit,expected,'CRYSTAL bore or edge at radius '+radius)
+  }
+ }
+}
 for(let i=0;i<1080;i++)sprint.step()
 const driver=sprint.bots[1],startX=driver.x
 let frames=0
 while(startX-driver.x<6.4*.3048&&frames<120){sprint.step(1,{x:-1});frames++}
-assert.equal(driver.m.name,'BEAN Onyx V3')
+assert.equal(driver.m.name,'Onyx v24 · Preview')
 console.log('Sprint',frames);assert(frames>=32&&frames<=42)
 sprint.dispose()
 // Exercise the original no-scoring line explicitly.

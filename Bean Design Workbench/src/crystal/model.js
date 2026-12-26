@@ -1,12 +1,12 @@
-// BEAN Onyx V3 • Team 1833 • inches, X scoring direction, Z up
+// BEAN Onyx v24 • Team 1833 • inches, X scoring direction, Z up
 (function(root){
 const PI=Math.PI,half=PI/2,D=PI/180,gun='#21272d',rubber='#13171d',silver='#acbac2',ice='#ecf3f5',
  gold='#b99756',jade='#1988ed',dark='#174e96',ink='#101419',white='#cffff2'
 const rows=[[-24.7,3.37],[-18.8,8.6],[-11.35,13.74]]
 const pivot=[-11.35,9.22],alpha=Math.atan(.65),slope=1/.65,L=8.4,offset=6.65,drop=3.35
-const rail=h=>(h-18.4)*slope
+const rail=h=>(h-21.080082929262407)*slope
 // 21T fixed / 22T output assumption. One arm joint. No independent pitch command.
-const ref=9.17*D
+const ref=-0.16021326679624617
 function pose(h,a){
  const pitch=-(a-ref)/22
  const sx=rail(h),wx=sx+L*Math.cos(a),wz=h+L*Math.sin(a)
@@ -24,7 +24,7 @@ function solve(x,z){
 }
 const pivotZ=16.35
 const home=solve(6.65,11)
-const base=()=>({...home,gap:5.4,hook:40.35,lean:0,reach:33.05,tilt:0,lift:0,deploy:0,spin:0,dx:0,angle:home.pitch})
+const base=()=>({...home,gap:5.9,hook:40.35,lean:0,reach:33.05,tilt:0,lift:0,deploy:0,spin:0,dx:0,angle:home.pitch})
 function make(){
  const parts=[];let group='Chassis',joint='base';
  function box(label,x,y,z,l,w,h,color,angle=[0,0,0]){

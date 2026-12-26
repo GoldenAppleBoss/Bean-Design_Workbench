@@ -100,13 +100,13 @@ function flowPlan(m,q,recordFrames=true){
  const flight=(v,da=0,y=0,side=0)=>fuelFlight(x,z,angle+da,v,q.gap,y,mass,side);
  const d=.150114,width=Math.floor(by.drum.size[1]/150.114),N=m.payload.centres_mm.length;
  const rim=pi*.1016/60,per=rim*.875*q.coupling/100;
- let low=850,high=2750;
+ let low=850,high=2808;
  for(let j=0;j<18;j++){const mid=(low+high)/2,shot=flight(mid*per);if(shot.stop!=="Long"&&(shot.cross===null||shot.cross>0))low=mid;else high=mid}
  let ideal=Math.round(high);
  // If centering hits a lip, search the nearby window for a clean descending entry.
  if(q.auto&&!flight(ideal*per).hit){
   let best=Infinity;
-  for(let i=1050;i<=2750;i+=5){
+  for(let i=1050;i<=2808;i+=5){
    const test=flight(i*per);
    if(test.hit&&Math.abs(test.cross)<best){ideal=i;best=Math.abs(test.cross)}
   }
@@ -177,7 +177,7 @@ function flowPanel(){
  <div class="fl-stage"><canvas id="fl-model" aria-label="Live 3D fuel path. Drag to orbit, Shift-drag to pan, wheel to zoom, double-click to fit."></canvas><canvas hidden id="fl-field" aria-label="Animated side view of the dumper firing into the HUB"></canvas>
  <div class="fl-live"><b id="fl-clock"></b><span id="fl-count"></span></div></div>
  <div id="trace-wrap"><div><b>Exit BPS · 250 ms</b> <span id="lift-label">Lift</span><button type="button" id="jump-wall" title="Pause at the start of wall retraction">Net travel</button> <button type="button" id="jump-gap">Jump to bridge</button><button id="save-trace" type="button">Trace CSV ↓</button></div><canvas aria-label="Estimated exit BPS, arm angle and net travel" id="feed-trace"></canvas></div>
- <div class="fl-controls"><button id="fl-go">Play</button><button id="fl-reset">Restart</button><input id="fl-time" type="range" min="0" max="1000" value="0" aria-label="Scrub burst"><select aria-label="Playback speed" id="fl-scale"><option value="0.15">0.15×</option><option value=".35" selected>0.35×</option><option value="1">1×</option></select></div>
+ <div class="fl-controls"><button id="fl-go">Play</button><button id="fl-reset">Restart</button><input id="fl-time" type="range" min="0" max="1000" value="0" aria-label="Scrub burst"><select aria-label="Playback speed" id="fl-scale"><option value="0.15">0.15×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
  <div class="fl-cut"><div><b>Feeder section</b><small>One of four positions across the drum</small><canvas id="fl-feed" aria-label="Cross section showing floor, compliant primer and drum"></canvas></div><div><b>HUB opening</b><small>Top view · descending centers</small><canvas id="fl-top" aria-label="Hexagonal opening and impact points"></canvas></div></div>
  </div>
  <aside><div class="fl-row"><h3>Shot settings</h3><button id="fl-default">Reset</button></div>
@@ -340,7 +340,7 @@ function flowDraw(canvas,f,t,mode){
 }
 function bindFlow(master,getHood,setHood,initial,save){
  const modal=$('#fuel-lab'),go=$('#fl-go'),seek=$('#fl-time');
- const fields=[['trip','Resistance threshold','%',40,95,1,60],['drop','Backoff angle','°',1,12,1,3],['lift','Lift limit','°',2,108,2,108],['slew','Lift speed','°/s',20,160,5,105],['sweep','Push strength','%',0,100,1,65],['liftA','Extra lift load','A',0,80,1,18],['nip','Ground pickup nip','in',0,125,1,73],['pickrpm','Intake roller','rpm',300,4000,25,2250],['coverage','Pickup occupancy','%',10,100,1,65],['traction','Pickup coupling','%',20,100,1,60],['drag','Packing drag','%',0,100,1,45],['seed','Load seed','',1,9999,1,1833],['gap','Bumper to HUB','in',30,114,1,72],['hood','Hood travel','°',0,10,1,0],['rpm','Drum','rpm',900,2750,1,1637],['floor','Front bank','rpm',400,2250,25,2050],['accel','Rear bank','rpm',400,2250,25,2250],['prime','Primer','rpm',300,1100,25,1100],['fill','Floor occupancy','%',20,85,1,51],['coupling','Speed coupling','%',65,100,1,90],['mass','Fuel mass','g',203,227,1,215],['wallSpeed','Hopper return','in/s',4,22,1,16],['other','Other load','A',35,190,5,100]];
+ const fields=[['trip','Resistance threshold','%',40,95,1,60],['drop','Backoff angle','°',1,12,1,3],['lift','Lift limit','°',2,108,2,108],['slew','Lift speed','°/s',20,160,5,105],['sweep','Push strength','%',0,100,1,65],['liftA','Extra lift load','A',0,80,1,18],['nip','Ground pickup nip','in',0,125,1,73],['pickrpm','Intake roller','rpm',300,4000,25,2250],['coverage','Pickup occupancy','%',10,100,1,65],['traction','Pickup coupling','%',20,100,1,60],['drag','Packing drag','%',0,100,1,45],['seed','Load seed','',1,9999,1,1833],['gap','Bumper to HUB','in',30,114,1,72],['hood','Hood travel','°',0,10,1,0],['rpm','Drum','rpm',900,2808,1,1637],['floor','Front bank','rpm',400,2250,25,2050],['accel','Rear bank','rpm',400,2250,25,2250],['prime','Primer','rpm',300,1100,25,1100],['fill','Floor occupancy','%',20,85,1,51],['coupling','Speed coupling','%',65,100,1,90],['mass','Fuel mass','g',203,227,1,215],['wallSpeed','Hopper return','in/s',4,22,1,16],['other','Other load','A',35,190,5,100]];
  $('#fl-knobs').innerHTML=fields.map(([k,n,u,min,max,step,value])=>'<label>'+n+'<output id="v-'+k+'"></output><input aria-label="'+n+'" type="range" id="kn-'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('');
  if(!document.body)return;
  for(const k of ['trip','drop','lift','slew','sweep','liftA','wallSpeed'])$('#crowd-settings').append($('#kn-'+k).parentElement);
@@ -594,7 +594,7 @@ function mountCAD(master,studio=null){
    ({yaw,pitch,panX,panY,hood,stroke,deployed}=studio.view());
    pick=null;
   }
-  const w=canvas.clientWidth||800,h=canvas.clientHeight||450,fast=studio?.lowDetail?.()===true,dpr=fast ? .85 : Math.min(studio?1.4:2,window.devicePixelRatio||1);
+  const w=canvas.clientWidth||800,h=canvas.clientHeight||450,dpr=Math.min(2,window.devicePixelRatio||1);
   canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
   const polys=[],xx=[],yy=[],cords=[],balls=[];
   if(master.hood_sweep){$('#hood-d').value=hood;$('#hood-read').textContent=hood+'° · '+(60-hood)+'° exit'}
@@ -617,7 +617,7 @@ function mountCAD(master,studio=null){
     if(!$('#show-net').checked&&!fuel)continue;
     cords.push(pos);
    }
-   const axis={post:2,roller:1,wheel:0}[b.shape]??2,n=b.shape==='box'?4:fast?12:32,rings=[];
+   const axis={post:2,roller:1,wheel:0}[b.shape]??2,n=b.shape==='box'?4:32,rings=[];
    const layer=$('#cad-layer').value;
    const feeder=/^(primer|flex_|floor_|[rl]_(primer|feed_|backer_|bank_|floor_|drive_[0-7]|rail|pull|return)|riser|throat|feed_|Tower_0)/.test(b.id);
    if((fuel&&Math.abs(pos[1])>b.size[1]/2)||(layer==='primer-only'?!feeder:layer&&b.role!==layer&&!(layer==='score'&&/motor_plate|upright/.test(b.id)))||($('#cut-view').checked&&pos[1]<0))continue;
@@ -792,12 +792,12 @@ function mountCAD(master,studio=null){
  canvas.onwheel=e=>{
   e.preventDefault();const r=canvas.getBoundingClientRect();
   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
-  zoomAt(zoom.value*Math.exp(-Math.max(-350,Math.min(350,delta))*.0016),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+  zoomAt(zoom.value*Math.exp(-Math.max(-350,Math.min(350,delta))*(e.ctrlKey?.007:.00155)),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
  };
  canvas.onauxclick=canvas.oncontextmenu=e=>e.preventDefault();
  canvas.onpointerdown=e=>{
   if(e.button>2)return;e.preventDefault();canvas.focus({preventScroll:true});
-  drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2,id:e.pointerId,button:e.button,moved:false};
+  drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.ctrlKey||e.button!==0,id:e.pointerId,button:e.button,moved:false};
   canvas.setPointerCapture(e.pointerId);
  };
  canvas.onpointermove=e=>{
@@ -806,7 +806,7 @@ function mountCAD(master,studio=null){
   if(!drag.moved&&Math.hypot(dx,dy)<3)return;
   drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;
   if(drag.pan){panX+=dx;panY+=dy;}
-  else{if(fuel)resetStudy();yaw+=dx/135;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy/135));}
+  else{if(fuel)resetStudy();yaw+=dx/180;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy/180));}
   paint();
  };
  canvas.onpointerup=e=>{

@@ -3,7 +3,7 @@ const Hub=(()=>{
  const art=id=>'assets/robots/'+id+(id.startsWith('strata')?'.jpg':'.png')
  const icon=k=>Workbench.glyph(k)
  const projects=[
-  ['strata','BEAN Onyx R14','Crystal Caverns','Engineering preview with 20 Krakens and six servos. WCP Flex intake and a duplex deployment chain.','strata',2402],
+  ['strata','BEAN Onyx v24','Crystal Caverns','Explore the revised wrist and cushioned climbing locks. Replay the transfer and download the full solid assembly.','strata',2808],
   ['biobean','BioBean v1','beforeCore','A single drive pulls the Seed over the bumper. Angled rubber ribs turn the nose toward the side guides.','biobean',1183],
   ['summit','Lowline Summit','Hero Heist','Fold-flat climber, six-ball hopper and two hang heights.','summit',716],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
@@ -16,18 +16,13 @@ const Hub=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
-  ['strata-intake','BEAN Onyx R14','Rear slapdown','strata-intake','strata',{url:'assets/robots/cad-strata.html#intake'},'10.40 s','Watch two grippy shafts lift the disc into the fixed receiver.'],
-  ['strata-handoff','BEAN Onyx R14','Off-center capture','strata-handoff','strata',{url:'assets/robots/cad-strata.html#handoff'},'12.80 s','Follow a six-inch offset through the centering guides. Interrupt the receiver to test the hold.'],
-  ['strata-low','BEAN Onyx R14','Cave L1','strata-low','strata',{url:'assets/robots/cad-strata.html#low'},'6.80 s','Raise in the near lane and reach above the lower tip before threading.'],
-  ['strata-high','BEAN Onyx R14','Cave L2','strata-high','strata',{url:'assets/robots/cad-strata.html#high'},'13.20 s','Lift above both levels before crossing the lower poles. Try all four stack heights.'],
-  ['strata-slot','BEAN Onyx R14','Classifier','strata-slot','strata',{url:'assets/robots/cad-strata.html#slot'},'14.40 s','Feed through the lower opening with the side rollers.'],
-  ['strata-linkage','BEAN Onyx R14','Arm linkage','strata-linkage','strata',{url:'assets/robots/cad-strata.html#linkage'},'16.80 s','Compare arm angle and hand pitch throughout an L2 placement.'],
-  ['strata-grip','BEAN Onyx R14','Disc release','strata-grip','strata',{url:'assets/robots/cad-strata.html#grip'},'18.00 s','See the rollers open around the outside rim once the pole enters the disc.'],
-  ['strata-gem','BEAN Onyx R14','Top cone','strata-gem','strata',{url:'assets/robots/cad-strata.html#gem'},'21.60 s','Extend the spindles onto the taper, then lift through the clear space between posts.'],
-  ['strata-jewel','BEAN Onyx R14','Center placement','strata-jewel','strata',{url:'assets/robots/cad-strata.html#jewel'},'13.60 s','Set the cone on the center base before opening the hand.'],
-  ['strata-summit','BEAN Onyx R14','Cave Exit · Full traversal','strata-summit','strata',{url:'assets/robots/cad-strata.html#summit'},'11.68 s','Inspect the blue and green releases at quarter speed. Miss the top bar to hold High.'],
-  ['strata-traverse','BEAN Onyx R14','Cave Exit · Low to High','strata-traverse','strata',{url:'assets/robots/cad-strata.html#traverse'},'6.04 s','Watch green take the load, then follow blue as it lifts, pivots off Low and retracts.'],
-  ['strata-climb','BEAN Onyx R14','Cave Exit · Low','strata-climb','strata',{url:'assets/robots/cad-strata.html#climb'},'1.95 s','Swing the rigid blue hooks over Low, verify both seats and pull four inches.'],
+  ['strata-intake','BEAN Onyx v24','Ring pickup','strata','strata',{url:'play/Onyx-24.html?run=intake&field=1'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
+  ['strata-low','BEAN Onyx v24','Cave L1','strata','strata',{url:'play/Onyx-24.html?run=low&field=1'},'Live',"Inspect the lift, pitch and release at the lower level."],
+  ['strata-high','BEAN Onyx v24','Cave L2','strata','strata',{url:'play/Onyx-24.html?run=high&field=1'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
+  ['strata-slot','BEAN Onyx v24','Classifier','strata','strata',{url:'play/Onyx-24.html?run=slot&field=1'},'Live',"Check the transfer into the Classifier."],
+  ['strata-gem','BEAN Onyx v24','Gemstone','strata','strata',{url:'play/Onyx-24.html?run=gem&field=1'},'Live',"Follow the gripper at the top of the Cave."],
+  ['strata-climb','BEAN Onyx v24','Low climb','strata','strata',{url:'play/Onyx-24.html?run=climb&field=1'},'Live',"Inspect the hooks and lift at the low bar."],
+  ['strata-summit','BEAN Onyx v24','Traversal','strata','strata',{url:'play/Onyx-24.html?run=summit&field=1'},'Live',"Follow the climb between bars."],
   ['bio-intake','BioBean v1','Ground intake','biobean','biobean',{url:'assets/robots/cad-biobean.html#intake'},'3.40 s','Follow an end-on Seed and a diagonal Seed through the passive guides and into two separate seats.'],
   ['bio-score','BioBean v1','Silo scoring','biobean-launch','biobean',{url:'assets/robots/cad-biobean.html#score'},'2.45 s','Watch the rear stage pitch to 37°, return to 4° to take the second Seed, then fire again.'],
   ['bio-door','BioBean v1','Barn Door scoring','biobean-stowed','biobean',{url:'assets/robots/cad-biobean.html#door'},'1.72 s','Reverse the magazine and shared nose over the bumper. The front Seed leaves first.'],
@@ -51,7 +46,7 @@ const Hub=(()=>{
  const pic=(id,cls='')=>`<img class="${cls}" src="${art(id)}" alt="" draggable="false">`
  const jump=(dest,label,k='',extra='')=>`<button class="hub-action ${extra}" onclick="tab('${dest}')">${k?icon(k):''}${label}</button>`
  const head=(title,actions='')=>`<div class="hub-head"><h1>${title}</h1><div>${actions}</div></div>`
- const cover=(id,name)=>'<img src="assets/robots/covers/'+id+'.png" alt="'+name+' CAD" draggable="false">'
+ const cover=(id,name)=>'<img src="assets/robots/covers/'+id+'.png'+(id==='strata'?'?v=24':'')+'" alt="'+name+' CAD" draggable="false">'
  const hero=([id,name,game,desc,preview,count])=>`<section class="hub-feature">
  <div class="hf-caption"><div class="hf-meta">${game} <span></span> ${['biobean','strata'].includes(id)?'BEAN 1833':'Mystic'}</div><h2>${name}</h2><p>${desc}</p>
  <div class="hf-actions">${jump(id,'Open project','','primary')}<span class="model-tools">${cadLink(id,name)}${exportLink(id,name)}</span></div></div>
@@ -115,7 +110,7 @@ const Hub=(()=>{
  }
  const cadFiles={biobean:{url:'play/BioBean-v1.step'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
-  if(id==='strata')return '<button class="hub-action step-direct" title="Original R14 assembly · 660 MB" onclick="BeanStep.full(this)">Full STEP ↓</button><button class="hub-action step-direct" title="Generate a STEP from the displayed mesh" onclick="BeanStep.facet(this)">Faceted STEP</button>'
+  if(id==='strata')return '<a class="hub-action" href="play/Onyx-24.html" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 2,808 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
  async function exportStep(button,id){
@@ -125,7 +120,7 @@ const Hub=(()=>{
   try{
    const project=projects.find(p=>p[0]===id)
    if(!project)throw Error('Unknown CAD model')
-   if(id==='strata')return await BeanStep.full(button)
+   if(id==='strata')return await BeanStep.solid(button)
    const raw=id==='reference'?await Plan.sample(true):await hostRead(cadFiles[id]?.url||('assets/robots/'+id+'-Stowed.step.gz'))
    const bytes=raw[0]===31?fflate.gunzipSync(raw):raw,decode=b=>new TextDecoder().decode(b)
    if(!decode(bytes.subarray(0,64)).includes('ISO-10303-21;')||!decode(bytes.subarray(-128)).includes('END-ISO-10303-21;'))throw Error('Incomplete STEP export. Retry the download.')
@@ -136,7 +131,7 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src='assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='strata'?'play/Onyx-24.html':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const get=exportLink(id,name)
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
@@ -253,17 +248,17 @@ const Hub=(()=>{
   update()
  }
  function strata(){
-  const cards=clips.filter(c=>c[4]==='strata').map(([k,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${k}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx R14</small><b>${title}</b></span></button>`).join('')
+  const cards=clips.filter(c=>c[4]==='strata').map(([k,,title,img,,,time])=>`<button class="hub-reel" onclick="tab('${k}')"><span class="hub-scene">${pic(img)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx v24</small><b>${title}</b></span></button>`).join('')
   $('#view').innerHTML=`<div class="hub bio-project">
-   ${head('BEAN Onyx R14',jump('cad-strata','View CAD')+exportLink('strata','BEAN Onyx R14')+'<a class="hub-action primary" href="#playground/crystal/strata">Playground</a>')}
-   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Crystal Caverns <span></span> Team 1833 · Onyx R14</div>
-    <h2>Engineering preview</h2><p>R14 uses 20 Krakens and six servos on two hubs. Three rollers carry 21 WCP Flex wheels. Inboard guards cover the chain drives. The viewer follows commanded motion. Bench validation and supplier belt ratings remain open. Do not fabricate from this preview.</p><p>Each rigid hook lifts off the bar, pivots clear and reels in. Blue takes Low, green takes High, then blue reaches Traversal. Two partners can finish on the opposite High and a central Low. Try Three Onyx in Playground’s Mechanism view.</p>
-    <div class="hf-actions">${jump('strata-summit','Full traversal','play','primary')+jump('strata-traverse','High','play')+jump('strata-climb','Low','play')}<a class="hub-action" href="assets/robots/strata-design.md" download>Design record</a></div></div>
-    <button class="hf-stage" aria-label="Inspect BEAN Onyx R14" onclick="tab('cad-strata')">${cover('strata','Onyx R14')}</button></section>
-    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>Est. dry mass</dt><dd>Unverified</dd></div><div><dt>CAD assembly</dt><dd>2,402 placements</dd></div></dl>
+   ${head('BEAN Onyx v24',jump('cad-strata','View CAD')+exportLink('strata','BEAN Onyx v24')+'<a class="hub-action primary" href="#playground/crystal/strata">Playground</a>')}
+   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Crystal Caverns <span></span> Team 1833 · Onyx v24</div>
+    <h2>Engineering preview</h2><p>Test the slapdown, transfer and handoff with a 3.851 lb crystal. Drag to reposition the crystal. Enable field elements to run the Mine, scoring fixtures or climb rungs. Clear it for an open-floor test.</p><p>Match play shares the CAD model and joint geometry. Use the physics inspector for contact tests. Cycle time, structural strength and drive loads need physical validation.</p>
+    <div class="hf-actions">${jump('strata-intake','Test intake','play','primary')+jump('strata-summit','Traversal','play')}<a class="hub-action" href="assets/robots/strata-design.md" download>Design record</a><a class="hub-action" href="assets/robots/r9-parts.csv" download="1833-26o-0000-Onyx-v24.csv">Parts CSV</a><button class="hub-action" onclick="BeanStep.full(this)">Archive · R14 STEP</button></div></div>
+    <button class="hf-stage" aria-label="Inspect BEAN Onyx v24" onclick="tab('cad-strata')">${cover('strata','Onyx v24')}</button></section>
+    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>Est. dry mass</dt><dd>Unverified</dd></div><div><dt>CAD assembly</dt><dd>2,808 placements</dd></div></dl>
     <div class="hub-reels">${cards}</div>
     <section class="bio-notes"><div><h2>Independent ranking points</h2><p>Two rings through the opposing Classifier earn Coopertition. Four matching stacks earn Color-Sort. Allow 24 seconds for the trip and one matched preload, and the 15 remaining placements must average 6.4 seconds each.</p></div><div><h2>Cave Exit</h2><p>A leave and climb yield 22 movement points. Two partner leaves reach 26. Keep the exit lane clear and reserve the final 15 seconds for the hooks. Use the top cone and center placement controls when pursuing the Gemstone instead.</p></div></section>
-    <p class="bio-caveat">Experimental · Traversal adds 11.07 in relative to the chassis and peaks at 75.55 in above the carpet. Confirm how the 54 in cap applies. The prior estimate exceeded 115 lb by 5.2 lb. Weigh V3 with its new winches. The eight drive motors also exceed the game limit.</p>
+    <p class="bio-caveat">These strategy estimates predate the current revision. Validate the reach envelope and assembled weight separately.</p>
     <section class="strata-plan" id="exit-decision">
     <h2>Climb or keep cycling?</h2>
     <p>Each robot earns 20 simulated points, equal to five matching L2 rings. Low takes 1.95 seconds, High 6.04 and Traversal 11.68 after alignment. Eight staged runs with three Onyx robots scored 60 in 14.23–14.25 seconds. A late approach can cost the last climb. Three auto leaves plus one climb reach the 26 points needed for Movement.</p>

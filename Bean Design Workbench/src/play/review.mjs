@@ -137,7 +137,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const id=b.m.id,reef=b.m.game==='reef',rebuilt=b.m.game==='rebuilt',ref=interviews[id]
  const drawPieces=playerPieces(scene),traces=stageParts(parts)
  const options={level:4,entry:.7,count:id==='note'?1:3}
- let active=null,time=0,playing=false,speed=.25,raf=0,last=null,index=-1,limit=0,loops=false,ghost=false,trace=true,manualHeld=null,shot=null
+ let active=null,time=0,playing=false,speed=1,raf=0,last=null,index=-1,limit=0,loops=false,ghost=false,trace=true,manualHeld=null,shot=null
  const spin={},motor={},before={}
  for(const key of ['gates','inletGate','job','exitPose','traverse','sequence','roll','rollerDown','flyAngle','leg','mouth','type','mode','set','load','hang','deploy','rpm','goal','pickup','placing','lift','bargeLift','feeding','roller','belt','rotor','intaking','acquire','wristAngle','hoodAngle','turretYaw','elevator','engaged','cargo','manualHeight','reefPickup','skid','charging','fold','goalRpm','panelRoll','panelExtension','returning'])before[key]=b[key]
  const homeMA=b.ma?{...b.ma}:null,homeHopper=b.hopper?{...b.hopper}:null
@@ -158,7 +158,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  <div class="rv-note"></div>
  <div class="rv-actions"><button data-act="feed">Feed to hold</button><button data-act="hold">Hold</button><button data-act="out">Release</button><button data-act="take">Take control</button><button data-act="fit">Fit motion</button><button data-act="ghost" aria-pressed="false">Ghost rest</button></div>
  <details class="rv-steps"><summary>Sequence</summary><div></div></details>
- <button class="rv-close" data-act="reset">End review</button></div>
+ <button class="rv-close" data-act="reset">Stop and inspect</button></div>
  <p class="rv-prompt">Estimated timing and contact. Choose a sequence to inspect each step.</p>
  <details class="rv-manual"><summary>Manual drives</summary>
  <p>Each drive runs independently. Manual motion ends the sequence.</p>
@@ -173,7 +173,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  dock.id='reviewDock';dock.hidden=true;stage.append(dock)
  dock.innerHTML=`<div class="rv-row"><strong></strong><output></output></div>
  <input type="range" aria-label="Sequence time" min="0" step=".001" value="0">
- <div class="rv-row"><button data-act="prev" title="Previous step" aria-label="Previous step">|‹</button><button data-act="back" aria-label="Back 50 milliseconds">−50 ms</button><button data-act="play">Play</button><button data-act="nextFrame" aria-label="Forward 50 milliseconds">+50 ms</button><button data-act="next" aria-label="Next step" title="Next step">›|</button><select aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select><button data-act="loop" aria-pressed="false">Loop</button></div>`
+ <div class="rv-row"><button data-act="prev" title="Previous step" aria-label="Previous step">|‹</button><button data-act="back" aria-label="Back 50 milliseconds">−50 ms</button><button data-act="play">Play</button><button data-act="nextFrame" aria-label="Forward 50 milliseconds">+50 ms</button><button data-act="next" aria-label="Next step" title="Next step">›|</button><select aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button data-act="loop" aria-pressed="false">Loop</button></div>`
  const bar=dock.querySelector('input'),play=dock.querySelector('[data-act="play"]')
  const meta=query('.rv-meta'),message=query('.rv-note'),steps=query('.rv-steps div'),fields=query('.rv-options')
  const grip=query('.rv-grip')
@@ -207,7 +207,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const mobile=document.querySelector('#mobileReview')
  mobile.hidden=false
  mobile.onclick=()=>{document.querySelector('#tree').classList.remove('open');panel.classList.toggle('open');panel.scrollTop=0}
- function setPlay(on){playing=on;play.textContent=on?'Pause':'Play';last=null;if(on)wake()}
+ function setPlay(on){playing=on;play.textContent=on?'Pause':active&&time>=active.length-.001?'Replay':time>0?'Resume':'Play';last=null;if(on)wake()}
  function tint(){
   paint()
   if(!ghost||!active)return
@@ -362,6 +362,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   }finally{frame(time)}
  }
  function select(run){
+  setView23(true)
   clearPiece();end();brake(true)
   panel.scrollTop=0
   dock.hidden=query('.rv-active').hidden=false
@@ -397,7 +398,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
    if(manualHeld&&d.motor===(b.chop?'wrist':'rotor')&&+d.dir===-1){eject();return}
    end();motor[d.motor]=+d.dir;buttons();updateManual();draw();last=null;wake();return}
   if(d.act==='brake'){brake();return}
-  if(d.act==='joints'){end();manual();document.querySelector('#jointsTitle').scrollIntoView({block:'start'});return}
+  if(d.act==='joints'){setView23(false);document.querySelector('#jointsTitle').scrollIntoView({block:'start'});return}
   if(!active)return
   const a=active
   switch(d.act){
@@ -413,7 +414,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
    case 'hold':pauseAt(a.capture);fit(null,null,true);break
    case 'out':frame(a.capture);fit(a.run,data);limit=Math.min(a.length,a.release+.85);setPlay(true);break
    case 'fit':fit(a.run,data);break
-   case 'reset':end();manual();fit();{const u=new URL(location.href);u.searchParams.delete('run');history.replaceState(null,'',u)}break
+   case 'reset':setView23(false);{const u=new URL(location.href);u.searchParams.delete('run');history.replaceState(null,'',u)}break
   }
  }
  host.addEventListener('click',action);dock.addEventListener('click',action)
@@ -421,6 +422,31 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  dock.querySelector('select').onchange=e=>speed=+e.target.value
  document.addEventListener('visibilitychange',()=>{if(document.hidden){setPlay(false);brake()}})
  const start=data.runs.find(r=>r.id===params.get('run'))
+ 
+ const viewerTabs23=document.createElement('div'), inspector23=document.createElement('div')
+ viewerTabs23.style.cssText='display:flex;gap:5px;position:sticky;top:0;background:white;padding:0 0 10px;z-index:2'
+ viewerTabs23.innerHTML='<button id="tabRun" style="flex:1">Simulation</button><button id="tabInspect" style="flex:1">Inspect</button>'
+ panel.prepend(viewerTabs23)
+ inspector23.innerHTML='<p>Drag to orbit · Right or middle drag to pan<br>Scroll to zoom · Double-click to center · F to fit</p><label>Mouse speed <select id="sensitivity23"><option value=".55">Precise</option><option selected value="1">Standard</option><option value="1.65">Fast</option></select></label>'
+ while(host.nextElementSibling)inspector23.append(host.nextElementSibling)
+ panel.append(inspector23)
+ inspector23.querySelector('select').onchange=e=>stage.querySelector('canvas')?.onviewerchange23?.(+e.target.value)
+ const [runTab23,cadTab23]=viewerTabs23.children
+ function setView23(run){
+   if(!run&&(active||motors()||shot||manualHeld)){brake(true);clearPiece();end();manual();fit()}
+   host.hidden=!run;inspector23.hidden=run;panel.scrollTop=0
+   runTab23.setAttribute('aria-pressed',run);cadTab23.setAttribute('aria-pressed',!run)
+   runTab23.style.background=run?'#deedff':'';cadTab23.style.background=run?'':'#deedff'
+ }
+ runTab23.onclick=()=>setView23(true);cadTab23.onclick=()=>setView23(false)
+ function toggle23(run){
+   const close=panel.classList.contains('open')&&host.hidden!==run
+   document.querySelector('#tree').classList.remove('open')
+   panel.classList.toggle('open',!close);setView23(run)
+ }
+ mobile.textContent='Simulation';mobile.onclick=()=>toggle23(true)
+ document.querySelector('#right').onclick=()=>toggle23(false)
+ setView23(!!start)
  if(start)select(start)
- return {get active(){return active},select,end,updateManual,refresh(){if(active)frame(time);else updateManual()},stop(){brake(true);clearPiece();end()}}
+ return {get active(){return active},inspect(){setView23(false)},select,end,updateManual,refresh(){if(active)frame(time);else updateManual()},stop(){brake(true);clearPiece();end()}}
 }

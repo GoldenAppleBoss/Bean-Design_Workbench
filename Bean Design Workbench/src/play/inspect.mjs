@@ -27,6 +27,20 @@ function family(year,code){
 }
 export async function inspect(){
  const params=new URLSearchParams(location.search),id=params.get('inspect')||'op25'
+
+
+
+
+
+
+
+
+
+
+
+
+
+ if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');location.replace('Onyx-24.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
@@ -57,10 +71,10 @@ export async function inspect(){
  if(id==='biobean')$('#sources').innerHTML+=link('BioBean-v1.step','Original STEP')
  if(dumper)$('#sources').innerHTML+=link('../assets/dumper-f-f629f1df82ef.zip','Dumper F assembly')
  if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
- const projectKey=({dumper:'reference',biobean:'biobean',low:'lowline',secure:'capture',hang:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
- if(id==='strata')button('#sources','Full STEP',e=>BeanStep.full(e.currentTarget))
- if(projectKey)button('#sources','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
- const exportMesh=button('#sources','Faceted STEP',e=>{
+ const projectKey=({dumper:'reference',biobean:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
+
+ if(projectKey)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
+ const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:m.name.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
   root.updateWorldMatrix(true,true)
   const p=new V(),mat=new T.Matrix4()
@@ -174,7 +188,7 @@ export async function inspect(){
  if(program&&b.chop)Object.assign(defaults,{extension:33.3,climb:0,elevator:27.5,arm:65,intake:100,hood:58})
  if(program&&b.m.game==='rebuilt'&&!b.turret&&(b.teamFuel||b.remy||b.darwin))defaults.hood=b.remy?74:80
  defaults.explode=0
- let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:true,ortho:dumper,grab:true,measure:false}
+ let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:true,ortho:dumper,grab:false,measure:false}
  let sel=[],focus=null,point=null,first=null,second=null,cam,orbit,bounds,queued=false
  const undo=[],redo=[],keys={},inputs={},buttons=[],rays=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane()
  const visible=()=>parts.filter(p=>p.body.visible)
@@ -226,7 +240,12 @@ export async function inspect(){
   cam=state.ortho?new T.OrthographicCamera(-1,1,1,-1,.001,250):new T.PerspectiveCamera(2*halfView/D,1,.001,250)
   cam.up.set(0,0,1);cam.position.copy(dir.sub(target).normalize().multiplyScalar(scale/Math.tan(halfView)).add(target))
   if(state.ortho)cam.zoom=1/scale
-  orbit=new OrbitControls(cam,canvas);orbit.target.copy(target);orbit.zoomToCursor=true;orbit.addEventListener('change',draw);orbit.update();resize()
+  orbit=new OrbitControls(cam,canvas);orbit.target.copy(target);
+   orbit.zoomToCursor=true;orbit.mouseButtons.MIDDLE=2
+   const viewerSensitivity23=scale=>Object.assign(orbit,{rotateSpeed:.68*scale,zoomSpeed:1.65*scale,panSpeed:.97*scale,minDistance:.044,maxDistance:35,minZoom:.05,maxZoom:100})
+   viewerSensitivity23(+(document.querySelector('#sensitivity23')?.value||1))
+   canvas.onviewerchange23=viewerSensitivity23;
+   orbit.addEventListener('change',draw);orbit.update();resize()
  }
  function fit(dir=null,set=visible(),envelope=null){
   const box=envelope||extent(set),center=box.getCenter(new V()),s=box.getSize(new V())
@@ -429,6 +448,7 @@ export async function inspect(){
   $('#face').innerHTML='<h2>Clicked face</h2><p>'+esc(point||'Select a hole, round feature or flat face. Dimensions refer to the displayed mesh.')+'</p>'
  }
  function select(p,add=false,info=null){
+  if(p)review?.inspect?.()
   focus=null;point=info
   sel=p?(add?sel.includes(p.i)?sel.filter(k=>k!==p.i):[...sel,p.i]:[p.i]):[]
   detail();paint();list();if(p&&program)$('#selected').scrollIntoView({block:'nearest'})
@@ -500,7 +520,7 @@ export async function inspect(){
  canvas.addEventListener('pointerdown',e=>{
   if(!e.isPrimary){drag=null;orbit.enabled=true;return}
   if(e.button!==0)return
-  const h=hitTest(e),p=h&&parts[h.object.userData.partIndex],k=p&&state.grab&&!state.measure&&joint(p)
+  const h=state.grab&&!review?.active&&!e.ctrlKey&&!e.shiftKey?hitTest(e):null,p=h&&parts[h.object.userData.partIndex],k=p&&state.grab&&!state.measure&&joint(p)
   drag={x:e.clientX,y:e.clientY,p,h,k:inputs[k]?k:null,old:snapshot(),v:state.pose[k],moved:false}
   if(drag.k){orbit.enabled=false;canvas.setPointerCapture(e.pointerId)}
  },true)
@@ -518,14 +538,15 @@ export async function inspect(){
   orbit.enabled=true
   const active=drag;drag=null
   if(!active)return
-  const {moved,k,old,p,h}=active
+  let {moved,k,old,p,h}=active
   if(moved){if(k&&snapshot()!==old){save(old);toolbar()}return}
+  if(!h){h=hitTest(e);p=h&&parts[h.object.userData.partIndex]}
   if(state.measure&&h)measure(h.point)
   else select(p,e.shiftKey,p?feature(p,h):null)
  }
  canvas.addEventListener('pointerup',release,true)
  canvas.addEventListener('pointercancel',()=>{drag=null;orbit.enabled=true},true)
- canvas.ondblclick=e=>{const hit=hitTest(e);if(hit){orbit.target.copy(hit.point);orbit.update();draw()}}
+ canvas.ondblclick=e=>{const hit=hitTest(e);if(hit){cam.position.add(hit.point).sub(orbit.target);orbit.target.copy(hit.point);orbit.update();draw()}}
  window.addEventListener('keydown',e=>{
   const key=e.key.toLowerCase()
   if(e.target.matches('input[type=search],select'))return

@@ -89,19 +89,19 @@ const previews=new Set();
 function preview(canvas,opts={}){
  const c=opts.concept||cur(),m=source(c),model={...m,poses:[],hood_sweep:null,payload:null},controls=Object.create(null);
  const view={yaw:opts.yaw??-.65,pitch:opts.pitch??.36,zoom:opts.zoom??100,panX:0,panY:0,hood:0,stroke:null,deployed:true};
- let pct=opts.pose??100,frame=0,closed=false,resize,orbiting=false;
+ let pct=opts.pose??100,frame=0,closed=false,resize;
  const control=k=>controls[k]??={value:'',checked:false};
  control('#show-net').checked=opts.net??true;
  const viewer=mountCAD(model,{find:k=>k==='#cad-view'?canvas:control(k),view:()=>view,visible:()=>true,highlight:()=>false,extent:()=>{},path:()=>opts.path?c.path.map(mm):[]});
  function draw(){
   frame=0;if(closed)return;
-  model.parts=interactiveParts(placed(c,m,pct/100),orbiting);
+  model.parts=placed(c,m,pct/100);
   control('#cad-zoom').value=view.zoom;
   viewer.paint()
  }
  function refresh(){if(!closed&&!frame)frame=requestAnimationFrame(draw)}
  function fit(){Object.assign(view,{panX:0,panY:0,zoom:opts.zoom??100,yaw:opts.yaw??-.65,pitch:opts.pitch??.36});refresh()}
- const unbind=orbit(canvas,view,refresh,fit,flag=>orbiting=flag);
+ const unbind=orbit(canvas,view,refresh,fit);
  if(typeof ResizeObserver!=='undefined'){resize=new ResizeObserver(refresh);resize.observe(canvas)}
  function release(){
   closed=true;resize?.disconnect();unbind();previews.delete(release);
@@ -116,7 +116,7 @@ function interactiveParts(bodies,moving){
 }
 // Drag thresholds, zoom-at-pointer, pan and keyboard bindings are shared
 // between the linked editor cameras and the independent overview.
-function orbit(canvas,cam,invalidate,fit,quality,tap){
+function orbit(canvas,cam,invalidate,fit,tap){
  let drag;
  const bind=(type,handler)=>canvas.addEventListener(type,handler,{passive:false});
  function zoom(factor,x=0,y=0){
@@ -128,26 +128,26 @@ function orbit(canvas,cam,invalidate,fit,quality,tap){
  }
  function release(){
   if(!drag)return;
-  drag=null;quality(false);invalidate()
+  drag=null;invalidate()
  }
  const handlers={
   wheel:e=>{
    e.preventDefault();const r=canvas.getBoundingClientRect();
    const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
-   zoom(Math.exp(-Math.sign(d)*Math.min(.38,Math.abs(d)*.00165)),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+   zoom(Math.exp(-Math.sign(d)*Math.min(.28,Math.abs(d)*(e.ctrlKey?.007:.00155))),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
   },
   contextmenu:e=>e.preventDefault(),auxclick:e=>e.preventDefault(),
   pointerdown:e=>{
    if(drag)return;
    e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
-   drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button!==0,button:e.button}
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.shiftKey||e.ctrlKey||e.button!==0,button:e.button}
   },
   pointermove:e=>{
    if(!drag||drag.id!==e.pointerId)return;
    const x=e.clientX-drag.x,y=e.clientY-drag.y;
    if(!drag.moved&&Math.hypot(x,y)<3)return;
-   drag.moved=true;quality(true);drag.x=e.clientX;drag.y=e.clientY;
-   if(drag.pan){cam.panX+=x;cam.panY+=y}else rotate(x/145,y/145);
+   drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;
+   if(drag.pan){cam.panX+=x;cam.panY+=y}else rotate(x/180,y/180);
    invalidate()
   },
   pointerup:e=>{
@@ -174,7 +174,7 @@ function orbit(canvas,cam,invalidate,fit,quality,tap){
 }
 let board=blank(),back=[],forward=[],storage=true,mode='design',selected='',focus='',cut=false,net=true,traces=false,units='in',pose=100,load=false,activeTab='edit',camera={yaw:-.65,pitch:.36,panX:0,panY:0,zoom:100},views=[],observer,frameId=0,clock=0,playing=false,last,scanned=[],pick2=null;
 const cur=()=>board.list[board.i],peer=()=>board.list[board.j],isRef=c=>c.detail&&c.revision!=="E"&&!c.parts.length&&!c.omit.length&&!Object.keys(c.delta).length;
-const bounds={control:[0,2],trip:[40,95],drop:[1,12],compression:[0,4],returnHome:[0,1],wallSpeed:[4,22],drag:[0,100],seed:[1,9999],clear:[0,1],accel:[400,2250],lift:[0,108],slew:[20,160],sweep:[0,100],liftA:[0,80],assist:[0,1],nip:[0,125],pickrpm:[300,4000],coverage:[10,100],traction:[20,100],burst:[0,1],hood:[0,10],gap:[30,114],mass:[203,227],coupling:[65,100],fill:[20,85],floor:[400,2250],prime:[300,1100],other:[35,190],rpm:[900,2750]};
+const bounds={control:[0,2],trip:[40,95],drop:[1,12],compression:[0,4],returnHome:[0,1],wallSpeed:[4,22],drag:[0,100],seed:[1,9999],clear:[0,1],accel:[400,2250],lift:[0,108],slew:[20,160],sweep:[0,100],liftA:[0,80],assist:[0,1],nip:[0,125],pickrpm:[300,4000],coverage:[10,100],traction:[20,100],burst:[0,1],hood:[0,10],gap:[30,114],mass:[203,227],coupling:[65,100],fill:[20,85],floor:[400,2250],prime:[300,1100],other:[35,190],rpm:[900,2808]};
 function validate(c){
  if(!c||typeof c.name!=='string'||!c.name.trim()||c.name.length>400||!Array.isArray(c.parts)||c.parts.length>100||!Array.isArray(c.path)||c.path.length>24||![c.dof,c.motors].every(x=>Number.isInteger(x)&&x>=0&&x<=60))throw Error('Invalid concept');
  const vec=(x,min=-200,max=200)=>Array.isArray(x)&&x.length===3&&x.every(v=>Number.isFinite(v)&&v>=min&&v<=max);
@@ -587,11 +587,11 @@ function mount(c,index){
   },
   path:()=>traces?c.path.map(mm):[]
  });
- let approx=false;
+ 
  function render(){
   const full=load&&isRef(c)&&!c.q.hood&&!focus;
   const bodies=placed(c,m,pose/100,full);
-  stub.parts=interactiveParts(bodies,playing||approx);
+  stub.parts=interactiveParts(bodies,playing);
   stub.payload=full?ref.payload:null;zoom.value=camera.zoom;
   get('#cad-state').value=full?'5':'';get('#cut-view').checked=cut;get('#show-net').checked=net;get('#cad-layer').value='';
   mapping=null;viewer.paint();
@@ -605,7 +605,7 @@ function mount(c,index){
    }
   }
  }
- const unbind=orbit(canvas,camera,queue,()=>cameraAt('fit'),flag=>approx=flag,e=>{
+ const unbind=orbit(canvas,camera,queue,()=>cameraAt('fit'),e=>{
   if(index)return;
   const r=canvas.getBoundingClientRect(),id=viewer.pick(e.clientX-r.left,e.clientY-r.top);
   const selectable=id&&m.parts.some(x=>x.id===id);

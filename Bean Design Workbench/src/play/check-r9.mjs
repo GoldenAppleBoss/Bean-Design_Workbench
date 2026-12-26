@@ -1,3 +1,4 @@
+import {gunzipSync} from 'node:zlib'
 import * as T from 'three'
 import './cavern-view.mjs'
 import {onyxPreview} from './cavern-view.mjs'
@@ -9,8 +10,9 @@ for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
  let count=0;root.traverse(o=>{if(o.isMesh){count+=o.userData.records.length;assert(o.geometry.attributes.position.count>0);if(inspect)assert(o.userData.records.at(-1).start<o.geometry.attributes.position.array.length)}})
- assert.equal(count,2402)
+ assert.equal(count,2808)
  const rig=root.children[0],arm=rig.getObjectByName('Arm')
+ checkAssembly21(rig,root,b)
  let changed=false
  for(const key of ['intake','gem','climb','summit','high','handoff','low'])for(let i=0;i<=20;i++){
   rig.updatePose(motion.sample(key,motion.length[key]*i/20))
@@ -20,4 +22,26 @@ for(const inspect of [false,true]){
  }
  assert(changed)
  console.log(inspect,count, new T.Box3().setFromObject(root).getSize(new T.Vector3()))
+}
+
+function checkAssembly21(rig,root,b){
+ const data=JSON.parse(gunzipSync(readFileSync('dist/assets/robots/onyx-r9.bin'))),placements=JSON.parse(readFileSync('dist/step/onyx-stowed.json'));
+ rig.updatePose(data.home);
+ root.updateMatrixWorld(true);
+ const inv=new T.Matrix4().copy(rig.matrixWorld).invert();
+ const changed=new Map(placements.map(([idx,p,a])=>[idx,[p,a]]));
+ let worst=0;
+ for(const [i,[id,,link,,,p,a]] of data.items.entries()){
+   const frame=new T.Matrix4().multiplyMatrices(inv,rig.getObjectByName(link).matrixWorld);
+   const compose=(p,a)=>new T.Matrix4().makeRotationFromEuler(new T.Euler(...a,'ZYX')).setPosition(...p);
+   const actual=frame.multiply(compose(p,a)),step=compose(...(changed.get(i)||[p,a]));
+   const delta=Math.max(...actual.elements.map((v,j)=>Math.abs(v-step.elements[j])));
+   assert(delta<1e-6,'Stowed STEP mismatch '+id+' '+delta);worst=Math.max(delta,worst);
+ }
+ const wheel=rig.getObjectByName('Wheel0'),steer=rig.getObjectByName('Steer0');
+ root.tick({...b,x:0,y:0,a:0});root.tick({...b,x:.0508,y:0,a:0});
+ assert(Math.abs(wheel.matrix.elements[0]-Math.cos(1))<1e-6,'One radian of forward travel');
+ root.tick({...b,x:.0508,y:.05,a:0});
+ assert(Math.abs(steer.matrix.elements[0])<1e-6,'Swerve lateral direction');
+ console.log('Checked stowed CAD and STEP transforms, swerve travel and steering',{worst});
 }

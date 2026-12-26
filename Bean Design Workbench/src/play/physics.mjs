@@ -20,7 +20,7 @@ const vec=(x,y,z=0)=>({x,y,z}),yaw=a=>({x:0,y:0,z:sin(a/2),w:cos(a/2)})
 const botGroup=0x00010007,solidGroup=0x00020005,ballGroup=0x0004000f,ballOnly=0x00080004
 const {RigidBodyDesc:Body,ColliderDesc:C, RigidBodyType:Kind}=R
 const materials={
- crystal:[.1397,1.747,.24,.56,.65],
+ crystal:[.1397,pieceKg.crystal,.24,.56,.65],
  seed:[.07366,pieceKg.seed,.33,.64,.52],
  // radius, mass, rebound, sliding friction, flight drag
  fuel:[.075,pieceKg.fuel,.54,.44,.092],bubble:[.0889,pieceKg.bubble,.64,.54,.138],algae:[ballR,pieceKg.algae,.735,.64,.13],
@@ -243,7 +243,15 @@ export class Physics{
    if(p.type==='crystal'){
     body.setEnabledRotations(false,false,true,true)
     body.enableCcd(true)
-    this.world.createCollider(C.cylinder(.0254,r).setRotation({x:Math.SQRT1_2,y:0,z:0,w:Math.SQRT1_2}).setMass(mass).setFriction(mu).setRestitution(e).setCollisionGroups(ballGroup),body)
+    // Open CRYSTAL bore. Adjacent capsule centerlines meet at their endpoints.
+    // Balance the radial error between the middle and the ends of every chord.
+    // A 20-sided approximation bounds this error to 0.71 mm on both surfaces.
+    const count=20,halfAngle=PI/count,d=.1143*2*cos(halfAngle)/(1+cos(halfAngle)),halfChord=d*Math.tan(halfAngle)
+    for(let i=0;i<count;i++){
+     const angle=2*PI*i/count
+     this.world.createCollider(C.capsule(halfChord,.0254).setTranslation(d*cos(angle),d*sin(angle),0)
+      .setRotation(yaw(angle)).setMass(mass/count).setFriction(mu).setRestitution(e).setCollisionGroups(ballGroup),body)
+    }
     this.ballBodies.set(body.handle,p)
     if(!p.vx&&!p.vy&&p.z<.027)body.sleep()
     return p

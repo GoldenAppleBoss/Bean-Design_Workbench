@@ -1,27 +1,26 @@
-Bus,Provisional port,Device,Duty,Part,Modeled supply,Stator cap A
-PDH,0,S0613,Hoist,WCP-0940-1.47075,Battery,36
-PDH,1,S1080,Arm,WCP-0940-1.3,Battery,70
-PDH,2,S1294,Low winch,WCP-0940-0.87,Battery,70
-PDH,3,S1403,High winch,WCP-0940-0.87,Battery,70
-PDH,4,S1905,Intake,WCP-0941-1.03,Battery,18
-PDH,5,R0015,Indexer,WCP-0941-1.26075,Battery,30
-PDH,6,H0688,Wheel0,WCP-0940-1.47075,Battery,70
-PDH,7,H0692,Steer0,WCP-0941-1.47075,Battery,50
-PDH,8,H0696,Wheel1,WCP-0940-1.47075,Battery,70
-PDH,9,H0700,Steer1,WCP-0941-1.47075,Battery,50
-PDH,10,H0704,Wheel2,WCP-0940-1.47075,Battery,70
-PDH,11,H0708,Steer2,WCP-0941-1.47075,Battery,50
-PDH,12,H0712,Wheel3,WCP-0940-1.47075,Battery,70
-PDH,13,H0716,Steer3,WCP-0941-1.47075,Battery,50
-PDH,14,H0720,Low pivot,WCP-0941-1.09,Battery,13
-PDH,15,H0727,High pivot,WCP-0941-1.09,Battery,13
-Hub A,0,H0758,Gripper rollers,REV-41-3336,6V,2.9
-Hub A,1,H0764,Right aperture,REV-41-3334-B,6V,2.1
-Hub B,0,H0773,Gripper rollers,REV-41-3336-B,6V,2.9
-Hub B,1,H0779,Left aperture,REV-41-3334-B,6V,2.1
-PDH,16,H0788,Deploy,WCP-0940-1.27,Battery,23
-PDH,17,H0796,Tray,WCP-0941-1.27,Battery,15
-PDH,18,H0804,Elbow,WCP-0941-1.27,Battery,16
-PDH,19,H0830,Wrist feed,WCP-0941-1.23,Battery,50
-Hub A,2,H0839,Right lift,REV-41-3336,6V,2.9
-Hub B,2,H0851,Left lift,REV-41-3336-B,6V,2.9
+"Device ID","Assembly","Description","Location","Port allocation","Current limit"
+"S0613","A05","Kraken X60 hoist motor","Frame","Unassigned","Unverified"
+"S1080","A05","Kraken X60 arm motor","Carriage","Unassigned","Unverified"
+"S1294","A08","Kraken X60 winch motor","Frame","Unassigned","Unverified"
+"S1403","A08","Kraken X60 winch motor","Frame","Unassigned","Unverified"
+"S1905","A09","Kraken X44 roller motor","Frame","Unassigned","Unverified"
+"R0015","A10","Kraken X44 transfer drive","Frame","Unassigned","Unverified"
+"H0688","A02","Kraken X60 Wheel0","Frame","Unassigned","Unverified"
+"H0692","A02","Kraken X44 Steer0","Frame","Unassigned","Unverified"
+"H0696","A02","Kraken X60 Wheel1","Frame","Unassigned","Unverified"
+"H0700","A02","Kraken X44 Steer1","Frame","Unassigned","Unverified"
+"H0704","A02","Kraken X60 Wheel2","Frame","Unassigned","Unverified"
+"H0708","A02","Kraken X44 Steer2","Frame","Unassigned","Unverified"
+"H0712","A02","Kraken X60 Wheel3","Frame","Unassigned","Unverified"
+"H0716","A02","Kraken X44 Steer3","Frame","Unassigned","Unverified"
+"H0720","A08","Kraken X44 Low pivot","Frame","Unassigned","Unverified"
+"H0727","A08","Kraken X44 High pivot","Frame","Unassigned","Unverified"
+"H0758","A07","REV SRS V2 Right roller continuous","Wrist","Unassigned","Unverified"
+"H0764","A07","REV SRS V2 Right jaw position","Wrist","Unassigned","Unverified"
+"H0773","A07","REV SRS V2 Left roller continuous","Wrist","Unassigned","Unverified"
+"H0779","A07","REV SRS V2 Left jaw position","Wrist","Unassigned","Unverified"
+"H0788","A09","Kraken X60 Deploy","Frame","Unassigned","Unverified"
+"H0796","A09","Kraken X44 Tray","Frame","Unassigned","Unverified"
+"H0830","A07","Kraken X44 Wrist feed","Wrist","Unassigned","Unverified"
+"H0839","A07","Kraken X44 shared wrist lift","Wrist","Unassigned","Unverified"
+"N0001","A03","REV Servo Hub, 6 V bus","Frame","Unassigned","Unverified"

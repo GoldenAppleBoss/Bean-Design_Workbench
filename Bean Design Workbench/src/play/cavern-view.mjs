@@ -1,16 +1,42 @@
 import * as T from 'three'
 import '../crystal/r9.js'
+function onyxDrive(data){
+ const modules=Array.from({length:4},(_,i)=>{
+  const [x,y,z]=data.links['Wheel'+i].center;
+  return {x:(x-2.55)*.0254,y:y*.0254,r:z*.0254,angle:0,roll:0}
+ });
+ let last;
+ return bot=>{
+  const {x,y,a}=bot,out={};
+  if(![x,y,a].every(Number.isFinite))return out;
+  const dx=last?x-last.x:0,dy=last?y-last.y:0,da=last?Math.atan2(Math.sin(a-last.a),Math.cos(a-last.a)):0;
+  const c=Math.cos(a-da/2),s=Math.sin(a-da/2);
+  last={x,y,a};
+  for(const [i,m] of modules.entries()){
+   const u=dx*c+dy*s-da*m.y,v=dy*c-dx*s+da*m.x;
+   const travel=Math.hypot(u,v);
+   if(!bot.hanging&&travel>1e-6&&travel<.8){
+    const delta=Math.atan2(v,u)-m.angle;
+    m.angle+=Math.atan2(Math.sin(delta*2),Math.cos(delta*2))/2;
+    m.roll+=(u*Math.cos(m.angle)+v*Math.sin(m.angle))/m.r;
+   }
+   out['steer'+i]=m.angle;out['wheel'+i]=m.roll;
+  }
+  return out;
+ }
+}
 export async function onyxPreview(b,colors,inspect){
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=14')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=24')
  const root=new T.Group(),rig=globalThis.BeanR9.rig(T,data,{color:colors[b.team],inspect,lite:!inspect})
  rig.scale.setScalar(inch);root.add(rig)
  if(typeof document!=='undefined'){
-  const trim=new T.Group();trim.scale.setScalar(inch);onyxModel.decorate(T,trim);root.add(trim)
+  const trim=new T.Group();trim.scale.setScalar(inch);root.add(trim)
  }
+ const wheels21=onyxDrive(data)
  root.tick=bot=>{
   const run=inspect&&(bot.traverse>0?'summit':bot.sequence>0?'high':null)
   const q=root.pose=run?onyxMotion.sample(run,onyxMotion.length[run]*(bot.traverse||bot.sequence)/100):pose(bot)
-  root.position.z=(q.lift||0)*inch;rig.updatePose(q)
+  root.position.z=(q.lift||0)*inch;rig.updatePose({...data.home,...q,...wheels21(bot)})
  }
  root.tick(b);return root
 }
@@ -185,8 +211,6 @@ export function caveItems(view,m){
  })
 }
 export function crystalShape(){
- const shape=new T.Shape(),hole=new T.Path()
- shape.absarc(0,0,.1367,0,2*Math.PI,false);hole.absarc(0,0,.0919,0,2*Math.PI,true)
- shape.holes.push(hole)
- return new T.ExtrudeGeometry(shape,{depth:.0448,curveSegments:22,bevelThickness:.003,bevelSize:.003,bevelSegments:2}).translate(0,0,-.0224)
+ // The supplied field CAD uses a 4.5 inch pitch radius and 1 inch tube section.
+ return new T.TorusGeometry(.1143,.0254,12,48)
 }

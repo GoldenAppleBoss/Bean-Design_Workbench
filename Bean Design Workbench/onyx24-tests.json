@@ -1,0 +1,3381 @@
+{
+  "step": {
+    "version": 24,
+    "bytes": 714529009,
+    "defs": 10069965,
+    "refs": 11357060,
+    "bodies": 1450,
+    "products": 909,
+    "mounts": 2818,
+    "cylinders": 23704,
+    "occurrences": 2808,
+    "subsystems": 10,
+    "stepHash": "0fb4acddf4877214acd81888ce76e5a3dfa533ea6bf4c61ab62a5aafa224d6e3"
+  },
+  "climb": [
+    {
+      "v": "low",
+      "done": true,
+      "t": 3.26667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Low rung · supported",
+      "latch": 1,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 45,
+        "pivot": 57.20512,
+        "speed": 1.11208,
+        "flex": 0,
+        "winchSpeed": 0.72892,
+        "tension": 808.97166
+      },
+      "clipped": 0,
+      "minClear": -0.00417,
+      "end": 3.26667,
+      "margin": 11.73333,
+      "drop": null,
+      "lift": 3.99322,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Lift",
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "v": "summit",
+      "done": true,
+      "t": 14.01667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "end": 14.01667,
+      "margin": 0.98333,
+      "drop": null,
+      "lift": 22.60001,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.767,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.067,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.467,
+          "Stow",
+          3,
+          22.6
+        ]
+      ]
+    },
+    {
+      "v": "heavy",
+      "done": true,
+      "t": 14.03333,
+      "field": true,
+      "mass": 79.35,
+      "volts": 12,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 902.15562
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "end": 14.03333,
+      "margin": 0.96667,
+      "drop": null,
+      "lift": 22.60001,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.783,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.567,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.6,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.767,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.083,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.183,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.1,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.417,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.967,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.417,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.583,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.917,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11.017,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.783,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.083,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.483,
+          "Stow",
+          3,
+          22.6
+        ]
+      ]
+    },
+    {
+      "v": "sag",
+      "done": true,
+      "t": 14.2,
+      "field": true,
+      "mass": 69,
+      "volts": 10.5,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.7192,
+        "speed": 2.43725,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166
+      },
+      "clipped": 0,
+      "minClear": -0.00214,
+      "end": 14.2,
+      "margin": 0.8,
+      "drop": null,
+      "lift": 22.60001,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.533,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.65,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.817,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.117,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.217,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.133,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.45,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          8.017,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.55,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.717,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          11.033,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11.133,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.9,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.217,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.633,
+          "Stow",
+          3,
+          22.6
+        ]
+      ]
+    },
+    {
+      "v": "heavysag",
+      "done": true,
+      "t": 14.21667,
+      "field": true,
+      "mass": 79.35,
+      "volts": 10.5,
+      "phase": "Top rung · supported",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.7192,
+        "speed": 2.43725,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 902.15562
+      },
+      "clipped": 0,
+      "minClear": -0.00214,
+      "end": 14.21667,
+      "margin": 0.78333,
+      "drop": null,
+      "lift": 22.60001,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.783,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.667,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.833,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.133,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.233,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.15,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.467,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          8.033,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.567,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.733,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          11.05,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11.15,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.917,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.233,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.65,
+          "Stow",
+          3,
+          22.6
+        ]
+      ]
+    },
+    {
+      "v": "off",
+      "done": true,
+      "t": 2.26667,
+      "field": false,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Unloaded · hook travel complete",
+      "latch": 0,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.3457,
+        "amps": 26.68579,
+        "pivot": 57.3068,
+        "speed": 1.08519,
+        "flex": 0
+      },
+      "clipped": 0,
+      "drop": null,
+      "lift": 0,
+      "events": [
+        [
+          0.017,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          1.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          1.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          1.45,
+          "Return",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "v": "offsummit",
+      "done": true,
+      "t": 6.53333,
+      "field": false,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Unloaded · hook travel complete",
+      "latch": 0,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.80566,
+        "amps": 26.68579,
+        "pivot": 71.65646,
+        "speed": 2.5,
+        "flex": 0
+      },
+      "clipped": 0,
+      "drop": null,
+      "lift": 0,
+      "events": [
+        [
+          0.017,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          1.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          1.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          1.45,
+          "Return",
+          0,
+          0
+        ],
+        [
+          2.267,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          4.3,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          4.467,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          4.667,
+          "Return",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "v": "miss",
+      "done": true,
+      "t": 2.25,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Climb lost · Hook beyond rung",
+      "latch": 0,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 26.68579,
+        "pivot": 57.20512,
+        "speed": 1.11208,
+        "flex": 0
+      },
+      "clipped": 0,
+      "minClear": 0.41525,
+      "drop": null,
+      "lift": 0,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.233,
+          "Dropped",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "v": "slip",
+      "done": true,
+      "t": 3.18333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Climb lost · Seat lost",
+      "latch": 0,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 45,
+        "pivot": 57.20512,
+        "speed": 1.11208,
+        "flex": 0,
+        "winchSpeed": 0.72892,
+        "tension": 808.97166
+      },
+      "clipped": 0,
+      "minClear": -0.00417,
+      "drop": null,
+      "lift": 0,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Lift",
+          1,
+          0
+        ],
+        [
+          3.033,
+          "Dropped",
+          0,
+          3.361
+        ]
+      ]
+    },
+    {
+      "v": "lowcut3.6",
+      "done": true,
+      "t": 5.63333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 1,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 45,
+        "pivot": 57.20512,
+        "speed": 1.11208,
+        "flex": 0,
+        "winchSpeed": 0.72892,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 41.60011,
+        "twist24": 9.59005,
+        "line24": 835.54725
+      },
+      "clipped": 0,
+      "minClear": -0.00417,
+      "end": 3.26667,
+      "margin": 11.73333,
+      "drop": 0.32189,
+      "lift": 3.77495,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Lift",
+          1,
+          0
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          676.89048,
+          0
+        ]
+      ],
+      "overrun": 0.18842
+    },
+    {
+      "v": "cut4.1",
+      "done": true,
+      "t": 6.13333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 1,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 45,
+        "pivot": 57.20512,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 46.58123,
+        "twist24": 10.62691,
+        "line24": 871.41341
+      },
+      "clipped": 0,
+      "minClear": -0.00417,
+      "drop": 0.40713,
+      "lift": 6.357,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          676.89155,
+          0
+        ]
+      ],
+      "overrun": 0.21064
+    },
+    {
+      "v": "cut5.6",
+      "done": true,
+      "t": 7.63333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 52.41146,
+        "twist24": 11.89691,
+        "line24": 925.89436
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0,
+      "lift": 7.61223,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          393.18409,
+          0
+        ],
+        [
+          1,
+          340.09114,
+          0
+        ]
+      ],
+      "overrun": 0.26514
+    },
+    {
+      "v": "cut6.1",
+      "done": true,
+      "t": 8.13333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 49.23468,
+        "twist24": 11.04504,
+        "line24": 767.20778
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0.2038,
+      "lift": 8.33752,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          243.06798,
+          0
+        ],
+        [
+          1,
+          489.2798,
+          0
+        ]
+      ],
+      "overrun": 0.30894
+    },
+    {
+      "v": "cut7.7",
+      "done": true,
+      "t": 9.71667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 59.9297,
+        "twist24": 14.07199,
+        "line24": 935.89718
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0.64046,
+      "lift": 10.91016,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ]
+      ],
+      "follow": [
+        [
+          1,
+          676.89115,
+          0
+        ]
+      ],
+      "overrun": 0.41788
+    },
+    {
+      "v": "cut10.85",
+      "done": true,
+      "t": 12.86667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 51.99447,
+        "twist24": 12.48828,
+        "line24": 953.44064
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.58441,
+      "lift": 21.09519,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          82.36811,
+          0
+        ],
+        [
+          1,
+          602.65091,
+          0
+        ]
+      ],
+      "overrun": 0.37184
+    },
+    {
+      "v": "cut11.45",
+      "done": true,
+      "t": 13.46667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 57.32316,
+        "twist24": 13.51555,
+        "line24": 917.07274
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.05924,
+      "lift": 22.16733,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          375.01624,
+          0
+        ],
+        [
+          1,
+          357.06784,
+          0
+        ]
+      ],
+      "overrun": 0.39968
+    },
+    {
+      "v": "cut13.5",
+      "done": true,
+      "t": 15.51667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 38.81866,
+        "twist24": 8.97966,
+        "line24": 815.51998
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.27586,
+      "lift": 22.40534,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.767,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.067,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.467,
+          "Stow",
+          3,
+          22.6
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          676.88813,
+          0
+        ]
+      ],
+      "overrun": 0.17747
+    },
+    {
+      "v": "cut3.05",
+      "done": true,
+      "t": 5.08333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 1,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 24.30176,
+        "amps": 45,
+        "pivot": 57.20512,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.72989,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 42.39139,
+        "twist24": 9.73735,
+        "line24": 841.24753
+      },
+      "clipped": 0,
+      "minClear": -0.00417,
+      "drop": 0,
+      "lift": 3.97357,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          676.89673,
+          0
+        ]
+      ],
+      "overrun": 0.19304
+    },
+    {
+      "v": "cut5.15",
+      "done": true,
+      "t": 7.18333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 43.08159,
+        "twist24": 9.92787,
+        "line24": 858.38598
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0.39186,
+      "lift": 6.36075,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          638.30206,
+          0
+        ],
+        [
+          1,
+          41.0126,
+          0
+        ]
+      ],
+      "overrun": 0.19553
+    },
+    {
+      "v": "cut6.4",
+      "done": true,
+      "t": 8.41667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 45.80256,
+        "twist24": 10.88494,
+        "line24": 811.80449
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0.40227,
+      "lift": 9.18416,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          176.30637,
+          0
+        ],
+        [
+          1,
+          545.65777,
+          0
+        ]
+      ],
+      "overrun": 0.32393
+    },
+    {
+      "v": "cut9.25",
+      "done": true,
+      "t": 11.26667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 45.584,
+        "twist24": 10.91224,
+        "line24": 814.39615
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0,
+      "lift": 18.95422,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ]
+      ],
+      "follow": [
+        [
+          1,
+          676.89577,
+          0
+        ]
+      ],
+      "overrun": 0.32476
+    },
+    {
+      "v": "cut10.45",
+      "done": true,
+      "t": 12.46667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 59.9305,
+        "twist24": 14.073,
+        "line24": 935.90328
+      },
+      "clipped": 0,
+      "minClear": -0.0042,
+      "drop": 0.64093,
+      "lift": 21.03968,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ]
+      ],
+      "follow": [
+        [
+          1,
+          676.88476,
+          0
+        ]
+      ],
+      "overrun": 0.41786
+    },
+    {
+      "v": "cut11.05",
+      "done": true,
+      "t": 13.06667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 61.53769,
+        "twist24": 14.7332,
+        "line24": 1094.15612
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.63442,
+      "lift": 21.09413,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          77.35015,
+          0
+        ],
+        [
+          1,
+          607.89507,
+          0
+        ]
+      ],
+      "overrun": 0.43636
+    },
+    {
+      "v": "cut12.8",
+      "done": true,
+      "t": 14.81667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 39.19986,
+        "twist24": 9.13231,
+        "line24": 858.45918
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.27691,
+      "lift": 22.40747,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.767,
+          "Withdraw",
+          3,
+          22.594
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          663.63252,
+          0
+        ],
+        [
+          1,
+          5.35671,
+          0
+        ]
+      ],
+      "overrun": 0.17941
+    },
+    {
+      "v": "heavysagcut10.85",
+      "done": true,
+      "t": 12.86667,
+      "field": true,
+      "mass": 79.35,
+      "volts": 10.5,
+      "phase": "Power off · Held on dogs",
+      "latch": 2,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.7192,
+        "speed": 2.43725,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 902.15562,
+        "brush24": 0,
+        "lock": 67.04529,
+        "twist24": 15.84772,
+        "line24": 1085.77843
+      },
+      "clipped": 0,
+      "minClear": -0.00214,
+      "drop": 0.6938,
+      "lift": 21.00691,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.783,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.667,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.833,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.133,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.233,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.15,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.467,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          8.033,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.567,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.733,
+          "Seat",
+          2,
+          21.48
+        ]
+      ],
+      "follow": [
+        [
+          1,
+          778.42374,
+          0
+        ]
+      ],
+      "overrun": 0.46944
+    },
+    {
+      "v": "cut11.5666",
+      "done": true,
+      "t": 13.58333,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "lock": 68.04134,
+        "twist24": 15.85404,
+        "line24": 994.24852
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "drop": 0.08505,
+      "lift": 22.21935,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          435.59644,
+          0
+        ],
+        [
+          1,
+          300.00216,
+          0
+        ]
+      ],
+      "overrun": 0.47012
+    },
+    {
+      "v": "heavysagcut11.75",
+      "done": true,
+      "t": 13.76667,
+      "field": true,
+      "mass": 79.35,
+      "volts": 10.5,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.7192,
+        "speed": 2.43725,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 902.15562,
+        "lock": 75.8317,
+        "twist24": 17.71637,
+        "line24": 1139.25588
+      },
+      "clipped": 0,
+      "minClear": -0.00214,
+      "drop": 0.14227,
+      "lift": 22.07757,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.783,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.05,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.233,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.667,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.833,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.133,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.233,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.15,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.467,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          8.033,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.567,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.733,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          11.05,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11.15,
+          "Transfer",
+          3,
+          21.485
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          513.03475,
+          0
+        ],
+        [
+          1,
+          332.95153,
+          0
+        ]
+      ],
+      "overrun": 0.52677
+    },
+    {
+      "v": "cut14.1",
+      "done": true,
+      "t": 16.11667,
+      "field": true,
+      "mass": 69,
+      "volts": 12,
+      "phase": "Power off · Held on dogs",
+      "latch": 3,
+      "blocked": 0,
+      "hit": null,
+      "peak": {
+        "pivotAmps": 30.83862,
+        "amps": 45,
+        "pivot": 71.71915,
+        "speed": 2.5,
+        "flex": 0,
+        "winchSpeed": 0.73,
+        "tension": 808.97166,
+        "brush24": 0,
+        "lock": 38.8186,
+        "twist24": 8.97967,
+        "line24": 815.51927
+      },
+      "clipped": 0,
+      "minClear": -0.00421,
+      "end": 14.01667,
+      "margin": 0.98333,
+      "drop": 0.27586,
+      "lift": 22.40534,
+      "held": true,
+      "events": [
+        [
+          0.017,
+          "Dock",
+          0,
+          0
+        ],
+        [
+          1.767,
+          "Stage",
+          0,
+          0
+        ],
+        [
+          2.033,
+          "Insert",
+          0,
+          0
+        ],
+        [
+          2.217,
+          "Seat",
+          0,
+          0
+        ],
+        [
+          2.55,
+          "Stage",
+          1,
+          0
+        ],
+        [
+          4.583,
+          "Insert",
+          1,
+          6.65
+        ],
+        [
+          4.75,
+          "Seat",
+          1,
+          6.65
+        ],
+        [
+          5.067,
+          "Unlock",
+          2,
+          6.65
+        ],
+        [
+          5.167,
+          "Transfer",
+          2,
+          6.65
+        ],
+        [
+          7.083,
+          "Withdraw",
+          2,
+          11.306
+        ],
+        [
+          7.4,
+          "Clear",
+          2,
+          11.356
+        ],
+        [
+          7.95,
+          "Stage",
+          2,
+          11.35
+        ],
+        [
+          10.4,
+          "Insert",
+          2,
+          21.48
+        ],
+        [
+          10.567,
+          "Seat",
+          2,
+          21.48
+        ],
+        [
+          10.9,
+          "Unlock",
+          3,
+          21.48
+        ],
+        [
+          11,
+          "Transfer",
+          3,
+          21.485
+        ],
+        [
+          12.767,
+          "Withdraw",
+          3,
+          22.594
+        ],
+        [
+          13.067,
+          "Clear",
+          3,
+          22.601
+        ],
+        [
+          13.467,
+          "Stow",
+          3,
+          22.6
+        ]
+      ],
+      "follow": [
+        [
+          0,
+          676.88757,
+          0
+        ]
+      ],
+      "overrun": 0.17747
+    }
+  ],
+  "pickupAndScoring": [
+    {
+      "mode": "field",
+      "test": "mine",
+      "time": 2.1833333333333305,
+      "ground": 0.4333333333333333,
+      "touch": 0.966666666666668,
+      "handoff": 1.4333333333333316,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "0",
+      "time": 1.7166666666666655,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1666666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "5.5",
+      "time": 1.7499999999999987,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1999999999999997,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-5.5",
+      "time": 1.7999999999999985,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.2499999999999996,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "3",
+      "time": 1.866666666666665,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.3833333333333324,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-3",
+      "time": 1.7166666666666655,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1666666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "0/0",
+      "time": 1.7166666666666655,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1666666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "7/20",
+      "time": 1.8333333333333317,
+      "ground": 0.21666666666666665,
+      "touch": 0.5166666666666666,
+      "handoff": 1.3499999999999994,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-7/20",
+      "time": 1.733333333333332,
+      "ground": 0.21666666666666665,
+      "touch": 0.5166666666666666,
+      "handoff": 1.2666666666666664,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "6.2/14",
+      "time": 1.7499999999999987,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1999999999999997,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-6.2/14",
+      "time": 1.7166666666666655,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1666666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "4.5/10",
+      "time": 1.7166666666666655,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1666666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-4.5/10",
+      "time": 1.733333333333332,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.2166666666666663,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "5.8/19",
+      "time": 1.733333333333332,
+      "ground": 0.21666666666666665,
+      "touch": 0.49999999999999994,
+      "handoff": 1.4166666666666659,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-5.8/19",
+      "time": 1.733333333333332,
+      "ground": 0.21666666666666665,
+      "touch": 0.5166666666666666,
+      "handoff": 1.2666666666666664,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "1/5",
+      "time": 1.733333333333332,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.2999999999999994,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "-1/5",
+      "time": 1.733333333333332,
+      "ground": 0.2333333333333333,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1833333333333331,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "0/20",
+      "time": 1.7166666666666655,
+      "ground": 0.21666666666666665,
+      "touch": 0.49999999999999994,
+      "handoff": 1.1833333333333333,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "low",
+      "time": 4.416666666666656,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Complete · ring scored on L1",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "high",
+      "time": 4.549999999999989,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Complete · ring scored on L2",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "slot",
+      "time": 4.533333333333323,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Complete · ring in Classifier bin",
+      "complete": true
+    },
+    {
+      "mode": "field",
+      "test": "gem",
+      "time": 5.549999999999986,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Complete · Gemstone secured",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "flat",
+      "time": 1.733333333333332,
+      "ground": 0,
+      "touch": 0.49999999999999994,
+      "handoff": 1.4166666666666665,
+      "result": "Complete · ring held by SRS V2 jaws",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "low",
+      "time": 4.416666666666656,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "L1 · Ring dropped to floor",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "high",
+      "time": 4.549999999999989,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "L2 · Ring dropped to floor",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "slot",
+      "time": 4.533333333333323,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Classifier · Ring dropped to floor",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "gem",
+      "time": 3.6666666666666585,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Unloaded reach complete",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "climb",
+      "time": 2.2666666666666635,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Unloaded · hook travel complete",
+      "complete": true
+    },
+    {
+      "mode": "floor",
+      "test": "summit",
+      "time": 6.5333333333333155,
+      "ground": null,
+      "touch": null,
+      "handoff": null,
+      "result": "Unloaded · hook travel complete",
+      "complete": true
+    }
+  ]
+}

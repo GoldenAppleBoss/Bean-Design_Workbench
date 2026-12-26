@@ -27,7 +27,7 @@ export function families(Hub,Studio,lib,state){
   const id=ids[k]||k,game=lib[id].game
   const key=n.startsWith('Lowline')?'lowline':id
   const f=data[key]||add(key,key==='lowline'?'Lowline':key==='dumper'?'Dumper':key==='biobean'?'BioBean':n,game,d)
-  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png',count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
+  f.builtin.push({id,label:n+(k==='biobean'?' · Rev G':''),description:d,src:origin+'covers/'+k+'.png'+(k==='strata'?'?v=24':''),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:origin+'onyx-v2.jpg'},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:origin+'onyx-v1.jpg'},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:origin+'sounder.jpg'},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:origin+'keystone.jpg'},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:origin+'strata-d.png'})
  data.biobean.builtin.push(...archives)
@@ -50,7 +50,7 @@ export function families(Hub,Studio,lib,state){
  if(!concepts.some(c=>c.detail&&c.revision==='E'))data.dumper.builtin.push({id:'archive-e',label:'Dumper E',description:'Archived assembly · open an editable copy in Studio.',archive:true,concept:{...Studio.preset(0),name:'Dumper E',revision:'E'}})
  for(const f of Object.values(data)){
   f.all=[...f.versions,...f.builtin]
-  f.current=f.all.find(v=>v.id===f.active)||f.all[0]
+  f.current=f.all.find(v=>v.id===f.active)||(f.id==='strata'?f.builtin.find(v=>v.id==='strata'):null)||f.all[0]
  }
  return data
 }
@@ -176,8 +176,9 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
   host.innerHTML=destinations()+head(f.name,link('edit/'+f.id,'Edit details')+link('add/'+f.id,glyph('plus')+'Add version','primary'))+
   `<section class="rg-summary"><div class="rg-art">${art(active)}</div><div><small>${e(gameName(f))}</small><h2>${e(active.label)}</h2><p>${e(ref?.detail||(active!==f.current&&active.description)||f.description||active.description)}</p>
    ${lib[active.id]&&!lib[active.id].hidden?btn('play/'+active.id,glyph('play')+'Try in Playground','primary'):''}
-   ${lib[active.id]&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
+   ${lib[active.id]&&active.id!=='strata'&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
    ${lib[active.id]?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'">Inspect CAD</a>':''}
+   ${active.id==='strata'?btn('exportOnyx','Solid STEP'):''}
    ${active.project?btn('tab/cad-'+active.project,'View CAD')+btn('tab/'+active.project,'Project'):''}
    ${active.clips?.length?btn('tab/'+active.clips[0][0],glyph('play')+'Animations'):''}
    ${games[f.game]?link('rosters/'+f.game,'Edit roster'):''}</div></section>
@@ -310,6 +311,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
    if(cmd==='create')Hub.create()
    if(cmd==='play')play(id)
    if(cmd==='tab')tab(id)
+   if(cmd==='exportOnyx')await window.BeanStep.solid(ev.target.closest('[data-act]'))
    if(cmd==='studio')Hub.choose(+id)
    if(cmd==='archive'){
     tab('home')

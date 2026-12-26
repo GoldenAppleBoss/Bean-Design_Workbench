@@ -1,8 +1,9 @@
 import init,{decompress} from './brotli_wasm.js'
 let ready
 export async function restore(packed,part){
- await (ready??=init())
- const src=decompress(packed),out=new Uint8Array(part.size)
+ const node=typeof process!=="undefined"&&process.versions?.node
+ if(!node)await (ready??=init())
+ const src=node?(await import("node:zlib")).brotliDecompressSync(packed):decompress(packed),out=new Uint8Array(part.size)
  let at=0,id=part.seed
  for(let i=0;i<src.length;i++){
   const c=src[i];out[at++]=c

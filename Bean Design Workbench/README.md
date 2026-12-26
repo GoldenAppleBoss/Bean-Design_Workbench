@@ -1,3 +1,11 @@
+## Onyx 24
+
+Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v24 and **Solid STEP** for the 2,808-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
+
+With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-24.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
+
+[Engineering validation](src/onyx.md) · [CAD register](dist/step/Onyx-24.csv) · [Test summaries](onyx24-tests.json)
+
 # Team BEAN Design Workbench
 
 This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.

@@ -1,7 +1,7 @@
 ;(()=>{
  const root=new URL('.',document.currentScript.src)
  async function run(kind,path,button,model){
-  const full=kind==='full',name=model?model.name+'-faceted.step':full?'1833-26o-0000 Onyx R14.step':'1833-Onyx-R14-faceted.step'
+  const full=kind==='full',name=kind==='onyx24'?'1833-26o-0000 Onyx v24.step':model?model.name+'-faceted.step':full?'1833-26o-0000 Onyx R14.step':'1833-26o-0000-Onyx-v24-faceted.step'
   let output
   const initial=button?.textContent
   if(button){button.disabled=true;button.textContent='Preparing…'}
@@ -11,7 +11,14 @@
      output=await handle.createWritable()
     }catch(e){if(e.name==='AbortError')return;if(e.name!=='SecurityError'&&e.name!=='NotAllowedError')throw e}
    }
-   const w=new Worker(new URL('worker.mjs',root),{type:'module'})
+   if(!output&&!model&&kind!=='legacy'&&kind!=='onyx24'&&location.hostname==='127.0.0.1'){
+    const service=await fetch('/offline/status').then(r=>r.ok?r.json():null).catch(()=>null)
+    if(service?.offline){
+     const a=document.createElement('a')
+     a.download=name;a.href='/offline/'+kind+'.step';document.body.append(a);a.click();a.remove();return
+    }
+   }
+   const w=new Worker(new URL('worker.mjs?v=24',root),{type:'module'})
    const chunks=[]
    try{
     await new Promise((resolve,reject)=>{
@@ -42,6 +49,7 @@
  }
 
  async function project(id,button){
+  if(id==='strata'||id==='onyx')return run('onyx24','',button)
   const label=button.textContent
   button.disabled=true;button.textContent='Preparing...'
   try{
@@ -67,5 +75,5 @@
   }catch(e){alert('STEP export failed. '+e.message)}
   finally{button.textContent=label;button.disabled=false}
  }
- window.BeanStep={project,mesh:(model,b)=>run('facet','',b,model),full:b=>run('full','',b),facet:b=>run('facet','',b),read:path=>run('legacy',path)}
+ window.BeanStep={project,mesh:(model,b)=>run('facet','',b,model),full:b=>run('full','',b),solid:b=>run('onyx24','',b),facet:b=>run('facet','',b),read:path=>run('legacy',path)}
 })()
