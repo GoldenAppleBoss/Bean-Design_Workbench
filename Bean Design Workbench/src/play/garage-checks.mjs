@@ -17,18 +17,17 @@ runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
-assert.equal(data.biobean.all.length,11)
+assert.equal(data.biobean.all.length,12)
 assert.equal(data.biobean.current.id,'biobean')
-assert.equal(data.biobean.current.label,'BioBean v5')
+assert.equal(data.biobean.current.label,'BioBean v5.1')
 assert.equal(library.biobean.name,data.biobean.current.label)
-assert.equal(data.biobean.all[1].id,'biobean4')
-assert.equal(data.biobean.all[1].count,1730)
-assert.equal(data.biobean.all[2].id,'biobean3')
-assert.equal(data.biobean.all[2].label,'BioBean v3.1')
-assert.equal(data.biobean.all[2].count,1683)
-assert.equal(data.biobean.all[3].id,'biobean2')
-assert.equal(data.biobean.all[3].count,2862)
-assert.equal(data.biobean.all[4].id,'bio-G')
+assert.deepEqual(data.biobean.all.slice(1,5).map(v=>[v.id,v.label,v.count]),[
+ ['biobean5','BioBean v5',1941],
+ ['biobean4','BioBean v4',1730],
+ ['biobean3','BioBean v3.1',1683],
+ ['biobean2','BioBean v2',2862]
+])
+assert.equal(data.biobean.all[5].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
 const clips=versions.flatMap(v=>v.clips||[])
 assert.deepEqual(clips.map(c=>c[0]).sort(),Array.from(ctx.Hub.clips,c=>c[0]).sort())
@@ -55,7 +54,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5 checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5.1 checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)

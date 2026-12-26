@@ -69,9 +69,13 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v5 · beforeCore
+## BioBean v5.1 · beforeCore
 
-Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, bolted deck, magazine ties and mechanical climb locks. See the [parts list](dist/play/biobean5.csv) and [custom parts](src/bio/v5/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5-step/`. From `src/play` run `npm run test:beforecore` after building.
+Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.1/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, pan with 12 independent clamps, magazine ties and mechanical climb locks. See the [parts list](dist/play/biobean5.1.csv) and [custom parts](src/bio/v5.1/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.1-step/`. From `src/play` run `npm run test:beforecore` after building.
+
+## BioBean v5 archive · beforeCore
+
+Open `play/inspect.html?inspect=biobean&rev=5` for the previous four-clamp pan. Its [original notes](src/bio/v5/README.md), [parts list](dist/play/biobean5.csv) and [assembly manifest](dist/play/BioBean-v5.step.json) remain available.
 
 ## BioBean v4 archive · beforeCore
 

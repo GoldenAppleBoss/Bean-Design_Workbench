@@ -4,7 +4,7 @@ import {Match} from './engine.mjs'
 import {barnPose,climbDuration,dogStroke,seatedLocks} from './bio-barn.mjs'
 import {barnTrack} from './bio-motion.mjs'
 
-const route=JSON.parse(fs.readFileSync(new URL('../bio/v5/route.json',import.meta.url))).run.path
+const route=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/route.json',import.meta.url))).run.path
 assert.deepEqual(barnTrack,route)
 assert.equal(climbDuration,6.25)
 assert.equal(barnPose(6.1,false).done,true)

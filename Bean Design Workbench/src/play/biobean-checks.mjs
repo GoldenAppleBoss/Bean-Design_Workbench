@@ -3,6 +3,8 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 import {Match} from './engine.mjs'
+import {currentBio,selectBio} from './bio-version.mjs'
+import {bioFiles} from './bio-ui.mjs'
 import {pivot,rail,seedPose,seated,passiveLimits} from './bio-pick.mjs'
 import {launchTrack} from './bio-motion.mjs'
 import {riseLanes,bendLanes,indexLanes} from './bio-channel.mjs'
@@ -45,17 +47,38 @@ for(const track of v3.tracks){
  const length=track.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-track[i][0],z-track[i][1]),0)
  assert(Math.abs(length-550)<.02)
 }
-// Verify the current CAD independently of the v3.1 archive. The generated
+// Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
+const current=JSON.parse(gunzipSync(read('biobean5.1.bin')))
+const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/counts.json',import.meta.url)))
+const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/metrics.json',import.meta.url)))
+assert.equal(current.source,JSON.parse(read('BioBean-v5.1.step.json')).sha256)
+assert.notEqual(current.source,v3.source)
+assert.equal(currentBio,5.1)
+assert.equal(selectBio(3.1),3)
+assert.equal(selectBio(0),5.1)
+for(const file of ['BioBean-v5.1.step.json','biobean5.1.csv','biobean5.1-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
-const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5/counts.json',import.meta.url)))
-const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5/metrics.json',import.meta.url)))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
-assert.notEqual(v5.source,v3.source)
+assert.notEqual(current.source,v5.source)
+assert.equal(v5.parts.length,1477)
+assert.equal(v5.solids,1941)
+assert.equal(v5.parts.filter(p=>p[1]==='Permanent deck clamp').length,4)
+assert.equal(current.parts.length,1509)
+assert.equal(current.solids,1973)
 const v4=JSON.parse(gunzipSync(read('biobean4.bin')))
 assert.equal(v4.source,JSON.parse(read('BioBean-v4.step.json')).sha256)
-assert.notEqual(v5.source,v4.source)
-const named=key=>v5.parts.filter(x=>x[1]===key)
+assert.notEqual(current.source,v4.source)
+const named=key=>current.parts.filter(x=>x[1]===key)
+const clamps=named('Permanent deck clamp')
+assert.equal(clamps.length,12)
+assert.equal(named('Backer captive through bolt').length,16)
+// The extra clamps sit farther out on the end rails to clear the side motors.
+for(const sign of [-1,1])for(const [axis,cross,span] of [[3,7,177.8],[7,3,152.4]]){
+ const railBolts=clamps.map(p=>p[8]).filter(p=>Math.abs(p[axis]-sign*296.6195)<.001)
+ assert.deepEqual(railBolts.map(p=>p[cross]).sort((a,b)=>a-b),[-span,0,span])
+ assert(railBolts.every(p=>p[11]===57.15))
+}
 for(const name of ['LL4 window bracket','Formed aluminum camera bridge','Rear aim camera']){
  const rows=named(name)
  assert.equal(rows.length,1,name)
@@ -71,39 +94,39 @@ assert.equal(named('LL4 through screw').length,4)
 assert.equal(named('Guard threaded standoff').length,6)
 const [liner]=named('Internal Seed liner')
 assert.equal(liner[6],'Lift')
-const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5/ground.json',import.meta.url)))
+const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/ground.json',import.meta.url)))
 assert(numbers.deployed.Kicker[0]>=30&&numbers.deployed.Intake[0]>=20)
-const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5/as-built-channel.json',import.meta.url)))
+const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.1/as-built-channel.json',import.meta.url)))
 assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json',import.meta.url))))
-assert.equal(v5.parts.length,counts.occurrences)
-assert.equal(v5.solids,counts.solids)
-assert.equal(new Set(v5.parts.map(p=>p[0])).size,v5.parts.length)
-assert(v5.parts.every(([id,,,mesh,,,,,pose,mass])=>v5.review[id]&&v5.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
-assert.equal(v5.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
+assert.equal(current.parts.length,counts.occurrences)
+assert.equal(current.solids,counts.solids)
+assert.equal(new Set(current.parts.map(p=>p[0])).size,current.parts.length)
+assert(current.parts.every(([id,,,mesh,,,,,pose,mass])=>current.review[id]&&current.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
+assert.equal(current.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
 for(const variant of ['MK5nA','MK5nB']){
- const parts=v5.parts.filter(p=>p[1].includes(variant))
+ const parts=current.parts.filter(p=>p[1].includes(variant))
  for(const name of ['gearbox','steering fork','wheel and tread'])assert.equal(parts.filter(p=>p[1].includes(name)).length,2)
 }
 for(const [name,n] of [['Barn traction loop',4],['Barn traction 30T HTD',12],['Lift roller silicone',1],['Cleated tread',0],['Bias pad',0],
  ['Flared Seed guide',0],['Internal Seed liner',2],['Hopper through tie',2],['Hopper rail anchor',8],
  ['Magazine locating collar',8],['Cross pan • integral bent flanges',1],['Barn root screw',8],
  ['Barn lift lock sliding dog',2],['Barn tread lock sliding dog',2]]){
- assert.equal(v5.parts.filter(p=>p[1]===name).length,n,name)
+ assert.equal(current.parts.filter(p=>p[1]===name).length,n,name)
 }
-for(const track of v5.tracks){
+for(const track of current.tracks){
  const length=track.slice(1).reduce((sum,[x,z],i)=>sum+Math.hypot(x-track[i][0],z-track[i][1]),0)
  assert(Math.abs(length-550)<.02)
 }
 // A saved assembly with the old symmetric belt layout must not pass a
 // simulation calibrated for the staggered strips in the new throat.
 for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upper index belt',indexLanes]]){
- const centers=v5.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
+ const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean5.csv').toString('utf8')
-const custom=read('biobean5-custom.csv').toString('utf8')
+const bom=read('biobean5.1.csv').toString('utf8')
+const custom=read('biobean5.1-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
-assert(v5.parts.every(([id])=>bom.includes('-'+id+',')))
+assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
 assert.equal(v2.source,createHash('sha256').update(gunzipSync(read('BioBean-v2.step.gz'))).digest('hex'))
 assert.equal(v2.parts.length,2862)
@@ -168,10 +191,10 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v5')
+assert.equal(m.bots[0].m.name,'BioBean v5.1')
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg)<.01)
 assert(Math.abs(m.bots[0].top-metrics.stowed.hi[2]*.001)<.001)
-assert(Math.abs(v5.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
+assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
 // Preserve both steering and independent rolling in batched and inspection rigs.
 // The order here is the same four signed coordinates used by drive.mjs.
 function checkSwerve(model){
@@ -214,11 +237,11 @@ function checkEnvelope(model){
  model.tick(m.bots[0])
 }
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5]]){
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,current]]){
  const preview=await robot({...m.bots[0],bioRevision:version})
  assert.equal(preview.userData.bio.version,version)
  assert.equal(preview.userData.bio.occurrences,pack.parts.length)
- if(version===5)checkEnvelope(preview)
+ if(version>=5)checkEnvelope(preview)
 }
 chassis.inspect=false
 const field=await cad('beforecore')
@@ -258,7 +281,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+v5.solids+' v5 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v5.1 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

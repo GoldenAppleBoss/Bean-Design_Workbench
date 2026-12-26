@@ -1,3 +1,4 @@
+import {selectBio,currentBio} from './bio-version.mjs'
 // BioBean. mm, Z up, +X forward. Same definition as the analytical STEP.
 // Keep per-occurrence identities in inspection and batch by rigid link in play.
 import * as T from 'three'
@@ -41,7 +42,7 @@ function trackPoint(points,f){
 }
 import {dogStroke} from './bio-barn.mjs'
 export async function beanRobot(b,bin,skin,colors,inspect=false){
- const version=inspect&&[2,3,4].includes(b.bioRevision)?b.bioRevision:5,file='biobean'+version
+ const version=inspect?selectBio(b.bioRevision):currentBio,file='biobean'+version
  if(!data.has(file))data.set(file,bin(file).then(x=>JSON.parse(new TextDecoder().decode(x))))
  const p=await data.get(file),key=file+'-'+b.team+'-'+inspect
  if(!rigs.has(key))rigs.set(key,prep(p,colors[b.team],inspect))

@@ -1,0 +1,96 @@
+{
+  "stowed": {
+    "Swerve tire": [
+      0.0467,
+      "2008",
+      "Front R \u2022 MK5nB wheel and tread"
+    ],
+    "Chassis excluding wheels": [
+      19.0,
+      "1009",
+      "Lower welt"
+    ],
+    "Pan sheet": [
+      26.20625,
+      "1041",
+      "Cross pan \u2022 integral bent flanges"
+    ],
+    "Drive hardware except tire": [
+      24.6062,
+      "2007",
+      "Front R \u2022 MK5nB steering fork"
+    ],
+    "Intake": [
+      100.0125,
+      "4182",
+      "Hinge riser"
+    ],
+    "Barn mechanism": [
+      101.6,
+      "7184",
+      "Barn root"
+    ],
+    "Kicker": [
+      646.25887,
+      "4061",
+      "Lift roller silicone"
+    ],
+    "Gear": [
+      640.54376,
+      "4069",
+      "Lift gear"
+    ],
+    "Left and right guard shells": [
+      398.2219,
+      "4148",
+      "Transmission guard return"
+    ]
+  },
+  "deployed": {
+    "Swerve tire": [
+      0.0467,
+      "2008",
+      "Front R \u2022 MK5nB wheel and tread"
+    ],
+    "Chassis excluding wheels": [
+      19.0,
+      "1009",
+      "Lower welt"
+    ],
+    "Pan sheet": [
+      26.20625,
+      "1041",
+      "Cross pan \u2022 integral bent flanges"
+    ],
+    "Drive hardware except tire": [
+      24.6062,
+      "2007",
+      "Front R \u2022 MK5nB steering fork"
+    ],
+    "Intake": [
+      21.2065,
+      "4148",
+      "Transmission guard return"
+    ],
+    "Barn mechanism": [
+      101.6,
+      "7184",
+      "Barn root"
+    ],
+    "Kicker": [
+      30.125,
+      "4061",
+      "Lift roller silicone"
+    ],
+    "Gear": [
+      24.41009,
+      "4069",
+      "Lift gear"
+    ],
+    "Left and right guard shells": [
+      21.2065,
+      "4148",
+      "Transmission guard return"
+    ]
+  }
+}
