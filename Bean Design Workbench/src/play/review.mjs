@@ -65,7 +65,11 @@ export function stageParts(parts){
    const len=ds.at(-1),n=Math.ceil(len/.078),main=p.r.studyId==='Double_sided_5M'
    for(let k=0;k<n;k++){
     const marker=new T.Mesh(geo,material)
-    marker.scale.set(.39,p.r.size[1]/.009+.2,.45);marker.raycast=()=>{};marker.visible=false;p.body.add(marker)
+    // Keep crawler traces on the back of the belt. A full-width block
+    // would stick out through the side clearance or the cover at a bend.
+    if(p.r.barnTrace)marker.scale.set(.05,(p.r.size[1]-.001)/.009,.3)
+    else marker.scale.set(.39,p.r.size[1]/.009+.2,.45)
+    marker.raycast=()=>{};marker.visible=false;p.body.add(marker)
     marks.push((b,on)=>{
      marker.visible=on&&p.mat.opacity>.3
      if(!marker.visible)return
@@ -160,6 +164,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===5.2?['BioBean-v5.2.step.json','Archived v5.2 with the flat bellypan and rear battery swap.']
   :id==='biobean'&&b.bioRevision===5.1?['BioBean-v5.1.step.json','Archived v5.1 with three independent clamps on each bent pan flange.']
   :id==='biobean'&&b.bioRevision===5?['BioBean-v5.step.json','Archived v5 with one independent deck clamp per rail.']
   :id==='biobean'&&b.bioRevision===4?['BioBean-v4.step.json','Archived v4 with external guides and powered hold.']
@@ -266,6 +271,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   if(b.chop&&active.run.id==='panel')metric.splice(0,2,'Carriage',((b.returning?.start?.[2]??pieces.find(p=>p.held)?.pos[2]??(1.06-.57*b.panelExtension))/.0254).toFixed(1)+'″')
   if(['climb','summit'].includes(active.run.id))metric.splice(0,2,'Rise',((b.hang?.up||0)/.0254).toFixed(1)+'″')
   const data=active.run.readout?.(time)||[['Intake',Math.round((b.m.game==='beforecore'?b.mouth:b.deploy||0)*100)+'%'],metric,['Held',String(held)]]
+  if(!meta.children.length)meta.classList.toggle('rv-four',data.length===4)
   if(!meta.children.length)meta.innerHTML=data.map(([label])=>'<span>'+label+'<b></b></span>').join('')
   data.forEach(([,value],i)=>meta.children[i].lastChild.textContent=value)
   bar.value=time
@@ -274,7 +280,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   // animation values to the manual undo history.
   const current={intake:b.deploy*100,drive:((b.roller/rad)%360+360)%360,elevator:b.ma?b.ma.travel/.0254:(b.elevator-.49)/.0254,arm:-b.wristAngle/rad,turret:b.turretYaw/rad,hood:(b.remy?74:90)-b.hoodAngle/rad}
   if(id==='dumper')Object.assign(current,{hood:60-b.hoodAngle/rad,steer:b.pods[0].angle/rad,wheel:b.pods[0].roll/rad})
-  if(b.m.game==='beforecore'){current.intake=b.mouth*100;current.pitch=b.deploy*100;current.leg=b.leg*100}
+  if(b.m.game==='beforecore'){current.intake=b.mouth*100;current.pitch=b.deploy*100;current.leg=b.leg*100;current.tread=b.trackTravel*1000}
   if(b.m.game==='crystal'){current.sequence=active.run.id==='high'?100*time/active.length:0;current.traverse=['summit','climb'].includes(active.run.id)?100*time/active.length:0}
   if(b.chop){
    const point=b.returning?.start||pieces.find(p=>p.type==='panel'&&p.held)?.pos
@@ -284,7 +290,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   }
   for(const [key,v] of Object.entries(current)){
    const input=jointSliders[key];if(!input||!Number.isFinite(v))continue
-   input.value=v;input.nextElementSibling.textContent=v.toFixed(key==='elevator'?1:0)+input.dataset.unit
+   input.value=v;input.nextElementSibling.textContent=v.toFixed(key==='elevator'||key==='tread'?1:0)+input.dataset.unit
   }
   draw()
  }
@@ -302,7 +308,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
    const {p,t,a,v}=shot,[x,y,z]=p.pos
    items.push({...p,scale:[1,1,1],pos:[x+Math.cos(a)*v*t,y,Math.max(p.type==='algae'?.206:.058,z-Math.sin(a)*v*t-4.905*t*t)]})
   }
-  applyPose(root,b);traces(b,motors()||pose().drive!==0)
+  applyPose(root,b);traces(b,motors()||pose().drive!==0||b.m.game==='beforecore'&&b.trackTravel>0)
   drawPieces(items)
  }
  function tick(now){

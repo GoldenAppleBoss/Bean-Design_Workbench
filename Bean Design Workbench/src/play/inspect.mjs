@@ -72,7 +72,7 @@ export async function inspect(){
  $('#sources').innerHTML=(op?link(pkg,'Drawings')+link(source.source,'Binder')+link(source.btb,'Interview')+'<p>BEAN reconstruction · '+sheets.length+' indexed sheets. BOM text uses OCR. Check the linked page before using a quantity or weight. Rows describe individual assemblies and revisions. Dimensions and timing are estimates. Interview previews show individual poses only.</p>'+references:'<p>Dimensions describe the displayed mesh. Motion ranges are simulation values.</p>')
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
-  const note=version===currentBio?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
+  const note=version===currentBio?'Choose Battery swap to inspect the padded keepers, or Barn ascent to follow the guards and tracks. Timing is illustrative.':version===5.2?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
   const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
   const links=window.BIO_LOCAL?'':bom+[...bioVersions,1].filter(n=>n!==version).map(n=>{
    const q=new URLSearchParams(params);q.set('rev',n)
@@ -211,6 +211,7 @@ export async function inspect(){
  const defaults=light?{elevator:9.7,arm:12,intake:125,float:0,climber:96,drive:0}:op?{turret:0,hood:55,intake:0,drive:0}:file?Object.fromEntries([...new Set(file.joints.map(j=>j.channel))].map(k=>[k,0])):{intake:0,...(m.game==='reef'?{elevator:0,arm:0}:{}),...(b.turret?{turret:0,hood:55}:{}),drive:0}
  if(dumper)Object.assign(defaults,{intake:100,hood:60,steer:0,wheel:0})
  if(id==='biobean')Object.assign(defaults,{leg:0,pitch:0})
+ if(bio&&bioRevision>=5.3)defaults.tread=0
  if(id==='strata'||id==='sounder')Object.assign(defaults,{sequence:0,traverse:0})
  const program=file?null:profile(b)
  let review
@@ -246,7 +247,7 @@ export async function inspect(){
   if(line)$('#line').textContent='Line span '+fmt(line[0])+' · moment arm '+fmt(line[1])+' (estimated)'
   for(const [k,input] of Object.entries(inputs)){
    if(review?.active&&k!=='explode')continue
-   input.value=p[k];input.nextElementSibling.textContent=p[k].toFixed(k==='explode'?2:k==='elevator'&&!file||dumper&&k==='hood'?1:0)+input.dataset.unit
+   input.value=p[k];input.nextElementSibling.textContent=p[k].toFixed(k==='explode'?2:k==='elevator'&&!file||k==='tread'||dumper&&k==='hood'?1:0)+input.dataset.unit
   }
   for(const p of parts)if(!p.single)p.body.position.copy(p.home).addScaledVector(p.center,state.pose.explode)
   root.updateMatrixWorld(true)
@@ -374,6 +375,10 @@ export async function inspect(){
  function setPose(k,v){
   const axes=['intake','pitch','leg']
   if(bio&&v>0&&axes.includes(k))for(const other of axes)if(other!==k)state.pose[other]=0
+  if(bio&&'tread' in state.pose){
+   if(k==='tread'&&v>0){state.pose.intake=0;state.pose.pitch=0}
+   if((k==='intake'||k==='pitch')&&v>0)state.pose.tread=0
+  }
   state.pose[k]=v
  }
  function slider(el,fn){
@@ -382,7 +387,7 @@ export async function inspect(){
   el.onchange=()=>{if(old&&old!==snapshot())save(old);old=null;toolbar()}
  }
  slider($('#plane'),n=>{state.plane=n;cut()})
- const config={pitch:['Stage pitch',0,100,1,'%'],leg:['Climber',0,100,1,'%'],sequence:['Scoring',0,100,1,'%'],traverse:['Climb',0,100,1,'%'],elevator:['Elevator',0,52,.1,'″'],arm:['Arm',-68,88,1,'°'],climber:['Climber',32,96,1,'°'],float:['Floating roller',0,14,1,'°'],intake:light?['Intake',0,125,1,'°']:['Intake',0,100,1,'%'],drive:['Rollers',0,720,1,'°'],turret:['Turret',-185,185,1,'°'],hood:['Release angle',39.5,73.5,.5,'°'],explode:['Pull apart',0,1,.01,'×']}
+ const config={tread:['Barn tread travel',0,887.5,.5,' mm'],pitch:['Stage pitch',0,100,1,'%'],leg:['Climber',0,100,1,'%'],sequence:['Scoring',0,100,1,'%'],traverse:['Climb',0,100,1,'%'],elevator:['Elevator',0,52,.1,'″'],arm:['Arm',-68,88,1,'°'],climber:['Climber',32,96,1,'°'],float:['Floating roller',0,14,1,'°'],intake:light?['Intake',0,125,1,'°']:['Intake',0,100,1,'%'],drive:['Rollers',0,720,1,'°'],turret:['Turret',-185,185,1,'°'],hood:['Release angle',39.5,73.5,.5,'°'],explode:['Pull apart',0,1,.01,'×']}
  if(program&&b.chop)Object.assign(config,{turret:['Turret',-360,360,1,'°'],hood:['Launch angle',38,63,.5,'°'],arm:['Panel wrist',-90,70,1,'°'],extension:['Carriage reach',0,100,1,'%'],climb:['Suction climb',0,100,1,'%'],elevator:['Carriage lift',0,43,.1,'″']})
  if(program&&b.ma)Object.assign(config,{arm:['Wrist',-78,88,1,'°'],elevator:['Lift travel',0,62.36,.01,'″']})
  if(program&&b.m.game==='rebuilt'&&!b.turret)config.hood=['Launch angle',35,b.remy?74:90,.5,'°']

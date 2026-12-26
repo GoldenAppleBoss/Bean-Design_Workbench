@@ -11,7 +11,7 @@ import {launchTrack} from './bio-motion.mjs'
 import {riseLanes,bendLanes,indexLanes} from './bio-channel.mjs'
 import {cad,robot,chassis} from './models.mjs'
 import {Box3,Vector3,Matrix4} from 'three'
-import {applyPose,manualPose,prepare,profile} from './review.mjs'
+import {applyPose,manualPose,prepare,profile,stageParts} from './review.mjs'
 const root=new URL(import.meta.url.includes('/Arena/')?'../WB/.sites-checkout/dist/play/':'../../dist/play/',import.meta.url)
 const read=n=>fs.readFileSync(new URL(n,root))
 globalThis.fetch=async url=>new Response(read(url))
@@ -51,16 +51,17 @@ for(const track of v3.tracks){
 }
 // Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
-const current=JSON.parse(gunzipSync(read('biobean5.2.bin')))
-const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/counts.json',import.meta.url)))
-const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/metrics.json',import.meta.url)))
-assert.equal(current.source,JSON.parse(read('BioBean-v5.2.step.json')).sha256)
+const current=JSON.parse(gunzipSync(read('biobean5.3.bin')))
+const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.3/counts.json',import.meta.url)))
+const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.3/metrics.json',import.meta.url)))
+assert.equal(current.source,JSON.parse(read('BioBean-v5.3.step.json')).sha256)
 assert.notEqual(current.source,v3.source)
-assert.equal(currentBio,5.2)
+assert.equal(currentBio,5.3)
 assert.equal(selectBio(3.1),3)
-assert.equal(selectBio(0),5.2)
+assert.equal(selectBio(0),5.3)
 assert.equal(selectBio(5.1),5.1)
-for(const file of ['BioBean-v5.2.step.json','biobean5.2.csv','biobean5.2-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
+assert.equal(selectBio(5.2),5.2)
+for(const file of ['BioBean-v5.3.step.json','biobean5.3.csv','biobean5.3-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
 assert.notEqual(current.source,v5.source)
@@ -72,6 +73,13 @@ assert.equal(v51.source,JSON.parse(read('BioBean-v5.1.step.json')).sha256)
 assert.notEqual(current.source,v51.source)
 assert.equal(v51.parts.length,1509)
 assert.equal(v51.solids,1973)
+const v52=JSON.parse(gunzipSync(read('biobean5.2.bin')))
+assert.equal(v52.source,JSON.parse(read('BioBean-v5.2.step.json')).sha256)
+assert.notEqual(current.source,v52.source)
+assert.equal(v52.parts.length,1656)
+assert.equal(v52.solids,2120)
+assert.equal(v52.parts.filter(row=>row[1]==='Permanent deck clamp').length,40)
+assert.equal(v52.parts.filter(row=>row[1].startsWith('Battery pad ')).length,0)
 const v4=JSON.parse(gunzipSync(read('biobean4.bin')))
 assert.equal(v4.source,JSON.parse(read('BioBean-v4.step.json')).sha256)
 assert.notEqual(current.source,v4.source)
@@ -85,7 +93,37 @@ for(const sign of [-1,1])for(const [axis,cross,span] of [[3,7,177.8],[7,3,152.4]
  assert.deepEqual(railBolts.map(p=>p[cross]).sort((a,b)=>a-b),[-span,0,span])
  assert(railBolts.every(p=>p[11]===57.15))
 }
-// The 5.2 sheet must have exactly two Z levels. Mesh coordinates are
+const pads=current.parts.filter(row=>row[1].startsWith('Battery pad '))
+assert.equal(pads.length,10)
+for(const pad of pads){
+ assert.equal(pad[5],'PU foam')
+ assert(pad[9]>0&&!current.play[pad[3]],pad[1]+' must retain its CAD section')
+}
+const keepers=current.service.groups.filter(g=>g.name.startsWith('Keeper '))
+assert.equal(keepers.length,2)
+for(const keeper of keepers){
+ assert.equal(pads.filter(row=>keeper.ids.includes(row[0])).length,2,keeper.name)
+ assert.equal(keeper.ids.filter(id=>named('Battery swing keeper '+keeper.name.split(' ')[1]).some(row=>row[0]===id)).length,1)
+}
+const mountedPads=pads.filter(row=>!current.service.groups.some(g=>g.ids.includes(row[0])))
+assert.equal(mountedPads.length,6)
+assert(mountedPads.every(row=>row[6]==='Base'))
+// The battery, sling and keeper trajectories must still
+// match the sampled 5.2 motion. Added contact pads ride on each keeper.
+for(const group of v52.service.groups){
+ const next=current.service.groups.find(g=>g.name===group.name)
+ assert(next,group.name)
+ if(group.pin){
+  // A straight approach through the triangular guard opening clears the new roof.
+  assert.deepEqual(next.pin,group.pin)
+  assert.deepEqual(next.frames,group.frames.map(f=>f[3]===430?[f[0],0,-380,0,0]:f))
+  for(const k of ['axis','pivot','show'])assert.deepEqual(next[k],group[k])
+  continue
+ }
+ for(const field of ['frames','axis','pivot','scaleZ','show'])assert.deepEqual(next[field],group[field],group.name+' '+field)
+}
+assert.deepEqual(current.service.mechanisms,v52.service.mechanisms)
+// The sheet introduced in 5.2 must have exactly two Z levels. Mesh coordinates are
 // hundredths of a millimetre and the top is flush with the tube bottoms.
 const pans=named('Flat bellypan • 6061')
 assert.equal(pans.length,1)
@@ -118,9 +156,9 @@ assert.equal(named('LL4 through screw').length,4)
 assert.equal(named('Guard threaded standoff').length,6)
 const [liner]=named('Internal Seed liner')
 assert.equal(liner[6],'Lift')
-const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/ground.json',import.meta.url)))
+const numbers=JSON.parse(fs.readFileSync(new URL('../bio/v5.3/ground.json',import.meta.url)))
 assert(numbers.deployed.Kicker[0]>=30&&numbers.deployed.Intake[0]>=20)
-const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.2/as-built-channel.json',import.meta.url)))
+const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.3/as-built-channel.json',import.meta.url)))
 assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json',import.meta.url))))
 assert.equal(current.parts.length,counts.occurrences)
 assert.equal(current.solids,counts.solids)
@@ -147,8 +185,8 @@ for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upp
  const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean5.2.csv').toString('utf8')
-const custom=read('biobean5.2-custom.csv').toString('utf8')
+const bom=read('biobean5.3.csv').toString('utf8')
+const custom=read('biobean5.3-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
 assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
@@ -215,7 +253,7 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v5.2')
+assert.equal(m.bots[0].m.name,'BioBean v5.3')
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg)<.01)
 assert(Math.abs(m.bots[0].top-metrics.stowed.hi[2]*.001)<.001)
 assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
@@ -261,7 +299,7 @@ function checkEnvelope(model,version=currentBio){
  }
  model.tick(m.bots[0])
 }
-function checkService(b,model){
+function checkService(b,model,pack){
  const runs=profile(b).runs,study=runs.find(r=>r.id==='battery')
  if(b.bioRevision<5.2){assert(!study,'Battery service cannot be replayed on an older frame');return}
  assert(study)
@@ -280,7 +318,7 @@ function checkService(b,model){
  }
  const battery=nodes.get('3001')
  assert(battery?.name.startsWith('Battery • MK ES17-12')&&seen.has('3001'))
- const fixed=current.parts.filter(p=>p[2]===2||p[1]==='Flat bellypan • 6061'||p[1]==='Permanent deck clamp'||p[1]==='Drilled 2 × 1 rail')
+ const fixed=pack.parts.filter(p=>p[2]===2||p[1]==='Flat bellypan • 6061'||p[1]==='Permanent deck clamp'||p[1]==='Drilled 2 × 1 rail'||!seen.has(p[0])&&p[1].startsWith('Battery pad '))
  const sample=t=>{assert.deepEqual(study.sample(t),[]);applyPose(model,b)}
  sample(0)
  const home=new Map(fixed.map(row=>[row[0],nodes.get(row[0]).matrixWorld.clone()]))
@@ -325,19 +363,121 @@ function checkService(b,model){
  manualPose(b,{intake:0,drive:0,pitch:0,leg:0});applyPose(model,b)
  for(const id of seen)assert(nodes.get(id).matrixWorld.equals(identity),'Manual reset '+id)
 }
+// Both the inspector and six-robot render must carry every shield triangle
+// on the same rigid links. Sample the loaded and unloaded portions of the
+// four-bar sweep, including the lateral maximum before full extension.
+function checkShields(model){
+ const rows=current.parts.filter(row=>row[1].startsWith('Barn shield'))
+ const sides=new Set(rows.map(row=>row[6]))
+ assert(sides.has('TruckL')&&sides.has('TruckR'))
+ const guards=[]
+ model.traverse(obj=>{if(obj.isMesh&&obj.name.startsWith('Barn shield'))guards.push(obj)})
+ const vertices=rows.reduce((sum,row)=>sum+current.mesh[row[3]][0].length/3,0)
+ assert.equal(guards.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),vertices)
+ const pose=leg=>{
+  model.tick({...m.bots[0],leg,trackTravel:.10*leg})
+  model.updateMatrixWorld(true)
+ }
+ pose(0)
+ const points=guards.map(o=>new Box3().setFromObject(o,true).getCenter(new Vector3()))
+ const sweep=Math.acos(1-258/218)
+ for(const leg of [0,.25,.50,.75,.5*Math.PI/sweep,1]){
+  pose(leg)
+  for(const [i,guard] of guards.entries()){
+   const expected=new Vector3(0,Math.sign(points[i].y)*.218*Math.sin(leg*sweep),.218*(Math.cos(leg*sweep)-1))
+   const actual=new Vector3().setFromMatrixPosition(guard.matrixWorld)
+   assert(actual.distanceTo(expected)<1e-7,guard.name+' at '+leg)
+  }
+ }
+ pose(0)
+}
+function checkTreadReview(bot,model){
+ const traces=[]
+ model.traverse(o=>{
+  const rec=o.userData.records?.[0]
+  if(rec?.barnTrace)traces.push({r:rec,body:o,mat:o.material})
+ })
+ const treads=traces.filter(p=>p.r.label==='Barn traction loop')
+ assert.equal(treads.length,4)
+ assert.equal(traces.length,treads.length)
+ for(const name of ['TruckL','TruckR']){
+  const rows=current.parts.filter(row=>row[6]===name)
+  const pulleys=rows.filter(row=>row[1]==='Tandem • 36T HTD')
+  assert.equal(pulleys.length,3)
+  assert(pulleys.every(p=>current.axes[p[7]][2]==='track'&&current.axes[p[7]][3]===1))
+  const relays=rows.filter(row=>row[1]==='Barn relay • 24T HTD')
+  assert.equal(relays.length,4)
+  assert(relays.every(p=>current.axes[p[7]][2]==='track'&&current.axes[p[7]][3]===1))
+  // The two intermediate shafts share the corresponding relay and
+  // common pulley axes. Both output shafts drive the 30T treads.
+  const axes=relays.map(p=>p[7])
+  assert.equal(new Set(axes).size,4)
+  assert.equal(pulleys.filter(p=>axes.includes(p[7])).length,2)
+  assert.equal(rows.filter(p=>p[1]==='Barn traction 30T HTD'&&axes.includes(p[7])).length,2)
+  assert.equal(rows.filter(row=>row[1]==='Tandem belt').length,1)
+  assert.equal(rows.filter(row=>row[1]==='Barn relay belt').length,2)
+  assert.equal(rows.filter(row=>row[1]==='Track input belt').length,0)
+ }
+ const climb=profile(bot).runs.find(run=>run.id==='climb')
+ for(const t of [0,1.5,3,5,6.25]){
+  climb.sample(t)
+  const readings=Object.fromEntries(climb.readout(t))
+  const mm=length=>(length*1000).toFixed(1)+' mm'
+  assert.equal(readings['Drive belt'],mm(bot.trackTravel*36/30))
+  assert.equal(readings['Relay belt'],mm(bot.trackTravel*24/30))
+  assert.equal(readings.Tread,(bot.trackTravel*1000).toFixed(1)+' mm')
+ }
+ manualPose(bot,{intake:0,drive:0,pitch:0,leg:0,tread:0})
+ applyPose(model,bot)
+ model.traverse(obj=>{
+  if(!['Barn traction loop','Tandem belt','Barn relay belt'].includes(obj.name))return
+  const box=new Box3().setFromObject(obj,true)
+  assert(Math.max(box.max.y,-box.min.y)<.3556,obj.name+' outside rail when stowed')
+  if(obj.name!=='Barn relay belt')assert(Math.abs(box.max.y-box.min.y-.015)<.00002,obj.name+' width')
+  if(obj.name!=='Barn traction loop')assert(!obj.userData.records[0].beltPath)
+ })
+ const advance=stageParts(traces)
+ const scrub=tread=>{
+  manualPose(bot,{intake:0,drive:0,pitch:0,leg:100,tread})
+  applyPose(model,bot)
+  advance(bot,true)
+ }
+ scrub(0)
+ const checks=treads.map(({body})=>{
+  const floor=body.children.reduce((a,b)=>a.position.z<b.position.z?a:b)
+  assert(floor.visible)
+  return [floor,floor.position.x]
+ })
+ scrub(1)
+ // A rear-first climb moves the lower face toward the front of the chassis.
+ for(const [mark,x] of checks)assert(Math.abs(mark.position.x-x-.001)<1e-6)
+ scrub(37.5)
+ for(const side of ['L','R'])for(const end of [-1,1])for(const k of [0,1,2]){
+  const pulley=model.getObjectByName('Pod '+side+end+'-'+k)
+  assert(pulley&&Math.abs(pulley.rotation.y+Math.PI/2)<1e-8)
+ }
+ for(const {body,r} of traces){
+  assert(body.children.every(o=>o.scale.y*o.geometry.parameters.height<r.size[1]))
+  body.clear()
+ }
+ manualPose(bot,{intake:0,drive:0,pitch:0,leg:0,tread:0})
+ applyPose(model,bot)
+}
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,current]]){
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,current]]){
  const bot={...m.bots[0],bioRevision:version},preview=await robot(bot)
- checkService(bot,preview)
+ checkService(bot,preview,pack)
  assert.equal(preview.userData.bio.version,version)
  assert.equal(preview.userData.bio.occurrences,pack.parts.length)
  if(version>=5)checkEnvelope(preview,version)
+ if(version===currentBio){checkShields(preview);checkTreadReview(bot,preview)}
 }
 chassis.inspect=false
 const field=await cad('beforecore')
 const body=await robot(m.bots[0])
 const size=()=>new Box3().setFromObject(body,true).getSize(new Vector3())
 checkEnvelope(body)
+checkShields(body)
 assert.equal(m.inventory(),60);assert.equal(m.pieces.length,0)
 assert(m.bots.every(b=>b.load===1))
 let double=false,spill=false,climb=false,returned=false
@@ -371,7 +511,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+current.solids+' v5.2 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v5.3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

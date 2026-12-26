@@ -1,0 +1,10 @@
+PXsocket 1474 180 0 0.0
+PXsocket 1474 90 25 39.720819
+PXsocket 1474 270 25 39.721039
+PXsocket 1474 150 25 10.799066
+PXsocket 1474 30 25 65.423726
+PXsocket 1473 180 0 0.0
+PXsocket 1475 180 0 0.0
+1473 PXcoupler -18 0 0.0
+1474 PXcoupler -18 0 0.0
+1475 PXcoupler -18 0 0.0

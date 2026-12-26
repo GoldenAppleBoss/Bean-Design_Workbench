@@ -17,6 +17,8 @@ body:has(#review:not([hidden]))>section{grid-template-columns:clamp(224px,19vw,3
 .rv-meta{background:#f2f6fb;padding:9px 6px;border-radius:6px;margin:10px 0}
 .rv-meta span{padding:0 9px;flex:1;color:#526477;font-size:11px}
 .rv-meta span+span{border-left:1px solid #d3dce6}
+.rv-meta.rv-four{display:grid;grid-template-columns:1fr 1fr;row-gap:8px}
+.rv-meta.rv-four span:nth-child(odd){border-left:none}
 .rv-meta b{font-size:13px;white-space:nowrap;display:block;color:#162e49;font-variant-numeric:tabular-nums}
 .rv-note{font-size:12px;color:#263f53;margin:9px 0;line-height:1.5}
 .rv-runs,.rv-options,.rv-actions,.rv-drive{flex-wrap:wrap}

@@ -19,7 +19,7 @@ function reset(b){
  Object.assign(b,{indexAngle:0,meterAngle:0,trackTravel:0,deploy:0,rollerDown:0,leg:0,mouth:0,roll:0,roller:0,rollerAngle:0,flyAngle:0,belt:0,rotor:0,hang:null,feeding:null,job:null,exitPose:null,rpm:0,lift:0,sequence:0,traverse:0})
 }
 export function manualStudy(b,p){
- if(b.m.game==='beforecore')Object.assign(b,{serviceTime:0,mouth:p.pitch||p.leg?0:p.intake/100,deploy:p.leg?0:(p.pitch||0)/100,leg:(p.leg||0)/100,indexAngle:b.roller*.57,meterAngle:b.roller*.57,trackTravel:0,rollerAngle:b.roller,flyAngle:b.rotor})
+ if(b.m.game==='beforecore')Object.assign(b,{serviceTime:0,mouth:p.pitch||p.leg?0:p.intake/100,deploy:p.leg?0:(p.pitch||0)/100,leg:(p.leg||0)/100,indexAngle:b.roller*.57,meterAngle:b.roller*.57,trackTravel:(p.tread||0)*.001,rollerAngle:b.roller,flyAngle:b.rotor})
  if(b.m.game==='crystal')Object.assign(b,{exitPose:null,job:null,rollerDown:b.deploy,roll:b.roller,sequence:p.sequence,traverse:p.traverse})
 }
 function heist(b){
@@ -182,6 +182,15 @@ function seeds(b){
     b.leg=leg;b.trackTravel=tread
     b.hang={up:rise,forward,pitch,barn:true};return []
    }}]
+ if(b.bioRevision>=5.3){
+  // The 36T common drive, 24T relays and 30T traction loops turn 1:1.
+  // Display pitch travel without drawing marks through the covers.
+  runs.find(r=>r.id==='climb').readout=t=>{
+   const {rise,tread}=barnPose(t)
+   const mm=x=>(x*1000).toFixed(1)+' mm'
+   return [['Rise',mm(rise)],['Tread',mm(tread)],['Drive belt',mm(tread*36/30)],['Relay belt',mm(tread*24/30)]]
+  }
+ }
  if(b.bioService)runs.push(batteryReview(b,reset))
  function egg(pos,held){
   const [angle,scale]=seedShape(pos[0],0,pos[2])

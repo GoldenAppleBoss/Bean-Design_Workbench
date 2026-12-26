@@ -8,17 +8,18 @@ function prep(p,team,inspect){
  const buckets=new Map(),tally={}
  for(const [id,name,system,k,paint,mat,link,spin,m,g] of p.parts){
   const track=/^T\d+$/.test(spin),pc=mat==='Polycarbonate'
+  const shield=name.startsWith('Barn shield')
   const phase=track?(tally[spin]=(tally[spin]||0)+1)-1:0
-  if(!inspect&&(/SHCS|BHCS|Flanged bearing|shank|washer|fastener|socket|Rim screw|Bearing shield|Inner race|Beam shim|indicator|lever|rivet|Bearing OD|Tire lock|collar/.test(name)||track&&phase%8))continue
+  if(!inspect&&!shield&&(/SHCS|BHCS|Flanged bearing|shank|washer|fastener|socket|Rim screw|Bearing shield|Inner race|Beam shim|indicator|lever|rivet|Bearing OD|Tire lock|collar/.test(name)||track&&phase%8))continue
   // The R / L fork and wheel share a yaw pivot, but only the tire rolls.
   // Split these otherwise stationary fork meshes before batching.
   const corner=name.match(/^(Front|Rear) ([RL]) .*MK5n[AB] (steering fork|wheel and tread)$/)
   const pod=corner?2*Number(corner[1]==='Front')+Number(corner[2]==='L'):-1
   const joint=track&&!inspect?'':spin
-  const key=inspect?id:[link,joint,pc,pod].join(':')
+  const key=inspect?id:[link,joint,pc,pod,shield].join(':')
   if(!buckets.has(key))buckets.set(key,{link,joint,pc,pod,phase,rec:{start:0,studyId:id,label:name,drawing:'1833-26o-'+id,assembly:p.assemblies[system],review:p.review?.[id]??p.review?.[name],mat,g,link,spin},positions:[],rgb:[],idx:[]})
   const {positions,rgb,idx}=buckets.get(key)
-  const [a,b]=(!inspect&&p.play?.[k])||p.mesh[k],base=positions.length/3
+  const [a,b]=(!inspect&&!shield&&p.play?.[k])||p.mesh[k],base=positions.length/3
   const c=new T.Color(!inspect&&/Bumper cover|Energy absorber|welt/.test(name)?team:paint)
   for(let j=0;j<a.length;j+=3){
    const x=a[j]/100,y=a[j+1]/100,z=a[j+2]/100
@@ -104,7 +105,10 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
   if(inspect){
    obj.userData.records=[rec]
    const traction=rec.label==='Barn traction loop'
-   if(traction||['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label)){
+   // The 5.3 common belt is enclosed. Its pulleys turn inside the
+   // physical covers. Only the working treads get motion witnesses.
+   const enclosed=version>=5.3&&link.startsWith('Truck')&&!traction
+   if(!enclosed&&(traction||['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label))){
     // The outside loop is the convex hull of the extruded band in side view.
     const v=geo.attributes.position,pts=[]
     for(let j=0;j<v.count;j++)pts.push(new T.Vector2(v.getX(j)*1000,v.getZ(j)*1000))
@@ -120,8 +124,11 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     const pick=link==='Lift',upper=mid.z>.25
     const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'||rec.label==='Upper companion belt'
     const crawler=link.startsWith('Truck')
-    const speed=crawler ? .8 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
-    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:crawler?'trackTravel':fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:traction?-1:version>=3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
+    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    // The side-view hull runs from -X to +X along its bottom.
+    // During a rear-first climb the lower working face travels toward +X.
+    if(traction&&version>=5.3)rec.barnTrace=true
+    Object.assign(rec,{beltPath:path.map(q=>q.toArray()),center:[0,mid.y,0],size:box.getSize(new T.Vector3()).toArray(),bioDrive:crawler?'trackTravel':fly?'flyAngle':pick?'rollerAngle':link==='Pitch'?'meterAngle':'indexAngle',advance:traction?(version>=5.3?1:-1):version>=3?speed:(pick||upper?-.020:.035)*(pick?1:upper?1.75:1)})
    }
   }
   parent.add(obj)

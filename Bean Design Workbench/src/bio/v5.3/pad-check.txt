@@ -1,0 +1,16 @@
+Nominal cut-stock fit, all linear dimensions in mm.
+ID     role              gap     bonded area   initial contact patch (mm^2)
+3070   front lower       0.610      278.1                278.1
+3071   front upper       0.610      198.1                170.2
+3072   front lip         0.664      318.1                282.3
+3073   rear upright      0.610      670.1                670.1
+3074   rear lip          0.664      318.1                289.6
+3075   front lower       0.610      278.1                278.1
+3076   front upper       0.610      198.1                170.2
+3077   front lip         0.664      318.1                282.3
+3078   rear upright      0.610      670.1                670.1
+3079   rear lip          0.664      318.1                289.6
+Ten pads, estimated mass 3.627 g, density 0.64 g/cm^3.
+One end travel at 1 g net relative acceleration, starting at rest. Energy at first contact 57.49 to 35.07 mJ (39.0% less).
+Upward travel at 1 g net relative acceleration, starting at rest. Energy at first contact 60.60 to 38.18 mJ (37.0% less).
+No static preload. Illustrative travel model only. Delivered force, retention and bond life require testing.

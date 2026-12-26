@@ -17,25 +17,26 @@ runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
-assert.equal(data.biobean.all.length,13)
+assert.equal(data.biobean.all.length,14)
 assert.equal(data.biobean.current.id,'biobean')
-assert.equal(data.biobean.current.label,'BioBean v5.2')
+assert.equal(data.biobean.current.label,'BioBean v5.3')
 assert.equal(library.biobean.name,data.biobean.current.label)
-assert.deepEqual(data.biobean.all.slice(1,6).map(v=>[v.id,v.label,v.count]),[
+assert.deepEqual(data.biobean.all.slice(1,7).map(v=>[v.id,v.label,v.count]),[
+ ['biobean5.2','BioBean v5.2',2120],
  ['biobean5.1','BioBean v5.1',1973],
  ['biobean5','BioBean v5',1941],
  ['biobean4','BioBean v4',1730],
  ['biobean3','BioBean v3.1',1683],
  ['biobean2','BioBean v2',2862]
 ])
-assert.equal(data.biobean.all[6].id,'bio-G')
+assert.equal(data.biobean.all[7].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
 for(const id of Object.keys(library)){
  const row=versions.find(v=>v.id===id)
  assert(row?.src?.match(/\?v=[0-9a-f]+$/),'Missing or stale roster cover for '+id)
 }
 const projectCovers=versions.filter(v=>v.src?.startsWith('assets/robots/covers/'))
-assert.equal(new Set(projectCovers.map(v=>v.src)).size,29)
+assert.equal(new Set(projectCovers.map(v=>v.src)).size,30)
 for(const v of projectCovers){
  const png=read('../covers/'+v.src.split('/').at(-1))
  assert.equal(png.toString('ascii',1,4),'PNG',v.id)
@@ -66,7 +67,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5.2 checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5.3 checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)
