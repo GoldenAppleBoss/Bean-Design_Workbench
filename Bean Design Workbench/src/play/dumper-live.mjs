@@ -96,7 +96,7 @@ function setMotion(b,h,sim,feed){
  // phase during short RPM dips only while the driver holds the trigger.
  // Run the paired kickers during discharge as well as pickup to keep
  // the last ball from resting in the throat of the folding collector.
- const firing=feed||!!b.wantFire&&sim.options.compress
+ const firing=feed||!!b.wantFire&&(h.hopperFirst!==false||sim.options.compress)
  const intake=!firing&&(b.intaking&&!b.fold||b.cargo.some(c=>c.pick))
  const stow=!intake&&!firing&&b.load<=8
  const compress=firing&&!b.transit

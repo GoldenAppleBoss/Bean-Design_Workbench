@@ -215,7 +215,7 @@ class Fuel{
   this.netLoad=this.armLoad=this.wallLoad=this.foldRate=this.wallRate=this.stage=this.startPress=0
   this.pending=this.nextRow=this.lastRow=this.pressSince=0;this.queue=[]
   this.unwinding=false;this.lastExit=0;this.relief=0;this.jogs=0
-  this.settled=null;this.pulses=0
+  this.settled=null;this.pulses=0;this.pressStarted=false
   this.pid={amplitude:0,target:0,torque:0,resistance:0,backing:false,cycles:0,elapsed:0,integral:0,phase:0,running:false,interlock:false}
   this.net=new Cover(this.options.crown,this.options.stiffness)
   this.angles={};this.shafts=speeds(this.options);this.load={}
@@ -403,7 +403,13 @@ class Fuel{
   const auto=o.compress??(this.mode==='full'||this.mode==='burst')
   const clear=!this.pending&&(this.mode!=='pickup'||this.time-this.lastRow>.52)
   if(!auto||!clear)this.pressSince=this.time
-  const active=auto&&clear&&(this.stage||left<=20||this.time-Math.max(this.lastExit,this.pressSince||0)>1.2)
+  // Start one force-limited press on the first discharge tick, even
+  // with a full hopper or a pending stream. Reopen to admit later rows.
+  if(!auto)this.pressStarted=false
+  const initialPress=auto&&o.hopperFirst&&!this.pressStarted
+  if(initialPress)this.pressStarted=true
+  const pressing=auto&&o.hopperFirst&&(initialPress||this.stage===1||this.stage===2)
+  const active=pressing||auto&&clear&&(this.stage||left<=20||this.time-Math.max(this.lastExit,this.pressSince||0)>1.2)
   let goal=auto?0:clamp(o.fold||0,0,108),front=auto?24.94:clamp(o.wall??minimum(goal),13.34,24.94)
   const moving=auto&&clear&&left>0&&o.jog!==false
   if(!active){
@@ -413,7 +419,10 @@ class Fuel{
   if(this.stage===1){
    front=13.34
    if(!this.startPress&&this.fold<=1.5)this.startPress=this.time
-   if(this.wall<13.36||this.startPress&&this.time-this.startPress>1.05){
+   // Leave room for the next incoming row during continuous pickup.
+   // A loaded discharge has no pending ground queue and gets full travel.
+   const pressTime=this.pending ? .16 : 1.05
+   if(this.wall<13.36||this.startPress&&this.time-this.startPress>pressTime){
     this.stage=2;this.startPress=0;this.pulses=0
    }
   }else if(this.stage===2){
@@ -442,7 +451,10 @@ class Fuel{
   const diff=front-this.wall
   const target=Math.sign(diff)*Math.min(27,Math.sqrt(2*210*Math.abs(diff)))
   const external=this.wallLoad/(1.6*inch)
-  const a=clamp(clamp((target-this.wallRate)/DT,-240,240)-external,-1180,1180)+external
+  // Peak inward effort only during a commanded press. Keep the original
+  // holding and return limits and let measured contact forces stall the ram.
+  const inward=this.stage===1&&diff<0?80/(1.6*inch):1180
+  const a=clamp(clamp((target-this.wallRate)/DT,-240,240)-external,-inward,1180)+external
   this.wallRate=clamp(this.wallRate+a*DT,-27,27)
   this.wall=clamp(this.wall+this.wallRate*DT,13.34,24.94)
   if(this.wall===13.34||this.wall===24.94)this.wallRate=0

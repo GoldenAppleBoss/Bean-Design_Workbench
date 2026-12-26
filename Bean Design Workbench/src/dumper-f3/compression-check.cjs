@@ -10,6 +10,13 @@ function run(mode,hopperFirst,jog,seed=0,hardness=12.25){
  const ground=mode==='pickup',count=ground?96:36
  const o={compress:true,hopperFirst,jog,count,lanes:4,speed:1.07,approach:74,hardness}
  sim.reset(mode,o)
+ if(hopperFirst){
+  const x=sim.wall
+  sim.tick()
+  assert.equal(sim.stage,1)
+  assert(sim.wall<x,'Expected inward travel on the first solver tick')
+  sim.reset(mode,o)
+ }
  let n=seed
  const rand=()=>((n=(n*1664525+1013904223)>>>0)/4294967296-.5)
  if(seed)for(const {p} of sim.balls){p[0]+=rand()*.16;p[1]+=rand()*.16;p[2]+=rand()*.12}

@@ -187,7 +187,7 @@ export function spec(c,teams,w,label,nums){
   return r()<a*.78?0:r()<.58?1:2
  })
  const selection=c.game==='beforecore'?styles[0]:styles
- return {game:c.game,w,label,seed,selection,slots,nums,key:[slots.some(s=>s.id==='dumper')?'f3-52-pid':'referee1',c.skill,seed,...nums,...slots.map(x=>x.id)].join('-')}
+ return {game:c.game,w,label,seed,selection,slots,nums,key:[slots.some(s=>s.id==='dumper')?'f3-52-press0':'referee1',c.skill,seed,...nums,...slots.map(x=>x.id)].join('-')}
 }
 function blank(){return {auto:0,left:0,autoCoral:0,end:0,processor:0,fuel:0,levels:[0,0,0,0],score:0,pts:[]}}
 export function physical(f){

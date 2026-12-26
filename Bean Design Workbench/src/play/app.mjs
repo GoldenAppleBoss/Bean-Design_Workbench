@@ -574,7 +574,7 @@ $('#batch').onclick=()=>{
   $('#series').textContent='Loading physics…'
   worker=new Worker('series.js',{type:'module'})
   worker.onerror=()=>{$('#series').textContent='Series interrupted. Try a smaller run.';$('#run').disabled=false;worker.terminate()}
-  const input={game:key,selection,slots,models:library,custom:custom[key]?.bars||[],count,seed:+$('#seed').value>>>0}
+  const input={hopperFirst:hopperFirst.checked,game:key,selection,slots,models:library,custom:custom[key]?.bars||[],count,seed:+$('#seed').value>>>0}
   worker.onmessage=({data})=>{
    if(data.ready){worker.postMessage(input);return}
    if(data.fraction!=null){$('#series').textContent='Match '+data.match+' of '+count+' · '+Math.floor(data.fraction*100)+'%';return}

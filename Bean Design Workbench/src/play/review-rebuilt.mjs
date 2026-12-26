@@ -129,8 +129,8 @@ function fullHopper(b){
  function stepsFor(options){
   const {frames,hold,first,last,initial,remaining,departed,spilled,jogs,backoffs,hopperFirst}=run(options)
   return [
-   step('Hold settled load',hold/60,initial.hopper+' balls in the hopper, '+initial.throat+' at the throat and '+initial.nip+' at the shooter nip. The net starts with '+initial.contacts+' contact points.'),
-   step('Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
+   ...(hold?[step('Hold settled load',hold/60,initial.hopper+' balls in the hopper, '+initial.throat+' at the throat and '+initial.nip+' at the shooter nip. The net starts with '+initial.contacts+' contact points.')]:[]),
+   step(hopperFirst?'Press and spin up':'Spin up',(first-hold)/60,'The roller banks start feeding once the drum reaches operating speed.'),
    step('Unload',(last-first)/60,hopperFirst?'Watch the wall press while the collector stays down, then clear the folding arm.':'Watch the collector lift first. The wall follows the arm clearance profile.'),
    step('Settle',(frames.length-1-last)/60,departed+' cleared the hood, '+remaining+' stayed in the robot and '+spilled+' spilled. The intake completed '+jogs+' pulses and backed off '+backoffs+' times.')
   ]

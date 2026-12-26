@@ -20,7 +20,7 @@ function record(m,hopperFirst){
  b.body.setRotation({x:0,y:0,z:Math.sin(b.a/2),w:Math.cos(b.a/2)},true)
  h.hopperFirst=hopperFirst
  const sim=settleF3(b,f3.reviewLoad)
- const frames=[],hold=60,rounded=n=>Math.round(n*1e5)/1e5
+ const frames=[],hold=hopperFirst?0:60,rounded=n=>Math.round(n*1e5)/1e5
  let first=0,last=0
  for(let tick=0;tick<=600;tick++){
   const pieces=b.cargo.map(c=>cargoPos(b,c).map(rounded))
