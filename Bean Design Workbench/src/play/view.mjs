@@ -254,7 +254,7 @@ export class Arena{
    }
    const [bx,by,up]=climbOrigin(b)
    const pose=attitude(b),z=up+pose.lift
-   body.rotation.set(pose.roll+(b.hang?.roll||0),pose.pitch+(b.hang?.pitch||0),b.a,'ZYX')
+   body.rotation.set(pose.roll+(b.hang?.roll||0),pose.pitch+(b.hang?.pitch||0),b.a+(b.hang?.yaw||0),'ZYX')
    body.position.set(bx,by,z+(['beforecore','crystal'].includes(b.m.game)?.001:b.m.game==='rebuilt'?.004:.017))
    if(b.panelReserve){
     vec.set(.15,0,1.06).applyQuaternion(body.quaternion).add(body.position)

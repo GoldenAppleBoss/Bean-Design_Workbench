@@ -81,7 +81,9 @@ export function reefFlora(b,root,updates,kit,tools){
   const [cx,,cz]=grip(q),d=toolBack(q,clearance),a=pitch(q)
   const x=cx-d*Math.cos(a),target=cz+d*Math.sin(a)
   const wait=!q.load&&!q.placing&&!q.acquire
-  const folded=1-Math.max((q.deploy??0)*(1-lift(q)),q.hang?.reach||0)
+  // The side climber has its own linkage. Leave the empty wrist above
+  // the folded front rollers while the robot pulls up to the cage.
+  const folded=1-(q.deploy??0)*(1-lift(q))
   const z=wait?Math.max(target,.49+(height-.49)*folded):target
   const available=Math.max(0,Math.min(1,(z-height+.12)/.12))
   return {x,z,fold:folded*(wait?1:.35+.65*available)}
@@ -447,10 +449,11 @@ export function reefFlora(b,root,updates,kit,tools){
    boom.rotation.y=-angle
    slider.position.set(.161+(track-.161)*r,0,.252)
    pawl.rotation.y=-(q.hang?.close||0)*.61
-   const span=len+(.555-len)*r
-   const travel=span-.537
+   // Nest both tubes at the shoulder before the pull. Fold the tool
+   // back above the front bumper as the boom swings down.
+   const travel=(len-.537)*(1-r)
    stages[1].position.x=travel*.5;stages[2].position.x=travel
-   wrist.rotation.y=(a+angle)*(1-r)+.06*r
+   wrist.rotation.y=(a+angle)*(1-r)+(.06-2.18*(q.hang?.lift||0))*r
   })
  }
  // Aurelia. Coaxial independent collect arms, four blue frames nested in
@@ -576,7 +579,10 @@ export function reefFlora(b,root,updates,kit,tools){
    const {x,z,fold}=transfer(q,.842,.255)
    coral.rotation.y=-1.87*fold
    const brace=q.hang?.reach||0
-   algae.rotation.y=(-1.32*fold+(q.type==='algae'?.22:-.21)*(1-fold))*(1-brace)+.30*brace
+   // The bracing stroke starts at the folded stop. Only the algae
+   // collector moves, leaving the coral roller inside the bumper.
+   const collecting=-1.32*fold+(q.type==='algae'?.22:-.21)*(1-fold)
+   algae.rotation.y=collecting*(1-brace)+(-1.32+.30)*brace
    // Solve tilt and slide together so the tool follows the carried piece.
    const dx=x+.053-.133*Math.cos(pitch(q)),h=z+.133*Math.sin(pitch(q))-.198
    const L=Math.sqrt(Math.max(.014,dx*dx+h*h-.307**2))

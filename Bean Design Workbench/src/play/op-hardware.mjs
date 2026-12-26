@@ -34,7 +34,10 @@ export function lightningAux(root,updates,kit,tools){
    }
   }).name=s>0?'P200-R1 · Cradle and sensors':'P201-R1 · Cradle and sensors'
  }
- const frame=group(root,.108,-.226,.193),arm=group(frame),spool=group(frame,-.085,0,.065)
+ // The lightweight inspector uses the drawing frame. Present the A60
+ // guides out of -Y, the same +Y side as the rotated match assembly.
+ const frame=group(root,.094,-.195,.193),arm=group(frame),spool=group(frame,-.085,0,.065)
+ frame.rotation.z=-pi/2
  frame.name='Climber winch';arm.name='Climber arm';spool.name='Winch drum'
  attach(frame,(put,bar)=>{
   for(const s of signs){

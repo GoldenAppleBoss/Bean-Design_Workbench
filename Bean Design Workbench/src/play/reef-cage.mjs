@@ -18,20 +18,34 @@ function mount(face,offset,pivot,height,reach,z,rotation,lean,rise,times,device)
 }
 export const mounts={
  manta:   mount('left', .0508,.3429,.320,.498,.390, 88,  3,.164,[1.13,.30,.23,1.50],'Side grapple'),
- op25:    mount('left', .094,.3236,.502,.492,.428, 86,  5,.100,[.64,.29,.19,.87],'Side guides'),
+ op25:    mount('left', .094,.3236,.502,.492,.428,124,  9,.176,[.64,.29,.19,.87],'Side guides'),
  citrus25:mount('right',-.075,.205,.321,.438,.440, 85, -3,.176,[.83,.52,.19,1.41],'Capture wheels'),
  baja25:  mount('left', .080,.235,.235,.515,.462, 90,  5,.174,[.98,.43,.29,1.98],'Sprung barb'),
- spectre: mount('rear', 0,.223,.289,.475,.585, 90, -5,.132,[.96,.22,.10,1.18],'Sliding latch'),
+ spectre: mount('rear', 0,.223,.289,.475,.585, 87,  0,.132,[.96,.22,.10,1.18],'Sliding latch'),
  aurelia: mount('left',-.005,.208,.262,.506,.438, 83,  5,.166,[.92,.37,.19,1.25],'Powered hoop'),
- firefly: mount('left', .083,.219,.371,.484,.448, 86,  4,.140,[.75,.42,.18,1.07],'Magnetic wheels'),
- bread25: mount('right',.021,.243,.206,.478,.431, 88,  3,.160,[.61,.41,.18,1.50],'Spring spear'),
+ firefly: mount('left', .083,.219,.371,.484,.448, 72,  2,.122,[.75,.42,.18,1.07],'Magnetic wheels'),
+ bread25: mount('right',.021,.243,.206,.478,.431, 75,  7,.125,[.61,.41,.18,1.50],'Spring spear'),
  undertow:mount('right',.060,.268,.307,.499,.414, 84, -4,.153,[.53,.34,.13,.95],'Roller claw'),
- daisy25: mount('rear',-.005,.282,.206,.506,.451, 89,  5,.189,[.88,.42,.20,2.80],'Harpoon'),
- vortex25:mount('left', .039,.236,.206,.490,.431, 81,  5,.155,[.87,.41,.24,1.83],'Cage jack'),
+ daisy25: mount('rear',-.005,.282,.206,.506,.451, 76,  3,.156,[.88,.42,.20,2.80],'Harpoon'),
+ vortex25:mount('left', .039,.236,.206,.490,.431, 88,  3,.155,[.87,.41,.24,1.83],'Cage jack'),
  coral:   mount('front',0,.125,.214,.474,.761,0,0,.190,[1.32,.48,.20,1.73],'Shallow hooks'),
  algae:   mount('front',0,.125,.214,.480,.558,0,0,.238,[1.09,.45,.20,1.84],'Deep hooks'),
  flex:    mount('front',0,.125,.214,.489,.558,0,0,.219,[1.23,.40,.20,1.68],'Deep hooks'),
  kit25:   mount('front',0,0,0,.595,0,0,0,0,[],'Park')
+}
+// Measured in the approach frame. The match footage in reef-cage.md
+// constrains the order, direction and relative extent of these motions.
+// Distances and angles are estimates, not camera calibration results.
+// Final travel under the guides (m), suspended pitch excursion (deg),
+// twist excursion (deg), resting yaw (deg). No film fit for practice rigs.
+const responses={
+ manta:[.095,7,-8,-3],op25:[.057,9,19,5],citrus25:[.085,6,10,3],
+ baja25:[.074,6,-6,-2],spectre:[.095,10,15,3],aurelia:[.067,4,-8,-2],
+ firefly:[.087,7,10,3],bread25:[.070,6,-7,-2],undertow:[.061,6,6,2],
+ daisy25:[.073,4,-5,-1],vortex25:[.079,5,12,3]
+}
+for(const [id,[travel,pitch,twist,yaw]] of Object.entries(responses)){
+ Object.assign(mounts[id],{travel,pitch:pitch*rad,twist:twist*rad,yaw:yaw*rad,settle:1.55})
 }
 export function cageDock(b){
  const {s}=b,p=mounts[mechanism(b)]
@@ -39,12 +53,12 @@ export function cageDock(b){
  // Single-post grippers straddle the nearer of the two leading pipes.
  // Paired hooks and split harpoons straddle the cage centre.
  const post=['manta','baja25','bread25','daisy25','vortex25','coral','algae','flex','kit25'].includes(mechanism(b))?0:Math.sign(p.offset||1)*pipe
- return {x:s*(p.reach+pipe),y:cy+s*(p.offset-post),a:(s>0?PI:0)-p.a,
+ return {x:s*(p.reach+pipe+(p.travel||0)),y:cy+s*(p.offset-post),a:(s>0?PI:0)-p.a,
   cy,post,seat,z:p.z+carpet,device:p.device,face:p.face}
 }
 export function cagePose(b){
  const {s,dock:d}=b
- return {x:0,y:d.cy,z:d.seat===1?shallowEye:deepEye,tilt:b.hang?.tilt||0,s}
+ return {x:0,y:d.cy,z:d.seat===1?shallowEye:deepEye,tilt:b.hang?.tilt||0,yaw:b.hang?.yaw||0,s}
 }
 // At park the bumper, not the chassis origin, must intersect the barge
 // rectangle. Its width straddles midfield and reaches the guardrail.
@@ -80,19 +94,22 @@ export function settleBarge(m){
 export function cageMotion(t,b,o){
  const id=mechanism(b),p=mounts[id],d=b.dock
  const [present,catchTime,verify,haul]=p.times,lock=present+catchTime,start=lock+verify
- o.duration=start+haul
+ o.duration=start+haul+(p.settle||0)
  o.reach=ease(t/present);o.close=ease((t-present)/catchTime)
  o.contact=t>=present;o.clamped=t>=lock
- const u=o.lift=ease((t-start)/haul)
- const tilt=o.tilt=p.rotation*u,lean=p.lean*u*u
- o.phase=t<present?p.device+' · deploy':t<lock?'Capture cage':t<start?'Tension winch':u===1?'Hanging':tilt?'Rotate cage':'Raise chassis'
- o.roll=lean*p.ny;o.pitch=-lean*p.nx
+ const progress=(t-start)/haul,u=o.lift=ease(progress)
+ // Daisy levers the cage over first. Finish the vertical pull with the
+ // shoulder already balanced instead of turning until the winch stops.
+ const daisy=id==='daisy25',turn=daisy?ease(progress/.74):u
+ const pullFraction=daisy?ease((progress-.38)/.62):p.rotation?u*u:u
+ const tilt=p.rotation*turn,lean=p.lean*(daisy?pullFraction:u*u)
+ o.settling=u===1&&t<o.duration
+ o.phase=t<present?p.device+' · deploy':t<lock?'Capture cage':t<start?'Tension winch':o.settling?'Settling':u===1?'Hanging':tilt&&turn<1?'Rotate cage':'Raise chassis'
  // The top of the chain stays on the truss. The lower plate rotates away
  // from the robot. Compute its pipe position in the approach plane.
  const drop=(d.seat===1?shallowEye:deepEye)-d.z
- const advance=drop*sin(tilt)+pipe*(1-cos(tilt))
  const height=p.z+drop*(1-cos(tilt))-pipe*sin(tilt)
- const rise=p.rise*(p.rotation?u*u:u)
+ const rise=p.rise*pullFraction
  let x=p.reach,z=p.z-rise
  if(id==='spectre'){
   // 2910 grabs near the top, pivots down to the front bumper and
@@ -111,9 +128,26 @@ export function cageMotion(t,b,o){
   z=p.height+p.length*sin(angle)
   o.swing=angle-atan2(p.z-p.height,p.reach-p.pivot)
  }
- const pull=p.reach+advance-(x*cos(lean)-z*sin(lean))
- o.forward=pull*p.nx;o.side=pull*p.ny
- o.up=u?height-(z*cos(lean)+x*sin(lean)):0
+ // Keep the arm and pipe locked together. The last part of the pull
+ // excites a damped pendulum about the chain eye, with a slower twist.
+ // A late capture can finish scoring before the swinging has died away.
+ const after=max(0,t-start-haul),loaded=daisy?ease((progress-.91)/.09):ease((u-.64)/.36)
+ const amplitude=p.settle?loaded*Math.exp(-1.95*after)*(1-ease((after-1.06)/.49)):0
+ const deflection=amplitude*(p.pitch||0)*cos(Math.sqrt(9.81/.49)*after)
+ const angle=o.tilt=tilt+deflection,bank=lean+deflection
+ const yaw=o.yaw=(p.yaw||0)*loaded+amplitude*(p.twist||0)*cos(3.6*after)
+ o.roll=bank*p.ny;o.pitch=-bank*p.nx
+ const advance=drop*sin(angle)+pipe*(1-cos(angle))
+ const barHeight=p.z+drop*(1-cos(angle))-pipe*sin(angle)
+ const pull=p.reach+advance-(x*cos(bank)-z*sin(bank))
+ const travel=(p.travel||0)*ease((t/present-.18)/.82)
+ // Manta passes through the guides and backs out onto the hook before tension.
+ const overrun=id==='manta'?.027*ease((t/present-.65)/.35)*(1-o.close):0
+ const ax=pull-p.reach-pipe,ay=d.post-p.offset
+ const along=travel+overrun+pull+ax*(cos(yaw)-1)-ay*sin(yaw)
+ const across=ax*sin(yaw)+ay*(cos(yaw)-1)
+ o.forward=along*p.nx-across*p.ny;o.side=along*p.ny+across*p.nx
+ o.up=u?barHeight-(z*cos(bank)+x*sin(bank)):0
  o.grip=[p.nx*x-p.ny*p.offset,p.ny*x+p.nx*p.offset,z]
  o.gripPitch=lean-tilt
  if(id==='manta'){

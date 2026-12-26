@@ -204,12 +204,14 @@ function touchesCage(b,owner){
  // Project only the portion of a tilting cage low enough to touch the
  // robot. Use the narrower upper shell for a shallow cage.
  const p=cagePose(owner),vertical=cos(p.tilt)
- const top=max(b.top||0,(b.elevator||0)+.11),z=p.z-.668*vertical
+ const top=max(b.top||0,(b.elevator||0)+.11),z=p.z-(vertical>0?.668:.058)*vertical
  if(top<z)return false
- const near=max(.058,(p.z-top)/max(.00001,vertical)),far=.668
+ const near=vertical>0?max(.058,(p.z-top)/vertical):.058,far=vertical<0?min(.668,(p.z-top)/vertical):.668
  const x=p.x-p.s*(near+far)/2*sin(p.tilt),width=.094+(far-near)/2*sin(p.tilt)
  const shape=z<=.25?b:{x:b.x,y:b.y,a:b.a,hx:min(.333,b.hx-.041),hy:min(.333,b.hy-.045)}
- return rect(shape,x,p.y,width,.094)
+ if(!p.yaw)return rect(shape,x,p.y,width,.094)
+ const dx=shape.x-p.x,dy=shape.y-p.y,c=cos(p.yaw),s=sin(p.yaw)
+ return rect({...shape,x:p.x+dx*c+dy*s,y:p.y+dy*c-dx*s,a:shape.a-p.yaw},x,p.y,width,.094)
 }
 const ownCage=(m,b)=>b.hang?.contact||b.hang?.clamped||
  abs(b.x)<1.5&&m.bots.some(owner=>owner.team===b.team&&touchesCage(b,owner))

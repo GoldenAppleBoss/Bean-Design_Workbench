@@ -66,7 +66,7 @@ export function splitCages(field){
    frame.geometry=shape.frame;chain.geometry=shape.chain
    chain.position.set(pose.x,pose.y,pose.z)
    frame.position.copy(chain.position)
-   frame.rotation.y=pose.s*pose.tilt
+   frame.rotation.set(0,pose.s*pose.tilt,pose.yaw,'ZYX')
   }
  }
  return field
@@ -84,14 +84,24 @@ export function cageRig(root,b,updates,{chassis,shapes}){
  arm.name='Cage shoulder';arm.position.set(p.pivot,p.offset,p.height);mount.add(arm)
  tip.name='Cage hook';tip.position.x=p.length;arm.add(tip)
  const half=daisy?.151:wheel?.077:.038
+ const winch=daisy||jack,drumX=p.pivot+.066,drumZ=.206,radius=.020,pin=.72*p.length
+ const lineColor=daisy?ink:0x427df4
  mount.add(chassis((put,bar)=>{
   for(const s of [-1,1]){
    const y=p.offset+s*(half+.016)
    bar(.093,y,.144,p.pivot,y,p.height,.018,alloy)
    bar(.308,y,.141,p.pivot,y,p.height,.016,ink)
    put(p.pivot,y,p.height,.046,.013,.046,alloy,0,shapes.roller)
+   if(winch){
+    bar(.308,y,.141,drumX,y,drumZ,.016,ink)
+    put(drumX,y,drumZ,.034,.013,.034,alloy,0,shapes.roller)
+   }
   }
   put(p.pivot,p.offset,p.height,.018,2*half+.054,.018,ink,0,shapes.roller)
+  if(winch){
+   put(drumX,p.offset,drumZ,.013,2*half+.054,.013,alloy,0,shapes.roller)
+   return
+  }
   put(.102,p.offset,.184,.053,.093,.053,ink,0,shapes.roller)
   put(.102,p.offset+.056,.184,.036,.02,.036,amber,0,shapes.roller)
  }))
@@ -99,12 +109,27 @@ export function cageRig(root,b,updates,{chassis,shapes}){
   for(const s of [-1,1]){
    const y=s*half
    put(p.length/2,y,0,p.length,.014,.029,alloy)
-   bar(.018,y,-.043,p.length-.034,y,0,.009,color)
+   bar(.018,y,winch?.043:-.043,p.length-.034,y,0,.009,color)
    for(let i=1;i<7;i++)put(p.length*i/8,y+.008*s,0,.012,.003,.012,ink,0,shapes.roller)
   }
-  put(.018,0,-.043,.017,2*half+.019,.017,ink,0,shapes.roller)
+  put(.018,0,winch?.043:-.043,.017,2*half+.019,.017,ink,0,shapes.roller)
+  if(winch)put(pin,0,0,.016,2*half+.019,.016,alloy,0,shapes.roller)
  }))
- const cable=chassis(put=>put(0,0,.5,daisy?.017:.005,.004,1,daisy?ink:0x427df4))
+ let drum
+ if(winch){
+  drum=chassis(put=>{
+   put(0,0,0,.034,.046,.034,ink,0,shapes.roller)
+   put(0,0,0,2*radius,daisy?.017:.039,2*radius,lineColor,0,shapes.roller)
+   for(const s of [-1,1]){
+    put(0,s*.023,0,.052,.004,.052,alloy,0,shapes.roller)
+    put(.016,s*.026,0,.017,.002,.005,amber)
+   }
+  })
+  drum.name='Climb winch drum'
+  drum.position.set(drumX,p.offset,drumZ);mount.add(drum)
+ }
+ const cable=chassis(put=>put(0,0,.5,winch?.004:.005,daisy?.017:jack?.005:.004,1,lineColor))
+ line.name='Climb winch line'
  line.add(cable);mount.add(line);line.position.set(.102,p.offset,.184)
  const hooks=[],rollers=[]
  for(const s of [-1,1]){
@@ -159,6 +184,18 @@ export function cageRig(root,b,updates,{chassis,shapes}){
   tip.rotation.y=(h?.gripPitch||0)-arm.rotation.y
   for(const {latch,s} of hooks)latch.rotation.z=s*(wheel?.99:-1.05)*(1-c)
   for(const {roller,s} of rollers)roller.rotation.z=s*15*c
+  if(winch){
+   // Leave the winding tangent to the drum and terminate at the moving
+   // cross pin. Track both free length and the changing contact arc so
+   // the drum also winds correctly when scrubbing the inspector backwards.
+   v.set(pin,0,0).applyQuaternion(arm.quaternion).add(arm.position).sub(drum.position)
+   const length=Math.sqrt(v.lengthSq()-radius*radius)
+   const angle=Math.atan2(v.x,v.z)-Math.atan2(radius,length)
+   line.position.set(drumX+radius*Math.cos(angle),p.offset,drumZ-radius*Math.sin(angle))
+   line.rotation.y=angle;line.scale.z=length
+   drum.rotation.y=angle-length/radius
+   return
+  }
   v.set(.018,0,-.043).applyQuaternion(arm.quaternion).add(arm.position).sub(line.position)
   line.scale.z=v.length()
   line.quaternion.setFromUnitVectors(up,v.normalize())

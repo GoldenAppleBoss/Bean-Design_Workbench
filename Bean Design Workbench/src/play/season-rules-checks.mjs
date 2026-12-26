@@ -60,6 +60,23 @@ scenario('reef',(m,b,c,d,v)=>{
  assert.equal(m.foulPoints[1],18)
 },129.6)
 scenario('reef',(m,b,c,d,v)=>{
+ // In the 2056 pull the outer end of the cage rises above the eye.
+ // Only a tall robot on the side it swings toward should touch it.
+ v.dock.seat=2
+ const yaw=24*Math.PI/180
+ v.hang={contact:true,tilt:124*Math.PI/180,yaw}
+ at(b,-v.s*.82,v.dock.cy-v.s*.45)
+ b.elevator=.49;b.top=.83
+ frames(m,3)
+ assert.equal(count(m,'G418'),0,'beneath the raised plate')
+ b.top=1.25;v.hang.yaw=-yaw
+ frames(m,3)
+ assert.equal(count(m,'G418'),0,'twisted away from the mast')
+ v.hang.yaw=yaw
+ frames(m,12)
+ assert.equal(count(m,'G418'),1,'turned plate touches the mast once')
+})
+scenario('reef',(m,b,c,d,v)=>{
  at(b,-2.2,3.4);frames(m,60)
  assert.equal(count(m,'G426'),0)
  at(c,-3.2,3.4);frames(m,44)
