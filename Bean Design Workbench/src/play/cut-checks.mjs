@@ -70,7 +70,7 @@ function trial(model,load=0){
  m.dispose()
 }
 for(const model of Object.values(library))trial(model)
-trial(library.dumper,56)
+trial(library.dumper,36)
 const summary=row=>Object.entries(row).map(([k,v])=>k+' '+(typeof v==='number'?v.toFixed(3):v)).join(' ')
 for(const row of report)if(['summit','dumper','manta','biobean'].includes(row.id))console.log(summary(row))
 for(const r of report){

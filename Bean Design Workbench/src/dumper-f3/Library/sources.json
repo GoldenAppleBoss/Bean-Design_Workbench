@@ -1,0 +1,97 @@
+{
+  "swerve": {
+    "name": "SDS MK5n Swerve Module",
+    "url": "https://www.swervedrivespecialties.com/products/mk5n-swerve-module",
+    "match": "SDS · MK5n",
+    "config": "Transverse A/B mirrored pairs. SDS manufacturer CAD. Kraken X60 drive and X44 steering from FRCDesignLib."
+  },
+  "net": {
+    "name": "PowerTye 50152 black adjustable cargo net",
+    "url": "https://www.powertye.com/products/powertye-50152-black-15x15-cargo-net",
+    "match": "PowerTye 50152",
+    "config": "One 15 × 15 in net, 2 in nominal mesh, 4.4 mm cord and six hooks. Modeled from published dimensions. Gather and hook contours are estimates."
+  },
+  "x60": {
+    "name": "Kraken X60 Brushless Motor",
+    "match": "Kraken X60",
+    "id": "2ffe0a17-39df-4be0-8e1e-c4f4d4fc5e22",
+    "url": "https://cad.onshape.com/documents/1e490f667f2060acc06d66b0/v/10c0d00e492c5231f90f1b24/e/f000b0eb12c83199847430dc",
+    "config": "West Coast Products, no back cap, detailed. Sewn shell, split and shortened spline.",
+    "stepSHA256": {
+      "X60.step": "bf1b967e90cb949e101cbd99b3815b58560c4d5132f802f6bc129708f71a7a93"
+    }
+  },
+  "x44": {
+    "name": "Kraken X44 Brushless Motor",
+    "match": "Kraken X44",
+    "id": "19406f47-3937-44ac-9f25-056c24d43e9a",
+    "url": "https://cad.onshape.com/documents/1e490f667f2060acc06d66b0/v/10c0d00e492c5231f90f1b24/e/f1f0f9c5f908d4c8913aa92d",
+    "config": "Detailed. Sewn shell, split and shortened spline, adapted pilot mount.",
+    "stepSHA256": {
+      "X44.step": "a887805dc5db42953420a465a4858c0f9d42da214c47ecbe1c2a7a2d6f59df45"
+    }
+  },
+  "box": {
+    "name": "Aluminum Box Tube (WCP)",
+    "match": "Box Tube",
+    "id": "80ae48ea-9c15-4ff2-93d2-8a08bc2877e9",
+    "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/ebea1875d8de5eb9017f3381",
+    "config": "2 × 1 × 0.0625 in full pattern, 27 in. Trimmed and machined.",
+    "stepSHA256": {
+      "Box.step": "d8addd5cac053ccfd27eee456fec5f4f81f879996ea83971821926201e96492b"
+    }
+  },
+  "pulley": {
+    "name": "HTD 5mm Pulley - 1/2\" Hex Bore (WCP)",
+    "match": "HTD 5mm",
+    "id": "0e5ac0be-dc09-480a-a3c0-e2b62446faa7",
+    "url": "https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/29cae36ae62d76ea35cdb937/e/b568cf62768f549c2f067e7c",
+    "config": "20T and 24T, 9 mm belt, 1/2 in hex bore.",
+    "stepSHA256": {
+      "P20.step": "ef3ab1620ea4926ddca2f0764ea41789e56d1eda102ec1519c66ae77768c8b4f",
+      "P24.step": "007a3c808db6530cacbc513ad272fefbaffd82a5b860efcc394c531998de81db"
+    }
+  },
+  "round": {
+    "name": "Aluminum Round Tube (WCP)",
+    "match": "Round Tube",
+    "id": "175613b4-c275-4f33-878b-ea4af1386056",
+    "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f",
+    "config": "WCP tube. 1.25 in OD × 1.125 in ID blanks cut for the pickup, kicker and hood. 1 in OD × 0.875 in ID × 24.3 in for the conveyor.",
+    "stepSHA256": {
+      "Bank243.step": "f1cc9be23b490c34e2e54f4afc8ba1eb8d33cb25df66a720ccb914c9cfe3b80a",
+      "Round26.step": "e825ec07653e0d80908424bed0c9d9c047c75efc9d45cdc0fe9ef57647e34a65"
+    }
+  },
+  "belt": {
+    "name": "Generic Belt",
+    "match": "Generic Belt",
+    "id": "696f45de-2550-4c0a-bb53-f8478311ad5f",
+    "url": "https://cad.onshape.com/documents/3b1327a7833c100083f0c653/v/1d3f1baa433a509f7f53e673/e/08ec6b96e716b1b767ec5db3",
+    "config": "9 mm wide. Diameter and center distances in mm are 31.831 / 140 and 38.1972 / 277.5. Backing fitted to drive geometry, including reduced-width variants. Smooth envelope.",
+    "stepSHA256": {
+      "PrimerFinal.step": "d37b46422cc985ba38f4894862a95ac8aebc53c4481385372946960261f3a16d",
+      "PickupFinal.step": "398b8805b223f74f889372320d4c626fa38ee29c4c534b4db6854e5c07d2e40f"
+    }
+  },
+  "wheel": {
+    "name": "Compliant Wheel (AM)",
+    "match": "Compliant Wheel",
+    "id": "1a7a0a65-cd3e-4a6b-817d-341fe3a40c28",
+    "url": "https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8e274a735cb1225bea5338ee",
+    "config": "2.25 in, 35A, 1 in width, 1/2 in hex.",
+    "stepSHA256": {
+      "AM225.step": "e36adf43984f783371db91a9244f49236366f0ce5ca0ffda2bfe016f418d14e3"
+    }
+  },
+  "shaft": {
+    "name": "Hex Shaft (WCP)",
+    "match": "Hex Shaft",
+    "id": "4af0bf23-0a30-48ac-ad63-795853541439",
+    "url": "https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/9f4aace5c3f38ced43b69179",
+    "config": "1/2 in rounded hex, 13.75 mm outside diameter, 26.92 in long.",
+    "stepSHA256": {
+      "Hex.step": "741786beae74c0f7c5653b6a72f8c9d23869c4e6b5e8a71a960915ddd7012eea"
+    }
+  }
+}

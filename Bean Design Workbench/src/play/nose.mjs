@@ -5,9 +5,16 @@ import {bumpHeight} from './terrain.mjs'
 const {max,min,sin,cos,abs}=Math
 export function pickupFootprint(b){
  const d=b.deploy||0,t=b.teamFuel?.assembly
- const end=t?t.nose+t.radius:b.remy?.637:b.note?.402:b.darwin?.684:b.dumper?.669:b.m.id==='kit26'?.57:.599
+ if(b.f3){
+  // Sweep the 2.75 in roller about the common jackshaft. The sliding
+  // webbing can remain ahead of the roller as the arm lifts.
+  const {angle,front}=b.hopper,c=cos(angle),s=sin(angle)
+  const x=12+10.5*c+2.95*s,z=9+10.5*s-2.95*c
+  return {front:max(b.hx,front,(x+1.375)*.0254),half:.3523,low:max(0,(z-1.375)*.0254-.025)}
+ }
+ const end=t?t.nose+t.radius:b.remy?.637:b.note?.402:b.darwin?.684:b.m.id==='kit26'?.57:.599
  const slide=t?.kind==='slide'||b.remy
- const length=slide?end-.298*(1-d):.31+(end-.31)*cos((1-d)*(b.note?2.79:b.dumper?1.72:2.19))
+ const length=slide?end-.298*(1-d):.31+(end-.31)*cos((1-d)*(b.note?2.79:2.19))
  // Some carriages can stay extended with the intake lifting.
  const front=max(b.hx,b.hopper?.front||0,d>.005?length:0)
  return {front,half:min(b.hy-.018,b.inlet.span+.012),low:slide?max(0,.18-.26*d):max(0,(1-d)*.43)}

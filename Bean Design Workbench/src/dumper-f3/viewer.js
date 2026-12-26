@@ -1,0 +1,539 @@
+;(function(){
+'use strict'
+const T=THREE,M=DATA,$=s=>document.getElementById(s),V=T.Vector3,pi=Math.PI,can=$('cad'),stage=$('stage')
+const params=new URLSearchParams(location.search)
+document.body.classList.toggle('embed',self!==top)
+const sc=new T.Scene(),r=new T.WebGLRenderer({canvas:can,alpha:true,antialias:true,preserveDrawingBuffer:true})
+r.setPixelRatio(Math.min(1.7,devicePixelRatio));r.localClippingEnabled=true
+sc.add(new T.HemisphereLight(0xffffff,0xb3c5d6,1.85))
+for(const [x,y,z,i] of [[8,-6,12,1.83],[-10,7,9,1.48],[5,9,2,.44]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);sc.add(l)}
+const floor=new T.GridHelper(400,100,0x7e9aaa,0xb0c2cc)
+floor.rotation.x=pi/2;floor.position.z=-.028;floor.material.transparent=true;floor.material.opacity=.33;sc.add(floor)
+const tex=document.createElement('canvas');tex.width=tex.height=256
+const ctx=tex.getContext('2d'),grad=ctx.createRadialGradient(128,128,20,128,128,126)
+grad.addColorStop(0,'#18263883');grad.addColorStop(.62,'#18263847');grad.addColorStop(1,'#18263800');ctx.fillStyle=grad;ctx.fillRect(0,0,256,256)
+const contact=new T.Mesh(new T.PlaneGeometry(55,55),new T.MeshBasicMaterial({map:new T.CanvasTexture(tex),transparent:true,depthWrite:false}));contact.position.z=-.01;sc.add(contact)
+const P=M.parts,normal=new T.MeshStandardMaterial({roughness:.6,metalness:.21,side:T.DoubleSide}),glass=normal.clone()
+const isMotor=p=>p.motor||p.material==='Motor assembly'||/^(Drive|Azimuth) motor$/.test(p.label)
+$('motorCount').textContent=P.filter(isMotor).length
+glass.transparent=true;glass.opacity=.25;glass.depthWrite=false
+const geos=M.mesh.map(([v,t])=>{
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v.map(x=>x*.001),3));g.setIndex(t)
+ const f=g.toNonIndexed();f.computeVertexNormals();g.dispose();return f
+})
+const groups={},pools={},batches=[],pal=['#475b65','#cc204b','#155d83','#8264ad','#008d87','#f1932d','#577f9b','#3ca893','#4062af','#ca5735','#13a6ad','#d09b2b']
+P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+!!p.alpha]??=[]).push(i)})
+for(let list of Object.values(pools)){
+ const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?glass:normal,list.length)
+ b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);sc.add(b)
+}
+const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
+const temp=new T.Object3D(),busy=[],slow=[],sim=new Fuel(M)
+let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=false,edge=false,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
+const mark=(id,v)=>$(id).classList.toggle('on',!!v)
+let clip=null,autoCamera=null
+function notify(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('note').hidden=true,2300)}
+function tint(p,i){
+ if(i===selected||active===p.group)return '#ff9214'
+ const b=$('color').value
+ if(b==='Assembly')return pal[names.indexOf(p.group)%pal.length]
+ if(b==='Material')return pal[perm.indexOf(p.material)%pal.length]
+ if(b==='Motion')return p.motion==='arm'?'#05ac91':p.motion==='hood'||p.motion==='pinion'?'#c15c2b':p.motion?'#b093ca':p.spin?'#238cc1':'#a1abb3'
+ return p.color
+}
+const matrices=P.map(()=>new T.Matrix4())
+function update(recolor=false){
+ poses=DF.pose(M,q)
+ for(let b of batches){
+  let n=0
+  for(let i of b.userData.list){
+   if(hidden.has(i))continue
+   const p=poses[i],o=P[i]
+   if(recolor||o.motion||o.spin||o.slide){
+    temp.position.set(...p.pos);temp.rotation.set(...p.angle);temp.scale.set(p.scale,1,1);temp.updateMatrix()
+    matrices[i].copy(temp.matrix);b.setMatrixAt(n,temp.matrix)
+   }
+   if(recolor)b.setColorAt(n,new T.Color(tint(o,i)))
+   b.userData.map[n++]=i
+  }
+  b.count=n;b.boundingSphere=null;b.visible=n>0;b.instanceMatrix.needsUpdate=true
+  if(recolor&&b.instanceColor)b.instanceColor.needsUpdate=true
+ }
+ const face=poses[P.findIndex(p=>p.id==='front_rail')].pos[0]
+ $('fOut').textContent=q.fold.toFixed(1)+'°';$('hOut').textContent=q.pitch.toFixed(1)+'°'
+ $('fold').value=q.fold;$('hood').value=q.pitch
+ $('wall').textContent='Wall X '+face.toFixed(2)+'″  ·  '+(q.fold<=24?'24° dwell':'Guided return')
+ $('summary').textContent=(P.length-hidden.size).toLocaleString('en-US')+' visible  /  '+P.length.toLocaleString('en-US')+' parts   ·   '+M.mesh.length+' mesh definitions'
+ if(tab!=='test'){
+  $('title').textContent=active||((cycle?'Collector sweep':$('pose').selectedOptions[0].textContent))
+  $('status').textContent='Collector '+q.fold.toFixed(1)+'°   ·   Hood '+q.pitch.toFixed(1)+'°'
+ }
+ if(selected>=0&&$('coords'))$('coords').textContent=poses[selected].pos.map(x=>x.toFixed(2)).join('  /  ')+' in'
+ if(edge)drawEdges()
+ dirty=true
+}
+const edges=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x172a35,transparent:true,opacity:.33})),em={}
+sc.add(edges)
+function drawEdges(){
+ let v=[],pt=new V()
+ for(let i=0;i<P.length;i++)if(!hidden.has(i)){
+  let j=P[i].mesh
+  const e=em[j]??=new T.EdgesGeometry(geos[j],29).attributes.position
+  for(let k=0;k<e.count;k++){pt.fromBufferAttribute(e,k).applyMatrix4(matrices[i]);v.push(pt.x,pt.y,pt.z)}
+ }
+ edges.geometry.dispose();edges.geometry=new T.BufferGeometry();edges.geometry.setAttribute('position',new T.Float32BufferAttribute(v,3))
+}
+$('edges').onclick=()=>{edge=!edge;mark('edges',edge);edges.visible=edge;if(edge)drawEdges();dirty=true}
+function cut(){
+ let a=$('cut').selectedIndex;$('plane').hidden=!a
+ let normalV=new V()
+ if(a)normalV.setComponent(a-1,a===2?1:-1)
+ section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
+ for(let m of [normal,glass,edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ dirty=true
+}
+$('cut').onchange=$('plane').oninput=cut
+function track(points,col,group=sc){
+ let line=new T.Line(new T.BufferGeometry().setFromPoints(points.map(p=>new V(...p))),new T.LineBasicMaterial({color:col}));group.add(line);return line
+}
+const demo=new Fuel(M),trace=[]
+for(let i=0;i<180;i++){const p=demo.balls[0].p;if(p[2]>28)break;if(p[0]<29)trace.push([...p]);demo.step(1/200)}
+const route=track(trace,0xf27a16),limits=new T.Group();sc.add(limits);route.visible=limits.visible=false
+for(let [x,h,c] of [[13.5,30,0x038d83],[25.5,30,0xd25933]]){
+ let obj=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(x+13.5,28,h)),new T.LineBasicMaterial({color:c,transparent:true,opacity:.56}))
+ obj.position.set((x-13.5)*.5,0,h*.5);limits.add(obj)
+}
+$('path').onchange=()=>{if($('path').checked){$('pose').value='open';$('pose').onchange()}route.visible=$('path').checked;dirty=true}
+$('outline').onchange=()=>{limits.visible=$('outline').checked;dirty=true}
+const cams={Isometric:[-.96,.51,45,3,0,10.5],Intake:[0,.06,41,0,0,10],Side:[-pi/2,.015,43,4,0,10.6],Top:[-pi/2,pi/2-.001,49,4,0,10],Rear:[pi,.15,42,0,0,11],Underside:[-.88,-1.15,47,0,0,4],Primer:[-1.19,.22,21,-4,0,10],Hood:[-2.17,.61,28,-5,0,15]}
+function view(k){
+ if(k==='Field'){const pass=sim.mode==='pass',w=pass?293:+$('range').value+103;focus.set(pass?-93:3-$('range').value/2,0,41);yaw=-1.48;pitch=.196;span=Math.max(112,w*stage.clientHeight/stage.clientWidth)}
+ else{let a=cams[k];[yaw,pitch,span]=a;focus.set(...a.slice(3));if(k==='Isometric'){focus.z=q.crown?12.3:8;span=Math.max(46,64*stage.clientHeight/stage.clientWidth)}}
+ if(k!=='Field'&&!['Hood','Primer'].includes(k))span=Math.max(span,(k==='Intake'||k==='Rear'?42:57)*stage.clientHeight/stage.clientWidth);$('view').value=k;dirty=true
+}
+function fit(){
+ if(!hidden.size&&selected<0&&!active){view(tab==='test'?'Field':'Isometric');return}
+ let bb=new T.Box3()
+ for(let i of chosen()){
+  const g=geos[P[i].mesh];if(!g.boundingBox)g.computeBoundingBox()
+  bb.union(g.boundingBox.clone().applyMatrix4(matrices[i]))
+ }
+ if(bb.isEmpty())return
+ bb.getCenter(focus);span=Math.max(.8,bb.getSize(new V()).length()*1.04*Math.max(1,stage.clientHeight/stage.clientWidth));dirty=true
+}
+$('fit').onclick=fit;$('view').onchange=()=>view($('view').value)
+$('ortho').onclick=()=>{ortho=!ortho;mark('ortho',ortho);dirty=true}
+const pc=new T.PerspectiveCamera(31,1,.026,2200),oc=new T.OrthographicCamera(-1,1,1,-1,.02,2200)
+function cameraUpdate(){
+ let w=stage.clientWidth,h=stage.clientHeight,a=w/h
+ camera=ortho?oc:pc
+ pc.aspect=a;oc.top=span/2;oc.right=span*a/2;oc.left=-oc.right;oc.bottom=-oc.top
+ camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(ortho?560:span*.5/Math.tan(15.5*pi/180)).add(focus)
+ camera.up.set(0,0,1);camera.lookAt(focus);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+}
+new ResizeObserver(()=>{r.setSize(stage.clientWidth,stage.clientHeight,false);dirty=true}).observe(stage)
+const open=new Set()
+function tree(){
+ const text=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex
+ $('tree').innerHTML='';let count=0
+ for(let g of names){
+  let list=groups[g].filter(i=>{
+   const p=P[i]
+   return (p.label+' '+p.id+' '+g+' '+p.material+' '+(p.source||'')).toLowerCase().includes(text)&&[true,p.motion||p.spin||p.slide,isMotor(p),/gear|sprocket|pulley|drive|belt|chain|pinion/i.test(p.label),/plate|guard|wall|bulkhead|cheek|sector/i.test(p.label)][f]
+  })
+  if(!list.length)continue
+  count+=list.length
+  const exp=open.has(g)||!!text||!!f,el=document.createElement('div');el.className='node'+(active===g?' current':'')
+  el.innerHTML='<button class="open" aria-label="Expand '+g+'">'+(exp?'−':'+')+'</button><button class="name">'+g+'</button><span class="qty">'+list.length+'</span><button class="eye" title="Toggle visibility">'+(groups[g].every(i=>hidden.has(i))?'○':'●')+'</button>'
+  el.children[0].onclick=()=>{open.has(g)?open.delete(g):open.add(g);tree()}
+  el.children[1].onclick=()=>select(-1,g)
+  el.children[3].onclick=()=>toggle(groups[g])
+  $('tree').append(el)
+  if(exp)for(let i of list){
+   let p=P[i],e=document.createElement('div');e.className='node sub'+(selected===i?' current':'')
+   e.innerHTML='<button class="name"><span class="swatch" style="background:'+p.color+'"></span>'+p.label+'</button><button class="eye" title="Toggle visibility">'+(hidden.has(i)?'○':'●')+'</button>'
+   e.title=p.id+' · '+p.label;e.firstChild.onclick=()=>select(i);e.lastChild.onclick=()=>toggle([i]);$('tree').append(e)
+  }
+ }
+ $('count').textContent=count.toLocaleString('en-US')+' parts'
+}
+$('search').oninput=$('filter').onchange=tree;$('color').onchange=()=>update(true)
+function chosen(){return selected>=0?[selected]:active?groups[active]:P.map((p,i)=>i).filter(i=>!hidden.has(i))}
+function select(i,g=''){
+ selected=i;active=g
+ let el=$('part')
+ if(i>=0){
+  const p=P[i]
+  el.innerHTML='<div class="caps">'+p.group+'</div><strong>'+p.label+'</strong><small>'+p.id+' · '+p.material+'</small><div>Local bounds · in<br><b>'+p.size.map(x=>x.toFixed(3)).join(' × ')+'</b></div><div>Datum X / Y / Z<br><b id="coords"></b></div><small>Joint · '+(p.motion||p.spin||'Fixed')+'</small><button class="wide" id="groupSelect">Select '+p.group+'</button>'
+  $('groupSelect').onclick=()=>select(-1,p.group)
+  if(p.source){
+   const source=document.createElement('p')
+   source.className='note';source.textContent='CAD source · '+p.source
+   const ref=M.catalog?.[p.catalog]
+   if(ref){
+    const link=document.createElement('a')
+    link.href=ref.url;link.rel='noopener noreferrer';link.target='_blank'
+    link.textContent=ref.id?'Open revision ↗':'Open product ↗';link.style.color='inherit'
+    source.append(document.createElement('br'),ref.config,document.createElement('br'),link)
+   }
+   el.append(source)
+  }
+  $('read').textContent=p.id+'  ·  '+p.label
+ }else if(g){el.innerHTML='<div class="caps">Subsystem</div><strong>'+g+'</strong><p>'+groups[g].length+' components</p><button id="solo" class="wide">Isolate and fit</button>';$('solo').onclick=()=>{$('iso').click();fit()};$('read').textContent=g+'  ·  '+groups[g].length+' parts'}
+ else{el.innerHTML='<h3>Part inspection</h3><p class="small">Select a part in the model or assembly tree to inspect its dimensions and joint. Choose a subsystem to isolate it.</p>';$('read').textContent='Orbit · drag     Pan · right drag     Zoom · wheel'}
+ tree();update(true)
+}
+function visibility(set,save=true){
+ if(save){busy.push(hidden);slow.length=0}
+ hidden=set;select(-1);$('undo').disabled=!busy.length;$('redo').disabled=!slow.length
+}
+function toggle(indices){let h=new Set(hidden),show=indices.every(i=>h.has(i));for(let i of indices)show?h.delete(i):h.add(i);visibility(h)}
+$('hide').onclick=()=>{if(active||selected>=0)toggle(chosen());else notify('Select a part or subsystem')}
+$('iso').onclick=()=>{if(!active&&selected<0)return notify('Select a part or subsystem');const set=new Set(chosen());visibility(new Set(P.map((_,i)=>i).filter(i=>!set.has(i))))}
+$('all').onclick=()=>visibility(new Set())
+$('undo').onclick=()=>{if(busy.length){slow.push(hidden);visibility(busy.pop(),false)}}
+$('redo').onclick=()=>{if(slow.length){busy.push(hidden);visibility(slow.pop(),false)}}
+const fuelMeshes=[],field=new T.Group(),trails=[]
+const trail=track([[0,0,0]],0xda8808);trail.visible=false;trail.frustumCulled=false
+function clearTrail(){trail.visible=false;trails.length=0}
+sc.add(field)
+function sphere(i){
+ if(!fuelMeshes[i]){
+  let b=new T.Mesh(new T.SphereGeometry(2.955,28,20),new T.MeshStandardMaterial({color:0xffc51b,roughness:.85}));sc.add(b);b.userData.ball=i;fuelMeshes.push(b)
+ }
+ return fuelMeshes[i]
+}
+function showBalls(a=[]){
+ fuelMeshes.forEach(b=>b.visible=false)
+ a.forEach((p,i)=>{if(p){let b=sphere(i);b.visible=true;b.position.set(...p)}})
+ dirty=true
+}
+function fieldObject(geo,col,x,y,z,alpha=1){
+ const a=new T.Mesh(geo,new T.MeshStandardMaterial({color:col,transparent:alpha<1,opacity:alpha,side:T.DoubleSide}));a.position.set(x,y,z);field.add(a);return a
+}
+function arena(){
+ field.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
+ field.clear()
+ const h=sim.hub
+ field.visible=tab==='test'&&$('field').checked
+ if(!field.visible)return
+ if(sim.mode==='pass'){
+  fieldObject(new T.BoxGeometry(140,60,.022),0x36b39a,-188,0,0,.14)
+  track([[-118,-30,.03],[-118,30,.03]],0x008c88,field);return
+ }
+ const {x,z,r:radius,outer,base,baseH,neck,lipZ}=h
+ fieldObject(new T.BoxGeometry(base,base,baseH),0x416578,x,0,baseH/2,.29)
+ fieldObject(new T.CylinderGeometry(neck,neck,lipZ-baseH,40),0x527282,x,0,(baseH+lipZ)/2,.6).rotation.x=pi/2
+ fieldObject(new T.RingGeometry(radius,outer,56),0x116659,x,0,z).rotation.x=0
+ fieldObject(new T.CylinderGeometry(outer,outer,z-lipZ,56,1,true),0x07987c,x,0,(lipZ+z)/2,.45).rotation.x=pi/2
+ for(let s of [-1,1])for(let t of [-1,1])fieldObject(new T.BoxGeometry(1.4,1.4,baseH),0x284b63,x+s*base/2,t*base/2,baseH/2)
+}
+function controls(){
+ $('play').textContent=playing?'Pause':sim.time>=testLength()?'Replay':sim.time>0?'Resume':'Run test'
+ $('cycle').textContent=cycle?'Pause cycle':'Cycle arm'
+ mark('roll',rolling);mark('follow',follow)
+ if(clip){
+  const done=clipTime()>=clip.duration
+  $('togglePlay').textContent=done?'Done':playing||clip.moving?'Pause':'Resume'
+  $('togglePlay').disabled=done
+  progress()
+ }
+}
+function pause(){cycle=playing=rolling=false;if(clip)clip.moving=false;dirty=true;controls()}
+function manual(){
+ endClip()
+ route.visible=$('path').checked=false;pause();q.crown=0;$('pose').value='manual';showBalls();q.fold=+$('fold').value;q.pitch=+$('hood').value;update()
+}
+$('fold').oninput=$('hood').oninput=manual
+$('pose').onchange=()=>{
+ endClip()
+ if($('pose').value!=='open')route.visible=$('path').checked=false
+ const val=$('pose').value;pause();q.fold={start:108,fold:61,trench:108}[val]||0;q.pitch=val==='pass'?10:0;q.crown=val==='load'?6.55:0
+ showBalls(q.crown?DF.load:[]);if($('view').value==='Isometric')view('Isometric');update()
+}
+$('cycle').onclick=()=>{
+ endClip()
+ if(!cycle){route.visible=$('path').checked=false;phase=Math.acos(1-q.fold/54);q.crown=0;showBalls();$('pose').value='manual'}
+ cycle=!cycle;controls()
+}
+$('roll').onclick=()=>{rolling=!rolling;controls()}
+function refresh(){
+ const s=sim.stats
+ q.fold=sim.fold;q.pitch=sim.options.pitch;q.crown=0
+ showBalls(sim.balls.map(b=>b.done?null:b.p));update()
+ const b=sim.balls.find(b=>!b.done)
+ if(follow&&b)focus.set(...b.p)
+ $('title').textContent=$('mode').selectedOptions[0].textContent
+ $('status').textContent=sim.status+'  ·  '+sim.time.toFixed(2)+' s'
+ $('clock').textContent=sim.time.toFixed(2)+' s   ·   '+Math.round(s.rpm)+' rpm'
+ const info=[['Captured',s.captured],['Released',s.shots],[sim.mode==='pass'?'Passed':'HUB entries',sim.mode==='pass'?s.passes:s.scored],['Exit ft/s',s.exitSpeed.toFixed(1)]]
+ $('scores').innerHTML=info.map(([k,v])=>'<div class="tile"><small>'+k+'</small><b>'+v+'</b></div>').join('')
+ $('beams').textContent=['Entry','Split','Throat'].map((a,i)=>(sim.beams[i]?'● ':'○ ')+a).join('    ')
+ $('history').innerHTML=sim.log.slice(-6).reverse().map(v=>'<div class="event"><b class="num">'+v.time.toFixed(3)+'</b>  #'+v.id+' · '+v.phase+'</div>').join('')
+ $('read').textContent='Released '+s.shots+'   ·   '+(sim.mode==='pass'?'Passed '+s.passes:'HUB '+s.scored)+'   ·   Low '+Math.round(s.minRPM)+' rpm   ·   Blocked '+s.blocked
+}
+function reset(reframe=false){
+ pause();q.spin=0
+ const k=$('mode').value
+ $('compression').hidden=k!=='burst'
+ const o={pitch:+$('pitch').value,offset:+$('lat').value,field:$('field').checked,speed:+$('rpm').value/100,range:+$('range').value,compress:$('compress').checked}
+ sim.reset(k,o);clearTrail();arena()
+ for(let [a,v] of Object.entries({lat:o.offset+'″',pitch:o.pitch+'°',rpm:Math.round(sim.targetRPM)+' rpm',range:o.range+'″'}))$(a+'Out').textContent=v
+ if(reframe){view(k==='pickup'||k==='drop'?'Isometric':'Field');if(k==='pickup'){focus.x=7;span=Math.max(52,74*stage.clientHeight/stage.clientWidth)}}
+ if(clip?.fuel&&reframe)prepareCamera(k)
+ refresh();controls()
+}
+$('mode').onchange=()=>{endClip();$('pitch').value=$('mode').value==='pass'?10:0;reset(true)}
+$('reset').onclick=()=>reset()
+for(let k of ['range','pitch','rpm','lat','compress','field'])$(k).oninput=()=>reset(k==='range'&&$('view').value==='Field')
+$('play').onclick=()=>{if(sim.time>=testLength())reset(true);playing=!playing;controls()}
+$('next').onclick=()=>{pause();advance(1/60)}
+$('follow').onclick=()=>{follow=!follow;if(follow){span=54;yaw=-1.25;pitch=.32}else view('Field');refresh();controls()}
+$('add').onclick=()=>{if(sim.balls.length>=48)return notify('Reset to start a new group');sim.add([33,+$('lat').value,6],[-74,0,0]);refresh()}
+function advance(dt){
+ const sub=Math.ceil(dt*120)
+ for(let i=0;i<sub;i++){
+  sim.step(dt/sub)
+  const b=sim.balls[0]
+  if(b&&!b.done&&!b.held&&(trails.length===0||trails.at(-1).distanceTo(new V(...b.p))>.5))trails.push(new V(...b.p))
+ }
+ if(trails.length>1){trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(trails);trail.visible=true}
+ q.spin+=dt*sim.stats.rpm/1590;refresh()
+ if(autoCamera)transitionCamera()
+ if(sim.time>=testLength())pause()
+}
+function tabs(t){
+ endClip()
+ pause();setMode('')
+ if(tab==='test'&&t!=='test'){clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
+ tab=t
+ for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
+ select(-1)
+ if(t==='test'){
+  $('cut').value='Off';cut();$('outline').checked=$('path').checked=route.visible=limits.visible=false
+  if(hidden.size)visibility(new Set())
+  reset(true)
+ }
+ dirty=true
+}
+for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tabs(b.dataset.tab)
+for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right':'left').classList.remove('show');$(left?'left':'right').classList.toggle('show')}
+$('section').onclick=()=>{tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
+$('trial').onclick=()=>{$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
+$('topics').innerHTML=[
+ ['Motor geometry','Kraken X44 and X60 models are derived from FRCDesignLib. Trimmed splines and pilot adapters represent proposed interfaces. Verify shaft engagement, mounting, cable access and running clearance against the actual hardware.'],
+ ['Pickup and transfer','The old roller lost contact at the bumper. A 2.75″ sleeve at X22.50, Z6.05 gives 0.24″ nominal overlap there. Check foam wear and squeeze at the carpet.'],
+ ['Guided return','The pressure wall waits for 24° of arm lift. Test with compression on, then off. The nominal simulation released 12 versus 8. Validate the follower and return force under load.'],
+ ['Shot sensitivity','Three rows of four use the same primer. At 118″ and 1,590 rpm the nominal model scored 12. Increasing the command by 5% cut that to 4. Tune with measured wheel speed and real fuel.'],
+ ['Capacity and clearance','36 balls is a static space check. The liftable roof is represented by a level plane. Travel under low field structures empty. The frame uses all 110″ of its perimeter budget.'],
+ ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
+].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
+function setMode(v){
+ mode=mode===v?'':v;clickA=null
+ for(let k of ['measure','drag','grab'])mark(k,k===mode)
+ can.style.cursor=mode?'crosshair':'grab'
+ if(mode)$('read').textContent=mode==='measure'?'Pick two surface points':mode==='drag'?'Drag a collector or hood part vertically':'Drag a ball parallel to the camera'
+}
+for(let k of ['measure','drag','grab'])$(k).onclick=()=>{if(k==='drag')tabs('inspect');setMode(k)}
+function pointer(e){
+ let b=can.getBoundingClientRect()
+ cameraUpdate();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},camera)
+}
+function pick(e){
+ pointer(e)
+ const it=ray.intersectObjects(batches.filter(b=>b.visible),false).find(a=>!section||section.distanceToPoint(a.point)>=-.001)
+ if(it)it.i=it.object.userData.map[it.instanceId];return it
+}
+let gesture=null,lastLine=null,pointers=new Map(),pinch=0
+const dist=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+can.oncontextmenu=e=>e.preventDefault()
+can.onpointerdown=e=>{
+ can.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size>1){pinch=dist();if(gesture)gesture.moved=true;return}
+ const a=gesture={x:e.clientX,y:e.clientY,pan:e.button!==0||e.shiftKey}
+ if(mode==='drag'){
+  let p=pick(e);if(p){let j=P[p.i].motion;if(j){a.axis=j==='hood'||j==='pinion'?'hood':'fold';pause()}}
+ }else if(mode==='grab'){
+  pointer(e)
+  const hit=ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false)[0]
+  if(hit){
+   pause();a.b=sim.balls[hit.object.userData.ball];a.b.held=true
+   a.plane=new T.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new V()),new V(...a.b.p))
+  }
+ }
+}
+can.onpointermove=e=>{
+ if(!gesture||!pointers.has(e.pointerId))return
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size>1){let t=dist();span=Math.max(.5,Math.min(600,span*pinch/(t||1)));pinch=t;dirty=true;return}
+ const a=gesture,dx=e.clientX-a.x,dy=e.clientY-a.y
+ if(Math.abs(dx)+Math.abs(dy)<3&&!a.moved)return
+ a.moved=true;a.x=e.clientX;a.y=e.clientY
+ if(a.axis){$(a.axis).value=+$(a.axis).value-dy*(a.axis==='hood'?.07:.44);manual()}
+ else if(a.b){pointer(e);const p=ray.ray.intersectPlane(a.plane,new V());if(p){a.b.p=[p.x,p.y,Math.max(p.z,2.955)];a.b.v=[0,0,0];refresh()}}
+ else if(a.pan){focus.addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,0),-dx*span/stage.clientHeight).addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,1),dy*span/stage.clientHeight)}
+ else{yaw-=dx*.008;pitch=Math.min(1.57,Math.max(-1.57,pitch+dy*.008))}
+ dirty=true
+}
+can.onpointerup=can.onpointercancel=e=>{
+ pointers.delete(e.pointerId)
+ const a=gesture;gesture=null;if(!a)return
+ if(a.b){a.b.held=false;return}
+ if(a.moved||a.pan||e.type==='pointercancel'){dirty=true;return}
+ const hit=pick(e)
+ if(mode==='measure'&&hit){
+  if(clickA){
+   const size=clickA.distanceTo(hit.point)
+   if(lastLine)sc.remove(lastLine)
+   lastLine=track([clickA.toArray(),hit.point.toArray()],0xe84927);lastLine.material.depthTest=false;lastLine.renderOrder=99
+   $('read').textContent=size.toFixed(3)+' in    /    '+(size*25.4).toFixed(2)+' mm';clickA=null
+  }else{clickA=hit.point;$('read').textContent='Pick the second point'}
+  dirty=true
+ }else select(hit?.i??-1)
+}
+can.ondblclick=e=>{const p=pick(e);if(p){focus.copy(p.point);dirty=true}}
+can.onwheel=e=>{e.preventDefault();const old=span;span=Math.max(.45,Math.min(600,span*Math.exp(e.deltaY*.001)));const a=pick(e);if(a)focus.lerp(a.point,1-span/old);dirty=true}
+document.onkeydown=e=>{
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+ let cmd=({i:'iso',a:'all',h:'hide',f:'fit',o:'ortho',m:'measure',v:'drag',e:'edges',g:tab==='test'?'grab':null})[e.key.toLowerCase()]
+ if(e.ctrlKey||e.metaKey)cmd=({z:'undo',y:'redo'})[e.key]
+ if(cmd){e.preventDefault();$(cmd).click()}
+ if(e.key==='Escape'){setMode('');if(lastLine)sc.remove(lastLine);select(-1)}
+}
+function download(data,name){
+ let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data]));el.download='Dumper F3 '+name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),60000)
+}
+$('step').onclick=async()=>{
+ pause();if(hidden.size===P.length)return notify('No visible components')
+ $('step').disabled=true;$('step').textContent='Preparing…'
+ await new Promise(resolve=>setTimeout(resolve,60))
+ try{const ids=new Set(P.filter((_,i)=>!hidden.has(i)).map(p=>p.id));download(exportSTEP(DF.forStep(M,poses),poses,ids),'Assembly.step');notify(ids.size+' visible bodies exported')}
+ catch(e){notify(e.message)}finally{$('step').disabled=false;$('step').textContent='Export STEP'}
+}
+$('csv').onclick=()=>{
+ pause()
+ const rows=[['ID','Label','System','Material','X in','Y in','Z in','Rx rad','Ry rad','Rz rad','Local X in','Local Y in','Local Z in','Source','Revision','Configuration']]
+ P.forEach((p,i)=>{
+  if(hidden.has(i))return
+  const ref=M.catalog?.[p.catalog]
+  rows.push([p.id,p.label,p.group,p.material,...poses[i].pos,...poses[i].angle,p.size[0]*poses[i].scale,...p.size.slice(1),p.source||'BEAN model',ref?.url||'',ref?.config||''])
+ })
+ download(rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'Dumper-F3-parts.csv')
+}
+// The embedded player and the standalone model share the simulator, pose
+// transforms, camera presets and STEP exporter. A URL only selects a run.
+const strokes={deploy:['Deployment',.665],return:['Fold and compress',108/105],load:['36-ball layout',2.4]}
+const testLength=()=>clip?.fuel?clip.duration:7
+const clipTime=()=>clip.fuel?sim.time:clip.time
+function progress(){
+ const time=Math.min(clipTime(),clip.duration)
+ $('progress').value=time/clip.duration
+ $('elapsed').textContent=time.toFixed(2)+' s'
+}
+function endClip(){
+ clip=autoCamera=null
+ $('transport').hidden=true
+}
+function prepareCamera(k){
+ autoCamera=null
+ if(!['pickup','drop'].includes(k)||follow)return
+ // Begin close enough to inspect the handoff, then widen to include the
+ // hub. Orbiting, zooming or choosing a different view cancels this move.
+ const start={focus:focus.clone(),yaw,pitch,span}
+ view('Field')
+ autoCamera={start,end:{focus:focus.clone(),yaw,pitch,span},at:k==='pickup'?.46:.16}
+ transitionCamera()
+}
+function transitionCamera(){
+ const {start,end,at}=autoCamera
+ const t=Math.min(1,Math.max(0,(sim.time-at)/.39)),u=t*t*(3-2*t)
+ focus.lerpVectors(start.focus,end.focus,u)
+ yaw=start.yaw+(end.yaw-start.yaw)*u
+ pitch=start.pitch+(end.pitch-start.pitch)*u
+ span=start.span+(end.span-start.span)*u
+ $('view').value=t<.5?'Isometric':'Field'
+ if(t===1)autoCamera=null
+ dirty=true
+}
+for(const el of [can,$('view'),$('fit'),$('follow')]){
+ for(const type of ['pointerdown','wheel','change','click'])el.addEventListener(type,()=>{autoCamera=null})
+}
+function stroke(dt){
+ const c=clip
+ c.time=Math.min(c.duration,c.time+dt)
+ const t=c.time/c.duration
+ if(c.name==='load'){
+  // Reveal the CAD layers in place. This checks space, not transport.
+  q.crown=6.55*Math.min(1,t*3)
+  const layers=t<.36?1:t<.68?2:3
+  const balls=DF.load.filter(p=>p[2]<14+(layers-1)*6.1)
+  showBalls(balls)
+  $('read').textContent='Static clearance study · '+balls.length+' balls · '+q.crown.toFixed(2)+' in roof lift'
+ }else{
+  // 72:1 unloaded deployment estimate. Return uses the contact trial's
+  // 105 degrees per second and the same 24-degree follower dwell.
+  q.fold=c.name==='deploy'?54*(1+Math.cos(pi*t)):108*t
+  if(t===1)$('pose').value=c.name==='deploy'?'open':'start'
+ }
+ update();$('title').textContent=c.title
+ if(t===1)pause()
+}
+function runClip(name){
+ const fuel=Array.from($('mode').options).some(o=>o.value===name)
+ if(!fuel&&!Object.hasOwn(strokes,name))return
+ if(fuel){
+  $('mode').value=name
+  $('pitch').value=name==='pass'?10:0
+  follow=false;tabs('test')
+ }else{
+  tabs('inspect')
+  $('pose').value=name==='deploy'?'start':name==='load'?'load':'open'
+  $('pose').onchange();view('Isometric')
+ }
+ const [title,duration]=fuel?[$('mode').selectedOptions[0].textContent,3]:strokes[name]
+ clip={name,title,duration,fuel,time:0,moving:!fuel}
+ $('clipName').textContent=title;$('transport').hidden=false
+ $('clipSpeed').value=$('rate').value
+ if(fuel){prepareCamera(name);$('play').click()}
+ else stroke(0)
+ controls()
+}
+$('clipSpeed').onchange=()=>{$('rate').value=$('clipSpeed').value}
+$('rate').onchange=()=>{$('clipSpeed').value=$('rate').value}
+$('togglePlay').onclick=()=>{
+ if(clip.fuel)$('play').click()
+ else{clip.moving=!clip.moving;controls()}
+}
+$('replay').onclick=()=>{
+ // Retain edited range, speed, offset and compression on replay.
+ if(clip.fuel){follow=false;reset(true);$('play').click()}
+ else runClip(clip.name)
+}
+$('cancelExport').onclick=()=>$('stepDialog').close()
+$('confirmExport').onclick=()=>{
+ $('stepDialog').close()
+ $('pose').value=$('exportPose').value;$('pose').onchange()
+ $('step').click()
+}
+function tick(now){
+ let dt=Math.min(.07,(now-stamp)*.001);stamp=now
+ if(playing)advance(dt*+$('rate').value)
+ if(clip?.moving)stroke(dt*+$('rate').value)
+ if(clip&&(playing||clip.moving))progress()
+ if(rolling||cycle){
+  if(rolling)q.spin+=dt*.07
+  if(cycle){phase+=dt*1.67;q.fold=54*(1-Math.cos(phase))}
+  update()
+ }
+ if(dirty){dirty=false;const detail=(cycle||playing||rolling||gesture||clip?.moving)?Math.min(1,devicePixelRatio):Math.min(1.7,devicePixelRatio);if(detail!==r.getPixelRatio())r.setPixelRatio(detail);cameraUpdate();r.render(sc,camera)}
+ requestAnimationFrame(tick)
+}
+$('undo').disabled=$('redo').disabled=true
+$('pose').value='start'
+view('Isometric');select(-1);$('pose').onchange();controls()
+if(params.get('export')==='step'){
+ $('stepInfo').textContent=P.length.toLocaleString('en-US')+' components · faceted STEP from the displayed CAD model.'
+ $('stepDialog').showModal()
+}else if(params.has('run'))runClip(params.get('run'))
+requestAnimationFrame(tick)
+})()

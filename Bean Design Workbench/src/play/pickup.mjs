@@ -2,7 +2,7 @@
 // ball has moved one diameter off the lip. Parallel contacts remain possible.
 const {abs,cos,sin}=Math
 export function fuelIntake(b){
- const [depth,span,clear]=b.teamFuel?[b.teamFuel.assembly.nose+b.teamFuel.assembly.radius+.065,b.teamFuel.width/2+.025,b.teamFuel.stages>=8?7:8]:b.note?[.466,.137,10]:b.remy?[.697,.336,8]:b.darwin?[.746,.347,8]:b.dumper?[.729,.366,7]:b.m.id==='kit26'?[.589,.30,13]:[.644,.324,10]
+ const [depth,span,clear]=b.teamFuel?[b.teamFuel.assembly.nose+b.teamFuel.assembly.radius+.065,b.teamFuel.width/2+.025,b.teamFuel.stages>=8?7:8]:b.note?[.466,.137,10]:b.remy?[.697,.336,8]:b.darwin?[.746,.347,8]:b.f3?[.64732,.3048,7]:b.m.id==='kit26'?[.589,.30,13]:[.644,.324,10]
  return {depth,span,clear,recent:[],total:0,peak:0}
 }
 export function hasSpace(b,front,side,z,tick){
@@ -11,6 +11,13 @@ export function hasSpace(b,front,side,z,tick){
  const height=(b.skid||0)+(ride?ride.lift-front*sin(ride.pitch)+side*sin(ride.roll):0)
  if(ride?.airborne||z-height<-.012)return false
  if(!q||b.deploy<.81||z-height>.222||front<b.hx-.036||front>q.depth||abs(side)>q.span)return false
+ if(b.f3){
+  const a=b.hopper.angle,c=cos(a),s=sin(a)
+  const x=(12+10.5*c+2.95*s)*.0254,h=(9+10.5*s-2.95*c)*.0254
+  // Permit one substep of travel at the contact boundary. A raised tread
+  // cannot pick up a ball simply because its floor projection overlaps.
+  if(Math.hypot(front-x,z-height-h)>(1.375+2.955)*.0254+.004)return false
+ }
  return !q.recent.some(v=>tick-v.t<q.clear&&abs(v.y-side)<.142)
 }
 export function recordPickup(b,side,tick){

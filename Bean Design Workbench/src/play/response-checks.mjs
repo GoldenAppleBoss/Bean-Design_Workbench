@@ -63,7 +63,7 @@ function sample(model,load=0){
  return {id:model.id,load,fwd:forward.first,v100:forward.six,accel:forward.alpha,t2:forward.rise,side100:strafe.six,side2:strafe.rise,omega100:omega,t90:ramp,release:stop,deg:coast}
 }
 const results=Object.values(library).map(m=>sample(m))
-results.push(sample(library.dumper,56))
+results.push(sample(library.dumper,36))
 console.table(results.filter(e=>['summit','captain','dumper','kit26','manta','darwin'].includes(e.id)).map(r=>Object.fromEntries(Object.entries(r).map(([k,n])=>[k,typeof n==='number'?+n.toFixed(3):n]))))
 for(const r of results){
  assert(r.fwd>.115&&r.v100>.80&&r.side100>.72,r.id+' immediate response')

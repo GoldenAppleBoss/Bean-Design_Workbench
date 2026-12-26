@@ -5,11 +5,11 @@ export const readings={
  },
  "dumper": {
   "ms": 183,
-  "acc": 11.3,
-  "n": 56,
-  "bps": 21.7,
-  "first": 450,
-  "burst": 20.9
+  "acc": 11.18,
+  "n": 36,
+  "bps": 19.8,
+  "first": 483,
+  "burst": 28.2
  },
  "manta": {
   "ms": 183,

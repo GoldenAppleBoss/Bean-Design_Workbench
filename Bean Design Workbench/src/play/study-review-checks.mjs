@@ -4,6 +4,7 @@ import {robot,chassis} from './models.mjs'
 import {profile,prepare,manualPose,applyPose} from './review.mjs'
 import {library,lineup,Match} from './engine.mjs'
 import {gunzipSync} from 'node:zlib'
+import {f3} from './dumper-f3.mjs'
 import * as T from 'three'
 const file=url=>readFileSync(new URL('../../dist/'+(url.startsWith('/')?url.slice(1):'play/'+url),import.meta.url))
 globalThis.fetch=async url=>new Response(file(url))
@@ -17,26 +18,26 @@ for(const [id,m] of Object.entries(library)){
  const root=await robot(b),program=profile(b)
  let n=0
  root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.position.count)n+=o.userData.records?.length||1})
- if(master[id])assert.equal(n,master[id].length,id+' body count')
+ if(id!=='dumper'&&master[id])assert.equal(n,master[id].length,id+' body count')
  const home={intake:100,compression:0,drive:0,pitch:0,leg:0,sequence:0,traverse:0}
  manualPose(b,home);applyPose(root,b)
  if(id==='dumper'){
-  const by=new Map(master.dumper.map(p=>[p[10],p]))
-  let seen=0,shaped=0
+  const {parts}=JSON.parse(gunzipSync(file('dumper-f3.bin')))
+  const by=new Map(parts.map(p=>[p.id,p]))
+  assert.equal(n,parts.length,'Dumper F3 body count')
   root.traverse(o=>{
    for(const r of o.userData.records||[]){
     if(!r.studyId)continue
     const row=by.get(r.studyId)
     const world=new T.Vector3(...r.center).applyMatrix4(o.matrixWorld)
-    assert(world.distanceTo(new T.Vector3(...row[2]).multiplyScalar(.001))<.00001,r.studyId+' origin')
-    if(r.profile)shaped++
-    if(r.studyId==='hopper_panel')assert.equal(o.material.opacity,.38)
-    seen++
+    assert(world.distanceTo(new T.Vector3(...row.pos).multiplyScalar(.0254))<.00001,r.studyId+' origin')
+    assert.equal(o.material.opacity,row.alpha??1,r.studyId+' opacity')
+    by.delete(r.studyId)
    }
   })
-  assert.equal(seen,380);assert.equal(shaped,88)
-  manualPose(b,{...home,compression:100});applyPose(root,b)
-  assert(Math.abs(b.hopper.front-.338836)<1e-6&&b.hopper.angle===0)
+  assert.equal(by.size,0)
+  manualPose(b,{...home,intake:0});applyPose(root,b)
+  assert(Math.abs(b.hopper.front-f3.stow)<1e-6&&b.hopper.angle===f3.fold)
  }
  for(const run of program.runs){
   const p=prepare(run,{count:2}),length=p.length

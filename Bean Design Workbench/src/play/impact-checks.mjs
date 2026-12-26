@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
-import {Match,lineup} from './engine.mjs'
+import {Match,lineup,dt} from './engine.mjs'
 import {loadCargo} from './mechanisms.mjs'
-import {syncPayload} from './drive.mjs'
+import {syncPayload,brakeGrip} from './drive.mjs'
+import {f3} from './dumper-f3.mjs'
 function rig(ids){
  const slots=lineup('rebuilt')
  ids.forEach((id,i)=>slots[i*3].id=id)
@@ -35,15 +36,33 @@ function hit(id,n,v,offset=0,hold=false,target='dumper',targetLoad=0,cross=false
   if(contact>=0&&i-contact>64)break
  }
  assert(contact>=0)
+ if(a.f3&&b.f3&&!offset&&!hold){
+  // A central strike on a stationary target transfers momentum according
+  // to the two running masses and bumper restitution. Check that transfer
+  // separately so a weak strike cannot excuse a short stopping distance.
+  const shared=approach*a.mass/(a.mass+b.mass)
+  const rebound=shared*(1+b.col.restitution())
+  const brake=9.81*brakeGrip(b.mu)
+  assert(Math.abs(approach-v)<=brake*dt,'Did not reach the requested impact speed')
+  assert(peak>=shared-brake*dt&&peak<=rebound+brake*dt,'Unexpected impact speed '+peak)
+  // Kinetic energy divided by peak braking force gives v²/(2a). Allow a
+  // control tick for the unknown contact phase. The controller can lose
+  // up to 46% of braking, tapering linearly to zero loss over 140 ms.
+  const stop=rebound**2/(2*brake),phase=rebound*dt
+  const recovery=rebound*.46*.14/2
+  assert(dist>=stop-phase&&dist<=stop+phase+recovery,
+   'Target displacement '+dist+' outside braking envelope '+[stop-phase,stop+phase+recovery])
+ }
  console.log(cross?'Across both bumps':'Level',id,n,v,offset,hold,target,targetLoad,...[approach,peak,dist].map(x=>x.toFixed(3)))
  m.dispose()
  return dist
 }
-const slow=hit('dumper',56,1),moderate=hit('dumper',56,3)
-const empty=hit('dumper',0,4.77),full=hit('dumper',56,4.77)
-const side=hit('dumper',56,4.77,.72),heavy=hit('dumper',56,4.77,0,false,'dumper',56)
-const sustained=hit('dumper',56,4.77,0,true)
-assert(slow<.03&&moderate<.13&&full>empty+.02&&full>.28&&full<.38)
+const {speed,capacity}=f3
+const slow=hit('dumper',capacity,1),moderate=hit('dumper',capacity,3)
+const empty=hit('dumper',0,speed),full=hit('dumper',capacity,speed)
+const side=hit('dumper',capacity,speed,.72),heavy=hit('dumper',capacity,speed,0,false,'dumper',capacity)
+const sustained=hit('dumper',capacity,speed,0,true)
+assert(slow<.03&&moderate<.13&&full>empty+.02)
 assert(side<full&&heavy<full&&sustained>full&&sustained<.69)
 assert(hit('reblitz',55,4.8)<.4)
 assert(hit('kit26',0,3.35)<.14)
@@ -51,7 +70,10 @@ assert(hit('ripcurrent',100,4.76)<.42)
 
 // Start in the far alliance zone and leave space to recover speed after
 // landing from the second bump. Measure the target's displacement.
-const run=(n,hold=false)=>hit('dumper',n,4.77,0,hold,'dumper',0,true)
-const lightRun=run(0),loadedRun=run(56),keepDriving=run(56,true)
-assert(lightRun<loadedRun&&loadedRun<.38&&loadedRun>.28)
-assert(keepDriving>.51&&keepDriving<.7)
+const run=(n,hold=false)=>hit('dumper',n,speed,0,hold,'dumper',0,true)
+const lightRun=run(0),loadedRun=run(capacity),keepDriving=run(capacity,true)
+assert(lightRun<loadedRun)
+// Continued drive adds work after impact. Retain its separate regression
+// range normalized to the original 4.77 m/s trial.
+const energy=(speed/4.77)**2
+assert(keepDriving>loadedRun&&keepDriving>.51*energy&&keepDriving<.7*energy)

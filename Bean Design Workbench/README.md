@@ -1,3 +1,7 @@
+## Dumper F3
+
+Select **Dumper F3** in Robots & Projects or the REBUILT garage. [Open the sourcing notes, CAD checks and rebuild instructions](src/dumper-f3/README.md) or download the [standalone CAD viewer](dist/play/Dumper-F3.html) to run locally. The viewer exports deployed and stowed STEP assemblies. The previous Dumper F is available in version history.
+
 ## Onyx 24
 
 Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v24 and **Solid STEP** for the 2,808-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.

@@ -76,7 +76,7 @@ const paths=Function('LOW','SECURE','CLIMB','RELAY_DATA','return '+hubText.split
 const exportsById={}
 for(const [key,name] of listing){
  if(key==='strata')continue
- exportsById[key]=[name,key==='reference'?files.assembly:paths[key]?.url||'assets/robots/'+key+'-Stowed.step.gz']
+ exportsById[key]=[key==='reference'?'Dumper F (archive)':name,key==='reference'?files.assembly:paths[key]?.url||'assets/robots/'+key+'-Stowed.step.gz']
  const page='dist/assets/robots/cad-'+key+'.html'
  const html=fs.readFileSync(page,'utf8')
  if(!html.includes('step/direct.js'))fs.writeFileSync(page,html+'<script src="../../step/save.js"></script><script src="../../step/direct.js"></script>')

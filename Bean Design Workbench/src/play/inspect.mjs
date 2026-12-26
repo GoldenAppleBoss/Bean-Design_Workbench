@@ -5,6 +5,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {Match,library,lineup} from './engine.mjs'
 import {robot,chassis} from './models.mjs'
+import {f3} from './dumper-f3.mjs'
 import {assemble,channels} from './articulate.mjs'
 import {read,index,populate} from './registry.mjs'
 import {gunzipSync} from 'three/addons/libs/fflate.module.js'
@@ -65,14 +66,14 @@ export async function inspect(){
   const links=window.BIO_LOCAL?'':bioV2?link('?inspect=biobean','Current v3'):'<a href="biobean3.csv" download>Download BOM</a>'+link('?inspect=biobean&rev=2','v2 archive')
   $('#sources').innerHTML+='<p>BEAN 1833 · v'+version+(bioV2?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
  }
- if(dumper)$('#sources').innerHTML+=link('../assets/dumper-f-f629f1df82ef.zip','Dumper F assembly')
+ if(dumper)$('#sources').innerHTML+=link('Dumper-F3.html','Full Dumper F3 CAD')+link('Dumper-F3.html?export=step','Export STEP')
  if(catalog){
   $('#colour').options[1].textContent='Part references'
   $('#colour').options[2].disabled=true
   $('#find').placeholder='Find a part, supplier or material'
   $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
- const projectKey=({dumper:'reference',biobean:bioV2?'biobean2':'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
+ const projectKey=({biobean:bioV2?'biobean2':'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
  if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
@@ -177,7 +178,7 @@ export async function inspect(){
     p.mass=volume/Math.pow(inches,3)*density
     p.error=(p.mass/sheet.lb-1)*100
    }
-   p.label=(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
+   p.label=dumper&&r.studyId?name+' · '+r.studyId:(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
    if(code&&sheet&&p.label.includes(' · '+code+' · '))p.label=p.label.slice(code.length+3)
    if(!groups.has(group))groups.set(group,groups.size)
    parts.push(p);body.userData.partIndex=p.i
@@ -194,7 +195,7 @@ export async function inspect(){
   ramp.visible=false;scene.add(ramp)
  }
  const defaults=light?{elevator:9.7,arm:12,intake:125,float:0,climber:96,drive:0}:op?{turret:0,hood:55,intake:0,drive:0}:file?Object.fromEntries([...new Set(file.joints.map(j=>j.channel))].map(k=>[k,0])):{intake:0,...(m.game==='reef'?{elevator:0,arm:0}:{}),...(b.turret?{turret:0,hood:55}:{}),drive:0}
- if(dumper)Object.assign(defaults,{intake:100,compression:0})
+ if(dumper)Object.assign(defaults,{intake:100,hood:60,steer:0,wheel:0})
  if(id==='biobean')Object.assign(defaults,{leg:0,pitch:0})
  if(id==='strata'||id==='sounder')Object.assign(defaults,{sequence:0,traverse:0})
  const program=file?null:profile(b)
@@ -202,11 +203,14 @@ export async function inspect(){
  if(program&&b.chop)Object.assign(defaults,{extension:33.3,climb:0,elevator:27.5,arm:65,intake:100,hood:58})
  if(program&&b.m.game==='rebuilt'&&!b.turret&&(b.teamFuel||b.remy||b.darwin))defaults.hood=b.remy?74:80
  defaults.explode=0
- let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
+ // The detailed F3 motor housings are expensive to outline. Keep the same
+ // Edges toggle but defer building those lines until the viewer requests it.
+ let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!dumper&&!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
  let sel=[],focus=null,point=null,first=null,second=null,cam,orbit,bounds,queued=false
  const undo=[],redo=[],keys={},inputs={},buttons=[],rays=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane()
  const visible=()=>parts.filter(p=>p.body.visible)
- function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render.render(scene,cam)})}}
+ let updatePoseLabel
+ function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;updatePoseLabel?.();render.render(scene,cam)})}}
  function snapshot(){return JSON.stringify(state)}
  function save(old=snapshot()){if(undo.at(-1)!==old)undo.push(old);if(undo.length>70)undo.shift();redo.length=0}
  function change(fn){save();fn();refresh()}
@@ -228,7 +232,7 @@ export async function inspect(){
   if(line)$('#line').textContent='Line span '+fmt(line[0])+' · moment arm '+fmt(line[1])+' (estimated)'
   for(const [k,input] of Object.entries(inputs)){
    if(review?.active&&k!=='explode')continue
-   input.value=p[k];input.nextElementSibling.textContent=p[k].toFixed(k==='explode'?2:k==='elevator'&&!file?1:0)+input.dataset.unit
+   input.value=p[k];input.nextElementSibling.textContent=p[k].toFixed(k==='explode'?2:k==='elevator'&&!file||dumper&&k==='hood'?1:0)+input.dataset.unit
   }
   for(const p of parts)if(!p.single)p.body.position.copy(p.home).addScaledVector(p.center,state.pose.explode)
   root.updateMatrixWorld(true)
@@ -355,10 +359,11 @@ export async function inspect(){
   el.onchange=()=>{if(old&&old!==snapshot())save(old);old=null;toolbar()}
  }
  slider($('#plane'),n=>{state.plane=n;cut()})
- const config={pitch:['Stage pitch',0,100,1,'%'],leg:['Climber',0,100,1,'%'],sequence:['Scoring',0,100,1,'%'],traverse:['Climb',0,100,1,'%'],compression:['Hopper in',0,100,1,'%'],elevator:['Elevator',0,52,.1,'″'],arm:['Arm',-68,88,1,'°'],climber:['Climber',32,96,1,'°'],float:['Floating roller',0,14,1,'°'],intake:light?['Intake',0,125,1,'°']:['Intake',0,100,1,'%'],drive:['Rollers',0,720,1,'°'],turret:['Turret',-185,185,1,'°'],hood:['Release angle',39.5,73.5,.5,'°'],explode:['Pull apart',0,1,.01,'×']}
+ const config={pitch:['Stage pitch',0,100,1,'%'],leg:['Climber',0,100,1,'%'],sequence:['Scoring',0,100,1,'%'],traverse:['Climb',0,100,1,'%'],elevator:['Elevator',0,52,.1,'″'],arm:['Arm',-68,88,1,'°'],climber:['Climber',32,96,1,'°'],float:['Floating roller',0,14,1,'°'],intake:light?['Intake',0,125,1,'°']:['Intake',0,100,1,'%'],drive:['Rollers',0,720,1,'°'],turret:['Turret',-185,185,1,'°'],hood:['Release angle',39.5,73.5,.5,'°'],explode:['Pull apart',0,1,.01,'×']}
  if(program&&b.chop)Object.assign(config,{turret:['Turret',-360,360,1,'°'],hood:['Launch angle',38,63,.5,'°'],arm:['Panel wrist',-90,70,1,'°'],extension:['Carriage reach',0,100,1,'%'],climb:['Suction climb',0,100,1,'%'],elevator:['Carriage lift',0,43,.1,'″']})
  if(program&&b.ma)Object.assign(config,{arm:['Wrist',-78,88,1,'°'],elevator:['Lift travel',0,62.36,.01,'″']})
  if(program&&b.m.game==='rebuilt'&&!b.turret)config.hood=['Launch angle',35,b.remy?74:90,.5,'°']
+ if(dumper)Object.assign(config,{hood:['Launch angle',50,60,.5,'°'],intake:['Intake and wall',0,100,1,'%'],steer:['Swerve azimuth',-180,180,1,'°'],wheel:['Wheel roll',0,360,1,'°']})
  for(const k of Object.keys(defaults)){
   const [title,min,max,step,unit]=file&&k!=='explode'?[channels[k]||k,0,100,1,'%']:config[k]
   const label=document.createElement('label')
@@ -367,7 +372,7 @@ export async function inspect(){
   slider(el,v=>{if(k!=='explode')review?.end();state.pose[k]=v;clearMeasure();move();if(state.cut)cut()})
   $('#motions').append(label)
  }
- const presets=id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},Deployed:{intake:100},'Hopper first':{intake:100,compression:100}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:125},Climbed:{climber:80,intake:125},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
+ const presets=id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},'Wall dwell':{intake:100*84/108},'Half fold':{intake:50},'Hub shot':{intake:0,hood:60},Pass:{intake:0,hood:50}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:125},Climbed:{climber:80,intake:125},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
  for(const [name,v] of Object.entries({'As modelled':{},...presets}))button('#poses',name,()=>{review?.stop();change(()=>{state.pose={...defaults,...v};clearMeasure()});fit()})
  function toolbar(){
   back.disabled=!undo.length;forward.disabled=!redo.length
@@ -458,7 +463,7 @@ export async function inspect(){
    const rows=bom.filter(v=>v.code===p.code)
    if(rows.length)html+='<p>Assembly BOM · '+rows.map(v=>link(pkg+'#page='+v.page,'p. '+v.page+(v.qty?' ×'+v.qty:''))).join(' · ')+'</p>'
   }
-  if(p)html+='<p>'+esc(p.group)+' · '+(p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
+  if(p)html+='<p>'+esc(p.group)+' · '+(dumper&&p.r.source?esc(p.r.source):p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
   else html+='<p>'+(focus?'No separate body linked. See drawing for this item.':'Pick a face or search the assembly. Shift-click to add parts.')+'</p>'
   if(p?.r.review){
    const [msg,ref,url]=p.r.review
@@ -468,6 +473,7 @@ export async function inspect(){
    if(p.supplier)html+=link(p.supplier,'Supplier')
    if(p.native)html+=link(p.native,'FRCDesign')
   }
+  if(dumper&&p?.r.material)html+='<p>'+esc(p.r.material)+'</p>'
   $('#selected').innerHTML=html+'<div class="actions"></div>'
   if(p)for(const name of ['Fit','Only','Ghost','Hide'])button('.actions',name,()=>act(name))
   $('#face').innerHTML='<h2>Clicked face</h2><p>'+esc(point||'Select a hole, round feature or flat face. Dimensions refer to the displayed mesh.')+'</p>'
@@ -530,7 +536,13 @@ export async function inspect(){
   if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
   if(file)return file.joints[p.r.upload?.joint-1]?.channel
   const s=p.series+' '+p.group
-  if(dumper&&/Hopper|webbing|slide/i.test(s))return 'compression'
+  if(dumper){
+   if(/Wheel [0-3]/.test(p.series))return 'wheel'
+   if(/Swerve [0-3]/.test(p.series))return 'steer'
+   if(/Hopper|Collector|Pivot/.test(s))return 'intake'
+   if(/Hood|trim/.test(s))return 'hood'
+   if(/Shooter|Floor|Primer/.test(s))return 'drive'
+  }
   if(b.chop&&/wrist|claw/i.test(s))return 'arm'
   if(b.chop&&/pad|cup/i.test(s))return 'climb'
   if(/Climber|Winch|Cage/i.test(s))return 'climber'
@@ -599,7 +611,7 @@ export async function inspect(){
   panel.id='studyView'
   panel.innerHTML='<select aria-label="Camera view"><option>Iso</option><option>Front</option><option>Side</option><option>Top</option></select><button title="Full screen" aria-label="Full screen">⛶</button>'
   const menu=panel.querySelector('select')
-  menu.onchange=()=>fit(({Iso:iso,Front:[0,-1,0],Side:[1,0,0],Top:[.00001,0,1]})[menu.value])
+  menu.onchange=()=>fit(({Iso:iso,Front:[1,0,0],Side:[0,-1,0],Top:[.00001,0,1]})[menu.value])
   panel.querySelector('button').onclick=async()=>{
    if(document.fullscreenElement)await document.exitFullscreen()
    else if(document.body.requestFullscreen)await document.body.requestFullscreen()
@@ -607,9 +619,13 @@ export async function inspect(){
   }
   stage.append(panel)
   const tag=document.createElement('span');tag.id='poseLabel';stage.append(tag)
-  const sync=()=>{tag.textContent=b.hopper.angle>1.875?'Stowed':b.hopper.angle>.001?'Deploying':b.hopper.front<.643?'Compressing':'Deployed'}
-  sync();document.addEventListener('input',()=>requestAnimationFrame(sync))
-  document.addEventListener('click',()=>requestAnimationFrame(sync))
+  updatePoseLabel=()=>{
+   const angle=b.hopper.angle
+   const pose=angle>=f3.fold-.001?'Stowed':angle<.001?'Deployed':'Fold '+Math.round(angle/D)+'°'
+   const label=pose+' · Launch '+(60-b.hoodAngle/D).toFixed(1)+'°'
+   if(tag.textContent!==label)tag.textContent=label
+  }
+  updatePoseLabel()
   exitPhoto.textContent='Show inputs'
  }
 }

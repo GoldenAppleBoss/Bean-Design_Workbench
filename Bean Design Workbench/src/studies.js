@@ -24,13 +24,13 @@ const Studies=(()=>{
     const bytes=await hostRead(beanFiles.examples);
     samples=JSON.parse(new TextDecoder().decode(fflate.gunzipSync(bytes)))
    }
-   if(request!==loading||!['examples','dumper'].includes(state.tab))return;
+   if(request!==loading||state.tab!=='examples')return;
    if(samples[i]?.version!==M.version)throw Error('Study version mismatch. Refresh to get the latest solver.');
    render(samples[i])
-  }catch(e){if(request===loading&&['examples','dumper'].includes(state.tab)){samples=null;mount.innerHTML='<p>'+esc(e.message)+'</p>'+btn('Retry','Studies.examples()')}}
+  }catch(e){if(request===loading&&state.tab==='examples'){samples=null;mount.innerHTML='<p>'+esc(e.message)+'</p>'+btn('Retry','Studies.examples()')}}
  }
  function exampleNav(){
-  return '<div class="worked-nav">'+samples.map((s,i)=>'<button class="wb-btn '+(i===sampleId?'subtle':'text')+'" aria-pressed="'+(i===sampleId)+'" onclick="Studies.examples('+i+')">'+esc(({burst:'Dumper F',fit:'Pivot arm'})[s.type])+'</button>').join('')+'<button class="wb-btn text" onclick="tab(\'lowline\')">Hero Heist · Lowline</button><button class="wb-btn text" onclick="tab(\'relay\')">Hero Heist · Relay</button></div>'
+  return '<div class="worked-nav">'+btn('Dumper F3 · current model',"tab('reference')",'text')+samples.map((s,i)=>'<button class="wb-btn '+(i===sampleId?'subtle':'text')+'" aria-pressed="'+(i===sampleId)+'" onclick="Studies.examples('+i+')">'+esc(({burst:'Dumper F · archive',fit:'Pivot arm'})[s.type])+'</button>').join('')+'<button class="wb-btn text" onclick="tab(\'lowline\')">Hero Heist · Lowline</button><button class="wb-btn text" onclick="tab(\'relay\')">Hero Heist · Relay</button></div>'
  }
  function render(example=null){
   const c=example?.concept||active(),type=M.kind(c),v=example?.settings||forConcept(c);
@@ -38,9 +38,9 @@ const Studies=(()=>{
   p.evidence=example?.evidence||M.evidence(c);p.g=example?.motion||M.motion(c,v);
   p.record=example||historyRows.find(s=>same(s,p));
   if(working())p.step=3;else if(p.record){p.mode='results';p.step=4}
-  const name=c.revision==='F'?'Reference F':c.origin?'Agent concept':c.revision==='E'?'Archived CAD':'Block model';
+  const name=c.revision==='F'?'Archived CAD · F':c.origin?'Agent concept':c.revision==='E'?'Archived CAD':'Block model';
   $('#view').innerHTML=`<div id="design">${example?exampleNav():''}
-   <div class="design-head"><div class="wb-line concept-name"><label class="concept-picker"><h1>${esc(c.name)}</h1>${example?'':icon('chevron')+Workbench.selector()}</label>${badge(example?'Worked example':name)}</div>
+   <div class="design-head"><div class="wb-line concept-name"><label class="concept-picker"><h1>${esc(c.name)}</h1>${example?'':icon('chevron')+Workbench.selector()}</label>${badge(example&&c.revision!=='F'?'Worked example':name)}</div>
     <div class="wb-line study-actions"><span id="study-export"></span>${example?'':hollow('controls','Study settings','Studies.settings()')}<span id="run-control"></span></div>
    </div>
    <div class="design-grid">

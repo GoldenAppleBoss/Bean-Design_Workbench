@@ -31,7 +31,7 @@ function trial(id,load){
  m.dispose()
  return {accel,stop}
 }
-const empty=trial('dumper',0),full=trial('dumper',56),kit=trial('kit26',0)
+const empty=trial('dumper',0),full=trial('dumper',36),kit=trial('kit26',0)
 assert(full.accel<empty.accel&&full.stop>empty.stop&&kit.accel<empty.accel)
 for(const game of ['reef','heist','rebuilt']){
  const m=new Match(game),b=m.bots[0]

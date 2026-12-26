@@ -2,7 +2,8 @@ import {gateParts} from './summit-fire.mjs'
 import {otherDetail} from './other-detail.mjs'
 import {reefDetail} from './reef-detail.mjs'
 import {fuelDetail} from './fuel-detail.mjs'
-import {solid,turnPart,webbing} from './study-shapes.mjs'
+import {solid,turnPart} from './study-shapes.mjs'
+import {dumperRig} from './dumper-rig.mjs'
 import {strata,crystalShape,onyxPreview} from './cavern-view.mjs'
 import {dyes} from './cavern.mjs'
 import {cover} from './tension-net.mjs'
@@ -211,20 +212,12 @@ function studyMesh(b,parts,steps,profiles={}){
     steps.push(bot=>arm.rotation.y=bot.hopper?-bot.hopper.angle-(bot.skid||0)/.389:theta*(1-bot.deploy))
    }
    parent=groups.get(group).arm;offset.copy(parent.position)
-  }else if(motion==='slide'){
-   const shift=pos[0]-stowed[0],group='slide'+shift.toFixed(3)
-   if(!groups.has(group)){
-    let arm=new T.Group();root.add(arm);groups.set(group,{arm,rows:[]})
-    steps.push(bot=>arm.position.x=-shift*(.643636-bot.hopper.front)/.3048)
-   }
-   parent=groups.get(group).arm
   }
   let local=asV(pos).sub(offset)
   const [label,role,opacity,tri,beltPath]=profiles[id]||[id,'',1,null]
   const geo=solid(shape,size,tri,shapes[shape]),paint=bumper&&(!chassis.inspect||!b.dumper)?tint:c
   const group=({intake:'Intake',transfer:'Transfer',score:'Shooter',frame:'Frame',drive:'Drive modules',bumper:'Bumpers'})[role]||role
   if(motion==='pivot')parent.name='Intake pivot'
-  if(motion==='slide')parent.name='Hopper slide'
   if(climb)parent.name='Climber'
   if(spin||opacity<1){
    const body=chassis(put=>put(0,0,0,...dims,paint,0,geo,null,label))
@@ -254,7 +247,6 @@ function studyMesh(b,parts,steps,profiles={}){
  chassisFrame.userData.frame=true
  root.add(make(bases),chassisFrame)
  for(let {arm} of groups.values())if(arm.userData.rows){arm.add(make(arm.userData.rows));delete arm.userData.rows}
- if(b.dumper)webbing(root,steps)
  return root
 }
 function accessory(b,root,steps){
@@ -352,7 +344,8 @@ export async function robot(b,local){
  const updates=[],root=new T.Group()
  if(!local&&!chassis.inspect&&b.m.id==='op25'){
   root.add(await lightning(b,updates,bin,skin,colors))
- }else if(!local&&b.chop)root.add(chopshop(b,updates,{chassis,shapes,shaft,weave,colors,steel,dark}))
+ }else if(!local&&b.m.id==='dumper')root.add(dumperRig(await bin('dumper-f3'),b,updates,{skin,colors,inspect:chassis.inspect}))
+ else if(!local&&b.chop)root.add(chopshop(b,updates,{chassis,shapes,shaft,weave,colors,steel,dark}))
  else if(!local&&b.m.teamModel)root.add(b.m.teamModel.cad?await advantageRig(b,updates):studyRig(b,updates,{chassis,shapes,shaft,weave,colors,steel,dark}))
  else if(!local&&b.m.group.startsWith('Filler')&&b.m.game==='reef'){
   const type=b.m.id==='algae'?'arm':b.m.id==='coral'?'funnel':'tilt'
@@ -364,8 +357,7 @@ export async function robot(b,local){
  else if(!local&&b.m.game==='heist'&&b.m.group.startsWith('Filler'))otherDetail(root,b,updates,{chassis,shaft,shapes,colors,steel,dark,panelLift})
  else if(!local&&b.m.group.startsWith('BEAN')){
   const parts=JSON.parse(new TextDecoder().decode(await bin('studies')))[b.m.id]
-  const profiles=b.dumper?JSON.parse(new TextDecoder().decode(await bin('dumper-profiles'))):undefined
-  root.add(studyMesh(b,parts,updates,profiles))
+  root.add(studyMesh(b,parts,updates))
  }else{
   root.add(local?local.clone():b.m.group.startsWith('Online')?await cad(b.m.id,b.team):filler(b))
   if(!local)accessory(b,root,updates)

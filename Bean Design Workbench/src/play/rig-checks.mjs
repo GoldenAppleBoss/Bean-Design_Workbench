@@ -1,4 +1,5 @@
 import {robot,heist} from './models.mjs'
+import {f3} from './dumper-f3.mjs'
 import {library,lineup,Match} from './engine.mjs'
 import {readFileSync} from 'node:fs'
 import {Box3} from 'three'
@@ -22,7 +23,7 @@ for(let m of Object.values(library)){
  verify(obj,m.id)
  const a=new Box3().setFromObject(obj,true)
  b.deploy=1;b.roller=1.33;b.rotor=2.1;b.belt=3.14159
- if(b.hopper){b.hopper.angle=0;b.hopper.front=.643636}
+ if(b.hopper){b.hopper.angle=0;b.hopper.front=b.f3?f3.deploy:.643636}
  obj.tick(b);verify(obj,m.id)
  const z=new Box3().setFromObject(obj,true)
  if(m.group.startsWith('BEAN'))console.log(m.id,...[a.min.x,a.max.x,a.max.z,z.max.x,z.max.z].map(v=>v.toFixed(3)))

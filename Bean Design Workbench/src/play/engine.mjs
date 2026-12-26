@@ -1,4 +1,5 @@
 import {isSummit,recovered,requiredRPM} from './summit-fire.mjs'
+import {f3} from './dumper-f3.mjs'
 import {startCycle,stepCycle} from './chop-cycle.mjs'
 import {stationRequest,dispense,troughPoint} from './reef-play.mjs'
 import {instance} from './registry.mjs'
@@ -45,7 +46,7 @@ add('heist','BEAN studies',[
  ['low','Lowline',6,0,4.9,3],['relay','Relay',6,0,4.3,2.6]])
 library.chopshop={id:'chopshop',name:'254 · CHOPSHOP',game:'heist',group:'CADathon · team reconstructions',speed:3.3528,cap:4,climb:2,rate:2.8,type:'bubble',extra:'hybrid'}
 add('heist','Filler robots',[['mystic','Mystic',6,1,4.3,2.7],['captain','Commander',3,2,3.7,1.45,'panel'],['hybrid','Gadgeteer',4,1,4.45,2.8,'bubble','hybrid']])
-add('rebuilt','BEAN studies',[['dumper','Dumper F',56,0,4.6,21.8]])
+add('rebuilt','BEAN studies',[['dumper','Dumper F3',f3.capacity,0,f3.speed/1.037,f3.rate]])
 add('reef','Online CAD · AdvantageScope',[['manta','6328 · Manta',1,2,4.9,1.7],['kit25','2025 KitBot',1,0,3.3,1,'coral','L1']])
 add('rebuilt','Online CAD · AdvantageScope',[['darwin','6328 · Darwin',36,0,4.9,19],['kit26','2026 KitBot',15,0,3.35,3]])
 add('rebuilt','Online CAD · MECO Robotics',[
@@ -270,7 +271,7 @@ export class Match{
   if(!b.load)b.cycles++
   b.type=p.type;b.load++
   syncPayload(b);transfer(b,p,true)
-  let pickup=[front,side,p.source?(panel?.49:.25):Math.max(.006,p.z-.017)]
+  let pickup=[front,side,p.source?(panel?.49:.25):Math.max(.006,p.z-(b.f3?.004:.017))]
   if(this.key==='reef'&&!b.manta)b.acquire={age:0,point:pickup,source:!!(p.source||p.caught)}
   if(b.manta)mantaIndex(b,p.caught?{...p,source:true}:p)
   if(panel)b.pickup={age:0,start:[...pickup,0]}
@@ -307,7 +308,12 @@ export class Match{
   if(!b.hood&&(error>(direct?.17:b.turret&&b.type==='fuel'?.052:.026)||!direct&&!(b.turret&&b.type==='fuel')&&Math.abs(b.omega)>.34))return
   if(!direct){
    b.wantFire=p
-   if(!b.goalRpm||b.spin<.977||b.spin>1.045||b.shotSpot&&Math.abs(1-b.spin)>.004){b.action='Spin up';return}
+   // Predict the speed when the next row actually leaves the live hood.
+   // A cold start still waits for lock. A second row needs >=95% speed at
+   // release, including recovery during its primer and drum transit.
+   const repeat=b.f3&&b.lastShot!=null&&this.ticks-b.lastShot<15
+   const recovered=repeat?1-(1-b.spin)*Math.exp(-.066/f3.recovery)>=.95:b.spin>=.977
+   if(!b.goalRpm||!recovered||b.spin>1.045||b.shotSpot&&Math.abs(1-b.spin)>.004){b.action='Spin up';return}
    if(!ready(b)){b.action='Index';return}
   }
   const row=!direct&&isSummit(b)?summitRow(b,p):null
@@ -320,23 +326,25 @@ export class Match{
    if(row.some(c=>!(b.gates?.[c.lane]>=.9999))){b.action='Opening gates';return}
   }
   const f={b,p,feed,type:b.type,set:b.set,direct,manual,bearing:a,age:0}
-  const residual=(b.teamFuel||b.hopper?.compacting)&&b.lastShot!=null?clamp(b.cool,-dt+1e-7,0):0;b.cool=(1/b.m.rate)*[1.55,1.22,1.07,1][manual?3:b.level];b.tries++
+  const residual=b.teamFuel&&b.lastShot!=null?clamp(b.cool,-dt+1e-7,0):0;b.cool=(1/b.m.rate)*[1.55,1.22,1.07,1][manual?3:b.level];b.tries++
   if(!direct){
    const t=bore(b,p),speed=clamp(this.physics.solution(b,p).speed,2.4,14)
    if(b.dumper){
     const h=b.hopper
     const batch=h.candidates.map(piece=>{
      piece.passing=true;piece.origin=fuelPos(piece);piece.s=t.s[12]
-     h.locks[piece.lane]=.17
+     h.locks[piece.lane]=b.f3?.113:.17
      return {...f,piece,lane:piece.lane}
     })
     h.candidates=[];h.rowTime=0;h.widest=Math.max(h.widest,batch.length);h.bursts++
     b.tries+=batch.length-1
     b.cool=residual+(b.teamFuel?batch.length:b.darwin||b.remy?Math.max(2,batch.length):4)/b.m.rate
+    if(b.f3)b.cool=.113 // minimum four-wide interval, subject to recovery and ball contact
     // The corner singulator pre-indexes laterally while the preceding
     // ball leaves. Only the vertical handoff and hood block the next shot.
     const nip=(b.teamFuel?.assembly.pivotY||h.dye)?14:12
     b.feeding={...f,batch,piece:batch[0].piece,duration:b.teamFuel?.008+1.19*(t.length-t.s[nip])/speed:(b.darwin||b.remy?.018:.041)+1.64*(t.length-t.s[12])/speed}
+    if(b.f3)b.feeding.duration=.040+(t.length-t.s[22])/speed
    }else if(row){
     const batch=row.map(piece=>({...f,piece,lane:piece.lane}))
     b.tries+=row.length-1

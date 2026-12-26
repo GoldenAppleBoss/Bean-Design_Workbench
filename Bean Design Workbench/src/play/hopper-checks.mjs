@@ -1,7 +1,8 @@
 import {Match} from './engine.mjs'
 import {cadPaths} from './paths.mjs'
 import {loadCargo} from './mechanisms.mjs'
-import {room} from './flow.mjs'
+import {room,desiredWall} from './flow.mjs'
+import {f3} from './dumper-f3.mjs'
 import {strict as assert} from 'node:assert'
 const m=new Match('rebuilt'),b=m.bots[0],target=m.goals[0],h=b.hopper
 for(let p of m.pieces)m.physics.remove(p)
@@ -22,7 +23,7 @@ for(let i=0;i<100;i++){
  if(row.length)shots.push([i,row.length])
 }
 console.log('Preloaded releases',shots)
-assert.deepEqual(shots.map(q=>q[1]),[4,4]);assert(shots[0][0]>=20&&shots[1][0]-shots[0][0]>=12)
+assert.deepEqual(shots.map(q=>q[1]),[4,4]);assert(shots[0][0]>=20&&shots[1][0]-shots[0][0]>=Math.ceil(.113*60))
 assert.equal(b.load,0)
 b.goal=null;b.intaking=true
 for(let i=0;i<85;i++)m.physics.tick(false)
@@ -39,7 +40,7 @@ for(const c of b.cargo)for(const d of b.cargo)if(c!==d){
  worst=Math.max(worst,.150114-Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z))
 }
 console.log('Settled',b.load,'net',h.crown.toFixed(3),'m. Worst foam overlap',(worst*1000).toFixed(2),'mm')
-assert.equal(room(b),56);assert(h.crown>.61&&h.crown<=.643)
+assert.equal(room(b),36);assert.equal(h.crown,f3.rim+f3.stroke)
 b.intaking=false;b.goal=target
 let bursts=0,pieces=0,finish=0,shortest=1
 for(let t=0;t<660&&b.load;t++){
@@ -48,7 +49,7 @@ for(let t=0;t<660&&b.load;t++){
  m.physics.tick(false)
  let row=m.flights.filter(f=>!f.age&&f.b===b)
  if(row.length){
-  assert.equal(h.angle,0)
+  assert.equal(h.front,desiredWall(h.angle))
   shortest=Math.min(shortest,h.front)
   bursts++;pieces+=row.length;finish=t
  }
@@ -56,10 +57,10 @@ for(let t=0;t<660&&b.load;t++){
  if(t%120===0)console.log(t/60,'s',b.load,'held',Math.round(h.angle*180/Math.PI),'°',h.front.toFixed(3),h.pressure.toFixed(2))
 }
 console.log('Unloaded',pieces,'in',bursts,'bursts, peak',h.widest,'remaining',b.load)
-assert.equal(pieces,56);assert(h.widest===4)
-assert(shortest<.35&&finish<212,'Full-load hopper-first clearance time')
-for(let i=0;h.angle===0&&i<120;i++)m.physics.tick(false)
-assert(h.angle>0&&h.front>.637,'Slide must reopen before intake can stow')
+assert.equal(pieces,f3.capacity);assert(h.widest===4)
+assert(shortest<.35&&finish<212,'Full-load coupled clearance time')
+for(let i=0;h.angle<f3.fold&&i<120;i++)m.physics.tick(false)
+assert(h.angle===f3.fold&&Math.abs(h.front-f3.stow)<1e-7,'Slide must stow with the arm')
 move(-3.65,-3.37)
 for(let t=0;t<50;t++)m.physics.tick(false)
 assert.equal(room(b),20);assert(h.crown+.004<.5652)

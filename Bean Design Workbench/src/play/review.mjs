@@ -2,7 +2,8 @@ import {studyReview,manualStudy} from './review-studies.mjs'
 import {reefProof} from './reef-detail.mjs'
 import {fuelProof} from './fuel-detail.mjs'
 import {otherProof} from './other-detail.mjs'
-const evidence={op26:[null,'The turret, feeder and hood are reconstructed from OP’s drawing package.'],...reefProof,...fuelProof,...otherProof,dumper:[null,'All 389 parts follow the BEAN master. The original machined profiles, clear front panel and nine moving net rows follow the independent hopper slide. Web deflection under fuel is estimated.']}
+import {f3} from './dumper-f3.mjs'
+const evidence={op26:[null,'The turret, feeder and hood are reconstructed from OP’s drawing package.'],...reefProof,...fuelProof,...otherProof,dumper:[null,'Dumper F3 uses the CAD assembly, including the telescoping hopper, elastic net, two roller banks and geared live hood. Fuel contact and net deflection are estimates.']}
 import * as T from 'three'
 import {reefManual,reefReview,reefHeld} from './review-reef.mjs'
 import {rebuiltManual,rebuiltReview} from './review-rebuilt.mjs'
@@ -24,9 +25,14 @@ export function manualPose(b,p,spin={}){
   Object.assign(b,{hang:null,deploy:f,mouth:f,roller:d,rotor:d,belt:d,rollerAngle:d,elevator:.49+(p.elevator||0)*.0254,wristAngle:-(p.arm||0)*rad,turretYaw:(p.turret||0)*rad,hoodAngle:((b.remy?74:90)-(p.hood||55))*rad})
   if(b.m.game==='reef')reefManual(b,p)
   else if(b.m.game==='rebuilt')rebuiltManual(b,f)
-  if(b.dumper&&p.compression)b.hopper.front+=(.338836-b.hopper.front)*p.compression/100
+  if(b.m.id==='dumper')b.hoodAngle=clamp((60-(p.hood??60))*rad,0,f3.pass)
  }
  for(const k of ['roller','belt','rotor'])b[k]+=spin[k]||0
+ if(b.m.id==='dumper'){
+  b.rearBelt=b.belt*f3.bank2/f3.bank1
+  b.primer=b.belt*f3.primer/f3.bank1
+  b.pods=Array.from({length:4},()=>({angle:(p.steer??0)*rad,roll:(p.wheel??0)*rad}))
+ }
  if(b.chop){b.upfeed+=spin.belt||0;b.panelRoll+=spin.wrist||0}
  manualStudy(b,p)
  if(b.m.game==='beforecore'){b.meterAngle=.57*d+(spin.meter||0);b.indexAngle=.57*d+(spin.index||0)}
@@ -59,7 +65,7 @@ export function stageParts(parts){
     marks.push((b,on)=>{
      marker.visible=on&&p.mat.opacity>.3
      if(!marker.visible)return
-     const shift=p.r.bioDrive?(b[p.r.bioDrive]||0)*p.r.advance:(main?b.rotor*40:b.belt*20)*.005/(Math.PI*2)
+     const shift=p.r.bioDrive?(b[p.r.bioDrive]||0)*p.r.advance:p.r.beltTravel?.(b)??(main?b.rotor*40:b.belt*20)*.005/(Math.PI*2)
      const d=((shift+k*len/n)%len+len)%len
      let j=1;while(j<ds.length-1&&ds[j]<d)j++
      const a=pts[j-1],z=pts[j]
@@ -142,6 +148,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  let active=null,time=0,playing=false,speed=1,raf=0,last=null,index=-1,limit=0,loops=false,ghost=false,trace=true,manualHeld=null,shot=null
  const spin={},motor={},before={}
  for(const key of ['gates','inletGate','job','exitPose','traverse','sequence','roll','rollerDown','flyAngle','leg','mouth','type','mode','set','load','hang','deploy','rpm','goal','pickup','placing','lift','bargeLift','feeding','roller','belt','rotor','intaking','acquire','wristAngle','hoodAngle','turretYaw','elevator','engaged','cargo','manualHeight','reefPickup','skid','charging','fold','goalRpm','panelRoll','panelExtension','returning'])before[key]=b[key]
+ if(id==='dumper')Object.assign(before,{rearBelt:b.rearBelt,primer:b.primer,pods:b.pods})
  const homeMA=b.ma?{...b.ma}:null,homeHopper=b.hopper?{...b.hopper}:null
  const query=s=>host.querySelector(s)
  const jointSliders=Object.fromEntries([...document.querySelectorAll('#motions input')].map((el,i)=>[Object.keys(pose())[i],el]))
@@ -257,7 +264,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   // Expose the live joint positions while scrubbing without committing
   // animation values to the manual undo history.
   const current={intake:b.deploy*100,drive:((b.roller/rad)%360+360)%360,elevator:b.ma?b.ma.travel/.0254:(b.elevator-.49)/.0254,arm:-b.wristAngle/rad,turret:b.turretYaw/rad,hood:(b.remy?74:90)-b.hoodAngle/rad}
-  if(b.dumper)current.compression=100*(.643636-b.hopper.front)/.3048
+  if(id==='dumper')Object.assign(current,{hood:60-b.hoodAngle/rad,steer:b.pods[0].angle/rad,wheel:b.pods[0].roll/rad})
   if(b.m.game==='beforecore'){current.intake=b.mouth*100;current.pitch=b.deploy*100;current.leg=b.leg*100}
   if(b.m.game==='crystal'){current.sequence=active.run.id==='high'?100*time/active.length:0;current.traverse=['summit','climb'].includes(active.run.id)?100*time/active.length:0}
   if(b.chop){
@@ -306,7 +313,10 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
     if(shot.t>.45){motor[b.chop?'wrist':'rotor']=0;buttons()}
     if(shot.t>.82)clearPiece()
    }
-   for(const k in motor)spin[k]=(spin[k]||0)+motor[k]*dt*(k==='rotor'?25:14)
+   for(const k in motor){
+    const speed=id==='dumper'?({roller:f3.pickup,belt:f3.bank1,rotor:f3.rpm*Math.PI/30})[k]:k==='rotor'?25:14
+    spin[k]=(spin[k]||0)+motor[k]*dt*speed
+   }
    updateManual();draw()
   }
   if(playing||motors()||shot)wake()
