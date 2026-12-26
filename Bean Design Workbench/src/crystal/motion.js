@@ -119,11 +119,13 @@
    const gap=2.24,dx=6.65-Math.sqrt(6.65**2-(gap+1.06-5.32)**2)
    const down=pick?s(.37,.46)-s(.54,.67):s(.30,.46)-s(.58,.72)
    const z0=pick?32.125:2,x0=target[mode]
-   const height=pick?48.04:20.65
+   // The v24 rail offset requires a higher wrist to stay inside the arm limits.
+   // The four spindle stages still lower the cone to the same 2 in base.
+   const height=pick?48.04:23
    const Z=baseZ+(height-baseZ)*(pick?Math.min(1,f*1.39):f)
    let X=baseX+(x0+dx-baseX)*f
    let grip
-   for(let n=0;n<4;n++){
+   for(let n=0;n<(pick?4:10);n++){
     apply(B.solve(X,Z))
     grip=(height-z0-5.35+dx*Math.sin(q.pitch))/Math.cos(q.pitch)
     X=baseX+(x0+dx*Math.cos(q.pitch)+grip*Math.sin(q.pitch)-baseX)*f
