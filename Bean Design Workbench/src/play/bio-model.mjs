@@ -106,7 +106,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
      frames.set(k,frame(joint,parent,xyz.map(v=>v*.001),(a,o)=>{
       const r=o.rollerAngle||0
       const angle=drive==='fly'?o.flyAngle:drive==='meter'?o.meterAngle??r*.57:drive==='index'?o.indexAngle??r*.57:drive==='liftLeg'?(o.leg||0)*Math.acos(1-258/218):drive==='track'?-(o.trackTravel||0)/(version>=3 ? .150/(2*Math.PI) : .0235):drive==='wheel'?(o.pods?.[pod]?.roll??o.roll):r
-      a.rotation[ax]=f*(angle||0)
+      a.rotation[ax]=joint==='Drum'&&o.drumAngle!=null?o.drumAngle:f*(angle||0)
      }))
     }else{
      const path=tracks[+joint.slice(1)],t=phase/96,q=trackPoint(path,t)

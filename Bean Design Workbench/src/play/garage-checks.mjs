@@ -17,11 +17,12 @@ runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
-assert.equal(data.biobean.all.length,15)
+assert.equal(data.biobean.all.length,16)
 assert.equal(data.biobean.current.id,'biobean')
-assert.equal(data.biobean.current.label,'BioBean v5.4')
+assert.equal(data.biobean.current.label,'BioBean v5.5')
 assert.equal(library.biobean.name,data.biobean.current.label)
-assert.deepEqual(data.biobean.all.slice(1,8).map(v=>[v.id,v.label,v.count]),[
+assert.deepEqual(data.biobean.all.slice(1,9).map(v=>[v.id,v.label,v.count]),[
+ ['biobean5.4','BioBean v5.4',2316],
  ['biobean5.3','BioBean v5.3',2396],
  ['biobean5.2','BioBean v5.2',2120],
  ['biobean5.1','BioBean v5.1',1973],
@@ -30,7 +31,7 @@ assert.deepEqual(data.biobean.all.slice(1,8).map(v=>[v.id,v.label,v.count]),[
  ['biobean3','BioBean v3.1',1683],
  ['biobean2','BioBean v2',2862]
 ])
-assert.equal(data.biobean.all[8].id,'bio-G')
+assert.equal(data.biobean.all[9].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
 for(const id of Object.keys(library)){
  const row=versions.find(v=>v.id===id)
@@ -68,7 +69,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5.4 checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v5.5 checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)

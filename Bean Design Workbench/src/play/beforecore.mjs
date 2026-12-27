@@ -9,7 +9,7 @@ import {barnPose,climbDuration,seatedLocks} from './bio-barn.mjs'
 import {releaseSeed,stepShot,launcher} from './bio-shot.mjs'
 import {mouth,opening,rollerReach,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,movePitch,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState,alignedSeed,sectionFits,rearMotion} from './bio-pick.mjs'
 import {diameter,liner} from './bio-channel.mjs'
-import {wing,wingReach,entry} from './bio-wings.mjs'
+import {wing,wingReach,entry,drum,surfaceSpeed} from './bio-wings.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
 const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
@@ -721,7 +721,11 @@ export class BeforeCore{
    }
    // Animate each bank from actual travel, including cancellation,
    // reverse and front-to-rear refill. The untouched bank stays put.
-   if(b.mouth)b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
+   if(b.mouth){
+    b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
+    const approach=b.acquiring?.initial?.speed??(b.vx*cos(b.a)+b.vy*sin(b.a))
+    b.drumAngle=(b.drumAngle||0)+b.rpm/feedRPM*dt*surfaceSpeed(approach)/drum.radius
+   }
    const to=b.seedCenters[j]
    if(b.indexing&&(b.indexing.door?to===rail.door:to<=rearMotion.last))b.committed=b.indexing
    if(Number.isFinite(to)&&Number.isFinite(from)&&to!==from){

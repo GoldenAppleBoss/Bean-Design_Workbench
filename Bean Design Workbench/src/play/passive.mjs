@@ -1,4 +1,4 @@
-import {steer} from './bio-wings.mjs'
+import {steer,drum,surfaceSpeed} from './bio-wings.mjs'
 import {riseLanes,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
@@ -15,6 +15,7 @@ const [A,B,M]=profile.rollers_mm.map(metres),[,K,T]=profile.ramp_mm.map(metres)
 // WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
 // ±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
 const EI=69e9*PI*(.0254**4-.022225**4)/64
+const drumCenter=[drum.x,drum.z]
 const leadRadius=.024199,liftRadius=.015875
 const path=profile.track.filter(([x])=>x>=510).map(([x,,z])=>[x*.001,z])
 function track(s){
@@ -29,7 +30,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
  const a=length/2,b=diameter/2
  const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
+  drum:{},top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
@@ -107,7 +108,7 @@ function apply(s,p,dir,mu,share=1){
  const vn=vx*nx+vz*nz
  const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
  const tx=-nz*dir,tz=nx*dir
- const drive=s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
+ const drive=p===s.drum?surfaceSpeed(s.speed):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub)*vy,twist=-s.omega*rad
@@ -181,11 +182,20 @@ function advance(s){
  s.w2=s.b*s.b+flat*j*j
  s.cross=flat*j*cos(s.yaw)
  face(s,top,A,M,leadRadius)
+ face(s,s.drum,drumCenter,null,drum.radius)
  face(s,bottom,B,null,liftRadius)
  face(s,deck,T,K,0)
  ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
  s.torque=s.lateralForce=0
  s.force=-s.mass*9.81*s.tz
+ if(abs(s.side)<drum.half){
+  apply(s,s.drum,-1,s.grip)
+  if(s.drum.N>0){
+   s.firstDrum??=s.ticks
+   s.peakDrum=Math.max(s.peakDrum||0,s.drum.N)
+   s.peakClosure=max(s.peakClosure,s.drum.g)
+  }
+ }
  apply(s,top,-1,s.grip)
  if(top.N>0)s.firstRoller??=s.ticks
  apply(s,ground,1,s.carpet)

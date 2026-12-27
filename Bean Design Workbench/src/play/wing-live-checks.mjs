@@ -27,6 +27,7 @@ for(const slot of [0,1])for(const offset of [-150,-125,-95,0,95,125,150])for(let
  if(f){
   assert(Math.abs(f.initial.speed-b.speed)<.01)
   assert(Math.abs(f.initial.side-offset/1000)<.001)
+  assert(f.passive.peakDrum>0&&f.passive.firstDrum<f.passive.firstRoller)
   assert(f.passive.firstRoller!=null&&f.entered&&!f.reverse)
   assert(f.passive.peakClosure<.020)
   if(!deg&&Math.abs(offset)>=125)assert(f.passive.wingLoad>0)

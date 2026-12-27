@@ -1,3 +1,4 @@
+import {drum} from './bio-wings.mjs'
 // BioBean. SI. Shared capture curve with the CAD viewer.
 import {approach,contact,diameter,height,leadRoller,liner,section,railContact,stationAt,rearSpan,beltOverlap} from './bio-channel.mjs'
 import {passiveLimits,stepPassive} from './passive.mjs'
@@ -11,7 +12,7 @@ export const mouth={
  // Lead roller center and radius.
  x:leadRoller[0]/1000,z:leadRoller[1]/1000,radius:.024199,
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
- clear:1.003,wait:1.055,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
+ clear:1.015,wait:1.075,span:.433,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
 // Clearance at the original inner throat after the flared guides.
 // The original liner continues to narrow behind the lead roller.
@@ -20,7 +21,7 @@ export const opening=yaw=>liner.open-Math.hypot(.127*Math.cos(yaw),.07366*Math.s
 // the horizontal extent of the ellipsoid and tread at a common height.
 // The outermost point on the tread alone overstates reach on the floor.
 export function rollerReach(yaw,z=.07366,r=.07366){
- const dz=mouth.z-z,R=mouth.radius
+ const dz=drum.z-z,R=drum.radius
  let lo=max(0,dz-R),hi=min(dz,r)
  if(lo>hi)return 0
  const w=hypot(.127*sin(yaw),r*cos(yaw))
@@ -31,7 +32,7 @@ export function rollerReach(yaw,z=.07366,r=.07366){
   if((dz-h)*r*r*half(h)>w*h*round(h))lo=h
   else hi=h
  }
- return mouth.x+w*half(hi)+round(hi)
+ return drum.x+w*half(hi)+round(hi)
 }
 export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
 // Coordinates along the 4° feed path. Rear hardware and its Seed rotate
