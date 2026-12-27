@@ -73,13 +73,13 @@ function approach(heading,yaw,mm,j,controller){
     near(f.yaw,f.passive.yaw)
     throat=i;exit=f.yaw
    }
-  }else if(throat)assert.equal(f.yaw,exit)
+  }else if(throat){assert(delta<15*rad);exit=f.yaw}
   prevPos=pos;prevYaw=f.yaw
  }
  const outcome=!f?'miss':b.load===j+1&&!b.acquiring?'seat':f.fault||'pending'
  if(outcome==='seat'){
   assert(throat&&tick&&seated(b)&&f.entered&&!f.reverse)
-  assert.equal(b.seedYaws[j],exit)
+  exit=f.yaw;assert.equal(b.seedYaws[j],exit)
   assert(residual(exit)<=L.feedYaw/rad)
   assert(speed>.98&&travel>.08)
   assert(maxStep<40&&maxTurn<45)

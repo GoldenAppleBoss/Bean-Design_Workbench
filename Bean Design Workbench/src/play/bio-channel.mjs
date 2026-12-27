@@ -8,9 +8,9 @@ export const leadRoller=lead
 // The leading edge sits behind the roller, entirely within the truss.
 export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,tip:.600,end:.490})
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
-// symmetry on an end-on pickup. The matching Bend lane is at âˆ’4 mm.
+// symmetry on an end-on pickup. The matching Bend lane is at Ã¢Ë†â€™4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
-// Lead-driven upper drum, metres in the deployed intake frame.
+// Archived v6 lead-driven upper drum, metres in the deployed intake frame.
 export const drum=Object.freeze({x:.680522625,z:.1594,radius:.0225,half:.202})
 export const drumSpeed=(tread=2.25)=>tread*24/15*drum.radius/.024199
 // Archived v5.7 shared Lead axle. Allow 0.6 mm running clearance beside each 15 mm
@@ -23,7 +23,7 @@ const lowerLanes=[-92,0,92],meterLanes=[-95,-23,23,95]
 // Continuous intake faces span the full internal opening. Only the
 // independent magazine still runs on narrow index strips.
 export function beltOverlap(roof,above,side=0,size=diameter){
- if(roof==null||roof<5)return above
+ if(roof==null||roof<2)return above
  return acrossStrip(indexLanes,7.5,above,side,size)
 }
 function acrossStrip(lanes,r,above,side,size){
@@ -33,10 +33,8 @@ function acrossStrip(lanes,r,above,side,size){
  return above-size*.5*(1-Math.sqrt(Math.max(0,1-dy*dy)))
 }
 const {hypot,min,max,atan2}=Math
-export const leadSlope=.2/374
-export const rollers=[
- [lead,24.199],[[592.395259,203.839504],24.1],[[554.012264,256.296588],24.1],
- [[455.228716,315.540009],24.1],[[389.241742,316.851199],16.5]]
+export const leadSlope=.2/404
+export const rollers=[[lead,24.199],[[454.37647,310.326939],22.5]]
 const upper=[...rollers.map(([o,r])=>[o,o,r]),[pivot,pivot,24.199],[...crown_mm,0]]
 const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
 function nearest(x,z,surfaces,ground){
@@ -74,7 +72,7 @@ export function section(x,z=height(x)){
  const angle=atan2(height(x-5)-height(x+5),10)
  return [angle,1-max(0,pinch)/diameter]
 }
-// Station increases toward the Door along the 4Â° rail. At the split, use
+// Station increases toward the Door along the 4Ã‚Â° rail. At the split, use
 // the closer of each fixed magazine surface and the rear pair of idlers.
 // 36T pulleys with rubber backing. The rear axes are 103 mm from the path.
 const {base_mm:base,rear_mm:rear,floor_mm}=profile

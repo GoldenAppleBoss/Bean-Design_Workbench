@@ -5,7 +5,7 @@ import {studyReview,manualStudy} from './review-studies.mjs'
 import {barnPose,climbDuration} from './bio-barn.mjs'
 import {launchTrack,barnTrack} from './bio-motion.mjs'
 import {releaseSeed,launcher,stepShot} from './bio-shot.mjs'
-import {advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
+import {coastZone,advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
 import {diameter,railContact,beltOverlap,rollers,contact,height,liner} from './bio-channel.mjs'
 import {startPassive,stepPassive} from './passive.mjs'
 import profile from './bio-channel.json' with {type:'json'}
@@ -40,8 +40,8 @@ near(kickZ-15.875,30.125)
 near(hypot(leadX-kickX,leadZ-kickZ),168.14)
 near(leadZ-24.199,129.201)
 assert(liner.tip<mouth.x&&liner.open<.2074125)
-near(rollerReach(0),.724059,.000001)
-near(rollerReach(Math.PI/2),.749305,.000001)
+near(rollerReach(0),.686029,.000001)
+near(rollerReach(Math.PI/2),.718238,.000001)
 near(opening(0),.075);near(opening(Math.PI/2),.12834)
 let count=0,pinch=0,sideClosure=0,load=0,worst=0
 for(const speed of [.35,1,2.25,3.5,4.35]){
@@ -73,13 +73,13 @@ for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
  assert.equal(rigid.fault,'Feed timeout')
  for(const compliance of [.1,1,10])assert.equal(stepPassive(startPassive({...fixture,compliance}),1.25),'ready')
 }
-assert.equal(rollers.length,5)
-let minOverlap=Infinity
-for(let i=5200;i>=3023;i--){
+assert.equal(rollers.length,2)
+let unpowered=0
+for(let i=6800;i>=3023;i--){
  const {roof,above}=contact(i/10,height(i/10))
- for(let side=-28.4;side<=28.401;side+=.2)minOverlap=Math.min(minOverlap,beltOverlap(roof,above,side))
+ for(let side=-28.4;side<=28.401;side+=.2)if(beltOverlap(roof,above,side)<=0){assert(coastZone(i/10));unpowered++;break}
 }
-assert(minOverlap>.4,'Continuous support between the cylindrical roller contacts')
+assert(unpowered>=1000&&unpowered<1030)
 // Vary the cross-section without retuning the drives. Test both the 4°
 // belt split and the 37° launch. The free drops are bounds under gravity
 // alone. A lower strip may make contact sooner. They cannot prove grip.

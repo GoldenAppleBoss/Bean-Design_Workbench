@@ -43,9 +43,13 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
   if(b.acquiring?.fault)reason=b.acquiring.fault
   if(b.load===2&&seated(b)){reason=p.body?'wrong':'ok';break}
  }
- if(tag==='corner drum')assert(minGap<=0,'drum must reach the corner Seed')
+ if(tag==='pinned'){
+  assert(minGap>.002&&minGap<.036,'expected positive clearance to the shorter intake')
+  assert(p.body&&b.load===1&&!b.acquiring,'cannot pick through a gap')
+  reason='ok'
+ }
  if(tag==='outside'||tag==='obstructed'){
-  if(tag==='outside')assert(minGap>0,'expected a measurable gap outside drum reach')
+  if(tag==='outside')assert(minGap>0,'expected a measurable gap outside roller reach')
   assert(p.body&&b.load===1&&!b.acquiring,'invalid pickup in '+tag)
   if(tag==='obstructed')assert(held>0,'sweep should stay interlocked')
   reason='ok'
@@ -83,9 +87,8 @@ for(const s of [-1,1]){
   const u=.074+.05334*abs(sin(o)),v=.074+.05334*abs(cos(o)),r=.074+.05334*abs(sin(yaw*rad))
   const X=x+dir*u-r*cos(a),Z=s*(Y-v)-r*sin(a)
   for(const delay of [0,50]){
-   // The new front tangent reaches a Seed on the bisector even at
-   // the bumper stop. Measure contact and require actual seating.
-   test('corner drum',X,Z,a,0,yaw,1.45,delay)
+   // At the bumper stop the shorter lead falls just shy of a pinned Seed.
+   test('pinned',X,Z,a,0,yaw,1.45,delay)
    // Approach a loose Seed 60 mm farther out on the same bisector.
    test('near corner',X+.060*cos(a),Z+.060*sin(a),a,0,yaw,1.45,delay)
   }

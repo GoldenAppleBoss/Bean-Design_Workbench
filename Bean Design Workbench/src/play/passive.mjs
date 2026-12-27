@@ -1,23 +1,23 @@
-import {rollers,leadSlope,liner,drum,drumSpeed} from './bio-channel.mjs'
+import {rollers,leadSlope,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const {sqrt, abs, min, max, sin, cos, PI, hypot, atan2} = Math
 const rad=PI/180, clip=(v,lo,hi)=>max(lo,min(hi,v))
 const h=1/1200
-export const passiveLimits=Object.freeze({x:.730,dx:.02,dy:.025,feedX:.520,feedY:.0284,feedYaw:3*rad,timeout:1.2})
+export const passiveLimits=Object.freeze({x:.730,dx:.02,dy:.025,feedX:.418,feedY:.0284,feedYaw:3*rad,entryDepth:.170,timeout:1.2})
 const L=passiveLimits
 // Read the same as-built geometry as the pickup and compression studies.
 // Both rollers have equal speed in rpm, but different working radii.
 const metres=pair=>pair.map(v=>v*.001)
-const [A,B,M]=profile.rollers_mm.map(metres),[,K,T]=profile.ramp_mm.map(metres)
+const [A,B]=profile.rollers_mm.map(metres),[heel,K,T]=profile.ramp_mm.map(metres)
 // WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
-// Â±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
+// Ã‚Â±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
 const EI=69e9*PI*(.0254**4-.022225**4)/64
-const bank=rollers.slice(0,3).map(([point,r])=>[metres(point),r*.001])
-const drumCenter=[drum.x,drum.z]
+const bank=rollers.map(([point,r])=>[metres(point),r*.001])
+
 const leadRadius=.024199,liftRadius=.015875
-const path=profile.track.filter(([x])=>x>=510).map(([x,,z])=>[x*.001,z])
+const path=profile.track.filter(([x])=>x>=400).map(([x,,z])=>[x*.001,z])
 function track(s){
  let j=1
  while(j<path.length-1&&path[j][0]>s.forward)j++
@@ -30,7 +30,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
  const a=length/2,b=diameter/2
  const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  drum:{},top:{},faces:bank.map(()=>({})),bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
+  top:{},faces:bank.map(()=>({})),bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
@@ -39,7 +39,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
 function fault(s,why){
  s.fault=why;s.status='fault'
 }
-// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and bÂ².
+// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and bÃ‚Â².
 // Try the straight belt or deck first. At its upstream end, maximize the
 // separating distance of the supporting plane to the circular wrap or toe.
 function face(s,p,o,e,r){
@@ -65,7 +65,7 @@ function face(s,p,o,e,r){
  }
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
-// For the supporting normal n, contact location is -Q n / sqrt(nÂ·Q n).
+// For the supporting normal n, contact location is -Q n / sqrt(nÃ‚Â·Q n).
 // A positive skew puts the first lower reaction at y<0, giving negative
 // generalized torque y Fx - x Fy. The silicone sleeve has no lateral bias.
 // Elastoviscous normal force and a shared Coulomb budget for slip and spin.
@@ -79,18 +79,23 @@ function apply(s,p,dir,mu,share=1){
  const support=sqrt(d*d+2*s.cross*nx*ny+width2*ny*ny)
  let y=-(s.cross*nx+width2*ny)/support,x=-(s.w2*nx+s.cross*ny)/support
  if(p===s.top){
-  if(abs(s.side+y)>.187)return
+  if(abs(s.side+y)>.202)return
   const q=clip(g/d,0,1)
   x*=1-q;y*=1-q
  }
  const vx=s.v*s.tx+s.omega*y,vz=s.v*s.tz,vy=s.vy-s.omega*x
  const vn=vx*nx+vz*nz+vy*ny
- const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
+ const spring=max(0,g*s.stiffness-s.damping*vn)
+ // A free Seed on the incline cannot maintain a squeeze after release.
+ const N=p.N=share*(p===s.deck?min(spring,s.top.N+s.mass*9.81*abs(s.tx)):spring)
  const tx=-nz*dir,tz=nx*dir
- const drive=p===s.drum?drumSpeed(s.tread):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
+ // Once the floor drops away the powered counter-roller replaces
+ // the stationary carpet. Both working surfaces now carry the Seed.
+ const liftShare=clip((s.z-.09)/.020,0,1)
+ const drive=s.tread*(s.entrain+(1-s.entrain)*liftShare)*(p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
- const dy=-(p===s.ground?1:s.scrub)*vy,twist=-s.omega*rad
+ const dy=-(p===s.ground?1:s.scrub+(1-s.scrub)*liftShare)*vy,twist=-s.omega*rad
  const k=N*mu/max(s.creep,hypot(du,dy,twist))
  const shear=k*du,lat=k*dy+N*ny,fx=N*nx+tx*shear,fz=N*nz+tz*shear
  s.force+=fx*s.tx+fz*s.tz
@@ -174,23 +179,15 @@ function advance(s){
   if(p.g>top.g)top=p
  }
  s.top=top
- face(s,s.drum,drumCenter,null,drum.radius)
+
  face(s,bottom,B,null,liftRadius)
- face(s,deck,T,K,0)
+ if(s.forward>.477)face(s,deck,T,K,0)
+ else face(s,deck,K,heel,0)
  ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
  s.torque=s.lateralForce=0
  s.force=-s.mass*9.81*s.tz
- // A continuous tread contacts the Seed ahead of the full-width lead roller.
- if(abs(s.side)<drum.half){
-  apply(s,s.drum,-1,s.grip)
-  if(s.drum.N>0){
-   s.firstDrum??=s.ticks
-   s.rollerLoad=max(s.rollerLoad||0,s.drum.N)
-   s.peakClosure=max(s.peakClosure,s.drum.g)
-  }
- }
- apply(s,top,-1,s.grip)
- if(top.N>0)s.firstRoller??=s.ticks
+ apply(s,top,-1,s.grip*(top===s.faces[1]?1.4:1))
+ if(top.N>0){s.firstRoller??=s.ticks;if(top===s.faces[1])s.firstRear??=s.ticks;s.rollerLoad=max(s.rollerLoad||0,top.N)}
  apply(s,ground,1,s.carpet)
  bottom.N=deck.N=bottom.tau=deck.tau=0
  // Approximate the load share of the adjacent ramp and roller by
@@ -216,7 +213,8 @@ function advance(s){
  s.age=++s.ticks*h
  // Outcome labels are simulation checks. No contact force reads them.
  if(s.forward<=L.feedX){
-  if(abs(Math.atan(Math.tan(s.yaw)))>L.feedYaw)fault(s,'Feed skew')
+  // Project the major axis into the available longitudinal entry space.
+  if(2*hypot(s.a*sin(s.yaw),s.b*cos(s.yaw))>L.entryDepth)fault(s,'Feed skew')
   else if(abs(s.side)>L.feedY)fault(s,'Side clearance')
   else s.status='ready'
  }else if(s.age>=L.timeout)fault(s,'Feed timeout')
