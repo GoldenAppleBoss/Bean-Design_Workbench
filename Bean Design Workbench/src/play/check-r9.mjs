@@ -16,7 +16,7 @@ for(const inspect of [false,true]){
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27guard')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27banks')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)
@@ -29,12 +29,12 @@ for(const inspect of [false,true]){
  // Hold a ring tangent to the center wheel with 0.10 in interference.
  // Confirm contact affects the correct mesh and clears on unloading.
  const wheelRow=rig.getObjectByName('Roll0')
- const tread=wheelRow.children.find(m=>m.userData.records?.some(r=>r.id==='V20-W0-6'))
+ const tread=wheelRow.children.find(m=>m.userData.records?.some(r=>r.id==='V20-W0-8'))
  assert(tread)
  const unloaded=tread.geometry.attributes.position.array.slice()
  rig.updateMatrixWorld(true)
  const ctr=new T.Vector3(...data.links.Roll0.center).applyMatrix4(wheelRow.matrixWorld).applyMatrix4(new T.Matrix4().copy(rig.matrixWorld).invert())
- rig.updatePose({...data.home,ring:[ctr.x-4.5,ctr.y,ctr.z+2.4],angle:0})
+ rig.updatePose({...data.home,ring:[ctr.x-4.5,ctr.y,ctr.z+2.025],angle:0})
  assert(tread.geometry.attributes.position.array.some((x,i)=>Math.abs(x-unloaded[i])>.02))
  rig.updatePose(data.home)
  assert.deepEqual(tread.geometry.attributes.position.array,unloaded)

@@ -14,6 +14,10 @@ The exact stowed STEP contains 3,845 placements in ten subsystem assemblies. Use
 
 ## Compliant intake
 
+The 1678 reference informed the two driven pickup rows and outboard supports. Onyx retains the two folding links, outboard drive, fixed receiver and center belts for the Crystal Caverns ring. Each pickup shaft now carries 17 [FRCDesignLib AndyMark compliant wheels](https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8e274a735cb1225bea5338ee) with a 2.25 in diameter, 1 in width, 35A tread and half-inch hex. The green comes from the supplier STEP. Nine wheels meet across the middle. Eight existing spacers per shaft are faced to 0.250 in for the wings. The original end spacers locate the stack between the pulleys.
+
+The lower guide is a fabricated aluminum weldment. The sheet and entry edge meet at a step on V20-LAND. Weld the sheet underside to the nine TR-RIB ties and nose bearer, join the ties to the belt cheeks and outer rails, and join the outer rails to the pivot cheeks at V20-BOSS. Keep welds off the running surface and out of the bearing seats. The CAD shows mating faces. Weld beads, heat distortion and final fit require shop validation. The entry edge comes within roughly 0.002 in of the modeled floor. Check carpet contact, shaft end float, belt tracking, fold current and roller compression before driving.
+
 Use **Ring pickup** and choose **Rollers** or **Tubing** under Piece controls. Pause and step through the contact. Select **Full view** to return to the robot.
 
 The two shoulder springs have been replaced by paired amber surgical tubes. The stowed assembly shows them stretched, including the reduced section between the barbs. Each lower eye pivots on a tang on a frame saddle. Each moving eye rides on a shoulder screw at a solid stop land. The mounting check covered 48 local candidate pairs. A 4,097-position sweep kept the load directed toward deployment and left at least 0.085 in modeled clearance to the nearby H0802 shaft envelope.
@@ -34,15 +38,15 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 ## Ring pickup
 
-A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented polycarbonate boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
+A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-Across 18 field pickups and one flat pickup, ground to confirmed handoff took 1.13–1.52 s. The flat start took 1.45 s. The largest measured residual against the instrumented guides was 0.0179 mm. The largest residual overlap at a compliant wheel was 2.547 mm. The two values are separate. They describe sampled solver residuals. Manufactured clearances require separate measurements. Both posts and the Classifier scored in the field tests. The same three releases fell to the carpet in the open-floor tests.
+All 19 pickup runs reached the jaws in 1.10–1.60 s from ground contact. The mine and flat labels repeat the default start. The largest sampled wheel contact residual was 3.874 mm. L1, L2, Classifier and Gemstone trials completed. The tray check sampled 1,063 poses with no detected intrusion into the screened guide regions.
 
 ## Eight #25 chains
 
 The 992 links follow the polygon formed by tangent spans and the wrapped pin centers. Six drive groups share two mirrored pairs of pivot runs. The reduced model integrates the input shaft, two wrap masses and output shaft at 3,600 Hz with two tension-only spans, free travel and unilateral pocket contact. The driver sees reaction torque. The constrained pivot calculation solves relative to the engaged arm. Free pivots integrate both inertias. The fold idler follows the elbow. The drive and return loads switch on reversal. The tests exercise a jam, reversal, momentum transfer, an induced skipped tooth, pitch accuracy and backlash.
 
-Peak calculated strand forces in N were index 301.6, slap 512.9, tray 209.3, fold 4.4, low 490.0, high 539.0. These are model estimates. The model assumes 0.0008 in effective loaded flank play per wrap, 0.004% free span, 570 kN axial rigidity per row and equal load sharing. Values require measurements. The solver does not resolve individual tooth stresses, out-of-plane whip, wear or fatigue. Playground uses the same link geometry with prescribed output trajectories and a separate match solver. Use the inspector for dynamic transmission tests.
+Before the intake change, peak calculated strand forces in N were index 301.6, slap 512.9, tray 209.3, fold 4.4, low 490.0, high 539.0. These are model estimates. The model assumes 0.0008 in effective loaded flank play per wrap, 0.004% free span, 570 kN axial rigidity per row and equal load sharing. Values require measurements. The solver does not resolve individual tooth stresses, out-of-plane whip, wear or fatigue. Playground uses the same link geometry with prescribed output trajectories and a separate match solver. Use the inspector for dynamic transmission tests.
 
 ## Climber
 
@@ -58,6 +62,6 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 ## Verification
 
-The 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
+In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 0561f880e09274049f2516251e8e1d75fc79884608aac664cd0dc98435a53de3
+STEP SHA-256 6e81ddd76332b05e57279e7bc79947e9460a684d34b9b3bd81ac8bb2e901a0c4

@@ -1,0 +1,12 @@
+ // Decompose the aluminum sheet into lands around the two moving belts.
+ const tray=links.Tray,ix=tray.boxes.findIndex(b=>b.id==='V20-SKID')
+ const sheet=tray.boxes[ix],q=We(0,Math.PI/2-.08,0)
+ const lands=[[.915,16.3383,-3.49,3.49]]
+ for(const s of [-1,1])for(const [a,b,l,r] of [[13.045,16.3383,3.49,4.25],[1.59,16.3383,4.25,9.57],[.915,1.59,4.25,6.465],[.915,1.59,7.215,9.57]])lands.push([a,b,s<0?-r:l,s<0?-l:r])
+ tray.boxes.splice(ix,1,...lands.map(([a,b,l,r],k)=>{
+  const pt=new Gg.Vector3(-(a+b)/2,(l+r)/2,-.0625).multiplyScalar(hI).applyQuaternion(q)
+  const x=(b-a)*hI/2,y=(r-l)*hI/2,z=.0625*hI
+  const desc=Pg.ColliderDesc.cuboid(x,y,z).setTranslation(pt.x,pt.y,pt.z).setRotation(q).setDensity(0).setFriction(.056).setFrictionCombineRule(Pg.CoefficientCombineRule.Min).setRestitution(.018).setRestitutionCombineRule(Pg.CoefficientCombineRule.Min).setCollisionGroups(fn)
+  const radius=Math.hypot(x,y,z)
+  return {...sheet,desc,pt:pt.add(tray.center),ex:radius,ey:y,ez:radius,r:radius,record:k?{...sheet.record}:sheet.record}
+ }))

@@ -314,10 +314,10 @@ function matchTreads27(T,data,meshes,links,inspect){
   const wheels=[]
   for(let i=0;i<r.length;i++){
    const row=byId.get(r[i].id)
-   if(!row||!(/Straight Flex/.test(row[1])||/^V19-Sleeve/.test(row[0])))continue
+   if(!row||!(/Straight Flex|Compliant Wheel/.test(row[1])||/^V19-Sleeve/.test(row[0])))continue
    const first=inspect?r[i].start:3*r[i].base
    wheels.push({first,end:inspect?(r[i+1]?.start??o.geometry.attributes.position.array.length):first+3*r[i].count,
-     center:row[5],r:row[2]==='Roll0'?1.50:Math.abs(Math.abs(row[5][1])-3.87)<.001?1.21875:1})
+     center:row[5],r:row[2]!=='Roll2'?1.125:Math.abs(Math.abs(row[5][1])-3.87)<.001?1.21875:1})
   }
   if(wheels.length)rows.push({o,wheels,rest:o.geometry.attributes.position})
  }
