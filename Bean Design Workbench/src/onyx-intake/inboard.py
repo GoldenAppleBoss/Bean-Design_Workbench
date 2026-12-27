@@ -6,35 +6,82 @@ def score_clearance(s):
   nonlocal s
   assert s.count(a)==1,a
   s=s.replace(a,b)
- # Smaller travel than a pickup. Reduce velocity-loop gain to avoid hunting across the chain backlash.
- sub('const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*85+load',"""const gain=id==='tray'&&carriageMode(f)?24:85
-   const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*gain+load""")
- sub('error=target-prev,rate=Math.sign','error=target-prev,rate=scoring?7*error:Math.sign')
  # Slow the last part of L2 descent to keep the arm chain off the transfer wheels.
  sub('i.f = this.servo(i,"f",0,1.15,A)','i.f = this.servo(i,"f",0,B&&i.f<.18?.85:1.15,A)')
- sub('function drive21(f,dt){','''// The rear drum crosses the carriage path near home. Keep the rollers off
-// and use the same motor, gearing, load and sweep checks as pickup.
-function carriageMode(f){return ['high','low','slot','gem'].includes(f.mode)}
-function drive21(f,dt){''')
- sub(" if(f.mode==='intake'){\n  p.gap=Math.min(p.gap,6.53)", """ const scoring=carriageMode(f)
- if(f.mode==='intake'||scoring){
-  if(!scoring)p.gap=Math.min(p.gap,6.53)
-  if(scoring&&f.done)f.parkIntake=true""")
- sub('const target=p.deploy>b.deploy?','const target=scoring?(f.parkIntake?0:.12):p.deploy>b.deploy?')
- sub(" if(['high','low','gem','slot'].includes(f.mode)){"," if(scoring){")
- sub(' for(const axis of Object.values(f.drives21))axis.safe=axis.x',''' // Keep simulating after release until the pivot has actually returned.
- if(scoring&&f.done&&(Math.abs(f.pose.tray)>.004||Math.abs(f.drives21.tray.v)>.12)){
-  f.done=false
-  f.phase='Stowing intake'
+ # The upper hook sweeps past the front roller on a loaded traversal.
+ # Use the same 16:1 X44 and explicit tray angle as pickup, with gentler
+ # velocity control for a partial turn while the chassis is suspended.
+ sub('const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*85+load','''const gain=id==='tray'&&f.mode==='summit'?32:85
+   const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*gain+load''')
+ sub('deploy:k.deploy||0,lift:', 'tray:k.tray||0,deploy:k.deploy||0,lift:')
+ sub('''   const desired=f.latch>0&&!(f.latch===3&&k.segment==='Stow'&&H.a>-.58)?.31:0
+   const start=k.deploy||0
+   const motor=axis21(f,'pedestal',clamp((desired-start)*1.631*30,-2.6,2.6),-1.75*sin(.309+1.631*start)-elastic27(-.309-1.631*start).torque,25,.132,40,dt,'60')
+   k.deploy=clamp(motor.x/1.631,0,.31)''', '''   const desired=f.latch>0&&!(f.latch===3&&k.segment==='Stow'&&H.a>-.84)?.92:0
+   const start=k.tray||0,error=desired-start
+   const rate=Math.sign(error)*Math.min(10,Math.sqrt(56*Math.abs(error)),10*Math.abs(error))
+   const motor=axis21(f,'tray',rate,-.39*Math.sin(start),16,.132,32,dt,'44',start)
+   k.tray=motor.x
+   k.deploy=clamp(k.tray/2.43,0,1)''')
+ sub('&&k.deploy<.005)finish()', '&&abs(k.tray)<.004&&abs(f.drives21.tray.v)<.12)finish()')
+ # Preserve the stamped blank as the distant cuboid for ring broad phase.
+ # Refine to the exact finished box BEFORE a body can touch removed stock.
+ sub('   const {v,tri,ext,center}=data,q=We(...rot)', '''   let {v,tri,ext,center}=data
+   let finish
+   if(id==='V21-RETURN'){
+     // Use the sheet blank for distant queries so that the broad-phase
+     // order of unrelated piece contacts is stable across machining edits.
+     finish={half:ext[2],offset:center[2]}
+     ext=[ext[0],ext[1],Math.fround(.825*hI)]
+     center=[center[0],center[1],0]
+   }
+   const q=We(...rot)''')
+ sub('links[j].boxes.push({id,name,j,desc,c,on:false,','links[j].boxes.push({id,name,j,desc,c,finish,on:false,')
+ sub('      const near=!!at&&x*x+y*y+z*z<range*range','''      if(at&&box.finish){
+        // Distance to the removed cap, in the carriage frame. The ring is
+        // contained in a 5.5 in sphere. Include another half inch and one
+        // full physics step of translation. Refine once, never coarsen.
+        const {half,offset}=box.finish
+        const dz=Math.max(z,box.pt.z+offset+half-local.z)
+        const distance=Math.hypot(x,y,dz)
+        const guard=6*hI+(horizon-.19)
+        f.peak21.capGap=Math.min(f.peak21.capGap??Infinity,(distance-guard)/hI)
+        if(f.gemBody||distance<=guard){
+          const {desc}=box
+          desc.shape.halfExtents.z=half
+          desc.setTranslation(box.pt.x,box.pt.y,box.pt.z+offset)
+          if(box.on){
+            box.c.setHalfExtents(desc.shape.halfExtents)
+            box.c.setTranslationWrtParent(desc.translation)
+          }
+          box.finish=null
+        }
+      }
+      const near=!!at&&x*x+y*y+z*z<range*range''')
+ # Rectangular bins overstate the diagonal plate corners and round motor.
+ # Only discard a box collision if both actual solids have disjoint support.
+ sub('   if(reeveMap23[id]){','''   if(link.key==='Tray'||link.key==='Carriage')p.vertices=d.mesh[k][0]
+   if(reeveMap23[id]){''')
+ sub(' function visit(a,b,out){',''' // One additional separating axis, perpendicular to the carriage rails.
+ // Supports include translation and rotation at this sweep sample. Keep
+ // 0.010 in reserve for tessellation and coordinate quantization.
+ function acrossRails(p){
+   const axis=d.links.Carriage.axis,e=p.mat.elements,xyz=p.vertices
+   const dot=i=>axis[0]*e[i+2]-axis[2]*e[i]
+   const u=dot(0),v=dot(4),w=dot(8),offset=dot(12)
+   let lo=Infinity,hi=-Infinity
+   for(let i=0;i<xyz.length;i+=3){
+     const h=xyz[i]*u+xyz[i+1]*v+xyz[i+2]*w
+     lo=min(lo,h);hi=max(hi,h)
+   }
+   return [lo*.001+offset,hi*.001+offset]
  }
- for(const axis of Object.values(f.drives21))axis.safe=axis.x''')
- sub('this.pickupSeconds=this.handoffSeconds=this.groundAt=this.touchAt=null;this.heldFlip=false;', 'this.parkIntake=false;this.pickupSeconds=this.handoffSeconds=this.groundAt=this.touchAt=null;this.heldFlip=false;')
- sub('  controlTick(A) {\n    if(this.grab.active)',"""  controlTick(A) {
-    if(this.mode==='gem'&&!this.fieldEnabled22&&this.stage==='approach'&&(this.pose.tray??0)<.075){
-      this.phase='Clearing the carriage path'
-      return
-    }
-    if(this.grab.active)""")
+ function visit(a,b,out){''')
+ sub('   let penetration=depth(a,b)','''   let penetration=depth(a,b)
+   if(penetration>.002&&a.vertices&&b.vertices){
+     const [lo,hi]=acrossRails(a),[otherLo,otherHi]=acrossRails(b)
+     if(hi+.010<otherLo||otherHi+.010<lo)return
+   }''')
  return s
 
 def follow_through(s):

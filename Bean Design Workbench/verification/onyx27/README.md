@@ -9,11 +9,23 @@ node climb.cjs low summit heavy sag heavysag off off-summit miss slip
 node climb.cjs cut2.6 heavysagcut3 cut3.55 heavysagcut4.2 cut4.75 heavysagcut5 cut5.5 heavysagcut6 cut6.5 heavysagcut7.1 cut7.8 heavysagcut8.5 cut9 heavysagcut9.5 cut9.9 heavysagcut10.5 cut11.1 heavysagcut11.4 cut11.75 heavysagcut11.9 cut12
 ```
 
-### Scoring regression
+### Stowed intake
 
-From the Workbench root, run `node verification/onyx27/inspector.cjs low high slot low-floor high-floor slot-floor gem gem-floor` in Chrome. Without arguments the script also tests all 31 pickups. It checks the actual post or bin position after release, watches the pivot during carriage travel and requires zero blocked steps and tooth skips. On open carpet it checks that the released ring reaches the floor. See [Chrome scoring results](scoring-results.json).
+From the Workbench root, run `python verification/onyx27/clearance.py .` with NumPy. With the arm and wrist at home this bounds clearance over **continuous** positive elevator travel. The three collinear slides can only increase the axial coordinate. For each elevator descendant, extend its bounding box to positive infinity along that axis. Compare it to each stowed intake box, enclosing spinning rollers in cylinders. The minimum across 642 × 144 pairs is 0.12445 in. During operation the CAD inspector also checks the moving arm, carriage and other mechanisms at each sweep sample.
 
-Run `python verification/onyx27/clearance.py . .075 .12` with NumPy from the same root. This computes a conservative lower bound on the separation of the roller assembly and carriage meshes at each fixed intake angle, over the entire outward slide. The time-dependent check remains active in the inspector. The original pickup-only results in src/onyx-intake identify the earlier build used for the 31-case Chrome baseline.
+The limiting pair is the rear full-width roller and the upper carriage edges. In home-frame inches, trim V21-MOUNT and both V21-BRIDGE webs to `z ≤ 0.65 x + 22.62859`. Cut V21-RETURN square at `z = 16.315`. The original axis, bores, gear train, fasteners, travel and Citrus installation stay in place. Overlapping contact boxes receive an extra separating-axis test against the actual transformed mesh vertices, with 0.010 in reserved for rounding and tessellation. The test cannot dismiss an overlap unless those projected solids separate.
+
+The torque return retains its original 0.0005 in gap to the bulkhead. Its opposite edge retains the original 0.07345 in root opening to the bearing web over 1.355 in of height. Weld filler is absent from this model. Confirm fit, weld detail, loaded deflection and the actual roller clearance before fabrication.
+
+Rapier uses an iterative contact solver. Even a distant change to a box can alter the processing order of unrelated ring contacts. The return uses its original 1.650 in sheet blank for distant game-piece queries. Before a ring could touch the removed material, the simulation switches to the finished 1.450 in box. The guard includes the ring’s 5.5 in radius, half an inch of reserve and a step of motion. The Gemstone always uses the finished shape. A positive `capGap` in every pickup confirms the piece stayed outside that guard. The elevator collision test always uses the cut parts.
+
+To reproduce the solids, run `python <workbench>/src/onyx-intake/repack.py <workbench>` in an empty temporary directory with CadQuery and the pinned Git object available. The script reimports the four cut solids and checks the joint geometry. From the Workbench root, copy both generated Onyx-27 files to `dist/step/`, run `node src/onyx-intake/repack.cjs . <temporary-directory>` on the original meshes and then `node src/onyx-vision/verify.mjs --seal`. Rebuild Playground and the Workbench to publish the regenerated assets.
+
+### CAD inspector regression
+
+Run `node verification/onyx27/inspector.cjs` from the Workbench root with Chrome installed. It opens a fresh standalone inspector for each of 43 cases. The [Chrome results](scoring-results.json) include 31 pickup starts and field and floor runs of L1, L2, Classifier, Gemstone, Low and Summit. The checks require exact pickup handoff and completion times against the [original 31 starts](../../src/onyx-intake/pickup-results.json), a stowed tray throughout elevator motion, successful field placement or unloaded operation, and no blocked steps or skipped teeth. The summit baseline in the previous build lost the top seat. Its time limit comes from the earlier successful loaded run.
+
+For a full-robot STEP check after the Workbench build, run `node verify-onyx.mjs`. The inspector’s export check and the STEP manifest must use the same packed CAD digest.
 
 For the seven open-floor routines, set the environment variable **FLOOR** to **1** and run `node mechanisms.cjs flat low high slot gem climb summit`. Remove the variable before running field routines.
 

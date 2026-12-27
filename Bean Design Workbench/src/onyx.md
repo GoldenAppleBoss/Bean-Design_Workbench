@@ -34,7 +34,9 @@ The stowed intake has 0.09 in of nominal front frame clearance. In the default f
 
 ## Ring scoring
 
-Onyx pivots the intake 0.12 rad (6.9°) during the approach so the rear roller clears the carriage mount. The roller drive stays off. The tray stays out while the elevator moves and returns after retraction. The L2 descent slows near home to clear the handoff wheels. The Gemstone routine uses the same carriage clearance.
+The elevator travels with the intake stowed. Three upper corners follow the rail slope, and a shorter torque return clears the rear roller. The L2 descent still slows near home to clear the transfer wheels. The calculated lower bound over the entire lift stroke is 0.124 in in the CAD model with the arm at home. See the [carriage dimensions and checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/README.md#stowed-intake) for the joint fit and assumptions.
+
+The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 
 With field elements enabled the inspector checks the ring on the selected Cave post or inside the Classifier bin. With the field off each routine releases the ring onto the carpet. These are simulated outcomes.
 

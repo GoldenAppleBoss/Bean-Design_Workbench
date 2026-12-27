@@ -8,9 +8,11 @@ const {spawn} = require('node:child_process')
 const {setTimeout: delay} = require('node:timers/promises')
 const assert = require('node:assert/strict')
 const starts = require('../../src/onyx-intake/starts.json')
+const baseline = require('../../src/onyx-intake/pickup-results.json').results
 const scoring = ['low','high','slot','gem'].flatMap(mode=>[mode,mode+'-floor'])
-const cases = process.argv.length > 2 ? process.argv.slice(2) : [...starts,...scoring]
-assert(cases.length && cases.every(name => starts.includes(name)||scoring.includes(name)))
+const climbs = ['climb','summit'].flatMap(mode=>[mode,mode+'-floor'])
+const cases = process.argv.length > 2 ? process.argv.slice(2) : [...starts,...scoring,...climbs]
+assert(cases.length && cases.every(name => starts.includes(name)||scoring.includes(name)||climbs.includes(name)))
 const exe = process.env.CHROME_PATH || path.join(process.env.ProgramFiles || '', 'Google/Chrome/Application/chrome.exe')
 assert(fs.existsSync(exe), 'Set CHROME_PATH to your Chrome executable')
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'onyx-inspector-'))
@@ -49,14 +51,14 @@ browser.on('exit', () => {
 
 async function play(name) {
   const url = pathToFileURL(path.resolve('dist/play/Onyx-27.html'))
-  if (scoring.includes(name)) {
+  if (scoring.includes(name)||climbs.includes(name)) {
     url.searchParams.set('run',name.split('-')[0])
     if (!name.endsWith('-floor')) url.searchParams.set('field','1')
   } else if (name !== 'floor') url.search = '?run=intake&field=1'
   const source = attach.toString() + '\n' + readResult.toString() + '\nattach(' + JSON.stringify(name) + ')'
   const {identifier} = await send('Page.addScriptToEvaluateOnNewDocument',{source})
   await send('Page.navigate',{url:url.href})
-  for (let i=0; i<240; i++) {
+  for (let i=0; i<(climbs.includes(name)?960:540); i++) {
     await delay(300)
     const {result} = await send('Runtime.evaluate',{expression:'window.readResult?.()',returnByValue:true})
     if (result.value?.name !== name) continue
@@ -75,13 +77,22 @@ async function main() {
   for (const name of cases) {
     const r = await play(name)
     console.log(JSON.stringify(r))
-    if (scoring.includes(name)) {
+    if (climbs.includes(name)) {
       if (!r.done || r.field === name.endsWith('-floor') || r.blocked || r.skips ||
-          !r.placed || r.clearance < .075 || Math.abs(r.tray) > .004 || r.peakTravel < 12) failures.push(name)
+          r.failure || r.clipped || !r.supported || !(Math.abs(r.tray) < .004) ||
+          Math.round(r.time*60) > {climb:178,'climb-floor':123,summit:768,'summit-floor':344}[name]) failures.push(name)
       continue
     }
-    if (r.field !== (name !== 'floor') || !r.done || !r.phase.includes('ring held') ||
-        r.escape || r.blocked || r.skips || !(r.handoff>0 && Math.round(r.handoff*60)<78) ||
+    if (scoring.includes(name)) {
+      if (!r.done || r.field === name.endsWith('-floor') || r.blocked || r.skips ||
+          !r.placed || r.maxTray !== 0 || r.tray !== 0 || r.peakTravel < 12 ||
+          Math.round(r.time*60) > {low:282,high:307,slot:289,gem:r.field?350:246}[name.split('-')[0]]) failures.push(name)
+      continue
+    }
+    const ref = baseline.find(test => test.start === name)
+    if (r.handoff !== ref.inspector_handoff_s || r.time !== ref.inspector_completed_s ||
+        r.field !== (name !== 'floor') || !r.done || !r.phase.includes('ring held') ||
+        !(r.capGap>0) || r.escape || r.blocked || r.skips || !(r.handoff>0 && Math.round(r.handoff*60)<78) ||
         !Number.isFinite(r.rise) || Math.round(r.rise*60)>=15) failures.push(name)
   }
   assert.deepEqual(failures,[])
@@ -99,13 +110,17 @@ function attach(name){
    if(!f)return
    if(f.mode!=='intake'){
      if(f.mode!==name.split('-')[0])return
-     const report=window.test31={name,field:f.fieldEnabled22,peakTravel:0,clearance:Infinity}
+     if(f.mode==='climb'||f.mode==='summit'){
+       window.test31={name,field:f.fieldEnabled22}
+       return
+     }
+     const report=window.test31={name,field:f.fieldEnabled22,peakTravel:0,maxTray:0}
      const home=f.pose.sx,after=f.projectContacts.bind(f)
      f.projectContacts=()=>{
        after()
        const travel=f.pose.sx-home
        report.peakTravel=Math.max(report.peakTravel,travel)
-       if(travel>.4&&travel<3.5)report.clearance=Math.min(report.clearance,f.pose.tray)
+       report.maxTray=Math.max(report.maxTray,Math.abs(f.pose.tray??(2.43*f.pose.deploy)))
      }
      return
    }
@@ -133,6 +148,16 @@ function attach(name){
 function readResult(){
  const f=window.onyxLive
  if(!f?.ready||!window.test31)return null
+ if(f.mode==='climb'||f.mode==='summit'){
+   if(!f.done&&f.time<20)return null
+   const k=f.hookState22||{}
+   const supported=f.fieldEnabled22
+     ?f.latch===(f.mode==='climb'?1:3)&&f.pose.lift>0&&f.phase.endsWith('rung · supported')
+     :!f.latch&&f.phase==='Unloaded · hook travel complete'
+   return {...window.test31,time:f.time,phase:f.phase,done:f.done,latch:f.latch,
+           lift:f.pose.lift,tray:f.pose.tray??(2.43*f.pose.deploy),supported,failure:k.failure||null,clipped:(k.clipped||0)+(k.freeClip||0),
+           blocked:f.self21.blocked,skips:f.peak21.skips}
+ }
  if(f.mode!=='intake'){
    if(!f.done&&f.time<10)return null
    const p=f.ringBody?.translation()
@@ -140,8 +165,8 @@ function readResult(){
      ?(f.fieldEnabled22?f.ringState.mode==='gem_held':f.phase==='Unloaded reach complete')
      :f.ringState.mode==='free'&&(f.fieldEnabled22?(f.mode==='slot'?f.inBin():f.onPost()):p.z<.08)
    return {...window.test31,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,
-           skips:f.peak21.skips,tray:f.pose.tray,placed,z:p?.z}
+           skips:f.peak21.skips,tray:f.pose.tray??(2.43*f.pose.deploy),placed,z:p?.z}
  }
  if(!f.done&&f.time<3.65)return null
- return {...window.test31,ground:f.groundAt,touch:f.touchAt,handoff:f.handoffSeconds,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,skips:f.peak21.skips}
+ return {...window.test31,capGap:f.peak21.capGap,ground:f.groundAt,touch:f.touchAt,handoff:f.handoffSeconds,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,skips:f.peak21.skips}
 }

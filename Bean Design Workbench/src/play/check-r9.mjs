@@ -7,18 +7,17 @@ import assert from 'node:assert/strict'
 import motion from '../crystal/motion.js'
 const asset=path=>readFileSync(new URL('../../dist'+path,import.meta.url))
 globalThis.fetch=async url=>new Response(asset(url.split('?')[0]))
-for(const mode of ['low','high','slot','gem','jewel']){
+assert.equal(motion.sample('summit',motion.length.summit).deploy,0)
+assert.equal(motion.sample('summit',10).deploy*2.43,.92)
+for(const mode of ['low','high','slot','gem','jewel','linkage','grip']){
  const home=motion.sample('cad',0).sx
- let crossings=0
+ let travel=0
  for(let i=0;i<=200;i++){
   const q=motion.sample(mode,motion.length[mode]*i/200)
-  if(i===0||i===200)assert.equal(q.deploy,0)
-  if(q.sx-home>.4&&q.sx-home<3.5){
-   assert(q.deploy*2.43>=.1,mode+' carriage moved before the rear drum cleared')
-   crossings++
-  }
+  assert.equal(q.deploy,0,mode)
+  travel=Math.max(travel,q.sx-home)
  }
- assert(crossings>0)
+ assert(travel>12,mode+' did not move the carriage')
 }
 for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
@@ -66,7 +65,7 @@ for(const inspect of [false,true]){
  assert(changed)
  for(const mode of ['low','high','slot']){
   root.tick({...b,job:{mode,t:.25,target:{}}})
-  assert(Math.abs(root.pose.deploy*2.43-.12)<1e-6)
+  assert.equal(root.pose.deploy,0)
   root.tick({...b,job:{mode,t:1,target:{}}})
   assert.equal(root.pose.deploy,0)
  }

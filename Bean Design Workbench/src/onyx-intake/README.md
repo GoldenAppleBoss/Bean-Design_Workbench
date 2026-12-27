@@ -4,6 +4,10 @@
 
 The four rollers, roller motor, side belts and pulleys come from the [1678 Epsilon assembly](https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944). The Onyx installation uses a different pivot, bumper relief in the side plates, a deployment gear train and a fixed shaft with eight green transfer wheels. The green shaft is an Onyx part. Epsilon's indexer is outside the intake assembly.
 
+## Carriage update
+
+The carriage clearance change leaves all four roller centers, side drive, pivot and deployment travel unchanged. The original 31-start report remains the timing baseline. See the [current regression results](../../verification/onyx27/scoring-results.json) and [carriage regeneration procedure](../../verification/onyx27/README.md#stowed-intake). The elevator no longer requests an intake movement during a score.
+
 ## Measured geometry
 
 Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. All four axes move together through 2.43 radians.
