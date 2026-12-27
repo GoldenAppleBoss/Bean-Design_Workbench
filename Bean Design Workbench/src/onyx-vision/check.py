@@ -9,7 +9,7 @@ assert base64.b64decode(html.split('id="asset-onyx-r9">')[1].split('<')[0])==cad
 assert Path('dist/assets/robots/onyx-r9.bin').read_bytes()==cad
 meta=json.loads(Path('dist/step/Onyx-27.json').read_bytes())
 assert meta['sha']==hashlib.sha256(cad).hexdigest() and meta['sha'] in html
-assert len(model['items'])==meta['parts']==3851
+assert len(model['items'])==meta['parts']==3841
 assert json.loads(gzip.decompress(Path('dist/play/onyx-match.bin').read_bytes()))['items']==model['items']
 def rotate(ang,xyz):
     for i,angle in enumerate(ang):

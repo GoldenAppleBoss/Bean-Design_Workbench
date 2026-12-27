@@ -1,28 +1,29 @@
-# Onyx full-width drums and protected side drives
+# Onyx open intake
 
-![Deployed intake in the Onyx assembly](deployed.png)
+![Deployed intake and wheel handoff](deployed.png)
 
-Follow power from the inboard drive through the existing return friction pickup to DR-ROOT. Nine lower stations share eight short belts. Each belt runs between a pair of dedicated 0.60 in diameter pulley surfaces. Successive spans alternate sides at ±9.095 in. The 0.25 in belts sit between the inner bearing webs and outer guards. No belt rides on the kicker or crosses the ring path. The two 19 in upper drums retain their hex drive. The 16.74 in lower kicker has a continuous tread over a 0.90 in OD hollow spine.
+## Follow the ring
 
-The [pinned FRCDesignLib WCP tube](../onyx.md) supplies the upper drum cores, two lower crossmembers and upper brace. The generator checks the blank hash. New pulleys, belts, sleeves, journals, inserts, shafts, collars and structure represent shop designs or material envelopes. The existing drive and fold hardware stay in place.
+1. Find DR-KICK at the lower leading edge. The live shaft passes through both bearing webs. End plugs transfer its torque into the 16.74 in barrel.
+2. DR-SKIN-0 above the kicker and DR-SKIN-1 by the bumper are the two 19 in upper bars. Both use the [pinned WCP round tube](../onyx.md) cut from FRCDesignLib stock.
+3. DR-MID is the fourth bar. Its 3 in foam sleeve carries the ring toward the bumper. The space between the bars is open. There is no transfer plate, hidden contact floor or center belt.
+4. Eight green urethane wheels on **one** driven shaft (DR-ROOT) hand off to the existing receiver. The wheels have a modeled 1 in OD, ten relief holes and bonded hubs for a 3/8 in shaft. These are design envelopes. The [FRCDesignLib compliant wheel family](https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8e274a735cb1225bea5338ee) is a sourcing reference. No matching catalog configuration has been verified. Determine actual radial stiffness and bond strength before release.
 
-## Impact paths and limits
+## Mounts and service
 
-Front loads pass from the kicker through its end plugs and live shaft to the bronze journals and 0.20 in webs. Two transverse tubes and two box ties connect the webs. Side impacts first meet the 0.16 in cheeks. Bridge blocks between the belt spans carry load into the webs. The takeoff lands connect to the folding brackets. Upper 3/16 in cheek doublers and a tube tie stiffen the upper frame.
+The kicker and lower bar share continuous bearing webs. Guard spacers tie those webs into the pivot cheeks. DR-YOKEL joins the geared hinge backplate to the shoulder mount. DR-YOKER joins the opposite hinge foot to its shoulder mount. These are fixed weld lands that let the upper and lower arms fold independently. The side guards on the upper arms extend down beside the lower assembly. The redirection shafts by the bumper are short side shafts that leave the mouth open.
 
-For a comparative static screen, assume an isolated simply supported tube with a 100 lbf center load and E = 10 Mpsi. Use I = π(D⁴ − d⁴)/64, stress = FLD/(8I) and deflection = FL³/(48EI).
+The inboard drive feeds the two pickup spindles. The first two pairs of side belts drive the wheel shaft and jackshafts. The next pair drives the lower foam bar. A single final span takes power to the kicker. All seven belts run between dedicated flanged pulleys at 8.95 or 9.36 in from center, behind the outboard cheeks.
 
-| Member | Span (in) | Bending stress (ksi) | Deflection (in) |
-| --- | ---: | ---: | ---: |
-| Upper brace | 23.028 | 8.73 | 0.062 |
-| Each lower tube | 16.8 | 6.37 | 0.024 |
-| Kicker spine | 17 | 12.08 | 0.065 |
+A volume estimate for the changed parts gives about 10.2 lb versus 10.6 lb for the preceding design. This excludes unchanged upper rollers. Assumed densities in lb/in³ are 0.0975 aluminum, 0.284 steel, 0.315 bronze and 0.042 for all elastomers including foam. Verify actual foam density, full robot weight, rotating inertia, pulley retention, belt installation and tension, weld distortion and impact loads on a fixture. Nominal kicker clearance is only 0.11 in. Check the loaded robot on carpet.
 
-These idealized sections exclude joints, shell buckling and dynamic impacts. Before fabrication release, verify bushing fits, bonded collar retention, pulley torque, belt installation and pretension, weld distortion, service access and clearance under deflection. Test front and side strikes on a fixture, then check alignment, belt tracking and floor clearance through the fold.
+## Verification
 
-## Pickup
+The [test record](../../onyx27-tests.json) distinguishes the current inspector from historical tests. The track in the Workbench preview is a retimed flat pickup. Use the inspector to evaluate contact. It approximates the compliant wheel treads as rotating cylinders and treats the ring as rigid. The steering controller assumes a ring position estimate. Validate that assumption on the robot.
 
-The 155 rad/s command corresponds to 4.43 m/s unloaded at the 2.25 in tread. The index slows from 104 to 85 in/s near the receiver. The approach requests 2.7 m/s and brakes as the ring comes in. Lower rollers use rotating contact surfaces. The inspector approximates upper compliance and drive inertia. Verify compression, friction, current, deployment and off-axis captures on hardware. The [results](../../onyx27-tests.json) record simulated floor-to-grip times. Workbench and match previews retime a flat pickup trace for playback.
+The controller starts correcting lateral error during deployment. It selects a steering gain from the initial absolute offset and caps strafe at 1 m/s. The 5, 6 and 6.5 in thresholds and gains were tuned against the 18 test starts. The lower drive requests 85 in/s at the index. The upper drums request 155 rad/s. The handoff test treats exactly 96 frames at 60 Hz as a miss.
+
+Eight additional starts tested nearby offsets after tuning. Six reached grip, four in under 1.60 s. The +5.7 in / 19° and −6.1 in / 14° captures took 1.65 and 2.27 s. The −5.7 in / 19° and +6.9 in / 20° cases missed. Treat edge pickup as unresolved. The results do not establish a continuous capture width or a field cycle time.
 
 ## Rebuild
 
@@ -39,6 +40,7 @@ node src/onyx-vision/verify.mjs --seal
 node src/play/build.cjs
 node build.mjs
 node src/onyx-intake/handoff.cjs
+node verification/onyx27/mechanisms.cjs 2/8 -2/8 5.7/19 -5.7/19 6.1/14 -6.1/14 6.9/20 -6.9/20
 node src/onyx-vision/sweep.cjs mine 0 low high slot gem
 node src/play/check-r9.mjs
 node src/play/match-lite-checks.mjs

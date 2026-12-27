@@ -41,7 +41,7 @@ for(const model of [d,lite]){
 }
 const stowed=poses.filter(a=>order.has(a[0])).map(([i,x,r])=>[order.get(i),x,r])
 for(const [j,list] of lists.entries())lists[j]=list.filter(s=>!removed.has(s.split('"')[1]))
-const colors={'6061-T6':'#BCC5CE','Steel':'#84929D','Bronze':'#BD9551'}
+const colors={'Green urethane':'#478638','6061-T6':'#BCC5CE','Steel':'#84929D','Bronze':'#BD9551'}
 for(const [key,label,material,places,mesh] of rows){
  const local=fs.readFileSync(key+'.step','utf8').replaceAll('\r','').split('DATA;')[1].split('ENDSEC;')[0],off=last,m=d.mesh.length
  extra+=local.replace(/Open CASCADE STEP translator [^']+/g,label).replace(/#(\d+)/g,(_,x)=>{last=Math.max(last,off+Number(x));return '#'+(off+Number(x))})
@@ -64,7 +64,7 @@ for(const [key,label,material,places,mesh] of rows){
  }
  for(const [j,[link,y,x,h]] of places.entries()){
   const id='DR-'+key+'-'+j,n=d.items.length,ref=refs[link],color=colors[material]||'#1C232B'
-  const xyz=ref?[ref[0][0],y,ref[0][2]]:pos([x,y,h]),rot=ref?ref[1]:[Math.PI/2,angle,0]
+  const xyz=link==='Frame'?[x,y,h]:ref?[ref[0][0],y,ref[0][2]]:pos([x,y,h]),rot=link==='Frame'?[Math.PI/2,0,0]:ref?ref[1]:[Math.PI/2,angle,0]
   let at=xyz,r=rot
   if(ref){at=[ref[2][1][0],y,ref[2][1][2]];r=ref[2][2];stowed.push([n,at,r])}
   d.items[n]=lite.items[n]=[id,label,link,m,color,xyz,rot,material,'A09']

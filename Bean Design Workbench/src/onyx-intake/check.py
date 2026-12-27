@@ -4,7 +4,7 @@ parts=[]
 for k,_,_,places,mesh in json.loads(Path('new.json').read_text()):
  s=c.importers.importStep(k+'.step').val()
  for j,row in enumerate(places):
-  if len(row)!=4:continue
+  if len(row)!=4 or row[0]=='Frame':continue
   l,y,x,h=row
   a=s.translate((-25.4*x,25.4*h,-25.4*y))
   b=a.BoundingBox()

@@ -25,9 +25,9 @@ put('TUBE','WCP 1.250 x 0.0625 roller tube cut to 19 in',core,al,span)
 plug=cyl(.561,.80).cut(cq.Workplane('XY').polygon(6,.503*U/math.cos(math.pi/6)).extrude(U,both=True).val().rotate((0,0,0),(0,0,1),30))
 put('HUB','Bonded hex drive insert 0.503 AF',plug,al,[[k,y] for k in arms for y in [-9.1,9.1]])
 put('SKIN','Continuous drum tread 2.25 OD x 19',tube(1.125,.625,19),'Black foam rubber',span)
-# Roller bed. Local X points inboard, Y normal to bed, Z across frame.
-stations=[(.955,-.41,.46),(2.85,-.05,.34),(4.67,-.05,.34),(6.48,-.05,.34),(8.30,-.325,.42),(10.1,-.365,.46),(11.9,-.365,.46),(13.7,-.365,.46),(15.50,-.40,.56)]
-def link(i):return ['RampRollR1','Bridge1','Bridge2','Bridge3','Bridge4','Bridge5','Bridge6','Bridge7','RampRollR2'][i]
+# Two short pickup spindles and one full width kicker. Local x increases toward tip.
+stations=[(.955,-.41,.46),(3.35,.12,.50),(6.64,.055,.30),(11,-1.30,1.5),(15.50,-.40,.56)]
+def link(i):return ['RampRollR1','Bridge2','Relay','Bridge1','RampRollR2'][i]
 def at(i,y=0,fixed=False):return ['Tray' if fixed else link(i),y,*stations[i][:2]]
 def pair(x,h,y):return [['Tray',y*s,x,h] for s in [-1,1]]
 def move(s,x,h,z=0):return s.translate((-x*U,h*U,z*U))
@@ -43,41 +43,48 @@ put('ARMOR','Continuous outboard impact cheek',outside,al,pair(0,0,9.68))
 # Each bearing is pressed into its inner web. Bonded collars capture the shaft.
 for i in [0,1]:
  bore=.114 if not i else .1875
- sub=[0] if not i else range(1,9)
+ sub=[0] if not i else [1,2,3,4]
  put('JOURNAL'+str(i),'Bronze journal',tube(.25,bore+.001,.2),'Bronze',[at(j,y,True) for j in sub for y in [-8.5,8.5]])
- put('SHAFT'+str(i),'Live shaft through bearing webs',tube(bore,.12 if i else .063,18.96),'Steel',[at(j) for j in sub])
+ if not i:put('STUB','Short friction pickup spindle',tube(.114,.063,3.18),'Steel',[at(0,y) for y in [-7.89,7.89]])
+
+ if i:put('RELAY','Guarded jackshaft',tube(.1875,.12,1.40),'Steel',[at(2,y) for y in [-8.86,8.86]])
+ if i:put('SHAFT'+str(i),'Live shaft through bearing webs',tube(bore,.12 if i else .063,19.12),'Steel',[at(1),at(3),at(4)])
  put('STOP'+str(i),'Bonded shaft collar',tube(.245,bore+.0005,.14),'Steel',[at(j,y) for j in sub for y in [-8.68,8.68]])
- put('PULLEY'+str(i),'Side drive pulley with retaining flanges',tube(.30,bore+.0005,.30).fuse(*[move(tube(.347,bore+.0005,.035),0,0,z) for z in [-.1675,.1675]]).clean(),al,[at(j,9.095*s) for j in sub for s in ([1] if j==0 else [-1] if j==8 else [-1,1])])
-put('ROOT','Return-driven transfer roller',tube(.46,.1145,12.68),'Black urethane',[at(0)])
-for key,ids in [('CREST',[1,2,3]),('TURN',[4]),('MID',[5,6,7]),('KICK',[8])]:
- r=stations[ids[0]][2]
- put(key,'Full-width '+key.lower()+' traction roller',tube(r,.45 if key=='KICK' else .188,16.74),'Black urethane',[at(i) for i in ids])
+ put('PULLEY'+str(i),'Side drive pulley with retaining flanges',tube(.30,bore+.0005,.30).fuse(*[move(tube(.347,bore+.0005,.035),0,0,z) for z in [-.1675,.1675]]).clean(),al,[at(j,(8.95 if stage==0 else 9.36)*s) for j in sub for stage,s in ([(0,-1),(0,1)] if j==0 else [(0,-1),(0,1),(1,1),(1,-1)] if j==1 else [(0,-1),(0,1),(1,1),(1,-1)] if j==2 else [(0,-1),(0,1),(1,-1)] if j==3 else [(1,-1)])])
+put('KICK','Full-width kicker tread',tube(.56,.45,16.74),'Black urethane',[at(4)])
 # Equal-diameter pulleys. Each loop is one closed solid with tangent straight runs.
 def loop(d):
  def ring(r):return cq.Workplane('XY').slot2D((d+2*r)*U,2*r*U).extrude(.125*U,both=True).val()
  return ring(.344).cut(ring(.30))
 for i,((x,h,_),(X,H,_)) in enumerate(zip(stations,stations[1:])):
  d=math.hypot(X-x,H-h)
- put('LOOP'+str(i),'Quarter inch side belt '+str(i+1),loop(d).rotate((0,0,0),(0,0,1),-math.degrees(math.atan2(H-h,X-x))),'Black rubber',[['Tray',(-1)**i*9.095,(x+X)/2,(h+H)/2]])
-# Structural ties. End blocks bridge each shield at gaps between alternate loops.
-for i,(x,h) in enumerate([(1.947,-.16),(3.76,-.10),(5.575,-.10),(7.36,-.28),(9.2,-1.23),(11,-1.23),(12.8,-1.23),(14.6,-.71)]):
- if i in [0,2]:
-  put('TIE'+str(i),'Transverse welded box tie',box(.55,.48,16.8).cut(box(.37,.30,17)),al,[['Tray',0,x,h]])
- if i in [4,6]:
-  put('BEAM'+str(i),'WCP tubular impact crossmember',core.intersect(box(2,2,16.80)),al,[['Tray',0,x,h]])
- put('BRIDGE'+str(i),'Welded cheek bridge',box(.55,.45,1),al,[['Tray',(-1)**(i+1)*9.1,x,h]])
-# Weld the two friction transfer brackets on each side into the first cross tie.
-put('ROOTLAND','Takeoff bracket weld land',box(.132,.34,.125),al,[['Tray',y,1.606,-.16] for y in [-7.2625,-6.4175,6.4175,7.2625]])
+ put('LOOP'+str(i),'Quarter inch side belt '+str(i+1),loop(d).rotate((0,0,0),(0,0,1),-math.degrees(math.atan2(H-h,X-x))),'Black rubber',[['Tray',side*(8.95 if i%2==0 else 9.36),(x+X)/2,(h+H)/2] for side in ([-1,1] if i!=3 else [-1])])
+# Open lower stage. Two bars with a driven wheel shaft at the throat.
+put('MID','Lower drive bar',tube(1.5,.45,16.74),'Black foam rubber',[at(3)])
+# Compliant wheel handoff. Nominal working envelopes with bonded hubs.
+wheels=[at(1,y) for y in [-7,-5,-3,-1,1,3,5,7]]
+wheel=tube(.5,.255,1.18)
+for j in range(10):
+ theta=math.pi*j/5
+ wheel=wheel.cut(move(cyl(.066,1.3),.37*math.cos(theta),.37*math.sin(theta)))
+put('ROOT','Compliant transfer wheel',wheel,'Green urethane',wheels)
+put('INSERT','Transfer wheel hub',tube(.254,.188,1.18),al,wheels)
+put('GUSSET','Inboard gusset',box(.48,.36,.68),al,[['Tray',y,1.85,.045] for y in [-8.06,8.06]])
+put('EAR','Welded pickup to cheek gusset',box(.40,.24,1.365),al,[['Tray',y,1.74,-.095] for y in [-7.0375,7.0375]])
+for i,(x,h) in enumerate([(1.45,.28),(3.35,-.303),(9.1,-1.42),(12.7,-1.52),(14.92,.17)]):
+ put('BRIDGE'+str(i),'Welded guard spacer',box(.22,.075 if i==1 else .20,1),al,pair(x,h,9.1))
 # Front drum. Axle drives the structural tube through two fitted end plugs.
-put('SPINE','Kicker structural barrel',tube(.45,.38,16.74),al,[at(8)])
-put('PLUG','Kicker end insert',tube(.379,.188,.55),al,[at(8,y) for y in [-8.095,8.095]])
+
+put('SPINE','Kicker structural barrel',tube(.45,.38,16.74),al,[at(3),at(4)])
+put('PLUG','Kicker end insert',tube(.379,.188,.55),al,[at(j,y) for j in [3,4] for y in [-8.095,8.095]])
 # Use the existing outer spar as the weld land. Access for bearing, drive flange and both stops.
-outline=[(-2.55,.76),(-1.1,2.27),(2.6,2.27),(4.75,1.32),(5.24,.65),(5.24,-.52),(4.8,-1.12),(2.45,-1.12),(-1.7,-.78),(-2.55,-.55)]
+outline=[(-2.55,.76),(-1.1,2.27),(2.6,2.27),(4.75,1.32),(5.24,.65),(6.63,-2.96),(6.54,-3.42),(6.14,-3.67),(5.41,-3.67),(4.1,-3.0),(3.04,-2.95),(2.23,-3.62),(1.42,-3.62),(.91,-3.22),(.6,-1.46),(-1.7,-.78),(-2.55,-.55)]
 guard=profile(outline,.1875)
 for x,r in [(3.937,.57),(1.545,.185),(-1.545,.185)]:guard=guard.cut(move(cyl(r,.4),x,0))
-put('FIN','Upper impact doubler',guard,al,[['Elbow',y] for y in [-11.60775,11.60775]])
-cross=cq.importers.importStep(str(stock)).val().translate((0,0,13*U)).intersect(box(2,2,23.028))
-put('STAY','WCP upper torque tube',move(cross,0,1.52),al,[['Elbow',0]])
+put('FIN','Wraparound intake side guard',guard,al,[['Elbow',y] for y in [-11.60775,11.60775]])
+# Fixed pivot yokes. Weld each end to the shoulder mount and corresponding lower hinge foot.
+put('YOKEL','Intake hinge tie to gear backplate',box(.565,.43,.885),al,[['Frame',10.9175,-11.57,6.855]])
+put('YOKER','Intake hinge tie to pivot foot',box(1.60,.43,.905),al,[['Frame',-10.9075,-12.075,6.855]])
 Path('axes.json').write_text(json.dumps({link(i):[x,0,h] for i,(x,h,r) in enumerate(stations)}))
 Path('new.json').write_text(json.dumps(parts))
 print(len(parts),sum(len(p[3]) for p in parts))

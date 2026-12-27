@@ -16,7 +16,7 @@ The exact stowed STEP contains 3,845 placements in ten subsystem assemblies. Use
 
 Two 19 in driven drums fold over the bumper. Each uses one [FRCDesignLib WCP round tube](https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f) cut from 1.25 in OD × 0.0625 in wall stock, bonded half-inch hex inserts and a continuous black foam sleeve with a 2.25 in outside diameter. The 1678 image informed the architecture. The dimensions, materials and drive details are Onyx design choices.
 
-Search for DR-KICK in A09. A 16.74 in ungrooved kicker and seven intermediate rollers feed the return-driven transfer station. Eight closed belts alternate between the two side channels. Each runs on two flanged shaft pulleys behind a continuous guard. The ring contacts the rollers. The inner bearing webs tie into two transverse tubes, two box ties and the takeoff brackets. The upper assembly adds cheek reinforcement and a transverse brace. See the [assembly notes and deployed view](onyx-intake/README.md).
+Search for DR-KICK in A09. The two upper drums, the low kicker and the lower foam bar form the open intake. A single driven shaft carries eight green compliant wheels at the receiver. Seven belts run inside the side guards on flanged pulleys. The kicker shares the lower webs with the foam bar. Fixed yokes join the lower hinge supports to the upper arm mounts. See the [assembly notes and deployed view](onyx-intake/README.md).
 
 Use **Ring pickup** and choose **Rollers** or **Tubing** under Piece controls. Pause and step through the contact. Select **Full view** to return to the robot.
 
@@ -40,7 +40,9 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-All 18 simulated pickups reached confirmed jaw grip in 1.033–1.567 s. The slowest case (-6.2/14) cleared the 1.60 s target by two 60 Hz frames. L1, L2, Classifier and Gemstone simulations completed. The largest sampled wheel residual was 0.017 mm. These runs assume traction and effective inertia. They cannot establish real capture time or impact survival.
+In the open intake simulation, 18 of 18 cases reached confirmed grip and 18 finished below 1.60 s. Completed runs took 1.067–1.550 s from ground contact. L1, L2, Classifier and Gemstone completed. Small steering changes affected capture in screening. These are tuned simulation results. Verify on carpet with a real ring.
+
+Eight additional starts tested nearby offsets after tuning. Six reached grip, four in under 1.60 s. The +5.7 in / 19° and −6.1 in / 14° captures took 1.65 and 2.27 s. The −5.7 in / 19° and +6.9 in / 20° cases missed. Treat edge pickup as unresolved. The results do not establish a continuous capture width or a field cycle time.
 
 ## Eight #25 chains
 
@@ -64,4 +66,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 fb95f6b0278fb6dc096bf7271f8fdc5a41e3c85b24dd7173fc4e00803ad00a19
+STEP SHA-256 b946e0b6e174b2a06efe03d347cf82b073f4aa6889913722a5e7b81751de8a88

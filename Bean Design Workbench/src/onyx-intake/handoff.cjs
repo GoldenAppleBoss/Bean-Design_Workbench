@@ -25,11 +25,20 @@ const cad=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('src/crysta
 assert.equal(cad.items.filter(a=>a[0].startsWith('DR-SKIN-')).length,2)
 assert.equal(cad.items.filter(a=>a[0].startsWith('DR-KICK-')).length,1)
 assert(!cad.items.some(a=>/^V20-(SKID|TOE|LAND|W[01]-)/.test(a[0])))
+const parts=key=>cad.items.filter(a=>a[0].startsWith('DR-'+key+'-'))
+assert.equal(parts('MID').length,1)
+assert.equal(parts('ROOT').length,8)
+assert.equal(new Set(parts('ROOT').map(a=>a[2])).size,1)
+assert.equal(parts('YOKER').length+parts('YOKEL').length,2)
+assert(!cad.items.some(a=>/^DR-(CARRY|RUN|RETURN|NOSE|CREST|TURN|DECK|GUIDE|TIE|BEAM|STAY|BAR)/.test(a[0])))
 const loops=cad.items.filter(a=>a[0].startsWith('DR-LOOP'))
-assert.equal(loops.length,8)
-for(const side of [-1,1]) {
- assert.equal(loops.filter(a=>Math.abs(a[5][1]-side*9.095)<1e-5).length,4)
- assert.equal(cad.items.filter(a=>a[0].startsWith('DR-PULLEY')&&Math.abs(a[5][1]-side*9.095)<1e-5).length,8)
+const pulleys=cad.items.filter(a=>a[0].startsWith('DR-PULLEY'))
+assert.equal(loops.length,7)
+assert.equal(pulleys.length,14)
+for(const loop of loops){
+ const [,y]=loop[5]
+ assert(Math.abs(y)>8.6&&Math.abs(y)<9.60)
+ const pair=pulleys.filter(a=>a[5][1]===y)
+ assert(pair.some(a=>pair.some(b=>a!==b&&[0,2].every(i=>Math.abs((a[5][i]+b[5][i])/2-loop[5][i])<1e-5))))
 }
-assert(!cad.items.some(a=>/^DR-(CARRY|RUN|RETURN|NOSE)/.test(a[0])))
 require(path.join(dir,'mechanisms.cjs'))
