@@ -43,24 +43,30 @@ The [FIRST 2024 manual](https://firstfrc.blob.core.windows.net/frc2024/Manual/HT
 
 The sampled mesh check covers moving intake parts against nearby stationary parts and the mating deployment gear at 48 positions. It excludes pairs within the moving assembly. The rigid-body solver uses a separate set of contact shapes and a reduced drivetrain model. Legacy fold diagnostics do not describe a physical motor on this revision. The old idler tessellation and its new mating gear show a small projected overlap. Verify the native tooth profiles and backlash before cutting gears.
 
-The early model wedged at the front pair. With revised surface friction the ring climbed the kicker but ran into the transfer shaft. The green wheels now sit below the receiving path, and retraction starts as the ring center passes X = −24 in. The long approach overlaps deployment. The controller chooses its closing speed from initial lateral error. Inside one section radius it commands 2.1 m/s. While lateral correction is below the strafe limit it commands 1.9 m/s, dropping to 1.45 m/s when lateral correction saturates. The acceptance timer still starts at first ground contact and requires 0.05 s of stable bilateral jaw contact. The separate completion animation takes longer.
+### Entry and transfer
 
-| Start | Ground to confirmed handoff |
+On the previous open-floor run the ring stayed near carpet height as Onyx braked at the front pair. The center took 0.300 s after first roller contact to rise to 3 in, one foam section above its resting center. With the new commands it takes 0.100 s. This measures pickup progress. It does not establish that the motor itself stopped turning.
+
+- At 55% deployment begin closing the gap. The distant chute approach can still start sooner. Request 1.9 m/s for a centered ring already on carpet, 2.1 m/s for a centered drop and 1.8 m/s when lateral error is at least one inch.
+- Spin up to 130 rad/s for entry. Request zero chassis velocity at contact and start folding at X = −25 in, near the front shaft center. Reduce the intake shaft target to 115 rad/s at X = −24 in.
+- Drive through at 1 m/s between X = −17 and −6 in. Slow the transfer command from 105 to 50 in/s at X = −5 in to limit rebound at the jaws. The simulation uses ring position for these transitions. A physical build requires sensors or a position estimate.
+
+### Inspector checks
+
+The [31 starts](pickup-results.json) use the default open floor, field chute and 29 offset or tilted drops. The clock starts at first carpet contact and stops after 0.050 s of stable bilateral jaw grip. At 60 Hz the limit is 77 frames. Frame 78 is exactly 1.300 s and fails. The retraction animation finishes later. Entry must rise to 3 in in less than 0.250 s after roller contact.
+
+| Start | Ground to confirmed grip |
 | --- | ---: |
-| Default inspector, resting on carpet (floor) | 1.467 s |
-| Chute (mine) | 1.317 s |
-| Centered, 12° (0) | 1.300 s |
-| Centered, flat (0/0) | 1.283 s |
+| Default floor | 1.267 s |
+| Chute | 1.050 s |
+| Centered, 12° | 1.083 s |
+| Centered, flat drop | 1.033 s |
 
-The original controller commanded a stop just after first contact. In the +5.8 in, 19° trace, progress slowed near X = −13 in and the ring reached the jaws high. The new controller keeps the same entry and pivot motion. Once the center clears the rear roller axis by about 3 in, it requests 1 m/s forward between X = −17 and −6 in. This moves the chassis under the ring during transfer. At X = −5 in the index and feed targets drop from 85 to 60 in/s to reduce rebound. These commands use simulated ring position. Hardware needs a position estimate or equivalent sensors.
+Open dist/play/Onyx-27.html without parameters to reproduce the resting start. The ring is already on carpet 42 in ahead of center and timing starts at zero. The flat drop instead starts 12 in above the ground. For field tests use ?run=intake&field=1. The Chrome checks use the inspector's dropOffCenter function before its first tick for repeatable offsets. Each page runs its own Play loop. The harness observes body positions at each 360 Hz substep.
 
-The default CAD inspector opens without field elements. The ring already rests on carpet 42 in ahead of center. The old controller waited for 94.9% deployment and requested 2.1 m/s. That run launched the ring to a center height of 32.42 in. For an initially centered ring already on carpet, the drive now starts at 60% deployment and requests 1.9 m/s. The robot closes the gap while deploying, touching the ring at 0.550 s. The timer starts at zero for this start only. The flat drop (0/0) starts 12 in up and still uses detected landing.
+An escape means outward retreat over a ring radius, center travel past the front roller plus both radii, lateral center offset beyond 12 in, or a center more than one radius above the 11 in handoff plane. Brief free flight between contacts is possible. The model still treats the ring as a rigid body with spherical contacts. Reported overlaps are solver diagnostics, not measured foam compression. Maximum observed overlap was 16.85 mm. Physical tests must verify grip, bending, traction, stops and retention.
 
-To check the browser path, open dist/play/Onyx-27.html without query parameters. Leave field elements off. Play the default pickup through completion and confirm the ring stays in the jaws. The same start runs first in the regression suite and can be isolated with `node src/onyx-intake/handoff.cjs floor`.
-
-All [19 standard starts](pickup-results.json) reached sustained grip in 1.250–1.467 s. All 12 additional offset starts reached grip. Eight of those beat 1.600 s, and the other four took 1.600–1.750 s. The JSON includes both commands. The strict gate rejects a 96-frame handoff at 60 Hz.
-
-The harness samples the rigid body after contact at 360 Hz. It fails on outward retreat over a ring radius, center travel beyond the front roller plus the two radii, lateral center offset beyond 12 in, or a center more than one radius above the 11 in handoff plane. No such escape occurred across 31 starts. Maximum outward retreat was 1.129 in or less. This envelope permits brief free flight between contacts. Simulated roller overlap reached 15.8 mm and is a numerical diagnostic, not a measured foam compression. The ring remains a rigid assembly of contact spheres. Verify flex, contact grip, deployment stops, welds and retention before building.
+Run `node verification/onyx27/inspector.cjs` from the Workbench root with Node 22 and Chrome installed. Set CHROME_PATH if Chrome is outside the default Windows location. The test opens a temporary Chrome profile. For a shorter check append start names such as `floor mine -5.5 7/10`. Both harnesses read starts.json. The browser script monitors the live controller and fails on escape, late grip, stalled entry, a blocked mechanism or skipped teeth.
 
 ## Reproduction
 

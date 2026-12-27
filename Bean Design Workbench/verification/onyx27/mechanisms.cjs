@@ -16,13 +16,15 @@ for(let v of process.argv.slice(2)){
  const watch=new Map(f.cadPhysics.parts.map(p=>[p.c,p.id]))
  let max=0,contact=new Set()
  // Observe the actual body at every physics substep, including free flight.
- let capture={peakZ:0,peakTilt:0,backslide:0,escaped:false},furthest=-Infinity
+ let capture={rise:null,peakZ:0,peakTilt:0,backslide:0,escaped:false},furthest=-Infinity
  function observe(){
   if(mode!=='intake'||f.touchAt==null||!f.ringBody)return
   const p=f.ringBody.translation(),q=f.ringBody.rotation(),b=f.bot
   const x=((p.x-b.x)*Math.cos(b.a)+(p.y-b.y)*Math.sin(b.a))/.0254
   const y=((p.y-b.y)*Math.cos(b.a)-(p.x-b.x)*Math.sin(b.a))/.0254
   const tilt=Math.acos(Math.min(1,Math.abs(1-2*(q.x*q.x+q.y*q.y))))*180/Math.PI
+  // First time the center clears a full section diameter above its resting height.
+  if(p.z>=3*.0254&&capture.rise==null)capture.rise=f.time-f.touchAt
   furthest=Math.max(furthest,x)
   capture.peakZ=Math.max(capture.peakZ,p.z/.0254)
   capture.peakTilt=Math.max(capture.peakTilt,tilt)

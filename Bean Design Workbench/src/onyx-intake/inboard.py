@@ -1,38 +1,30 @@
 """Apply after motion.py to the previous 27citrus solver. No changes to the timing gate."""
 from pathlib import Path
 import sys,gzip,base64,re
-def resting_pickup(s):
- # Sample the initial ring state once, before the first approach command.
- # A stationary ring on carpet needs less closing speed and no settling delay.
- assert s.count('C.approachSpeed=crossTrack')==1
- assert s.count('i.deploy>.949||C.xIn< -52')==1
- return s.replace('C.approachSpeed=crossTrack',"""C.restingStart=C.hitGround&&C.zIn<=1.1&&crossTrack<1
-      C.approachSpeed=C.restingStart?1.9:crossTrack""").replace(
-     'i.deploy>.949||C.xIn< -52','i.deploy>.949||C.xIn< -52||(C.restingStart&&i.deploy>.60)')
-
 def follow_through(s):
  # Continue driving into the piece once it clears the kicker. Brake before
  # the center reaches the gripper. Only issue chassis and shaft setpoints.
  old="I.requestX=C.xIn< -27.5?-.5*ci(I.a):0,I.requestY=C.xIn< -27.5?-.5*vC(I.a):0"
  assert s.count(old)==1 and s.count("goal*85/115")==2
- s=s.replace('    if(C.approachSpeed==null){',"""    // Match the rolling entry, coast over the kicker, then follow through
+ s=s.replace('    if(C.approachSpeed==null){',"""    // Coast over the kicker, then follow through
     // at 1 m/s inside the rear roller. Release drive 12.65 in before grip.
-    const forward=C.xIn< -27.5?-.5:C.xIn> -17&&C.xIn< -6?-1:0
+    const forward=C.xIn> -17&&C.xIn< -6?-1:0
     if(C.approachSpeed==null){""")
  s=s.replace(old,'I.requestX=forward*ci(I.a),I.requestY=forward*vC(I.a)')
  shaft=" const load=f.drag21"
  assert s.count(shaft)==1
  return s.replace('goal*85/115','transfer').replace(shaft,""" // Reduce transfer speed before jaw entry to limit impact and rebound.
- const transfer=reverse?-52*85/115:!run?0:r.xIn< -5?85:60
+ const transfer=reverse?-52*85/115:!run?0:r.xIn< -5?105:50
  const load=f.drag21""")
 
 def adapt(s):
  s=s.replace('if(this.backUntil>this.time){I.requestX=',"""// Select a closing speed once, before the strafe reduces the observed error.
     // One foam radius of lateral error is the straight approach band.
-    // Above the lateral speed limit allow extra time to align.
+    // Reserve alignment time for off-axis pickups.
     if(C.approachSpeed==null){
       const crossTrack=Math.abs(C.yIn)
-      C.approachSpeed=crossTrack<1?2.1:crossTrack*hI*12.01<1?1.9:1.45
+      const resting=C.hitGround&&C.zIn<=1.1&&crossTrack<1
+      C.approachSpeed=resting?1.9:crossTrack<1?2.1:1.8
     }
     if(this.backUntil>this.time){I.requestX=""").replace('a > 1.2 ? 3.7 : 1.45','a > 1.2 ? 3.7 : C.approachSpeed')
  assert s.count('C.approachSpeed')==3
@@ -47,7 +39,9 @@ def patch(s):
  // Do not project the ring out of the top rollers independently of the floor and kicker.
  // Solve all pickup contacts together in Rapier.
  if(this.mode==="intake")return''')
- s=s.replace('run?155:0','run?115:0').replace('goal*(r.xIn>-9?85:85)/155','goal*85/115')
+ # Ramp the shaft down after the initial bite. Keep the existing motor model.
+ s=s.replace('run?155:0','run?(r.xIn< -24?130:115):0').replace('goal*(r.xIn>-9?85:85)/155','goal*85/115')
+ s=s.replace('offset>6.5?13:offset>6?12.2:', 'offset>6?12.2:')
  s=s.replace("load.intake||0,4,.0034,40,dt)","load.intake||0,32/12,.0034,40,dt,'60')")
  s=s.replace('3.7 : 3.25','3.7 : 1.45').replace('C.xIn< -18?-2.7','C.xIn< -27.5?-.5')
  a=s.index('  const rate=1.631',s.index('function drive21'))
@@ -95,9 +89,10 @@ def patch(s):
  s=s.replace(ground,ground+""" this.mode==='intake'&&(this.groundCol.setFriction(Math.tan(13.9*Math.PI/180)),this.groundCol.setFrictionCombineRule(Pg.CoefficientCombineRule.Min)),""")
  # Drive on the long approach during deployment. Start folding when
  # the ring has reached the lower roller pair, before losing traction.
- s=s.replace('i.deploy>.949 && (this.time<.75','(i.deploy>.949||C.xIn< -52) && (this.time<.75').replace('B = C.xIn < -2 ? 1 : 0','B = C.xIn < -24 ? 1 : 0')
- assert 'Math.tan(13.9' in s and 'Math.tan(50.5' in s and 'B = C.xIn < -24' in s
- return resting_pickup(follow_through(adapt(s))).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
+ s=s.replace('i.deploy>.949 && (this.time<.75','(i.deploy>.55||C.xIn< -52) && (this.time<.75').replace('B = C.xIn < -2 ? 1 : 0','B = C.xIn < -25 ? 1 : 0')
+ assert 'Math.tan(13.9' in s and 'Math.tan(50.5' in s and 'B = C.xIn < -25' in s
+ assert 'i.deploy>.55||C.xIn< -52' in s and 'r.xIn< -24?130:115' in s and 'offset>6?12.2:' in s
+ return follow_through(adapt(s)).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
 if __name__=='__main__':
  f=Path(sys.argv[1])/'src/crystal/Onyx-27.html'
  page=f.read_text(encoding='utf8')
