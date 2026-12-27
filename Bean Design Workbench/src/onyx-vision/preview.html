@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onyx · Vision fit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101921;color:#f0f6ff;font:15px system-ui;overflow:hidden}canvas{touch-action:none;display:block;cursor:grab}header,footer{position:absolute;left:4%;right:4%;pointer-events:none;text-shadow:0 1px 6px #06111c}header{top:4%}footer{bottom:4%;color:#c4d2da;background:#101921df;padding:12px 16px;border-radius:12px;width:fit-content;max-width:92%}b{color:#65e6d5;font:600 12px monospace;letter-spacing:2px}h1{font-size:clamp(20px,4vw,38px);margin:7px 0 14px}button{pointer-events:auto;border:1px solid #54727d;border-radius:20px;padding:8px 14px;background:#162934;color:white;margin:0 4px 6px 0;cursor:pointer}button.on{background:#6ae3d1;color:#101921}p{margin:5px 0;font-size:13px}
+</style><header><b>1833 / ONYX V27 · ENGINEERING PREVIEW</b><h1>Forward vision</h1>
+<nav><button>Left</button><button>Right</button><button>Pair</button><button>Clamp</button><button>Front</button></nav></header>
+<footer><b id="label"></b><p>Drag to orbit · Scroll to zoom · Camera and screws are fit models</p><p>Selected robot geometry only. Screen for packaging, not a calibrated image.</p></footer>
+<script>/*THREE*/</script><script>
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(37,1,.025,220),ren=new T.WebGLRenderer({antialias:true}),V=T.Vector3;
+ren.setClearColor(0x101921);ren.setPixelRatio(Math.min(2,devicePixelRatio));document.body.append(ren.domElement);
+scene.add(new T.HemisphereLight(0xffffff,0x8390af,1.95));const light=new T.DirectionalLight(0xffffff,2.2);scene.add(light)
+let mode=0,az,el,r,aim,meshes=[],down;
+function part(v,t,c,sign,kit,name){
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(t);g.computeVertexNormals()
+ const o=new T.Mesh(g,new T.MeshStandardMaterial({color:c,metalness:.23,roughness:.62,side:T.DoubleSide,flatShading:true}));scene.add(o);meshes.push({o,sign,kit,name})
+}
+function draw(){
+ cam.position.copy(aim).add(new V(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)).multiplyScalar(r));cam.up.set(0,0,1);cam.lookAt(aim);light.position.copy(cam.position).sub(aim).add(new V(1,1,3));ren.render(scene,cam)
+}
+function view(i){
+ mode=i;const s=i===1?-1:1;az=[.38,-.38,.10,2.42,0][i];el=i===4?0:.24;r=[8,8,Math.max(52,53/cam.aspect),7,6][i];if(i!==2)r*=Math.max(1,.84/cam.aspect);aim=new V(17.32,i===2?0:s*12.05,14.65)
+ for(const {o,sign,kit,name} of meshes)o.visible=(i===2||sign===s||!sign)&&(i!==3||kit||name==='Forward brace')
+ document.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',i===k))
+ document.getElementById('label').textContent=['LEFT · S0845','RIGHT · S0610','25.44 IN BASELINE · PARALLEL +X','REAR · CABLE WINDOW AND TIE SLOTS','FRONT ELEVATION · LEVEL OPTICAL AXIS'][i];draw()
+}
+function size(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();view(mode)}
+async function init(){
+ const bytes=Uint8Array.from(atob('DATA64'),c=>c.charCodeAt(0))
+ const [kit,context]=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ for(const [name,sign,c,v,t] of kit)part(v,t,c,sign,true,name)
+ for(const [name,sign,v,t] of context)part(v,t,name==='Forward brace'?0xb0b6c2:0x566879,sign,false,name)
+ document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>view(i))
+ const canvas=ren.domElement;canvas.onpointerdown=e=>{down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+ canvas.onlostpointercapture=()=>down=null;canvas.onpointermove=e=>{if(!down)return;az-=(e.clientX-down[0])*.009;el=Math.max(-1.5,Math.min(1.5,el+(e.clientY-down[1])*.009));down=[e.clientX,e.clientY];draw()}
+ canvas.onwheel=e=>{r=Math.max(2,Math.min(120,r*Math.exp(.001*e.deltaY)));draw()};onresize=size;size()
+}
+init()
+</script></html>

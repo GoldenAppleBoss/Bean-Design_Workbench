@@ -1,5 +1,9 @@
 # 1833-26o-0000 · Onyx v27
 
+## Forward vision kit
+
+The optional [dual camera kit](onyx-vision/README.md) clamps to S0845 and S0610. The assembly includes an offline viewer, an aligned STEP model and individual machining files. It is separate from the v27 export below.
+
 ## Engineering preview
 
 The exact stowed STEP contains 3,821 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
