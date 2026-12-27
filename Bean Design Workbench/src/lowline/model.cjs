@@ -1,4 +1,4 @@
-// Generate Summit revision B without changing the original study or match model.
+// Generate Summit revision C without changing the original study or match model.
 // Source CAD is mm. Shop dimensions and linkage pivots below are inches.
 const fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
@@ -171,21 +171,33 @@ for(let b of parts){
 const drives=old.drives.map(a=>({...a}))
 Object.assign(drives[0],{bodies:parts.filter(b=>b.vendor==='swerve').map(b=>b.id),packaging:'WCP-1702 X2i, integrated in corner'})
 Object.assign(drives[1],{bodies:drives[0].bodies,motor:'Kraken X60',packaging:'In X2i'})
-Object.assign(drives[5],{packaging:'Opposed 12-wheel banks, axial coupling design open'})
+Object.assign(drives[5],{packaging:'Opposed 6-wheel banks, axial coupling design open'})
 Object.assign(drives[6],{motor:'Kraken X44',packaging:'Meter and bridge linked by 18T pulleys'})
 drives.find(x=>x.function.includes('synchronized')).motor='Kraken X60, 16:1 plus one-way backstop target'
 drives.push({function:'Counter roller',bodies:['K-drive','kick'],count:1,motor:'Kraken X44',packaging:'3:1 target, auxiliary rocker coupled to folding arm'})
-const model={title:'1833 Lowline Summit B',revision:'summit-b',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
-for(const mod of ['plates','fits','bridge','rocker'])require('./'+mod+'.cjs')(model)
+const model={title:'1833 Lowline Summit C',revision:'summit-c',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
+for(const mod of ['plates','fits','bridge','rocker','restraint','gates','weight','stock'])require('./'+mod+'.cjs')(model)
 // Resolve metadata after the subsystem builders have added hardware.
-for(const b of parts){
+for(const b of model.parts){
  if(b.vendor)b.material='Supplier model'
  else if(b.material==='Actuator envelope'&&!/reducer|rotary actuator|fold drive|screw drive|spring cassette/.test(b.label)){
   b.material=/camera/.test(b.label)?'Camera envelope':/Apron 10T|stub/.test(b.label)?'Steel':'6061-T6'
  }
 }
-if(parts.length!==new Set(parts.map(b=>b.id)).size)throw Error('Duplicate part ID')
-if(parts.some(b=>![...b.center,...b.size,...b.angles,b.kg].every(Number.isFinite)))throw Error('Invalid part dimensions or mass')
+if(model.parts.length!==new Set(model.parts.map(b=>b.id)).size)throw Error('Duplicate part ID')
+if(model.parts.some(b=>![...b.center,...b.size,...b.angles,b.kg].every(Number.isFinite)))throw Error('Invalid part dimensions or mass')
+if(!process.argv.includes('--new-volumes')){
+ const volume=require('./mass.json')
+ for(const [id,[mm3,density,centroid]] of Object.entries(volume)){
+  const p=model.parts.find(b=>b.id===id)
+  if(!p||p.vendor)throw Error('Regenerate the material ledger for '+id)
+  p.kg=mm3*density*1e-9
+  p.cg=centroid
+ }
+}
+model.retention={testMassKg:.142,diameterIn:7,assumptions:'Passive spring checks at entry. Opposing discharge racks have independent drives. Position feedback and pivot friction require measurement.'}
+model.massBudget={unit:'kg',installed:model.parts.reduce((s,b)=>s+b.kg,0),reserve:1.4,notes:'Includes bumpers and battery. Add the 1.4 kg allowance for wiring, fasteners and mounting details. Six balls add 0.852 kg.'}
+if(model.drives.reduce((s,d)=>s+d.count,0)!==20)throw Error('Unexpected motor count')
 fs.mkdirSync(dir,{recursive:true})
-fs.writeFileSync(path.join(dir,'summit-b.json'),JSON.stringify(model))
+fs.writeFileSync(path.join(dir,'summit-c.json'),JSON.stringify(model))
 console.log(model.parts.length,'occurrences',model.parts.filter(b=>b.vendor).length,'vendor',model.parts.reduce((s,b)=>s+b.kg,0),'kg estimated')

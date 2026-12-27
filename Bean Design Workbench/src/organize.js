@@ -7,7 +7,7 @@ const Hub=(()=>{
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3546],
   ['biobean','BioBean v6.4','beforeCore','Opposed roller and belt intake, tapered internal guides, two Seed pockets and a tilting rear launcher.','biobean',typeof BIOBEAN_SOLIDS==='number'?BIOBEAN_SOLIDS:null],
-  ['summit','Lowline Summit B','Hero Heist','Six-ball Mystic with a powered transfer, paired shooter and fold-flat climber.','summit',895],
+  ['summit','Lowline Summit C','Hero Heist','Six-ball Mystic with a powered transfer, paired shooter and fold-flat climber.','summit',1041],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
   ['hopper','Lowline H','Hero Heist','Shared hopper with a retractable roof and short shooter lanes.','hopper',554],
@@ -30,8 +30,8 @@ const Hub=(()=>{
   ['bio-door','BioBean v6.4','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.4&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
   ['bio-climb','BioBean v6.4','Barn climb','biobean-barn','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.4&run=climb&auto=1'},'6.25 s','Lower the four crawlers, drive over the toe and hold on the Barn slope.'],
 
-  ['summit-climb','Lowline Summit B','High & medium climb','summit-lift','summit',{url:'assets/lowline/summit-b.html?run=high'},'Physics','Compare both heights, interrupt power or test a loss of grip.'],
-  ['summit-shot','Lowline Summit B','Pickup & shot','summit','summit',{url:'assets/lowline/summit-b.html?run=feed'},'Physics','Test one to six Bubbles. Compare paired and alternating release through the 12 ft test opening.'],
+  ['summit-climb','Lowline Summit C','High & medium climb','summit-lift','summit',{url:'assets/lowline/summit-c.html?run=high'},'Physics','Compare both heights, interrupt power or test a loss of grip.'],
+  ['summit-shot','Lowline Summit C','Pickup & shot','summit','summit',{url:'assets/lowline/summit-c.html?run=feed'},'Physics','Test one to six Bubbles. Compare paired and alternating release through the 12 ft test opening.'],
   ['h2-climb','Lowline H2','Medium climb','h2-lift','h2',{url:'assets/robots/h2-climb.html',size:194007},'4.45 s','From alignment to 38 in clearance. Try Lost grip signal to check the winch inhibit.'],
   ['h2-shot','Lowline H2','Hopper & shot','h2','h2',{url:'assets/robots/h2-shot.html',size:199938},'9.65 s','Scripted six-ball pickup and shot with the lift stowed. Contact and jam behavior remain untested.'],
   ['c2-shot','Lowline C2','Pickup & shot','c2','capture',SECURE.files['Shot.html'],'9.65 s','Intake and shoot six balls at a selected pickup speed.'],
@@ -124,7 +124,7 @@ const Hub=(()=>{
   if(local)Plan.saved()
   else refreshRuns(false).then(()=>{if(state.tab==='runs')$('#plan-runs').innerHTML=runList(WB.runs)})
  }
- const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-B.step.gz'},biobean:{url:'play/BioBean-v6.4.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
+ const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-C.step.gz'},biobean:{url:'play/BioBean-v6.4.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
   if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,546 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
@@ -146,7 +146,7 @@ const Hub=(()=>{
     const file=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).blob()
     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('STEP download incomplete')
     const link=document.createElement('a')
-    link.download='Lowline Summit B.step';link.href=URL.createObjectURL(file);link.click()
+    link.download='Lowline Summit C.step';link.href=URL.createObjectURL(file);link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),60000);return
    }
    const raw=await hostRead(cadFiles[id]?.url||('assets/robots/'+id+'-Stowed.step.gz'))
@@ -159,9 +159,9 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-b.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-c.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect=id==='summit'?src:'play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
-  const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit B'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
+  const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit C'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
   <div class="hub-foot"><p>${game} · ${count?count+(id==='summit'?' components':' bodies'):'STEP + BOM'} · Concept geometry</p><div class="cad-links"><a class="hub-action" href="${src}" target="_blank" rel="noopener">Full window</a></div></div></div>`
@@ -212,21 +212,21 @@ const Hub=(()=>{
   }catch(err){toast(err.message)}finally{button.disabled=false}
  }
  function summit(){
-  const model='assets/lowline/summit-b.json'
+  const model='assets/lowline/summit-c.json'
   $('#view').innerHTML=`<div class="hub hopper-study summit-study">
-  ${head('Lowline Summit B',jump('cad-summit','View CAD','','primary')+jump('summit-climb','Climb','play')+jump('summit-shot','Shoot','play'))}
-  <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Hero Heist <span></span> Mystic</div><h2>Lowline Summit B</h2><p>895 components including 255 supplier instances. Test the pickup, shot and two climb heights. The 50.00 kg mass estimate exceeds the strict 100 lb target.</p></div><button class="hf-stage" aria-label="Inspect Summit CAD" onclick="tab('cad-summit')">${pic('summit')}</button></section>
-  <div class="cad-links">${exportLink("summit","Lowline Summit B")}<a class="hub-action" href="${model}" download="Lowline Summit B.json">Model data</a><a class="hub-action" href="assets/lowline/Lowline-review.md" download>Engineering review</a><a class="hub-action" href="assets/lowline/results.json" download>Test results</a></div>
+  ${head('Lowline Summit C',jump('cad-summit','View CAD','','primary')+jump('summit-climb','Climb','play')+jump('summit-shot','Shoot','play'))}
+  <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Hero Heist <span></span> Mystic</div><h2>Lowline Summit C</h2><p>1,041 components including 286 supplier placements. A folding pickup with a bash bar, spring checks and a ratchet on the climb winch bring the design to 20 motors. Estimated at 97.69 lb with battery, bumpers and hardware allowance.</p></div><button class="hf-stage" aria-label="Inspect Summit CAD" onclick="tab('cad-summit')">${pic('summit')}</button></section>
+  <div class="cad-links">${exportLink("summit","Lowline Summit C")}<a class="hub-action" href="${model}" download="Lowline Summit C.json">Model data</a><a class="hub-action" href="assets/lowline/Lowline-review.md" download>Engineering review</a><a class="hub-action" href="assets/lowline/results.json" download>Test results</a><a class="hub-action" href="assets/lowline/arrest.json" download>Power cuts</a></div>
   <div class="hop-grid">
-  <article><h2>Two lanes, one shooter</h2><p>A counter-roller lifts the ball above the bumper. The powered bridge carries it onto independently driven belts. If lane sensors detect uneven arrival, automatic mode switches to alternating shots.</p><p>At 2.1 m/s, the nominal six-ball run clears the test opening in 4.74 s from deployment. Check sensitivity to ball diameter, grip and approach.</p></article>
-  <article><h2>High or medium</h2><p>With 15% mass allowance, the 16∶1 winch reaches a high hold in 7.66 s or medium in 7.07 s after alignment. The previous 8∶1 drive stalls in this test.</p><p>Verify the brake, mast stiffness, lead screws and grip before a suspended test. The drive ratios remain design targets.</p></article>
+  <article><h2>Two lanes, one shooter</h2><p>A counter-roller lifts the ball above the bumper. The powered bridge carries it onto independently driven belts. If lane sensors detect uneven arrival, automatic mode switches to alternating shots.</p><p>At 2.1 m/s, the nominal six-ball run clears the test opening in 4.73 s from deployment. Check sensitivity to ball diameter, grip and approach.</p></article>
+  <article><h2>High or medium</h2><p>With 15% mass allowance, the 16∶1 winch reaches a high hold in 9.39 s or medium in 8.94 s after alignment. The ratchet arrests a simulated mid-lift power loss.</p><p>The winch uses the WCP PlanetaryX. Check the custom clamp drive under load. Verify the restraint, mast, screws and grip before a suspended test.</p></article>
   </div>
   <section class="summit-fit"><div><h2>How tight is high?</h2><p>Screen a nominal 13 × 24 in pad with a 65.5 in underside. Width and exposed side height are assumptions. Roll is about the robot’s length. Offset is toward either pad face.</p>
   <label>Body roll <output id="sum-roll-val"></output><input type="range" id="sum-roll" min="0" max="6" value="0" step=".25"></label>
   <label>Approach offset <output id="sum-x-val"></output><input type="range" id="sum-x" min="0" max=".7" value="0" step=".01"></label></div>
   <div><svg id="sum-viz" viewBox="0 0 360 194" role="img" aria-label="End view of pad, lifting lines and floor clearance"></svg><div id="sum-check" aria-live="polite"></div></div></section>
   <details><summary>Previous Summit · archived static poses</summary>  <div class="cad-links">${['Stowed','Intake','Feed','Medium','High'].map(p=>h2Step(p+'.step',p+' STEP','','summit')).join('')}</div></details>
-  <details><summary>Rules and predecessor designs</summary><p>Hero Heist manual pp. 5, 14, 18, 20–23. G08 limits horizontal extension. G18–G20 govern height, time and legal contact. T01 requires 60 Tower points. See the <a target="_blank" rel="noopener" href="https://www.chiefdelphi.com/t/wcp-2025-cadathon-hero-heist/507753?page=5">pad contact clarification</a>.</p><p>The low deck follows the 2024 OTTO study. The sprung deployment and separate winch follow the 254 VORTEX study. The new four-shoe clamp has no field validation.</p><div class="cad-links">${jump('h2','H2 · medium')+jump('hopper','H · hopper')+jump('capture','C2 · retention')}</div></details></div>`
+  <details><summary>Rules and predecessor designs</summary><p>Hero Heist manual pp. 5, 14, 18, 20–23. G08 limits horizontal extension. G18–G20 govern height, time and legal contact. T01 requires 60 Tower points. See the <a target="_blank" rel="noopener" href="https://www.chiefdelphi.com/t/wcp-2025-cadathon-hero-heist/507753?page=5">pad contact clarification</a>.</p><p>The sprung deployment and separate winch follow the 254 VORTEX study. The new four-shoe clamp has no field validation.</p><div class="cad-links">${jump('h2','H2 · medium')+jump('hopper','H · hopper')+jump('capture','C2 · retention')}</div></details></div>`
   const draw=()=>{
    const r=+$('#sum-roll').value,x=+$('#sum-x').value,a=r*Math.PI/180,edge=16.25*Math.sin(a),roof=.77-7.89*Math.sin(a),gap=.32-x
    $('#sum-roll-val').textContent=r.toFixed(2)+'°'

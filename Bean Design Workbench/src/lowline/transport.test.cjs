@@ -2,12 +2,17 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
 const folder=path.join(__dirname,'../../dist/assets/lowline/')
-const robot=require(folder+'summit-b.json')
+const robot=require(folder+'summit-c.json')
 require(folder+'low-vendor.js')
 assert.deepEqual(robot.transport,LowFeed.arch)
 assert.throws(()=>LowFeed.run({dt:0}))
 const ids=new Set(robot.parts.map(p=>p.id))
 assert.equal(ids.size,robot.parts.length)
+assert.equal(robot.drives.reduce((s,d)=>s+d.count,0),20)
+assert.equal(robot.parts.filter(p=>['X60','X60winch','X44','gateServo'].includes(p.vendor)).length+8,20)
+const {installed,reserve}=robot.massBudget
+assert(Math.abs(installed-robot.parts.reduce((s,b)=>s+b.kg,0))<1e-6)
+assert((installed+reserve+6*.142)/.45359237<100)
 for(const row of robot.drives)for(const id of row.bodies)assert(ids.has(id),id)
 const summary={},results={}
 function test(name,options,expected){
@@ -16,6 +21,8 @@ function test(name,options,expected){
   assert(f.balls.every(b=>[b.x,b.y,b.z,b.v].every(Number.isFinite)))
   assert(f.current.every((i,k)=>Math.abs(i)<=[48,40,28,28,60,60][k]+1e-6))
   assert(f.hits<=f.exits)
+  if(f.folding)assert.equal(f.exits,options.count||6)
+  if(f.stowLocked)assert(f.arm>.985&&!f.folding)
  }
  assert.equal(events.filter(e=>e.type==='Through opening').length,m.hits)
  assert.equal(new Set(m.shots.map(s=>s.id)).size,m.exits)
@@ -30,6 +37,8 @@ function test(name,options,expected){
 }
 let nominal=test('centered',{},6)
 assert.equal(nominal.shots.length,6)
+assert(nominal.maxFlapDeg>0 && nominal.maxFlapDeg<=robot.transport.check.stop+.001)
+assert(nominal.peakServoA>0 && nominal.peakServoA<=7.401)
 let fine=test('halfStep',{dt:1/3600},6)
 assert(Math.abs(fine.duration-nominal.duration)<.04)
 let slow=test('display30',{fps:30},6)
@@ -45,6 +54,13 @@ for(const [name,opts] of Object.entries({aimOff:{aim:2},tiredBattery:{pack:11.5}
 assert.equal(results.counterOff.taken,0)
 assert.equal(results.passiveRamp.exits,0)
 assert(results['offset0.4-auto'].hits>results['offset0.4-pair'].hits)
+const returning=test('returnClear',{stowAt:3},6)
+assert(returning.lockAt && returning.stowedAt>returning.foldStart)
+assert(returning.foldStart-returning.shots.at(-1).t>=.0799)
+for(const [key,opts] of Object.entries({loadedLock:{mode:'retain'},sensorLock:{fault:'sensor'}})){
+ const m=test(key,{...opts,stowAt:3},0)
+ assert(m.lockAt&&!m.foldStart&&!m.stowedAt)
+}
 const supplierParts=robot.parts.filter(b=>b.vendor)
 const skus={}
 for(const p of supplierParts){
@@ -53,6 +69,9 @@ for(const p of supplierParts){
  skus[v.sku]=(skus[v.sku]||0)+1
 }
 const inspection={revision:robot.revision,count:ids.size,stockInstances:supplierParts.length,skus,estimatedKg:robot.parts.reduce((s,p)=>s+p.kg,0),allocationCount:robot.drives.reduce((s,d)=>s+d.count,0)}
+inspection.reserveKg=reserve
+inspection.withReserveLb=(installed+reserve)/.45359237
+inspection.withSixLb=(installed+reserve+.142*6)/.45359237
 const run={inspection,defaults:LowFeed.run().options,cases:results}
 if(process.argv[2]){
  run.climb=JSON.parse(fs.readFileSync(process.argv[2])).summary

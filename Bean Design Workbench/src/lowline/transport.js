@@ -5,7 +5,13 @@
 'use strict'
 const inch=.0254, g=9.80665/inch, pi=Math.PI, rad=pi/180, rpm=pi/30
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
-const arch={nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
+const check={x:12.12,z:9.36,length:1.56,stop:58,preload:.012,rate:.026,inertia:.000016}
+const index={radius:60/64,stroke:4.2,speed:29.92,stall:.608,volt:7.4}
+const mirrored=a=>a.slice().reverse().map(v=>-v).concat(a)
+const front=mirrored([1.6,3.5,4,4.5,5,9.3]).concat(0).sort((a,b)=>a-b)
+const discharge=mirrored([3.25,4.25,5.25])
+const wheels={nose:front,bend:front,crest:front,kicker:front.map(v=>Math.abs(v)>8?9*Math.sign(v):v),bridge:front.slice(1,-1),upper:discharge,lower:discharge}
+const arch={check,index,wheels,guard:[25.155,26.405,7.73,8.73],nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
  kicker:[17.48,2.85,1],bridge:[15.45,16.16,1],meter:[10.84,17.60,.89],lower:[-11.26,11.50,1.5],upper:[-6.57,19.6234,1.5],
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
 function run(opts={}){
@@ -20,12 +26,12 @@ function run(opts={}){
    free:(x60?6000:7758)*rpm,J:J+(x60?.00006:.000055)*ratio**2}
   return parts[name]=a
  }
- const head=Q('grip',false,o.ratio,.00074,48), meter=Q('meter',false,2.5,.00072,40),
+ const head=Q('grip',false,o.ratio,.00043,48), meter=Q('meter',false,2.5,.00048,40),
  belts=[Q('right',false,4,.00014,28),Q('left',false,4,.00014,28)],
- top=Q('upper',true,1,.00088,60),base=Q('lower',true,1,.00088,60)
- let travel=0
+ top=Q('upper',true,1,.00049,60),base=Q('lower',true,1,.00049,60)
+ let travel=0,clearFor=0,folding=false,stowLocked=false
  let now=0,bus=o.pack,supply=o.other,rollK=0,arm=0,armW=0,armAmps=0,stage='Deploy',aborted=false,
-  gate=0,open=[0,0],release=false,ready=false,armedAt=null,settled=0,stop=0,trip=false
+  gate=0,flap=[0,0],flapW=[0,0],flapLoad=[0,0],slideW=[0,0],slideLoad=[0,0],servoA=0,open=[0,0],release=false,ready=false,armedAt=null,settled=0,stop=0,trip=false
  const log=(type,id=null,x=null)=>events.push({t:+now.toFixed(5),type,id,x})
  function motor(a){
   const speed=a.w*a.ratio, ef=12*speed/a.free, c=(12/a.st),
@@ -57,6 +63,11 @@ function run(opts={}){
   const t=R/inertia/inch*dt,ax=t*(nz*v-ny*w),ay=t*(nx*w-nz*u),az=t*(ny*u-nx*v)
   b.wx+=ax;b.wy+=ay;b.wz+=az
   if(other){force(other,-xx,-yy,-zz);other.wx+=ax;other.wy+=ay;other.wz+=az}
+  if(id==='gate')slideLoad[b.lane]+=zz
+  if(id==='inlet'){
+   const c=flap[b.lane],r=clamp(-(b.x-check.x)*Math.sin(c)+(b.z-check.z)*Math.cos(c),0,check.length)
+   flapLoad[b.lane]+=r*inch*(Math.cos(c)*xx+Math.sin(c)*zz)
+  }
   if(a)a.load+=(lx*u+lz*w)*inch
   if(id!=='floor'){
     const a=stats.maxByPart??={};a[id]=Math.max(a[id]||0,depth*25.4)
@@ -67,9 +78,24 @@ function run(opts={}){
  }
  function roller(b,id,P,a,boost=1,radius=P[2],width=8.08){
   let x=b.x-P[0],z=b.z-P[1],y=b.y-clamp(b.y,-width,width),rr=R+radius,ll=x*x+y*y+z*z
+  if(wheels[id]){
+    const half=radius===1?.25:.5
+    let d=Infinity
+    for(const pivot of wheels[id]){
+      let delta=b.y-clamp(b.y,pivot-half,pivot+half)
+      if(Math.abs(delta)<Math.abs(d))d=delta
+    }
+    y=d;ll=x*x+z*z+y*y
+  }
   if(ll>=rr*rr)return
-  const len=Math.sqrt(ll)||.001,nx=x/len,nz=z/len,dx=nz*radius*boost,dz=-nx*radius*boost
-  contact(b,id,nx,y/len,nz,rr-len,dx*a.w,0,dz*a.w,o.mu, id==='lower'||id==='upper'?o.launchK||9200:o.stiff||5200,17,a,dx,dz)
+  // Exact closest point on the finite tread. Past a sidewall the normal
+  // tips toward the wheel's face instead of following a capsule end.
+  const l=Math.hypot(x,z)||.00001,radial=Math.max(0,l-radius)
+  const d=Math.hypot(radial,y)
+  if(d>=R)return
+  const normal=d?radial/d:1,arm=Math.min(l,radius)*boost
+  const nx=x/l*normal,nz=z/l*normal,dx=z/l*arm,dz=-x/l*arm
+  contact(b,id,nx,d?y/d:0,nz,d?R-d:rr-l,dx*a.w,0,dz*a.w,o.mu, id==='lower'||id==='upper'?o.launchK||9200:o.stiff||5200,17,a,dx,dz)
  }
  function seg(b,id,x,z,X,Z,t=.04,mu=.15,a=null,s=0,ux=0,uz=0){
   const dx=X-x,dz=Z-z,bx=b.x-x,bz=b.z-z,l=dx*dx+dz*dz,r=clamp((dx*bx+dz*bz)/(l||1),0,1),
@@ -94,7 +120,12 @@ function run(opts={}){
    for(let id of ['nose','bend','crest'])roller(b,id,arch[id],head,1,1,10.33)
    if(o.kicker)roller(b,'kicker',o.kicker,meter,-1,o.kicker[2]);if(o.bridge)roller(b,'bridge',o.cross||arch.bridge,meter,1)
    roller(b,'meter',arch.meter,meter)
-   seg(b,'inlet',12.15,7.88-gate*4.45,12.15,13.04-gate*4.45,.065,.16)
+   const a=flap[j],c=Math.cos(a),s=Math.sin(a),v=-flapW[j]*clamp(-(b.x-check.x)*s+(b.z-check.z)*c,0,check.length)
+   seg(b,'inlet',check.x,check.z,check.x-check.length*s,check.z+check.length*c,.0225,.10,null,0,v*c,v*s)
+   const [x0,x1,z0,z1]=arch.guard
+   seg(b,'bash',x0,z0,x1,z0,0,.24)
+   seg(b,'bash',x1,z0,x1,z1,0,.24)
+   seg(b,'bash',x0,z0,x0,z1,0,.24)
   }
   if(b.x<14.5&&b.x> -10.6){
    seg(b,'belt',9.52,10.29975,-6.89,10.29975,.03525,.87,a,.65975)
@@ -104,7 +135,7 @@ function run(opts={}){
    if(b.z>8){wall(b,'fence R',-8.07,-6.8,12.6);wall(b,'fence L',8.07,-6.8,12.6);wall(b,'splitter',0,-6.77,-1.84)}
   }
   if(b.x< -1.25){
-   seg(b,'gate',-9.36,7.15-open[j]*4.2,-9.36,15.35-open[j]*4.2,.11,.13)
+   seg(b,'gate',-9.36,7.15-open[j]*4.2,-9.36,15.35-open[j]*4.2,.046875,.13,null,0,0,-slideW[j]*index.radius)
    seg(b,'pitch',...arch.slope,.03525,o.powerRamp?.85:.15,o.powerRamp?a:null,o.powerRamp?.65975:0)
    roller(b,'lower',arch.lower,base);roller(b,'upper',o.upper||arch.upper,top)
   }
@@ -114,8 +145,8 @@ function run(opts={}){
  // arrival is seen, use the independent gates for the rest of this load.
  const arrival=[[],[]]
  const singles=()=>stats.alternate||o.mode==='single'||(o.count%2===1&&o.count-stats.exits<=3)
- const targetRpm=()=>o.rpm||(singles()?2240:2490)
- const sample=()=>frames.push({t:now,arm,travel,gate,open:[...open],phase:stage,volts:bus,amps:supply,drive:cap-stop,ready,trip,
+ const targetRpm=()=>o.rpm||(singles()?2330:2750)
+ const sample=()=>frames.push({t:now,arm,travel,gate,folding,stowLocked,armAmps,flap:[...flap],servoA,open:[...open],phase:stage,volts:bus,amps:supply,drive:cap-stop,ready,trip,
     speed:Object.values(parts).map(p=>p.w/rpm),q:Object.values(parts).map(p=>p.q),current:Object.values(parts).map(p=>p.A),
     balls:balls.map(b=>({id:b.id,x:b.x,y:b.y,z:b.z,angle:b.angle,v:inch*Math.hypot(b.vx,b.vy,b.vz),done:b.done,held:b.held,shot:b.shot,contacts:b.contacts})),...{hits:stats.hits,exits:stats.exits}})
  for(let h=0;h<=Math.ceil(horizon/dt);h++){
@@ -125,17 +156,36 @@ function run(opts={}){
   let drive=cap-stop
   // Fold linkage under gravity, stator current and back-EMF bounds.
   let phi=(arm*103.5-93.5)*rad, gear=48, w=armW*gear
-  armAmps=clamp(106*(1-arm)-7*armW-11*Math.cos(phi),-30,Math.min(35,Math.max(0,(bus-12*w/(7758*rpm))*279/12)))
+  // A retained rear ball crosses the bridge's return arc. Require an
+  // accounted-for pickup and exit on every piece plus 80 ms clear dwell.
+  const clear=f!=='sensor'&&stats.taken===o.count&&stats.exits===stats.taken&&gate<.001&&drive===0
+  clearFor=clear?clearFor+dt:0
+  if(now>=o.stowAt&&!folding){
+   if(clearFor>=.080){folding=true;stowLocked=false;stats.foldStart=now;log('Stow permitted')}
+   else if(!stowLocked){stowLocked=true;stats.lockAt=now;log('Stow inhibited')}
+  }
+  armAmps=clamp(106*((folding?0:1)-arm)-7*armW-3.15*g*inch*.187*Math.cos(phi)/(4.11/279*gear*.79),-30,Math.min(35,Math.max(0,(bus-12*w/(7758*rpm))*279/12)))
   armW+=(armAmps*(4.11/279)*gear*.79+3.15*g*inch*.187*Math.cos(phi)-1.3*armW)/.42*dt
   arm=clamp(arm+armW*dt/(103.5*rad),0,1)
   if(arm===1||!arm)armW=0
-  gate=clamp(gate+(stats.taken<o.count?1:-1)*dt/.24,0,1)
+  for(let j=0;j<2;j++){
+    const torque=flapLoad[j]-check.preload-check.rate*flap[j]-.0014*flapW[j]
+    flapW[j]=clamp(flapW[j]+torque*dt/check.inertia,-135,135)
+    flap[j]=clamp(flap[j]+dt*flapW[j],0,check.stop*rad)
+    if(!flap[j]||flap[j]>=check.stop*rad)flapW[j]=0
+    flapLoad[j]=0
+    stats.maxFlapDeg=Math.max(stats.maxFlapDeg||0,flap[j]/rad)
+  }
+  gate=Math.max(...flap);servoA=0
   if(stats.taken===o.count&&armedAt===null){armedAt=now;log('All captured');stats.stored=o.count}
   const on=armedAt!==null&&now>armedAt+.05
   const request=targetRpm()*rpm
   top.cmd=on&&f!=='launcher'?request:0;base.cmd=-top.cmd
   head.cmd=f==='intake'||on?0:(o.surface||Math.max(4.5,o.drive*2.1))/inch/1
-  meter.cmd=f==='meter'||on?0:(o.meter||3.45)/inch/.89
+  // A balanced front pair lets us ease meter speed while the lanes queue.
+  // Preserve pickup speed if one beam arrives early or a lane is still empty.
+  const queueSpeed=stats.taken>=2&&!stats.uneven?3.7:4.5
+  meter.cmd=f==='meter'||on?0:(o.meter||queueSpeed)/inch/.89
   travel+=drive*dt
   ready=on&&Math.min(top.w,-base.w)>.98*request&&Math.max(top.w,-base.w)<1.02*request
   settled=ready?settled+dt:0
@@ -144,7 +194,14 @@ function run(opts={}){
   }
   for(let j=0;j<2;j++){
    let enabled=release&&(!singles()||stats.exits%2===j)
-   open[j]=clamp(open[j]+dt*(enabled?1:-1)/.18,0,1)
+   const wanted=(enabled?1:0),R=index.radius*inch
+   const torque=clamp((wanted-open[j])*20-slideW[j]/index.speed,-1,1)*index.stall
+   const force=torque*.82/R+.056*9.80665-slideLoad[j]-1.2*Math.tanh(slideW[j])
+   slideW[j]=clamp(slideW[j]+dt*force*R/.00024,-index.speed,index.speed)
+   open[j]=clamp(open[j]+dt*slideW[j]*index.radius/index.stroke,0,1)
+   if(!open[j]||open[j]===1)slideW[j]=0
+   servoA+=3.7*Math.abs(torque)/index.stall
+   slideLoad[j]=0
    const stored=balls.filter(b=>b.lane===j&&b.held&&!b.shot)
    let pressure=stored.length&&Math.min(...stored.map(b=>b.x))< -5.60
    belts[j].cmd=f==='belt'?0:enabled&&open[j]>.95&&ready?feed/.65975:release?0:pressure?(stats.taken<o.count?o.creep/inch/.65975:0):feed/.65975
@@ -175,7 +232,8 @@ function run(opts={}){
     b.held=true;stats.taken++;log('Beam',b.id,b.x)
     const lane=arrival[b.lane],i=lane.length,other=arrival[1-b.lane][i]
     lane.push(Math.round(now*1000))
-    if(o.mode==='auto'&&!stats.alternate&&other!==undefined&&Math.abs(lane[i]-other)>=1){
+    if(other!==undefined&&Math.abs(lane[i]-other)>=1)stats.uneven=true
+    if(o.mode==='auto'&&!stats.alternate&&stats.uneven){
      stats.alternate=true;log('Asymmetric arrival, alternating feed',b.id)
     }
    }
@@ -195,15 +253,20 @@ function run(opts={}){
    }else if(b.shot&&b.z<R){b.done=true;stats.misses++;log('Short',b.id,b.x)}
    if(o.trace)o.trace(h,now,b)
   }
-  supply=o.other+Math.abs(armAmps)*.38
+  stats.peakServoA=Math.max(stats.peakServoA||0,servoA)
+  supply=o.other+servoA*index.volt/(bus*.88)+Math.abs(armAmps)*.38
   for(let a of Object.values(parts)){motor(a);supply+=a.amp}
   bus+=clamp(dt/.007,0,1)*(Math.max(0,o.pack-supply*o.packR)-bus)
   stats.minV=Math.min(stats.minV,bus);stats.peakSupplyA=Math.max(stats.peakSupplyA,supply)
   stats.peakDrumA=Math.max(stats.peakDrumA,Math.abs(top.A),Math.abs(base.A))
   if(bus<6.6){trip=true;aborted=true;log('Brownout');sample();break}
   stage=arm<.985?'Deploy':aborted?'Inhibit':!on?'Collect':o.mode==='retain'?'Retention test':!release?f==='sensor'?'Sensor inhibit':'Settle & spin up':stats.exits===o.count?'Flight':ready?'Feed':'Recover'
+  if(folding){
+   if(arm<.002&&Math.abs(armW)<.02)stats.stowedAt??=now
+   stage=stats.stowedAt?'Stowed':'Return intake'
+  }
   if(rollK)sample()
-  if(balls.every(b=>b.done))break
+  if(balls.every(b=>b.done)&&(o.stowAt==null||stats.stowedAt))break
  }
  stats.duration=now;stats.status=trip?'Brownout':stats.hits===o.count?'All through':stats.exits===o.count?'Miss':stats.taken<o.count?'Pickup incomplete':!release?'Hold':'Feed incomplete'
  if(frames.at(-1).t!==now)sample()

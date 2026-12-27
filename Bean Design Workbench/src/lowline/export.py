@@ -133,8 +133,20 @@ def custom(b):
         axis = AXIS[shape]
         dia, span = size[(axis+1) % 3], size[axis]
         o = cylinder(axis, dia, span)
+        for u, v, diameter in b.get("holesZ", []):
+            o = subtract(o, cylinder(2, diameter*IN, z+2, [u*IN, v*IN, 0]))
         if b.get("hexBore"):
             return subtract(o, hex_prism(b["hexBore"]*IN, span+2, axis))
+        if b.get("splineYZ"):
+            if axis != 0:
+                raise ValueError("Expected spline normal to X")
+            path = BRepBuilderAPI_MakePolygon()
+            for u, v in b["splineYZ"]:
+                path.Add(gp_Pnt(-span/2-1, u*IN, v*IN))
+            path.Close()
+            broach = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(path.Wire()).Face(),
+                                            gp_Vec(span+2, 0, 0)).Shape()
+            return subtract(o, broach)
         bore = b.get("bore", default_bore(b, dia))*IN
         if bore >= dia and "bore" in b:
             raise ValueError("Bore meets or exceeds outside diameter")
@@ -153,6 +165,8 @@ def custom(b):
                                   gp_Vec(0, y, 0)).Shape()
     else:
         o = box(size)
+    for u, v, diameter in b.get("holesZ", []):
+        o = subtract(o, cylinder(2, diameter*IN, z+2, [u*IN, v*IN, 0]))
     for u, v, diameter in b.get("holesY", []):
         o = subtract(o, cylinder(1, diameter*IN, y+2, [u*IN, 0, v*IN]))
     if b.get("hexBore"):
@@ -194,7 +208,7 @@ def custom(b):
             p[along] = pos*IN
             o = subtract(o, cylinder(2, .196*IN, z+2, p))
     if "guide wall 1" in label:
-        for zz in [-.364, .196]:
+        for zz in [-.334, .226]:
             o = subtract(o, box([.34*IN, 8, .061*IN], [-.32*IN, 0, zz*IN]))
     if b.get("boreX"):
         o = subtract(o, cylinder(0, b["boreX"]*IN, x+2))
@@ -339,7 +353,27 @@ def readback(target, report):
     if reader.ReadFile(str(target)) != IFSelect_RetDone or reader.TransferRoots() < 1:
         raise RuntimeError(f"Cannot read back {target}")
     model = reader.OneShape()
-    report.update(roots=reader.NbRootsForTransfer(), solids=count(model), bounds_mm=bounds(model))
+    report.update(roots=reader.NbRootsForTransfer(), solids=count(model))
+    print(json.dumps(report), flush=True)
+    # Narrow only those solids whose conservative box might enlarge the
+    # measured assembly envelope. Avoid re-optimizing internal NURBS faces.
+    rough = []
+    it = TopExp_Explorer(model, TopAbs_SOLID)
+    while it.More():
+        obj = it.Current()
+        box0 = Bnd_Box()
+        BRepBndLib.Add_s(obj, box0, False)
+        lim = box0.Get()
+        rough.append((max(lim[i+3]-lim[i] for i in range(3)), lim, obj))
+        it.Next()
+    envelope = [float("inf")]*3 + [float("-inf")]*3
+    for _, lim, obj in sorted(rough, key=lambda e: -e[0]):
+        if any(lim[k] < envelope[k]-1e-5 or lim[k+3] > envelope[k+3]+1e-5 for k in range(3)):
+            tight = bounds(obj)
+            for k in range(3):
+                envelope[k] = min(envelope[k], tight[k])
+                envelope[k+3] = max(envelope[k+3], tight[k+3])
+    report["bounds_mm"] = envelope
     if report["roots"] != 1 or report["solids"] != report["expected_solids"]:
         raise RuntimeError(f"Assembly read-back failed: {report}")
     return report

@@ -1,54 +1,68 @@
-# 1833 · Lowline Summit B
+# Lowline Summit C | BEAN 1833
 
-**Engineering preview for Hero Heist. Hold fabrication.** This revision keeps the low six-ball chassis and both climb heights. It adds a driven pickup bridge, a folding counter-roller, independent conveyor drives, supplier geometry and load-dependent simulation. The mass estimate exceeds the strict 100 lb target. The grip and restraint system still needs a physical design review.
+Hero Heist · Mystic · Engineering preview
 
-## Where to start
+**97.69 lb estimated including battery, bumpers and hardware reserve. 20 motors including all four servos.** The design preserves the six-ball pickup, two-lane storage and indexing, opposed launch banks, and medium and high climbs. Use the assembly for design review. The restraint and drive interfaces still require qualification before building or suspending hardware.
 
-Open **Inspect**, pick a part or search a SKU. Use **Supplier CAD** to isolate traced items. Use **Ball path**, **Side** and **Cutaway** to inspect roller contact. The intake slider only poses the CAD in inspection. Select **Pickup & shot**, **High** or **Medium** for a solver run. Change settings and press **Run again**. Drag the timeline or step one frame at a time. The graph shows upper drum RPM or total line pull. **Part register** exports occurrence IDs, stock numbers, original sources, hashes, mass allowances and stock cuts. **Motion CSV** exports the displayed samples. Time and dimensions are marked in each column.
+## What changed
 
-## What the simulations found
+| Function | Drive count | Implementation |
+|---|---:|---|
+| Swerve | 8 | Four WCP X2i corners with X60 drive and X44 steering |
+| Pickup and handoff | 3 | One linked deployment, one roller train, one capture and transfer train |
+| Metering and launch | 4 | Two belt drives and two flywheel drives |
+| Discharge gates | 2 | Two independent REV servos, with spring-loaded one-way inlet leaves |
+| Climb | 3 | One common winch motor and two clamp-screw servos. Four captive folding shoes deploy by spring action after the keepers clear |
 
-43 transport cases and 30 climb cases include intentional failures. The numbers below describe deterministic trials, not competition success rates.
+The total comprises seven X60s, nine X44s and four REV-41-3336 units. The pawl release uses a separate solenoid allowance. Four simultaneous servo stalls at 7.4 V would demand 14.8 A on a shared 15 A hub. Interlock the gate and clamp cycles, check inrush, and isolate sensor buses before field use.
 
-| Trial | Outcome |
+## Mass and stability
+
+| Configuration | kg | lb |
+|---|---:|---:|
+| Installed estimate | 42.911 | 94.60 |
+| Wiring, fastener and attachment reserve | 1.400 | 3.09 |
+| Budget including reserve | 44.311 | 97.69 |
+| Six assumed 142 g balls onboard | 45.163 | 99.57 |
+
+The projected margin before loading is **2.31 lb**. This is a CAD budget. Weigh the complete robot to establish the real margin. The volume ledger uses 570 homogeneous custom solids. The remaining entries use supplier masses or material and assembly allowances. The plan depends on the aluminum X2i gears, a composite telescoping stack and sandwich bumper backers with PE foam. Substituting complete steel gear sets adds about 3.07 lb. Confirm bumper corner support, fastening, backing, cover and event inspection requirements. The assumed battery weighs 5.9 kg.
+
+Wheel centers form a 20.75 in square. The nominal deployed six-ball center of mass is approximately (1.53, 0.02, 7.58) in. In the raised, pre-grip pose with the reserve concentrated at a high corner, the weakest calculated static tipping threshold is 0.817 g. These estimates exclude slip, impacts, transient rotation and chassis flex. Park the drivetrain before lifting.
+
+## Pickup and bash bar
+
+The counter roller, powered bridge and linked apron tuck into the ±12.875 in frame. The stowed intake reaches +12.761 in forward, 12.740 in laterally and 25.553 in high. Nominal packaging margins are small. The strict sweep uses 601 deploy poses, 1,230 lift samples and 61 gear phases. It checks moving groups with profiles, roller sections and conservative bounds. It excludes some same-link and stationary pairs. Check fits at manufacturing tolerances and verify the 48∶1 deployment coupling, belt tension and timing.
+
+The 23.255 in long 6061-T6 guard spans both cheeks above the tread. Two end plugs, four retaining screws and the cheek stops carry the load. Its 7.73 in low edge leaves the 7 in ball path open. A 400 N static center load predicts 1.01 mm deflection, 38 MPa bending stress and 0.273 in remaining tread clearance. A low 6.55 in bumper corner can still reach the central tread. This calculation excludes impact energy, bond failure, joint compliance and twisting.
+
+**Return interlock.** Folding over six retained balls would give 1.40 in of bridge overlap. The simulator requires all pieces accounted for at exit, a healthy beam signal, closed checks, a stopped drivetrain and 80 ms of continuous clearance before return. At a 3 s request the successful six-piece run stowed at 4.84 s. Retained balls and sensor loss both inhibited stow. The controller uses simulated exit crossings. Physical exit sensing still needs installation and validation.
+
+## Physics results
+
+All 46 transport and 34 climb scenarios include assertions and deliberate failure cases. The same solvers run in the viewer worker. Transport runs at 1,800 Hz with compliant 3D sphere contacts, finite-width wheel faces, current limits, spring checks, servo loading, voltage sag and drag. Approach speed, wheel coefficients, ball properties and target pose are trial inputs. The climb simulation runs at 2,000 Hz with line elasticity, motor limits, shoe preload, slip and tooth engagement. These are subsystem models. They do not solve all stationary contacts, independent clamp skew or flexible structure.
+
+| Test | Predicted outcome |
 |---|---|
-| Centered six-ball pickup, 2.1 m/s | All six crossed the 12 ft test opening at 4.735 s from the start. First and last exits at 3.433 and 4.206 s. |
-| Half the integration step | Six through at 4.719 s. Changing display rate alone preserved the full result. |
-| Centered, 1.6 to 3.5 m/s | Six through at each of the four tested approach speeds. |
-| Lateral offsets ±0.40 and ±0.75 in | Forced pairs sent 4/6 through in each case. Automatic fallback sent 6/6 through in 6.47–6.54 s. |
-| Centered, alternating | Six through in 6.377 s. |
-| 2° aim error | Only 3/6 through. Aim calibration matters even when every ball exits. |
-| Stopped or slow queue belt | Four reached the sensors. The remaining two jammed. |
-| Kicker removed / passive pitch belt | Zero captured / six captured with zero exits. |
-| Inlet sensor or launcher disabled | Loaded, no shots released. |
-| High / medium after alignment | Hold at 7.6555 / 7.0705 s. Final lift 46.98 / 37.98 in. |
-| 8∶1 hoist | Stalled before liftoff. |
-| 16∶1 high, half step | Hold at 7.6545 s. |
-| Power cut while lifting | 0.044 in simulated drop with a working one-way restraint. |
-| Undersized restraint | Lost the full high lift. Grip loss also causes a fall. |
+| Centered 2.1 m/s pickup | 6/6 through a 20 in test opening at 12 ft. Last release at 4.20 s, last crossing at 4.73 s |
+| Half integration step | 6/6 in 4.72 s |
+| ±0.4 and ±0.75 in lane offsets | 6, 6, 6, 6 successful shots of six in auto. Forced pairs yield 3, 3, 4, 4 |
+| Bridge disabled | No complete pickups in the two-piece 1.2, 2.1 and 3.0 m/s trials |
+| High and medium from alignment | 9.39 s and 8.94 s to unpowered hold at 115% of installed CAD mass, then another 1.30 s observed |
+| Mid-lift power loss | 0.040 in drop, 758 N total peak line force. Largest drop in eight additional timed cuts was 0.271 in |
+| Lost grip or failed pawl | The robot falls in these fault cases. The ratchet can hold the shaft only while the shoes retain the tower |
 
-## Changes to build and verify
+Another 160 power cuts sampled both heights at the hardware budget and at 115% of CAD mass. The largest predicted drop in that sweep was 0.2595 in. The simulation reaches its assumed 16 N·m ratchet reaction cap. No mechanical safety margin has been proven.
 
-**Pickup and storage.** The old intake had an unpowered 28.63 mm gap between crest and meter contact zones. A fixed bridge roller now hands the ball into the meter. A reverse-driven lower roller raises the leading face over the bumper. The linked rocker clears the bumper through its sweep. The conveyor uses independent 4∶1 drives and a powered pitch surface. With the front of the queue against the discharge gate, keep the belts at 1.10 m/s until the last beam crossing. Stopping early or using 0.45 m/s reproduced the four-ball jam. Test wheel deflection and current with actual foam. Resolve the fold drive, synchronized rocker, bearing play, tensioning, belt wrap, tooth engagement and hard stops before cutting.
+## Remaining release checks
 
-**Shot control.** Paired shots load the same two rotating banks. Nominal wheel commands are 2,490 rpm paired and 2,240 rpm alternating. The nominal paired run exited at 8.63–8.64 m/s and about 29.1°. Unequal loading caused single balls to fly high at paired speed. Automatic mode switches to alternating release when corresponding inlet beam timestamps differ by a millisecond or more. Use fast sensor timestamps and test the threshold, actuator response and noise on hardware. Release requires a stopped chassis, a closed inlet and recovered wheel speed. The nominal bus minimum was 10.67 V and peak total modeled supply was 109 A including a 34 A auxiliary allowance. This is not a breaker or thermal test.
+- The 90-tooth spring-applied drum ratchet, keeper release, opposed 1 mm lead screws, friction shoes, mast, cable ends and stops need proof tests in a restrained fixture. Check the assumed pad dimensions. A failed deployment spring inhibits lifting. A manual reset is required after shoe deployment.
+- The build uses real WCP PlanetaryX input, two 4∶1 stages and output geometry. Verify torque transmission, bolt lengths, saddle stiffness and chain adjustment. The servo spline uses a custom female profile from the REV geometry. The matching small [22-tooth pulley stock](https://www.ondrivesus.com/documents/pages/pulley-stock-gt2.pdf) needs machining and belt capacity verification. Outer timing teeth remain simplified. At 0.608 N·m and a 22-tooth 2 mm pitch, the theoretical belt tension difference is about 87 N. Add pretension and shock margin before choosing a belt. Inspect the M3 major-diameter representation against the tapped hole and test the actual thread engagement.
+- Validate actual ball compliance, wheel grip, ground pickup, sensor timing, stopping distance and actuator temperatures. The reports describe this standalone study, independent of the faster Playground match engine.
 
-**Climb.** The trial mass of 57.50 kg includes 15% allowance over the estimated assembly. The high trial peaked at 58.9 A stator current, 856 N total line tension and 11.54 V minimum supply. The 16∶1 winch, 0.55 in drum radius and independent 16 N·m backstop are design requirements. The nominal pad is assumed 13 × 24 × 6 in with its underside at 65.5 in. Confirm contact rules, face dimensions and available friction. Check the approximately 2.77 in overlap in the eight-section masts, rope balance, fastener loads, clamp screw preload, hinge stops and independent retention. A near-floor interruption produced about 0.28 in drop and 0.08 in slip. No tested figure rates an actual brake or restraint.
+## Geometry and sources
 
-**Hardware.** The 895 occurrences include 255 traced placements using 22 distinct SKUs. Four WCP-1702 X2i modules include two X60s each in the geometry. Budget those eight motors separately from the base kits. Three additional X60s and five X44s bring the modeled Kraken count to 16. Four gate drives, two screw drives and four hinge drives remain actuator allocations. The resulting 26 functions need actuator selection, mechanical sharing or an electrical redesign. No PDH or legality sign-off. The estimated 50.0025 kg includes battery and bumpers, excludes game pieces, and exceeds 45.359 kg by 4.64 kg. Six 142 g Bubbles add 0.852 kg. Weigh the hardware, cables, fasteners and guards before finalizing the mass budget.
+The STEP readback returned 1 root, 12 subsystem groups, 1041 occurrences and 1641 solids with no invalid source definitions. There are 286 supplier placements and 30 product identifiers in the register. One occurrence can contain multiple solids. Stock geometry includes installed cuts and fit adjustments. Custom hardware, sheet, belt paths, rigging and spring allocations remain. The part register links each supplier placement to the source and SHA-256. The standalone viewer includes the display meshes, review, solver and CSV export. The full STEP is separate.
 
-**Coverage.** Stock models include tube, hex stock, wheel banks, gears, bearings, pulleys, fasteners, power and controls. The other 640 occurrences include cut plates, restraints, simplified drives, hardware and other study geometry. The register records estimates. It is not a complete procurement list. The STEP is the stowed assembly. Colors and lighter display meshes aid inspection. The simulator poses the same occurrence IDs.
+Reference basis includes the Hero Heist game manual pp. 5, 14, 18 and 20–23, the [2025 FIRST manual](https://firstfrc.blob.core.windows.net/frc2025/Manual/2025GameManual.pdf#page=84), [WCP X2i specifications](https://docs.wcproducts.com/welcome/gearboxes/wcp-swerve-x2/overview-and-features/general-specs), [REV Smart Servo](https://www.revrobotics.com/smart-servo-v2) and [servo hub](https://www.revrobotics.com/rev-11-1855/). The 2056 and 604 deployment studies informed the separate winch and restraint tests. Predicted performance belongs to Lowline alone.
 
-## STEP verification
-
-Open CASCADE reopened the compressed release's source STEP as **one robot with 1,460 solids**, exactly matching the export count. The assembly graph has 12 subsystem assemblies and 895 occurrences. All 670 unique part definitions passed the pre-export BREP validity check. The 385,861,377 byte STEP matches the decompressed file by SHA-256.
-
-The stowed extremes are 866.39 × 825.50 × 618.30 mm (34.11 × 32.50 × 24.34 in) including bumpers. The frontmost geometry reaches 1.61 in beyond the bumper plane. The folded counter-roller sets the new height. Both dimensions exceed the previous 32.50 in square by 23.99 in layout. Check the starting frame and extension limits for this revision. Do not reuse the previous clearance claim. No field legality sign-off is implied by the tests.
-
-## Limits of the evidence
-
-The intake sweep checked 13,659 moving pairs at 601 poses. The lift screen checked 2,288 pairs at 1,022 poses. No overlap candidates remained in those screens. The kicker belt cleared the bumper by 0.143 in and the cheek cleared the tie by 0.070 in. Local solid checks included the bridge and conveyor shafts, bearing seats and eight sampled gear positions. These checks omit other pairs, tolerance stack-up and bending.
-
-The transport solver integrates gravity, acceleration in the chassis frame, sphere contacts, tangential friction, roller inertia, drive current, battery drop and free flight with drag at 1,800 Hz. Ball diameter 7 in, mass 142 g and nominal roller friction 0.92 are inputs. Contact surfaces are cylinders, capsule sections and fences placed at the working geometry. Peak calculated overlap was 15.10 mm in the centered test. Visual flattening shares contact deflection with the wheel. It is not a material stress solution. The square test opening is 20 in across and centered 46 in above the floor. A crossing requires the sphere to fit inside both edges. This opening is a test fixture. Chassis approach, gates and deployment coupling use prescribed control assumptions. The climb model integrates at 2,000 Hz and couples load, winch, line stretch and friction. Neither study solves whole-robot rigid-body contact, frame deformation, arbitrary field impacts or thermal behavior.
-
-For source data and reproduction, see the Workbench repository under src/lowline, including research.md, climb.md and the test programs. Keep the machine independently restrained for physical verification.
+Uncompressed STEP SHA-256 is 3c242ee53a478c46331bbb1232cececc88588e9a8a46c3315cf379a10e52f73f.

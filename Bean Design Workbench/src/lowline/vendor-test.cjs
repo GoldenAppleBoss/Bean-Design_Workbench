@@ -47,8 +47,21 @@ assert.throws(()=>make(T,'flex3',.5));
 for(const [key,r] of [['flex2',1],['flex3',1.5]]){
   const b=bounds(make(T,key));
   close(b.max.x,r,.003); close(b.min.x,-r,.003);
-  close(b.max.z,.5); close(b.min.z,-.5);
+  const half=key==='flex2'?.25:.5;
+  close(b.max.z,half); close(b.min.z,-half);
 }
+const servo=bounds(make(T,'gateServo'));
+close(servo.max.z,0,.005);
+close(servo.min.z,-43.55/25.4,.005);
+assert.equal(spec.hex.sku,'WCP-2144');
+assert.equal(spec.flex2.sku,'WCP-1284');
+assert.equal(spec.pxIn.sku,'WCP-1476');
+assert.equal(spec.pxOut.sku,'WCP-1476');
+assert.equal(spec.px4.sku,'WCP-1474');
+assert.equal(spec.pxBolt.sku,'WCP-0269');
+assert.equal(spec.X60winch.sku,spec.X60.sku);
+close(bounds(make(T,'pxBolt')).min.z,-2,.003);
+close(bounds(make(T,'pxIn')).min.z,-.375,.003);
 const sw = make(T,'swerve');
 for(let i=0;i<6;i++) {
   sw.getObjectByName('steer').rotation.z=i*.3;

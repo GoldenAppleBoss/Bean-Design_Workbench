@@ -1,12 +1,42 @@
-// Lowline Summit B deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit C deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-b.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-c.json')))
+// Swerve centers are wheel contact datums. Their collision boxes must use
+// the asymmetric installed solid extent, not the stock span around zero.
+function steeringEnvelope(){
+ const assets=path.join(__dirname,'../../dist/assets'),dir=path.join(assets,'robots')
+ const T=require(path.join(dir,fs.readdirSync(dir).find(n=>/^three-[a-f0-9]+\.js$/.test(n))))
+ require(path.join(assets,'lowline/low-vendor.js'))
+ const assembly=globalThis.LowVendor.make(T,'swerve')
+ assembly.updateMatrixWorld(true)
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+ let radius=0
+ assembly.traverse(o=>{
+  if(!o.isMesh)return
+  const pts=o.geometry.attributes.position,v=new T.Vector3()
+  for(let i=0;i<pts.count;i++){
+   v.fromBufferAttribute(pts,i).applyMatrix4(o.matrixWorld)
+   for(let n=0;n<3;n++){lo[n]=Math.min(lo[n],v.getComponent(n));hi[n]=Math.max(hi[n],v.getComponent(n))}
+   if(o.name==='wheel')radius=Math.max(radius,Math.hypot(v.x,v.y,v.z-2))
+   if(o.name==='fork')radius=Math.max(radius,Math.hypot(v.x,v.y))
+  }
+ })
+ console.log('Local X2i bounds',lo,hi,'steering radius',radius)
+ for(let i=0;i<2;i++){lo[i]=Math.min(lo[i],-radius);hi[i]=Math.max(hi[i],radius)}
+ return {mid:lo.map((x,i)=>(x+hi[i])/2),half:lo.map((x,i)=>(hi[i]-x)/2)}
+}
+const steer=steeringEnvelope()
 const parts=model.parts.map(b=>{
  let [x,y,z]=b.center.map(dim),[a,w,d]=b.size.map(c=>dim(c)*.5)
+ if(b.vendor==='swerve'){
+  const tr=(i,q)=>b.rotation[i].reduce((sum,m,j)=>sum+m*q[j],0)
+  x+=tr(0,steer.mid);y+=tr(1,steer.mid);z+=tr(2,steer.mid)
+  a=Math.abs(tr(0,steer.half));w=Math.abs(tr(1,steer.half));d=Math.abs(tr(2,steer.half))
+ }
  if(b.vendor==='X44'){w=2.9375/2;a=d=.868;y-=b.rotation[1][2]*w}
  assert.ok(!b.angles?.[0]&&!b.angles?.[2],b.id+' needs 3D SAT')
  const [px,pz,A]=b.pivot||[0,0,0]
@@ -21,6 +51,10 @@ function pose(p,t,climb){
   X=px+(x-px)*c+(z-pz)*s
   Z=pz+(z-pz)*c-(x-px)*s
   R+=r
+ }
+ if(b.outerPivot){
+  const [cx,cz,F]=b.outerPivot,phi=t*F*rad,co=Math.cos(phi),si=Math.sin(phi),dx=X-cx,dz=Z-cz
+  X=cx+dx*co+dz*si;Z=cz+dz*co-dx*si;R+=phi
  }
  if(climb){
   if(b.hinge){
@@ -69,7 +103,22 @@ function polyWeb(a,b){
   if(!r)continue
   const [u,v]=bounds(p,dz/r,-dx/r),[l,h]=bounds(q,dz/r,-dx/r)
   g=Math.max(g,u-h,l-v)
-  if(g>0)return g
+  if(g>.20)return g
+ }
+ // A folded apron has a rolled root and is non-convex. Reject hull-only
+ // contacts if the polygons are disjoint and no vertex is enclosed.
+ if(g<0&&(a.web||b.web)){
+  let d=Infinity
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+  for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++){
+   const A=p[i],B=p[(i+1)%p.length],C=q[j],D=q[(j+1)%q.length]
+   if(cross(A,B,C)*cross(A,B,D)<0&&cross(C,D,A)*cross(C,D,B)<0)return g
+  }
+  for(const [points,boundary] of [[p,q],[q,p]])for(const [x,z]of points){
+   d=Math.min(d,discWeb({x,z,a:0},{web:boundary,b:{}}))
+   if(d<=0)return g
+  }
+  return d
  }
  return g
 }
@@ -78,6 +127,11 @@ function gap(a,b){
  // Verify the five concentric hub fits by axis position, bore type and
  // local section. A shifted journal falls through to the overlap screen.
  const mid=Math.hypot(dx,dz)
+ if(a.b.vendor==='bearing'&&b.b.eye==='both')return gap(b,a)
+ if(mid<1e-5&&a.b.id.startsWith('K-meter-bearing')&&b.b.id==='Q14'){
+  assert.ok(b.b.vendor==='hex'&&a.b.vendor==='bearing'&&Math.abs(b.a-.25)<1e-6)
+  return Math.max(0,axial)
+ }
  if(mid<1e-5&&b.b.vendor==='hex'&&a.b.vendor==='pulley18'&&a.b.id==='K-P0'){
   assert.ok(Math.abs(b.a-.25)<1e-6)
   return Math.max(0,axial)
@@ -152,9 +206,10 @@ assert.equal(one.b.teeth,two.b.teeth)
 assert.equal(one.b.dp,two.b.dp)
 assert.ok(Math.abs(spacing(one,two)-(one.b.teeth+two.b.teeth)/2/one.b.dp)<1e-5)
 const runLength=spacing(roller('K-P0'),roller('K-P1'))
-assert.ok(Math.abs(2*runLength*25.4+18*5-615)<.001,'Check K loop pitch length')
+assert.ok(Math.abs(2*runLength*25.4+18*5-720)<.001,'Check K loop pitch length')
 const sign=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
 function teeth(g,other,phi){
+ phi-=g.angle
  const c=Math.cos(phi),s=Math.sin(phi)
  const pts=g.b.web.map(([u,v])=>[g.x+u*c-v*s,g.z+u*s+v*c])
  const out=[]
@@ -171,7 +226,7 @@ for(let k=0;k<=60;k++){
   if(sign(a,b,c)*sign(a,b,d)<0&&sign(c,d,a)*sign(c,d,b)<0)throw Error('Overlapping K tooth outlines at '+r+' rad')
  }
 }
-for(const [id,b,limit] of [['K-belt-1','b038',.12],['K-rocker1','b038',.16],['cheekL','tie',.06],['crest-W0','Q19',.06]]){
+for(const [id,b,limit] of [['K-belt-1','b038',.10],['K-rocker1','b038',.15],['K-carrier-1','Q19',.020],['K-post-1','Z37',.10],['K-post1','Z123',.10],['bridge-W6','apron',.06],['cheekL','tie',.06],['crest-W0','Q19',.06]]){
  const a=roller(id),q=roller(b)
  let min=Infinity
  for(let i=0;i<=2400;i++)min=Math.min(min,gap(pose(a,i/2400),pose(q,i/2400)))
@@ -181,5 +236,73 @@ for(const [id,b,limit] of [['K-belt-1','b038',.12],['K-rocker1','b038',.16],['ch
 for(const [key,start,end] of [['cheekL','i200','i197'],['cheekR','i175','i172']]){
  for(const [id,t]of [[start,0],[end,1]])assert.ok(Math.abs(gap(pose(roller(key),t),pose(roller(id),t)))<.0001,'Check '+key+' stop '+id)
 }
-console.log('Verified both stop angles, 615 mm pitch, 3.15 in pitch axes and 61 reversing tooth phases.')
+console.log('Verified both stop angles, 720 mm pitch, 1.10 in pitch axes and 61 reversing tooth phases.')
+// Check all moving intake bodies individually, including production tread
+// diameters and protruding shaft ends. This is not a full R02 ruling.
+let xmax=-Infinity,ymax=0,zmax=0
+for(const p of moving){
+ const a=pose(p,0)
+ const xs=a.disc?[a.x+a.a]:outline(a).map(row=>row[0])
+ const zs=a.disc?[a.z+a.d]:outline(a).map(row=>row[1])
+ xmax=Math.max(xmax,...xs);ymax=Math.max(ymax,Math.abs(a.y)+a.w);zmax=Math.max(zmax,...zs)
+}
+console.log('Intake bounds X, |Y|, Z',xmax.toFixed(4),ymax.toFixed(4),zmax.toFixed(4))
+assert.ok(xmax<=12.875&&ymax<=12.875&&zmax<=42,'Intake exceeds the stow envelope')
+// The crossmember and nose are on the same link, so gap is invariant.
+const guard=parts.filter(p=>p.b.id.startsWith('Guard-'))
+const nose=parts.filter(p=>p.b.id.startsWith('nose-W'))
+const noseGap=Math.min(...guard.flatMap(a=>nose.map(b=>gap(pose(a,1),pose(b,1)))))
+assert.ok(noseGap>.30&&noseGap<1,'Guard gap or missing bar')
+const section=guard.filter(p=>p.b.id==='Guard-tube')
+const low=Math.min(...section.flatMap(p=>outline(pose(p,1)).map(([x,z])=>z)))
+assert.ok(low>=7.4,'Guard blocks the approach')
+console.log('Nose to guard and deployed guard lower edge',noseGap.toFixed(4),low.toFixed(4))
+// Simply supported center and off-center X load on the installed tube.
+const tube=section[0],L=2*tube.w*.0254,h=2*tube.a*.0254,b=2*tube.d*.0254
+const wall=tube.b.wallY*.0254,E=69e9,I=(b*h**3-(b-2*wall)*(h-2*wall)**3)/12
+for(const fraction of [.25,.50,.75]){
+ const P=400,a=L*fraction,c=L-a
+ const moment=P*a*c/L,deflection=P*a*a*c*c/(3*E*I*L)
+ const netGap=noseGap-deflection/.0254
+ console.log('400 N beam, span fraction',fraction,'section MPa',+(moment*h/2/I*1e-6).toFixed(2),
+  'load-point deflection mm',+(deflection*1e3).toFixed(3),'gap in',+netGap.toFixed(4),'strain energy J',+(P*deflection/2).toFixed(4))
+ assert.ok(netGap>.25)
+}
+const frame=[]
+for(const p of parts.filter(p=>p.b.role!=='bumper')){
+ const a=pose(p,0),xz=a.disc?Math.abs(a.x)+a.a:Math.max(...outline(a).map(pt=>Math.abs(pt[0])))
+ const limit=Math.max(xz,Math.abs(a.y)+a.w)
+ if(limit>12.87501)frame.push([a.b.id,+limit.toFixed(4)])
+}
+console.log('Stowed frame candidates, excluding bumpers',frame)
+if(process.argv.includes('--strict'))assert.equal(frame.length,0,'Check stowed frame envelope')
+// Sweep a vertical opposing bumper edge across the deployed mouth. A low
+// bumper can pass below the center tube. Report coverage, not a load rating.
+for(const top of [6.55,7.75,8.50]){
+ let contact={cheek:0,bar:0,roller:0,clear:0}
+ for(let i=-48;i<=48;i++){
+  const y=i/4
+  let hit='clear',first=-Infinity
+  for(const p of [...section,...nose,roller('cheekL'),roller('cheekR')]){
+   const a=pose(p,1)
+   if(Math.abs(y-p.y)>p.w+.125)continue
+   let x=-Infinity
+   if(a.disc){
+    const dz=Math.max(0,a.z-top)
+    if(dz<a.a)x=a.x+Math.sqrt(a.a*a.a-dz*dz)
+   }else{
+    const q=outline(a)
+    for(let j=q.length-1,k=0;k<q.length;j=k++){
+     const [u,v]=q[j],[w,h]=q[k]
+     if(v<=top)x=Math.max(x,u)
+     if((v<=top)!==(h<=top))x=Math.max(x,u+(w-u)*(top-v)/(h-v))
+    }
+   }
+   if(x>first){first=x;hit=a.disc?'roller':a.b.id.startsWith('cheek')?'cheek':'bar'}
+  }
+  contact[hit]++
+ }
+ console.log('First contact at '+top+' in top',contact)
+ if(top>=7.75)assert.equal(contact.roller,0)
+}
 if(process.argv.includes('--strict'))assert.ok([...deploy,...raised].every(x=>x.gap>=-.001),'Unresolved envelope contacts. Inspect joints before release.')

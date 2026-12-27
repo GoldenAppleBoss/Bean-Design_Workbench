@@ -21,10 +21,14 @@ module.exports=function(model){
   const offset=([x,z,...a])=>[x-origin[0],z-origin[1],...a]
   // Tangent lands on the fixed .740 stop rollers. The packed stop is
   // transformed back into the deployed plate frame. A relief clears tie.
-  const profile=[[10.20,9.12],[11.78,9.14],[12.66,9.14],[13.15,8.80],[13.95,8.80],[24.20,6.45],[25.14,6.68],[25.26,8.05],[24.93,11.9],[20.39,14.94],[19.62,14.88],[15.69,12.1414243],[14.64,12.1414243],[10.18,10.32]]
-  const drill=[[10.999,9.65,.85],[23.89,7.38,.875],[23.14,11.14,.875],[20.12,13.96,.875],[24.53,11.59,.196],
-   [12.45,9.88,.61],[13.84,10.05,1.13],[15.77,10.03,1.98],[18.55,10.5,2.58],[21.47,9.9,1.98],[20.09,8.11,.37],[23.27,9.27,.51],[24.78,7.09,.196]]
-  add('cheek'+tag,tag+' impact cheek · 3/16 plate','intake',[origin[0],side*11.659,origin[1]],[15.08,.1875,8.49],profile.map(offset),drill.map(offset),.329,{pivot,angles:[0,-103.5,0],work_center:dim([origin[0],side*11.659,origin[1]]),work_angles:[0,0,0]})
+  const profile=[[10.45,8.93],[11.55,8.93],[11.78,9.14],[12.66,9.14],[13.15,8.80],[13.95,8.80],[23.40,6.56],[23.94,5.70],[26.20,5.70],[26.49,6.05],[26.49,8.76],[24.93,11.9],[20.39,14.94],[19.62,14.88],[15.69,12.1414243],[14.64,12.1414243],[10.18,10.32]]
+  const drill=[[10.999,9.65,.85],[23.89,7.38,.875],[23.14,11.14,.875],[20.12,13.96,.875],[24.530386,11.594326,.201],
+   [12.45,9.88,.61],[13.84,10.05,1.13],[15.77,10.03,1.98],[18.55,10.5,2.58],[21.47,9.9,1.98],[20.09,8.11,.37],[23.27,9.27,.51],[25.46,6.76,1.0],[25.43,8.23,.201],[26.13,8.23,.201],
+   [21.3,12.4,2.375],[24.8,9.5,1.125],[18.7,12.9,1.625],[22.4,8,1.625],[16.7,11.7,1.25],
+   [17.2,8.9,1],[19.1,8.4,1],[14.5,11.2,.875],[20,9.1,.625],[20.9,7.8,.625],[23.1,12.2,.625],[24.2,10.9,.625]]
+  const cheekArea=profile.reduce((a,[u,v],i)=>{const [x,z]=profile[(i+1)%profile.length];return a+.5*(u*z-v*x)},0)
+   -drill.reduce((a,[u,v,d])=>a+Math.PI*d*d/4,0)
+  add('cheek'+tag,tag+' impact cheek · 1/8 plate','intake',[origin[0],side*11.69,origin[1]],[16.31,.125,9.24],profile.map(offset),drill.map(offset),cheekArea*.125*.04605,{material:"7075-T6",pivot,angles:[0,-103.5,0],work_center:dim([origin[0],side*11.69,origin[1]]),work_angles:[0,0,0]})
   // Bore the plate under the primary coaxial pivot. Bearings support the
   // cross shafts. The cartridge remains an allocation until ratio selection.
   const motorFace=11.285
@@ -47,15 +51,17 @@ module.exports=function(model){
    const stop=get('i'+j),pin=get('i'+(j+1)),ear=get('i'+(j+2))
    stop.bore=.322
    if(j===front){
-    stop.center[0]=pin.center[0]=scale(13.52)
-    const dx=13.52-11.86,dz=8.43-8.13
-    ear.center=dim([12.69,8.40*side,8.28])
+    stop.center[0]=pin.center[0]=scale(12.03)
+    stop.center[2]=pin.center[2]=scale(8.84)
+    stop.size[0]=stop.size[2]=scale(.60)
+    const dx=12.03-11.62,dz=8.84-8.37
+    ear.center=dim([11.95,8.40*side,8.74])
     ear.angles=[0,-Math.atan2(dz,dx)/rad,0]
     ear.size=dim([Math.hypot(dx,dz)+.56,.17,.67])
    }
    // The stop ears start from a flat on the tube roof. The backing
    // bracket clears the stowed ear and leaves room for its mounting land.
-   const profile=j===front?[[11.62,8.37],[11.96,8.37],[13.17,8.13],[13.79,8.13],[13.83,8.60],[13.68,8.74],[11.62,8.74]]:
+   const profile=j===front?[[11.62,8.37],[12.27,8.37],[12.27,9.10],[11.62,9.10]]:
     [[6.54,8.37],[7.14,8.37],[7.58,13.24],[7.42,13.39],[7.05,13.39],[6.89,13.24]]
    ear.angles=[0,0,0]
    ear.web=profile.map(([x,z])=>[x-ear.center[0]/25.4,z-ear.center[2]/25.4])
@@ -66,7 +72,7 @@ module.exports=function(model){
   const bracket=get(side>0?'s184':'s159')
   bracket.center=dim([10.85,8.16*side,9.42])
   bracket.size=dim([4.09,.19,2.4])
-  bracket.web=[[10.22,10.71],[10.15,10.16],[10.15,8.37],[12.90,8.37],[12.90,9.48],[12.08,10.68]].map(([x,z])=>[x-10.85,z-9.42])
+  bracket.web=[[10.22,10.71],[10.15,10.16],[10.15,8.37],[12.80,8.37],[12.80,9.48],[12.08,10.68]].map(([x,z])=>[x-10.85,z-9.42])
   bracket.holesY=[[10.999-10.85,9.65-9.42,1.54],[12.39-10.85,8.94-9.42,.61]]
   for(const j of [-1,1]){
    const x=10.999+(j===-1?-.665:.9),z=j===-1?10.575:10.495

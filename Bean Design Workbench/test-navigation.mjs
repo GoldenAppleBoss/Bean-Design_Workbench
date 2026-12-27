@@ -16,7 +16,7 @@ for(const cover of fs.readdirSync('src/covers').filter(path=>path.endsWith('.png
 }
 for(const [route,name,game,descr,img] of hub.projects){
  hub.screens['cad-'+route]()
- const src=route==='summit'?'assets/lowline/summit-b.html':route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
+ const src=route==='summit'?'assets/lowline/summit-c.html':route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
  assert(main.innerHTML.includes(src))
  const data=fs.readFileSync('dist/'+src.split('?')[0],'utf8')
  if(route==='reference'){
@@ -25,8 +25,8 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert(!main.innerHTML.includes('cad-reference.html'))
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz'))).parts.length,hub.projects.find(p=>p[0]===route)[5])
  }else if(route==='summit'){
-  assert.equal(JSON.parse(fs.readFileSync('dist/assets/lowline/summit-b.json')).parts.length,hub.projects.find(p=>p[0]===route)[5])
-  assert.deepEqual(JSON.parse(fs.readFileSync('dist/step/projects.json')).summit,['Lowline Summit B','assets/lowline/Lowline-Summit-B.step.gz'])
+  assert.equal(JSON.parse(fs.readFileSync('dist/assets/lowline/summit-c.json')).parts.length,hub.projects.find(p=>p[0]===route)[5])
+  assert.deepEqual(JSON.parse(fs.readFileSync('dist/step/projects.json')).summit,['Lowline Summit C','assets/lowline/Lowline-Summit-C.step.gz'])
   assert.match(data,/LowFeed/)
  }else if(route==='strata'){
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3546)

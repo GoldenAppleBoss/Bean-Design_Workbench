@@ -1,4 +1,6 @@
-# Lowline Summit B • Ball path review
+# Lowline Summit B • Ball path review (archive)
+
+The observations below belong to the preceding design. See [Summit C](../../dist/assets/lowline/Lowline-review.md) for current geometry, controls, shots and remaining constraints.
 
 ## What changed the decision
 
