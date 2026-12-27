@@ -14,31 +14,14 @@ const bin=readFileSync('src/crystal/onyx-r9.bin')
 const d=JSON.parse(gunzipSync(bin))
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const {sin,cos,hypot,abs}=Math
-// Estimate the installed home mass from each part's signed triangle volume and
-// first moment. Densities (kg/m³) are assumptions for unspecified materials.
-// Motor overrides follow src/bio/v5.4/drives.py. Assume 70 g per complete servo.
-// Omit separate electrical inserts already included in the motor allowances.
+// The dry ledger supplies component mass, including the new laminates and
+// actuator allowances. Use the signed mesh first moment for its centroid.
 const onCarriage=k=>!k||k==='Frame'?false:k==='Carriage'||onCarriage(d.links[k]?.parent)
 const group=k=>k==='Carriage'||k==='Arm'||k==='Wrist'?k:group(d.links[k].parent)
 const bodyItems=d.items.filter(t=>onCarriage(t[2]))
 
-function density(name,mat) {
- if(/718/i.test(mat))return 8190
- if(/Copper winding/i.test(mat))return 8960
- if(/NdFeB/i.test(mat))return 7600
- if(/steel|4140|A574/i.test(mat))return 7850
- if(/7075/.test(mat))return 2810
- if(/6061/.test(mat))return 2700
- if(/bronze/i.test(name))return 8400
- if(/foam/i.test(name))return 500
- if(/UHMWPE/.test(mat))return 950
- if(/PTFE/.test(mat))return 2200
- if(/G10/.test(mat))return 1860
- if(/rubber|wheel|grip tread|belt/i.test(name))return 1200
- if(/journal|shaft|spindle|screw|axle|key|chain pin|drive quill|jam nut|thrust|retainer|bearing|pinion|planet|sun|head|stud|standoff|case shoulder|gearbox|ring$/i.test(name))return 7850
- if(/chain run/i.test(name))return 3800
- return 2700
-}
+const ledger=JSON.parse(readFileSync('verification/onyx27/lean/mass.json'))
+assert.equal(ledger.sha,digest(bin),'Mass ledger belongs to another CAD release')
 function measure(t) {
  const [id,name,j,num,color,pos,rot,mat]=t
  const [v,f]=d.mesh[num]
@@ -60,12 +43,10 @@ function measure(t) {
    q+=dv
    for(let k=0;k<3;k++)s[k]+=dv*(a[k]+b[k]+c[k])/4
  }
- const vol=abs(q/6),rho=/6061|7075/.test(d.partReview[id]?.[0])||/gearbox bridge|jaw pinion|feed bearing ear|fixed .* sprocket/i.test(name)?2700:density(name,mat)
- let m=vol*rho*.0254**3
- if (/^Kraken X60 arm motor/.test(name))m=.54431
- if (/^Kraken X44/.test(name))m=.34019
- if (/^REV SRS/.test(name))m=.070
- if (/^V26-END-|^V26-SHAFT-/.test(id))m=0
+ const vol=abs(q/6)
+ const m=ledger.byID[id]*.45359237
+ assert(Number.isFinite(m)&&m>=0,id)
+ const rho=vol>1e-8?m/(vol*.0254**3):null
  const P=pos.map((a,k)=>a+(q?s[k]/q:0))
  return {id,name,j,num,mat,pos,P,m,vol,rho,grp:group(j),size:lo.map((a,k)=>hi[k]-a)}
 }
@@ -92,7 +73,7 @@ function collect(k,rows) {
   for(let i=0;i<4;i++){
    const [h,dh,ddh,Ih,Th]=z.hoist[i], [a,w,alpha,Ia,Ta]=z.arm[i]
    const V=dh*R,A=ddh*R,x=h*R*C/.0254
-   // Robot-local required support accelerations in m/s², including gravity.
+   // Robot-local required support accelerations in m/sÂ², including gravity.
    // Apply the opposite sign for the load exerted by the moving assembly.
    const pivotAx=ax+A*C,pivotAz=9.81+A*S
    const wx=.21336*(-alpha*sin(a)-w*w*cos(a))+A*C+ax

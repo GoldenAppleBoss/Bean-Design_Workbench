@@ -149,8 +149,9 @@ def evaluate(path):
     fasteners = sorted(row for k,row in nearest.items() if k.startswith('IMP-R-'))
     for gap,k,j in fasteners:
         print(f'{gap:.6f}  {k:16} / {j:18} {items[k][1]}')
-    assert len(car) == 705 and len(tray) == 152, 'Unexpected sweep inventory'
-    assert len(items) == len(data['items']) == 3546
+    assert {'BOX-S0686','BOX-S0921','BOND-S0686','BOND-S0921'} <= car.keys()
+    assert len(car) == 709 and len(tray) == 152, 'Unexpected sweep inventory'
+    assert len(items) == len(data['items']) == 3556
     assert {'T0165','S1200'} <= nearest.keys()
     assert not {'T0172','V21-STUB','S1203'} & items.keys()
     assert len([k for k in car if k.startswith('IMP-G-Pad-')]) == 4

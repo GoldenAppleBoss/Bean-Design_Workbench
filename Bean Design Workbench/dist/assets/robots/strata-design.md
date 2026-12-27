@@ -1,5 +1,9 @@
 # 1833-26o-0000 · Onyx v27
 
+## Estimated dry mass
+
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **109.09 lb** for the modeled parts, down from 134.93 lb on the previous revision. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 0.91 lb margin to 110 lb. Weigh the assembled robot.
+
 ## Forward vision
 
 Two Limelight 4 cameras mount on the inboard faces of the fixed braces. Search for VIS-L and VIS-R in the parts list. The 24 vision placements are in A05 Elevator and are included in both STEP export modes, the inspector and Playground. The right camera is rolled 180° to keep its connections accessible. Set the actual roll and calibrate both cameras independently.
@@ -10,7 +14,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,546 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,556 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -18,7 +22,7 @@ The [Citrus intake](onyx-intake/README.md) uses the four moving bars and side dr
 
 ## Battery and chassis
 
-The WCP-1492 MK ES17-12 supplier model sits on a 0.090 in polycarbonate deck. Two relieved HDPE end shoes use four 8-32 cap screws into the deck bearers. Two webbing paths return under the deck through radiused slots. The case and terminal geometry is included. Insulated cable lugs, wire routing, strap closures, preload and service access still require physical checks. A static CAD check measured contact between each MK5n housing and both rails, and between each saddle, housing and bridge.
+The WCP-1492 MK ES17-12 supplier model sits on a ribbed, glass-isolated carbon composite tray. Two relieved HDPE end shoes use four 8-32 cap screws into the deck bearers. Two webbing paths return under the deck through radiused slots. The case and terminal geometry is included. Insulated cable lugs, wire routing, strap closures, preload and service access still require physical checks. A static CAD check measured contact between each MK5n housing and both rails, and between each saddle, housing and bridge.
 
 ## Wrist and mechanical detail
 
@@ -38,7 +42,7 @@ The elevator travels with the intake stowed. Both carriers have integral capture
 
 The rigid carriage clears the stowed Citrus intake by 0.12445 in throughout the stroke. At the stationary top position, twelve pins lock both stages, the carriage and the arm. Search for HOLD in the parts list. The locks retract before the return stroke.
 
-Under a sustained 5g lateral load with a 1.747 kg payload, the ribbed rails reduce calculated carriage sway from 7.10 to 2.73 in. The 150 ms pulse reaches 4.58 in. A full-speed side hit can exceed the 5g design case and the estimated guide strength. Validate the lock fits, side clearance and bumper response on hardware. See the [parked impact study](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/bumper/README.md).
+The reinforced guide faces, positive locks and reducer attachments remain in the lighter assembly. The [current structural checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/loads.md) cover a 5g bumper input, mast flex and the machined stow stops. A full-speed side hit can exceed the 5g design case. Validate the structural bonds, lock fits, side clearance and bumper response on hardware. See the [parked impact study](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/bumper/README.md).
 
 The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 
@@ -64,4 +68,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 95a5e71c3acd1917c91b9221484cc5c97149823a321bbc0a8e597a836250d1fa
+STEP SHA-256 2fd45f2da838d7d692edf6bf3e626dd56bc540949bf24870ccc048992b8f6ea3

@@ -157,7 +157,12 @@ def read(path):
             j,o=(i+1)%3,(i+2)%3
             xyz[:,[j,o]]=xyz[:,[j,o]]@np.array([[cos(a),sin(a)],[-sin(a),cos(a)]])
         meshes[k]=xyz+pos,np.array(f).reshape(-1,3)
-    return meshes,d['links'],basics(d)
+    import hashlib
+    ledger=json.loads((Path(__file__).resolve().parents[1]/'lean/mass.json').read_bytes())
+    assert ledger['sha']==hashlib.sha256(path.read_bytes()).hexdigest()
+    result=basics(d)
+    for q in result:q['m']=ledger['byID'][q['id']]*.45359237
+    return meshes,d['links'],result
 # Units: G/G0 in chassis coordinates, lbf / inches in structural solve.
 N=4.448221615
 g0=9.80665
@@ -230,6 +235,10 @@ def fe_cases(fe,arm,bracket,side,axial):
     return out
 def material(nm,mat):
     name=(nm+' '+mat).lower()
+    if 'CFRP' in mat:return 1600.
+    if '2216 B/A' in mat:return 1500.
+    if 'POM-H' in mat:return 1430.
+    if 'Ti-6Al-4V' in mat:return 4430.
     if '718' in mat:return 8190.
     if 'copper winding' in mat.lower():return 8960.
     if 'ndfeb' in mat.lower():return 7600.
@@ -289,6 +298,9 @@ def railshape(d):
         v=np.array(xyz).reshape(-1,3)*.001
         t=np.array(f).reshape(-1,3)
 
+        # World-space STEP occurrences must be re-expressed in their own beam frame.
+        if k=='S0757' and all(a==0 for a in angles) and all(p==0 for p in pos):
+            v=(v-[5.085,-7.89,16.86525])@np.array([A,Y,Q]).T
         xx=np.linspace(-12.6,12.6,93)+.000017
         bounds=np.column_stack([xx,np.array([section(v,t,x) for x in xx])])
         out[k]=bounds
@@ -360,9 +372,12 @@ def evaluate_post(tray):
     torque=R/(N*.0254)
     # Rear and front tower ribs form a portal over the moving input
     # shaft. This is a beam idealization with a rigid foot, not a joint test.
-    b1,b2=.245,.63
-    a1,a2=b1*2.105,b2*.76
-    I=2.105*b1**3/12+.76*b2**3/12+a1*a2/(a1+a2)*(12.7875-11.165)**2
+    # Minimum cut at z = 8.86 in, rectangular lands on either side
+    # of each through window. Assume the cap and shoe couple the flanges.
+    sections=[(-12.7875,.245,.445),(-11.405,.15,.76),(-10.925,.15,.76)]
+    x0=sum(x*b*w for x,b,w in sections)/sum(b*w for _,b,w in sections)
+    I=sum(b*w*(b*b/12+(x-x0)**2) for x,b,w in sections)
+    assert abs(I-.20826944)<1.e-7
     for count in [2,1]:
         force=torque/arm/count
         tilt=(torque/count+tray['mass_kg']*5*g0/N*4.6/count)*4.6/(E*I)
@@ -372,12 +387,13 @@ def evaluate_post(tray):
         k=.19*.78**3/12
         extension=3.81-arm
         strap=force*extension**3/(3*E*k*3.81)
-        land=force*.75**3/(3*E*(1.8*1.05**3/12))
+        land=force*.75**3/(3*E*.100)  # net hollow stow land
         journal=force*.6**3/(3*29e6*(np.pi*.372**4/64))
         elastic=7.37*(tilt+strap+(journal+land)/arm)
         yield_screen=force*extension*(.78/2)/k
         tray['two_stops' if count==2 else 'single_stop']=dict(reaction_lbf=force,arm_in=arm,
             strap_bend_screen_psi=yield_screen,post_I_in4=I,elastic_normal_in=elastic,
+            post_bend_psi=(torque+tray['mass_kg']*5*g0/N*4.6)*max(x0+12.91,-10.85-x0)/count/I,
             journal_play_in=.002*7.37/arm)
     return tray
 
@@ -526,7 +542,28 @@ def return_load(model,parts,axial,meshes,stations,beamd,post):
     # Boss is compared against the closest portion of the return.
     # Gap includes radial clearance for a fully rotated pivot.
     boss=meshes['S1200'][0]
-    base=pivot[0]+9.4604489471-np.linalg.norm(boss[:,::2]-pivot,axis=1).max()
+    # The v27 lock lug is not a rotating cylinder. Enclose the CAD hub
+    # and both lobe cylinders separately from bumper-hold/arm.py. The
+    # actuator wall lies behind x=-9.4604489471 and above z=14.865.
+    # During the measured positive sweep both lobe centres move forward
+    # and remain below the wall. The initial pose minimizes distance to it.
+    home=-.16021326679624617
+    tab_angle=np.deg2rad(240)-(.024749218953-home)
+    low,high=meshes['arm_sweep']
+    points=boss[:,::2]-pivot
+    outer=np.linalg.norm(points,axis=1)
+    base=pivot[0]+9.4604489471-1.1151
+    inside=outer<=1.1151
+    for r,radius in [(1.285,.3301),(.774*1.285,.2821)]:
+        centre=r*np.array([np.cos(tab_angle),np.sin(tab_angle)])
+        inside|=np.linalg.norm(points-centre,axis=1)<=radius
+        aa=tab_angle+np.array([low,high])-home
+        assert np.pi<aa[0]<=aa[1]<2*np.pi
+        lower=pivot[1]+r*np.sin(aa)
+        xgap=pivot[0]+r*np.cos(aa[0])+9.4604489471
+        zgap=max(0.,14.865-lower.max())
+        base=min(base,np.hypot(max(xgap,0.),zgap)-radius)
+    assert inside.all(), 'Re-evaluate the hub envelope for changed lug geometry'
     q=7.1975-min(boss[:,1])
     ux=U[land,0].mean(0)-U[model['rim'],0].mean(0)
     boss_elastic=(peaks(ux)+q*peaks(slope[3])+peaks(bend[0])+
@@ -725,6 +762,7 @@ def run():
     sections=railshape(json.loads(gzip.decompress(args.bin.read_bytes())))
     r=weight(json.loads((args.work/'masses.json').read_bytes()),meshes)
     whole=json.loads((args.work/'whole.json').read_bytes())
+    meshes['arm_sweep']=(min(row['a'] for row in whole),max(row['a'] for row in whole))
     smax=max(t['x'] for t in whole)/axis[0]
     tray=evaluate_post(tray_model(wts,np.array(links['Tray']['center'])))
     travel=np.linspace(-.5,3.5,81)

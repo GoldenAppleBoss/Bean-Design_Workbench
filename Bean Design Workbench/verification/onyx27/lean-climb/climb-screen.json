@@ -1,0 +1,181 @@
+{
+ "weight": {
+  "beforeLb": 24.224405,
+  "afterLb": 17.96264752183969,
+  "savedLb": 6.2617574781603125,
+  "occurrences": 1435,
+  "edits": 238,
+  "chainBeforeLb": 1.11124,
+  "chainCatalogLb": 1.0183333333333333,
+  "sameBasisSavedLb": 6.168850811493646,
+  "removed": 16,
+  "added": 18,
+  "stepFiles": 71
+ },
+ "shaftHome": {
+  "Low": {
+   "closest": "S1299",
+   "lowerBoundIn": 0.17900000000000027
+  },
+  "High": {
+   "closest": "S1407",
+   "lowerBoundIn": 0.12900000000000045
+  }
+ },
+ "winch": {
+  "maxPoweredNm": 41.31959016393442,
+  "reactionEnvelope": {
+   "momentNm": 116.36603599999998,
+   "journal": {
+    "bendMPa": 617.2255661663296,
+    "torsionMPa": 228.07943157187358,
+    "vmMPa": 732.8219980648731
+   },
+   "spigot": {
+    "bendMPa": 367.62706203171916,
+    "torsionMPa": 135.84688634889932,
+    "vmMPa": 436.4777042761128
+   },
+   "tube": {
+    "bendMPa": 156.1972045827637,
+    "torsionMPa": 57.718557991086335,
+    "vmMPa": 185.4504314612962
+   },
+   "bondCombinedMPa": 7.240351286158483
+  },
+  "static86NmBothDrums": {
+   "momentNm": 228.22495606326888,
+   "journal": {
+    "bendMPa": 1210.5446104517719,
+    "torsionMPa": 228.07943157187358,
+    "vmMPa": 1273.3730542194926
+   },
+   "spigot": {
+    "bendMPa": 721.0151085653355,
+    "torsionMPa": 135.84688634889932,
+    "vmMPa": 758.4364946200537
+   },
+   "tube": {
+    "bendMPa": 306.3445432918818,
+    "torsionMPa": 57.718557991086335,
+    "vmMPa": 322.24412332022877
+   },
+   "bondCombinedMPa": 13.554310851694023
+  },
+  "tubeToOriginalTorsionalStiffnessRatio": 2.05790816,
+  "tubeToOriginalBendingStiffnessRatio": 2.2449907200000006
+ },
+ "pivot": {
+  "trace": {
+   "torqueNm": 16.1265,
+   "inscribedAnnulusMPa": 62.90683949872956,
+   "tensionPerChainN": 495.4526107075736,
+   "gear28Ti": {
+    "rootLewisMPa": 152.65873625552092,
+    "pitchHertzMPa": 728.7298588850092,
+    "subsurfaceEstimateMPa": 451.8125125087057
+   },
+   "gear44Al": {
+    "rootLewisMPa": 88.51290983437434,
+    "pitchHertzMPa": 366.3871357877117,
+    "subsurfaceEstimateMPa": 227.16002418838127
+   }
+  },
+  "command45A": {
+   "torqueNm": 41.76290322580645,
+   "inscribedAnnulusMPa": 162.91025642431904,
+   "tensionPerChainN": 1283.0768879765326,
+   "gear28Ti": {
+    "rootLewisMPa": 395.34133437591726,
+    "pitchHertzMPa": 1172.7132850550415,
+    "subsurfaceEstimateMPa": 727.0822367341258
+   },
+   "gear44Al": {
+    "rootLewisMPa": 229.22246536120716,
+    "pitchHertzMPa": 589.6108912964343,
+    "subsurfaceEstimateMPa": 365.55875260378923
+   }
+  }
+ },
+ "annulus": {
+  "first": {
+   "toothN": 42.08689657300475,
+   "hertzMPa": 193.47117689196554,
+   "subsurfaceEstimateMPa": 119.95212967301863
+  },
+  "second": {
+   "toothN": 132.57609969501507,
+   "hertzMPa": 348.95549855077695,
+   "subsurfaceEstimateMPa": 216.3524091014817
+  },
+  "third": {
+   "toothN": 736.5206900275832,
+   "hertzMPa": 628.2353216566345,
+   "subsurfaceEstimateMPa": 389.5058994271134
+  }
+ },
+ "chain": {
+  "count": 520,
+  "allowedPerRowN": 622.7508,
+  "idealBridgeAtAllowableNm": 20.26993209674994,
+  "staticTraceMargin": 1.2569331284996708,
+  "sustainedStallMargin": 0.4853573514071357
+ },
+ "hook": {
+  "pairNominalMPa": 208.5174391776995,
+  "threadRootDoubleShearMPa": 88.57508257954458,
+  "axisBearingMPa": 45.371926186890356,
+  "sheavePinBearingMPa": 191.60321893003635
+ },
+ "stage": {
+  "Low": {
+   "areaMM2": 47.42060193280001,
+   "axialMPa": 31.990315140869548,
+   "pinnedSegmentEulerN": 23707.75326407432,
+   "stowedMoment5gNm": 7.954356726237602,
+   "stowedNominalBend5gMPa": 22.12035607718757
+  },
+  "Low1": {
+   "areaMM2": 37.916362876800015,
+   "axialMPa": 40.00911176341259,
+   "pinnedSegmentEulerN": 12361.959868392298,
+   "stowedMoment5gNm": 6.012491340888792,
+   "stowedNominalBend5gMPa": 26.055681365062803
+  },
+  "Low2": {
+   "areaMM2": 28.412123820800037,
+   "axialMPa": 53.39269987586883,
+   "pinnedSegmentEulerN": 5419.270074774064,
+   "stowedMoment5gNm": 4.654037587753279,
+   "stowedNominalBend5gMPa": 35.68235353844327
+  },
+  "High": {
+   "areaMM2": 47.42060193280001,
+   "axialMPa": 31.990315140869548,
+   "pinnedSegmentEulerN": 56884.54018660154,
+   "stowedMoment5gNm": 4.972426744049098,
+   "stowedNominalBend5gMPa": 13.827874953519018
+  },
+  "High1": {
+   "areaMM2": 37.916362876800015,
+   "axialMPa": 40.00911176341259,
+   "pinnedSegmentEulerN": 29435.315903245744,
+   "stowedMoment5gNm": 4.091178050767986,
+   "stowedNominalBend5gMPa": 17.729494423320293
+  },
+  "High2": {
+   "areaMM2": 28.412123820800037,
+   "axialMPa": 53.39269987586883,
+   "pinnedSegmentEulerN": 12807.316725389628,
+   "stowedMoment5gNm": 3.499547443581274,
+   "stowedNominalBend5gMPa": 26.8309154689711
+  },
+  "High3": {
+   "areaMM2": 18.907884764800038,
+   "axialMPa": 80.23107919634305,
+   "pinnedSegmentEulerN": 4103.228293333225,
+   "stowedMoment5gNm": 3.0253891077777664,
+   "stowedNominalBend5gMPa": 51.634254931725756
+  }
+ }
+}

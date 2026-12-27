@@ -10,7 +10,54 @@ from scipy.spatial import ConvexHull
 sys.path.append(str(Path(__file__).resolve().parent.parent/'impact-load'))
 from impact_load import read,weight,shifted,A,Y,Q,C,E,G,g0,N
 D=np.array([A,Y,Q])
-def section(v,tri,at):
+def hybrid(span,t,bend,force,group):
+    # Complementary energy of a partially composite two-layer beam. Each
+    # layer carries local bending. A self-equilibrated axial couple N*d
+    # transfers between layers with shear flow dN/dx in the adhesive.
+    # Zero axial load at both free ends of the cap, continuous across steps.
+    from scipy.linalg import solveh_banded
+    a,b=span[:-1],span[1:]
+    l=b-a
+    cc=(a+b)/2
+    w=.926
+    k=49580*w/(.022 if group=='Frame' else .031)
+    ratio=11.00e6/E
+    H=list(); stress=[]; shear=[]
+    D=np.zeros(len(cc)+1); off=np.zeros(len(cc)); F=np.zeros((len(cc)+1,bend.shape[-1]))
+    for i,x in enumerate(cc):
+        A0,I0,c0,p0=section(None,t[0],x+1.73e-7,True)
+        A1,I1,c1,p1=section(None,t[1],x+1.73e-7,True)
+        r=c1-c0
+        R=np.linalg.inv(I0+ratio*I1)
+        h=(r@R@r+1/A0+1/(ratio*A1))/E
+        g=r@R@bend[i]/E
+        # Linear axial force over each element.
+        D[i:i+2]+=h*l[i]/3+1/(k*l[i])
+        off[i]=h*l[i]/6-1/(k*l[i])
+        F[i:i+2]+=.5*l[i]*g
+        H.append((A0,A1,R,r,p0,p1))
+    forces=np.zeros(F.shape)
+    forces[1:-1]=solveh_banded(np.array([D[1:-1],off[1:]]),F[1:-1],lower=True)
+    compliance=np.zeros((bend.shape[-1],bend.shape[-1]))
+    glue=np.diff(forces,axis=0)/l[:,None]
+    for i,(A0,A1,R,r,p0,p1) in enumerate(H):
+        B=bend[i]
+        V=force[i]
+        # Wall bending and the effective axial stiffness at both ends.
+        for j in (0,1):
+            n=forces[i+j]
+            m=R@(B+V*(j-.5)*l[i]-r[:,None]*n[None,:])
+            stress.append(p0@m-n/A0)
+            shear.append(ratio*(p1@m)+n/A1)
+        # Condensed complementary energy after solving for the coupled
+        # axial loads. Section shear compliance is included by the caller.
+        compliance+=B.T@R@B*l[i]/E
+    compliance-=F.T@forces
+    return compliance,np.vstack(stress),np.vstack(shear),glue/w
+
+
+
+def section(v,tri,at,separate=False):
     # Ordered cut segments in the actual local Y/normal plane, including holes.
     t=tri[(tri[:,:,0].min(1)<at)&(tri[:,:,0].max(1)>at)]
     d=t[:,:,0]-at
@@ -26,6 +73,7 @@ def section(v,tri,at):
     I=(e.T@(cr[:,None]*(2*e+f))+f.T@(cr[:,None]*(2*f+e)))/24-area*np.outer(centroid,centroid)
     inv=np.linalg.inv(np.sign(area)*I)
     assert np.linalg.det(inv)>0 and abs(area)>.025
+    if separate:return abs(area),np.sign(area)*I,centroid,p[ConvexHull(p).vertices]-centroid
     return abs(area),inv,(p[ConvexHull(p).vertices]-centroid)@inv
 
 def data(blob,parts,pose,payload,nbins):
@@ -63,19 +111,30 @@ def data(blob,parts,pose,payload,nbins):
                 v[:,[j,o]]=v[:,[j,o]]@np.array([[co,si],[-si,co]])
             v=(v+p-[5.085,s*[10.05,8.97,7.89][stage],16.86525])@D.T
             tri=v[np.asarray(t).reshape(-1,3)]
-            rails[s,stage]=(k,v,tri)
+            def volume(q):
+                return abs(np.einsum('ij,ij->i',q[:,0],np.cross(q[:,1],q[:,2])).sum()/6)*.0254**3
+            distributed=volume(tri)*2810
+            pieces=[tri]
+            for prefix,rho in [('BOX-',1600),('BOND-',1500)]:
+                piece=items.get(prefix+k)
+                if not piece:continue
+                assert piece[5]==p and piece[6]==rot
+                xyz,idx=raw['mesh'][piece[3]]
+                q=np.asarray(xyz).reshape(-1,3)[np.asarray(idx).reshape(-1,3)]*.001
+                distributed+=volume(q)*rho
+                if prefix=='BOX-':pieces.append(q)
+            rails[s,stage]=(k,v,tuple(pieces))
             group=('Frame','Mast1','Mast2')[stage]
             # Distribute actual rail volume, including guide ribs and new chambers.
             center=np.array([5.085,0.,16.86525])
-            w=[q for q in members if q['grp']==group and q['P'][1]*s>0 and q['id']!=k]
+            w=[q for q in members if q['grp']==group and q['P'][1]*s>0 and q['id'] not in (k,'BOX-'+k,'BOND-'+k)]
             wm=np.array([[q['m'],np.clip((q['P']-center)@A,-12.8,12.8)] for q in w]).reshape(-1,2)
             edge=np.linspace(-12.87,12.87,nbins+1)
             for lo,hi in zip(edge[:-1],edge[1:]):
                 m=wm[(wm[:,1]>=lo)&(wm[:,1]<hi)]
                 # Integrate the signed volumes: centroid distribution by length
                 # is approximated with the segment midpoint and uniform rail mass.
-                vol=np.einsum('ij,ij->i',tri[:,0],np.cross(tri[:,1],tri[:,2])).sum()/6
-                mass=abs(vol)*2810*.0254**3/nbins
+                mass=distributed/nbins
                 x=(mass*(lo+hi)/2+m[:,0]@m[:,1])/(mass+m[:,0].sum())
                 masses.append((mass+m[:,0].sum(),group,s,[x,0.,0.]))
     return masses,shoe,rails,u,h
@@ -121,7 +180,8 @@ def influence(dataset,dx):
         loc=np.array([u-pitch/2,u+pitch/2])
         L=np.array([[F[1]/4+i*M[2]/(2*pitch),F[2]/4+side*M[0]/30.60-i*M[1]/(2*pitch)] for i in (-1,1)])
         for stage in (2,1,0):
-            k,v,t=rails[side,stage]
+            k,v,pieces=rails[side,stage]
+            t=pieces[0]
             group=('Frame','Mast1','Mast2')[stage]
             center=h*stage
             support=center-h/2 if stage else 0.
@@ -150,21 +210,40 @@ def influence(dataset,dx):
             # Unit-load virtual work. The inverse 2x2 sectional tensor carries
             # the product of inertia of an unsymmetrical rail through every cut.
             xx=np.unique(np.r_[np.linspace(center-12.85,center+12.85,1+int(np.ceil(25.7/dx))),stations])
+            bonded=len(pieces)>1
+            if bonded:
+                lo_cap,hi_cap=pieces[1][:,:,0].min(),pieces[1][:,:,0].max()
+                cut=np.linspace(lo_cap,hi_cap,1+int(np.ceil((hi_cap-lo_cap)/min(dx,.085))))
+                xx=np.unique(np.r_[xx,cut+center,2.80+center])
+                xx=xx[np.r_[True,np.diff(xx)>1.e-6]]
             moment=[]; shear=[]; area=[]; stress=[]
+            capped=[]
             for a,b in zip(xx[:-1],xx[1:]):
                 x=(a+b)/2
                 dist=x-stations
                 B=np.einsum('i,ijl->jl',np.maximum(0,dist),loads)
                 V=loads[dist>0].sum(0)
                 A0,I,coeff=section(v,t,x-center+1.73e-7)
-                compliance+=(B.T@I@B/E+V.T@V/(G*.040))*(b-a)
+                if bonded and lo_cap<x-center<hi_cap:
+                    capped.append(len(moment))
+                    compliance+=V.T@V/(G*.040)*(b-a)
+                else:
+                    compliance+=(B.T@I@B/E+V.T@V/(G*.040))*(b-a)
+                    stress.append(coeff@B)
                 moment.append(B);shear.append(V);area.append(A0)
-                stress.append(coeff@B)
+            if bonded:
+                dH,alloy,skin,glue=hybrid(xx[capped[0]:capped[-1]+2]-center,pieces,
+                       np.asarray(moment)[capped],np.asarray(shear)[capped],group)
+                compliance+=dH
+                stress.append(alloy)
+                record(k+'_laminate_psi',skin)
+                record(k+'_bond_shear_psi',glue)
             # Evaluate both banks of structural steps explicitly. Midpoint
             # integration can miss peaks at abrupt changes of section.
             if stage!=2:
-                for x0 in (-11.30,-10.2827,-10.26,-9.8777,-9.4727,-9.42,-3.60,2.40,9.4773,9.8823,10.2873,11.28,11.30):
+                for x0 in (-11.30,-10.2827,-10.26,-9.8777,-9.4727,-9.42,-3.60,-2.40,2.40,2.80,9.4773,9.8823,10.2873,11.28,11.30):
                     for xn in (x0-.00141,x0+.00141):
+                        if bonded and lo_cap<xn<hi_cap:continue
                         _,_,coef=section(v,t,xn+1.73e-7)
                         B=np.einsum('i,ijl->jl',np.maximum(0,xn+center-stations),loads)
                         stress.append(coef@B)
@@ -178,12 +257,13 @@ def influence(dataset,dx):
     return compliance,responses
 
 def skin_limits():
+    # Isotropic comparison. Use lean-lift/laminate.py for the composite layup.
     # Long simply supported plates in uniaxial compression, k = 4.
     # The guide overhang return has one free edge, k = .43.
     return {key:k*np.pi**2*E/(12*(1-.33**2))*(t/span)**2 for key,t,span,k in (
-        ('middle_side',.046,1.2115,4), ('middle_center',.046,1.210,4),
-        ('fixed_outboard',.046,.929,4), ('fixed_upper',.046,.8535,4),
-        ('closed_belt_channel',.056,1.13,4), ('overhang_return',.083,.831,.43))}
+        ('middle_side',.041,1.2115,4), ('middle_center',.046,1.210,4),
+        ('fixed_outboard',.041,.935,4), ('fixed_upper',.041,.864,4),
+        ('closed_belt_channel',.045,1.13,4), ('overhang_return',.083,.831,.43))}
 def peak(v): return np.abs(v[...,0])+np.hypot(v[...,1],v[...,2])
 def ways(N,Y,span):
     # N and Y are signed load coefficients at each support. Treat one third

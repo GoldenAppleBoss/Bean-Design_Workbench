@@ -1,0 +1,23 @@
+{
+  "solids": 84,
+  "changed": 82,
+  "localLoadScreens": {
+    "grossLb": 156,
+    "inertiaLbf": 780,
+    "latchBossNominalKsi": 39.52597997069948,
+    "latchNominalYieldRatio": 1.720387452769248,
+    "latchBossNominalYieldLbf": 335.4755532900033,
+    "motorSpacerNominalBearingKsi": 2.532672590567327,
+    "motorSpineNominalNetKsi": 1.7888765509583353,
+    "panelEachLb": 0.8304269134384321,
+    "panelStiffnessRatio": 1.0669321007063424,
+    "panelRequiredModulusGPa": 89.04034280823217,
+    "panelOwn5gShearPsi": 0.8686473989941759,
+    "designCoreBondMassGM2": 60.70599999999999,
+    "bellyGridSectionEIRatio": 4.1723404742704,
+    "bellyRivetBearingKsiAt7EqualReactions": 27.857142857142854,
+    "horizontalBattery5gLbf": 70,
+    "batteryTrayStaticSagIn": 0.050529652990843395,
+    "trayToGridClearanceIn": 0.11399999999999988
+  }
+}
