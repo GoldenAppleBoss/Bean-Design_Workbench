@@ -1,10 +1,10 @@
-// Lowline Summit E deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit F deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-e.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
 // Swerve centers are wheel contact datums. Their collision boxes must use
 // the asymmetric installed solid extent, not the stock span around zero.
 function steeringEnvelope(){
@@ -160,19 +160,6 @@ function gap(a,b){
   if(inner>=0)return Math.max(inner,axial)
  }
  if(a.b.vendor==='bearing'&&b.b.eye==='both')return gap(b,a)
- if(mid<1e-5&&a.b.id.startsWith('K-meter-bearing')&&b.b.id==='Q14'){
-  assert.ok(b.b.vendor==='hex'&&a.b.vendor==='bearing'&&Math.abs(b.a-.25)<1e-6)
-  return Math.max(0,axial)
- }
- if(mid<1e-5&&b.b.vendor==='hex'&&a.b.vendor==='pulley18'&&a.b.id==='K-P0'){
-  assert.ok(Math.abs(b.a-.25)<1e-6)
-  return Math.max(0,axial)
- }
- if(Math.hypot(a.x-a.c*a.a-b.x,a.z+a.s*a.a-b.z)<1e-5&&a.b.eye==='both'&&a.b.id.startsWith('K-rocker')&&['hex','bearing'].includes(b.b.vendor)){
-  assert.ok(b.b.vendor!=='bearing'||Math.abs(b.a-.4825)<1e-6)
-  assert.ok(b.b.vendor!=='hex'||b.a<.4375)
-  return Math.max(0,axial)
- }
  let v
  if(a.web||b.web)v=a.disc?discWeb(a,b):b.disc?discWeb(b,a):polyWeb(a,b)
  else if(a.disc&&b.disc)v=Math.hypot(dx,dz)-a.a-b.a
@@ -211,7 +198,7 @@ function run(name,candidates,frames){
  return rows
 }
 const deploy=run('Deploy',parts,Array.from({length:601},(_,i)=>({t:i/600,arm:i/600,extension:0,unfold:0,jaw:0})))
-const {frames}=require('./climb.js').run({parts:model.parts,fps:120})
+const {frames}=require('./climb.js').run({parts:model.parts,deployment:model.deployment,fps:120})
 const raised=run('Lift',climb,frames.filter(f=>f.arm>=1))
 const roller=id=>parts.find(p=>p.b.id===id)
 for(const id of ['nose','bend','crest','kick','bridge','Q13','apron']){
@@ -220,7 +207,7 @@ for(const id of ['nose','bend','crest','kick','bridge','Q13','apron']){
  if(Array.isArray(target))assert.ok(Math.hypot(p.x-target[0],p.z-target[1])<.001,id+' datum mismatch')
  console.log(id,p.x.toFixed(4),p.z.toFixed(4))
 }
-for(const [u,v]of [['kick-W6','bridge-W5'],['kick-W6','apron'],['crest-W6','bridge-W5'],['crest-W6','Q13'],['nose-W6','kick-W6'],['bend-W6','kick-W6'],['crest-W6','kick-W6']]){
+for(const [u,v]of [['kick-tread','bridge-tread'],['kick-tread','apron'],['crest-tread','bridge-tread'],['crest-tread','Q13'],['nose-tread','kick-tread'],['bend-tread','kick-tread'],['crest-tread','kick-tread']]){
  const a=roller(u),b=roller(v)
  const a0=pose(a,0),b0=pose(b,0),a1=pose(a,1),b1=pose(b,1)
  let min=Infinity,at=0
@@ -238,7 +225,7 @@ assert.equal(one.b.teeth,two.b.teeth)
 assert.equal(one.b.dp,two.b.dp)
 assert.ok(Math.abs(spacing(one,two)-(one.b.teeth+two.b.teeth)/2/one.b.dp)<1e-5)
 const runLength=spacing(roller('K-P0'),roller('K-P1'))
-assert.ok(Math.abs(2*runLength*25.4+18*5-720)<.001,'Check K loop pitch length')
+assert.ok(Math.abs(2*runLength*25.4+18*5-400)<.001,'Check K loop pitch length')
 const sign=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
 function teeth(g,other,phi){
  phi-=g.angle
@@ -258,7 +245,7 @@ for(let k=0;k<=60;k++){
   if(sign(a,b,c)*sign(a,b,d)<0&&sign(c,d,a)*sign(c,d,b)<0)throw Error('Overlapping K tooth outlines at '+r+' rad')
  }
 }
-for(const [id,b,limit] of [['K-belt-1','b038',.10],['K-rocker1','b038',.15],['K-carrier-1','Q19',.020],['K-post-1','Z37',.10],['K-post1','Z123',.10],['bridge-W6','apron',.06],['cheekL','tie',.06],['crest-W0','Q19',.06]]){
+for(const [id,b,limit] of [['K-belt-1','b038',.1],['kick-tread','b038',.1],['bridge-tread','apron',.06],['cheekL','tie',.06],['crest-tread','Q19',.06]]){
  const a=roller(id),q=roller(b)
  let min=Infinity
  for(let i=0;i<=2400;i++)min=Math.min(min,gap(pose(a,i/2400),pose(q,i/2400)))
@@ -268,7 +255,7 @@ for(const [id,b,limit] of [['K-belt-1','b038',.10],['K-rocker1','b038',.15],['K-
 for(const [key,start,end] of [['cheekL','i200','i197'],['cheekR','i175','i172']]){
  for(const [id,t]of [[start,0],[end,1]])assert.ok(Math.abs(gap(pose(roller(key),t),pose(roller(id),t)))<.0001,'Check '+key+' stop '+id)
 }
-console.log('Verified both stop angles, 720 mm pitch, 1.10 in pitch axes and 61 reversing tooth phases.')
+console.log('Verified both stop angles, 400 mm pitch, 2 in pitch axes and 61 reversing tooth phases.')
 // Check all moving intake bodies individually, including production tread
 // diameters and protruding shaft ends. This is not a full R02 ruling.
 let xmax=-Infinity,ymax=0,zmax=0
@@ -282,7 +269,7 @@ console.log('Intake bounds X, |Y|, Z',xmax.toFixed(4),ymax.toFixed(4),zmax.toFix
 assert.ok(xmax<=12.875&&ymax<=12.875&&zmax<=42,'Intake exceeds the stow envelope')
 // The crossmember and nose are on the same link, so gap is invariant.
 const guard=parts.filter(p=>p.b.id.startsWith('Guard-'))
-const nose=parts.filter(p=>p.b.id.startsWith('nose-W'))
+const nose=parts.filter(p=>p.b.id==='nose-tread')
 const noseGap=Math.min(...guard.flatMap(a=>nose.map(b=>gap(pose(a,1),pose(b,1)))))
 assert.ok(noseGap>.30&&noseGap<1,'Guard gap or missing bar')
 const section=guard.filter(p=>p.b.id==='Guard-tube')

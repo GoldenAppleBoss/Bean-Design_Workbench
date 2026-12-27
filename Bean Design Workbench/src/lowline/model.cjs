@@ -1,4 +1,4 @@
-// Generate Summit revision E without changing the original study or match model.
+// Generate Summit revision F without changing the original study or match model.
 // Source CAD is mm. Shop dimensions and linkage pivots below are inches.
 const fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'../..'),dir=path.join(root,'dist/assets/lowli
 const old=JSON.parse(fs.readFileSync(path.join(root,'dist/assets/robots/summit-master.json')))
 const A=LowFeed.arch, parts=[], unit=25.4, rad=Math.PI/180, mm=x=>+(x*unit).toFixed(6), asIn=x=>x/unit
 const I=[[1,0,0],[0,1,0],[0,0,1]], alongY=(s=1)=>[[1,0,0],[0,0,s],[0,-s,0]]
-const arm=[10.999,9.65,103.5],apron=[12.39,8.94,115],rocker=[10.6,11.95,120]
+const arm=[10.999,9.65,103.5],apron=[12.39,8.94,115]
 const metal='#b2bec8',black='#273342',clear='#adcada'
 const mat=b=>b.role==='bumper'?(/foam/.test(b.label)?'Fabric and foam':'Plywood'):
  /web|hem|Woven|Bow link/.test(b.label)?'Woven restraint':
@@ -130,20 +130,16 @@ function shaft(id,role,label,center,pivot,n,step,width,spin,d){
  }
  return [x,z]
 }
-for(const id of ['nose','bend','crest'])shaft(id,'intake',id,A[id],arm,13,1.60,25.48,'grip',2)
-const key=shaft('kick','intake','Counter roller',A.kicker,rocker,13,1.5,23.15,'kick',2)
-const bridge=shaft('bridge','capture','Bridge',A.bridge,null,11,1.40,18.15,'meter',2)
+for(const id of ['nose','bend','crest'])shaft(id,'intake',id,A[id],arm,0,1.60,25.48,'grip',2)
+const key=shaft('kick','intake','Counter roller',A.kicker,arm,0,1.5,23.15,'kick',2)
+const bridge=shaft('bridge','capture','Bridge',A.bridge,null,0,1.40,18.15,'meter',2)
 shaft('Lowerdrum','score','Lower bank',A.lower,null,12,1.16,17.5,'lower',3)
 shaft('Upperdrum','score','Upper bank',A.upper,null,12,1.16,17.5,'upper',3)
-stock(axis('K-drive','intake','Counter roller drive',rocker[0],11.0,rocker[1],1.9,2.94,.335),'X44',alongY(1))
 for(const s of [-1,1]){
- const u=[rocker[0],rocker[1]]
- span('K-rocker'+s,'intake','Counter roller rocker',u,key,s*10.61,.17,.85,.09,{pivot:rocker})
- span('K-post'+s,'intake','Rocker journal support',[10.6,9.65],u,s*8.29,.17,.95,.026)
  span('B-post'+s,'capture','Bridge truss',A.meter,bridge,s*8.24,.14,.97,.058)
  span('B-foot'+s,'capture','Bridge diagonal',[11.83,13.16],bridge,s*8.24,.14,.62,.033)
- for(let [k,c,p,y,spin] of [['K',key,u,11.24,'kick'],['B',bridge,A.meter,8.93,'meter']]){
-  let role=k==='K'?'intake':'capture',pivot=k==='K'?rocker:null
+ for(let [k,c,p,y,spin] of [['K',key,A.nose,12.24,'grip'],['B',bridge,A.meter,8.93,'meter']]){
+  let role=k==='K'?'intake':'capture',pivot=k==='K'?arm:null
   if((k==='K'&&s>0)||(k==='B'&&s>0)){
    for(let [i,P] of [p,c].entries())axis(k+'-P'+i,role,k+' input pulley',P[0],y,P[1],1.128,.5625,.02,{pivot,spin},'pulley18')
    for(let side of [-1,1])span(k+'-belt'+side,role,k+' belt span',p,c,y,9/25.4,.068,.007,{pivot},side*.6)
@@ -174,10 +170,9 @@ Object.assign(drives[1],{bodies:drives[0].bodies,motor:'Kraken X60',packaging:'I
 Object.assign(drives[5],{packaging:'Opposed six-wheel banks, recessed motors and internal spline sockets'})
 Object.assign(drives[6],{motor:'Kraken X44',packaging:'Meter and bridge linked by 18T pulleys'})
 drives.find(x=>x.function.includes('synchronized')).motor='Kraken X60, 16:1 plus one-way backstop target'
-drives.push({function:'Counter roller',bodies:['K-drive','kick'],count:1,motor:'Kraken X44',packaging:'3:1 target, auxiliary rocker coupled to folding arm'})
-const model={title:'1833 Lowline Summit E',revision:'summit-e',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
-for(const mod of ['plates','fits','bridge','rocker','restraint','gates','weight','stock'])require('./'+mod+'.cjs')(model)
-for(const mod of ['shooter','interface','loops','durable'])require('./'+mod+'.cjs')(model)
+const model={title:'1833 Lowline Summit F',revision:'summit-f',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
+for(const mod of ['plates','fits','bridge','guard','restraint','gates','weight','stock'])require('./'+mod+'.cjs')(model)
+for(const mod of ['shooter','interface','linkage','slapdown','loops','durable','rollers'])require('./'+mod+'.cjs')(model)
 // Resolve metadata after the subsystem builders have added hardware.
 for(const b of model.parts){
  if(b.vendor)b.material='Supplier model'
@@ -188,7 +183,7 @@ for(const b of model.parts){
 if(model.parts.length!==new Set(model.parts.map(b=>b.id)).size)throw Error('Duplicate part ID')
 if(model.parts.some(b=>![...b.center,...b.size,...b.angles,b.kg].every(Number.isFinite)))throw Error('Invalid part dimensions or mass')
 if(!process.argv.includes('--new-volumes')){
- const volume=require('./mass-e.json')
+ const volume=require('./mass-f.json')
  for(const [id,[mm3,density,centroid]] of Object.entries(volume)){
   const p=model.parts.find(b=>b.id===id)
   if(!p||p.vendor)throw Error('Regenerate the material ledger for '+id)

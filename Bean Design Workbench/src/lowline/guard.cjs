@@ -1,27 +1,7 @@
-// Carrier nested about live meter. All hinge locations are shop inches.
-// Trim the original fixed bridge mount to a meter support and add the
-// retracting nose guard. Both plates are cut and drilled in their work pose.
+// Fixed meter support and intake crossmembers. The single arm is registered in slapdown.cjs.
 module.exports=function(m){
  const mm=v=>+(v*25.4).toFixed(6),rad=Math.PI/180
  const at=id=>m.parts.find(p=>p.id===id)
- const [cx,cz]=m.transport.meter,F=64.8
- const c=Math.cos(F*rad),s=Math.sin(F*rad)
- const folded=(x,z)=>[cx+(x-cx)*c+(z-cz)*s,cz+(z-cz)*c-(x-cx)*s]
- for(const b of m.parts.filter(b=>/^(kick|bridge|K-|B-P1|B-belt)/.test(b.id))){
-  const [x,y,z]=b.center.map(v=>v/25.4)
-  if(b.pivot){
-   const [u,v,a]=b.pivot,[X,Z]=folded(u,v)
-   b.center=[x+X-u,y,z+Z-v].map(mm)
-   b.pivot=[X,Z,a+F]
-   b.outerPivot=[cx,cz,-F]
-  }else{
-   b.work_center=b.center;b.work_angles=b.angles
-   const [X,Z]=folded(x,z)
-   b.center=[X,y,Z].map(mm)
-   b.angles=[0,b.angles[1]+F,0]
-   b.pivot=[cx,cz,-F]
-  }
- }
  for(const side of [-1,1]){
   const mouth=at(side===1?'Q67':'Q4')
   mouth.holesY=mouth.holesY.map(([u,v,d])=>[u,v+mouth.center[2]/25.4-14.8,d])

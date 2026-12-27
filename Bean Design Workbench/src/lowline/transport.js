@@ -8,28 +8,30 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const check={x:12.12,z:9.36,length:1.56,stop:58,preload:.012,rate:.026,inertia:.000016}
 const index={radius:60/64,stroke:4.2,speed:29.92,stall:.608,volt:7.4}
 const mirrored=a=>a.slice().reverse().map(v=>-v).concat(a)
-const front=mirrored([1.6,3.5,4,4.5,5,9.3]).concat(0).sort((a,b)=>a-b)
 const discharge=mirrored([3.25,4.25,5.25])
-const wheels={nose:front,bend:front,crest:front,kicker:front.map(v=>Math.abs(v)>8?9*Math.sign(v):v),bridge:front.slice(1,-1),upper:discharge,lower:discharge}
+const wheels={upper:discharge,lower:discharge}
 const arch={check,index,wheels,guard:[25.155,26.405,7.73,8.73],nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
- kicker:[17.48,2.85,1],bridge:[15.45,16.16,1],meter:[10.84,17.60,.89],lower:[-11.26,11.50,1.5],upper:[-6.57,19.6234,1.5],
+ kicker:[17.60,2.705,1],bridge:[15.49885,16.16,1],meter:[10.84,17.60,.89],lower:[-11.26,11.50,1.5],upper:[-6.57,19.6234,1.5],
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
-const reference=arch
 function run(opts={}){
  const fold=opts.deployment
- const arch=fold?.contact||reference
- const o={count:6,drive:2.1,spacing:.62,diameter:7,mass:.142,mu:.92,drag:.43,mode:'auto',fault:'none',offset:0,creep:1.1,feed:1.45,pack:12.5,packR:.017,other:34,
-  dt:1/1800,fps:60,end:8,bridge:true,powerRamp:true,kicker:arch.kicker,launchK:11800,ratio:2,aim:0,ports:false, ...opts}
- if(!Number.isInteger(o.count)||o.count<1||o.count>6||!(o.dt>=1/20000&&o.dt<=1/900)||!(o.end>0&&o.end<=30)||!(o.fps>0&&o.fps<=240)||![o.mass,o.diameter,o.drive,o.pack].every(v=>Number.isFinite(v)&&v>0))throw RangeError('Check ball count, physical parameters and integration limits')
+ if(!fold?.contact?.bands||!fold?.driveJ||!(fold.th>0&&fold.gear>0&&fold.efficiency>0&&fold.maxReturnA>0))throw Error('Current CAD contact, inertia and fold data are required')
+ const arch=fold.contact
+ // Initial approach distance is speed times the scheduled 0.90 s lead,
+ // measured from a plane 26 in ahead of the robot center. Coasting past
+ // that plane for 170 ms after the last pair precedes commanded braking.
+ const o={count:6,drive:2.1,approachLead:.90,spacing:.62,diameter:7,mass:.142,mu:.92,drag:.43,mode:'auto',fault:'none',offset:0,creep:1.1,feed:1.45,pack:12.5,packR:.017,other:34,
+  dt:1/1800,fps:60,end:8,bridge:true,powerRamp:true,kicker:arch.kicker,launchK:11800,ratio:1,aim:0,ports:false, ...opts}
+ if(!Number.isInteger(o.count)||o.count<1||o.count>6||!(o.dt>=1/20000&&o.dt<=1/900)||!(o.end>0&&o.end<=30)||!(o.fps>0&&o.fps<=240)||![o.mass,o.diameter,o.drive,o.pack,o.approachLead].every(v=>Number.isFinite(v)&&v>0))throw RangeError('Check ball count, physical parameters and integration limits')
  const dt=o.dt, M=o.mass, R=o.diameter/2, inertia=.46*M*R*R, k=1/(M*inch),
-  f=o.fault,cap=o.drive/inch,feed=o.feed/inch,stopAt=.95+Math.ceil(o.count/2)*o.spacing, horizon=o.end
+  f=o.fault,cap=o.drive/inch,feed=o.feed/inch,stopAt=o.approachLead+.17+Math.ceil(o.count/2)*o.spacing, horizon=o.end
  const parts={},events=[],frames=[],stats={alternate:false,hits:0,misses:0,taken:0,exits:0,peakCompressionMm:0,peakForceN:0,peakSupplyA:0,minV:o.pack,shots:[],loss:0,stored:0,driveA:0,peakDrumA:0}
  const Q=(name,x60,ratio,J,limit)=>{
   let a={name,w:0,q:0,load:0,cmd:0,A:0,amp:0,ratio,limit,st:x60?366:279,torque:x60?7.09:4.11,
    free:(x60?6000:7758)*rpm,J:J+(x60?.00006:.000055)*ratio**2}
   return parts[name]=a
  }
- const head=Q('grip',false,o.ratio,.00043,48), meter=Q('meter',false,2.5,.00048,40),
+ const head=Q('grip',false,o.ratio,fold.driveJ.grip,48), meter=Q('meter',false,2.5,fold.driveJ.meter,40),
  belts=[Q('right',false,4,.00014,28),Q('left',false,4,.00014,28)],
  top=Q('upper',true,1,.00049,60),base=Q('lower',true,1,.00049,60)
  let travel=0,clearFor=0,folding=false,stowLocked=false
@@ -47,7 +49,7 @@ function run(opts={}){
  }
  // Positive Y rotation moves the underside of each pickup towards -X.
  const balls=Array.from({length:o.count},(_,i)=>{
-  const lane=i%2, x=26+cap*(.78+Math.floor(i/2)*o.spacing+(o.mode==='stagger'?lane*.22:0))
+  const lane=i%2, x=26+cap*(o.approachLead+Math.floor(i/2)*o.spacing+(o.mode==='stagger'?lane*.22:0))
   return {id:i,x,y:(lane?1:-1)*4.25+o.offset,z:R,vx:-cap,vy:0,vz:0,wx:0,wy:0,wz:0,angle:0,lane,held:false,shot:false,done:false,fx:0,fy:0,fz:0,contacts:[],slip:0}
  })
  function force(b,x,y,z){
@@ -58,6 +60,7 @@ function run(opts={}){
   const rx=b.vx-ux+R*(b.wz*ny-b.wy*nz), ry=b.vy-uy+R*(b.wx*nz-b.wz*nx), rz=b.vz-uz+R*(b.wy*nx-b.wx*ny),
    vn=rx*nx+ry*ny+rz*nz, normal=Math.max(0,inch*(stiff*depth-damp*vn))
   if(!normal)return
+  if(arch.bands[id])stats.firstRollerAt??=now
   const tx=rx-nx*vn,ty=ry-ny*vn,tz=rz-nz*vn, speed=Math.sqrt(tx*tx+ty*ty+tz*tz)
   // Regularised Coulomb friction, bounded by effective tangential mass.
   const q=-Math.min(mu*normal/Math.max(speed,.2),M*inch/(dt*(other?7:3.5))),u=q*tx,v=q*ty,w=q*tz,
@@ -81,7 +84,12 @@ function run(opts={}){
  }
  function roller(b,id,P,a,boost=1,radius=P[2],width=8.08){
   let x=b.x-P[0],z=b.z-P[1],y=b.y-clamp(b.y,-width,width),rr=R+radius,ll=x*x+y*y+z*z
-  if(wheels[id]){
+  const band=arch.bands?.[id]
+  if(band){
+    y=b.y-clamp(b.y,band[0],band[1])
+    ll=x*x+z*z+y*y
+    boost=band[2]
+  }else if(wheels[id]){
     const half=radius===1?.25:.5
     let d=Infinity
     for(const pivot of wheels[id]){
@@ -115,13 +123,16 @@ function run(opts={}){
   if(b.z<R)contact(b,'floor',0,0,1,R-b.z,-drive,0,0,.60,15500,39)
   if(b.x>30||b.x< -18||b.z>26)return
   let j=b.lane,a=belts[j]
-  if(b.x>8&&arm>.985){
+  if(b.x>8&&arm===1){
    seg(b,'bumper',15.9,1.32,15.9,6.2,.35,.32)
    seg(b,'bumper top',15.9,6.2,12.9,6.2,.35,.32)
    seg(b,'apron',...arch.plate,.05,.16)
    seg(b,'lip',12.02,9.19,10.34,10.16,.05,.13)
-   for(let id of ['nose','bend','crest'])roller(b,id,arch[id],head,1,1,10.33)
-   if(o.kicker)roller(b,'kicker',o.kicker,meter,-1,o.kicker[2]);if(o.bridge)roller(b,'bridge',o.cross||arch.bridge,meter,1)
+   for(let id of ['nose','bend','crest'])roller(b,id,arch[id],head,1,arch[id][2],10.60)
+   // Each roller reflects torque into the same grip shaft. The geared
+   // counter-rotation reverses both surface velocity and reaction torque.
+   if(o.kicker)roller(b,'kicker',o.kicker,head,-1,o.kicker[2],10.60)
+   if(o.bridge)roller(b,'bridge',o.cross||arch.bridge,head,1,arch.bridge[2],10.60)
    roller(b,'meter',arch.meter,meter)
    const a=flap[j],c=Math.cos(a),s=Math.sin(a),v=-flapW[j]*clamp(-(b.x-check.x)*s+(b.z-check.z)*c,0,check.length)
    seg(b,'inlet',check.x,check.z,check.x-check.length*s,check.z+check.length*c,.0225,.10,null,0,v*c,v*s)
@@ -152,14 +163,25 @@ function run(opts={}){
  const sample=()=>frames.push({t:now,arm,travel,gate,folding,stowLocked,armAmps,flap:[...flap],servoA,open:[...open],phase:stage,volts:bus,amps:supply,drive:cap-stop,ready,trip,
     speed:Object.values(parts).map(p=>p.w/rpm),q:Object.values(parts).map(p=>p.q),current:Object.values(parts).map(p=>p.A),
     balls:balls.map(b=>({id:b.id,x:b.x,y:b.y,z:b.z,angle:b.angle,v:inch*Math.hypot(b.vx,b.vy,b.vz),done:b.done,held:b.held,shot:b.shot,contacts:b.contacts})),...{hits:stats.hits,exits:stats.exits}})
+ const {gear,efficiency,maxReturnA}=fold, kT=4.11/279*gear*efficiency, reflectedJ=.000055*gear**2
+ // Back-integrate the work available for braking between each CAD pose
+ // and full extension. Include gravity, reflected inertia, estimated drag
+ // and the actual X44 current limit. A slower end speed reduces stop impact.
+ const brake=new Float64Array(fold.table.length),step=fold.th/(brake.length-1)
+ let energy=0
+ for(let j=brake.length-2;j>=0;j--){
+  const [J,t]=fold.table[j],next=fold.table[j+1]
+  energy=Math.max(0,energy+step*(maxReturnA*kT+1.3*brake[j+1]-(t+next[1])/2))
+  brake[j]=Math.sqrt(2*energy/(J+reflectedJ))
+ }
+
  for(let h=0;h<=Math.ceil(horizon/dt);h++){
   now=h*dt;rollK=now+dt/2>=frames.length/o.fps
   const accel=now>=stopAt&&stop<cap?(o.brake||6.5)/inch:0
   stop=Math.min(cap,stop+dt*accel)
   let drive=cap-stop
   // Fold linkage under gravity, stator current and back-EMF bounds.
-  let phi=(arm*103.5-93.5)*rad, gear=48, w=armW*gear
-  // A retained rear ball crosses the bridge's return arc. Require an
+  // Inhibit return with any piece in the shared path. Require an
   // accounted-for pickup and exit on every piece plus 80 ms clear dwell.
   const clear=f!=='sensor'&&stats.taken===o.count&&stats.exits===stats.taken&&gate<.001&&drive===0
   clearFor=clear?clearFor+dt:0
@@ -167,18 +189,24 @@ function run(opts={}){
    if(clearFor>=.080){folding=true;stowLocked=false;stats.foldStart=now;log('Stow permitted')}
    else if(!stowLocked){stowLocked=true;stats.lockAt=now;log('Stow inhibited')}
   }
-  let torque=3.15*g*inch*.187*Math.cos(phi),J=.42,gradient=0
-  if(fold){
-   const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
-   const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
-   torque=t0+t*(t1-t0)
-   J=j0+t*(j1-j0)+.000055*gear**2
-   gradient=(j1-j0)*n/fold.th
+  const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
+  const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
+  const torque=t0+t*(t1-t0),J=j0+t*(j1-j0)+reflectedJ,gradient=(j1-j0)*n/fold.th
+  const w=gear*armW, emf=12*w/(7758*rpm)
+  const requested=folding?-Math.min(4,Math.sqrt(14*arm*fold.th)):
+   Math.sqrt(brake[i]**2*(1-t)+brake[i+1]**2*t)*.97
+  armAmps=clamp(120*(requested-armW)-torque/kT,-maxReturnA,35)
+  armAmps=clamp(armAmps,(-bus-emf)*279/12,(bus-emf)*279/12)
+  const foldSupply=Math.max(0,armAmps*(emf+armAmps*12/279)/bus)
+  armW+=(armAmps*kT+torque-1.3*armW-.5*gradient*armW**2)/J*dt
+  arm=clamp(arm+armW*dt/fold.th,0,1)
+  stats.peakFoldRPM=Math.max(stats.peakFoldRPM||0,Math.abs(w/rpm))
+  stats.peakFoldA=Math.max(stats.peakFoldA||0,Math.abs(armAmps))
+  if(arm===1||!arm){
+   stats.peakStopRadS=Math.max(stats.peakStopRadS||0,Math.abs(armW))
+   if(arm===1)stats.deployedAt??=now
+   armW=0
   }
-  armAmps=clamp(106*((folding?0:1)-arm)-7*armW-torque/(4.11/279*gear*.79),-30,Math.min(35,Math.max(0,(bus-12*w/(7758*rpm))*279/12)))
-  armW+=(armAmps*(4.11/279)*gear*.79+torque-1.3*armW-.5*gradient*armW**2)/J*dt
-  arm=clamp(arm+armW*dt/(fold?.th||103.5*rad),0,1)
-  if(arm===1||!arm)armW=0
   for(let j=0;j<2;j++){
     const torque=flapLoad[j]-check.preload-check.rate*flap[j]-.0014*flapW[j]
     flapW[j]=clamp(flapW[j]+torque*dt/check.inertia,-135,135)
@@ -192,11 +220,12 @@ function run(opts={}){
   const on=armedAt!==null&&now>armedAt+.05
   const request=targetRpm()*rpm
   top.cmd=on&&f!=='launcher'?request:0;base.cmd=-top.cmd
-  head.cmd=f==='intake'||on?0:(o.surface||Math.max(4.5,o.drive*2.1))/inch/1
-  // A balanced front pair lets us ease meter speed while the lanes queue.
-  // Preserve pickup speed if one beam arrives early or a lane is still empty.
-  const queueSpeed=stats.taken>=2&&!stats.uneven?3.7:4.5
-  meter.cmd=f==='meter'||on?0:(o.meter||queueSpeed)/inch/.89
+  head.cmd=f==='intake'||on?0:(o.surface||Math.max(4.8,o.drive*2.1))/inch/arch.nose[2]
+  // The bridge now turns continuously with the pickup. A slower constant
+  // meter surface lets the feed belt take over without wedging the last
+  // pair against the inlet flap. Verify the speed window on hardware.
+  const queueSpeed=3.4
+  meter.cmd=f==='meter'||on?0:(o.meter||queueSpeed)/inch/arch.meter[2]
   travel+=drive*dt
   ready=on&&Math.min(top.w,-base.w)>.98*request&&Math.max(top.w,-base.w)<1.02*request
   settled=ready?settled+dt:0
@@ -244,7 +273,7 @@ function run(opts={}){
     const lane=arrival[b.lane],i=lane.length,other=arrival[1-b.lane][i]
     lane.push(Math.round(now*1000))
     if(other!==undefined&&Math.abs(lane[i]-other)>=1)stats.uneven=true
-    if(o.mode==='auto'&&!stats.alternate&&stats.uneven){
+    if((o.mode==='auto'||o.mode==='stagger')&&!stats.alternate&&stats.uneven){
      stats.alternate=true;log('Asymmetric arrival, alternating feed',b.id)
     }
    }
@@ -265,7 +294,7 @@ function run(opts={}){
    if(o.trace)o.trace(h,now,b)
   }
   stats.peakServoA=Math.max(stats.peakServoA||0,servoA)
-  supply=o.other+servoA*index.volt/(bus*.88)+Math.abs(armAmps)*.38
+  supply=o.other+servoA*index.volt/(bus*.88)+foldSupply
   for(let a of Object.values(parts)){motor(a);supply+=a.amp}
   bus+=clamp(dt/.007,0,1)*(Math.max(0,o.pack-supply*o.packR)-bus)
   stats.minV=Math.min(stats.minV,bus);stats.peakSupplyA=Math.max(stats.peakSupplyA,supply)

@@ -81,7 +81,16 @@ function run(o={}){
  let mode='deploy',dwell=0,cut=false,brake=false,gripRef=null,endAt=clamp(o.duration??16,.01,45)
  let normal=0,aN=0,bN=0,grip=0,amps=0,volts=supply,armA=0,cmdScrew=0,tension=0
  let lockAt=0,brakeNm=0,failed=false,slipping=false,busA=0,slip=0
- const armStop=103.5*Math.PI/180,halfPi=Math.PI/2,open=.32*inch
+ const {table,gear,efficiency,th:armStop,maxReturnA}=o.deployment
+ if(!table?.length||!(gear>0&&efficiency>0&&armStop>0))throw Error('Missing CAD arm properties')
+ const n=table.length-1, step=armStop/n, stopSpeed=new Float64Array(n+1)
+ let brakeWork=0
+ for(let i=n-1;i>=0;i--){
+  const [J,gravity]=table[i]
+  brakeWork=Math.max(0,brakeWork+step*(maxReturnA*gear*efficiency*X44.Kt+1.3*stopSpeed[i+1]-(gravity+table[i+1][1])/2))
+  stopSpeed[i]=Math.sqrt(2*brakeWork/(J+X44.J*gear**2))
+ }
+ const halfPi=Math.PI/2,open=.32*inch
  const setMode=m=>{if(mode!==m){mode=m;dwell=0}}
  function stop(t,m,seconds=1.3){setMode(m);endAt=Math.min(endAt,t+seconds)}
  const lash=Math.max(0,o.lashIn??.003)*inch
@@ -105,12 +114,13 @@ function run(o={}){
   // Intake must clear both heads before the mast moves. Mass moments come
   // from the Compact hinge groups about their measured stowed pivots.
   if(arm<armStop){
-   const err=armStop-arm,gr=48,J=.226+X44.J*gr**2
-   const gravity=g*(-.2163*Math.cos(arm)+.6792*Math.sin(arm))
-   const target=Math.min(5.1,Math.sqrt(48*err))
-   const req=((target-va)*J*32-gravity+.4*va)/(gr*.82*X44.Kt)
-   armA=cut?0:current(X44,va*gr,req,38,volts)
-   va+=h*(torque(X44,armA)*gr*.82+gravity-.4*va)/J
+   const f=n*arm/armStop,i=Math.min(n-1,Math.floor(f)),q=f-i
+   const [J0,G0]=table[i],[J1,G1]=table[i+1]
+   const gravity=G0+q*(G1-G0),J=J0+q*(J1-J0)+X44.J*gear**2
+   const target=.97*Math.sqrt((1-q)*stopSpeed[i]**2+q*stopSpeed[i+1]**2)
+   const req=clamp(120*(target-va)-gravity/(gear*efficiency*X44.Kt),-maxReturnA,35)
+   armA=cut?0:current(X44,va*gear,req,35,volts)
+   va+=h*(torque(X44,armA)*gear*efficiency+gravity-1.3*va-.5*(J1-J0)/step*va**2)/J
    arm=clamp(arm+h*va,0,armStop)
    if(arm===armStop){va=0;if(!cut)setMode('raise')}
    if(arm===0)va=Math.max(0,va)
@@ -220,7 +230,7 @@ function run(o={}){
    drumForce=torque(X60,amps)*eff*ratio/r
   }else amps=0
   const motorV=amps*X60.R+motorSpeed*X60.Ke
-  const armV=armA*X44.R+va*48*X44.Ke
+  const armV=armA*X44.R+va*gear*X44.Ke
   const extraW=cut?0:(movingJaw?2*7.4*3.7*Math.abs(cmdScrew)/(.608*.90):0)+(deploying?5:0)
   busA=(Math.max(0,amps*motorV)+Math.max(0,armA*armV)+extraW)/Math.max(volts,1)+(cut?0:3)
   volts=clamp(supply-(o.resistance??.018)*busA,0,supply)

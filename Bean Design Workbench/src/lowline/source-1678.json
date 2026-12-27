@@ -1,0 +1,198 @@
+{
+  "source": {
+    "team": 1678,
+    "season": 2024,
+    "robot": "Epsilon",
+    "assembly": "1678-2024-E-0800 Intake",
+    "asset": "step-4029be3946f2f0bb38886a976830a159933f9d70bae2bcefdfb61d1d3441cc26",
+    "sha256": "368f01d7de23a1e9c0b5783400f6b2dfdca37a0ad74a74af8174f5fe1bd1944d",
+    "parent_sha256": "8288e833835733f3144f0169ca81e7c84acc66cf666d2b8b48684d5bd4accc85",
+    "product_definition": 212338,
+    "root_path": [
+      25,
+      212338
+    ],
+    "occurrence": 212341,
+    "snapshot": "Epsilon · STEP header 2026-12-27T07:38:02+00:00 · workspace snapshot, exact microversion unknown",
+    "solids": 140
+  },
+  "measurement": "OCCT STEPControl_Reader.TransferRoots on the hash-verified assembly. Zero-based TopExp_Explorer solid IDs. Measure axial cylinders from BRepAdaptor_Surface and axis-aligned outer dimensions with BRepBndLib.AddOptimal. The geometric reference is a workspace snapshot. Event configuration and intent are unverified.",
+  "frame": "Millimeters. Centers and offsets are [forward, up] = [-STEP Y, STEP Z]. Roller axes parallel to STEP X. Side plates at X = ±327.025 to ±333.025.",
+  "fixed_plates": [
+    115,
+    124
+  ],
+  "fold_pivot_mm": [
+    296.8625,
+    134.62
+  ],
+  "clevis_solid_ids": [
+    112,
+    129
+  ],
+  "clevis_to_cheek_centers_mm": [
+    [
+      325.455966,
+      205.712695
+    ],
+    [
+      362.822363,
+      158.75
+    ],
+    [
+      362.822363,
+      193.138628
+    ]
+  ],
+  "plate_dimensions_XYZ_mm": {
+    "115": [
+      6.35,
+      254.0,
+      139.579389
+    ],
+    "124": [
+      6.35,
+      254.0,
+      139.579389
+    ],
+    "112": [
+      7.9375,
+      108.720763,
+      113.853595
+    ],
+    "129": [
+      7.9375,
+      108.720763,
+      113.853595
+    ],
+    "111": [
+      6.0,
+      302.336784,
+      271.29994
+    ],
+    "128": [
+      6.0,
+      302.336784,
+      210.659511
+    ],
+    "121": [
+      1.5875,
+      284.937784,
+      203.111889
+    ],
+    "139": [
+      1.5875,
+      284.937784,
+      263.752318
+    ]
+  },
+  "shared_roller_plates": [
+    111,
+    128
+  ],
+  "through_bore_mm": 6.5278,
+  "rollers": [
+    {
+      "solid": 118,
+      "center_mm": [
+        583.40625,
+        69.85
+      ],
+      "from_pivot_mm": [
+        286.54375,
+        -64.77
+      ],
+      "sleeve_center_mm": [
+        583.40625,
+        69.85
+      ],
+      "sleeve_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "outer_diameter_mm": 50.8,
+      "inner_diameter_mm": 44.45,
+      "length_mm": 619.35
+    },
+    {
+      "solid": 137,
+      "center_mm": [
+        501.010641,
+        29.772622
+      ],
+      "from_pivot_mm": [
+        204.148141,
+        -104.847378
+      ],
+      "sleeve_center_mm": [
+        501.010641,
+        29.772622
+      ],
+      "sleeve_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "outer_diameter_mm": 31.75,
+      "inner_diameter_mm": 28.575,
+      "length_mm": 621.875
+    },
+    {
+      "solid": 132,
+      "center_mm": [
+        446.88125,
+        104.7894
+      ],
+      "from_pivot_mm": [
+        150.01875,
+        -29.8306
+      ],
+      "sleeve_center_mm": [
+        446.88125,
+        104.7894
+      ],
+      "sleeve_offset_mm": [
+        0.0,
+        0.0
+      ],
+      "outer_diameter_mm": 31.75,
+      "inner_diameter_mm": 28.575,
+      "length_mm": 609.347648
+    },
+    {
+      "solid": 136,
+      "center_mm": [
+        459.58125,
+        207.078431
+      ],
+      "from_pivot_mm": [
+        162.71875,
+        72.458431
+      ],
+      "sleeve_center_mm": [
+        459.213993,
+        207.078431
+      ],
+      "sleeve_offset_mm": [
+        -0.367257,
+        0.0
+      ],
+      "outer_diameter_mm": 31.75,
+      "inner_diameter_mm": 28.575,
+      "length_mm": 609.410148
+    }
+  ],
+  "axis_pitch_mm": {
+    "118-137": 91.625502,
+    "118-132": 140.924935,
+    "118-136": 184.8358,
+    "137-132": 92.506799,
+    "137-136": 182.081697,
+    "132-136": 103.074419
+  },
+  "evidence": [
+    "All four roller mounting axes appear as through bores in each of the same two rigid 6 mm cheek solids. The low roller is supported on the same cheeks as the other three rollers. The plate bores are fastener/axle features, not 6.53 mm bearing cartridges.",
+    "Each clevis has three aligned 5.1054 mm holes corresponding to 6.5278 mm holes on a moving cheek. A common pivot joins each clevis to its fixed support. No second swinging carrier is needed to place the low roller on those cheeks.",
+    "Solid 136 is offset by 0.367257 mm in the forward direction from the shared cheek holes. The paired bore centers define the intended axis for transfer."
+  ],
+  "transfer_limits": "The data describe the source only. The 2024 mechanism handled a different game piece. Adapt feed spacing, tube length, bearing seats, reductions, travel, support and belt routing to the current robot. Evidence of coaxiality alone does not establish torque transmission or strength."
+}

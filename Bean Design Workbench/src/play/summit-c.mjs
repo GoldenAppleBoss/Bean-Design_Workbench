@@ -7,7 +7,7 @@ const inch=.0254,rad=Math.PI/180,axis=new T.Vector3(0,1,0)
 const V=(x,y,z)=>new T.Vector3(x,y,z)
 const unpack=(s,Type)=>new Type(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)
 const assemblies={drive:'Drive modules',score:'Shooter',control:'Controls',climb:'Climber'}
-export const studyURL='../assets/lowline/summit-e.html'
+export const studyURL='../assets/lowline/summit-f.html'
 export function studyMode(run){
  return ['climb','high','summit'].includes(run)?'high':run==='medium'?'medium':run==='cad'?'cad':'feed'
 }
@@ -15,11 +15,11 @@ export function studyMode(run){
 export async function loadSummit(){
  const base=new URL('../assets/lowline/',document.baseURI)
  const [r]=await Promise.all([
-  fetch(new URL('summit-e.json',base),{cache:'no-cache'}),
-  import(new URL('low-fabricated-e.js',base).href),
+  fetch(new URL('summit-f.json',base),{cache:'no-cache'}),
+  import(new URL('low-fabricated-f.js',base).href),
   import(new URL('low-vendor.js',base).href)
  ])
- if(!r.ok)throw Error('Summit E model unavailable ('+r.status+')')
+ if(!r.ok)throw Error('Summit F model unavailable ('+r.status+')')
  return buildSummit(await r.json(),globalThis.LowFabricated,globalThis.LowVendor)
 }
 
@@ -43,7 +43,7 @@ function purchased(vendor,b){
 }
 
 export function buildSummit(model,custom,vendor){
- if(model.revision!=='summit-e'||!custom||!vendor)throw Error('Summit E requires the current Lowline CAD packs.')
+ if(model.revision!=='summit-f'||!custom||!vendor)throw Error('Summit F requires the current Lowline CAD packs.')
  const root=new T.Group(),cache=new Map(),items=[]
  root.userData.summit=model
  for(const b of model.parts){
@@ -70,7 +70,7 @@ export function buildSummit(model,custom,vendor){
   body.name=b.label
   body.userData.records=[{start:0,studyId:b.id,assembly,label:b.id+' · '+b.label+(v?' · '+v.sku:''),
    mat:b.material,g:b.kg*1000,link:assembly,source:v?'Supplier CAD':'BEAN design',
-   review:v?[v.geometry,v.name,v.source]:['Custom component from the Summit E STEP assembly.','',''],
+   review:v?[v.geometry,v.name,v.source]:['Custom component from the Summit F STEP assembly.','',''],
    joint:b.pivot?'intake':b.spin?'drive':null}]
   const q=new T.Quaternion()
   if(b.rotation)q.setFromRotationMatrix(new T.Matrix4().set(...b.rotation[0],0,...b.rotation[1],0,...b.rotation[2],0,0,0,0,1))
@@ -102,13 +102,13 @@ export function summitControls(root,run){
  const holder=document.querySelector('#review'),model=root.userData.summit
  const budget=model.massBudget
  holder.hidden=false
- holder.innerHTML='<h2>Summit E</h2><p>'+model.parts.length.toLocaleString('en-US')+' components · '+model.drives.reduce((n,d)=>n+d.count,0)+' motors<br>'+budget.dryLb.toFixed(2)+' lb dry with reserve<br>'+((budget.installed+budget.reserve)/.45359237).toFixed(2)+' lb with battery and bumpers</p><div class="rv-runs summit-runs"></div>'
+ holder.innerHTML='<h2>Summit F</h2><p>'+model.parts.length.toLocaleString('en-US')+' components · '+model.drives.reduce((n,d)=>n+d.count,0)+' motors<br>'+budget.dryLb.toFixed(2)+' lb dry with reserve<br>'+((budget.installed+budget.reserve)/.45359237).toFixed(2)+' lb with battery and bumpers</p><div class="rv-runs summit-runs"></div>'
  const mobile=document.querySelector('#mobileReview')
  mobile.hidden=false;mobile.textContent='Simulation';mobile.onclick=()=>open('feed')
  const dialog=document.createElement('dialog')
  dialog.className='summit-study'
- dialog.setAttribute('aria-label','Summit E physics')
- dialog.innerHTML='<button type="button">Back to inspection</button><iframe title="Lowline Summit E physics"></iframe>'
+ dialog.setAttribute('aria-label','Summit F physics')
+ dialog.innerHTML='<button type="button">Back to inspection</button><iframe title="Lowline Summit F physics"></iframe>'
  document.body.append(dialog)
  const frame=dialog.querySelector('iframe')
  const open=mode=>{frame.src=studyURL+'?run='+mode;dialog.showModal()}

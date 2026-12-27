@@ -278,7 +278,7 @@ function open(next){
  for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('on',b.dataset.mode===mode)
  $('transport').hidden=$('trace').hidden=true
  $('setup').innerHTML='<div class="row"><div class="meta">'+(mode==='cad'?'Assembly':climb()?'Lift study':'Transport study')+'</div><button class="mobile" id="hide">Hide</button></div>'+
- (mode==='cad'?'<h2>Inspect the build</h2><label>Detail<select id="detail"><option value="">Whole robot</option><option value="hingeL">Left hinge</option><option value="hingeR">Right hinge</option><option value="upper">Upper motor</option><option value="lower">Lower motor</option></select></label><label>Intake<input type="range" id="arm" min="0" max="100" value="0"></label><input id="find" placeholder="Part name, ID or SKU" aria-label="Part search"><select id="pick" aria-label="Matching parts"></select>':
+ (mode==='cad'?'<h2>Inspect the build</h2><label>Detail<select id="detail"><option value="">Whole robot</option><option value="slap">Full intake</option><option value="kicker">Kicker bearing</option><option value="hingeL">Left hinge</option><option value="hingeR">Right hinge</option><option value="upper">Upper motor</option><option value="lower">Lower motor</option></select></label><label>Intake<input type="range" id="arm" min="0" max="100" value="0"></label><input id="find" placeholder="Part name, ID or SKU" aria-label="Part search"><select id="pick" aria-label="Matching parts"></select>':
  (climb()?choose('Reduction','ratio',[[16,'16:1'],[12,'12:1'],[8,'8:1 original']])+choose('Battery','voltage',[[12.4,'12.4 V'],[11.4,'11.4 V']])+choose('Condition','fault',[['none','Nominal'],['miss','Off center'],['slip','Low friction'],['power','Power cut'],['brake','Brake failure']]):
  choose('Release','plan',[['auto','Auto · beam timing'],['pair','Paired'],['single','Alternating'],['stagger','Offset pickup'],['retain','Brake & hold']])+
  choose('Intake return','stow',[['out','Stay deployed'],['request','Request stow at 3 s']])+
@@ -297,12 +297,23 @@ function open(next){
    for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
   };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
   $('arm').oninput=apply
-  // Inspect the installed model. Only the hinge presets deploy the arm.
+  // Inspect the installed model. The intake presets deploy the single rigid arm.
   $('detail').onchange=()=>{
    const view=$('detail').value
    $('filter').value='all';cut=false;$('cut').classList.remove('on')
    if($('guards').getAttribute('aria-pressed')==='true')$('guards').click()
    if(!view){fit();apply();return}
+   if(view==='slap'||view==='kicker'){
+    $('arm').value=100
+    const [x,y,z]=byId.get('kick-B1').b.work_center.map(n=>n/25.4)
+    const wide=view==='slap'
+    if(wide)center.set(14.8,0,9.8)
+    else center.set(x+1,y,z+1.2)
+    yaw=wide ? 1.12 : 1.2
+    el=wide ? .27 : .18
+    span=Math.max(wide?27:10,(wide?36:12)*stage.clientHeight/Math.max(1,stage.clientWidth))
+    apply();paint();return
+   }
    const hinge=view.startsWith('hinge'),s=view==='hingeL'||view==='upper'?1:-1
    const datum=byId.get(hinge?(s>0?'i188':'i163'):(s>0?'Uppermotor':'Lowermotor')).b
    if(hinge)$('arm').value=100
@@ -313,7 +324,7 @@ function open(next){
    apply();paint()
   }
   const mb=model.massBudget
-  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The fold drive requires qualification.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The 96:1 fold drive is a simulation target. Physical installation remains open.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
  }else{
   $('solve').onclick=solve
   if($('flight'))$('flight').onclick=()=>fit('flight')

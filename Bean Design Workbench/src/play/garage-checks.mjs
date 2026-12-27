@@ -20,14 +20,14 @@ const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
 const summit=data.lowline.current
 assert.equal(summit.id,'summit')
-assert.equal(summit.label,'Lowline Summit E')
-assert.equal(summit.count,JSON.parse(read('../../dist/assets/lowline/summit-e.json')).parts.length)
-assert.deepEqual(Array.from(summit.clips,c=>c[5].url).sort(),['assets/lowline/summit-e.html?run=feed','assets/lowline/summit-e.html?run=high'])
+assert.equal(summit.label,'Lowline Summit F')
+assert.equal(summit.count,JSON.parse(read('../../dist/assets/lowline/summit-f.json')).parts.length)
+assert.deepEqual(Array.from(summit.clips,c=>c[5].url).sort(),['assets/lowline/summit-f.html?run=feed','assets/lowline/summit-f.html?run=high'])
 const pinned=families(ctx.Hub,fixtures,library,{families:{lowline:{active:'h2'}},studio:{}}).lowline
 assert.equal(listingVersion(pinned,'mine','',library).id,'h2')
 assert.equal(listingVersion(pinned,'models','',library),undefined)
 for(const scope of ['mine','models']){
- for(const term of ['summit e','Lowline Summit E','  SUMMIT  '])assert.equal(listingVersion(pinned,scope,term,library).id,'summit')
+ for(const term of ['summit f','Lowline Summit F','  SUMMIT  '])assert.equal(listingVersion(pinned,scope,term,library).id,'summit')
  assert.equal(listingVersion(pinned,scope,'Lowline H2',library).id,'h2')
  assert.equal(listingVersion(pinned,scope,'nonexistent',library),undefined)
 }

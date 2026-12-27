@@ -61,9 +61,8 @@ module.exports=function interfaces(m) {
    }
    if(!L) driver.rotation=[[c,-s,0],[0,0,-1],[s,c,0]]
  }
- // Same 10:9 effective ratio as the former pair. GT2 design envelope only.
- // A 30T and 27T pair allows a full hex wall without the old 9T profile.
- for(const [id,N,flange] of [['i095',30,.856],['i096',27,.786]]) {
+ // 32:25 times 89.84375 degrees gives 115 degrees of apron travel.
+ for(const [id,N,flange] of [['i095',32,.914],['i096',25,.747]]) {
    let b=get(id)
    b.label='Apron '+N+'T · 2 mm pitch × 6 mm belt'
    b.size=arr([flange,.360,flange])
@@ -71,13 +70,13 @@ module.exports=function interfaces(m) {
    b.pitchMM=2; b.faceMM=7.2
    b.contactRadiusMM=N/Math.PI-.254
    b.color='#8c98a3'
-   if(N===30) {delete b.bore;b.hexBore=.502;b.angles=[0,6,0];position(b,main)}
+   if(N===32) {delete b.bore;b.hexBore=.502;b.angles=[0,6,0];position(b,main)}
    else position(b,apron)
  }
  position(get('tie'),apron)
  get('tie').label='Apron torque shaft · bonded to driven pulley and apron'
  m.intakeInterfaces={
   adapter:'Two WCP-1118 adapters. Spline phase +6° in motor coordinates. Stock 1 inch, steel density allowance pending material verification.',
-  apron:'30:27, pitch 2 mm, 6 mm belt. Custom pitch and tooth envelope. Confirm belt selection, tension and hob tooling.',
+  apron:'32:25, pitch 2 mm, 6 mm belt. Custom pitch and tooth envelope. Confirm belt selection, tension and hob tooling.',
   release:'Validate retaining compound, adapter axial restraint, guide bearing fit and deployment torque. The specified reduction is not modeled by these interfaces.'}
 }

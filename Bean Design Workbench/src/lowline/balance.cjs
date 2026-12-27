@@ -1,8 +1,8 @@
-// Summit E quasi-static screen. Run node src/lowline/balance.cjs [model.json].
+// Summit F quasi-static screen. Run node src/lowline/balance.cjs [model.json].
 // X forward, Y left, Z up. Inch ratios cancel in tip acceleration calculations.
 'use strict'
 const assert=require('node:assert/strict'),path=require('node:path')
-const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-e.json')))
+const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
 require('../../dist/assets/lowline/low-vendor.js')
 require('./transport.js')
 const {parts,massBudget:{installed,reserve},retention}=M
@@ -39,7 +39,7 @@ const feed=LowFeed.run({deployment:M.deployment,count:6,mass:retention.testMassK
 const balls=feed.frames.at(-1).balls.filter(b=>b.held&&!b.shot)
 assert.equal(balls.length,6,'Need an actual six-ball retention sample')
 const arm=Array.from({length:101},(_,i)=>({arm:i/100}))
-const mast=require('./climb.js').run({parts,fps:30}).frames.filter(f=>f.mode==='raise'&&f.lift===0&&!f.normalN)
+const mast=require('./climb.js').run({parts,deployment:M.deployment,fps:30}).frames.filter(f=>f.mode==='raise'&&f.lift===0&&!f.normalN)
 assert.ok(mast.length&&mast.at(-1).extension>0)
 function moment(f){
  const p=[0,0,0]
@@ -48,7 +48,7 @@ function moment(f){
 }
 const travel=arm.map(moment),rise=mast.map(moment)
 const installedCase=[0,0,0,0],nominal=[reserve,0,0,6.5]
-const high=[front+2.5,rear-2.5].flatMap(x=>[left+2.5,right-2.5].map(y=>[reserve,x,y,25.56]))
+const high=[front+2.5,rear-2.5].flatMap(x=>[left+2.5,right-2.5].map(y=>[reserve,x,y,31.61]))
 // Rigid, level floor and no external contact. Net load projection for
 // braking at 6.5 m/s² shifts toward +X by h*a/g. Axle sums, not wheel loads.
 function test({p,f},loaded,extra){
@@ -71,8 +71,8 @@ const end=travel.at(-1),rows={
  mastBeforeGrip:worst(rise,false,[nominal]),mastHigh:worst(rise,false,high)
 }
 // A loaded return is not assumed possible. Check the measured settled ball
-// centers against the bridge's actual finite wheel faces at each fold step.
-const bridge=parts.filter(b=>b.id.startsWith('bridge-W'))
+// centers against the bridge's actual finite tread at each fold step.
+const bridge=parts.filter(b=>b.id==='bridge-tread')
 const clearance=arm.map(f=>Math.min(...bridge.flatMap(b=>{
  const [x,y,z]=posed(b.center.map(inch),b,f)
  return balls.map(ball=>Math.hypot(Math.max(0,Math.hypot(x-ball.x,z-ball.z)-inch(b.size[0])/2),
@@ -88,4 +88,4 @@ console.log('Axles in', {rear,front,right,left},'Installed kg',installed,'reserv
 console.table(Object.fromEntries(Object.entries(rows).map(([key,r])=>[key,Object.fromEntries(Object.entries(r).map(([k,v])=>[k,typeof v==='number'?+v.toFixed(3):v]))])))
 console.log('Settled ball to bridge clearance in at stow',clearance[0].toFixed(3),
  'first interference on return at arm fraction',arm[clearance.findLastIndex(x=>x<0)]?.arm??'none')
-console.log('Reserve at center Z6.5 or one high frame corner Z25.56. Excludes slip, floor irregularities, angular inertia, chassis flex, impacts and lift after contact.')
+console.log('Reserve at center Z6.5 or one high frame corner Z31.61. Excludes slip, floor irregularities, angular inertia, chassis flex, impacts and lift after contact.')

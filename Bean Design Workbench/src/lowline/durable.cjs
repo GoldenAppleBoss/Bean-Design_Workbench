@@ -19,22 +19,7 @@ module.exports=function durable(m) {
   // of the remaining webs carry tapped cover mounts between the belt runs.
   for(const side of [-1,1]) {
     const p=get(side>0?'cheekL':'cheekR')
-    // Preserve the deployed tangent at Z 9.14 on both sides. Moving the
-    // whole pin with its new land clears the Ø.260 apron torque shaft
-    // without notching the loaded shoulder or thinning the ear's rim.
-    const n=side>0?197:172
-    const stop=get('i'+n),pin=get('i'+(n+1)),ear=get('i'+(n+2))
-    stop.center[0]=pin.center[0]=mm(11.945)
-    const offset=([x,z])=>[x-ear.center[0]/U,z-ear.center[2]/U]
-    ear.web=[[11.62,8.37],[12.19,8.37],[12.19,9.10],[11.77,9.10],[11.62,8.86]].map(offset)
-    ear.holesY=[[...offset([11.945,8.84]),.322]]
-    p.label=(side>0?'L':'R')+' continuous impact cheek · 6 mm'
-    p.size[1]=mm(cheek)
-    yOf(p,side*(H+cheek/2))
-    p.holesY=p.holesY.filter((_,i)=>[0,1,2,3,4,13,14].includes(i))
-    for(const [x,z] of [[16.40,10.94],[18.63,10.78],[20.70,10.44]])
-      p.holesY.push([x-p.pivot[0],z-p.pivot[1],1.42])
-    for(const axis of ['nose','bend','crest']) {
+    for(const axis of ['nose','bend','crest','kick','bridge']) {
       // Vendor flange starts .0781 in from the bearing center. Keep a
       // .0325 in free interval between its outer edge and the 18T pulley.
       yOf(get(axis+'-B'+side),side*(face-.0781))
@@ -54,9 +39,9 @@ module.exports=function durable(m) {
   brace.label='Torque bridge · .710 × .060 tube'
   guard.wallY=.125
   guard.label='Impact crossbar · 1.25 × 1 × .125 tube'
-  for(const axis of ['nose','bend','crest']){
-    const p=get(axis),length=axis==='crest'?24.62:25.16
-    yOf(p,axis==='crest'?-.27:0)
+  for(const axis of ['nose','bend','crest','kick','bridge']){
+    const p=get(axis),length=axis==='bridge'||axis==='kick'?24.62:25.16
+    yOf(p,length===24.62?.27:0)
     p.kg*=mm(length)/p.size[1]
     p.size[1]=mm(length)
   }
@@ -96,7 +81,9 @@ module.exports=function durable(m) {
       for(const [cx,start] of [[-L/2,Math.PI],[L/2,Math.PI/2]]){
         for(let i=0;i<=8;i++){
           const t=start-Math.PI*i/16
-          pts.push([cx+r*Math.cos(t),h*r*Math.sin(t)])
+          // A smaller driven apron pulley needs a smaller terminal return.
+          const radius=r-(opts.fixed&&cx>0 ? .065:0)
+          pts.push([cx+radius*Math.cos(t),h*radius*Math.sin(t)])
         }
       }
       return pts
@@ -132,16 +119,12 @@ module.exports=function durable(m) {
     }
     return {body,ring,L}
   }
-  cassette('nose','i113','i114',-1,'cheekR',11.91,12.71,skin,.748,.834,l=>[1.66,4.51,7.57,10.55,l-1.05])
+  cassette('nose','i113','i114',-1,'cheekR',11.91,12.71,skin,.748,.834,l=>[1.66,4.30,5.61,10.55,13.5,16.3,l-1.05])
   cassette('bend','i131','i132',1,'cheekL',11.91,12.71,skin,.748,.834,l=>[.98,l-.98])
   cassette('crest','i149','i150',-1,'cheekR',11.91,12.71,skin,.748,.834,l=>[1.07,l-1.06])
-  cassette('kick','K-P0','K-P1',-1,'K-rocker-1',10.735,11.53,.04,.668,.707,
-    l=>[l/2-4.48,l/2-2.24,l/2,l/2+2.24,l/2+4.48],
-    {seat:10.695,small:true,depth:1})
-  cassette('bridge','B-P0','B-P1',1,'K-carrier1',8.956,9.698,1/32,.674,.706,
-    l=>[1.08,l-1.08],{seat:8.94,small:true,depth:.9375,apertures:[[0,.653],[get('K-carrier1').size[0]/U,.994]]})
-  const apron=cassette('apron','i095','i096',1,null,11.974,12.71,skin,.439,.474,null,{fixed:true})
-  apron.body('back','fixed pivot cassette back',[apron.L/2,0],11.9545,.039,apron.L+.948,.948,
-    {web:apron.ring(.474),holesY:[[-apron.L/2,0,.64],[apron.L/2,0,.31]]})
-  require('./linkage.cjs')(m)
+  cassette('kick','K-P0','K-P1',1,'cheekL',11.91,12.71,skin,.748,.834,l=>[1.1,l-1.1])
+  cassette('bridge','B-P0','B-P1',1,'cheekL',11.91,12.71,skin,.748,.834,l=>[1.08,l-1.08])
+  const apron=cassette('apron','i095','i096',1,null,11.974,12.71,skin,.474,.51,null,{fixed:true})
+  apron.body('back','fixed pivot cassette back',[apron.L/2,0],11.9545,.039,apron.L+1.02,1.02,
+    {web:apron.ring(.51),holesY:[[-apron.L/2,0,.64],[apron.L/2,0,.31]]})
 }

@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
 module.exports=function loops(m){
  const get=id=>{const p=m.parts.find(b=>b.id===id);assert.ok(p,id);return p}
  const inch=25.4, pitchR=(n,t)=>n*t/(2*Math.PI)
- for(const [id,axis] of [['i113','pickup'],['i114','nose'],['i131','nose'],['i132','bend'],['i149','bend'],['i150','crest'],['B-P0','Q13'],['B-P1','bridge'],['K-P1','kick']]){
+ for(const [id,axis] of [['i113','pickup'],['i114','nose'],['i131','nose'],['i132','bend'],['i149','bend'],['i150','crest'],['B-P0','crest'],['K-P0','K-stub'],['B-P1','bridge'],['K-P1','kick']]){
   const p=get(id), shaft=get(axis)
   const [x,,z]=shaft.center
   assert(Math.hypot(x-p.center[0],z-p.center[2])<.2, id+' shaft alignment changed')
@@ -59,8 +59,8 @@ module.exports=function loops(m){
     ['K-belt-1','K-belt1','K-P0','K-P1','Counter roller']]){
   add(k,l,a,b,name+' · endless 9 mm HTD 5M',13.752,13.752,1.75,9,{pitch:[htd,htd],pitchMM:5})
  }
- const ap=[pitchR(30,2),pitchR(27,2)]
- add('i097','i098','i095','i096','Apron · 6 mm GT2 30:27',ap[0]-.254,ap[1]-.254,.63,6,{pitch:ap,pitchMM:2})
+ const ap=[pitchR(32,2),pitchR(25,2)]
+ add('i097','i098','i095','i096','Apron · 6 mm GT2 32:25',ap[0]-.254,ap[1]-.254,.63,6,{pitch:ap,pitchMM:2})
  for(let [tag,name,k] of [['L','left',279],['R','right',233]]){
   for(let j=0;j<2;j++){
    const key='slope'+name+(j?1:-1)

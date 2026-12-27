@@ -2,7 +2,7 @@
 // sweep, exported BREP validity checks and the separate physical tests.
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
-const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-e.json')))
+const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
 const U=25.4,tol=1e-4
 const face=(a,i,s)=>a.center[i]+s*a.size[i]/2
 const overlap=(a,b,i=1)=>Math.min(face(a,i,1),face(b,i,1))-Math.max(face(a,i,-1),face(b,i,-1))

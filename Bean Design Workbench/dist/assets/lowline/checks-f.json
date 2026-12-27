@@ -1,0 +1,2301 @@
+{
+ "model_sha256": "e7bd6e6208c3dcca11b5c972cd17087f3fdee1eec95bde7a226111235d1f8882",
+ "step_sha256": "fc3a7872a075a2dd1e99113299a76f853372e0b94958d52ddc10b470e9ce9435",
+ "method": "Selected original STEP geometry, including all five treads, bores in each side plate and both hinge guide axes. Contact common volumes and distances use regenerated BREP with the same model SHA, see measurements.json.",
+ "units": "millimetres, kilograms, degrees",
+ "open": [],
+ "contacts": {
+  "cheekL/pivot-guide-L": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "i188/pivot-guide-L": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "i188/Hinge-L-return": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "Hinge-L-return/s183": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "i188/i198": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "i188/i201": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "cheekL/Hinge-L-dog1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "Hinge-L-drive/Hinge-L-dog1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Hinge-L-dog-1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "Hinge-L-drive/Hinge-L-dog-1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/pivot-guide-R": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "i163/pivot-guide-R": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "i163/Hinge-R-return": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "Hinge-R-return/s158": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "i163/i173": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "i163/i176": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose-tube/nose-tread": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "nose-B1/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "nose/nose-B1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "nose-hubL/nose-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "nose/nose-hubL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose/nose-spacerL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose-B1/nose-spacerL": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "nose-B-1/cheekR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "nose/nose-B-1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "nose-hubR/nose-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "nose/nose-hubR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose/nose-spacerR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose-B-1/nose-spacerR": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "nose-spacerR/nose-hubR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend-tube/bend-tread": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend-B1/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend/bend-B1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "bend-hubL/bend-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend/bend-hubL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend/bend-spacerL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend-B1/bend-spacerL": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "bend-spacerL/bend-hubL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend-B-1/cheekR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend/bend-B-1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "bend-hubR/bend-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bend/bend-hubR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend/bend-spacerR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend-B-1/bend-spacerR": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "bend-spacerR/bend-hubR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest-tube/crest-tread": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest-B1/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest/crest-B1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "crest-hubL/crest-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest/crest-hubL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest/crest-spacerL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest-B1/crest-spacerL": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "crest-spacerL/crest-hubL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest-B-1/cheekR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest/crest-B-1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "crest-hubR/crest-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "crest/crest-hubR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest/crest-spacerR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest-B-1/crest-spacerR": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "crest-spacerR/crest-hubR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick-tube/kick-tread": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick-B1/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick/kick-B1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "kick-hubL/kick-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick/kick-hubL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "kick/kick-spacerL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "kick-B1/kick-spacerL": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "kick-spacerL/kick-hubL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick-B-1/cheekR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick/kick-B-1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "kick-hubR/kick-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "kick/kick-hubR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "kick/kick-spacerR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "kick-B-1/kick-spacerR": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "kick-spacerR/kick-hubR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge-tube/bridge-tread": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge-B1/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge/bridge-B1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "bridge-hubL/bridge-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge/bridge-hubL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bridge/bridge-spacerL": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bridge-B1/bridge-spacerL": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "bridge-spacerL/bridge-hubL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge-B-1/cheekR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge/bridge-B-1": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "bridge-hubR/bridge-tube": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "bridge/bridge-hubR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bridge/bridge-spacerR": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bridge-B-1/bridge-spacerR": {
+   "gap": 0.12446,
+   "common_mm3": 0
+  },
+  "bridge-spacerR/bridge-hubR": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "K-stub/K-seat": {
+   "gap": 0.005,
+   "common_mm3": 0
+  },
+  "K-stub/K-spacer": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "K-stub/K-reverse1": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose/K-reverse0": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "K-stub/K-P0": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "kick/K-P1": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest/B-P0": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bridge/B-P1": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose/i131": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "nose/i114": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend/i132": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "bend/i149": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "crest/i150": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "K-reverse0/K-reverse1": {
+   "gap": 0.042547,
+   "common_mm3": 0
+  },
+  "K-reverse1/nose-tread": {
+   "gap": 3.81,
+   "common_mm3": 0
+  },
+  "K-reverse1/nose-spacerL": {
+   "gap": 16.297486,
+   "common_mm3": 0
+  },
+  "K-P0/i131": {
+   "gap": 18.8,
+   "common_mm3": 0
+  },
+  "K-seat/nose-B1": {
+   "gap": 26.289,
+   "common_mm3": 0
+  },
+  "K-seat/cheekL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "K-reverse0/nose-seatL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "K-reverse0/nose-spacerL": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "K-spacer/K-reverse1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "s184/i198": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "s184/t261": {
+   "gap": 2.653493,
+   "common_mm3": 0
+  },
+  "s184/s362": {
+   "gap": 6.998507,
+   "common_mm3": 0
+  },
+  "i199/s362": {
+   "gap": 5.06512,
+   "common_mm3": 0
+  },
+  "Hinge-L-stud-1/t261": {
+   "gap": 8.8646,
+   "common_mm3": 0
+  },
+  "Hinge-L-nut-1/t261": {
+   "gap": 7.4168,
+   "common_mm3": 0
+  },
+  "Hinge-L-nut1/t261": {
+   "gap": 6.856677,
+   "common_mm3": 0
+  },
+  "s362/s181": {
+   "gap": 2.543173,
+   "common_mm3": 0
+  },
+  "s159/t205": {
+   "gap": 2.653493,
+   "common_mm3": 0
+  },
+  "s159/i173": {
+   "gap": 0.0254,
+   "common_mm3": 0
+  },
+  "s159/s362": {
+   "gap": 6.998507,
+   "common_mm3": 0
+  },
+  "i174/s362": {
+   "gap": 5.06512,
+   "common_mm3": 0
+  },
+  "Hinge-R-stud-1/t205": {
+   "gap": 8.8646,
+   "common_mm3": 0
+  },
+  "Hinge-R-nut-1/t205": {
+   "gap": 7.4168,
+   "common_mm3": 0
+  },
+  "Hinge-R-nut1/t205": {
+   "gap": 6.856677,
+   "common_mm3": 0
+  },
+  "s183/s362": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "s158/s362": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post0": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem0": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem1": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post2": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem2": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post3": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem3": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post4": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem4": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post5": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem5": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-post6": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-nose-stem6": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bend-post0": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bend-stem0": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bend-post1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bend-stem1": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-crest-post0": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-crest-stem0": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-crest-post1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekR/Shield-crest-stem1": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-kick-post0": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-kick-stem0": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-kick-post1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-kick-stem1": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bridge-post0": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bridge-stem0": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bridge-post1": {
+   "gap": 0,
+   "common_mm3": 0
+  },
+  "cheekL/Shield-bridge-stem1": {
+   "gap": 0.0127,
+   "common_mm3": 0
+  }
+ },
+ "hinges": {
+  "L": {
+   "journal_center": [
+    115.17549338349633,
+    296.31285,
+    245.10999999999999
+   ],
+   "base_gauge": 6.350000000000023,
+   "cheek_gauge": 6,
+   "radial_gap": 0.025399999999975005,
+   "axial_overlap": 5.949200000000019,
+   "sweep_min_13": {
+    "pivot-guide-L": 0.025399999999945994,
+    "i188": 4.000499999999931,
+    "Hinge-L-return": 10.350499999999954,
+    "Hinge-L-thrust": 0.10159999999996217
+   }
+  },
+  "R": {
+   "journal_center": [
+    115.17549338349633,
+    -296.82439999999997,
+    245.10999999999999
+   ],
+   "base_gauge": 6.350000000000023,
+   "cheek_gauge": 6,
+   "radial_gap": 0.025399999999964944,
+   "axial_overlap": 6,
+   "sweep_min_13": {
+    "pivot-guide-R": 0.025399999999945994,
+    "i163": 4.000499999999931,
+    "Hinge-R-return": 10.350499999999954,
+    "Hinge-R-thrust": 0.10159999999996217
+   }
+  }
+ },
+ "rollers": {
+  "nose": {
+   "deployed_center": [
+    606.8059999999998,
+    0,
+    187.452
+   ],
+   "stowed_center": [
+    174.17399154761023,
+    0,
+    736.5814408939536
+   ],
+   "working_width": 538.48,
+   "od": 50.80000000000001,
+   "lower_surface_height": 162.052,
+   "registration": {
+    "L": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 4.9999925977317616e-8,
+     "spacer_gap": 0.12445999999999913,
+     "shaft_gap": 0.0049999660000094115
+    },
+    "R": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 4.999998282073648e-8,
+     "spacer_gap": 0.12446000000005597,
+     "shaft_gap": 0.004999965999962522
+    }
+   }
+  },
+  "bend": {
+   "deployed_center": [
+    587.756,
+    0,
+    282.95599999999996
+   ],
+   "stowed_center": [
+    78.61839592494184,
+    0,
+    717.7919581656539
+   ],
+   "working_width": 538.48,
+   "od": 50.800000000000004,
+   "lower_surface_height": 257.556,
+   "registration": {
+    "L": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 5.000003966415534e-8,
+     "spacer_gap": 0.12445999999999913,
+     "shaft_gap": 0.004999965999994544
+    },
+    "R": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 0,
+     "spacer_gap": 0.12446000000005597,
+     "shaft_gap": 0.004999965999998324
+    }
+   }
+  },
+  "crest": {
+   "deployed_center": [
+    511.048,
+    0,
+    354.58399999999995
+   ],
+   "stowed_center": [
+    6.781473911786504,
+    0,
+    641.2795782283141
+   ],
+   "working_width": 538.48,
+   "od": 50.8,
+   "lower_surface_height": 329.18399999999997,
+   "registration": {
+    "L": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 8.881784197001252e-16,
+     "spacer_gap": 0.12445999999999913,
+     "shaft_gap": 0.004999966000003252
+    },
+    "R": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 5.000003966415534e-8,
+     "spacer_gap": 0.12446000000005597,
+     "shaft_gap": 0.004999965999961487
+    }
+   }
+  },
+  "kick": {
+   "deployed_center": [
+    447.0399999999999,
+    0,
+    68.70700000000002
+   ],
+   "stowed_center": [
+    292.48285636069386,
+    0,
+    576.492208627572
+   ],
+   "working_width": 538.48,
+   "od": 50.799999999999955,
+   "lower_surface_height": 43.307000000000045,
+   "registration": {
+    "L": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 7.071073421224117e-8,
+     "spacer_gap": 0.12445999999999913,
+     "shaft_gap": 0.0049999659999191625
+    },
+    "R": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 5.000003966415534e-8,
+     "spacer_gap": 0.12446000000005597,
+     "shaft_gap": 0.004999965999987059
+    }
+   }
+  },
+  "bridge": {
+   "deployed_center": [
+    393.6707899999999,
+    0,
+    410.46399999999994
+   ],
+   "stowed_center": [
+    -49.418414587816784,
+    0,
+    524.0551935636196
+   ],
+   "working_width": 538.48,
+   "od": 50.800000000000004,
+   "lower_surface_height": 385.06399999999996,
+   "registration": {
+    "L": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 7.07107040664724e-8,
+     "spacer_gap": 0.12445999999999913,
+     "shaft_gap": 0.004999966000003957
+    },
+    "R": {
+     "bore_diameters": [
+      22.225
+     ],
+     "axial_overlap": 5.554980099999966,
+     "axis_error": 4.999999703159119e-8,
+     "spacer_gap": 0.12446000000005597,
+     "shaft_gap": 0.004999966000003957
+    }
+   }
+  }
+ },
+ "challenges": {
+  "kick-tread": {
+   "occurrence": "kick-tread",
+   "control": {
+    "centroid": [
+     292.48285636069016,
+     5.32001220663108e-14,
+     576.4922086275704
+    ],
+    "bounds": [
+     267.08285636069,
+     -269.24,
+     551.09220862757,
+     317.88285636068997,
+     269.24,
+     601.89220862757
+    ],
+    "volume": 132162.61161995528
+   },
+   "perturbed": {
+    "centroid": [
+     257.4829865072099,
+     5.7253817301745115e-15,
+     576.5876562027305
+    ],
+    "bounds": [
+     232.08298650721,
+     -269.24,
+     551.1876562027301,
+     282.88298650721,
+     269.24,
+     601.98765620273
+    ],
+    "volume": 132162.61161995516
+   },
+   "stowed_delta": [
+    -34.99986985348028,
+    -4.747474033613629e-14,
+    0.0954475751600512
+   ],
+   "deployed_request": [
+    0,
+    0,
+    35
+   ]
+  },
+  "kick-tread-jam": {
+   "occurrence": "kick-tread",
+   "control": {
+    "centroid": [
+     292.48285636069016,
+     5.32001220663108e-14,
+     576.4922086275704
+    ],
+    "bounds": [
+     267.08285636069,
+     -269.24,
+     551.09220862757,
+     317.88285636068997,
+     269.24,
+     601.89220862757
+    ],
+    "volume": 132162.61161995528
+   },
+   "perturbed": {
+    "centroid": [
+     212.48315383845014,
+     -1.3531631903785319e-14,
+     576.7103745136505
+    ],
+    "bounds": [
+     187.08315383845,
+     -269.24,
+     551.31037451365,
+     237.88315383845,
+     269.24,
+     602.11037451365
+    ],
+    "volume": 132162.61161995563
+   },
+   "stowed_delta": [
+    -79.99970252224003,
+    -6.673175397009612e-14,
+    0.2181658860801008
+   ],
+   "deployed_request": [
+    0,
+    0,
+    80
+   ]
+  },
+  "nose-tread": {
+   "occurrence": "nose-tread",
+   "control": {
+    "centroid": [
+     174.1739915476099,
+     -1.6508351441760047e-14,
+     736.5814408939505
+    ],
+    "bounds": [
+     148.77399154761,
+     -269.24,
+     711.18144089395,
+     199.57399154761,
+     269.24,
+     761.98144089395
+    ],
+    "volume": 132162.6116199562
+   },
+   "perturbed": {
+    "centroid": [
+     139.17412169413004,
+     -6.692925686157878e-14,
+     736.6768884691104
+    ],
+    "bounds": [
+     113.77412169413,
+     -269.24,
+     711.2768884691101,
+     164.57412169413,
+     269.24,
+     762.07688846911
+    ],
+    "volume": 132162.61161995598
+   },
+   "stowed_delta": [
+    -34.99986985347985,
+    -5.042090541981873e-14,
+    0.09544757515993751
+   ],
+   "deployed_request": [
+    0,
+    0,
+    35
+   ]
+  },
+  "bridge-tread": {
+   "occurrence": "bridge-tread",
+   "control": {
+    "centroid": [
+     -49.41841458781002,
+     -3.225724577188041e-14,
+     524.0551935636199
+    ],
+    "bounds": [
+     -74.81841458781,
+     -269.24,
+     498.65519356362006,
+     -24.01841458781,
+     269.24,
+     549.45519356362
+    ],
+    "volume": 132162.61161995586
+   },
+   "perturbed": {
+    "centroid": [
+     -84.41828444128,
+     1.9750289148297659e-16,
+     524.1506411387803
+    ],
+    "bounds": [
+     -109.81828444127999,
+     -269.24,
+     498.75064113878,
+     -59.018284441279995,
+     269.24,
+     549.55064113878
+    ],
+    "volume": 132162.61161995563
+   },
+   "stowed_delta": [
+    -34.999869853469974,
+    3.245474866336339e-14,
+    0.09544757516039226
+   ],
+   "deployed_request": [
+    0,
+    0,
+    35
+   ]
+  },
+  "Guard-tube": {
+   "occurrence": "Guard-tube",
+   "control": {
+    "centroid": [
+     152.71498772350523,
+     -2.9321800715015745e-15,
+     784.6461399034887
+    ],
+    "bounds": [
+     139.97174265507996,
+     -295.3385,
+     768.73656509981,
+     165.45823279193,
+     295.3385,
+     800.5557147071618
+    ],
+    "volume": 190540.58666007844
+   },
+   "perturbed": {
+    "centroid": [
+     210.7147720521227,
+     -4.2494445333829525e-15,
+     784.487969636066
+    ],
+    "bounds": [
+     197.9715269837,
+     -295.3385,
+     768.5783948324,
+     223.45801712055,
+     295.3385,
+     800.39754443975
+    ],
+    "volume": 190540.5866600792
+   },
+   "stowed_delta": [
+    57.999784328617466,
+    -1.317264461881378e-15,
+    -0.15817026742263351
+   ],
+   "deployed_request": [
+    0,
+    0,
+    -58
+   ]
+  },
+  "Lowerdrum": {
+   "occurrence": "Lowerdrum",
+   "control": {
+    "centroid": [
+     -286.0039999999883,
+     33.361788082898116,
+     292.0999999999971
+    ],
+    "bounds": [
+     -292.3413000000028,
+     -170.87215,
+     285.2801,
+     -279.66669999999726,
+     228.34600000000003,
+     298.91990000000004
+    ],
+    "volume": 53087.97080902133
+   },
+   "perturbed": {
+    "centroid": [
+     -286.00399999998825,
+     33.36178808289815,
+     262.0999999999969
+    ],
+    "bounds": [
+     -292.3413000000028,
+     -170.87215,
+     255.28010000000003,
+     -279.66669999999726,
+     228.34600000000003,
+     268.91990000000004
+    ],
+    "volume": 53087.9708090214
+   },
+   "stowed_delta": [
+    5.684341886080802e-14,
+    3.552713678800501e-14,
+    -30.000000000000227
+   ],
+   "deployed_request": [
+    0,
+    0,
+    -30
+   ]
+  },
+  "cheekL": {
+   "occurrence": "cheekL",
+   "control": {
+    "centroid": [
+     107.6870146928086,
+     298.3384999999998,
+     583.2887253023815
+    ],
+    "bounds": [
+     -72.81126405534054,
+     295.3385,
+     227.04974534476,
+     315.34277135641,
+     301.3385,
+     802.71678470904
+    ],
+    "volume": 423261.210021784
+   },
+   "perturbed": {
+    "centroid": [
+     107.82336837161138,
+     298.3385,
+     633.2885393787805
+    ],
+    "bounds": [
+     -72.67491037654057,
+     295.3385,
+     277.04955942116,
+     315.47912503521,
+     301.3385,
+     852.71659878544
+    ],
+    "volume": 423261.21002179227
+   },
+   "stowed_delta": [
+    0.13635367880277727,
+    2.2737367544323206e-13,
+    49.999814076398934
+   ],
+   "deployed_request": [
+    50,
+    0,
+    0
+   ]
+  },
+  "cheekL-vertical": {
+   "occurrence": "cheekL",
+   "control": {
+    "centroid": [
+     107.6870146928086,
+     298.3384999999998,
+     583.2887253023815
+    ],
+    "bounds": [
+     -72.81126405534054,
+     295.3385,
+     227.04974534476,
+     315.34277135641,
+     301.3385,
+     802.71678470904
+    ],
+    "volume": 423261.210021784
+   },
+   "perturbed": {
+    "centroid": [
+     57.687200616422444,
+     298.33849999999967,
+     583.4250789811872
+    ],
+    "bounds": [
+     -122.8110781317,
+     295.3385,
+     227.18609902356627,
+     265.34295728001,
+     301.3385,
+     802.8531383878458
+    ],
+    "volume": 423261.2100217718
+   },
+   "stowed_delta": [
+    -49.99981407638616,
+    -1.1368683772161603e-13,
+    0.13635367880567628
+   ],
+   "deployed_request": [
+    0,
+    0,
+    50
+   ]
+  }
+ },
+ "pivot_in_in_deg": [
+  4.5344682434447385,
+  9.65,
+  89.84375
+ ],
+ "plate_count": 2,
+ "former_rocker": [],
+ "fixed_axis_pairs": {
+  "nose/bend": [
+   97.38540196559225,
+   1.9895196601282805e-13,
+   46.58540196559224
+  ],
+  "nose/crest": [
+   192.62061153469517,
+   1.9895196601282805e-13,
+   141.82061153469516
+  ],
+  "nose/kick": [
+   199.06167331005716,
+   2.2737367544323206e-13,
+   148.26167331005718
+  ],
+  "nose/bridge": [
+   308.4817172633477,
+   1.7053025658242404e-13,
+   257.6817172633477
+  ],
+  "bend/crest": [
+   104.95088207347273,
+   1.9895196601282805e-13,
+   54.15088207347273
+  ],
+  "bend/kick": [
+   256.3271867301632,
+   2.2737367544323206e-13,
+   205.5271867301632
+  ],
+  "bend/bridge": [
+   232.22264920705746,
+   1.9895196601282805e-13,
+   181.42264920705745
+  ],
+  "crest/kick": [
+   292.95508733080555,
+   1.7053025658242404e-13,
+   242.15508733080557
+  ],
+  "crest/bridge": [
+   129.9999377976162,
+   1.9895196601282805e-13,
+   79.19993779761622
+  ],
+  "kick/bridge": [
+   345.899002058439,
+   1.7053025658242404e-13,
+   295.09900205843905
+  ]
+ },
+ "drive_centers": {
+  "K-P0/K-P1": {
+   "axial_offset": 0,
+   "center_distance": 154.99999999999994,
+   "pitch_length": 399.9999999999999,
+   "pitch_residual_mm": -1.1368683772161603e-13
+  },
+  "B-P0/B-P1": {
+   "axial_offset": 0,
+   "center_distance": 129.99993779761633,
+   "pitch_length": 349.99987559523265,
+   "pitch_residual_mm": -0.00012440476734809636
+  },
+  "K-reverse0/K-reverse1": {
+   "axial_offset": 0,
+   "center_distance": 50.800000000000026
+  }
+ },
+ "native": {
+  "L": {
+   "pivot": [
+    115.17549338349,
+    296.31285,
+    245.11
+   ],
+   "seat_gaps": [
+    0,
+    0,
+    0
+   ]
+  },
+  "R": {
+   "pivot": [
+    115.17549338349,
+    -296.8244,
+    245.11
+   ],
+   "seat_gaps": [
+    0,
+    0,
+    0
+   ]
+  },
+  "nose": {
+   "od": 50.80000000000001,
+   "face": 538.48,
+   "center": [
+    174.17399154761,
+    0,
+    736.58144089395
+   ],
+   "installed_bores": [
+    [
+     22.225
+    ],
+    [
+     22.225
+    ]
+   ]
+  },
+  "bend": {
+   "od": 50.800000000000004,
+   "face": 538.48,
+   "center": [
+    78.618395924942,
+    0,
+    717.79195816565
+   ],
+   "installed_bores": [
+    [
+     22.225
+    ],
+    [
+     22.225
+    ]
+   ]
+  },
+  "crest": {
+   "od": 50.8,
+   "face": 538.48,
+   "center": [
+    6.781473911786998,
+    0,
+    641.27957822831
+   ],
+   "installed_bores": [
+    [
+     22.225
+    ],
+    [
+     22.225
+    ]
+   ]
+  },
+  "kick": {
+   "od": 50.799999999999955,
+   "face": 538.48,
+   "center": [
+    292.48285636069,
+    0,
+    576.49220862757
+   ],
+   "installed_bores": [
+    [
+     22.225
+    ],
+    [
+     22.225
+    ]
+   ]
+  },
+  "bridge": {
+   "od": 50.8,
+   "face": 538.48,
+   "center": [
+    -49.41841458781,
+    0,
+    524.05519356362
+   ],
+   "installed_bores": [
+    [
+     22.225
+    ],
+    [
+     22.225
+    ]
+   ]
+  }
+ },
+ "measured_occurrences": 21,
+ "source_transfer": {
+  "team2910_source_step_sha256": "e7a8bc46e9089b77cde92dccfd62bc1eca04b54708568aba028389b17da23ea7",
+  "team1678_source_step_sha256": "368f01d7de23a1e9c0b5783400f6b2dfdca37a0ad74a74af8174f5fe1bd1944d",
+  "horizontal_scale": 1.2563207937132777,
+  "drop_mm": 118.74499999999634,
+  "reference_drop_mm": 118.745,
+  "L": {
+   "ref_vertex_count": 11,
+   "max_inverse_fit_mm": 4.112637068003169e-12
+  },
+  "R": {
+   "ref_vertex_count": 11,
+   "max_inverse_fit_mm": 4.112637068003169e-12
+  }
+ },
+ "code": {
+  "transport.js": "3e0ce59290d77baa6fca13c7b32de77624c6481a34b293e91b541971730cd542",
+  "drive-load.cjs": "ea572ed8dac50b78bd2df2c2fd8bd9cebb9ee3ea6c9b1a29592bf70b50c92eb6"
+ },
+ "samples": {
+  "baseline": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.584,
+    "bash": 0,
+    "lower": 95.981,
+    "upper": 98.993,
+    "meter": 57.294
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.005,
+    "meter": 10.829,
+    "lower": 7.959,
+    "upper": 7.908
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 840
+   },
+   "error": {
+    "normal_N": 0.0004996813324140703,
+    "penetration_mm": 0.0004991137077245966
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.3530903547017,
+     true
+    ],
+    "1": [
+     4.25,
+     46.3530903547017,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.358815431065096,
+     true
+    ],
+    "3": [
+     4.25,
+     46.358815431065096,
+     true
+    ],
+    "4": [
+     -4.25,
+     45.96308728390871,
+     true
+    ],
+    "5": [
+     4.25,
+     45.96308728390871,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679119085,
+   "time_s": 4.857222222222222,
+   "open_s": 0.7333333333333333
+  },
+  "kick-tread": {
+   "force_N": {
+    "nose": 132.517,
+    "kicker": 125.135,
+    "bend": 0,
+    "crest": 58.089,
+    "bridge": 37.357,
+    "bash": 0,
+    "lower": 96.098,
+    "upper": 98.983,
+    "meter": 57.219
+   },
+   "compression_mm": {
+    "nose": 24.565,
+    "kicker": 23.698,
+    "crest": 8.036,
+    "bridge": 6.965,
+    "meter": 10.779,
+    "lower": 7.962,
+    "upper": 7.908
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "crest": 0.9822222222222222,
+    "bridge": 1.0122222222222221
+   },
+   "compared_samples": {
+    "nose": 756,
+    "kicker": 414,
+    "crest": 114,
+    "bridge": 378
+   },
+   "error": {
+    "normal_N": 0.0004974560170580844,
+    "penetration_mm": 0.0004938799334412991
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.35345533591865,
+     true
+    ],
+    "1": [
+     4.25,
+     46.35345533591865,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.312331317268836,
+     true
+    ],
+    "3": [
+     4.25,
+     46.312331317268836,
+     true
+    ],
+    "4": [
+     -4.25,
+     46.24239573724075,
+     true
+    ],
+    "5": [
+     4.25,
+     46.24239573724075,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679118986,
+   "time_s": 4.857777777777778,
+   "open_s": 0.7333333333333333
+  },
+  "kick-tread-jam": {
+   "force_N": {
+    "nose": 167.152,
+    "kicker": 167.285,
+    "bend": 86.978,
+    "crest": 46.14,
+    "bridge": 37.963,
+    "bash": 0,
+    "lower": 0,
+    "upper": 0,
+    "meter": 57.121
+   },
+   "compression_mm": {
+    "nose": 32.078,
+    "kicker": 32.127,
+    "bend": 15.444,
+    "crest": 7.444,
+    "bridge": 6.964,
+    "meter": 10.694
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.935,
+    "bend": 1.5666666666666667,
+    "crest": 1.5888888888888888,
+    "bridge": 1.6294444444444445
+   },
+   "compared_samples": {
+    "nose": 2586,
+    "kicker": 1300,
+    "bend": 188,
+    "crest": 112,
+    "bridge": 390
+   },
+   "error": {
+    "normal_N": 0.0004999665420797328,
+    "penetration_mm": 0.0004997288229218362
+   },
+   "captured": 4,
+   "exited": 0,
+   "rec": 0,
+   "reported": 0,
+   "cross": {},
+   "gravityNm": 26.30281679118986,
+   "time_s": 8,
+   "open_s": 0.7333333333333333
+  },
+  "nose-tread": {
+   "force_N": {
+    "nose": 38.677,
+    "kicker": 46.644,
+    "bend": 19.95,
+    "crest": 46.3,
+    "bridge": 36.599,
+    "bash": 0,
+    "lower": 96.057,
+    "upper": 99.011,
+    "meter": 57.245
+   },
+   "compression_mm": {
+    "kicker": 6.873,
+    "nose": 5.622,
+    "bend": 2.616,
+    "crest": 6.622,
+    "bridge": 7.004,
+    "meter": 10.831,
+    "lower": 7.961,
+    "upper": 7.909
+   },
+   "first_s": {
+    "kicker": 0.9483333333333334,
+    "nose": 0.9688888888888889,
+    "bend": 1.015,
+    "crest": 1.0227777777777778,
+    "bridge": 1.066111111111111
+   },
+   "compared_samples": {
+    "kicker": 258,
+    "nose": 234,
+    "bend": 90,
+    "crest": 120,
+    "bridge": 804
+   },
+   "error": {
+    "normal_N": 0.0004990518500846974,
+    "penetration_mm": 0.000497326060245662
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.281137086043195,
+     true
+    ],
+    "1": [
+     4.25,
+     46.281137086043195,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.214540505553494,
+     true
+    ],
+    "3": [
+     4.25,
+     46.214540505553494,
+     true
+    ],
+    "4": [
+     -4.25,
+     46.36177881702501,
+     true
+    ],
+    "5": [
+     4.25,
+     46.36177881702501,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679119085,
+   "time_s": 4.857222222222222,
+   "open_s": 0.7333333333333333
+  },
+  "bridge-tread": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 55.774,
+    "bash": 0,
+    "lower": 0,
+    "upper": 0,
+    "meter": 57.441
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.651,
+    "meter": 10.67
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.0666666666666667
+   },
+   "compared_samples": {
+    "nose": 19202,
+    "kicker": 322,
+    "bend": 60,
+    "crest": 1090,
+    "bridge": 112
+   },
+   "error": {
+    "normal_N": 0.0004996965463348602,
+    "penetration_mm": 0.0004998906298556705
+   },
+   "captured": 4,
+   "exited": 0,
+   "rec": 0,
+   "reported": 0,
+   "cross": {},
+   "gravityNm": 26.302816791194807,
+   "time_s": 8,
+   "open_s": 0.7333333333333333
+  },
+  "Guard-tube": {
+   "force_N": {
+    "nose": 0,
+    "kicker": 0,
+    "bend": 0,
+    "crest": 0,
+    "bridge": 0,
+    "bash": 51.268,
+    "lower": 0,
+    "upper": 0,
+    "meter": 0
+   },
+   "compression_mm": {
+    "bash": 4.956
+   },
+   "first_s": {},
+   "compared_samples": {},
+   "error": {
+    "normal_N": 0,
+    "penetration_mm": 0
+   },
+   "captured": 0,
+   "exited": 0,
+   "rec": 0,
+   "reported": 0,
+   "cross": {},
+   "gravityNm": 26.30281679119085,
+   "time_s": 8,
+   "open_s": 0.7333333333333333
+  },
+  "Lowerdrum": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.584,
+    "bash": 0,
+    "lower": 15.926,
+    "upper": 0,
+    "meter": 57.294
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.005,
+    "meter": 10.829,
+    "lower": 1.195
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 840
+   },
+   "error": {
+    "normal_N": 0.0004996813324140703,
+    "penetration_mm": 0.0004991137077245966
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 0,
+   "reported": 0,
+   "cross": {},
+   "gravityNm": 26.30281679119085,
+   "time_s": 4.571666666666666,
+   "open_s": 0.7333333333333333
+  },
+  "cheekL": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.584,
+    "bash": 0,
+    "lower": 95.981,
+    "upper": 98.993,
+    "meter": 57.294
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.005,
+    "meter": 10.829,
+    "lower": 7.959,
+    "upper": 7.908
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 840
+   },
+   "error": {
+    "normal_N": 0.0004996813324140703,
+    "penetration_mm": 0.0004991137077245966
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.35275670863734,
+     true
+    ],
+    "1": [
+     4.25,
+     46.35275670863734,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.35848209711444,
+     true
+    ],
+    "3": [
+     4.25,
+     46.35848209711444,
+     true
+    ],
+    "4": [
+     -4.25,
+     45.96267838033507,
+     true
+    ],
+    "5": [
+     4.25,
+     45.96267838033507,
+     true
+    ]
+   },
+   "gravityNm": 26.886000614781835,
+   "time_s": 4.857222222222222,
+   "open_s": 0.7666666666666667
+  },
+  "cheekL-vertical": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.584,
+    "bash": 0,
+    "lower": 95.981,
+    "upper": 98.993,
+    "meter": 57.294
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.005,
+    "meter": 10.829,
+    "lower": 7.959,
+    "upper": 7.908
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 840
+   },
+   "error": {
+    "normal_N": 0.0004996813324140703,
+    "penetration_mm": 0.0004991137077245966
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.3530903547017,
+     true
+    ],
+    "1": [
+     4.25,
+     46.3530903547017,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.35881543106513,
+     true
+    ],
+    "3": [
+     4.25,
+     46.35881543106513,
+     true
+    ],
+    "4": [
+     -4.25,
+     45.963087283908386,
+     true
+    ],
+    "5": [
+     4.25,
+     45.963087283908386,
+     true
+    ]
+   },
+   "gravityNm": 26.302816791158474,
+   "time_s": 4.857222222222222,
+   "open_s": 0.7333333333333333
+  },
+  "friction": {
+   "force_N": {
+    "nose": 77.622,
+    "kicker": 77.806,
+    "bend": 10.715,
+    "crest": 38.304,
+    "bridge": 36.552,
+    "bash": 0,
+    "lower": 91.323,
+    "upper": 98.956,
+    "meter": 56.737
+   },
+   "compression_mm": {
+    "nose": 14.727,
+    "kicker": 14.811,
+    "bend": 1.328,
+    "crest": 5.523,
+    "bridge": 7.009,
+    "meter": 10.708,
+    "lower": 7.673,
+    "upper": 8.189
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9366666666666666,
+    "bend": 1.0183333333333333,
+    "crest": 1.0244444444444445,
+    "bridge": 1.0827777777777778
+   },
+   "compared_samples": {
+    "nose": 1104,
+    "kicker": 594,
+    "bend": 78,
+    "crest": 234,
+    "bridge": 1038
+   },
+   "error": {
+    "normal_N": 0.0004999514024603968,
+    "penetration_mm": 0.0004989365658207845
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 0,
+   "reported": 0,
+   "cross": {},
+   "gravityNm": 26.30281679119085,
+   "time_s": 4.969444444444444,
+   "open_s": 0.7333333333333333
+  },
+  "refinement": {
+   "force_N": {
+    "nose": 84.14,
+    "kicker": 87.163,
+    "bend": 18.658,
+    "crest": 40.799,
+    "bridge": 36.595,
+    "bash": 0,
+    "lower": 95.942,
+    "upper": 99.271,
+    "meter": 57.253
+   },
+   "compression_mm": {
+    "nose": 14.843,
+    "kicker": 15.616,
+    "bend": 2.506,
+    "crest": 5.971,
+    "bridge": 7.004,
+    "meter": 10.713,
+    "lower": 7.942,
+    "upper": 7.931
+   },
+   "first_s": {
+    "nose": 0.8980555555555556,
+    "kicker": 0.9302777777777778,
+    "bend": 0.9766666666666667,
+    "crest": 0.9844444444444445,
+    "bridge": 1.0305555555555554
+   },
+   "compared_samples": {
+    "nose": 1434,
+    "kicker": 528,
+    "bend": 180,
+    "crest": 390,
+    "bridge": 1656
+   },
+   "error": {
+    "normal_N": 0.0004986271552169796,
+    "penetration_mm": 0.0004998008923906561
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     45.93111255627898,
+     true
+    ],
+    "1": [
+     4.25,
+     45.93111255627898,
+     true
+    ],
+    "2": [
+     -4.25,
+     45.95012204984988,
+     true
+    ],
+    "3": [
+     4.25,
+     45.95012204984988,
+     true
+    ],
+    "4": [
+     -4.25,
+     45.87922057051324,
+     true
+    ],
+    "5": [
+     4.25,
+     45.87922057051324,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679119085,
+   "time_s": 4.8436111111111115,
+   "open_s": 0.7333333333333333
+  },
+  "return": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.584,
+    "bash": 0,
+    "lower": 95.981,
+    "upper": 98.993,
+    "meter": 57.294
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.005,
+    "meter": 10.829,
+    "lower": 7.959,
+    "upper": 7.908
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 840
+   },
+   "error": {
+    "normal_N": 0.0004996813324140703,
+    "penetration_mm": 0.0004991137077245966
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -4.25,
+     46.3530903547017,
+     true
+    ],
+    "1": [
+     4.25,
+     46.3530903547017,
+     true
+    ],
+    "2": [
+     -4.25,
+     46.358815431065096,
+     true
+    ],
+    "3": [
+     4.25,
+     46.358815431065096,
+     true
+    ],
+    "4": [
+     -4.25,
+     45.96308728390871,
+     true
+    ],
+    "5": [
+     4.25,
+     45.96308728390871,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679119085,
+   "time_s": 5.472777777777778,
+   "open_s": 0.7333333333333333,
+   "stowed_s": 5.466666666666667
+  },
+  "offset": {
+   "force_N": {
+    "nose": 84.298,
+    "kicker": 86.296,
+    "bend": 17.074,
+    "crest": 43.641,
+    "bridge": 36.583,
+    "bash": 0,
+    "lower": 96.312,
+    "upper": 98.883,
+    "meter": 57.229
+   },
+   "compression_mm": {
+    "nose": 14.861,
+    "kicker": 15.46,
+    "bend": 2.209,
+    "crest": 6.263,
+    "bridge": 7.013,
+    "meter": 10.82,
+    "lower": 7.983,
+    "upper": 7.896
+   },
+   "first_s": {
+    "nose": 0.8983333333333333,
+    "kicker": 0.9305555555555556,
+    "bend": 0.9772222222222222,
+    "crest": 0.985,
+    "bridge": 1.031111111111111
+   },
+   "compared_samples": {
+    "nose": 708,
+    "kicker": 264,
+    "bend": 90,
+    "crest": 198,
+    "bridge": 924
+   },
+   "error": {
+    "normal_N": 0.000499730580365565,
+    "penetration_mm": 0.0004990220992295846
+   },
+   "captured": 6,
+   "exited": 6,
+   "rec": 6,
+   "reported": 6,
+   "cross": {
+    "0": [
+     -3.5670081655282426,
+     45.92822609580216,
+     true
+    ],
+    "1": [
+     4.241799450180133,
+     45.99383266142074,
+     true
+    ],
+    "2": [
+     -3.8793867928269896,
+     46.05225642758304,
+     true
+    ],
+    "3": [
+     4.454488814231201,
+     46.00979674905191,
+     true
+    ],
+    "4": [
+     -4.256113385811448,
+     46.02529534667177,
+     true
+    ],
+    "5": [
+     4.377076570762248,
+     46.2538671100442,
+     true
+    ]
+   },
+   "gravityNm": 26.30281679119085,
+   "time_s": 6.527222222222222,
+   "open_s": 0.7333333333333333
+  }
+ },
+ "gravity": {
+  "max_table_error_Nm": 8.275478080577159e-10,
+  "peak_Nm": 26.302816791149937,
+  "holding_limit_Nm": 33.516387096774196,
+  "ratio": 96
+ },
+ "limits": [
+  "All measurement distances are millimetres. Position traces and opening-plane crossings are in inches. Contact reports are from the same numerical model, instrumented and recomputed from ball velocities and installed cylinder dimensions. Normal comparisons use nominal 5200 N/m stiffness and 17 N s/m damping. These are assumed parameters.",
+  "Only selected STEP solids and contacts were checked. Gear teeth use nominal angular registration. Validate tooth contact, belt tension, shaft locking, joint strength, deflections, impact protection and tolerances on hardware.",
+  "Each geometric trial translates one isolated solid from the installed assembly, reopens STEP and transfers its measured displacement to the register for a new run. This is a model sensitivity test. Forward motion uses a reduced synchronized drive. Gear reduction and efficiency still require physical qualification.",
+  "Prototype review only. The sweep samples, applied shifts and reduced ball solver do not certify all contacts, field legality or climb safety."
+ ]
+}

@@ -41,7 +41,7 @@ module.exports=m=>{
   }
  }
  // Matched light hollow shafts, stock half-width rollers and split spacers.
- const map={nose:'nose',bend:'bend',crest:'crest',kick:'kicker',bridge:'bridge',Lowerdrum:'lower',Upperdrum:'upper'}
+ const map={Lowerdrum:'lower',Upperdrum:'upper'}
  for(const [name,k] of Object.entries(map)){
   const offsets=m.transport.wheels[k],w=name.endsWith('drum')?1:.5
   const saved=parts.filter(p=>p.id.startsWith(name+'-W')).sort((a,b)=>+a.id.split('-W')[1]-b.id.split('-W')[1])

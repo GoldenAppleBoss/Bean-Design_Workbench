@@ -1,0 +1,370 @@
+{
+  "source": {
+    "team": 2910,
+    "season": 2026,
+    "assembly": "Pivoting Intake Assembly",
+    "asset": "step-95cdc707932c0ed4da8adc859b489ae94183fc85b5099f595863ae3cdf684989",
+    "sha256": "e7a8bc46e9089b77cde92dccfd62bc1eca04b54708568aba028389b17da23ea7",
+    "parent_sha256": "07896b626b804b79299f63559bea1aa1745309d18b540b0561ab04bfaa536288",
+    "product_definition": 134277,
+    "root_path": [
+      25,
+      11475,
+      134277
+    ],
+    "occurrence": 134280,
+    "snapshot": "Onshape workspace 3dc64f602735252892b0e47b (exact microversion unknown)",
+    "solids": 262
+  },
+  "method": "Hash-check the local STEP, use OCCT STEPControl_Reader.TransferRoots, traverse solids in TopExp_Explorer order from zero, measure cylinders through BRepAdaptor_Surface, and measure outer limits with BRepBndLib.AddOptimal. Indices identify this export. Competition configuration and settings unconfirmed.",
+  "frame": "Millimeters unless noted. Side view [forward, up] = [-STEP Y, STEP Z]. Axles parallel to STEP X.",
+  "rollers": [
+    {
+      "location": "nose",
+      "surface": 239,
+      "core": 238,
+      "axle": 237,
+      "center_mm": [
+        610.318573,
+        160.655
+      ],
+      "from_nose_mm": [
+        0.0,
+        0.0
+      ],
+      "from_nose_in": [
+        0.0,
+        0.0
+      ],
+      "pitch_from_nose_in": 0.0,
+      "tread_od_mm": 53.975,
+      "tread_id_mm": 50.8,
+      "tread_span_mm": 574.675,
+      "core_span_mm": 612.775,
+      "both_cheeks_stepped_holes_diameter_depth_mm": [
+        [
+          6.5278,
+          8.73125
+        ],
+        [
+          9.906,
+          6.35
+        ]
+      ]
+    },
+    {
+      "location": "floor",
+      "surface": 194,
+      "core": 187,
+      "axle": 195,
+      "center_mm": [
+        483.148824,
+        41.91
+      ],
+      "from_nose_mm": [
+        -127.169749,
+        -118.745
+      ],
+      "from_nose_in": [
+        -5.006683031,
+        -4.675
+      ],
+      "pitch_from_nose_in": 6.85,
+      "tread_od_mm": 34.925,
+      "tread_id_mm": 31.75,
+      "tread_span_mm": 585.851,
+      "core_span_mm": 633.364875,
+      "both_cheeks_stepped_holes_diameter_depth_mm": [
+        [
+          4.9784,
+          9.92505
+        ],
+        [
+          8.128,
+          5.1562
+        ]
+      ]
+    },
+    {
+      "location": "intermediate",
+      "surface": 168,
+      "core": 178,
+      "axle": 179,
+      "center_mm": [
+        447.675,
+        102.52354
+      ],
+      "from_nose_mm": [
+        -162.643573,
+        -58.13146
+      ],
+      "from_nose_in": [
+        -6.403290276,
+        -2.288640157
+      ],
+      "pitch_from_nose_in": 6.8,
+      "tread_od_mm": 34.925,
+      "tread_id_mm": 31.75,
+      "tread_span_mm": 585.851,
+      "core_span_mm": 633.364875,
+      "both_cheeks_stepped_holes_diameter_depth_mm": [
+        [
+          4.9784,
+          9.92505
+        ],
+        [
+          8.128,
+          5.1562
+        ]
+      ]
+    }
+  ],
+  "overhead_crossmember": {
+    "solid": 259,
+    "center_mm": [
+      611.1875,
+      217.805
+    ],
+    "dimensions_XYZ_mm": [
+      660.4,
+      50.8,
+      50.8
+    ]
+  },
+  "common_moving_plates": {
+    "solids": [
+      254,
+      258
+    ],
+    "positive_X_range_mm": [
+      330.2,
+      345.28125
+    ],
+    "negative_X_range_mm": [
+      -345.28125,
+      -330.2
+    ],
+    "plate_envelope_XYZ_mm": [
+      15.08125,
+      305.950388,
+      217.17
+    ],
+    "nose_to_floor_relief": {
+      "radius_mm": 112.769724,
+      "center_mm": [
+        610.318573,
+        22.485276
+      ],
+      "angle_deg": 81.3154
+    },
+    "outline_method": "Largest X-normal plane on solid 254, sample its outer wire at 0.35 mm chord deflection. Rounded points in side-view frame. Interior holes and details omitted. Inspection sketch only.",
+    "outline_mm": [
+      [
+        354.012,
+        149.225
+      ],
+      [
+        425.45,
+        149.225
+      ],
+      [
+        428.625,
+        148.374
+      ],
+      [
+        430.949,
+        146.05
+      ],
+      [
+        431.8,
+        142.875
+      ],
+      [
+        431.8,
+        102.524
+      ],
+      [
+        432.353,
+        98.37
+      ],
+      [
+        433.974,
+        94.505
+      ],
+      [
+        469.448,
+        33.892
+      ],
+      [
+        472.992,
+        29.709
+      ],
+      [
+        477.749,
+        26.982
+      ],
+      [
+        483.149,
+        26.035
+      ],
+      [
+        488.664,
+        27.024
+      ],
+      [
+        493.492,
+        29.867
+      ],
+      [
+        497.032,
+        34.21
+      ],
+      [
+        498.842,
+        39.513
+      ],
+      [
+        502.371,
+        55.11
+      ],
+      [
+        508.071,
+        70.05
+      ],
+      [
+        515.827,
+        84.035
+      ],
+      [
+        525.483,
+        96.781
+      ],
+      [
+        536.845,
+        108.034
+      ],
+      [
+        549.684,
+        117.567
+      ],
+      [
+        563.743,
+        125.187
+      ],
+      [
+        578.738,
+        130.743
+      ],
+      [
+        594.368,
+        134.121
+      ],
+      [
+        610.319,
+        135.255
+      ],
+      [
+        618.436,
+        136.541
+      ],
+      [
+        625.759,
+        140.272
+      ],
+      [
+        631.571,
+        146.083
+      ],
+      [
+        635.302,
+        153.406
+      ],
+      [
+        636.587,
+        161.524
+      ],
+      [
+        636.587,
+        236.855
+      ],
+      [
+        635.737,
+        240.03
+      ],
+      [
+        633.412,
+        242.354
+      ],
+      [
+        630.237,
+        243.205
+      ],
+      [
+        586.358,
+        243.205
+      ],
+      [
+        585.226,
+        243.103
+      ],
+      [
+        352.786,
+        200.971
+      ],
+      [
+        350.575,
+        200.16
+      ],
+      [
+        334.075,
+        190.633
+      ],
+      [
+        331.558,
+        188.117
+      ],
+      [
+        330.637,
+        184.68
+      ],
+      [
+        330.637,
+        165.627
+      ],
+      [
+        331.558,
+        162.189
+      ],
+      [
+        334.075,
+        159.673
+      ],
+      [
+        350.575,
+        150.146
+      ]
+    ]
+  },
+  "hinge_region": {
+    "solids": [
+      119,
+      206,
+      243,
+      253
+    ],
+    "common_large_bore_axis_mm": [
+      273.05,
+      169.8625
+    ],
+    "transverse_tie_solid": 256,
+    "tie_center_mm": [
+      353.72938,
+      156.495543
+    ]
+  },
+  "interpretation": [
+    "Each of the three continuous outer sleeves has a matching core and axle. Its axis is concentric with a stepped hole in both moving plates. Outer tread wall thickness is 1.5875 mm.",
+    "The same rigid plate surrounds all three fastener holes on each side. Its rounded lower lug captures the low axle. The inward arc between that lug and the nose preserves pickup clearance. There is no separate swinging floor carrier among these three axes.",
+    "The source fixes the relative pattern of these centers only. Bearing design, drive ratio, belt tension, clearances, strength and scoring on another robot require separate checks."
+  ]
+}

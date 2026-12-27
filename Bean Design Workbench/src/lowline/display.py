@@ -49,6 +49,6 @@ def pack(model, positions, shapes):
             group.append([base64.b64encode(a).decode("ascii") for a in (v, f)])
         by_id[name] = lookup[digest]
     data = json.dumps(dict(byId=by_id, mesh=group), separators=(',', ':'))
-    out = Path(model).parent/'low-fabricated-e.js'
+    out = Path(model).parent/'low-fabricated-f.js'
     out.write_text("globalThis.LowFabricated="+data+"\n", encoding='ascii', newline='\n')
     print(len(by_id), "custom placements,", len(group), "display meshes,", len(data), "bytes")

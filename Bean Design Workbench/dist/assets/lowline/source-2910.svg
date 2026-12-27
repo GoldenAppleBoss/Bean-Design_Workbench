@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Measured side view of the Team 2910 pivoting intake. One cheek carries the nose, intermediate and floor roller axes.">
+<rect width="1200" height="900" fill="#f7fafb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#1b3346">
+<text x="58" y="54" font-size="17" font-weight="700" letter-spacing="2" fill="#16746d">TEAM 2910  /  2026  /  REFERENCE GEOMETRY</text>
+<text x="56" y="102" font-size="35" font-weight="700">Three continuous rollers on one pair of side plates</text>
+<text x="58" y="137" font-size="18" fill="#4a6171">Measured from Pivoting Intake Assembly · PD 134277 · Side view · Forward to the right</text>
+<polygon points="196.83,425.29 389.71,425.29 398.29,427.59 404.56,433.86 406.86,442.44 406.86,551.39 408.35,562.6 412.73,573.04 508.51,736.69 518.08,747.99 530.92,755.35 545.5,757.91 560.39,755.24 573.43,747.56 582.99,735.83 587.87,721.51 597.4,679.4 612.79,639.07 633.73,601.31 659.8,566.89 690.48,536.51 725.15,510.77 763.11,490.2 803.59,475.19 845.79,466.07 888.86,463.01 910.78,459.54 930.55,449.47 946.24,433.78 956.32,414.0 959.78,392.09 959.78,188.69 957.49,180.12 951.21,173.84 942.64,171.55 824.17,171.55 821.11,171.82 193.52,285.58 187.55,287.77 143.0,313.49 136.21,320.28 133.72,329.56 133.72,381.01 136.21,390.29 143.0,397.08 187.55,422.81" fill="#dce8ef" stroke="#26475d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 545.5 715.04 L 888.86 394.43" stroke="#14726c" stroke-width="2.4" stroke-dasharray="9 6"/>
+<g transform="translate(738,583) rotate(-43)"><rect x="-53" y="-15" width="106" height="30" rx="5" fill="#f7fafb"/><text x="0" y="7" text-anchor="middle" font-size="19" font-weight="600" fill="#14726c">6.850 in</text></g>
+<path d="M 449.72 551.39 L 888.86 394.43" stroke="#14726c" stroke-width="2.4" stroke-dasharray="9 6"/>
+<g transform="translate(718,467) rotate(-19.65)"><rect x="-53" y="-15" width="106" height="30" rx="5" fill="#f7fafb"/><text x="0" y="7" text-anchor="middle" font-size="19" font-weight="600" fill="#14726c">6.800 in</text></g>
+<circle cx="888.86" cy="394.43" r="72.86625000000001" fill="#14726c" fill-opacity=".15" stroke="#14726c" stroke-width="3.2"/><circle cx="888.86" cy="394.43" r="8.81253" fill="white" stroke="#203c50" stroke-width="2"/><path d="M 874.86 394.43 h 28 M 888.86 380.43 v 28" stroke="#203c50" stroke-width="1.8"/>
+<circle cx="545.5" cy="715.04" r="47.14875" fill="#14726c" fill-opacity=".15" stroke="#14726c" stroke-width="3.2"/><circle cx="545.5" cy="715.04" r="6.72084" fill="white" stroke="#203c50" stroke-width="2"/><path d="M 531.5 715.04 h 28 M 545.5 701.04 v 28" stroke="#203c50" stroke-width="1.8"/>
+<circle cx="449.72" cy="551.39" r="47.14875" fill="#14726c" fill-opacity=".15" stroke="#14726c" stroke-width="3.2"/><circle cx="449.72" cy="551.39" r="6.72084" fill="white" stroke="#203c50" stroke-width="2"/><path d="M 435.72 551.39 h 28 M 449.72 537.39 v 28" stroke="#203c50" stroke-width="1.8"/>
+<rect x="822.63" y="171.55" width="137.16" height="137.16" fill="none" stroke="#587687" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="300,523 355,523 398,543" stroke="#577285" stroke-width="1.8" fill="none"/><text x="62" y="529" font-weight="650" font-size="20">Intermediate</text><text x="62" y="555" fill="#496276" font-size="17">Ø 1.375 in · solid 168</text>
+<polyline points="386,709 471,709 487,711" stroke="#577285" stroke-width="1.8" fill="none"/><text x="167" y="716" font-weight="650" font-size="20">Floor roller</text><text x="167" y="742" fill="#496276" font-size="17">Ø 1.375 in · solid 194</text>
+<polyline points="970,394 987,377 997,377" stroke="#577285" stroke-width="1.8" fill="none"/><text x="1003" y="370" font-weight="650" font-size="20">Nose</text><text x="1003" y="396" fill="#496276" font-size="17">Ø 2.125 in</text>
+<polyline points="961,234 979,221 997,221" stroke="#577285" stroke-width="1.8" fill="none"/><text x="1004" y="217" font-weight="650" font-size="20">Crossmember</text><text x="1004" y="243" fill="#496276" font-size="17">2 in square</text>
+<polyline points="448,303 403,303 388,270" stroke="#577285" stroke-width="1.8" fill="none"/><text x="464" y="311" font-weight="650" font-size="20">One continuous cheek</text><text x="464" y="337" fill="#496276" font-size="17">Solids 254 and 258</text>
+<polyline points="813,684 786,684 762,490" stroke="#577285" stroke-width="1.8" fill="none"/><text x="827" y="695" font-weight="650" font-size="20">Relief arc</text><text x="827" y="721" fill="#496276" font-size="17">R 112.77 mm</text>
+<path d="M 58 802 H 1142" stroke="#b9cdd7"/>
+<text x="58" y="836" font-size="18" fill="#304e63">Dashed lines show center distances. Green circles show tread diameters. The blue silhouette follows the measured cheek.</text>
+<text x="58" y="867" font-size="17" fill="#496276">Source study only. Secondary holes, fasteners and drivetrains omitted. Summit dimensions are recorded separately.</text>
+</g></svg>
