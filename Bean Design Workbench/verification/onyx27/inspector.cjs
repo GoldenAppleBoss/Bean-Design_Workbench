@@ -92,7 +92,7 @@ async function main() {
     const ref = baseline.find(test => test.start === name)
     if (r.handoff !== ref.inspector_handoff_s || r.time !== ref.inspector_completed_s ||
         r.field !== (name !== 'floor') || !r.done || !r.phase.includes('ring held') ||
-        !(r.capGap>0 && r.jointGap>0) || r.escape || r.blocked || r.skips || !(r.handoff>0 && Math.round(r.handoff*60)<78) ||
+        !(r.surfaceChecks>0) || r.escape || r.blocked || r.skips || !(r.handoff>0 && Math.round(r.handoff*60)<78) ||
         !Number.isFinite(r.rise) || Math.round(r.rise*60)>=15) failures.push(name)
   }
   assert.deepEqual(failures,[])
@@ -168,5 +168,5 @@ function readResult(){
            skips:f.peak21.skips,tray:f.pose.tray??(2.43*f.pose.deploy),placed,z:p?.z}
  }
  if(!f.done&&f.time<3.65)return null
- return {...window.test31,capGap:f.peak21.capGap,jointGap:f.peak21.jointGap,ground:f.groundAt,touch:f.touchAt,handoff:f.handoffSeconds,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,skips:f.peak21.skips}
+ return {...window.test31,surfaceChecks:f.peak21.surfaceChecks,detailLoads:f.peak21.detailLoads||0,ground:f.groundAt,touch:f.touchAt,handoff:f.handoffSeconds,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,skips:f.peak21.skips}
 }

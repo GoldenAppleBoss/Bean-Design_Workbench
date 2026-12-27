@@ -1,5 +1,7 @@
 # Onyx • Citrus intake
 
+The [current carriage build](../../verification/onyx27/impact-reducer/README.md) starts from the published Citrus revision. Use it for the reinforced guides, fixed stops, output spindle and inspector. The older intake scripts below reproduce their respective historical revisions.
+
 ![Deployed intake on Onyx](deployed.png)
 
 The four rollers, roller motor, side belts and pulleys come from the [1678 Epsilon assembly](https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944). The Onyx installation uses a different pivot, bumper relief in the side plates, a deployment gear train and a fixed shaft with eight green transfer wheels. The green shaft is an Onyx part. Epsilon's indexer is outside the intake assembly.

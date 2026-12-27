@@ -9,26 +9,17 @@ node climb.cjs low summit heavy sag heavysag off off-summit miss slip
 node climb.cjs cut2.6 heavysagcut3 cut3.55 heavysagcut4.2 cut4.75 heavysagcut5 cut5.5 heavysagcut6 cut6.5 heavysagcut7.1 cut7.8 heavysagcut8.5 cut9 heavysagcut9.5 cut9.9 heavysagcut10.5 cut11.1 heavysagcut11.4 cut11.75 heavysagcut11.9 cut12
 ```
 
-### Stowed intake
+### Carriage, guides and impact clearance
 
-`V21-RETURN` now meets both plates. The old 0.073449 in opening was the distance between the flange edge and the end of the positive-Y bearing web. Extending the web by 0.200 in along −X provides a full seating face. The return is a straight 0.250 in plate cut from the same outside datum. Its additional thickness runs toward +X. It also closes the 0.0005 in rounding gap at the bulkhead. These are dimensional changes to two parts. No added solids, filler, or fasteners are included.
+The [engineering review](loads.md) covers Onyx's loaded clearance, the limits of the 5g calculation and checks that need hardware. [Build instructions](impact-reducer/README.md) describe the current generator sequence. The original V21 web, studs, return and mount are retired. The old web generator in src/onyx-intake is historical.
 
-| Native STEP interface | Face separation (in) | Shared area (in²) | Interference volume (in³) |
-|---|---:|---:|---:|
-| Return to V21-BRIDGE1 | 0 | 0.339656 | 0 |
-| Return to V21-MOUNT | 0 | 0.362502 | 0 |
+Run `python verification/onyx27/clearance.py .` from the Workbench root to check the rigid stroke and centers. The [full sweep](impact-load/clearance.txt) covers 659 elevator components against 152 intake components. The [guide analysis](impact-guide/guide.md) covers engagement and the belt clamps. The [load model](impact-load/impact.md) covers supported, backdriven and elevated poses.
 
-The STEP generator reimports the machined solids and checks distance, common area and intersection volume, with tolerances of 0.000001 in, 0.000001 in² and 0.0000001 in³ respectively. It preserves the original assembly frames. The rotating S1200 hub clears the thicker return by 0.053 in unloaded. The fit check establishes face contact. It does not establish the strength of the physical joint.
-
-From the Workbench root, run `python verification/onyx27/clearance.py .` with NumPy. This separately measures the contact footprints using the packed triangles. With the arm and wrist at home, extend each elevator part’s travel box from 0.5 in of horizontal rollback through unbounded positive travel. This includes the simulated overshoot on descent. Account for all roller spin angles using circumscribed cylinders. The closest of 642 × 144 pairs has at least 0.12445 in separation. The inspector also checks the articulated mechanism at each motion sample. See [loaded clearance and limitations](loads.md) and the [numerical results](deflection.json).
-
-For repeatable ring contacts, the solver uses the main web section and a sheet blank for distant piece queries. Both are refined before the piece could touch any differing surface. For a nearby ring, the guard measures the 36 individual ball colliders and allows for translation, rotation and 0.5 in of extra distance. The Gemstone uses the finished parts. Robot self-contact always uses the complete solids. The reported `capGap` and `jointGap` are distances remaining **outside** the piece guard, not the roller-to-carriage clearance. Run `node verification/onyx27/joint.cjs` to verify refinement with the colliders both initially present and initially absent. This geometric probe is separate from timed runs.
-
-To reproduce the solids, run `python <workbench>/src/onyx-intake/repack.py <workbench>` in an empty temporary directory with CadQuery and the pinned Git object available. From the Workbench root, copy the generated Onyx-27 STEP delta and manifest to `dist/step/`, retain both mesh JSON files in the temporary directory, and run `node src/onyx-intake/repack.cjs . <temporary-directory>`. Run `node src/onyx-vision/verify.mjs --seal` to hash and check all STEP references. Rebuild Playground and the Workbench to distribute the updated assets.
+The inspector uses the installed triangle surfaces to resolve ambiguous contacts between the reinforced web, output, fixed drum and guides. To keep unrelated contacts repeatable in Rapier, the broad phase reserves spatial cells with zero collision groups. Those cells cannot apply contact forces. The physical meshes load when the ring approaches within a one-step motion allowance plus a 0.24 in guard. Run `node verification/onyx27/joint.cjs` from the Workbench root to move the ring to every changed mesh in turn, compare loaded vertices with the CAD and confirm the cells cannot interact. This probe runs separately from Play.
 
 ### CAD inspector regression
 
-Run `node verification/onyx27/inspector.cjs` from the Workbench root with Chrome installed. It opens a fresh standalone inspector for each of 43 cases. The [Chrome results](scoring-results.json) include 31 pickup starts and field and floor runs of L1, L2, Classifier, Gemstone, Low and Summit. The checks require exact pickup handoff and completion times against the [original 31 starts](../../src/onyx-intake/pickup-results.json), a stowed tray throughout elevator motion, successful field placement or unloaded operation, and no blocked steps or skipped teeth. The baseline is the last public build before the joint revision. All 43 runs are checked against the same simulation clocks.
+Run `node verification/onyx27/inspector.cjs` from the Workbench root with Chrome installed. It opens a fresh standalone inspector for each of 43 cases. The [Chrome results](scoring-results.json) include 31 pickup starts and field and floor runs of L1, L2, Classifier, Gemstone, Low and Summit. The checks require exact pickup handoff and completion times against the [original 31 starts](../../src/onyx-intake/pickup-results.json), a stowed tray throughout elevator motion, successful field placement or unloaded operation, and no blocked steps or skipped teeth. The baseline is the pre-change main at 64fba74. All 43 runs are checked against the same simulation clocks.
 
 For a full-robot STEP check after the Workbench build, run `node verify-onyx.mjs`. The inspector’s export check and the STEP manifest must use the same packed CAD digest.
 

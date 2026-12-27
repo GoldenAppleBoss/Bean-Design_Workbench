@@ -1,5 +1,4 @@
-// Exercise both refinement paths in the shipping solver, independently of
-// timed Play runs. Moving a probe here is a geometry test, never a pickup.
+// Probe the loaded inspector's real contact shapes independently of Play.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -16,36 +15,40 @@ s=(s.slice(0,s.indexOf('function dF('))+s.slice(s.indexOf('var aQ = $e(Fh()'),s.
 const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor
 new AsyncFunction('assert',s+`
 await j9()
-for(const active of [true,false]){
- const f=new sS({fieldEnabled22:false,mode:'intake',scene:{},root:{},b:{m:Dg.strata}})
- f.syncVisuals=()=>{}
- f.reset()
- try {
-   const link=f.cadPhysics.links.find(l=>l.key==='Carriage')
-   const web=link.boxes.find(b=>b.id==='V21-BRIDGE1')
-   const flange=link.boxes.find(b=>b.id==='V21-RETURN')
-   function probe(x,y,z){
-     const pt=new Gg.Vector3(x*hI,y*hI,z*hI).applyMatrix4(link.mat)
-     f.ringBody.setTranslation(pt,true)
-     f.world.propagateModifiedBodyPositionsToColliders()
-     update20(f,1,true)
-   }
-   if(active)probe(-9.6,7.2,23.2)
-   assert.equal(web.on,active)
-   assert.equal(flange.on,active)
-   assert(web.finish&&flange.finish)
-   probe(-9.6,7.2,15.7)
-   assert(web.on&&flange.on)
-   assert(!web.finish&&!flange.finish)
-   const x=web.c.vertices().filter((_,i)=>i%3===0)
-   assert(Math.abs(Math.min(...x)/hI+9.712)<.00001)
-   assert(Math.abs(2*flange.c.halfExtents().x/hI-.250)<.00001)
-   // Rapier commits collider translations relative to kinematic parents
-   // during the world step, as it does in the inspector.
-   f.world.step()
-   const pt=new Gg.Vector3(-9.48*hI,7.19*hI,15.7*hI).applyMatrix4(link.mat)
-   assert(flange.c.containsPoint(pt))
-   console.log('Verified full land and quarter-inch return, initially active:',active)
- } finally { f.world.free() }
-}
+const f=new sS({fieldEnabled22:false,mode:'intake',scene:{},root:{},b:{m:Dg.strata}})
+f.syncVisuals=()=>{}
+f.reset()
+try {
+ const d=globalThis.onyxData,ring=f.ringBody
+ let checked=0
+ const ids=new Set()
+ for(const link of f.cadPhysics.links)for(const box of link.boxes){
+   if(!box.detail)continue
+   const {k,m}=box.detail
+   const v=d.mesh[k][0]
+   const aim=new Gg.Vector3(...v.slice(0,3)).multiplyScalar(.001).applyMatrix4(m).multiplyScalar(hI).applyMatrix4(link.mat)
+   // Use a real sphere on the torus, including the ring's orientation.
+   const p=aim.clone().sub(ring.collider(0).translation()).add(ring.translation())
+   ring.setTranslation(p,true)
+   f.world.propagateModifiedBodyPositionsToColliders()
+   update20(f,1,true)
+   assert(box.on,box.id+' did not load at its surface')
+   assert(box.c.collisionGroups()!==0,box.id)
+   const contact=box.c.vertices()
+   assert.equal(contact.length,v.length,box.id)
+   for(let i=0;i<contact.length;i++)assert(Math.abs(contact[i]-v[i]*.0000254)<1e-6,box.id)
+   for(const l of f.cadPhysics.links)for(const b of l.boxes)
+     if(b.slot)assert.equal(b.slot.collisionGroups(),0)
+   ids.add(box.id)
+   checked++
+ }
+ for(const id of ['DR-MOUNTL-0','DR-MOUNTR-0','S0826','S1061','T0151','T0164','IMP-R-4','S0615','S0757'])assert(ids.has(id),id)
+ // A triangle pair separated inside its overlapping axis-aligned bins,
+ // and the same pair translated into positive intersection.
+ const tri={a:[0,0,0],b:[1,0,0],c:[0,1,0]}
+ const other={a:[.8,.6,0],b:[1,.6,0],c:[.8,1,0]}
+ assert(!overlapFaces(tri,other,0))
+ assert(overlapFaces(tri,other,.55))
+ console.log('Verified all',checked,'installed contact meshes and the independent broad-phase cells')
+} finally {f.world.free()}
 `)(assert).catch(e=>{console.error(String(e.stack).slice(0,700));process.exitCode=1})

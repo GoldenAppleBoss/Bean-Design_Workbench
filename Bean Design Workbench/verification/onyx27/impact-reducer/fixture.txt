@@ -1,0 +1,11 @@
+S1061 output running clearance 0.003999999999986202
+S1200 output running clearance 0.0004999999999406514
+S1202 output running clearance 0.0006999945171573388
+S1076 output running clearance 0.010909251660223475
+All five faces seated. Four bolt heads seated. No screw/head overlap.
+Nominal thread engagement in: 0.22
+Smallest screw-to-arm static gap in: 0.10499999691627257
+Round core torsion MPa, 78 Nm 289.48721669438424
+Broach peak MPa on six half-flats, 78 Nm 426.3051155977661
+Screen at 78 Nm plus full horizontal 5g and gravity, two bolts engaged
+N per fastener, MPa shear / bearing / lug tearout 1646.578 145.636 136.687 112.185

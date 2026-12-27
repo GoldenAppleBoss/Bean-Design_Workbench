@@ -10,7 +10,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,467 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,482 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -34,9 +34,9 @@ The stowed intake has 0.09 in of nominal front frame clearance. In the default f
 
 ## Ring scoring
 
-The elevator travels with the intake stowed. A 0.200 in extension on the positive-Y bearing web seats the new 0.250 in torque return against the web. Its opposite end meets the bulkhead. The calculated minimum unloaded clearance to the intake is 0.124 in with the arm at home. The rotating hub has 0.053 in nominal clearance to the return.
+The elevator travels with the intake stowed. Both carriers have integral captured slides and toothed belt seats. Each pressure bar clamps eight pitches of the lower HTD run. The right carrier, torque return and reducer bulkhead form a single machined part. Four through screws retain both stationary rings. A one-piece output spindle drives the matching 7/16-inch hex socket in the pivot boss.
 
-The loaded result assumes a joined return, restrained reducer, correctly supported guides and an attached belt. The CAD leaves the guide engagement and attachment details unresolved. Verify them before relying on a physical clearance margin. See the [load study and required checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/loads.md).
+With the arm at home, the nominal clearance to the stowed intake is 0.124 in. The fixed towers support the stowed straps. A horizontal 5g load plus gravity leaves approximately 0.05 in of estimated clearance after allowances near the roller, assuming seated joints. The force response of the travel pads, belt capacity and raised-mast response to a collision still need physical verification. See the [load study and required checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/loads.md).
 
 The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 

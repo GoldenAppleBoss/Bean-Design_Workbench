@@ -1,0 +1,8 @@
+Linear target pair N/mm, single pad peak N, psi, MPa 8611.12833336778 3280.8398950131236 7430.607991913664 51.23223864491609
+Pad area (in^2), secant modulus target (MPa) 0.09925999999999974 122.9573727477986
+stroke, incompressible area demand, slot area (in^2) 0.03 0.17015999999999956 0.190076
+stroke, incompressible area demand, slot area (in^2) 0.034 0.18807157894736795 0.190076
+2 J plus 133.5 N compression (in) 0.027450118738298574
+Rear bearing, edge shear, backup shoulder bearing at nominal load (ksi) 0.975012887959438 6.476888451274602 28.851594010223295
+Effective height (in), bending, shear and equivalent stress (ksi) 0.86 122.65999743727009 17.384400124387533 126.30173029046563
+Effective height (in), bending, shear and equivalent stress (ksi) 0.596 176.99261375176556 25.084872662706843 182.2474631708061

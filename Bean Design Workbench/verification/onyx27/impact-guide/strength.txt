@@ -1,0 +1,17 @@
+{'Mast1': np.float64(1.822), 'Mast2': np.float64(2.291), 'Carriage': np.float64(2.776), 'Arm': np.float64(0.585), 'Wrist': np.float64(4.549)}
+Carriage: 9.656 kg, peak normal 200.34 lbf, lateral 116.91 lbf, balanced axial/side 50.42 lbf, full yaw reaction axial/side 63.88 lbf
+Equivalent drive demand, balanced (N, Nm, motor A) 448.58097211052353 12.136959445020771 78.2189955939702
+One belt force, initial and peak tight-side (N) 224.29048605526177 235.6529828691422 451.3059657382844
+Teeth N (8 share / 3 share / single) 28.03631075690772 74.76349535175392 224.29048605526177
+M3 tensile (N), combined (MPa), tap shear (MPa) 412.1452430276309 90.58134236027242 21.245328809605816
+Clamp bending (MPa) 18.494823535089328
+One belt force, initial and peak tight-side (N) 284.138752254208 293.1964719058072 566.3929438116144
+Teeth N (8 share / 3 share / single) 35.517344031776 94.71291741806932 284.138752254208
+M3 tensile (N), combined (MPa), tap shear (MPa) 442.06937612710396 100.58472342752938 22.787862801677377
+Clamp bending (MPa) 23.42986621878944
+Mast2: 11.947 kg, peak normal 759.24 lbf, lateral 985.54 lbf, balanced axial/side 62.38 lbf, full yaw reaction axial/side 192.64 lbf
+Minimum engagement (in) 2.3418851743820888
+Stress envelope (ksi) {'bearing_normal': 7.26, 'bearing_lateral': 13.15, 'male_root': 23.72, 'female_root': 27.19, 'flange': 13.98}
+Mast1: 13.768 kg, peak normal 1517.16 lbf, lateral 2050.58 lbf, balanced axial/side 71.90 lbf, full yaw reaction axial/side 345.09 lbf
+Minimum engagement (in) 2.3418851743820888
+Stress envelope (ksi) {'bearing_normal': 14.5, 'bearing_lateral': 27.36, 'male_root': 47.5, 'female_root': 55.46, 'flange': 29.08}
