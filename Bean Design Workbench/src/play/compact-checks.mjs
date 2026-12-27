@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {liner,leadRoller} from './bio-channel.mjs'
+// The v5.6 archive predates the v6.4 receiver liners.
+const liner={open:.1535+.070*48.5/85,tip:.600}
+import {leadRoller} from './bio-channel.mjs'
 
 const model=v=>JSON.parse(gunzipSync(readFileSync(new URL('../../dist/play/biobean'+v+'.bin',import.meta.url))))
 const base=model('5.4'),current=model('5.6')

@@ -617,7 +617,7 @@ export class BeforeCore{
   }
   if(b.mouthTo)b.deployTo=0
   const fold=!b.deploy&&(b.acquiring||seated(b))?b.mouthTo:0
-  // The liner tip sweeps beyond the deployed tread. Reserve the extra
+  // Keep the existing protective sweep for the tread and guards. Reserve the extra
   // 127 mm half-length of an end-on Seed and clearance for the guards.
   const next=moveMouth(b.mouth,fold,dt)
   const c=cos(b.a),s=sin(b.a)
@@ -646,7 +646,7 @@ export class BeforeCore{
     const {yaw,roll}=facing(q,b.a)
     const gap=this.contactFace(b,q)
     if(gap<0)return false
-    if(atWall&&side>liner.half+.004+.07366+.05334*abs(cos(yaw)))return false
+    if(atWall&&side>liner.half+.0016+.07366+.05334*abs(cos(yaw)))return false
     if(abs(roll)<=mouth.roll&&side<=opening(yaw)){
      if(gap<=.156||c*b.vx+s*b.vy>.1||f<=rollerReach(yaw,q.z,q.r)&&cornerStop())return false
     }

@@ -53,7 +53,12 @@ for(let i=0;i<pickupI.length;i++){
  const a=(10-i)*15.5*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
  const x=.329+.2562232*c+.2570337*s,z=.3335+.2562232*s-.2570337*c
  let delta=-.032906*(x*x+.1871085**2),moment=-.032906*z
- for(const [g,X,Y,Z,ix,,iz,ixz] of continuousMass){
+ for(const [g,X,Y,Z,ix,,iz,ixz,link] of continuousMass){
+  if(link==='Base'){
+   delta+=g*1e-9*(X*X+Y*Y+iz)
+   moment+=g*1e-6*Z
+   continue
+  }
   const forward=329+(X-329)*c-(Z-333.5)*s
   delta+=g*1e-9*(forward**2+Y**2+s*s*ix+c*c*iz+2*s*c*ixz)
   moment+=g*1e-6*(333.5+(X-329)*s+(Z-333.5)*c)

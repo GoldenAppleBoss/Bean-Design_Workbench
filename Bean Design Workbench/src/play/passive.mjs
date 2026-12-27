@@ -1,4 +1,4 @@
-import {upper,lower as bedGeometry,leadSlope,liner} from './bio-channel.mjs'
+import {upper,lower as bedGeometry,leadSlope,liner,linerLow,linerHigh} from './bio-channel.mjs'
 // Passive yaw and feed from free X/Z translation and contact forces. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const {sqrt, abs, min, max, sin, cos, PI, hypot, atan2} = Math
@@ -121,9 +121,7 @@ function guide(s){
   }
   const pos=s.forward+x
   if(pos>tip||pos<end)return
-  const shoe=pos>=.526?.057-(pos-.526)*11/89:pos>=.510?.064-(pos-.510)*7/16:.098-(pos-end)*34/20
-  const low=max(shoe,.033+.83*(pos-.500))
-  const high=pos>=knee?.185-(pos-knee)*71/85:.225-(pos-end)
+  const low=linerLow(pos),high=linerHigh(pos)
   const dz=s.z-clip(s.z,low,high),next=1-(dz/s.b)**2
   if(next<=0)return
   if(abs(next-slice)<1e-6)break
@@ -215,11 +213,11 @@ function advance(s){
  // Leading corner of each magazine web. Project the yawed ellipse
  // onto its near edge until the widest section enters the channel.
  const sign=Math.sign(s.side),width2=s.a*s.a+s.b*s.b-s.w2
- const dx=min(.3195-s.forward,sign*s.cross/sqrt(width2))
+ const dx=min(liner.web-s.forward,sign*s.cross/sqrt(width2))
  if(sign&&dx*dx<s.w2){
   const radius=sqrt(s.w2-dx*dx)
   const half=(sign*s.cross*dx+s.a*s.b*radius)/s.w2
-  const g=abs(s.side)+half-.1484
+  const g=abs(s.side)+half-liner.webHalf
   if(g>0){
    const slope=(sign*s.cross-s.a*s.b*dx/radius)/s.w2
    const ny=-sign/hypot(1,slope),nx=-sign*ny*slope

@@ -5,7 +5,22 @@ export const diameter=147.32
 export const leadRoller=lead
 // Working faces of the bolt-on liners, in robot coordinates (SI).
 // The leading edge sits behind the roller, entirely within the truss.
-export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,tip:.600,end:.490})
+import guide from './pinch-liner.json' with {type:'json'}
+export const liner=Object.freeze({half:guide.half/1000,open:guide.open/1000,knee:guide.knee/1000,
+ tip:guide.tip/1000,end:guide.end/1000,web:guide.web/1000,webHalf:guide.webHalf/1000})
+function heightAt(points,x){
+ const mm=x*1000
+ for(let i=1;i<points.length;i++){
+  const [b,v]=points[i]
+  if(mm<=b){
+   const [a,u]=points[i-1]
+   return (u+(mm-a)*(v-u)/(b-a))/1000
+  }
+ }
+ return points.at(-1)[1]/1000
+}
+export const linerLow=x=>heightAt(guide.floor,x)
+export const linerHigh=x=>heightAt(guide.roof,x)
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])

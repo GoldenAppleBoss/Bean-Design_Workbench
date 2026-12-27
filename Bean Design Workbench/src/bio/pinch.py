@@ -248,6 +248,94 @@ def record(s,g,y):
     x,z,w=p.CentreOfMass().Coord()
     i=p.MatrixOfInertia()
     mass.append([g,x,y-w,z,i.Value(1,1)/p.Mass(),i.Value(3,3)/p.Mass(),i.Value(2,2)/p.Mass(),i.Value(1,2)/p.Mass()])
+# Rear corners are stationary extensions of the existing magazine webs.
+# The front liner travels with the arm. Keep a running joint between them.
+guide_ids={'4131','4137'}
+web_ids={'5029','5085'}
+mounts=[(507,145),(443,217),(474,247)]
+layout=json.loads((root/'src/play/pinch-liner.json').read_text())
+relocated={}
+for part in doc['parts']:
+    x,y,z=part[8][3::4]
+    if part[6]!='Lift' or (x,z) not in [(561,96),(580,112)]:continue
+    u,v=mounts[1 if x==561 else 2]
+    relocated[part[0]]=(u,v)
+    part[8][3],part[8][11]=u,v
+    for m,i,k in [(-part[9],x,z),(part[9],u,v)]:
+        mass.append([m,i,y,k,0,0,0,0])
+assert len(relocated)==12
+
+def guide_plate(side):
+    # Keep the three insert stacks but distribute them along the new plate.
+    # The inboard working face is a parallel throat and a short flared tip.
+    end,knee,tip,half,opening=(layout[k] for k in ('end','knee','tip','half','open'))
+    def plan(points):
+        return prism([(x,side*y,0) for x,y in points],(0,0,350))
+    face=[(end,half),(knee,half),(tip,opening)]
+    # Offset the flare normal to its working surface, including at the bend.
+    slope=(opening-half)/(tip-knee)
+    flare=1.6*math.hypot(1,slope)
+    wall=plan(face+[(tip,opening+flare),(knee-(flare-1.6)/slope,half+1.6),(end,half+1.6)])
+    profile=layout['floor']+layout['roof'][::-1]
+    wall=BRepAlgoAPI_Common(wall,prism([(x,-240,z) for x,z in profile],(0,480,0))).Shape()
+    # Continuous 1.6 mm skin, stiffened on the non-contact side.
+    # The ribs bridge the rear overhang and tie the insert seats together.
+    def rib(a,b):
+        dx,dz=b[0]-a[0],b[1]-a[1]
+        scale=.8/math.hypot(dx,dz)
+        return prism([(x,side*(half+1),z) for x,z in [
+            (u+dz*scale*d,v-dx*scale*d) for (u,v),d in
+            [(a,1),(b,1),(b,-1),(a,-1)]]],(0,side*7,0))
+    for a,b in [((357,294),mounts[2]),((359,235),mounts[1]),
+                (mounts[1],mounts[0]),(mounts[2],mounts[0])]:
+        wall=fuse(wall,rib(a,b))
+    for x,z in mounts:
+        boss=tube(side*half,side*207.4125,5.75,0,x,z)
+        wall=fuse(wall,boss)
+        # Open-backed socket bore continues beyond the 8 mm brass insert.
+        wall=cut(wall,tube(side*(half+3),side*209,3.175,0,x,z))
+    return wall
+
+def record_guide(shape,g):
+    p=props(shape)
+    i=p.MatrixOfInertia()
+    mass.append([g,*p.CentreOfMass().Coord(),*[i.Value(j,j)/p.Mass() for j in (1,2,3)],i.Value(1,3)/p.Mass()])
+
+def patch_webs(block):
+    n,h,_,tail0=split(write(shaft(0,1,1)))
+    for j,(ident,start,stop) in enumerate([('5029',4798389,4824880),('5085',4926078,4959959)]):
+        part=next(a for a in doc['parts'] if a[0]==ident)
+        y=part[8][7]
+        a=block.index(f'#{start} = CLOSED_SHELL'.encode())
+        b=block.index(f'#{stop} = ( GEOMETRIC'.encode(),a)
+        head=h.replace(f"BREP('',#{n});",f"BREP('',#{start});")
+        old=read(head+block[a:b].decode()+tail0)
+        valid(old)
+        # Leave the entry sensor aperture and its mounting holes untouched.
+        edge=[(300,178),(302,205)]
+        if y>0:edge.extend([(302,213),(317,213),(317,283),(308,283)])
+        web=layout['web']
+        edge.extend([(309,300),(web-4,300),(web,296),(web,181),(web-3,178)])
+        tab=prism([(x,z,-1.5875) for x,z in edge],(0,0,3.175))
+        new=fuse(old,tab)
+        valid(new)
+        k,head,body,tail=split(write(new))
+        frag=re.sub(r'#(\d+)',lambda m:'#'+str(start if int(m[1])==k else 13200000+j*100000+int(m[1])),body)
+        final=read(head.replace(f"BREP('',#{k});",f"BREP('',#{start});")+frag+tail)
+        valid(final)
+        assert abs(props(final).Mass()-props(new).Mass())<.001
+        extra=cut(final,old)
+        added_g=round(props(extra).Mass()*.0027,3)
+        assert 25<added_g<60,added_g
+        record(extra,added_g,y)
+        mass[-1].append('Base')
+        part[9]=round(part[9]+added_g,3)
+        doc['mesh'][part[3]]=mesh(final)
+        doc['play'].pop(str(part[3]),None)
+        doc['review'][ident][0]='Fixed handoff cheek, 3.175 mm 6061. Preserve the sensor openings and 3 mm running joint.'
+        block=block[:a]+frag.encode()+block[b:]
+    return block
+
 # Rotate only the retained Lift occurrences about the global hinge.
 # The other components under the same STEP parent include stationary motors.
 def restow(block,starts):
@@ -261,9 +349,11 @@ def restow(block,starts):
             a=block.index(b'(',block.index(b'(',a)+1)+1
             b=block.index(b')',a)
             x,y,z=map(float,block[a:b].split(b','))
-            if j==1 and str(4001+(k-3272846)//4) in shift:
+            tag=str(4001+(k-3272846)//4)
+            if j==1 and (tag in shift or tag in relocated):
+                cx,cz=relocated.get(tag,(X,Z))
                 t=math.radians(-155)
-                p=(x,-329-(X-329)*math.cos(t)-(Z-333.5)*math.sin(t),333.5-(X-329)*math.sin(t)+(Z-333.5)*math.cos(t))
+                p=(x,-329-(cx-329)*math.cos(t)-(cz-333.5)*math.sin(t),333.5-(cx-329)*math.sin(t)+(cz-333.5)*math.cos(t))
                 edits.append((a,b,','.join(f'{v:.12f}' for v in p).encode()))
                 continue
             oy,oz=(-329,333.5) if j==1 else (0,0)
@@ -276,15 +366,17 @@ def modify(window,edge=False):
     global changes
     n,h,_,tail0=split(write(shaft(0,1,1)))
     entries=[(4058,3468887,3476708),(4064,3507261,3547446),(4100,3656275,3692314),(4141,3698244,3712811),(4142,3712831,3741010),(4143,3741030,3755261),(4159,3755552,3783653),(4160,3783673,3797904)]
+    entries.extend([(4131,3695430,3696699),(4137,3696940,3698209)])
     if edge:entries=[(8003,7143053,7145722)]
-    for j,(ident,start,stop) in enumerate(entries,8 if edge else 0):
+    for j,(ident,start,stop) in enumerate(entries,10 if edge else 0):
         p=next(a for a in doc['parts'] if a[0]==str(ident))
         y=p[8][7]
         a=window.index(f'#{start} = CLOSED_SHELL'.encode())
         b=window.index(f'#{stop} = ( GEOMETRIC'.encode(),a)
         s=read(h.replace(f"BREP('',#{n});",f"BREP('',#{start});")+window[a:b].decode()+tail0)
         valid(s)
-        record(s,-p[9],y)
+        if p[0] in guide_ids:record_guide(s,-p[9])
+        else:record(s,-p[9],y)
         old=props(s).Mass()
         # Pair of shouldered cheeks, rounded lower lobes with a relieved
         # throat. Preserve the existing pivot, guide and receiver fasteners.
@@ -320,6 +412,9 @@ def modify(window,edge=False):
                 pieces.append(it.Current())
                 it.Next()
             s=max(pieces,key=lambda q:props(q).Mass())
+        elif p[0] in guide_ids:
+            s=guide_plate(-1 if ident==4131 else 1)
+            doc['review'][p[0]][0]='PA6-CF receiver liner. Ribbed 1.6 mm skin, 3 insert bosses and rear-set taper.'
         elif ident==4058:
             s=local(belt((A,H),(X,Z),60/math.pi,y,.7,1.1),y)
             doc['review']['4058']=['108T HTD 5M, 9 mm wide, 210 mm centers. Pitch envelope.','540-5M-09','','']
@@ -333,7 +428,7 @@ def modify(window,edge=False):
             holes=[P,(X,Z),(A,H),(499.933134,46)]
             if ident==4064:holes.append((531.202018,71.958939))
             for u,v in holes:s=drill(s,u,v,11.1125)
-            for u,v in anchors+[(507,145),(561,96),(580,112),(568,234),(431,316),(362,327)]:
+            for u,v in anchors+mounts+[(568,234),(431,316),(362,327)]:
                 s=drill(s,u,v,2.49)
             for u in (500,534):s=drill(s,u,306.7360922,2.3)
             if ident==4064:
@@ -369,8 +464,12 @@ def modify(window,edge=False):
         valid(s)
         doc['mesh'][p[3]]=mesh(s)
         doc['play'].pop(str(p[3]),None)
-        p[9]=round(p[9]+(props(s).Mass()-old)*[1.2,2.7,2.7,1.2,1.2,1.11,1.2,1.11,1.2][j]*.001,3)
-        record(s,p[9],y)
+        if p[0] in guide_ids:
+            p[9]=round(props(s).Mass()*.00111,3)
+            record_guide(s,p[9])
+        else:
+            p[9]=round(p[9]+(props(s).Mass()-old)*[1.2,2.7,2.7,1.2,1.2,1.11,1.2,1.11,0,0,1.2][j]*.001,3)
+            record(s,p[9],y)
         if edge:
             other[9]=p[9]
             record(s,p[9],other[8][7])
@@ -408,9 +507,9 @@ for k in (72,73,74,75,90,91,94,95,96,97):
 def save():
     delta=dict(base=base_source,source=doc['source'],solids=doc['solids'],axes={k:doc['axes'][k] for k in stations},
                remove=sorted(removed),empty=[72,73,74,75,90,91,94,95,96,97],
-               parts=doc['parts'][1810:],mesh=doc['mesh'][326:],changed=[p for p in doc['parts'] if p[0] in shift or p[0] in ['4058','4064','4100','4141','4142','4143','4159','4160','8003','8008']],
-               review={p[0]:doc['review'][p[0]] for p in doc['parts'] if int(p[0])>=4601 and int(p[0])<=4638 or p[0]=='4058'})
-    delta['plates']={p[3]:doc['mesh'][p[3]] for p in delta['changed'] if p[0] not in shift}
+               parts=doc['parts'][1810:],mesh=doc['mesh'][326:],changed=[p for p in doc['parts'] if p[0] in shift or p[0] in guide_ids|web_ids or p[0] in relocated or p[0] in ['4058','4064','4100','4141','4142','4143','4159','4160','8003','8008']],
+               review={p[0]:doc['review'][p[0]] for p in doc['parts'] if int(p[0])>=4601 and int(p[0])<=4638 or p[0]=='4058' or p[0] in guide_ids|web_ids})
+    delta['plates']={p[3]:doc['mesh'][p[3]] for p in delta['changed'] if p[0] not in shift and p[0] not in relocated}
     (root/'src/play/pinch-delta.json').write_bytes((json.dumps(delta,separators=(',',':'))+'\n').encode())
     (dist/'biobean6.4.bin').write_bytes(gzip.compress(json.dumps(doc,separators=(',',':')).encode(),5,mtime=0))
     (root/'src/play/pinch-mass.json').write_bytes((json.dumps(mass,indent=1)+'\n').encode())
@@ -497,7 +596,10 @@ with gzip.open(base,'rb') as src,gzip.GzipFile(fileobj=archive,mode='wb',compres
     block=src.read(2000000)
     original.update(block)
     emit(restow(block,[4680425,4680441,4680457,4680473]))
-    block=src.read(167000000)
+    block=src.read(24000000)
+    original.update(block)
+    emit(patch_webs(block))
+    block=src.read(143000000)
     original.update(block)
     emit(block)
     pending=src.read()
@@ -540,6 +642,10 @@ for suffix in ['','-custom']:
         for row in bom[1:]:
             if row[0][-4:] in ('4058','4064','4100','4141','4142','4143','4159','4160','8003','8008'):
                 row[7]=str(next(p[9] for p in doc['parts'] if p[0]==row[0][-4:]))
+            if row[0][-4:] in guide_ids|web_ids:
+                key=row[0][-4:]
+                row[7]=str(next(p[9] for p in doc['parts'] if p[0]==key))
+                row[11]=doc['review'][key][0]
             if row[0].endswith('-4058'):
                 row[9:]=['540-5M-09','108T 5 mm pitch, 9 mm wide','210 mm centers',1]+['']*6
         bom.extend(rows)
