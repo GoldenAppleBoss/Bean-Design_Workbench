@@ -9,7 +9,7 @@ import {stlSolids} from './solids.mjs'
 import {importModel} from './cad-manager.mjs'
 import {assemble,signals,preview,cycle} from './articulate.mjs'
 import {allowed,populate} from './registry.mjs'
-import {families} from './garage.mjs'
+import {families,listingVersion} from './garage.mjs'
 import {games,lineup,Match,library} from './engine.mjs'
 const read=path=>fs.readFileSync(new URL(path,import.meta.url))
 const ctx={SECURE:JSON.parse(read('../secure.json')),LOW:JSON.parse(read('../lowline.json')),CLIMB:JSON.parse(read('../climb.json')),RELAY_DATA:JSON.parse(read('../relay-assets.json'))}
@@ -17,6 +17,20 @@ runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
 assert.equal(data.lowline.all.length,7)
+const summit=data.lowline.current
+assert.equal(summit.id,'summit')
+assert.equal(summit.label,'Lowline Summit C')
+assert.equal(summit.count,JSON.parse(read('../../dist/assets/lowline/summit-c.json')).parts.length)
+assert.deepEqual(Array.from(summit.clips,c=>c[5].url).sort(),['assets/lowline/summit-c.html?run=feed','assets/lowline/summit-c.html?run=high'])
+const pinned=families(ctx.Hub,fixtures,library,{families:{lowline:{active:'h2'}},studio:{}}).lowline
+assert.equal(listingVersion(pinned,'mine','',library).id,'h2')
+assert.equal(listingVersion(pinned,'models','',library),undefined)
+for(const scope of ['mine','models']){
+ for(const term of ['summit c','Lowline Summit C','  SUMMIT  '])assert.equal(listingVersion(pinned,scope,term,library).id,'summit')
+ assert.equal(listingVersion(pinned,scope,'Lowline H2',library).id,'h2')
+ assert.equal(listingVersion(pinned,scope,'nonexistent',library),undefined)
+}
+assert.equal(pinned.current.id,'h2')
 assert.equal(data.biobean.all.length,25)
 assert.equal(data.biobean.current.id,'biobean')
 assert.equal(data.biobean.current.label,'BioBean v6.4')

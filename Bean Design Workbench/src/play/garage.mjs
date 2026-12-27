@@ -20,6 +20,7 @@ const title=(f)=>games[f.game]||f.custom||'Unassigned'
 const gameName=f=>title(f)+(f.year?' · '+f.year:'')
 const origin='assets/robots/'
 const f3Viewer='play/Dumper-F3.html'
+const inspectLink=id=>'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(id)+'">Inspect CAD</a>'
 function projectLinks(v){
  if(v.legacyF)return btn('tab/reference-f','Archived project')
  if(['biobean2','biobean3','biobean4','biobean5','biobean5.1','biobean5.2','biobean5.3','biobean5.4','biobean5.5','biobean5.6','biobean5.7','biobean5.8','biobean5.9','biobean6','biobean6.1','biobean6.2','biobean6.3'].includes(v.id)){
@@ -29,12 +30,29 @@ function projectLinks(v){
   return modes.map(([run,name])=>`<a class="hub-action" target="_blank" rel="noopener" href="${prefix}${run?'&amp;run='+run+'&amp;auto=1':''}">${name}</a>`).join('')
  }
  if(!v.project)return ''
+ if(v.id==='summit')return inspectLink(v.id)+btn('tab/'+v.project,'Project')
  const cad=v.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'">View CAD</a><a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'?export=step">Export STEP</a>':btn('tab/cad-'+v.project,'View CAD')
  const service=v.id==='biobean'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=biobean&amp;run=battery&amp;auto=1">Battery swap</a>':''
  return cad+btn('tab/'+v.project,'Project')+service
 }
 let catalog
 const browse={mine:{term:'',filter:'',scroll:0},models:{term:'',filter:'',scroll:0}}
+// A saved default can be an older revision. A version search should open the
+// matching revision without changing the driver's saved choice.
+export function listingVersion(f,scope,term,lib){
+ if(!f.current||scope==='mine'&&f.external&&!f.versions.length)return
+ const query=term.trim().toLowerCase()
+ // Keep the default Playground list focused on external models. Also find
+ // named BEAN versions when searched, provided they exist in the roster.
+ const searchRoster=scope==='models'&&!f.external
+ if(!query)return searchRoster?undefined:f.current
+ const candidates=searchRoster?f.all.filter(v=>Object.hasOwn(lib,v.id)):f.all
+ const exact=candidates.find(v=>v.label.toLowerCase()===query)
+ if(exact)return exact
+ if(searchRoster)return candidates.find(v=>v.label.toLowerCase().includes(query))
+ if([f.name,gameName(f),f.current.label].join(' ').toLowerCase().includes(query))return f.current
+ return candidates.find(v=>v.label.toLowerCase().includes(query))||(f.description?.toLowerCase().includes(query)?f.current:undefined)
+}
 export function families(Hub,Studio,lib,state){
  const {projectCover}=Hub
  const archivedF={id:'archive-f',label:'Dumper F · archive',description:'Original editable Dumper F layout in Concept Studio.',legacyF:true,src:projectCover('archive-f')}
@@ -134,13 +152,13 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
    <div class="rg-grid"></div><p class="rg-browser">${glyph('box')} Uploads, revisions and roster choices are stored in this browser.</p>`
   const redraw=()=>{
    $('[data-scope="'+scope+'"]').setAttribute('aria-current','page')
-   const match=Object.values(data).filter(f=>f.current&&(scope==='models'?f.external:!f.external||f.versions.length)&&(!filter||f.game===filter)&&[f.name,gameName(f),f.description,...f.all.map(v=>v.label)].join(' ').toLowerCase().includes(term.toLowerCase().trim()))
-   const rows=scope==='mine'?match.sort((a,b)=>(b.versions[0]?.created||0)-(a.versions[0]?.created||0)):match
+   const match=Object.values(data).filter(f=>!filter||f.game===filter).map(f=>[f,listingVersion(f,scope,term,lib)]).filter(([,v])=>v)
+   const rows=scope==='mine'?match.sort(([a],[b])=>(b.versions[0]?.created||0)-(a.versions[0]?.created||0)):match
    $('.rg-grid').classList.toggle('rg-compact',scope==='models')
-   $('.rg-grid').innerHTML=rows.map(f=>{
-    const v=f.current
-    return `<a class="rg-card" href="#projects/${f.id}"><div class="rg-art">${art(v)}</div><div class="rg-body">
-     <small>${e(gameName(f))}</small><h2>${e(f.name)}</h2><p>${e(f.description||v.description||v.label)}</p>
+   $('.rg-grid').innerHTML=rows.map(([f,v])=>{
+    const path=v===f.current?f.id:'inspect/'+v.id
+    return `<a class="rg-card" href="#projects/${e(path)}"><div class="rg-art">${art(v)}</div><div class="rg-body">
+     <small>${e(gameName(f))}</small><h2>${e(f.name)}</h2><p>${e((v!==f.current&&v.description)||f.description||v.description||v.label)}</p>
      <div><span>${e(f.external?'Playground':v.label)}</span><b>${f.all.length} version${f.all.length===1?'':'s'} ${glyph('chevron')}</b></div></div></a>`
    }).join('')||'<div class="rg-empty" role="status">No robots match those filters. <button type="button" class="hub-action" id="clear-filters">Clear filters</button></div>'
    if($('#clear-filters'))$('#clear-filters').onclick=()=>{
@@ -213,12 +231,12 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
   host.innerHTML=destinations()+head(f.name,link('edit/'+f.id,'Edit details')+link('add/'+f.id,glyph('plus')+'Add version','primary'))+
   `<section class="rg-summary">${preview(active)}<div><small>${e(gameName(f))}</small><h2>${e(active.label)}</h2><p>${e(ref?.detail||(active!==f.current&&active.description)||f.description||active.description)}</p>
    ${lib[active.id]&&!lib[active.id].hidden?btn('play/'+active.id,glyph('play')+'Try in Playground','primary'):''}
-   ${lib[active.id]&&active.id!=='strata'&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
-   ${lib[active.id]?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'">Inspect CAD</a>':''}
+   ${lib[active.id]&&!['strata','summit'].includes(active.id)&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
+   ${lib[active.id]&&active.id!=='summit'?inspectLink(active.id):''}
    ${active.id==='strata'?btn('exportOnyx','Solid STEP'):''}
    ${projectLinks(active)}
    ${active.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=dumper&amp;run=hopper">Full hopper</a>':''}
-   ${active.clips?.length?btn('tab/'+active.clips[0][0],glyph('play')+'Animations'):''}
+   ${active.id==='summit'?active.clips.map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join(''):active.clips?.length?btn('tab/'+active.clips[0][0],glyph('play')+'Animations'):''}
    ${games[f.game]?link('rosters/'+f.game,'Edit roster'):''}</div></section>
    ${referenceStrip(active.id,"",e)}${evidence}<h2 class="rg-heading">Version history <small>${f.all.length}</small></h2><div class="rg-history">${f.all.map((v,i)=>{
     const m=lib[v.id],uploaded=!!v.created

@@ -160,7 +160,7 @@ const Hub=(()=>{
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
   const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-c.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
-  const inspect=id==='summit'?src:'play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
+  const inspect='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
   const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit C'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>

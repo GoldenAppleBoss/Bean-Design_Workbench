@@ -1,3 +1,4 @@
+import {loadSummit,summitControls} from './summit-c.mjs'
 import {selectBio,bioVersions,currentBio} from './bio-version.mjs'
 import {profile,installReview,manualPose,applyPose} from './review.mjs'
 import {makeRender} from './review-canvas.mjs'
@@ -28,7 +29,9 @@ function family(year,code){
  return (year===25?[[99,'Chassis'],[199,'Intake'],[299,'Straightenator'],[399,'Elevator'],[599,'Gripper'],[699,'Climber'],[799,'Lighting']]:[[99,'Chassis'],[199,'Turret and feed'],[499,'Roller conveyor'],[579,'Intake'],[799,'Hopper']]).find(a=>n<=a[0])?.[1]||(n>=800?'Bumpers':'Hardware')
 }
 export async function inspect(){
- const params=new URLSearchParams(location.search),id=params.get('inspect')||(window.BIO_LOCAL?'biobean':'op25')
+ const params=new URLSearchParams(location.search),requested=params.get('inspect')||(window.BIO_LOCAL?'biobean':'op25')
+ const legacySummit=requested==='summit-legacy',id=legacySummit?'summit':requested
+ const summit=id==='summit'&&!legacySummit
  if(id==='biobean'&&!window.BIO_LOCAL&&params.get('rev')==='1'){
   const run=({pair:'intake',seed:'score',door:'door',climb:'climb'})[params.get('run')]||'cad'
   location.replace('../assets/robots/cad-biobean.html#'+run);return
@@ -44,10 +47,11 @@ export async function inspect(){
  const revisionLabel=n=>n===3?'3.1':String(n)
  const archive=bio&&bioRevision!==currentBio,bioV2=bio&&bioRevision===2
  const catalog=bio&&!bioV2
- const title=archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':m?.name
+ const title=legacySummit?'Lowline Summit · 716-body archive':archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':m?.name
  const pick=$('#robot')
  for(const k of ['op25','op26',...Object.keys(library).filter(k=>!['op25','op26'].includes(k))]){
-  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===id?title:t.name),k,false,k===id))
+  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===requested?title:t.name),k,false,k===requested))
+  if(k==='summit'&&!window.BIO_LOCAL)pick.add(new Option('heist · Lowline Summit · 716-body archive','summit-legacy',false,legacySummit))
  }
  pick.onchange=()=>location.search='?inspect='+encodeURIComponent(pick.value)
  if(!m)throw Error('Robot unavailable in this browser.')
@@ -60,7 +64,7 @@ export async function inspect(){
  b.team=dumper?0:1
  const file=m.upload?await read(id):null
  chassis.inspect=true
- const root=file?assemble(file,true):await robot(b)
+ const root=summit?await loadSummit():file?assemble(file,true):await robot(b)
  chassis.inspect=false
  const pkg=light?'https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Drawing-Package-comp.pdf':'https://2056.ca/wp-content/uploads/2026/10/OPR26-B-2056-Drawing-Package.pdf'
  const db=op?JSON.parse(new TextDecoder().decode(gunzipSync(new Uint8Array(await (await fetch(id+'.bin')).arrayBuffer())))):{sheets:[],bom:[]}
@@ -82,14 +86,20 @@ export async function inspect(){
   $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
  }
  if(dumper)$('#sources').innerHTML+=link('Dumper-F3.html','Full Dumper F3 CAD')+link('Dumper-F3.html?export=step','Export STEP')
- if(catalog){
+ if(summit){
+  $('#find').placeholder='Find a part, SKU or material'
+  $('#filter').replaceChildren(...['All model parts','Supplier CAD','Custom parts'].map(t=>new Option(t)))
+  $('#colour').options[2].disabled=true
+  $('#sources').innerHTML='<p>Summit C · Select a part for its mass and supplier information.</p>'+link('../assets/lowline/Lowline-review.md','Engineering review')+link('../assets/lowline/summit-c.html','Open physics lab')
+ }else if(catalog){
   $('#colour').options[1].textContent='Part references'
   $('#colour').options[2].disabled=true
   $('#find').placeholder='Find a part, supplier or material'
   $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
  const projectKey=({biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
- if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(projectKey,e.currentTarget))
+ if(legacySummit)$('#sources').innerHTML='<p>Archived 716-body match model.</p>'+link('?inspect=summit','Open Summit C')
+ if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
   root.updateWorldMatrix(true,true)
@@ -169,9 +179,10 @@ export async function inspect(){
    if(r.studyId)group=r.assembly||base
    if(r.upload)group=file.joints[r.upload.joint-1]?.name||'Chassis'
    const stock=r.profile?'Machined profile':r.axis!=null?'Round':r.holes?'Drilled plate':r.box?'Block':'Profile'
-   const bought=/^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(obj.name)&&!code
+   const bought=summit?!!r.review?.[2]:/^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(obj.name)&&!code
    const dims=r.size&&!r.holes&&!r.profile?r.size.map(Math.abs):size.toArray()
    const p={i:parts.length,group,name,code,sheet,body,center,size,dims,stock,color,r,series,bought,orig,mat,home:body.position.clone(),single}
+   if(summit&&bought)p.supplier=r.review[2]
    if(catalog&&r.review){
     const [,,supplier,native]=r.review
     if(/^https?:\/\//i.test(native))p.native=native
@@ -193,7 +204,7 @@ export async function inspect(){
     p.mass=volume/Math.pow(inches,3)*density
     p.error=(p.mass/sheet.lb-1)*100
    }
-   p.label=dumper&&r.studyId?name+' · '+r.studyId:(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
+   p.label=summit?name:dumper&&r.studyId?name+' · '+r.studyId:(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
    if(code&&sheet&&p.label.includes(' · '+code+' · '))p.label=p.label.slice(code.length+3)
    if(!groups.has(group))groups.set(group,groups.size)
    parts.push(p);body.userData.partIndex=p.i
@@ -214,14 +225,14 @@ export async function inspect(){
  if(id==='biobean')Object.assign(defaults,{leg:0,pitch:0})
  if(bio&&bioRevision>=5.3)defaults.tread=0
  if(id==='strata'||id==='sounder')Object.assign(defaults,{sequence:0,traverse:0})
- const program=file?null:profile(b)
+ const program=file||summit?null:profile(b)
  let review
  if(program&&b.chop)Object.assign(defaults,{extension:33.3,climb:0,elevator:27.5,arm:65,intake:100,hood:58})
  if(program&&b.m.game==='rebuilt'&&!b.turret&&(b.teamFuel||b.remy||b.darwin))defaults.hood=b.remy?74:80
  defaults.explode=0
  // The detailed F3 motor housings are expensive to outline. Keep the same
  // Edges toggle but defer building those lines until the viewer requests it.
- let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!dumper&&!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
+ let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!dumper&&!summit&&!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
  let sel=[],focus=null,point=null,first=null,second=null,cam,orbit,bounds,queued=false
  const undo=[],redo=[],keys={},inputs={},buttons=[],rays=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane()
  const visible=()=>parts.filter(p=>p.body.visible)
@@ -233,7 +244,8 @@ export async function inspect(){
  function history(from,to){if(!from.length)return;to.push(snapshot());state=JSON.parse(from.pop());clearMeasure();refresh()}
  function move(){
   const p=state.pose,f=light?1-p.intake/125:(p.intake||0)/100
-  if(program){
+  if(summit)root.pose(p)
+  else if(program){
    if(review)review.refresh()
    else {manualPose(b,p);applyPose(root,b)}
   }else if(file)root.pose(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v/100])))
@@ -401,7 +413,7 @@ export async function inspect(){
   slider(el,v=>{if(k!=='explode')review?.end();setPose(k,v);clearMeasure();move();if(state.cut)cut()})
   $('#motions').append(label)
  }
- const presets=id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},'Wall dwell':{intake:100*84/108},'Half fold':{intake:50},'Hub shot':{intake:0,hood:60},Pass:{intake:0,hood:50}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:49},Climbed:{climber:80,intake:49},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
+ const presets=summit?{'Pickup deployed':{intake:100},'Half fold':{intake:50}}:id==='biobean'?{'Floor pickup':{intake:100},'Silo 37°':{pitch:100},'Barn supports':{leg:100}}:dumper?{Stowed:{intake:0},'Wall dwell':{intake:100*84/108},'Half fold':{intake:50},'Hub shot':{intake:0,hood:60},Pass:{intake:0,hood:50}}:light?{'Inside the frame':{arm:73,intake:125,elevator:12},'Floor pickup':{intake:0,float:12,arm:15,drive:210},'Coral transfer':{intake:0,float:0,arm:0,elevator:0,drive:330},'Climber out':{climber:32,intake:49},Climbed:{climber:80,intake:49},'Fully raised':{arm:45,elevator:52,intake:125}}:op?{'Inside the frame':{},Collect:{intake:100,drive:245},'Hub shot':{intake:48,hood:69,turret:55,drive:390},Ferry:{intake:22,hood:40,turret:-109,drive:530}}:{'Full travel':Object.fromEntries(Object.keys(defaults).filter(k=>k!=='explode').map(k=>[k,+inputs[k].max]))}
  for(const [name,v] of Object.entries({'As modelled':{},...presets}))button('#poses',name,()=>{review?.stop();change(()=>{state.pose={...defaults,...v};clearMeasure()});fit()})
  function toolbar(){
   back.disabled=!undo.length;forward.disabled=!redo.length
@@ -416,7 +428,7 @@ export async function inspect(){
   document.body.classList.toggle('model-only',v)
   requestAnimationFrame(()=>{resize();fit()})
  }
- const sourceLegend=catalog?'Blue · FRCDesign    Teal · supplier only    Sand · no link':'Blue · linked sheet    Teal · bought    Sand · inferred'
+ const sourceLegend=summit?'Teal · supplier CAD    Sand · custom part':catalog?'Blue · FRCDesign    Teal · supplier only    Sand · no link':'Blue · linked sheet    Teal · bought    Sand · inferred'
  const edgeMat=new T.LineBasicMaterial({color:0x132439,transparent:true,opacity:light?.76:.57})
  function paint(){
   const hidden=new Set(state.hide),ghosts=new Set(state.ghost),chosen=new Set(sel)
@@ -469,7 +481,7 @@ export async function inspect(){
  }
  function list(){
   const host=$('#list'),frag=document.createDocumentFragment(),q=$('#find').value.trim().toLowerCase(),k=$('#filter').selectedIndex
-  const data=catalog?(k===0?parts:parts.filter(p=>k===1?p.supplier:k===2?p.native:!p.supplier&&!p.native)):
+  const data=summit?(k===0?parts:parts.filter(p=>k===1?p.bought:!p.bought)):catalog?(k===0?parts:parts.filter(p=>k===1?p.supplier:k===2?p.native:!p.supplier&&!p.native)):
    [parts,parts.filter(p=>p.code&&!p.bought),parts.filter(p=>p.bought),parts.filter(p=>!p.sheet&&!p.r.upload),parts.filter(p=>Math.abs(p.error)>3),sheets,bom][k]
   const sets=new Map();let n=0
   for(const p of data){
@@ -492,13 +504,13 @@ export async function inspect(){
    const rows=bom.filter(v=>v.code===p.code)
    if(rows.length)html+='<p>Assembly BOM · '+rows.map(v=>link(pkg+'#page='+v.page,'p. '+v.page+(v.qty?' ×'+v.qty:''))).join(' · ')+'</p>'
   }
-  if(p)html+='<p>'+esc(p.group)+' · '+(dumper&&p.r.source?esc(p.r.source):p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
+  if(p)html+='<p>'+esc(p.group)+' · '+((dumper||summit)&&p.r.source?esc(p.r.source):p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
   else html+='<p>'+(focus?'No separate body linked. See drawing for this item.':'Pick a face or search the assembly. Shift-click to add parts.')+'</p>'
   if(p?.r.review){
    const [msg,ref,url]=p.r.review
    html+='<p>'+esc(p.r.mat)+' · '+Number(p.r.g).toFixed(1)+' g estimated<br>'+esc(p.r.link)+(p.r.spin?' / '+esc(p.r.spin):'')+'</p><p>'+esc(msg)+'</p>'
    if(ref)html+='<p>'+esc(ref)+'</p>'
-   if(!catalog&&/^https?:\/\//i.test(url))html+=link(url,'Family reference')
+   if(!catalog&&!summit&&/^https?:\/\//i.test(url))html+=link(url,'Family reference')
    if(p.supplier)html+=link(p.supplier,'Supplier')
    if(p.native)html+=link(p.native,'FRCDesign')
   }
@@ -562,6 +574,7 @@ export async function inspect(){
   return rays.intersectObjects(parts.filter(p=>p.body.visible&&!state.ghost.includes(p.i)).map(p=>p.body),false).find(h=>!state.cut||plane.distanceToPoint(h.point)>=0)
  }
  function joint(p){
+  if(summit)return p.r.joint
   if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link|LiftDog|LiftSpring|TreadDog|TreadSpring)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
   if(file)return file.joints[p.r.upload?.joint-1]?.channel
   const s=p.series+' '+p.group
@@ -633,8 +646,9 @@ export async function inspect(){
   review=installReview({b,root,parts,stage,scene,profile:program,draw,fit:fitReview,manual:move,pose:()=>state.pose,esc,paint,params})
   if(!review.active)move()
  }
+ if(summit)summitControls(root,params.get('run'))
  if(params.get("view")==="model")present(true)
- $('#badge').textContent=parts.length+(dumper?' parts':' bodies · in'+(render.software?' · CPU':''))
+ $('#badge').textContent=parts.length+(summit?' components · in':dumper?' parts':' bodies · in'+(render.software?' · CPU':''))
  if(dumper){
   const panel=document.createElement('div')
   panel.id='studyView'

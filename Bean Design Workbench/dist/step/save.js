@@ -64,7 +64,8 @@
    if(id==='biobean5')return await (await import(new URL('biobean.mjs',root).href)).download(button,5)
    if(id==='biobean4')return await (await import(new URL('biobean.mjs',root).href)).download(button,4)
    if(id==='biobean3')return await (await import(new URL('biobean.mjs',root).href)).download(button,3)
-   const archive=id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
+   const archive=id==='summit-legacy'?['Lowline Summit Archive','assets/robots/summit-Stowed.step.gz']:
+    id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
     id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]
    if(id==='biobean5.8')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,5.8)
@@ -74,6 +75,22 @@
    if(id==='biobean6.2')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.2)
    if(id==='biobean6.3')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.3)
    if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.4)
+   // Summit C is a full, standalone gzip archive, outside the legacy
+   // delta catalog. Stream it into a blob without building a second 491 MB array.
+   if(id==='summit'){
+    const url=new URL('../'+path,root)
+    const a=document.createElement('a')
+    if(!globalThis.DecompressionStream){a.href=url.href;a.download=name+'.step.gz'}
+    else{
+     const r=await fetch(url)
+     if(!r.ok)throw Error('Cannot load the Summit C assembly ('+r.status+')')
+     const file=await new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/step'}}).blob()
+     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('Incomplete Summit C STEP file')
+     a.download=name+'.step';a.href=URL.createObjectURL(file)
+     setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    }
+    document.body.append(a);a.click();a.remove();return
+   }
    const bio=id==='biobean'||id==='biobean2'
    let bytes
    if(id==='reference'||bio){

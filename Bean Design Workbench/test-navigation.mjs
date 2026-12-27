@@ -25,6 +25,8 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert(!main.innerHTML.includes('cad-reference.html'))
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz'))).parts.length,hub.projects.find(p=>p[0]===route)[5])
  }else if(route==='summit'){
+  assert.match(main.innerHTML,/play\/inspect\.html\?inspect=summit"/)
+  assert.equal(JSON.parse(fs.readFileSync('dist/play/catalog.json')).summit.name,'Lowline Summit C')
   assert.equal(JSON.parse(fs.readFileSync('dist/assets/lowline/summit-c.json')).parts.length,hub.projects.find(p=>p[0]===route)[5])
   assert.deepEqual(JSON.parse(fs.readFileSync('dist/step/projects.json')).summit,['Lowline Summit C','assets/lowline/Lowline-Summit-C.step.gz'])
   assert.match(data,/LowFeed/)
