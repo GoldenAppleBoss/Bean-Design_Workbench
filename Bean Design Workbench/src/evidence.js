@@ -160,7 +160,7 @@ const Evidence=(()=>{
   Library.write(files,scope);
   const cad=Library.geometry(scope);
   put('map/geometry.json',{access:'Local files remain in the source Workbench. Use node agent.mjs extract ID output.step there. Ask for the named file if working elsewhere. Source links alone do not supply geometry.',
-   assets:cad.assets.map(({id,robot,subsystem,name,url,revision,sha256,assembly,kernel})=>({id,robot,subsystem,name,url,revision,sha256,assembly:assembly&&{id:assembly.id,parents:assembly.parent_ids,source:assembly.source_sha256},solids:kernel?.solids})),
+   assets:cad.assets.map(({id,robot,subsystem,name,url,revision,sha256,assembly,kernel,records,terms,inspect})=>({id,robot,subsystem,name,url,revision,sha256,records,terms,inspect,assembly:assembly&&{id:assembly.id,parents:assembly.parent_ids,source:assembly.source_sha256},solids:kernel?.solids})),
    references:cad.sources.map(({robot,url,status,flags})=>({robot,url,status,flags}))});
   put('map/AGENT_MAP.md',BEAN_MAP);
   put('map/matrix.json',Matrix.manifest(k<5?k+1:'CAD',scope));

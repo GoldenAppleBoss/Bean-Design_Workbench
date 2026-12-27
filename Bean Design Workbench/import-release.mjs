@@ -13,7 +13,7 @@ import {createGunzip} from 'node:zlib'
 import {ingest} from './geometry-ingest.mjs'
 import {importAssembly} from './import-assembly.mjs'
 
-const usage='node import-release.mjs ROBOT.step ONSHAPE_URL YYYY-TEAM "Assembly Title" [--validate]'
+const usage='node import-release.mjs ROBOT.step ONSHAPE_URL YYYY-TEAM "Assembly Title" [--gzip-stage] [--validate]'
 const splitter=fileURLToPath(new URL('split-assembly.py',import.meta.url))
 const defaultRoot=fileURLToPath(new URL('dist/geometry',import.meta.url))
 function check(ok,message){if(!ok)throw Error(message)}
@@ -38,9 +38,10 @@ function metadata(source,robot,name){
   provenance:'Browser STEP download. Source attribution and assembly title supplied at import. Verify configuration and match use separately.'}
 }
 
-function split(file,dir,validate){
+function split(file,dir,validate,gzipStage){
  return new Promise((resolve,reject)=>{
   const args=['-B','-u',splitter,file,dir,'--compact']
+  if(gzipStage)args.push('--gzip-stage')
   if(validate)args.push('--validate')
   const child=spawn(process.env.BEAN_PYTHON||'python',args,{windowsHide:true,stdio:['ignore',process.stderr,'pipe']})
   let tail=''
@@ -63,7 +64,7 @@ async function originalOnly(file,meta,root){
  return [asset]
 }
 
-export async function importRelease(file,source,robot,title,{validate=false,root=defaultRoot}={}){
+export async function importRelease(file,source,robot,title,{validate=false,gzipStage=false,root=defaultRoot}={}){
  const meta=metadata(source,robot,title)
  file=path.resolve(file)
  const info=await stat(file)
@@ -72,7 +73,7 @@ export async function importRelease(file,source,robot,title,{validate=false,root
  let issue,assets
  try{
   try{
-   await split(file,stage,validate)
+   await split(file,stage,validate,gzipStage)
    const index=path.join(stage,'manifest.json')
    check((await stat(index)).size<64*1024*1024,'Oversized staged assembly index.')
    const data=JSON.parse(await readFile(index,'utf8'))
@@ -82,7 +83,13 @@ export async function importRelease(file,source,robot,title,{validate=false,root
   }catch(e){issue=e.message}
   // If the split was incomplete, release disk space before storing the source.
   // Do not mask a digest mismatch, storage error or partial publication.
-  if(!issue)assets=await importAssembly(file,stage,meta,root)
+  // This invocation owns only its temporary splits. Reclaim each after the
+  // final gzip has passed verification, keeping manual staging folders intact.
+  const release=gzipStage?async child=>{
+   check(path.dirname(child)===stage&&child.endsWith('.step.gz'),'Unexpected temporary file.')
+   await rm(child,{force:true})
+  }:undefined
+  if(!issue)assets=await importAssembly(file,stage,meta,root,release)
  }finally{
   await rm(stage,{recursive:true,force:true,maxRetries:3})
  }
@@ -96,12 +103,11 @@ export async function importRelease(file,source,robot,title,{validate=false,root
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const args=process.argv.slice(2)
-  if(args.length===1&&args[0]==='--help')console.log(usage+'\nSet BEAN_PYTHON to the Python 3 executable. --validate checks split definitions with cadquery-ocp. Exit 2 means the original only was verified.')
+  if(args.length===1&&args[0]==='--help')console.log(usage+'\nSet BEAN_PYTHON to the Python 3 executable. --gzip-stage compresses temporary splits. --validate checks split definitions with cadquery-ocp and needs space for one uncompressed split at a time. Exit 2 means the original only was verified.')
   else{
-   const validate=args.at(-1)==='--validate'
-   if(validate)args.pop()
-   check(args.length===4,usage)
-   const result=await importRelease(...args,{validate})
+   const options=args.splice(4)
+   check(args.length===4&&options.every(s=>s==='--validate'||s==='--gzip-stage'),usage)
+   const result=await importRelease(...args,{validate:options.includes('--validate'),gzipStage:options.includes('--gzip-stage')})
    console.log(JSON.stringify(result))
    if(result.status==='partial')process.exitCode=2
   }

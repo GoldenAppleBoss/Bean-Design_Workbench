@@ -8,14 +8,20 @@ const read=p=>fs.readFileSync(new URL(p,import.meta.url))
 const files=JSON.parse(read('src/assets.json'))
 const DB=JSON.parse(gunzipSync(read('dist/'+files.database)))
 const rows=inventory(DB),stats=summary(rows,DB)
+const attributions=JSON.parse(read('CAD-sources.json'))
 const excluded='a6db8b72edf0991ef6907a18'
 assert.deepEqual(rows,inventory(DB))
 assert.equal(stats.documents,99)
 assert.equal(stats.publications,1)
 assert.equal(stats.rawLocators,124)
-assert.equal(stats.candidateRobots,47)
-assert.equal(stats.unassignedDocuments,11)
-assert.equal(stats.relatedVariants,11)
+// Preserve baseline counts from the original discovery data independently
+// from the exact elements reviewed since that release.
+const found=summary(rows.map(r=>({...r,...r.discovery})),DB)
+assert.equal(found.candidateRobots,47)
+assert.equal(found.unassignedDocuments,11)
+assert.equal(found.relatedVariants,11)
+assert.equal(stats.unassignedDocuments,found.unassignedDocuments-rows.filter(r=>r.discovery?.flags.includes('no-robot-association')).length)
+assert.equal(stats.relatedVariants,found.relatedVariants-rows.filter(r=>r.discovery?.flags.includes('same-document-only')).length)
 assert.deepEqual(stats.seasons[2018],[])
 assert.deepEqual(stats.seasons[2019],[])
 assert.equal(new Set(rows.map(r=>r.url)).size,rows.length)
@@ -44,6 +50,43 @@ assert.equal(citrus.element,'b53dde24ab8b46d679af9944')
 assert.equal(citrus.supplemental.source,'Dumper-F/Library/protect/v28/citrus/README.md')
 assert.ok(citrus.flags.includes('supplemental'))
 assert.equal(citrus.posts.length,0)
+for(const [url,evidence] of Object.entries(attributions)){
+ const r=rows.find(row=>row.url===url)
+ assert.ok(r?.element,'No inventory element for '+url)
+ assert.equal(r.robot,evidence.robot)
+ assert.equal(r.status,'reviewed')
+ assert.ok(r.flags.includes('verified-attribution'))
+ assert.ok(r.candidates.includes(r.robot)&&r.relatedRobots.includes(r.robot))
+ assert.ok(r.discovery.candidates.every(id=>r.candidates.includes(id)))
+ assert.deepEqual(r.supplemental,{...evidence,source:'CAD-sources.json',url})
+}
+assert.equal(rows.filter(r=>r.flags.includes('verified-attribution')).length,Object.keys(attributions).length)
+for(const [robot,title] of [['2023-1678','1678-2023-B-0000 CAD Release'],['2025-1678','1678-2025-O-0000 CAD Release'],
+                           ['2026-1678','1678-26c-0000 CAD Release'],['2024-3847','0. 2024 Ultraviolet']]){
+ const row=rows.find(r=>r.robot===robot&&r.supplemental?.title===title)
+ assert.equal(row?.discovery?.status,'unassigned')
+ assert.deepEqual(row.discovery.candidates,[])
+}
+const verified=rows.find(r=>r.supplemental?.title==='0. 2024 Ultraviolet')
+const alternatives=[verified.url+'?configuration=default',verified.url.replace('/w/','/v/'),
+ verified.url.replace(verified.workspace,'f'.repeat(24)),verified.url.replace(verified.element,'a'.repeat(24)),
+ verified.url.replace('cad.onshape.com','mirror.onshape.com')]
+const probe=inventory({robots:[{id:verified.robot},{id:'2024-12'}],
+ sourcePosts:[{id:'test-post',robot_id:'2024-12',post_number:17,topic_title:'Fixture',
+              outbound_links:[verified.url+'?uiState=transient']}],notes:alternatives})
+const linked=probe.find(r=>r.url===verified.url)
+assert.equal(linked.robot,verified.robot)
+assert.equal(linked.posts[0].id,'test-post')
+assert.equal(linked.discovery.robot,'2024-12')
+assert.deepEqual(linked.discovery.candidates,['2024-12'])
+assert.ok(linked.candidates.includes('2024-12'))
+for(const url of alternatives){
+ const sibling=probe.find(r=>r.url===url)
+ assert.equal(sibling?.status,'unassigned')
+ assert.equal(sibling.robot,null)
+ assert.ok(!sibling.supplemental)
+}
+assert.deepEqual(inventory({robots:[{id:verified.robot}]}),[])
 assert.ok(rows.some(r=>r.flags.includes('multiple-robots')&&r.candidates.includes('2025-1323')))
 assert.ok(rows.some(r=>r.flags.includes('everybot')&&r.candidates.includes('2025-118')))
 assert.ok(rows.some(r=>r.flags.includes('multi-team-post')&&r.candidates.includes('2023-111')))

@@ -1,5 +1,6 @@
 """Dependency-free STEP graph regression tests. Run with python test-split-assembly.py."""
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path
 import runpy
@@ -110,6 +111,31 @@ class SplitTests(unittest.TestCase):
                 split["main"]()
         files = [{p.name: p.read_bytes() for p in directory.iterdir()} for directory in targets]
         self.assertEqual(files[0], files[1])
+
+    def test_gzip_stage_limits_and_raw_digests(self):
+        target = self.path.parent / "compressed"
+        args = ["split", str(self.path), str(target), "--compact", "--gzip-stage"]
+        with patch.object(sys, "argv", args):
+            split["main"]()
+        rows = json.loads((target / "manifest.json").read_bytes())["assemblies"]
+        self.assertEqual(len(rows), 3)
+        for row in rows:
+            path = target / row["file"]
+            self.assertTrue(path.name.endswith(".step.gz"))
+            raw = self.model.extract(row["id"])
+            self.assertEqual(gzip.decompress(path.read_bytes()), raw)
+            self.assertEqual(row["bytes"], len(raw))
+            self.assertEqual(row["sha256"], sha256(raw).hexdigest())
+            self.assertLess(path.stat().st_size, len(raw))
+            with split["checked_step"](path, row["sha256"], len(raw)) as expanded:
+                self.assertEqual(expanded.read_bytes(), raw)
+            self.assertFalse(expanded.exists())
+            for digest, size in [("0" * 64, len(raw)), (row["sha256"], len(raw) - 1)]:
+                with self.assertRaises(ValueError):
+                    with split["checked_step"](path, digest, size):
+                        self.fail("Unchecked compressed contents reached the kernel")
+        self.assertEqual(len(list(target.iterdir())), 4)
+        self.assertEqual(self.path.read_bytes(), GRAPH)
 
 
 if __name__ == "__main__":

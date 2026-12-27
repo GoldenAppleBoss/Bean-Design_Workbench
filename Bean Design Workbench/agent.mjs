@@ -76,9 +76,13 @@ function withGeometry(result,Library,robots){
  if(!found.assets.length)return result
  // Keep research responses compact. Product-level search and full metadata
  // are available via the geometry command, separately from research evidence.
- const assets=found.assets.map(({robot,id,name,subsystem,assembly})=>({robot,id,name,subsystem,definition:assembly?.id}))
+ const priority=new Set(result.record?[result.record.id]:(result.leads||[]).map(r=>r.id))
+ const matched=a=>a.records?.some(id=>priority.has(id))?1:0
+ const assets=found.assets.filter(a=>!a.assembly||a.assembly.paths.some(p=>p.length<=2)||matched(a))
+  .sort((a,b)=>matched(b)-matched(a))
+  .map(({robot,id,name,subsystem,assembly,records,terms,inspect})=>({robot,id,name,subsystem,definition:assembly?.id,records,terms,inspect}))
  const sources=found.sources.map(({robot,url,status})=>({robot,url,status}))
- return {...result,geometry:{assets,sources,usage:found.usage}}
+ return {...result,geometry:{assets,sources,allFiles:found.assets.length,usage:found.usage+' Showing roots, top-level assemblies and linked studies. Search geometry for nested definitions.'}}
 }
 
 // Load the full database only for direct retrieval or pass 2 validation.
@@ -86,6 +90,7 @@ function library(blind=false){
  const DB=JSON.parse(gunzipSync(fs.readFileSync(local('dist/'+assets.database))))
  const code=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n')
  const ctx={DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder,
+  CAD_ANNOTATIONS:blind?{}:parse(fs.readFileSync(local('CAD-annotations.json'),'utf8')),
   ONSHAPE_LINKS:blind?[]:inventory(DB),GEOMETRY_ASSETS:blind?[]:localAssets()}
  return vm.runInNewContext(code+'\n;({Evidence,Atlas,AgentRoute,Library,ArchPlan,Matrix})',ctx)
 }

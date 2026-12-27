@@ -51,6 +51,17 @@ function* references(value){
  }
 }
 
+// A review identifies one observed Onshape tab, including its configuration.
+// It cannot add a locator to the corpus or certify a sibling or a STEP export.
+const attributionFile='CAD-sources.json'
+const attributions=JSON.parse(fs.readFileSync(new URL(attributionFile,import.meta.url)))
+for(const [url,entry] of Object.entries(attributions)){
+ const [ref]=references(url)
+ if(!ref?.element||ref.url!==url||ref.document===excludedDocument||entry?.robot===excludedRobot||
+    !/^\d{4}-\d+$/.test(entry?.robot)||![entry.title,entry.evidence].every(v=>typeof v==='string'&&v.trim()))
+  throw Error('Expected an exact inventory element URL, robot, title and evidence in '+attributionFile+': '+url)
+}
+
 export function inventory(DB){
  const robots=new Set(DB.robots.map(r=>r.id))
  const bySource=new Map(),byURL=new Map()
@@ -66,7 +77,7 @@ export function inventory(DB){
    for(const ref of references(value)){
     if(ref.document===excludedDocument)continue
     const {source,url,...identity}=ref
-    const key=JSON.stringify(identity)
+    const key=url
     if(!rows.has(key))rows.set(key,{...identity,url,sourceUrls:[],origins:[],associations:new Map(),posts:new Map()})
     const row=rows.get(key)
     row.sourceUrls.push(source)
@@ -113,9 +124,22 @@ export function inventory(DB){
   if(!ref.element)flags.push('document-only')
   const ambiguous=flags.some(s=>['multiple-robots','everybot','multi-team-post'].includes(s))
   const status=ambiguous?'conflict':!candidates.length?'unassigned':reviewed?'reviewed':release?'release':'lead'
-  out.push({robot:ambiguous?null:candidates[0]??null,...ref,status,flags,candidates,relatedRobots,
+  const result={robot:ambiguous?null:candidates[0]??null,...ref,status,flags,candidates,relatedRobots,
    ...(supplemental?{supplemental:{...epsilon}}:{}),
-   origins:unique(origins),sourceUrls:unique(sourceUrls),posts:discussions})
+   origins:unique(origins),sourceUrls:unique(sourceUrls),posts:discussions}
+  const verified=attributions[ref.url]
+  if(verified&&robots.has(verified.robot)){
+   // Preserve the original discovery trail, including unresolved associations.
+   // Deliberately leave docTeams untouched so other tabs keep their own status.
+   result.discovery={robot:result.robot,status,flags,candidates,relatedRobots}
+   result.robot=verified.robot
+   result.status='reviewed'
+   result.flags=[...flags.filter(f=>f!=='no-robot-association'&&f!=='same-document-only'),'verified-attribution']
+   result.candidates=unique([...candidates,verified.robot])
+   result.relatedRobots=unique([...relatedRobots,verified.robot])
+   result.supplemental={...verified,source:attributionFile,url:ref.url}
+  }
+  out.push(result)
  }
  return out.sort((a,b)=>cmp(a.robot||'~',b.robot||'~')||cmp(a.url,b.url))
 }

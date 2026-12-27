@@ -15,11 +15,11 @@ The inventory traces Onshape links to library records, discussion posts and supp
 ## Import one assembly
 
 1. Open the source in your signed-in browser. Select the intended version, configuration and complete robot assembly tab. Prefer a named version. A workspace can change, so record its date and any unknown revision details. Copy the actual tab URL.
-2. Right-click the assembly tab, choose **Export**, select **STEP** and **Download**, and preserve the assembly hierarchy in one file. Follow [Onshape’s export guide](https://cad.onshape.com/help/Content/File/exporting_files.htm). If export is disabled, leave the source as a lead. Do not copy cookies, sign-in URLs or keys into the library.
-3. Check free space for the download, temporary uncompressed subassemblies and compressed library. Keep the original in a private folder outside the checkout. Unzip a packaged download first. Run one import per verified assembly. This example assumes the original Epsilon STEP is in the indicated folder.
+2. Right-click the assembly tab, choose **Export**, select **STEP** and **Download**, and preserve the assembly hierarchy in one file. Check the actual configuration shown in the browser after loading. Include hidden instances when a saved visibility state omits mechanisms. Flag hidden alternatives, duplicates, mock-ups and field geometry before assessing installed components or mass. Follow [Onshape’s export guide](https://cad.onshape.com/help/Content/File/exporting_files.htm). If export is disabled, leave the source as a lead. Do not copy cookies, sign-in URLs or keys into the library.
+3. Check free space for the download, temporary subassemblies and compressed library. Keep the original in a private folder outside the checkout. Unzip a packaged download first. Run one import per verified assembly. This example assumes the original Epsilon STEP is in the indicated folder.
 
 ```sh
-node import-release.mjs "../../private-cad/Epsilon.step" "https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944" 2024-1678 "1678 Epsilon"
+node import-release.mjs "../../private-cad/Epsilon.step" "https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944" 2024-1678 "1678 Epsilon" --gzip-stage
 ```
 
 The splitter uses Python 3 via `python` or the executable set in `BEAN_PYTHON`. Append `--validate` for CAD kernel checks with `cadquery-ocp` installed in that interpreter. A successful import keeps the original STEP and compressed copies of its assembly definitions. Exit code 2 means only the original was retained. Check the split report and export missing mechanisms individually from their own tabs. A flattened file cannot supply missing assembly relationships. Exit code 1 indicates an error. Check the local index before retrying.

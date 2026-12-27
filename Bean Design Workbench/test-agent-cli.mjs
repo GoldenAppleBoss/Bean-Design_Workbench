@@ -35,7 +35,16 @@ const json=x=>zip.strToU8(JSON.stringify(x))
 try{
  const outcome='Sustain high fuel throughput through the primer under uneven hopper loads'
  const direct=invoke(['task',outcome])
- assert.deepEqual(direct,JSON.parse(JSON.stringify(R.assignment(E.rank({id:'request',priority:'must',outcome})))))
+ const {geometry,...research}=direct
+ if(geometry){
+  assert.ok(geometry.allFiles>=geometry.assets.length && geometry.assets.length)
+  const scoped=new Set([...direct.leads,...E.rank({id:'request',priority:'must',outcome}).picks].map(r=>r.robot))
+  for(const asset of geometry.assets){
+   assert.ok(scoped.has(asset.robot),asset.robot)
+   assert.match(asset.id,/^step-[0-9a-f]{64}$/)
+  }
+ }
+ assert.deepEqual(research,JSON.parse(JSON.stringify(R.assignment(E.rank({id:'request',priority:'must',outcome})))))
  assert.equal(direct.matrix[0].id,'bulk')
  const source=direct.leads.find(r=>r.robot==='2026-2910')
  const rival=E.summary('study6-2026-125:construction')

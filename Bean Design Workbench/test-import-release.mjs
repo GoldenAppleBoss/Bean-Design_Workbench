@@ -39,6 +39,15 @@ try{
  assert.equal(child.assembly.source_sha256,original.sha256)
  assert.deepEqual(await readFile(file),fixture)
  assert.deepEqual(gunzipSync(await readFile(join(root,original.path))),fixture)
+ const packedRoot=join(dir,'packed-library')
+ const packed=await importRelease(file,source+'?configuration=sample','2024-1833','Assembly test',{root:packedRoot,gzipStage:true})
+ assert.deepEqual(packed,result)
+ const packedRows=JSON.parse(await readFile(join(packedRoot,'manifest.json'),'utf8')).assets
+ assert.deepEqual(packedRows,[original,child])
+ for(const asset of packedRows){
+  assert.deepEqual(await readFile(join(packedRoot,asset.path)),await readFile(join(root,asset.path)))
+ }
+ assert.deepEqual(await readFile(file),fixture)
  const plain=join(dir,'Unstructured.stp')
  await writeFile(plain,raw,'latin1')
  const partial=await run(plain)

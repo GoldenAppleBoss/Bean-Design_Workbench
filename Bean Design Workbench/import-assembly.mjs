@@ -36,7 +36,7 @@ export async function mergeAssemblyChecks(index,robot,root=defaultRoot){
  }
  return attachKernelChecks(root,robot,source.sha256,checks)
 }
-export async function importAssembly(file,stage,metadata,root=defaultRoot){
+export async function importAssembly(file,stage,metadata,root=defaultRoot,onVerifiedChild){
  const data=await json(path.join(stage,'manifest.json'))
  const {source,roots,assemblies,root_details=[]}=data
  check(roots.length===1,'A single source assembly root is required.')
@@ -48,7 +48,7 @@ export async function importAssembly(file,stage,metadata,root=defaultRoot){
   paths:[[id]],parent_ids:[],bytes:source.bytes,sha256:source.sha256}
  const rows=[main,...assemblies]
  for(const a of rows){
-  if(a!==main)check(a.file===path.basename(a.file)&&!/[\\/:]/.test(a.file)&&/\.(step|stp)$/i.test(a.file),'Expected a staged STEP filename.')
+  if(a!==main)check(a.file===path.basename(a.file)&&!/[\\/:]/.test(a.file)&&/\.(step|stp)(?:\.gz)?$/i.test(a.file),'Expected a staged STEP filename.')
   check(typeof a.name==='string'&&a.name.trim(),'Missing assembly name.')
   check([...a.parent_ids,...a.children].every(k=>ids.has(k))&&a.paths.length&&a.paths.every(p=>p[0]===id&&p.at(-1)===a.id&&p.every(k=>ids.has(k))),'Invalid assembly ancestry.')
   check((a.occurrences||[]).every(o=>Number.isSafeInteger(o.id)&&o.child===a.id&&a.parent_ids.includes(o.parent)&&typeof o.name==='string'),'Invalid assembly placement.')
@@ -68,6 +68,7 @@ export async function importAssembly(file,stage,metadata,root=defaultRoot){
   const hash=createHash('sha256')
   await pipeline(createReadStream(path.join(root,asset.path)),createGunzip(),hash)
   check(hash.digest('hex')===a.sha256,'Round-trip error on '+a.name)
+  if(!isRoot&&onVerifiedChild)await onVerifiedChild(src)
   out.push(asset)
  }
  return out

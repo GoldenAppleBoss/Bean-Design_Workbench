@@ -1,6 +1,6 @@
 """Extract genuine subassemblies from a conventional AP214/AP242 STEP file.
 
-Usage: python split-assembly.py Robot.step staging/team-year [--compact] [--validate]
+Usage: python split-assembly.py Robot.step staging/team-year [--compact] [--gzip-stage] [--validate]
 Dependency-free extraction. Optional validation requires cadquery-ocp.
 
 Each output has one PRODUCT_DEFINITION root, in that definition's own
@@ -11,8 +11,9 @@ No guessing by part name, remeshing, flattening or duplicating shared parts.
 import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from functools import lru_cache
+import gzip
 from hashlib import sha256
 import json
 import math
@@ -263,7 +264,39 @@ class Assembly:
         yield result
 
 
-def validate(path, digest):
+@contextmanager
+def checked_step(path, digest, size):
+    """OCCT needs a plain file. Expand only this check's input, bounded by the
+    declared STEP byte count. Clean up on malformed input and kernel errors."""
+    with ExitStack() as cleanup:
+        output = None
+        raw = path
+        compressed = path.suffix == ".gz"
+        if compressed:
+            if not isinstance(size, int) or not 0 < size <= 4 << 30:
+                raise ValueError("Invalid staged STEP size")
+            check_space(path.parent, size)
+            scratch = cleanup.enter_context(tempfile.TemporaryDirectory(dir=path.parent))
+            raw = Path(scratch) / "validation.step"
+        checksum = sha256()
+        total = 0
+        with ExitStack() as handles:
+            if compressed:
+                output = handles.enter_context(raw.open("xb"))
+            stream = handles.enter_context(gzip.open(path, "rb") if compressed else path.open("rb"))
+            for chunk in iter(lambda: stream.read(1 << 20), b""):
+                total += len(chunk)
+                if size is not None and total > size:
+                    raise ValueError("Staged STEP exceeds declared size")
+                checksum.update(chunk)
+                if output is not None:
+                    output.write(chunk)
+        if (size is not None and total != size) or checksum.hexdigest() != digest:
+            raise ValueError("Staged STEP digest mismatch")
+        yield raw
+
+
+def validate(path, digest, size=None):
     """Read through an independent kernel. This checks import, not manufacturability."""
     from OCP.Bnd import Bnd_Box
     from OCP.BRepBndLib import BRepBndLib
@@ -272,11 +305,10 @@ def validate(path, digest):
     from OCP.TopAbs import TopAbs_SOLID
     from OCP.TopExp import TopExp_Explorer
 
-    if sha256(path.read_bytes()).hexdigest() != digest:
-        raise ValueError("Staged STEP digest mismatch")
     reader = STEPControl_Reader()
-    if reader.ReadFile(str(path)) != IFSelect_RetDone or reader.TransferRoots() != 1:
-        raise ValueError("Expected a single transferable assembly root")
+    with checked_step(path, digest, size) as raw:
+        if reader.ReadFile(str(raw)) != IFSelect_RetDone or reader.TransferRoots() != 1:
+            raise ValueError("Expected a single transferable assembly root")
     shape = reader.OneShape()
     if shape.IsNull():
         raise ValueError("Empty shape")
@@ -300,15 +332,20 @@ def check_space(directory, size):
 
 def write_chunks(path, chunks):
     digest = sha256()
+    size = 0
     temp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
     partial = Path(temp.name)
     try:
-        with temp:
+        with temp, ExitStack() as stack:
+            stream = temp
+            if path.suffix == ".gz":
+                stream = stack.enter_context(gzip.GzipFile(
+                    filename="", fileobj=temp, mode="wb", compresslevel=3, mtime=0))
             for chunk in chunks:
                 check_space(path.parent, len(chunk))
-                temp.write(chunk)
+                stream.write(chunk)
                 digest.update(chunk)
-            size = temp.tell()
+                size += len(chunk)
         # Sync clients may briefly hold a newly closed file on Windows.
         for attempt in range(7):
             try:
@@ -333,6 +370,8 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--compact", action="store_true",
                         help="map source read-only and use a temporary disk-backed STEP index")
+    parser.add_argument("--gzip-stage", action="store_true",
+                        help="stream each staged STEP to gzip, retaining uncompressed hashes and byte counts")
     parser.add_argument("--validate", action="store_true", help="read every split with cadquery-ocp")
     parser.add_argument("--validate-staged", action="store_true",
                         help="check an existing manifest and write a copy to validated.json")
@@ -353,14 +392,14 @@ def main():
     with ExitStack() as stack:
         compact = CompactIndex(args.source, target, stack) if args.compact else None
         model = Assembly(args.source, compact)
-        manifest = split(model, target, args.top_only)
+        manifest = split(model, target, args.top_only, args.gzip_stage)
         model.leaves.cache_clear()
         del model
     if args.validate:
         check_all(manifest, target, target / "manifest.json", args.jobs)
 
 
-def split(model, target, top_only):
+def split(model, target, top_only, gzip_stage=False):
     manifest = dict(source=model.source, roots=model.roots,
                     root_details=[model.describe(i) for i in model.roots], assemblies=[])
 
@@ -375,7 +414,7 @@ def split(model, target, top_only):
             row["parent_ids"] = [p for p in row["parent_ids"] if p in model.roots]
             row["paths"] = [p for p in row["paths"] if len(p) == 2]
         slug = re.sub("[^A-Za-z0-9.-]+", "-", row["name"]).strip(".-")[:70]
-        filename = f"PD-{i}-{slug}.step"
+        filename = f"PD-{i}-{slug}.step" + (".gz" if gzip_stage else "")
         size, digest = write_chunks(target / filename, model.chunks(i))
         row.update(file=filename, bytes=size, sha256=digest)
         manifest["assemblies"].append(row)
@@ -389,12 +428,13 @@ def check_all(manifest, target, output, jobs):
     rows = manifest["assemblies"]
     for row in rows:
         file = row["file"]
-        if not re.fullmatch(r"PD-\d+-[A-Za-z0-9.-]*\.step", file):
+        if not re.fullmatch(r"PD-\d+-[A-Za-z0-9.-]*\.step(?:\.gz)?", file):
             raise ValueError("Expected a staged STEP file")
         row.pop("validation", None)
     write(output, (json.dumps(manifest, indent=2) + "\n").encode())
     with ProcessPoolExecutor(max_workers=jobs) as pool:
-        running = {pool.submit(validate, target / row["file"], row["sha256"]): row for row in rows}
+        running = {pool.submit(validate, target / row["file"], row["sha256"], row["bytes"]): row
+                   for row in rows}
         for future in as_completed(running):
             row = running[future]
             try:

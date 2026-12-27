@@ -23,15 +23,16 @@ const Library=(()=>{
  const positive=n=>Number.isSafeInteger(n)&&n>0;
  // A product number is only meaningful inside its parent STEP snapshot.
  function describeAsset({records,terms,inspect,...a}){
-  if(a.robot!=='2024-1678'||a.assembly?.source_sha256!=='8288e833835733f3144f0169ca81e7c84acc66cf666d2b8b48684d5bd4accc85')return a;
-  const intake='review:2024-1678:mechanism:1';
-  const notes={
-   212338:{records:[intake],terms:['slapdown','over-bumper','collector','note intake','four rollers','Epsilon','Citrus Circuits'],
-    inspect:'Check the four rollers, roller motor, side belts and pulleys against the parent robot. The indexer is a separate assembly. Use this original pivot for Epsilon measurements. The BEAN Onyx installation changed the pivot, plates and deployment drive.'},
-   44:{records:[intake,'study6-2024-1678:construction'],terms:['staging','indexer','handoff','Epsilon']},
-   1179867:{records:['review:2024-1678:mechanism:2'],terms:['amp rollers','Epsilon']}
-  };
-  const note=notes[a.assembly.id];
+  const snapshot=typeof CAD_ANNOTATIONS==='undefined'?null:CAD_ANNOTATIONS[a.assembly?.source_sha256];
+  const note=snapshot?.robot===a.robot?snapshot[a.assembly.id]:null;
+  const subset=a.assembly?.source_sha256==='eefb48155d7c309f1af891e4454559727847e8b8e1e6e9bb90c8c8ffa83d38eb'&&a.robot==='2024-1778';
+  if(subset){
+   if(a.assembly.root)a.name+=' (visible shooter only)';
+   a.provenance='Partial export. Only the shooter was visible. Use the hidden-inclusive assembly for the drivetrain, climbers and intake. '+a.provenance
+  }
+  const root=a.assembly?.paths?.[0]?.[0]
+  const variant=snapshot?.robot===a.robot&&root?snapshot[root]?.terms:null
+  if(variant?.length)return {...a,...note,terms:[...new Set([...variant,...(note?.terms||[])])]}
   return note?{...a,...note}:a
  }
  function geometry(allowed){
@@ -54,7 +55,7 @@ const Library=(()=>{
  function addGeometry({allowed,group,node,link,possible,facts,nodes}){
   const {sources,assets}=geometry(allowed);
   group('geometry','Robot CAD',assets.length+' compressed STEP files installed · '+sources.length+' Onshape references. Verify the version before measuring a mechanism. A link alone does not establish its design or match use.');
-  const byBot=new Set(),byLocator=new Map(),byAssembly=new Map();
+  const byBot=new Set(),byLocator=new Map(),byTab=new Map(),byAssembly=new Map();
   const external=new Map();
   for(const n of nodes.values())if(n.source)external.set(n.source,n.id);
   const branch=robot=>{
@@ -73,32 +74,39 @@ const Library=(()=>{
   // is a different export even when several links point into the same document.
   for(const r of sources){
    const key='onshape/'+r.document+'/'+r.url.split('').reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261).toString(16);
-   const verified=r.status==='reviewed',description=r.posts[0]?.title||r.supplemental?.title||r.element||r.document;
+   const verified=r.status==='reviewed',description=r.supplemental?.title||r.posts[0]?.title||r.element||r.document;
    const status={release:'Release post',reviewed:'Reviewed reference',conflict:'Conflicting attribution',unassigned:'Unassigned locator',lead:'Discussion lead'}[r.status];
    node(key,'onshape',(r.robot||status)+' · '+description,status+'. Check the linked tab and revision before using this source.',
     {robot:r.robot,source:r.url,version:r.version||r.microversion||(r.workspace?'Workspace snapshot required':'Revision unknown')});
-   facts(key,{'Document':r.document,'Element':r.element,'Configuration':r.configuration,'Candidates':r.candidates,'Review flags':r.flags,'Public sources':r.posts.map(x=>x.url)});
+   facts(key,{'Attribution':r.supplemental?.evidence,'Document':r.document,'Element':r.element,'Configuration':r.configuration,'Candidates':r.candidates,'Review flags':r.flags,'Public sources':r.posts.map(x=>x.url)});
    if(r.robot)link(branch(r.robot),verified?'Reviewed source':'Candidate source',key);
    else link('geometry',status,key);
    for(const id of r.candidates)if(id!==r.robot)possible(id,'candidate only · attribution unresolved',key);
    for(const u of [...r.sourceUrls,...r.posts.map(x=>x.url)])possible(key,'source context',external.get(u));
-   byLocator.set(r.url,key)
+   byLocator.set(r.url,key);
+   const tab=r.url.split('?')[0]
+   if(!byTab.has(tab))byTab.set(tab,[])
+   byTab.get(tab).push([r.robot,key])
   }
   const assemblyKey=(a,id)=>JSON.stringify([a.robot,a.url,a.revision,a.assembly.source_sha256,id]);
   for(const a of assets){
-   const ass=a.assembly,role=ass?.root?'Complete assembly':ass?.parent_ids.length&&ass.paths?.some(p=>p.length===2)?'Subsystem':'Assembly';
+   const ass=a.assembly,role=ass?.root?'Source export':a.records?.length||ass?.paths?.some(p=>p.length===2)?'Subsystem':'Nested assembly';
    node(a.id,'step',a.robot+' · '+a.name+' · STEP',a.provenance,{robot:a.robot,version:a.revision,source:a.url,
     download:'geometry/'+a.path,compressedBytes:a.compressedBytes,
     limit:'Use the parent assembly for placement. STEP does not preserve Onshape mate constraints or prove performance.'});
-   facts(a.id,{'Inspect':a.inspect,'Search terms':a.terms,'Subsystem':a.subsystem,'Product definition':ass?.id,'Part occurrences':ass?.leaf_occurrences,
+   facts(a.id,{'Inspect':a.inspect,'Search terms':a.terms,'Source snapshot':ass?.source_sha256,'Subsystem':a.subsystem,'Product definition':ass?.id,'Part occurrences':ass?.leaf_occurrences,
     'STEP solid definitions':a.solids,'Imported solids':a.kernel?.solids,'Validation':a.kernel?.ok?'Open CASCADE read-back':a.validation,
     'SHA-256':a.sha256,'STEP bytes':a.bytes,'Extract':'node agent.mjs extract '+a.id+' '+a.robot+'-'+(ass?.id||a.sha256.slice(0,12))+'.step',
     'Product names':a.products?.filter(s=>typeof s==='string').slice(0,40)});
    link(branch(a.robot),role,a.id);
-   possible(a.id,'source assembly',byLocator.get(a.url));
+   const exact=byLocator.get(a.url)
+   if(exact)possible(a.id,'source assembly',exact)
+   else for(const [robot,key] of byTab.get(a.url?.split('?')[0])||[]){
+    if(robot===a.robot)possible(a.id,'same tab · configuration differs',key)
+   }
    if(ass)byAssembly.set(assemblyKey(a,ass.id),a.id);
    // Explicitly checked by STEP snapshot.
-   for(const id of a.records||[])possible(id,'inspect mechanism geometry',a.id)
+   for(const id of a.records||[])if(nodes.get(id)?.robot===a.robot)possible(id,'inspect mechanism geometry',a.id)
   }
   for(const a of assets)for(const parent of a.assembly?.parent_ids||[])possible(byAssembly.get(assemblyKey(a,parent)),'contains assembly',a.id)
  }
