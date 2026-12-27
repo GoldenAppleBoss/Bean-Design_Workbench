@@ -28,7 +28,7 @@ for(const inspect of [false,true]){
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27inboard')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27return250')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)

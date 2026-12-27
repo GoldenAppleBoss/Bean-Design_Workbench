@@ -1,0 +1,102 @@
+{
+  "sha256": {
+    "html": "b8e6a529f0046bf3582dee7ceb8fc019327cc7cc443237d2c56274668d0b32bd",
+    "bin": "834e363a706cfab51c4748e1ae71e1d6699da50643772587361d19e2e3a50f78"
+  },
+  "groups": {
+    "Carriage": {
+      "count": 78,
+      "kg": 1.5126395487877795,
+      "comIn": [
+        -6.650936306030137,
+        1.9627505852809952,
+        14.784789936483223
+      ]
+    },
+    "Arm": {
+      "count": 115,
+      "kg": 0.6222385465873697,
+      "comIn": [
+        -5.709456442979866,
+        0.011219558298798442,
+        15.269402180064066
+      ]
+    },
+    "Wrist": {
+      "count": 297,
+      "kg": 4.547004663793394,
+      "comIn": [
+        0.9359595328800989,
+        0.03680348215124997,
+        16.700135915234885
+      ]
+    }
+  },
+  "runs": [
+    {
+      "name": "low",
+      "time": 4.416666666666656,
+      "phase": "Complete · ring scored on L1",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "low-floor",
+      "time": 4.416666666666656,
+      "phase": "L1 · Ring dropped to floor",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "high",
+      "time": 4.8333333333333215,
+      "phase": "Complete · ring scored on L2",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "high-floor",
+      "time": 4.8333333333333215,
+      "phase": "L2 · Ring dropped to floor",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "slot",
+      "time": 4.533333333333323,
+      "phase": "Complete · ring in Classifier bin",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "slot-floor",
+      "time": 4.533333333333323,
+      "phase": "Classifier · Ring dropped to floor",
+      "pieceKg": 1.7467834949493408
+    },
+    {
+      "name": "gem",
+      "time": 5.549999999999986,
+      "phase": "Complete · Gemstone secured",
+      "pieceKg": 0.6499999761581421
+    },
+    {
+      "name": "gem-floor",
+      "time": 3.6666666666666585,
+      "phase": "Unloaded reach complete",
+      "pieceKg": 0.6499999761581421
+    }
+  ],
+  "samples": 8828,
+  "nearSamples": 1872,
+  "critical": {
+    "wristMS2": 33.360841386824355,
+    "armNm": 11.212400050275086,
+    "beltN": 326.8913799791995
+  },
+  "heldCritical": {
+    "wristMS2": 19.611307791997444,
+    "armNm": 9.933535970002616,
+    "beltN": 201.1549508093427
+  },
+  "full": {
+    "wristMS2": 42.918166964407895,
+    "armNm": 22.412923497267762,
+    "beltN": 326.8913799791995
+  }
+}

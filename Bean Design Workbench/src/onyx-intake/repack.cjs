@@ -28,6 +28,12 @@ for(const file of ['src/play/onyx-match.bin','src/crystal/onyx-r9.bin']){
         // Preserve the original bins around bores. Limit their tops to the
         // highest point of the cut plane in each bin (conservative).
         const boxes=d.contact21[k]
+        if(id==='V21-BRIDGE1'){
+          const section=JSON.parse(fs.readFileSync(path.join(scratch,'web-section.json')))
+          d.webSection=[section.vertices.flatMap(([a,b,c])=>[a-x,c-z0,y-b]
+            .map(t=>Math.round(t*1e6)/1000)),section.triangles.flat()]
+          if(!boxes.some((n,j)=>j%6===0&&n===-9612))boxes.push(-9612,15750,0,100,790,62.5)
+        }
         for(let i=0;i<boxes.length;i+=6){
           const [cx,cy,,hx,hy]=boxes.slice(i,i+6)
           const top=Math.min(cy+hy,22628.59+.65*(cx+hx)),bottom=cy-hy

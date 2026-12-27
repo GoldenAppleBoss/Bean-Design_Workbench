@@ -24,40 +24,81 @@ def score_clearance(s):
    k.tray=motor.x
    k.deploy=clamp(k.tray/2.43,0,1)''')
  sub('&&k.deploy<.005)finish()', '&&abs(k.tray)<.004&&abs(f.drives21.tray.v)<.12)finish()')
- # Preserve the stamped blank as the distant cuboid for ring broad phase.
- # Refine to the exact finished box BEFORE a body can touch removed stock.
+ # Use the installed web and flange for self contact. For distant game-piece
+ # queries, use the common web section and sheet blank to keep the order in
+ # which Rapier processes unrelated contacts stable. Load the full solids
+ # before any potential contact with a detail, including at startup.
  sub('   const {v,tri,ext,center}=data,q=We(...rot)', '''   let {v,tri,ext,center}=data
    let finish
    if(id==='V21-RETURN'){
-     // Use the sheet blank for distant queries so that the broad-phase
-     // order of unrelated piece contacts is stable across machining edits.
-     finish={half:ext[2],offset:center[2]}
-     ext=[ext[0],ext[1],Math.fround(.825*hI)]
-     center=[center[0],center[1],0]
+     finish={ext,center}
+     const lo=Math.fround(-.062*hI),hi=Math.fround(.063*hI)
+     ext=[(hi-lo)/2,Math.fround(.771*hI),Math.fround(.825*hI)]
+     center=[(hi+lo)/2,0,0]
+     finish.baseX=center[0]
+   }
+   if(id==='V21-BRIDGE1'){
+     // Partition at the root of the integral weld land in local X.
+     const [base,faces]=cad.webSection
+     finish={mesh:Pg.ColliderDesc.trimesh(v,tri).shape,ext,center}
+     v=Float32Array.from(base,x=>x*.0000254)
+     tri=Uint32Array.from(faces)
+     const left=Math.fround(-9.512*hI),right=center[0]+ext[0]
+     ext=[(right-left)/2,ext[1],ext[2]]
+     center=[(right+left)/2,center[1],center[2]]
    }
    const q=We(...rot)''')
  sub('links[j].boxes.push({id,name,j,desc,c,on:false,','links[j].boxes.push({id,name,j,desc,c,finish,on:false,')
- sub('      const near=!!at&&x*x+y*y+z*z<range*range','''      if(at&&box.finish){
-        // Distance to the removed cap, in the carriage frame. The ring is
-        // contained in a 5.5 in sphere. Include another half inch and one
-        // full physics step of translation. Refine once, never coarsen.
-        const {half,offset}=box.finish
-        const dz=Math.max(z,box.pt.z+offset+half-local.z)
-        const distance=Math.hypot(x,y,dz)
+ sub('      const near=!!at&&x*x+y*y+z*z<range*range','''      let refine=false
+      if(at&&box.finish){
+        const {ext,center:mid,mesh}=box.finish
+        // Broad-phase sphere first, then the actual compound ring.
         const guard=6*hI+(horizon-.19)
-        f.peak21.capGap=Math.min(f.peak21.capGap??Infinity,(distance-guard)/hI)
-        if(f.gemBody||distance<=guard){
+        const sep=(x0,y0,z0,x1,y1,z1)=>{
+          const delta=(a,b,t)=>Math.max(a,Math.min(t,b))-t
+          const dx=delta(x0*hI,x1*hI,local.x),dy=delta(y0*hI,y1*hI,local.y),dz=delta(z0*hI,z1*hI,local.z)
+          const dist=Math.hypot(dx,dy,dz)
+          if(dist>guard||!dist||f.gemBody)return dist-guard
+          // The simulated ring is 36 spheres. Take the closest over all
+          // centers in the carriage frame, allowing both spin and translation.
+          const w=piece.angvel(),step=f.world.timestep
+          const motion=step*(Math.hypot(velocity.x,velocity.y,velocity.z)+4.5*hI*Math.hypot(w.x,w.y,w.z))
+          let best=Infinity
+          for(let i=0;i<piece.numColliders();i++){
+            const c=piece.collider(i),p=new Gg.Vector3().copy(c.translation()).applyMatrix4(inv)
+            const gap=Math.hypot(delta(x0*hI,x1*hI,p.x),delta(y0*hI,y1*hI,p.y),delta(z0*hI,z1*hI,p.z))
+            best=Math.min(best,gap-c.radius())
+          }
+          return best-motion-.5*hI
+        }
+        const reserve=mesh?sep(-9.712,7.1975,14.96,-9.512,7.3225,16.54)
+          :sep(-9.711,5.655,14.864,-9.460,7.198,16.316)
+        const cap=mesh?Infinity:Math.hypot(x,y,Math.max(z,box.pt.z+mid[2]+ext[2]-local.z))-guard
+        if(!mesh)f.peak21.capGap=Math.min(f.peak21.capGap??Infinity,cap/hI)
+        f.peak21.jointGap=Math.min(f.peak21.jointGap??Infinity,reserve/hI)
+        if(f.gemBody||Math.min(reserve,cap)<=0){
           const {desc}=box
-          desc.shape.halfExtents.z=half
-          desc.setTranslation(box.pt.x,box.pt.y,box.pt.z+offset)
-          if(box.on){
-            box.c.setHalfExtents(desc.shape.halfExtents)
-            box.c.setTranslationWrtParent(desc.translation)
+          if(mesh){
+            desc.shape=mesh
+            if(box.on)box.c.setShape(mesh)
+            box.pt.x=mid[0];box.ex=ext[0]
+          }else{
+            box.pt.x+=mid[0]-box.finish.baseX
+            box.pt.y+=mid[1];box.pt.z+=mid[2]
+            box.ex=ext[0];desc.shape.halfExtents.x=ext[0]
+            box.ey=ext[1];box.ez=ext[2]
+            desc.shape.halfExtents.y=ext[1];desc.shape.halfExtents.z=ext[2]
+            desc.setTranslation(box.pt.x,box.pt.y,box.pt.z)
+            if(box.on){
+              box.c.setHalfExtents(desc.shape.halfExtents)
+              box.c.setTranslationWrtParent(box.pt)
+            }
           }
           box.finish=null
+          refine=true
         }
       }
-      const near=!!at&&x*x+y*y+z*z<range*range''')
+      const near=!!at&&(refine||x*x+y*y+z*z<range*range)''')
  # Rectangular bins overstate the diagonal plate corners and round motor.
  # Only discard a box collision if both actual solids have disjoint support.
  sub('   if(reeveMap23[id]){','''   if(link.key==='Tray'||link.key==='Carriage')p.vertices=d.mesh[k][0]

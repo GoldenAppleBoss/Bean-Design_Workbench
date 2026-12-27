@@ -34,7 +34,9 @@ The stowed intake has 0.09 in of nominal front frame clearance. In the default f
 
 ## Ring scoring
 
-The elevator travels with the intake stowed. Three upper corners follow the rail slope, and a shorter torque return clears the rear roller. The L2 descent still slows near home to clear the transfer wheels. The calculated lower bound over the entire lift stroke is 0.124 in in the CAD model with the arm at home. See the [carriage dimensions and checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/README.md#stowed-intake) for the joint fit and assumptions.
+The elevator travels with the intake stowed. A 0.200 in extension on the positive-Y bearing web seats the new 0.250 in torque return against the web. Its opposite end meets the bulkhead. The calculated minimum unloaded clearance to the intake is 0.124 in with the arm at home. The rotating hub has 0.053 in nominal clearance to the return.
+
+The loaded result assumes a joined return, restrained reducer, correctly supported guides and an attached belt. The CAD leaves the guide engagement and attachment details unresolved. Verify them before relying on a physical clearance margin. See the [load study and required checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/loads.md).
 
 The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 

@@ -70,10 +70,21 @@ def cut_part(name, part, placement):
     x, y, z, rx, ry, rz = placement
     if name == 'V21-RETURN':
         assert rx == ry == rz == 0
-        # Keep the folded return edge straight and trim its height uniformly.
+        # Cut a quarter-inch plate from the existing -X datum towards +X.
+        # Keep the web end flush and close the half-thousandth bulkhead gap.
+        box = part.BoundingBox()
+        part = cq.Solid.makeBox(.250*MM, (7.1975-5.655)*MM, box.zlen,
+                                (box.xmin, (5.655-y)*MM, box.zmin))
+        # Trim the top at a constant world Z for a straight stock edge.
         tool = cq.Solid.makeBox(2000, 2000, 1000, (-1000, -1000, (16.315-z)*MM))
     else:
         assert x == z == ry == rz == 0 and rx == math.pi/2
+        if name == 'V21-BRIDGE1':
+            # Continue the web to x=-9.712 over z=14.96..16.54 for a full
+            # 1/4-inch-wide joint on the reaction flange after trimming.
+            land = cq.Solid.makeBox(.2*MM, 1.58*MM, .125*MM,
+                                    (-9.712*MM, 14.96*MM, -.0625*MM))
+            part = part.fuse(land).clean()
         # In these three local coordinate systems +Y maps to chassis +Z.
         tool = (cq.Workplane('XY', origin=(0, 0, -200))
                 .polyline([(-1000, LIMIT*MM - 650), (1000, LIMIT*MM + 650),
@@ -136,19 +147,17 @@ def home_geometry(final, placement):
 
 def check_joints(solids):
     flange = solids['V21-RETURN']
-    bulkhead = solids['V21-MOUNT']
-    web = solids['V21-BRIDGE1']
-    gap = bulkhead.distance(flange)/MM
-    overlap = bulkhead.intersect(flange).Volume()/MM**3
-    area = sum(a.intersect(b).Area() for a in flange.Faces()
-               for b in bulkhead.Faces())/MM**2
-    print('Bulkhead to return (gap, volume, area)', gap, overlap, area)
-    assert abs(gap - .0005) < 1e-6 and overlap < 1e-7 and area < 1e-6
-    # Preserve the original weld root geometry. Filler is not a modeled solid.
-    root_gap = web.distance(flange)/MM
-    print('Return to web weld root opening (in)', root_gap)
-    assert abs(root_gap - .07344894711) < 1e-6
-    assert web.intersect(flange).Volume() < 1e-7
+    box = flange.BoundingBox()
+    assert abs(box.xlen/MM - .250) < 1e-6
+    assert abs(box.xmin/MM + 9.71044894711) < 1e-6
+    for name, expected in [('V21-MOUNT', .36250222159), ('V21-BRIDGE1', .33965596968)]:
+        neighbor = solids[name]
+        gap = neighbor.distance(flange)/MM
+        overlap = neighbor.intersect(flange).Volume()/MM**3
+        area = sum(a.intersect(b).Area() for a in flange.Faces()
+                   for b in neighbor.Faces())/MM**2
+        print(name, 'to flange (gap, volume, area)', gap, overlap, area)
+        assert gap < 1e-6 and overlap < 1e-7 and abs(area - expected) < 1e-6
 
 
 def main(repo):
@@ -174,6 +183,18 @@ def main(repo):
         edits.append((a, b, block))
         solids[name], meshes[name] = home_geometry(final, placements[name])
 
+        if name == 'V21-BRIDGE1':
+            # Exact web section up to the weld land, including the +Y bores.
+            core = cut_part('V21-BRIDGE-1', part, placements[name])
+            assert core.cut(final).Volume() < 1.e-6
+            _, section = home_geometry(core, placements[name])
+            Path('web-section.json').write_text(json.dumps(section))
+        if name == 'V21-BRIDGE1':
+            # Exact web section up to the weld land, including the +Y bores.
+            core = cut_part('V21-BRIDGE-1', part, placements[name])
+            assert core.cut(final).Volume() < 1.e-6
+            _, section = home_geometry(core, placements[name])
+            Path('web-section.json').write_text(json.dumps(section))
     check_joints(solids)
     Path('meshes.json').write_text(json.dumps(meshes, separators=(',', ':')))
     # Recompress in order without keeping a second full delta in memory.

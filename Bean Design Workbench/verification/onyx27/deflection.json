@@ -1,0 +1,360 @@
+[
+  {
+    "later": {
+      "worst_elastic_boss_in": 0.04681771640651311,
+      "trial_boss_in": 0.02539050682478707,
+      "n": 6956,
+      "x_max_in": 54.63820924945996,
+      "rigid_diagonal_in": 1.294423837431158,
+      "peak_arm_force_N": 291.05808859272,
+      "peak_moment_Nm": 67.53505024169206,
+      "local_movement_in": 0.24475455408008676,
+      "beam_movement_in": 0.64359576345329,
+      "worst_elastic_roller_in": 0.4060735198977813,
+      "trial_roller_in": 0.14398594051443728
+    },
+    "mesh_in": 0.05,
+    "nodes": [
+      9304,
+      9185
+    ],
+    "elements": [
+      17288,
+      17056
+    ],
+    "static_gap_in": {
+      "V21-MOUNT": 0.12445249122102098,
+      "V21-RETURN": 0.1259600721526155,
+      "V21-BRIDGE1": 0.12445249122102098,
+      "V21-BRIDGE-1": 0.12445249122101743,
+      "S1080": 0.15120762084742978
+    },
+    "static_boss_in": 0.052526554733417274,
+    "roller_radius_in": 0.6255493585641345,
+    "arm_and_ring_kg": 6.916027210380761,
+    "carriage_kg": 1.5126395487877797,
+    "gearmotor_kg": 0.8510318305429321,
+    "stVenant_J_in4": 0.0062369797585443264,
+    "assumptions": {
+      "elastic_loss_factor": 1.25,
+      "trial_roller_extra_in": 0.04,
+      "trial_boss_extra_in": 0.02
+    },
+    "cases": {
+      "inertia": {
+        "n": 1872,
+        "moment_Nm": [
+          3.207016144628248,
+          33.65118492598528
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.02022893823590203,
+        "torsional_shear_psi": 12079.038441637314,
+        "screw_reaction_lbf": 172.64476843093672,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.11117470150488971,
+          "V21-BRIDGE-1": 0.12379920315071678,
+          "V21-MOUNT": 0.10976857604604376,
+          "S1080": 0.15339487246934,
+          "V21-RETURN": 0.09527703402058178,
+          "S1200": 0.05089239824761571
+        },
+        "local_roller_min_in": 0.09527703402058178,
+        "max_abs_rail_in": 0.02273416317070014,
+        "worst_elastic_roller_in": 0.07254287084988165,
+        "worst_elastic_boss_in": 0.05089239824761571,
+        "roller_before_allowance_in": 0.0595654657570977,
+        "boss_before_allowance_in": 0.05048385912616532,
+        "trial_roller_in": 0.0195654657570977,
+        "trial_boss_in": 0.03048385912616532
+      },
+      "reversed": {
+        "n": 1872,
+        "moment_Nm": [
+          -33.65118492598528,
+          -3.207016144628248
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.0197578592499602,
+        "torsional_shear_psi": 11797.749274905864,
+        "screw_reaction_lbf": 337.95544988499216,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.12311633843782274,
+          "V21-BRIDGE-1": 0.12379920315071678,
+          "V21-MOUNT": 0.10156178163665927,
+          "S1080": 0.12417999846080585,
+          "V21-RETURN": 0.12032924701326647,
+          "S1200": 0.05021177436109192
+        },
+        "local_roller_min_in": 0.10156178163665927,
+        "max_abs_rail_in": 0.027289897388097815,
+        "worst_elastic_roller_in": 0.07427188424856146,
+        "worst_elastic_boss_in": 0.05021177436109192,
+        "roller_before_allowance_in": 0.06172673250544747,
+        "boss_before_allowance_in": 0.04963307926801058,
+        "trial_roller_in": 0.021726732505447467,
+        "trial_boss_in": 0.029633079268010582
+      },
+      "resultant": {
+        "n": 1008,
+        "moment_Nm": [
+          -22.41,
+          22.41
+        ],
+        "max_force_N": 230.5983980251137,
+        "twist_rad": 0.013850130619068793,
+        "torsional_shear_psi": 8270.145383731262,
+        "screw_reaction_lbf": 347.67244388077876,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.10241815348097374,
+          "V21-BRIDGE-1": 0.11349916593475405,
+          "V21-MOUNT": 0.09869392190612486,
+          "S1080": 0.1225189539901864,
+          "V21-RETURN": 0.09173417299648576,
+          "S1200": 0.05050585956576037
+        },
+        "local_roller_min_in": 0.09173417299648576,
+        "max_abs_rail_in": 0.06621146797288582,
+        "worst_elastic_roller_in": 0.025522705023599934,
+        "worst_elastic_boss_in": 0.05050585956576037,
+        "roller_before_allowance_in": 0.0007902584742455615,
+        "boss_before_allowance_in": 0.05000068577384614,
+        "trial_roller_in": -0.03920974152575444,
+        "trial_boss_in": 0.030000685773846143
+      },
+      "drive": {
+        "n": 1872,
+        "moment_Nm": [
+          5.414276493494763,
+          13.069229512839058
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.008096091124067983,
+        "torsional_shear_psi": 4834.3118543441005,
+        "screw_reaction_lbf": 172.64476843093672,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.12014878173315485,
+          "V21-BRIDGE-1": 0.12379920315071678,
+          "V21-MOUNT": 0.11897200009768483,
+          "S1080": 0.15524083984072065,
+          "V21-RETURN": 0.1142415488240412,
+          "S1200": 0.05142430080528215
+        },
+        "local_roller_min_in": 0.1142415488240412,
+        "max_abs_rail_in": 0.01802982404937047,
+        "worst_elastic_roller_in": 0.09621172477467073,
+        "worst_elastic_boss_in": 0.05142430080528215,
+        "roller_before_allowance_in": 0.08915153316308405,
+        "boss_before_allowance_in": 0.05114873732324837,
+        "trial_roller_in": 0.04915153316308405,
+        "trial_boss_in": 0.031148737323248372
+      },
+      "box": {
+        "n": 168,
+        "moment_Nm": [
+          -22.41,
+          22.41
+        ],
+        "max_force_N": 326.11538194862493,
+        "twist_rad": 0.013881264759224014,
+        "torsional_shear_psi": 8288.736101217106,
+        "screw_reaction_lbf": 415.1374483631862,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.10041865005224865,
+          "V21-BRIDGE-1": 0.11177075161555781,
+          "V21-MOUNT": 0.09800037884138835,
+          "S1080": 0.11895986143835273,
+          "V21-RETURN": 0.08900955895708323,
+          "S1200": 0.05023774473707299
+        },
+        "local_roller_min_in": 0.08900955895708323,
+        "max_abs_rail_in": 0.08769986929931758,
+        "worst_elastic_roller_in": 0.0013096896577656503,
+        "worst_elastic_boss_in": 0.05023774473707299,
+        "roller_before_allowance_in": -0.029476010733047286,
+        "boss_before_allowance_in": 0.049665542237986915,
+        "trial_roller_in": -0.0694760107330473,
+        "trial_boss_in": 0.029665542237986915
+      }
+    }
+  },
+  {
+    "later": {
+      "worst_elastic_boss_in": 0.046801058427988984,
+      "trial_boss_in": 0.02536968435163191,
+      "n": 6956,
+      "x_max_in": 54.63820924945996,
+      "rigid_diagonal_in": 1.294423837431158,
+      "peak_arm_force_N": 291.05808859272,
+      "peak_moment_Nm": 67.53505024169206,
+      "local_movement_in": 0.2455954726568458,
+      "beam_movement_in": 0.64359576345329,
+      "worst_elastic_roller_in": 0.40523260132102223,
+      "trial_roller_in": 0.1429347922934883
+    },
+    "mesh_in": 0.032,
+    "nodes": [
+      21241,
+      20967
+    ],
+    "elements": [
+      40881,
+      40344
+    ],
+    "static_gap_in": {
+      "V21-MOUNT": 0.12445249122102098,
+      "V21-RETURN": 0.1259600721526155,
+      "V21-BRIDGE1": 0.12445249122102098,
+      "V21-BRIDGE-1": 0.12445249122101743,
+      "S1080": 0.15120762084742978
+    },
+    "static_boss_in": 0.052526554733417274,
+    "roller_radius_in": 0.6255493585641345,
+    "arm_and_ring_kg": 6.916027210380761,
+    "carriage_kg": 1.5126395487877797,
+    "gearmotor_kg": 0.8510318305429321,
+    "stVenant_J_in4": 0.0062369797585443264,
+    "assumptions": {
+      "elastic_loss_factor": 1.25,
+      "trial_roller_extra_in": 0.04,
+      "trial_boss_extra_in": 0.02
+    },
+    "cases": {
+      "inertia": {
+        "n": 1872,
+        "moment_Nm": [
+          3.207016144628248,
+          33.65118492598528
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.02022893823590203,
+        "torsional_shear_psi": 12079.038441637314,
+        "screw_reaction_lbf": 172.87877661083274,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.11107042535081044,
+          "V21-BRIDGE-1": 0.12380014147832707,
+          "V21-MOUNT": 0.10967434158090719,
+          "S1080": 0.15338995058469704,
+          "V21-RETURN": 0.0951518778938413,
+          "S1200": 0.050889911446009295
+        },
+        "local_roller_min_in": 0.0951518778938413,
+        "max_abs_rail_in": 0.02273416317070014,
+        "worst_elastic_roller_in": 0.07241771472314117,
+        "worst_elastic_boss_in": 0.050889911446009295,
+        "roller_before_allowance_in": 0.059409020598672105,
+        "boss_before_allowance_in": 0.0504807506241573,
+        "trial_roller_in": 0.019409020598672104,
+        "trial_boss_in": 0.0304807506241573
+      },
+      "reversed": {
+        "n": 1872,
+        "moment_Nm": [
+          -33.65118492598528,
+          -3.207016144628248
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.0197578592499602,
+        "torsional_shear_psi": 11797.749274905864,
+        "screw_reaction_lbf": 337.96680300986304,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.12311457347972153,
+          "V21-BRIDGE-1": 0.12380014147832707,
+          "V21-MOUNT": 0.1016435441122536,
+          "S1080": 0.12424893496115619,
+          "V21-RETURN": 0.12042158631495374,
+          "S1200": 0.05020696302965599
+        },
+        "local_roller_min_in": 0.1016435441122536,
+        "max_abs_rail_in": 0.027289897388097815,
+        "worst_elastic_roller_in": 0.07435364672415579,
+        "worst_elastic_boss_in": 0.05020696302965599,
+        "roller_before_allowance_in": 0.06182893559994038,
+        "boss_before_allowance_in": 0.04962706510371567,
+        "trial_roller_in": 0.021828935599940376,
+        "trial_boss_in": 0.029627065103715673
+      },
+      "resultant": {
+        "n": 1008,
+        "moment_Nm": [
+          -22.41,
+          22.41
+        ],
+        "max_force_N": 230.5983980251137,
+        "twist_rad": 0.013850130619068793,
+        "torsional_shear_psi": 8270.145383731262,
+        "screw_reaction_lbf": 347.69273267481157,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.10219804129793435,
+          "V21-BRIDGE-1": 0.11339295203816978,
+          "V21-MOUNT": 0.09863738008399231,
+          "S1080": 0.12246659353268328,
+          "V21-RETURN": 0.09149042211878725,
+          "S1200": 0.0505031974665604
+        },
+        "local_roller_min_in": 0.09149042211878725,
+        "max_abs_rail_in": 0.06621146797288582,
+        "worst_elastic_roller_in": 0.025278954145901422,
+        "worst_elastic_boss_in": 0.0505031974665604,
+        "roller_before_allowance_in": 0.0004855698771224215,
+        "boss_before_allowance_in": 0.04999735814984618,
+        "trial_roller_in": -0.03951443012287758,
+        "trial_boss_in": 0.029997358149846182
+      },
+      "drive": {
+        "n": 1872,
+        "moment_Nm": [
+          5.414276493494763,
+          13.069229512839058
+        ],
+        "max_force_N": 198.83656977675352,
+        "twist_rad": 0.008096091124067983,
+        "torsional_shear_psi": 4834.3118543441005,
+        "screw_reaction_lbf": 172.87877661083274,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.12011854920380598,
+          "V21-BRIDGE-1": 0.12380014147832707,
+          "V21-MOUNT": 0.11894429998347567,
+          "S1080": 0.15523180659230848,
+          "V21-RETURN": 0.11420362811908379,
+          "S1200": 0.0514224588173513
+        },
+        "local_roller_min_in": 0.11420362811908379,
+        "max_abs_rail_in": 0.01802982404937047,
+        "worst_elastic_roller_in": 0.09617380406971332,
+        "worst_elastic_boss_in": 0.0514224588173513,
+        "roller_before_allowance_in": 0.0891041322818873,
+        "boss_before_allowance_in": 0.05114643483833481,
+        "trial_roller_in": 0.04910413228188729,
+        "trial_boss_in": 0.03114643483833481
+      },
+      "box": {
+        "n": 168,
+        "moment_Nm": [
+          -22.41,
+          22.41
+        ],
+        "max_force_N": 326.11538194862493,
+        "twist_rad": 0.013881264759224014,
+        "torsional_shear_psi": 8288.736101217106,
+        "screw_reaction_lbf": 415.10807269816974,
+        "local_gap_in": {
+          "V21-BRIDGE1": 0.10017079569797709,
+          "V21-BRIDGE-1": 0.11164590545832999,
+          "V21-MOUNT": 0.09792125860984724,
+          "S1080": 0.11888429602945187,
+          "V21-RETURN": 0.08873615350495612,
+          "S1200": 0.05023215597451003
+        },
+        "local_roller_min_in": 0.08873615350495612,
+        "max_abs_rail_in": 0.08769986929931758,
+        "worst_elastic_roller_in": 0.0010362842056385324,
+        "worst_elastic_boss_in": 0.05023215597451003,
+        "roller_before_allowance_in": -0.029817767548206198,
+        "boss_before_allowance_in": 0.04965855628478322,
+        "trial_roller_in": -0.0698177675482062,
+        "trial_boss_in": 0.029658556284783217
+      }
+    }
+  }
+]

@@ -1,7 +1,7 @@
 """Check stowed Onyx intake against every elevator descendant (inch units).
 python verification/onyx27/clearance.py <workbench> [path/to/exported/meshes.json]
-Sweeps every descendant from its home pose along the entire positive stage
-axis. Bounds rotating intake parts at all spins. Other hinges stay home.
+Sweeps every descendant from its home pose along the extended stage
+axis. Bounds rotating intake parts at all spins. Other hinges stay home. Include 0.5 in of horizontal travel past home.
 """
 import json, gzip, sys, math
 from pathlib import Path
@@ -38,16 +38,30 @@ def bbox(k,link):
     q=v @ basis.T
     return q.min(0),q.max(0)
 
-def check_fit():
-    # Two pre-existing joint openings. These solid bodies do not include filler.
-    flange, _ = geom('V21-RETURN')
-    mount, _ = geom('V21-MOUNT')
-    web, _ = geom('V21-BRIDGE1')
-    y_gap = flange[:,1].min() - mount[:,1].max()
-    x_gap = web[:,0].min() - flange[:,0].max()
-    print(f'Return fit to mount {y_gap:.6f} in, to web {x_gap:.6f} in')
-    assert abs(y_gap - .0005) < 1e-5 and abs(x_gap - .07344894711) < 1e-5
-
+def seam(plate, high):
+    # Contact area of web or bulkhead with the end face of the return.
+    r,_=geom('V21-RETURN')
+    end=r[:,1].max() if high else r[:,1].min()
+    face=r[np.abs(r[:,1]-end)<1.e-6]
+    a,b=face.min(0),face.max(0)
+    v,t=geom(plate)
+    yf=v[:,1].min() if high else v[:,1].max()
+    err=abs(yf-(b if high else a)[1])
+    area=0
+    for tri in v[t[np.all(np.abs(v[t,1]-yf)<1.e-6,axis=1)]]:
+        poly=list(tri[:,[0,2]])
+        for axis,k,sign in ((0,a[0],1),(0,b[0],-1),(1,a[2],1),(1,b[2],-1)):
+            tmp=[]
+            for p,q in zip(poly,poly[1:]+poly[:1]):
+                u,w=sign*(p[axis]-k),sign*(q[axis]-k)
+                if u>=0: tmp.append(p)
+                if (u>=0)!=(w>=0): tmp.append(p+(q-p)*u/(u-w))
+            poly=tmp
+        if len(poly)>=3:
+            x,z=np.array(poly).T
+            area+=.5*abs(x@np.roll(z,1)-z@np.roll(x,1))
+    print('%s -> return: y gap %.6f in, shared footprint %.6f in^2 (%0.3f in equivalent height)'%(plate,err,area,area/(b[0]-a[0])))
+    return err < 1.e-6 and abs(area - (.33965597 if high else .36250222)) < 1.e-5
 
 data=json.loads(gzip.decompress((Path(sys.argv[1])/'src/crystal/onyx-r9.bin').read_bytes()))
 pending=json.loads(Path(sys.argv[2]).read_bytes()) if len(sys.argv)>2 else {}
@@ -65,9 +79,11 @@ for k,(_,nm,l,*_) in items.items():
 print('%d elevator parts x %d stowed intake parts, %d pairs'%(len(car),len(tray),len(car)*len(tray)))
 lo,hi=np.array(list(tray.values())).transpose(1,0,2)
 travel=np.array([np.inf,0.,0.])
+# Include the measured overshoot on return, with allowance through 0.5 in of X.
+rollback=np.array([.5/axis[0],0.,0.])
 res=[]
 for k,(a,b) in car.items():
-    sep=np.linalg.norm(np.maximum(0,np.maximum(a-hi,lo-b-travel)),axis=1)
+    sep=np.linalg.norm(np.maximum(0,np.maximum(a-hi-rollback,lo-b-travel)),axis=1)
     j=np.argmin(sep)
     res.append((float(sep[j]),k,list(tray)[j]))
 res.sort()
@@ -75,4 +91,7 @@ screws=[row for row in res if any(word in items[row[1]][1].lower() for word in (
 for gap,k,j in res[:9]+screws[:3]: print('%.6f  %-15s / %-15s %s'%(gap,k,j,items[k][1]))
 assert len(car) == 642 and len(tray) == 144
 assert res[0][0] > .123
-check_fit()
+flange, _ = geom('V21-RETURN')
+assert abs(np.ptp(flange[:,0]) - .25) < 1.e-6
+assert seam('V21-MOUNT', False)
+assert seam('V21-BRIDGE1', True)
