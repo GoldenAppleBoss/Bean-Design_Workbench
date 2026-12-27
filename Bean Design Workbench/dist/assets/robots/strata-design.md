@@ -10,21 +10,11 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,845 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,474 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
-Two 19 in driven drums fold over the bumper. Each uses one [FRCDesignLib WCP round tube](https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f) cut from 1.25 in OD × 0.0625 in wall stock, bonded half-inch hex inserts and a continuous black foam sleeve with a 2.25 in outside diameter. The 1678 image informed the architecture. The dimensions, materials and drive details are Onyx design choices.
-
-Search for DR-KICK in A09. The two upper drums, the low kicker and the lower foam bar form the open intake. A single driven shaft carries eight green compliant wheels at the receiver. Seven belts run inside the side guards on flanged pulleys. The kicker shares the lower webs with the foam bar. Fixed yokes join the lower hinge supports to the upper arm mounts. See the [assembly notes and deployed view](onyx-intake/README.md).
-
-Use **Ring pickup** and choose **Rollers** or **Tubing** under Piece controls. Pause and step through the contact. Select **Full view** to return to the robot.
-
-The two shoulder springs have been replaced by paired amber surgical tubes. The stowed assembly shows them stretched, including the reduced section between the barbs. Each lower eye pivots on a tang on a frame saddle. Each moving eye rides on a shoulder screw at a solid stop land. The mounting check covered 48 local candidate pairs. A 4,097-position sweep kept the load directed toward deployment and left at least 0.085 in modeled clearance to the nearby H0802 shaft envelope.
-
-Each tube has a nominal 1/8 in bore, 1/4 in outside diameter and 1.30 in working length before stretching. With an assumed 0.28 MPa shear modulus, the model estimates 20.33 N per tube at stow and 2.21 N down. The combined moment peaks at 1.25 N·m. The solver applies the torque in deployment, retraction and climb staging. Verify the force curve, compression fittings, welds and service life before use. The stowed active length reaches 3.16 times the relaxed length.
-
-The inspector resolves 16 sectors per continuous drum or receiver wheel, with radial, axial and tangential displacement driven by contact impulses and traction. The hub stays fixed to its shaft. Both bonded sleeves follow the underlying web. The contact solver feeds back an effective support radius. This reduced model reaches its displacement limits in some pickups. Actual rubber stiffness, grip and hysteresis require measurements. Playground uses local geometric contact with the posed ring for the six-robot view. Use the inspector to evaluate loads and replay.
+The [Citrus intake](onyx-intake/README.md) uses the four moving bars and side drive from 1678's Epsilon assembly. The handoff runs on one fixed shaft with eight green wheels. The mounts, deployment train and bumper relief are specific to Onyx.
 
 ## Battery and chassis
 
@@ -40,15 +30,11 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-In the open intake simulation, 18 of 18 cases reached confirmed grip and 18 finished below 1.60 s. Completed runs took 1.067–1.550 s from ground contact. L1, L2, Classifier and Gemstone completed. Small steering changes affected capture in screening. These are tuned simulation results. Verify on carpet with a real ring.
+The current intake contacts the ring but did not complete pickup in the mine, centered or flat starts. Previous handoff times are obsolete. See the intake test notes before using this assembly.
 
-Eight additional starts tested nearby offsets after tuning. Six reached grip, four in under 1.60 s. The +5.7 in / 19° and −6.1 in / 14° captures took 1.65 and 2.27 s. The −5.7 in / 19° and +6.9 in / 20° cases missed. Treat edge pickup as unresolved. The results do not establish a continuous capture width or a field cycle time.
+## Six #25 chains
 
-## Eight #25 chains
-
-The 992 links follow the polygon formed by tangent spans and the wrapped pin centers. Six drive groups share two mirrored pairs of pivot runs. The reduced model integrates the input shaft, two wrap masses and output shaft at 3,600 Hz with two tension-only spans, free travel and unilateral pocket contact. The driver sees reaction torque. The constrained pivot calculation solves relative to the engaged arm. Free pivots integrate both inertias. The fold idler follows the elbow. The drive and return loads switch on reversal. The tests exercise a jam, reversal, momentum transfer, an induced skipped tooth, pitch accuracy and backlash.
-
-Before the intake change, peak calculated strand forces in N were index 301.6, slap 512.9, tray 209.3, fold 4.4, low 490.0, high 539.0. These are model estimates. The model assumes 0.0008 in effective loaded flank play per wrap, 0.004% free span, 570 kN axial rigidity per row and equal load sharing. Values require measurements. The solver does not resolve individual tooth stresses, out-of-plane whip, wear or fatigue. Playground uses the same link geometry with prescribed output trajectories and a separate match solver. Use the inspector for dynamic transmission tests.
+The 734 links cover the dual low and high drives, tray and indexer. The original shoulder and fold-return loops were removed during the conversion. Legacy load estimates for those axes are not measurements of the new intake.
 
 ## Climber
 
@@ -66,4 +52,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 b946e0b6e174b2a06efe03d347cf82b073f4aa6889913722a5e7b81751de8a88
+STEP SHA-256 dca16d1c85e67922509db92a0ee6dc3fce170fc5461bbda603257a5aa07b7cd5
