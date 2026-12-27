@@ -34,7 +34,7 @@ export function rollerReach(yaw,z=.07366,r=.07366){
  return mouth.x+w*half(hi)+round(hi)
 }
 export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
-// Coordinates along the 4Ãƒâ€šÃ‚Â° feed path. Rear hardware and its Seed rotate
+// Coordinates along the 4° feed path. Rear hardware and its Seed rotate
 // about the last upper idler. The front pocket and Door remain fixed.
 export const pivot=[-.02374200471,0,.37384179139],stroke=33*Math.PI/180
 export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.34,transferTime:.20,feedTime:.16}
@@ -206,7 +206,12 @@ export const pickupRoll=f=>(f.roll||0)*max(0,1-((f.passive?.age||0)+f.age)/.05)
 export function pickPose(f){
  if(inThroat(f))return [f.forward,f.side,f.z]
  const {side,forward,z,age}=f,v=bound(age/mouth.over,0,1)
- if(v>=1)return seedPose(feedStation(f),0,side)
+ if(v>=1){
+  const pose=seedPose(feedStation(f),0,side)
+  if(!f.crossing)return pose
+  const t=bound((age-mouth.over)/.02,0,1)
+  return pose.map((value,i)=>mix(f.crossing[i],value,t))
+ }
  const x=feedX(forward*1000,v)
  return [x*.001,side,mix(z,height(x)*.001,bound(age/.015,0,1))]
 }
@@ -226,7 +231,7 @@ export function beamState([x,,z],j,size=diameter){
 // and fixed wear pad never count as propulsion.
 export function poweredOverlap({above,below,roof,bed},side=0,size=diameter){
  const upper=beltOverlap(roof,above,side,size)
- return bed===1||bed===4?max(upper,below):upper
+ return min(upper,below)
 }
 // Bound admissible
 // diameters once, at 0.1 mm intervals, from the actual channel geometry.
@@ -242,7 +247,7 @@ export function sectionEnvelope(){
   }
   for(let i=6800;i>=3023;i--){
    const c=contact(i/10,height(i/10))
-   c.above=c.below=poweredOverlap(c)
+   // At the entry the floor is the initial opposing surface.
    include(c)
   }
   for(let i=3040;i>=-1050;i--)include(railContact(i/10))
@@ -263,8 +268,7 @@ export function channelFault(x,z,size=diameter,roll=0,side=0){
  // On arrival one of the capsule end centers can sit lower than its
  // midpoint. The 53.34 mm straight half-length is the Rapier dimension.
  const floorReach=bed===0?53.34*abs(sin(roll)):0
- if(x>.30226?poweredOverlap({above,below,roof,bed},side*1000,size)<=0||
-    bed===0&&below+floorReach<=-.5&&x>mouth.x:above<=0||below<=0)return 'Lost contact'
+ if(x>.30226?beltOverlap(roof,above,side*1000,size)<=0||below+floorReach<=(bed===0?-.5:0):above<=0||below<=0)return 'Lost contact'
  if(pinch>20)return 'Excess compression'
  return ''
 }
@@ -299,16 +303,18 @@ export function advancePickup(b,dt,read=beamState){
  f.yaw=b.seedYaws[f.j]=p.yaw
  f.side=b.seedSides[f.j]=p.side
  f.forward=p.forward;f.z=p.z
- if(p.contactX!=null){
-  const t=bound((.635-p.forward)/(.635-passiveLimits.feedX),0,1)
-  f.forward=mix(p.contactX,passiveLimits.feedX,t)
-  f.z=mix(.07366,p.z,bound(p.age/.055,0,1))
- }
- if(state==='fault'){
+ // Sample the entry beam during free motion, including the clear
+ // interval before first entry. A stuck-high sensor must not authorize feed.
+ const beams=read([p.forward,p.side,p.z],f.j,f.size)
+ if(!beams.entry)f.armed=true
+ if(beams.entry&&!f.armed||beams.seat&&!f.entered)f.sensorFault='Path occupied'
+ if(beams.entry&&f.armed)f.entered=true
+ if(state==='ready'&&!f.entered)f.sensorFault||='No entry signal'
+ if(state==='fault'||f.sensorFault){
   // A failed clearance check represents a physical blockage. Use the
   // same stalled-transport timer as the rest of the feed, with no pose
   // measurement in the controls.
-  f.fault='Intake blocked'
+  f.fault=f.sensorFault||'Intake blocked'
   f.stall=(f.stall||0)+dt
   if(f.stall+1e-9<.20)return 'jam'
   f.reverse=true
@@ -317,7 +323,9 @@ export function advancePickup(b,dt,read=beamState){
  if(state!=='ready')return 'contact'
  // Join the existing path at its actual station, without resetting the
  // pose or replaying the part of the motion already completed.
- f.transferred=true;f.spin=p.omega;f.age=feedAge(f.forward*1000)
+ // The entry beam has already been crossed during the free motion.
+ f.transferred=true;f.spin=p.omega;f.age=mouth.over
+ f.crossing=[p.forward,p.side,p.z]
  f.forward=mouth.face;f.z=diameter*.0005
  return 'advance'
 }

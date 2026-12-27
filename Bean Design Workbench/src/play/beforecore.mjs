@@ -219,12 +219,7 @@ export class BeforeCore{
    if(!backed&&(forward<b.hx+.028||forward<.57&&speed<.06))continue
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
     yaw:yaw+omega*delay,speed:max(0,speed),lateral,omega,diameter:2*p.r,mass:p.body.mass()}
-   // A backed Seed or a late deployment can first touch inside the
-   // normal rolling path. Model roller entrainment at the pinch and
-   // map the remaining travel to the actual contact position.
-   const late=initial.forward<.61||backed&&(speed<.35||initial.forward>passiveLimits.x)
-   const passive=late?startPassive({...initial,forward:.635,speed:max(.35,initial.speed)}):startPassive(initial)
-   if(late)passive.contactX=initial.forward
+   const passive=startPassive({...initial,z:p.z,vertical:p.vz||0})
    if(passive.status==='fault')continue
    this.pieces.splice(this.pieces.indexOf(p),1);this.physics.remove(p)
    const j=b.load

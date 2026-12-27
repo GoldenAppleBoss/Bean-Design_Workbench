@@ -1,38 +1,27 @@
-import {approach,transferRoller,rollers,leadSlope,liner} from './bio-channel.mjs'
-import profile from './bio-channel.json' with {type:'json'}
-// Passive yaw and feed along the nominal CAD path. SI throughout.
+import {upper,lower as bedGeometry,leadSlope,liner} from './bio-channel.mjs'
+// Passive yaw and feed from free X/Z translation and contact forces. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const {sqrt, abs, min, max, sin, cos, PI, hypot, atan2} = Math
 const rad=PI/180, clip=(v,lo,hi)=>max(lo,min(hi,v))
 const h=1/1200
-export const passiveLimits=Object.freeze({x:.730,dx:.02,dy:.025,feedX:.418,feedY:.0284,feedYaw:3*rad,entryDepth:.170,timeout:1.2})
+export const passiveLimits=Object.freeze({x:.730,dx:.02,dy:.025,feedX:.30226,feedY:.0284,feedYaw:3*rad,entryDepth:.170,timeout:1.2})
 const L=passiveLimits
 // Read the same as-built geometry as the pickup and compression studies.
 // Both rollers have equal speed in rpm, but different working radii.
 const metres=pair=>pair.map(v=>v*.001)
-const [,B]=profile.rollers_mm.map(metres)
-// WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
-// Ãƒâ€šÃ‚Â±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
-const EI=69e9*PI*(.0254**4-.022225**4)/64
-const bank=rollers.map(([point,r])=>[metres(point),r*.001])
 
-const second=metres(transferRoller[0]),secondRadius=transferRoller[1]*.001
-const leadRadius=.024199,liftRadius=.015875
-const path=approach.filter(([x])=>x>=400).map(([x,,z])=>[x*.001,z])
-function track(s){
- let j=1
- while(j<path.length-1&&path[j][0]>s.forward)j++
- const [x,z]=path[j-1],[u,v]=path[j],slope=(v-z)*.001/(x-u)
- s.z=z*.001+slope*(x-s.forward)
- s.tx=-1/sqrt(1+slope*slope);s.tz=-s.tx*slope
-}
-export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
-  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1,taper=leadSlope}={}){
+// WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
+// ±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
+const EI=69e9*PI*(.0254**4-.022225**4)/64
+const convert=([a,b,r])=>[metres(a),metres(b),r*.001]
+const bank=upper.map(convert),beds=bedGeometry.map(convert)
+const [A,,leadRadius]=bank[0]
+export function startPassive({yaw=0,side=0,forward=L.x,speed=1,z=.07366,vertical=0,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
+  tread=2.25,limit=14,grip=.60,carpet=.28,stiffness=2500,damping=2*sqrt(mass*stiffness),scrub=.045,creep=.15,patch=1.2,lower=.30,entrain=.5,compliance=1,taper=leadSlope}={}){
  const a=length/2,b=diameter/2
- const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
-  I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  top:{},faces:bank.map(()=>({})),bottom:{},transfer:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
- track(s)
+ const s={limit,yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
+  I:mass*(a*a+b*b)/5,z,vz:vertical,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
+  top:{},faces:bank.map(()=>({})),beds:beds.map(()=>({})),ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
  return s
@@ -40,7 +29,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
 function fault(s,why){
  s.fault=why;s.status='fault'
 }
-// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and bÃƒâ€šÃ‚Â².
+// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and b².
 // Find the separating normal at a roller.
 function face(s,p,o,r){
  const x=s.forward-o[0],z=s.z-o[1]
@@ -56,7 +45,7 @@ function face(s,p,o,r){
  }
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
-// For the supporting normal n, contact location is -Q n / sqrt(nÃƒâ€šÃ‚Â·Q n).
+// For the supporting normal n, contact location is -Q n / sqrt(n·Q n).
 // A positive skew puts the first lower reaction at y<0, giving negative
 // generalized torque y Fx - x Fy. The silicone sleeve has no lateral bias.
 // Elastoviscous normal force and a shared Coulomb budget for slip and spin.
@@ -74,7 +63,7 @@ function apply(s,p,dir,mu,share=1){
   const q=clip(g/d,0,1)
   x*=1-q;y*=1-q
  }
- const vx=s.v*s.tx+s.omega*y,vz=s.v*s.tz,vy=s.vy-s.omega*x
+ const vx=s.vx+s.omega*y,vz=s.vz,vy=s.vy-s.omega*x
  const vn=vx*nx+vz*nz+vy*ny
  // Unloading foam relaxes toward zero without a tensile reaction.
  const elastic=g*s.stiffness
@@ -84,14 +73,15 @@ function apply(s,p,dir,mu,share=1){
  // Once the floor drops away the powered counter-roller replaces
  // the stationary carpet. Both working surfaces now carry the Seed.
  const liftShare=clip((s.z-.09)/.020,0,1)
- const drive=s.tread*(s.entrain+(1-s.entrain)*liftShare)*(p===s.transfer?secondRadius/leadRadius:p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
+ const drive=p.rate*s.tread*(s.entrain+(1-s.entrain)*liftShare)
  const du=(p===s.ground?s.speed:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub+(1-s.scrub)*liftShare)*vy,twist=-s.omega*rad
- const k=N*mu/max(s.creep,hypot(du,dy,twist))
+ // Estimated traction limit per driven surface in newtons.
+ const k=min(p===s.ground?Infinity:s.limit,N*mu)/max(s.creep,hypot(du,dy,twist))
  const shear=k*du,lat=k*dy+N*ny,fx=N*nx+tx*shear,fz=N*nz+tz*shear
  p.shear=shear
- s.force+=fx*s.tx+fz*s.tz
+ s.fx+=fx;s.fz+=fz
  s.lateralForce+=lat
  p.tau=y*fx-x*lat+rad*k*twist
  if(p===s.bottom){
@@ -141,74 +131,117 @@ function guide(s){
  }
  const g=-(s.forward+x-knee)*nx-(s.side+y-half*side)*ny
  if(g<=0)return
- const vx=s.v*s.tx+s.omega*y,vy=s.vy-s.omega*x,vz=s.v*s.tz
+ const vx=s.vx+s.omega*y,vy=s.vy-s.omega*x,vz=s.vz
  const vn=vx*nx+vy*ny,vt=vy*nx-vx*ny
  const N=max(0,g*s.stiffness-s.damping*vn)
  // Estimated sliding friction, using the same coefficient as the shoe.
  const k=.10*N/max(s.creep,hypot(vt,vz))
  const fx=N*nx+ny*k*vt,fy=N*ny-nx*k*vt
- s.force+=fx*s.tx-k*vz*s.tz
+ s.fx+=fx;s.fz-=k*vz
  s.lateralForce+=fy
  s.torque+=y*fx-x*fy
  s.sideLoad=max(s.sideLoad,N);s.sideDeflection=max(s.sideDeflection,g)
  if(s.firstGuide==null){s.firstGuide=s.forward+x;s.guideTick=s.ticks}
 }
 
+// Closest tangent on the straight run, or on the wrap at either end.
+function run(s,p,[a,b,r],dir){
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=hypot(dx,dz)
+ if(!length)return face(s,p,a,r)
+ const nx=dir*dz/length,nz=-dir*dx/length
+ const d=hypot(sqrt(s.w2)*nx,s.b*nz)
+ const x=s.forward-a[0],z=s.z-a[1]
+ const t=((x-nx*s.w2/d)*dx+(z-nz*s.b*s.b/d)*dz)/length
+ if(t<0||t>length)return face(s,p,t<0?a:b,r)
+ p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
+}
 function advance(s){
- const {bottom,transfer,ground}=s
+ const {ground}=s
  const flat=s.a*s.a-s.b*s.b,j=sin(s.yaw)
  s.w2=s.b*s.b+flat*j*j
  s.cross=flat*j*cos(s.yaw)
- // Use the supporting cylinder with deepest contact, never a virtual
- // belt spanning the gaps between rollers.
- let top=s.faces[0]
- for(let i=0;i<bank.length;i++){
-  const p=s.faces[i],[center,r]=bank[i]
-  face(s,p,center,r)
-  // The lead sleeve is a shallow cone. Contact depth and the normal
-  // both follow the same slope, including at exactly end-on yaw.
-  if(!i)p.g+=s.taper*clip(s.side-s.cross*p.nx/p.d,-.187,.187)
-  p.radius=r
-  if(p.g>top.g)top=p
+ s.torque=s.lateralForce=s.fx=0;s.fz=-s.mass*9.81
+ function deepest(list,profiles,dir){
+  let best=list[0]
+  for(let i=0;i<list.length;i++){
+   const p=list[i]
+   run(s,p,profiles[i],dir)
+   p.index=i
+   if(dir<0){
+    // Account for the curved transverse section between the actual belt lanes.
+    const y=s.side-s.cross*p.nx/p.d
+    const offset=i===0?min(abs(y),abs(abs(y)-.115))-.031:i===1?abs(abs(y)-.057)-.023:min(...[-.099,-.023,.019,.095].map(l=>abs(y-l)))-.0075
+    const loss=p.d*(1-sqrt(max(0,1-(max(0,offset)*p.d/(s.a*s.b))**2)))
+    if(i===0){
+     // The unbelted portions of the front sleeve are flush with the bands.
+     const nose={}
+     face(s,nose,A,leadRadius)
+     p.g-=loss
+     if(nose.g>p.g)Object.assign(p,nose)
+    }else p.g-=loss
+   }
+   if(dir<0&&!i)p.g+=s.taper*clip(s.side-s.cross*p.nx/p.d,-.187,.187)
+   p.rate=dir<0?(i>=2?.59:1):i<2?profiles[i][2]/leadRadius:i===4?0:i>=5?.59:0
+   if(p.g>best.g)best=p
+  }
+  return best
  }
- s.top=top
-
- face(s,bottom,B,liftRadius)
- face(s,transfer,second,secondRadius)
- ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
- s.torque=s.lateralForce=0
- s.force=-s.mass*9.81*s.tz
- apply(s,top,-1,s.grip*(top===s.faces[1]?1.4:1))
- if(top.N>0){s.firstRoller??=s.ticks;if(top===s.faces[1])s.firstRear??=s.ticks;s.rollerLoad=max(s.rollerLoad||0,top.N)}
+ const top=s.top=deepest(s.faces,bank,-1),bed=deepest(s.beds,beds,1)
+ s.bottom=s.beds[0]
+ ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z
+ apply(s,top,-1,s.grip*(1+.25*clip((s.forward-.61)/.04,0,1)))
+ apply(s,bed,1,bed.index<2?s.lower:bed.index<4?.015:bed.index===4?.10:s.lower)
  apply(s,ground,1,s.carpet)
- const bd=max(0,bottom.g)**2,rd=max(0,transfer.g)**2
- const sum=bd+rd||1
- apply(s,bottom,1,s.lower,bd/sum)
- apply(s,transfer,1,s.lower,rd/sum)
- if(s.firstRoller!=null&&!(top.N+transfer.N+bottom.N>0))s.freeTicks=(s.freeTicks||0)+1
- if(transfer.N>0){
+ if(top.N>0){s.firstRoller??=s.ticks;if(top.index>=1)s.firstRear??=s.ticks;s.rollerLoad=max(s.rollerLoad||0,top.N)}
+ if(bed.N>0&&bed.index===1){
   s.firstTransfer??=s.ticks
-  s.transferWork=(s.transferWork||0)+h*s.v*transfer.shear*(s.tx*-transfer.nz+s.tz*transfer.nx)
+  s.lowerLoad=max(s.lowerLoad||0,bed.N)
+  s.transferImpulse=(s.transferImpulse||0)+h*bed.N
  }
- if(bottom.N>0){s.lastB=s.yaw;s.lastX=s.forward;s.lastTime=s.age}
- s.peakClosure=max(s.peakClosure,top.g+max(s.b-s.z,bottom.g,transfer.g))
+ if(top.N>0&&bed.N>0)s.firstPinch??=s.ticks
+ if(s.firstPinch!=null){
+  if(top.N>0&&bed.N>0&&top.index>=2)s.indexContact=true
+  if(top.nx*bed.nx+top.nz*bed.nz>=0)s.unopposed=(s.unopposed||0)+1
+  if(!top.N||!bed.N)s.freeTicks=(s.freeTicks||0)+1
+  s.minimum=min(s.minimum??1,top.g,bed.g)
+ }
+ // Combined deflection includes both compliant treads. Keep this
+ // separate from Seed strain. Effective series stiffness 2.5 N/mm
+ // assumes Seed 3.125 N/mm plus tread pair 12.5 N/mm.
+ const closure=top.g+max(ground.g,bed.g)
+ s.peakClosure=max(s.peakClosure,closure)
+ s.seedCompression=s.peakClosure*.8
  guide(s)
- s.peak=max(s.peak,top.g,bottom.g,transfer.g)
- s.peakLoad=max(s.peakLoad,top.N,bottom.N,transfer.N)
- s.v+=h*s.force/s.mass
+ // Leading corner of each magazine web. Project the yawed ellipse
+ // onto its near edge until the widest section enters the channel.
+ const sign=Math.sign(s.side),width2=s.a*s.a+s.b*s.b-s.w2
+ const dx=min(.3195-s.forward,sign*s.cross/sqrt(width2))
+ if(sign&&dx*dx<s.w2){
+  const radius=sqrt(s.w2-dx*dx)
+  const half=(sign*s.cross*dx+s.a*s.b*radius)/s.w2
+  const g=abs(s.side)+half-.1484
+  if(g>0){
+   const slope=(sign*s.cross-s.a*s.b*dx/radius)/s.w2
+   const ny=-sign/hypot(1,slope),nx=-sign*ny*slope
+   const vn=(s.vx+s.omega*sign*half)*nx+(s.vy-s.omega*dx)*ny
+   const force=max(0,s.stiffness*g*abs(ny)-s.damping*vn)
+   s.fx+=nx*force;s.lateralForce+=ny*force
+   s.torque+=(sign*half*nx-dx*ny)*force
+  }
+ }
+ s.peak=max(s.peak,top.g,bed.g)
+ s.peakLoad=max(s.peakLoad,top.N,bed.N)
+ s.vx+=h*s.fx/s.mass;s.vz+=h*s.fz/s.mass
+ s.v=hypot(s.vx,s.vz)
  s.vy+=h*s.lateralForce/s.mass
  s.omega+=h*s.torque/s.I
  s.peakOmega=max(s.peakOmega,abs(s.omega))
- s.vx=s.v*s.tx
- s.forward=max(L.feedX,s.forward+h*s.vx)
- s.side+=h*s.vy
- s.yaw+=h*s.omega
- track(s)
+ s.forward+=h*s.vx;s.z+=h*s.vz
+ s.side+=h*s.vy;s.yaw+=h*s.omega
  s.age=++s.ticks*h
- // Outcome labels are simulation checks. No contact force reads them.
  if(s.forward<=L.feedX){
-  // Project the major axis into the available longitudinal entry space.
-  if(2*hypot(s.a*sin(s.yaw),s.b*cos(s.yaw))>L.entryDepth)fault(s,'Feed skew')
+  if(s.firstPinch==null||s.freeTicks||top.index<2||s.beds[5].g<=0||!top.N||!bed.N)fault(s,'Missed index')
+  else if(2*hypot(s.a*sin(s.yaw),s.b*cos(s.yaw))>L.entryDepth)fault(s,'Feed skew')
   else if(abs(s.side)>L.feedY)fault(s,'Side clearance')
   else s.status='ready'
  }else if(s.age>=L.timeout)fault(s,'Feed timeout')

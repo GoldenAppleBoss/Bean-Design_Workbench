@@ -51,17 +51,17 @@ for(const track of v3.tracks){
 }
 // Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
-const current=JSON.parse(gunzipSync(read('biobean6.3.bin')))
+const current=JSON.parse(gunzipSync(read('biobean6.4.bin')))
 const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/counts.json',import.meta.url)))
 const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/metrics.json',import.meta.url)))
-assert.equal(current.source,JSON.parse(read('BioBean-v6.3.step.json')).sha256)
+assert.equal(current.source,JSON.parse(read('BioBean-v6.4.step.json')).sha256)
 assert.notEqual(current.source,v3.source)
-assert.equal(currentBio,6.3)
+assert.equal(currentBio,6.4)
 assert.equal(selectBio(3.1),3)
-assert.equal(selectBio(0),6.3)
+assert.equal(selectBio(0),6.4)
 assert.equal(selectBio(5.1),5.1)
 assert.equal(selectBio(5.2),5.2)
-for(const file of ['BioBean-v6.3.step.json','biobean6.3.csv','biobean6.3-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
+for(const file of ['BioBean-v6.4.step.json','biobean6.4.csv','biobean6.4-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
 assert.notEqual(current.source,v5.source)
@@ -164,8 +164,8 @@ assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json
 assert.equal(current.parts.filter(p=>p[1]==='Lead full-width tread').length,1)
 assert(!current.parts.some(p=>p[1]==='Upper roller section'))
 const rollerKg=current.parts.filter(([id])=>+id>=4601&&+id<=4611).reduce((kg,p)=>kg+p[9]*.001,0)
-assert(Math.abs(rollerKg-.195136)<1e-6)
-const trimKg=2*.016453-JSON.parse(fs.readFileSync(new URL('./relay-mass.json',import.meta.url))).reduce((g,p)=>g+p[0],0)/1000
+assert(Math.abs(rollerKg-.192884)<1e-6)
+const trimKg=2*.016453-JSON.parse(fs.readFileSync(new URL('./pinch-mass.json',import.meta.url))).reduce((g,p)=>g+p[0],0)/1000
 assert(!current.parts.some(([id])=>+id>=4301&&+id<=4322))
 {
  const rows=fs.readFileSync(new URL('../bio/v5.4/weigh-in.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1)
@@ -183,8 +183,8 @@ assert(!current.parts.some(([id])=>+id>=4301&&+id<=4322))
  assert(reserve>=2,'Installation reserve')
  assert.equal(current.parts.filter(p=>p[1]==='Launch flex wheel').length,6)
 }
-assert.equal(current.parts.length,counts.occurrences-43)
-assert.equal(current.solids,counts.solids-103)
+assert.equal(current.parts.length,counts.occurrences-28)
+assert.equal(current.solids,counts.solids-88)
 assert.equal(new Set(current.parts.map(p=>p[0])).size,current.parts.length)
 assert(current.parts.every(([id,,,mesh,,,,,pose,mass])=>current.review[id]&&current.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
 assert.equal(current.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
@@ -208,8 +208,8 @@ for(const [name,lanes] of [['Rise belt',[]],['Bend belt',[]],['Upper index belt'
  const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean6.3.csv').toString('utf8')
-const custom=read('biobean6.3-custom.csv').toString('utf8')
+const bom=read('biobean6.4.csv').toString('utf8')
+const custom=read('biobean6.4-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
 assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
@@ -276,7 +276,7 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v6.3')
+assert.equal(m.bots[0].m.name,'BioBean v6.4')
 const stowHeight=333.5+424*Math.sin(160*Math.PI/180)-279.5*Math.cos(160*Math.PI/180)
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg+trimKg)<.001)
 assert(Math.abs(m.bots[0].top-.698703)<.001)
@@ -501,7 +501,7 @@ function checkTreadReview(bot,model){
  applyPose(model,bot)
 }
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,JSON.parse(gunzipSync(read('biobean5.5.bin')))],[5.6,JSON.parse(gunzipSync(read('biobean5.6.bin')))],[5.7,JSON.parse(gunzipSync(read('biobean5.7.bin')))],[5.8,JSON.parse(gunzipSync(read('biobean5.8.bin')))],[5.9,JSON.parse(gunzipSync(read('biobean5.9.bin')))],[6,JSON.parse(gunzipSync(read('biobean6.bin')))],[6.1,JSON.parse(gunzipSync(read('biobean6.1.bin')))],[6.2,JSON.parse(gunzipSync(read('biobean6.2.bin')))],[6.3,current]]){
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,JSON.parse(gunzipSync(read('biobean5.5.bin')))],[5.6,JSON.parse(gunzipSync(read('biobean5.6.bin')))],[5.7,JSON.parse(gunzipSync(read('biobean5.7.bin')))],[5.8,JSON.parse(gunzipSync(read('biobean5.8.bin')))],[5.9,JSON.parse(gunzipSync(read('biobean5.9.bin')))],[6,JSON.parse(gunzipSync(read('biobean6.bin')))],[6.1,JSON.parse(gunzipSync(read('biobean6.1.bin')))],[6.2,JSON.parse(gunzipSync(read('biobean6.2.bin')))],[6.3,JSON.parse(gunzipSync(read('biobean6.3.bin')))],[6.4,current]]){
  const bot={...m.bots[0],bioRevision:version},preview=await robot(bot)
  checkService(bot,preview,pack)
  assert.equal(preview.userData.bio.version,version)
@@ -548,7 +548,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+current.solids+' v6.3 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v6.4 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

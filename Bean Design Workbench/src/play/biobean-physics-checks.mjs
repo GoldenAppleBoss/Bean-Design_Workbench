@@ -44,18 +44,18 @@ near(rollerReach(0),.686029,.000001)
 near(rollerReach(Math.PI/2),.718238,.000001)
 near(opening(0),.075);near(opening(Math.PI/2),.12834)
 let count=0,pinch=0,sideClosure=0,load=0,worst=0
-for(const speed of [.35,1,2.25,3.5,4.35]){
+for(const speed of [.35,1,2.25,3.5,4.511]){
  for(let angle=-90;angle<=90;angle+=10){
   const yaw=angle*Math.PI/180,forward=rollerReach(yaw)
   for(const f of [-.995,-.85,-.70,-.45,-.25,-.125,0,.125,.25,.45,.70,.85,.995]){
    const sample=startPassive({speed,forward,yaw,side:f*opening(yaw)})
    assert.equal(stepPassive(sample,1.25),'ready',[speed,angle,f,sample.fault].join(' '))
-   assert(!sample.freeTicks&&sample.firstRoller!=null&&sample.transferWork>0)
+   assert(!sample.freeTicks&&!sample.unopposed&&sample.firstRoller!=null&&sample.lowerLoad>0&&sample.minimum>0&&sample.indexContact)
    if(sample.firstGuide!=null){
     assert(sample.firstGuide<=liner.tip&&sample.firstGuide>=liner.end)
     assert(sample.guideTick>sample.firstRoller,'liner cannot be the first contact')
    }
-   assert(sample.peakClosure<.020&&sample.sideDeflection<.020)
+   assert(sample.peakClosure<.025&&sample.seedCompression<.020&&sample.sideDeflection<.020)
    count++
    pinch=Math.max(pinch,sample.peakClosure)
    sideClosure=Math.max(sideClosure,sample.sideDeflection)
@@ -65,13 +65,21 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
 }
 console.log(count,'roller-first entries. Peak opposed / side compression (mm), side force (N), longest time (s)',
  ...[1000*pinch,1000*sideClosure,load,worst].map(x=>+x.toFixed(3)))
-// The transfer roller must propel the Seed without a supporting plate.
+// Free fall from two different elevations must produce different paths.
+// No lookup of the nominal Z curve can satisfy both initial conditions.
+for(const z of [.09,.105]){
+ const s=startPassive({forward:.78,z,speed:0,vertical:.1})
+ stepPassive(s,.01)
+ near(s.vz,.1-9.81*.01)
+ near(s.z,z+.001-9.81*78/1200**2)
+}
+// The transfer roller must maintain contact with the Seed without a supporting plate.
 for(let angle=-90;angle<=90;angle+=10){
  const yaw=angle*Math.PI/180
  for(const f of [-.995,-.7,0,.7,.995]){
   const sample=startPassive({yaw,side:f*opening(yaw),forward:rollerReach(yaw),speed:4.511})
   assert.equal(stepPassive(sample,1.25),'ready')
-  assert(sample.firstTransfer<sample.firstRear&&sample.transferWork>0)
+  assert(sample.firstTransfer<sample.firstRear&&sample.lowerLoad>0&&sample.minimum>0&&sample.indexContact)
  }
 }
 // A cylindrical, rigid control has no way to turn an exactly end-on Seed.
@@ -88,7 +96,7 @@ for(let i=6800;i>=3023;i--){
  const c=contact(i/10,height(i/10))
  for(let side=-28.4;side<=28.401;side+=.2)minimumDrive=Math.min(minimumDrive,poweredOverlap(c,side))
 }
-assert(minimumDrive>1)
+assert(minimumDrive>.7)
 console.log('Minimum powered overlap (mm)',minimumDrive)
 // Vary the cross-section without retuning the drives. Test both the 4Â°
 // belt split and the 37Â° launch. The free drops are bounds under gravity

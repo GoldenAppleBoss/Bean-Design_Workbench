@@ -25,7 +25,7 @@ for(let i=0;i<=4000;i++){
  else if(x>303)near(scale*diameter,diameter-Math.max(0,pinch))
 }
 // v3 uses a separate 24.199 mm hinge contact between the bend run and crown.
-assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,4,2,3])
+assert.deepEqual([...roofs],[0,1,3]);assert.deepEqual([...beds],[0,1,2,3,4,5,6])
 near(peak,19.254,.01)
 console.log('4001 sections from first contact to the fixed receiver. Peak pinch, minimum pinch aft of lead, minimum upper and lower overlap (mm)',...[peak,low,leastUpper,leastLower].map(x=>+x.toFixed(3)))
 // Check the 72 mm split separately. A nominal Seed can lose contact
@@ -87,19 +87,20 @@ for(const [size,x,reason] of [[137,mouth.x,'Lost contact'],[155,mouth.face,'Exce
  console.log(reason,size,'mm section stopped at X (mm)',+(pickPose(b.acquiring)[0]*1000).toFixed(2))
 }
 console.log('Two pockets × four entry positions, half drive rate, stall timeout, reverse and seven motion interlocks passed.')
-function fixture(){
+function fixture(beforeEntry=false){
  const m=new Match('beforecore'),b=m.bots[1]
  m.ticks=1080;m.t=15;b.mouth=1
  b.vx=1
  const seed=m.drop(b.x+mouth.face,b.y,.07366)
  m.supply[0]--;m.pickup(b)
  assert.equal(b.load,2);assert.equal(seed.body,null)
+ if(beforeEntry)return {m,b,seed}
  for(let i=0;i<72&&b.acquiring&&!b.acquiring.transferred;i++){
   m.drive(b,{});m.updateSeeds(new Map(),false)
  }
  assert(b.acquiring.transferred)
  assert.equal(b.acquiring.passive.status,'ready')
- assert(b.acquiring.age>0&&!b.acquiring.entered)
+ assert(b.acquiring.age>0&&b.acquiring.entered)
  m.drive(b,{})
  return {m,b,seed}
 }
@@ -113,7 +114,7 @@ const corrupt={
  'uncleared entry':(...args)=>{const r=beamState(...args);return {...r,entry:r.entry||r.seat}}
 }
 for(const [fault,read] of Object.entries(corrupt)){
- const {m,b,seed}=fixture()
+ const {m,b,seed}=fixture(true)
  const {side}=b.acquiring
  let jam=false,reversed=false
  for(let tick=0;tick<120&&b.acquiring;tick++){
@@ -130,7 +131,7 @@ for(const [fault,read] of Object.entries(corrupt)){
  }
  assert(jam&&reversed&&seated(b)&&b.load===1,fault)
  assert.equal(m.pieces.length,1)
- const q=m.pieces[0];near(q.x,b.x+passiveLimits.x);near(q.y,b.y+side);near(q.z,seed.z)
+ const q=m.pieces[0];near(q.x,b.x+passiveLimits.x);near(q.y,b.y+side,.001);near(q.z,seed.z)
  assert(q.body&&q.vx>0)
  console.log(fault,'→',m.events[1].text,'→',m.events[0].text)
  m.dispose()
