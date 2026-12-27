@@ -1,49 +1,46 @@
-# Onyx open intake
+# Onyx • Citrus intake
 
-![Deployed intake and wheel handoff](deployed.png)
+![Deployed intake on Onyx](deployed.png)
 
-## Follow the ring
+The four rollers, roller motor, side belts and pulleys come from the [1678 Epsilon assembly](https://cad.onshape.com/documents/05760c4d8b40fba37db8fa48/w/f31b499c519e8471cced93dc/e/b53dde24ab8b46d679af9944). The Onyx installation uses a different pivot, bumper relief in the side plates, a deployment gear train and a fixed shaft with eight green transfer wheels. The green shaft is an Onyx part. Epsilon's indexer is outside the intake assembly.
 
-1. Find DR-KICK at the lower leading edge. The live shaft passes through both bearing webs. End plugs transfer its torque into the 16.74 in barrel.
-2. DR-SKIN-0 above the kicker and DR-SKIN-1 by the bumper are the two 19 in upper bars. Both use the [pinned WCP round tube](../onyx.md) cut from FRCDesignLib stock.
-3. DR-MID is the fourth bar. Its 3 in foam sleeve carries the ring toward the bumper. The space between the bars is open. There is no transfer plate, hidden contact floor or center belt.
-4. Eight green urethane wheels on **one** driven shaft (DR-ROOT) hand off to the existing receiver. The wheels have a modeled 1 in OD, ten relief holes and bonded hubs for a 3/8 in shaft. These are design envelopes. The [FRCDesignLib compliant wheel family](https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8e274a735cb1225bea5338ee) is a sourcing reference. No matching catalog configuration has been verified. Determine actual radial stiffness and bond strength before release.
+## Measured geometry
 
-## Mounts and service
+Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. All four axes move together through 2.29 radians.
 
-The kicker and lower bar share continuous bearing webs. Guard spacers tie those webs into the pivot cheeks. DR-YOKEL joins the geared hinge backplate to the shoulder mount. DR-YOKER joins the opposite hinge foot to its shoulder mount. These are fixed weld lands that let the upper and lower arms fold independently. The side guards on the upper arms extend down beside the lower assembly. The redirection shafts by the bumper are short side shafts that leave the mouth open.
+| Component | Onyx search ID | Diameter | X | Z |
+| --- | --- | ---: | ---: | ---: |
+| Front P-0815 | DR-SKIN-0 | 2.000 | −25.05555 | 2.75000 |
+| Kicker P-0816 | DR-KICK-0 | 1.250 | −21.81163 | 1.17215 |
+| Middle P-0817 | DR-MID-0 | 1.250 | −19.68055 | 4.12557 |
+| Rear P-0814 | DR-UPPER-0 | 1.250 | −20.16609 | 8.15269 |
 
-The inboard drive feeds the two pickup spindles. The first two pairs of side belts drive the wheel shaft and jackshafts. The next pair drives the lower foam bar. A single final span takes power to the kicker. All seven belts run between dedicated flanged pulleys at 8.95 or 9.36 in from center, behind the outboard cheeks.
+Onshape Measure gave front to kicker 3.60730, front to middle 5.54823 and middle to rear 4.05629. The nearest front-to-kicker surface gap is 1.98230. An 11 OD × 7 ID Crystal has a 2.000 section, giving nominal interference of 0.01770. This dimension alone cannot establish reliable pickup.
 
-A volume estimate for the changed parts gives about 10.2 lb versus 10.6 lb for the preceding design. This excludes unchanged upper rollers. Assumed densities in lb/in³ are 0.0975 aluminum, 0.284 steel, 0.315 bronze and 0.042 for all elastomers including foam. Verify actual foam density, full robot weight, rotating inertia, pulley retention, belt installation and tension, weld distortion and impact loads on a fixture. Nominal kicker clearance is only 0.11 in. Check the loaded robot on carpet.
+## Verification status
 
-## Verification
+The sampled mesh check covers moving intake parts against nearby stationary parts and the mating deployment gear at 48 positions. It excludes pairs within the moving assembly. The rigid-body solver uses a separate set of contact shapes and a reduced drivetrain model. Legacy shoulder and fold diagnostics do not describe physical motors on this revision.
 
-The [test record](../../onyx27-tests.json) distinguishes the current inspector from historical tests. The track in the Workbench preview is a retimed flat pickup. Use the inspector to evaluate contact. It approximates the compliant wheel treads as rotating cylinders and treats the ring as rigid. The steering controller assumes a ring position estimate. Validate that assumption on the robot.
+**Pickup remains unresolved.** The mine, centered and flat starts all made contact. None achieved confirmed grip in the 3.65 s test window. The ring can slip below the intake. The handoff test keeps the 1.60 s requirement and fails when grip is absent. Previous performance results do not apply. Confirm gear phasing, shaft retention, mount strength, actual roller grip and bumper clearance with hardware before fabrication or competition use.
 
-The controller starts correcting lateral error during deployment. It selects a steering gain from the initial absolute offset and caps strafe at 1 m/s. The 5, 6 and 6.5 in thresholds and gains were tuned against the 18 test starts. The lower drive requests 85 in/s at the index. The upper drums request 155 rad/s. The handoff test treats exactly 96 frames at 60 Hz as a miss.
+## Reproduction
 
-Eight additional starts tested nearby offsets after tuning. Six reached grip, four in under 1.60 s. The +5.7 in / 19° and −6.1 in / 14° captures took 1.65 and 2.27 s. The −5.7 in / 19° and +6.9 in / 20° cases missed. Treat edge pickup as unresolved. The results do not establish a continuous capture width or a field cycle time.
+Use a disposable checkout with Git history through 57e9fa2. Copy the scripts to a scratch directory and provide the original unmodified Epsilon.step parent export there. The extraction depends on that export's occurrence order. Verify the E-0800 entries span 140–248 in data.json before continuing. Use an absolute path to the Workbench directory for WB. Install Python with CadQuery, NumPy and VTK, and use Node 22 or newer.
 
-## Rebuild
-
-Use a disposable checkout with Git objects 3de4c5b and 82e7958. The installer overwrites generated files. Start in this directory with Node, Python, CadQuery, NumPy and fast-simplification installed.
-
-```
+```sh
+python extract.py
 python intake.py
-python check.py
-node install.cjs ../..
-node motion.cjs ../..
-python proxy.py ../..
-cd ../..
+python mount.py
+node --max-old-space-size=6200 install.cjs "$WB"
+python proxy.py "$WB"
+python motion.py "$WB"
+node contacts.cjs "$WB"
+python check.py "$WB"
+cd "$WB"
 node src/onyx-vision/verify.mjs --seal
 node src/play/build.cjs
 node build.mjs
-node src/onyx-intake/handoff.cjs
-node verification/onyx27/mechanisms.cjs 2/8 -2/8 5.7/19 -5.7/19 6.1/14 -6.1/14 6.9/20 -6.9/20
-node src/onyx-vision/sweep.cjs mine 0 low high slot gem
 node src/play/check-r9.mjs
 node src/play/match-lite-checks.mjs
+node src/onyx-intake/handoff.cjs mine 0 0/0
 ```
-
-Refresh the STEP hash, deployed image and test record after regeneration. The solid intersection check covers new lower parts at nominal alignment.

@@ -18,7 +18,7 @@ function paint(color){
  return stock.get(color)
 }
 const root=new T.Group();stage.add(root);
-const assembly=await BeanR9.load('onyx-r9.bin?v=27open'),rig=BeanR9.rig(T,assembly);root.add(rig);
+const assembly=await BeanR9.load('onyx-r9.bin?v=27citrus'),rig=BeanR9.rig(T,assembly);root.add(rig);
 const labels=new T.Group();root.add(labels);
 
 const floor=new T.GridHelper(470,94,0x608595,0x6d8c9f);
