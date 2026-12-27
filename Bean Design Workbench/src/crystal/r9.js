@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3821)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3843)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)

@@ -5,7 +5,7 @@ const Hub=(()=>{
  const dumperViewer='play/Dumper-F3.html'
  const dumperStep=dumperViewer+'?export=step'
  const projects=[
-  ['strata','BEAN Onyx v27','Crystal Caverns','Watch the compliant rollers grip a ring, inspect the paired latex hold-downs and export the complete solid assembly.','strata',3821],
+  ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, watch the compliant rollers grip a ring and export the complete solid assembly.','strata',3843],
   ['biobean','BioBean v5.4','beforeCore','SDS MK5n swerve, two Seed pockets, a tilting rear launcher, padded battery restraints and guarded Barn drives.','biobean',typeof BIOBEAN_SOLIDS==='number'?BIOBEAN_SOLIDS:null],
   ['summit','Lowline Summit','Hero Heist','Fold-flat climber, six-ball hopper and two hang heights.','summit',716],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
@@ -122,7 +122,7 @@ const Hub=(()=>{
  const cadFiles={biobean:{url:'play/BioBean-v5.4.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
-  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,821 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
+  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,843 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
  async function exportStep(button,id){
@@ -269,7 +269,7 @@ const Hub=(()=>{
     <h2>Engineering preview</h2><p>Test the slapdown, transfer and handoff with a 3.851 lb crystal. Drag to reposition the crystal. Enable field elements to run the Mine, scoring fixtures or climb rungs. Clear it for an open-floor test.</p><p>Match play shares the CAD model and joint geometry. Use the physics inspector for contact tests. Cycle time, structural strength and drive loads need physical validation.</p>
     <div class="hf-actions">${jump('strata-intake','Test intake','play','primary')+jump('strata-summit','Traversal','play')}<a class="hub-action" href="assets/robots/strata-design.md" download>Design record</a><a class="hub-action" href="assets/robots/r9-parts.csv" download="1833-26o-0000-Onyx-v27.csv">Parts CSV</a><button class="hub-action" onclick="BeanStep.full(this)">Archive · R14 STEP</button></div></div>
     <button class="hf-stage" aria-label="Inspect BEAN Onyx v27" onclick="tab('cad-strata')">${cover('strata','Onyx v27')}</button></section>
-    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>Est. dry mass</dt><dd>Unverified</dd></div><div><dt>CAD assembly</dt><dd>3,821 placements</dd></div></dl>
+    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>Est. dry mass</dt><dd>Unverified</dd></div><div><dt>CAD assembly</dt><dd>3,843 placements</dd></div></dl>
     <div class="hub-reels">${cards}</div>
     <section class="bio-notes"><div><h2>Independent ranking points</h2><p>Two rings through the opposing Classifier earn Coopertition. Four matching stacks earn Color-Sort. Allow 24 seconds for the trip and one matched preload, and the 15 remaining placements must average 6.4 seconds each.</p></div><div><h2>Cave Exit</h2><p>A leave and climb yield 22 movement points. Two partner leaves reach 26. Keep the exit lane clear and reserve the final 15 seconds for the hooks. Use the top cone and center placement controls when pursuing the Gemstone instead.</p></div></section>
     <p class="bio-caveat">These strategy estimates predate the current revision. Validate the reach envelope and assembled weight separately.</p>

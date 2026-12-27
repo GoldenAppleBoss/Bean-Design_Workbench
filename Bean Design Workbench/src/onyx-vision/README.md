@@ -1,50 +1,53 @@
-# Onyx v27 · forward AprilTag cameras
+# Onyx v27 · installed vision
 
-![Left camera and split clamp mounted on the forward brace](installed.png)
+![Installed left camera and brace clamp](installed.png)
 
-Download [the interactive review](Onyx-Vision.html) and open it locally. It includes both assemblies and 131 neighboring v27 parts. Drag to orbit and scroll to zoom. Choose **Clamp** to see the connector window. Import the [paired STEP assembly](vision-kit.step) in millimeters at Onyx's origin with no additional transform. This is an optional fit study. The full v27 STEP, its ten assemblies, mass budget and match solver remain unchanged.
+The Workbench **Solid STEP** export includes both cameras under **A05 Elevator**. Search the assembly CSV for VIS-L and VIS-R. The [offline close-up](Onyx-Vision.html) includes 184 neighboring parts. The [22-part service assembly](vision-kit.step) shares the full robot origin. Import it only for standalone review. Adding it again to the current robot would duplicate the mounts.
 
-## Placement
+## Hardware
 
-Crystal Caverns manual V2, pages 5–7, identifies tags at the Cave, Cave Exit and Mine. The design assumes forward approach tracking, with one independent view on each side of the carried object. The manual references do not specify this camera count. A single center camera would look through the scoring path. The two outboard cameras can maintain calibration while the elevator travels and leave the rear pickup clear. They do not provide continuous rear coverage.
+| Qty | Geometry | Fit |
+| ---: | --- | --- |
+| 2 | [Limelight 4 supplier STEP](https://downloads.limelightvision.io/cad/LIMELIGHT4CAD_STEP.stp) | Four Ø5.1054 holes on a 72 × 40 mm rectangle. Exterior solid, no internal electronics. |
+| 8 | [WCP-0256 supplier STEP](https://wcproducts.info/files/frc/cad/WCP-0256.step) | #10-32 × 1.25 in button head, 5.75 mm nominal thread engagement through the camera ears |
+| 8 | [WCP-0255 supplier STEP](https://wcproducts.info/files/frc/cad/WCP-0255.step) | #10-32 × 1 in button head, 3.56 mm nominal engagement through the front caps |
+| 1 each | [Left](carrier.step) and [right](carrier-right.step) carriers | 6061-T6. Eight tapped holes per carrier. |
+| 2 | [Front cap](cap.step) | 0.100 in 6061-T6. Flip the second cap about X. |
 
-| CAD datum, inches | Left | Right |
+The solid export uses the supplier bodies. Match mode uses lower-detail screw meshes. The CAD register and mesh identities match the inspector. Supplier availability is unconfirmed. The hash checks in mount.py identify the exact files.
+
+Clamp S0845 and S0610 at Z 15.45 in. Put the cameras inboard, with the right camera rolled 180° about the optical axis. The nominal back faces are X 16.62 in and centers Y ±8.65 in. No drilling into the braces is needed. Machine the carrier holes for #10-32 using the appropriate tap drill. The modeled Ø4.88 bores represent the installed thread clearance. Do not use that diameter as a drill size. Check torque, thread pullout, brace crush, panel flex and slip under impact before release. The four aluminum parts add about 286 g calculated at 2.70 g/cm³. The solver uses its existing mass assumptions.
+
+## Tag acquisition
+
+Crystal Caverns manual V2 pages 5–7 describe the scoring and loading targets. The [field results](results.json) give one viewing station per tag face. Use the field STEP mesh index for identification here. The manual does not supply a tag-ID mapping in this model. Distances are horizontal from the lens plane to the panel center. Position the robot at the reported midpoint in inches and point it at the face center. In field coordinates robot yaw equals normal + skew + 180°, modulo 360°.
+
+| Panel center above carpet | Faces | Tested distance |
 | --- | ---: | ---: |
-| Fixed brace | S0845 | S0610 |
-| Board rear X | 17.2375 | 17.2375 |
-| Center Y | +12.72 | −12.72 |
-| Center Z | 14.65 | 14.65 |
-| Optical axis | +X, level | +X, level |
+| 9.50 in | 16 | 36 in |
+| 14.88 in | 2 | 36 in |
+| 53.38 in | 4 | 96 in |
+| 79.34 in | 4 | 152 in |
 
-These are Onyx model coordinates. Measure the entrance pupil and transform each calibrated camera into the drivetrain coordinate system before using poses. With a **planning** half-angle of 35° horizontally, a centered point at lens height enters both views at about 18.2 inches ahead of the cameras (12.72 / tan 35°). A whole tag needs more distance. Staggered targets, game pieces and the raised wrist can still occlude one or both views. Confirm tag corners at the intended scoring and pickup distances. The level axis and fixed aim assume long-range acquisition before final approach. Use odometry for a short final approach with no valid tag and retain manual alignment.
+The [Limelight 4 specification](https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-4) gives 82° horizontal and 56.2° vertical view. The CAD lens-face references in inches are approximately (17.904, +8.65, 15.101) and (17.904, −8.65, 15.799). Account for the right camera roll when setting extrinsics. Measure the optical centers on the installed robot.
 
-## Hardware per robot
+The field check derives the thin face and its normal from each paired 10.5 in square plate and backing. It rejects stations with field triangles in a 38 × 36 in footprint from Z 0.45 through 27 in. For each eye it tests the center, four corners and four edge midpoints against field geometry and a pinhole projection. All 26 selected stations cleared both eyes with at least 3.11° angular margin. The separate robot sweep projects those same rays through the moving robot at 781 snapshots across eight routines. Both cameras cleared all nine samples at each selected station. No unintended kit-to-robot crossings were found in the sampled screen. The screen excludes the two intended support braces and uses three bounding boxes for each stepped carrier.
 
-- Two [Arducam B0332 USB OV9281 global shutter boards](https://www.arducam.com/arducam-100fps-global-shutter-usb-camera-board-1mp-720p-ov9281-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi.html). Use the 38 mm square board with the 28 mm square mounting pattern. Stock unknown. The PCB, screw clearances, 1.6 mm thickness and Ø18 × 15.4 mm lens projection are fit assumptions. Check the received revision, rear components and USB exit before cutting.
-- Machine two [rear carriers](carrier.step) and two [front caps](cap.step) in 6061-T6. Reuse the same parts on both sides by turning them over about X. Net aluminum at 2.70 g/cm³ is 45.15 g per carrier and 22.10 g per cap, 134.5 g fixed total before electronics, leads and hardware. No added elevator load.
-- Eight M3 × 0.5 × 30 mm flat head screws with 90° seats and 6 mm heads. Eight M2 × 0.4 × 10 mm pan heads and eight 4 mm long insulating nylon spacers (4.5 OD, 2.2 ID). Check the actual heads against the seats. Screw threads are represented at major diameter and overlap tap drills intentionally. The carrier needs four Ø2.5 through holes tapped M3 and four Ø1.6 through holes tapped M2. Finish the cap at Ø3.4 through with Ø6 countersinks. Deburr the window and tie slots. Allow corner relief for the chosen cutter.
-- Two short, restrained USB leads to a compatible fixed vision processor. Processor location, power, USB bandwidth and full wire routing require a separate electrical fit check.
+These are acquisition positions. A straight approach can hide a high tag behind another structure, and the extended gripper can mask closer targets. Acquire early, reject ambiguous poses and keep manual alignment available. The test does not prove a driveable route, continuous visibility, loaded-piece clearance, optical calibration, network latency or successful decoding. Playground renders the hardware and does not implement a tag detector.
 
-## Install and inspect
+## Commissioning and verification
 
-1. Confirm a 0.760 × 0.550 in brace section. Check the rear saddle's 0.570 in channel. Seat the cap on the front and the saddle behind the tube. Fit the carrier with its window outboard. Center at Z 14.65 in. No structural holes or panel cutouts are required.
-2. Tighten the four countersunk screws evenly. The nominal engagement is 4.6 mm. Check for tube wall distortion, thread stripping and slipping under shock. Set torque from a representative sample, use compatible thread locking and witness mark. Verify the cap stays flush. The screw tips project about 0.8 mm through the carrier.
-3. Isolate the board with four spacers. M2 engagement is nominally 4.4 mm. Fit the board upright on both sides. Route the lead through the 20 × 30 mm window and restrain it at the tie slots. Keep the fixed service loop outboard of the hoist belt. Confirm plug access before reinstalling panels. Check nylon compliance and return to zero after a bump.
-4. With power isolated, cycle the mast, wrist and climber with the leads and actual pieces present. Verify the nominal 0.165 in carrier-to-panel gap under panel flex. Reference lens front X is 17.907 in, inside the panel nose at 18.03 in. No front impact rating is implied.
-5. BEAN ELE-2, ELE-3 and ELE-11 remain open until cable retention, shock and full-load tests pass. For ELE-8 gate measurements on distance, ambiguity and tag count. Reject duplicate or stale frames. Check both transforms against known field poses after service and test manual fallback (ELE-10).
+Provide separate protected power and Ethernet per the manufacturer's guide. Secure the plugs, restrain cables to fixed structure and check cable bends and wrist clearance through the full stroke. Harnesses and plugs are outside this CAD revision. Check calibration against surveyed tags after shocks and service. Test with the real game pieces, lighting and exposure before using vision corrections.
 
-## Verification and regeneration
-
-The 34-solid STEP kit and both part files reimported as valid solids. Static testing used the 3,821 original v27 placements. Triangle-to-box checks found just the two intended braces inside the kit envelopes and no contact with the reserved connector boxes (X 15.4–17.08, ±0.36 about each Y and ±0.52 about each Z). The reference geometry placed no robot triangles inside either forward pyramid with horizontal and vertical slopes 0.71 and 0.46. That check excludes carried pieces and uses an assumed field of view.
-
-The v27 inspector ran Mine, floor intake, low, high, slot, gem, climb and summit. Transformed bounding boxes of 1,764 moving bodies cleared the reserved volumes at 781 sampled poses. This checks the rigid link transforms at solver snapshots. It omits deformation, nonrigid graphics, intersample contacts, fastener preload, loaded cable motion and live image quality.
-
-Run from the Workbench directory using Python with CadQuery and NumPy and the repository's Node runtime.
+From the Workbench root with Node 22 and Python with NumPy, run
 
 ```sh
-python src/onyx-vision/mount.py
-python src/onyx-vision/check.py src/crystal/onyx-r9.bin --preview
+node src/onyx-vision/verify.mjs
+node src/onyx-vision/tags.cjs
 node src/onyx-vision/sweep.cjs mine 0 low high slot gem climb summit
+python src/onyx-vision/check.py
 ```
 
-The intermediate vision.json is generated by mount.py. The offline preview embeds the repository's MIT-licensed Three.js build and the selected context geometry.
+tags.cjs reads the shipped compressed field STEP. Its JSON output is the fixture for sweep.cjs. check.py checks the embedded, Workbench and match assets and regenerates the close-up.
+
+For CAD regeneration, run mount.py in an empty working directory with CadQuery and the absolute supplier directory as its argument. In that same directory run install.cjs with the absolute Workbench root. It rebuilds the vision placements from the pristine cbb5573 archive and replaces the current v27 CAD outputs. Use only against that archive layout. Then run the normal Playground and Workbench builds and repeat verification.

@@ -1,61 +1,63 @@
-"""Onyx v27 camera kit. CadQuery, millimeters in STEP, Onyx origin."""
+"""Make the fixed v27 optical assembly from the supplier files in the input directory."""
+import cadquery as cq,sys,hashlib,json,itertools
 from pathlib import Path
-import cadquery as cq
-import json,sys,itertools
-out=Path(__file__).resolve().parent
-u=25.4
-Z=14.65*u
-Y=12.72*u
-X=17.08*u
-def slab(x,x1,y,y1,z,z1):
-    return cq.Solid.makeBox(x1-x,y1-y,z1-z,cq.Vector(x,y,z))
-def cyl(x,x1,y,z,r):
-    return cq.Solid.makeCylinder(r,x1-x,cq.Vector(x,y,z),cq.Vector(1,0,0))
-def taper(x,y,z):
-    return cq.Solid.makeCone(1.5,3,1.5,cq.Vector(x,y,z),cq.Vector(1,0,0))
-# Single reversible carrier, turned over about X on the opposite side.
-a=slab(X-4.6,X,10.43*u,13.60*u,Z-23,Z+23)
-for y,b in [(10.43,10.825),(11.395,11.79)]:
-    a=a.fuse(slab(X,X+3,y*u,b*u,Z-23,Z+23))
-a=a.clean().cut(slab(X-6,X+1,Y-10,Y+10,Z-15,Z+15))
-for j in (-1,1):
-    a=a.cut(slab(X-6,X+1,Y-3,Y+3,Z+j*19-1.25,Z+j*19+1.25))
-F=17.84*u
-E=F+5.3
-b=slab(F,E,10.43*u,11.79*u,Z-23,Z+23)
-components=[]
-def add(name,s,color):
-    assert s.isValid() and len(s.Solids())==1,name
-    components.append((name,s,color))
-for i,(y,z) in enumerate(itertools.product([10.62*u,11.60*u],[Z-16,Z+16])):
-    a=a.cut(cyl(X-6,X+4,y,z,1.25))
-    b=b.cut(cyl(F-1,E+1,y,z,1.7)).cut(taper(E-1.5,y,z))
-    add('M3x30 CSK '+str(i),cyl(E-30,E-1.5,y,z,1.5).fuse(taper(E-1.5,y,z)),'#47525c')
-P=X+4
-pcb=slab(P,P+1.6,Y-19,Y+19,Z-19,Z+19)
-for i,(y,z) in enumerate(itertools.product([Y-14,Y+14],[Z-14,Z+14])):
-    a=a.cut(cyl(X-6,X+1,y,z,.8))
-    pcb=pcb.cut(cyl(P-1,P+3,y,z,1.15))
-    add('Nylon spacer '+str(i),cyl(X,P,y,z,2.25).cut(cyl(X-1,P+1,y,z,1.1)),'#e1e8ee')
-    add('M2x10 '+str(i),cyl(P-8.4,P+1.6,y,z,1).fuse(cyl(P+1.6,P+3.2,y,z,1.9)),'#c5cbda')
-add('Rear carrier',a,'#409da5')
-add('Front cap',b,'#3b8894')
-add('B0332 PCB envelope',pcb,'#215043')
-add('M12 envelope',cyl(P+1.6,P+16.6,Y,Z,9),'#232931')
-add('Glass reference',cyl(P+16.6,P+17,Y,Z,6),'#4178ad')
-for name,part in [('carrier',a),('cap',b)]:
-    cq.exporters.export(part,str(out/(name+'.step')))
-assembly=cq.Assembly(name='OnyxVision')
-preview=[]
-for sign in [1,-1]:
-    for name,part,color in components:
-        s=part if sign==1 else part.rotate((0,0,Z),(1,0,Z),180)
-        assembly.add(s,name=('L ' if sign==1 else 'R ')+name,color=cq.Color(*[int(color[k:k+2],16)/255 for k in (1,3,5)]))
-        v,t=s.tessellate(.03,.19)
-        preview.append([name,sign,color,[round(q/u,5) for pt in v for q in pt.toTuple()],[i for tri in t for i in tri]])
-assembly.save(str(out/'vision-kit.step'))
-for file,n in [('carrier',1),('cap',1),('vision-kit',34)]:
-    obj=cq.importers.importStep(str(out/(file+'.step')))
-    assert len(obj.solids().vals())==n and all(s.isValid() for s in obj.solids().vals())
-    print(file,n,'valid')
-(out/'vision.json').write_text(json.dumps(preview,separators=(',',':')))
+U=25.4
+def vendor(name,digest):
+ p=Path(sys.argv[1])/name
+ assert hashlib.sha256(p.read_bytes()).hexdigest()==digest
+ return cq.importers.importStep(str(p)).val().Solids()[0]
+camera=vendor('LIMELIGHT4CAD_STEP.stp','f155db27b1b1142447b032aad9f6494c14417bd08d463c87d67db1cf4783d41b').translate((-83.52756,8.05,-21.2)).rotate((0,0,0),(0,0,1),-90)
+def bolt(k,h):
+ return vendor('WCP-'+k+'.step',h).translate((0,0,2.5654)).rotate((0,0,0),(0,1,0),90)
+short=bolt('0255','b16dd1a87473578e03d82d37cefd21534a1e58ea9f6913425ac7e747e2ac5926')
+long=bolt('0256','8121ed5ad4852118fd2f43401f36172da22425fc2b42902b2e7a214733e4096e')
+C,Y,Z=16.62,8.65,15.45
+def block(x,X,y,B,z,h):
+ return cq.Solid.makeBox((X-x)*U,(B-y)*U,(h-z)*U,cq.Vector(x*U,y*U,z*U))
+def bore(y,z,r):
+ return cq.Solid.makeCylinder(r,60,cq.Vector(16*U,y*U,z*U),cq.Vector(1,0,0))
+# The full-size thread envelopes intentionally meet the nominal bore walls.
+back=block(16.37,C,6.97,10.46,-1.66,1.66).cut(block(16,17,7.55,9.75,-.59,.59))
+back=back.fuse(block(16.37,17.08,10.32,10.55,-1,1)).fuse(block(16.88,17.08,10.55,11.82,-1,1)).clean()
+cap=block(17.84,17.94,10.41,11.82,-1,1)
+mounts=list(itertools.product([Y-36/U,Y+36/U],[-20/U,20/U]))
+clamps=list(itertools.product([10.63,11.59],[-.73,.73]))
+for y,z in mounts:back=back.cut(bore(y,z,2.44))
+for y,z in clamps:
+ back=back.cut(bore(y,z,2.44))
+ cap=cap.cut(bore(y,z,2.56))
+def shifted(s,x,y):return s.translate((-x*U,-y*U,0))
+back=shifted(back,C,Y)
+cap=shifted(cap,17.84,11.11)
+solids={'Limelight 4':camera,'WCP-0255':short,'WCP-0256':long,'Carrier L':back,'Carrier R':back.mirror('XZ'),'Brace cap':cap}
+parts=[]
+for sign,label in [(1,'L'),(-1,'R')]:
+ def add(k,x,y,z,col,roll=False):
+  parts.append(['VIS-'+label+'%02d'%len(parts),k,[x,sign*y,Z+z],col,roll])
+ add('Limelight 4',C,Y,0,'#62c442',sign<0)
+ add('Carrier '+label,C,Y,0,'#347c97')
+ add('Brace cap',17.84,11.11,0,'#498da9',sign<0)
+ for y,z in mounts:add('WCP-0256',C+26/U,y,z,'#303948')
+ for y,z in clamps:add('WCP-0255',17.94,y,z,'#303948')
+placed=[]
+assy=cq.Assembly(name='Onyx vision')
+for id,k,p,col,roll in parts:
+ s=solids[k]
+ if roll:s=s.rotate((0,0,0),(1,0,0),180)
+ s=s.translate(tuple(i*U for i in p))
+ for other,s2 in placed:
+  if s.BoundingBox().wrapped.IsOut(s2.BoundingBox().wrapped):continue
+  vol=s.intersect(s2).Volume()
+  assert vol<=.001,(id,other,vol)
+ placed.append((id,s))
+ assy.add(s,name=id+' '+k)
+mesh={}
+for i,(name,s) in enumerate(solids.items()):
+ assert s.isValid()
+ cq.exporters.export(s,'solid%d.step'%i)
+ v,t=s.tessellate(.05,.25)
+ mesh[name]=[[round(x/U*1000) for p in v for x in p.toTuple()],[x for f in t for x in f]]
+ print(name,len(t),s.Volume())
+assy.save('vision-kit.step')
+assert len(cq.importers.importStep('vision-kit.step').solids().vals())==22
+Path('kit.json').write_text(json.dumps([mesh,parts]))

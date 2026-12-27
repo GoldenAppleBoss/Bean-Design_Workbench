@@ -26,7 +26,7 @@ function onyxDrive(data){
  }
 }
 export async function onyxPreview(b,colors,inspect,match=false){
- const data=await globalThis.BeanR9.load(match&&!inspect?'onyx-match.bin?v=27a':'/assets/robots/onyx-r9.bin?v=27')
+ const data=await globalThis.BeanR9.load(match&&!inspect?'onyx-match.bin?v=27vision':'/assets/robots/onyx-r9.bin?v=27vision')
  const root=new T.Group(),rig=globalThis.BeanR9.rig(T,data,{color:colors[b.team],inspect,lite:!inspect})
  rig.scale.setScalar(inch);root.add(rig)
  if(typeof document!=='undefined'){

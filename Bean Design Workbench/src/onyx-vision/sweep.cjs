@@ -16,6 +16,23 @@ function configure(d,angles){
    return bb
  })
  const moving=d.items.filter(p=>p[2]!=='Frame').map(([id,,link,m,,p,r])=>[id,link,meshes[m].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(p)))])
+ const checks=d.items.filter(p=>!p[0].startsWith('VIS-')).map(([id,,k,i,,pos,r])=>{
+   const matrix=new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))
+   const [v,t]=d.mesh[i]
+   return {id,k,t,v,matrix,box:meshes[i].clone().applyMatrix4(matrix)}
+ })
+ const kit=d.items.filter(p=>p[0].startsWith('VIS-')&&!p[1].startsWith('Carrier')).map(([id,,k,i,,pos,r])=>meshes[i].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))).expandByScalar(.002))
+ for(const s of [-1,1])for(const [x,X,y,Y,h] of [[16.37,16.62,6.97,10.46,1.66],[16.37,17.08,10.32,10.55,1],[16.88,17.08,10.55,11.82,1]]){
+   kit.push(new T.Box3(vec([x,s>0?y:-Y,15.45-h]),vec([X,s>0?Y:-y,15.45+h])).expandByScalar(.002))
+ }
+ // Reproject each surveyed approach into robot coordinates at every solver snapshot.
+ const eyes=[1,-1].map(s=>new T.Vector3(16.62+32.61/25.4,s*8.65,15.45-s*8.875/25.4))
+ const targets=require('./results.json')
+ const rays=eyes.map(eye=>targets.map(({center,range,skew})=>{
+   const a=skew*Math.PI/180
+   return [-5.25,0,5.25].flatMap(u=>[-5.25,0,5.25].map(dz=>new T.Ray(eye,vec([range-u*Math.sin(a),-u*Math.cos(a)-eye.y,center[2]+dz-eye.z]).normalize())))
+ }))
+ let clear=targets.map(()=>0),both=clear.slice(),blocked=new Set()
  let count=0,issues=new Set()
  sample=pose=>{
    count++
@@ -27,18 +44,30 @@ function configure(d,angles){
      const m=type==='slide'?new T.Matrix4().makeTranslation(...n.multiplyScalar(q).toArray()):new T.Matrix4().makeTranslation(...center).multiply(new T.Matrix4().makeRotationAxis(n,q)).multiply(new T.Matrix4().makeTranslation(...c.negate().toArray()))
      return world[k]=transform(parent).clone().multiply(m)
    }
-   for(const [id,k,b] of moving){
-     const {min:l,max:h}=b.clone().applyMatrix4(transform(k))
-     if(!Number.isFinite(l.x+h.y+l.z))throw Error(id)
-     if(h.x<15.39||l.z>15.56||h.z<13.74||l.x>18.05)continue
-     for(let sign of [-1,1]){
-       const y=sign===1?l.y:-h.y,Y=sign===1?h.y:-l.y
-       if(h.x>=16.86&&y<=13.61&&Y>=10.42||y<=13.09&&Y>=12.35&&l.x<17.09)issues.add(id)
+   const ok=eyes.map(()=>targets.map(()=>true))
+   for(const {id,k,t,v,matrix,box} of checks){
+     const mat=transform(k),worldBox=box.clone().applyMatrix4(mat)
+     if(worldBox.max.x<16.35)continue
+     const boxes=/^S(0610|0845)$/.test(id)?[]:kit.filter(b=>b.intersectsBox(worldBox))
+     const todo=[]
+     if(worldBox.max.x>17.90)rays.forEach((groups,i)=>groups.forEach((g,j)=>{
+       if(ok[i][j])for(const ray of g)if(ray.intersectsBox(worldBox))todo.push([ray,i,j])
+     }))
+     if(!boxes.length&&!todo.length)continue
+     const M=mat.clone().multiply(matrix),vertices=[]
+     for(let i=0;i<v.length;i+=3)vertices.push(new T.Vector3().fromArray(v,i).multiplyScalar(.001).applyMatrix4(M))
+     const pt=new T.Vector3()
+     for(let i=0;i<t.length;i+=3){
+       const a=vertices[t[i]],b=vertices[t[i+1]],c=vertices[t[i+2]]
+       for(const bb of boxes)if(bb.intersectsTriangle(new T.Triangle(a,b,c)))issues.add(id)
+       for(const [ray,l,j] of todo)if(ok[l][j]&&ray.intersectTriangle(a,b,c,false,pt)){ok[l][j]=false;blocked.add(id)}
      }
    }
- }
+   for(let j=0;j<targets.length;j++){if(count===1&&(!ok[0][j]||!ok[1][j]))issues.add("acquisition "+targets[j].face);if(ok[0][j]||ok[1][j])clear[j]++;if(ok[0][j]&&ok[1][j])both[j]++}
+
+}
  globalThis.checkVision=p=>sample(p)
- process.on('beforeExit',()=>{console.log('Vision pose samples',count,'moving bodies',moving.length,'candidates',[...issues]);if(!count||issues.size)process.exitCode=1})
+ process.on('beforeExit',()=>{console.log('Vision pose samples',count,'moving bodies',moving.length,'clear',clear,'both',both,'blockers',[...blocked],'candidates',[...issues]);if(!count||issues.size||clear.some(n=>n!==count))process.exitCode=1})
 }
 const harness=src.replace('s=s.slice(0,s.indexOf',observer+'\ns=s.slice(0,s.indexOf').replace('f.step(.05)','f.step(.05);checkVision(f.pose)')
 Function('require','__dirname','configure',harness)(require,dir,configure)
