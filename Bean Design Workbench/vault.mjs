@@ -1,3 +1,4 @@
+import {inventory} from './onshape-inventory.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {createRequire} from 'node:module';
@@ -6,7 +7,7 @@ import {createRequire} from 'node:module';
 export function vault(DB,files,read){
  const zip=createRequire(import.meta.url)('./dist/'+files.fflate);
  const code=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n');
- const {Library,Matrix,Evidence}=vm.runInNewContext(code+';({Library,Matrix,Evidence})',{DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder});
+ const {Library,Matrix,Evidence}=vm.runInNewContext(code+';({Library,Matrix,Evidence})',{DB,ONSHAPE_LINKS:inventory(DB),BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder});
  const map={},g=Library.write(map);
  const nameFor=n=>n.id==='home'?'Start':'notes/'+n.type+'-'+n.id.replace(/[^a-zA-Z0-9_-]/g,'-');
  const paths=new Map([...g.nodes].map(([id,n])=>[id,nameFor(n)]));

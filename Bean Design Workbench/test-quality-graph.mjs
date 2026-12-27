@@ -1,3 +1,4 @@
+import {inventory} from './onshape-inventory.mjs';
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
@@ -7,7 +8,7 @@ const read=name=>fs.readFileSync(new URL('src/'+name,import.meta.url),'utf8')
 const assets=JSON.parse(read('assets.json'))
 const DB=JSON.parse(gunzipSync(fs.readFileSync(new URL('dist/'+assets.database,import.meta.url))))
 const code=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n')
-const {Library, Evidence}=vm.runInNewContext(code+';({Library,Evidence})',{DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder})
+const {Library, Evidence}=vm.runInNewContext(code+';({Library,Evidence})',{DB,ONSHAPE_LINKS:inventory(DB),BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder})
 const g=Library.graph()
 function checkGraph(graph){
  const seen=new Set(['home']),edges=new Set(graph.edges.map(e=>JSON.stringify(e)))

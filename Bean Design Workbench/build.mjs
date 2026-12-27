@@ -1,6 +1,7 @@
 import {record} from './src/crystal/build.mjs';
 import {vault} from './vault.mjs';
 import {themed} from './theme.mjs';
+import {inventory} from './onshape-inventory.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -33,7 +34,7 @@ const bundle=names=>names.map(name=>read(name+'.js')).join('\n;\n');
 const study=emit('experiments','js',bundle(['design-review','stream','study-model','study-worker']));
 const bioBeanSolids=JSON.parse(read('bio/v5.4/counts.json')).solids
 if(!Number.isInteger(bioBeanSolids)||bioBeanSolids<=0)throw Error('Missing BioBean v5.4 solid count')
-const js='const BIOBEAN_SOLIDS='+bioBeanSolids+';const STRATA_RECORD='+JSON.stringify(record)+';const BEAN_MAP='+JSON.stringify(read('AGENT_MAP.md'))+';const SECURE='+read('secure.json')+';const CLIMB='+read('climb.json')+';const LOW='+read('lowline.json')+';const RELAY_DATA='+read('relay-assets.json')+';const SQUAD_STUDY='+read('squad-study.json')+';const BEAN_GUIDE='+JSON.stringify(read('FRC_BEST_PRACTICES.md'))+';\n'+bundle(['host','reader-core','human-research','design-desk','design-review','stream','studio','matrix','library','precedents','evidence','library-ui','plan','director','heist','squad','native','study-model','study-store','studies','relay','climb','capture','architecture','organize','workbench'])+'\n;bootWorkbench();Workbench.start();handleImageHash();';
+const js='const ONSHAPE_LINKS='+JSON.stringify(inventory(db))+';const BIOBEAN_SOLIDS='+bioBeanSolids+';const STRATA_RECORD='+JSON.stringify(record)+';const BEAN_MAP='+JSON.stringify(read('AGENT_MAP.md'))+';const SECURE='+read('secure.json')+';const CLIMB='+read('climb.json')+';const LOW='+read('lowline.json')+';const RELAY_DATA='+read('relay-assets.json')+';const SQUAD_STUDY='+read('squad-study.json')+';const BEAN_GUIDE='+JSON.stringify(read('FRC_BEST_PRACTICES.md'))+';\n'+bundle(['host','reader-core','human-research','design-desk','design-review','stream','studio','matrix','library','precedents','evidence','library-ui','plan','director','heist','squad','native','study-model','study-store','studies','relay','climb','capture','architecture','organize','workbench'])+'\n;bootWorkbench();Workbench.start();handleImageHash();';
 const packed=transformSync(js,{minifyWhitespace:true,charset:'utf8',target:'esnext'}).code;
 const app=emit('studio','js',packed.replace('ROBOT_MANAGER_HASH',createHash('sha256').update(fs.readFileSync('dist/play/garage.js')).digest('hex').slice(0,12)));
 const css='@font-face{font-family:Inter;src:url("'+font+'") format("woff2");font-weight:100 900;font-display:swap}\n'+
@@ -45,9 +46,15 @@ const shell=read('shell.html').replaceAll('TEAM_MARK',logo).replaceAll('INTER_FI
 const beanFiles=${JSON.stringify({...files,study,examples})};
 window.__beanAppReady=(async()=>{
  try{
+  // The public bundle carries only source links. Load optional local CAD metadata in parallel.
+  const localCAD=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+    ?fetch('geometry/manifest.json',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+      .then(r=>r.ok?r.json():null).then(m=>m?.version===1&&Array.isArray(m.assets)?m.assets:[]).catch(()=>[])
+    :[];
   const res=await fetch(beanFiles.database);
   if(!res.ok)throw Error('Could not load the library.');
   window.beanData=JSON.parse(new TextDecoder().decode(fflate.gunzipSync(new Uint8Array(await res.arrayBuffer()))));
+  window.GEOMETRY_ASSETS=await localCAD;
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
    s.src="${app}";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));

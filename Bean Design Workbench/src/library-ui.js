@@ -153,7 +153,7 @@ const LibraryUI=(()=>{
   const n=g.nodes.get(id)||g.nodes.get('home');
   const near=g.neighbors.get(n.id),home=n.id==='home';
   const item=(x,subtitle)=>`<a class="lib-row" href="${href(x.id)}"><span>${esc(subtitle||Library.label[x.type])}</span><b>${esc(x.title)}</b></a>`;
-  const paths=['home','decisions','archetypes','routes','topics','functions','practices','lessons','seasons','contrasts','sources'];
+  const paths=['home','decisions','archetypes','routes','geometry','topics','functions','practices','lessons','seasons','contrasts','sources'];
   const links=paths.map(k=>`<a href="${href(k)}" ${k===n.id?'aria-current="page"':''}>${esc(k==='home'?'Overview':g.nodes.get(k).title)}</a>`).join('');
   const meta=n.type==='root'?near.length+' connections':Library.label[n.type]+' · '+n.id;
   const groups=new Map();
@@ -185,14 +185,15 @@ const LibraryUI=(()=>{
      ${n.version?'<p><b>Version</b> '+esc(n.version)+'</p>':''}
      ${n.limit?'<p><b>Transfer limit</b> '+esc([n.limit].flat().join(' • '))+'</p>':''}
      ${n.test?'<p><b>Decision test</b> '+esc(n.test)+'</p>':''}
-     ${details?'<dl class="arch-facts">'+details+'</dl>':''}
+     ${details&&n.type!=='step'?'<dl class="arch-facts">'+details+'</dl>':''}
      ${n.type==='image'&&IMAGE_BY_ID[n.key]?'<div class="gallery">'+figure(IMAGE_BY_ID[n.key])+'</div>':''}
      ${n.type==='context'?'<details><summary>Read document</summary>'+prose(DB.contextDocs.find(x=>'context/'+x.id===n.id).body)+'</details>':''}
      <div class="actions">
+      ${n.type==='step'?`<a class="btn primary" href="${esc(n.download)}" download="${esc(n.title.replace(/[^a-z0-9_-]+/ig,'-').slice(0,85))}.step.gz">Download STEP.gz · ${(n.compressedBytes/1048576).toFixed(2)} MB</a>`:''}
       ${n.robot?`<button class="btn" onclick="openDossier('${n.robot}')">Open ${n.robot} dossier</button>`:''}
       ${n.type==='season'?`<button class="btn" onclick="state.game=${n.year};tab('games')">Read game context</button>`:''}
-      ${/^https?:\/\//.test(n.source)?link(n.source,'Original source'):''}
-     </div>${contents}
+      ${/^https?:\/\//.test(n.source)?link(n.source,['step','onshape'].includes(n.type)?'Open in Onshape':'Original source'):''}
+     </div>${n.type==='step'?'<dl class="arch-facts">'+details+'</dl>':''}${contents}
     </div>
     <div class="panel" id="lib-hits" hidden></div>
    </div>`;

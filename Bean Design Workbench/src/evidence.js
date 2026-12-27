@@ -158,6 +158,10 @@ const Evidence=(()=>{
   const rows=k===1?[40,48,49,52,55,62]:k===2?[49,55,60,74,75,76,77]:k===3?[60,61,62,73,74,79]:[70,71,72,73,74,75,76,77,78,79];
   const scope=new Set(sourceRobots);
   Library.write(files,scope);
+  const cad=Library.geometry(scope);
+  put('map/geometry.json',{access:'Local files remain in the source Workbench. Use node agent.mjs extract ID output.step there. Ask for the named file if working elsewhere. Source links alone do not supply geometry.',
+   assets:cad.assets.map(({id,robot,subsystem,name,url,revision,sha256,assembly,kernel})=>({id,robot,subsystem,name,url,revision,sha256,assembly:assembly&&{id:assembly.id,parents:assembly.parent_ids,source:assembly.source_sha256},solids:kernel?.solids})),
+   references:cad.sources.map(({robot,url,status,flags})=>({robot,url,status,flags}))});
   put('map/AGENT_MAP.md',BEAN_MAP);
   put('map/matrix.json',Matrix.manifest(k<5?k+1:'CAD',scope));
   put('research/START.json',{navigation:'map/AGENT_MAP.md',matrix:'map/matrix.json',tasks,selected,adjacent_versions:unique(nearby).map(summary).filter(Boolean),pinned_or_retained:pins.map(summary).filter(Boolean),read_first:rows.map(n=>ruleMap.get('BP-'+n)),catalog_columns:['source_id','robot_id','title','version'],scope:includeAll?'All robot packets. Search catalog.jsonl for a challenger outside the leads.':'Focused packets. Ask for missing sources if a different mechanism would change the decision.',practice_source:'Cooper Meitz, FRC Subsystem Best Practices. BP-N refers to line N of guide.md. Rules are conditional engineering guidance. The current game manual governs legality.',limitations:'Source record IDs are for retrieval. Check the complete sibling record, event, team rationale and limits before transfer. A listed image is a lead only. Use only images present in images/. Refer to the image manifest.'});

@@ -101,12 +101,15 @@ robotDetail = function(a) {
   const review = dossierReviews[a.id];
   const original = DB.technicalNotes.filter(n => n.robot_id === a.id);
   const pictures = dossierPictures(a);
+  const cad=Library.geometry(new Set([a.id]));
+  const geometryLink=cad.assets.length||cad.sources.length?`<a href="#tree/geometry/${a.id}">${cad.assets.length?cad.assets.length+' STEP files':'Onshape references'}</a>`:'';
   const sections = [['overview','Whole robot'],['flow','Piece flow'],['mechanisms','Mechanisms'],['versions','Versions'],['sources','Sources']];
   const mechanisms = (review?.subsystems || original.map(n=>({name:n.title,construction:n.construction,team_rationale:n.team_stated_reason,engineering_analysis:n.engineering_analysis,unknowns:n.limitations,source_urls:[n.source_url]})));
-  return `<div class="dossier-title"><div class="eyebrow">${a.year} · ${esc(a.game)}</div><h2>${a.team} · ${esc(a.team_name)}</h2><p class="lede">${esc(a.robot||a.architecture)}</p></div><nav class="dossier-jumps" aria-label="Dossier sections"><a href="#tree/${a.id}">Knowledge tree</a>${sections.map(([k,l])=>`<a href="#dossier-${k}" onclick="event.preventDefault();this.closest('article, #research-drawer-body').querySelector('#dossier-${k}').scrollIntoView({behavior:'smooth'})">${l}</a>`).join('')}</nav>
+  return `<div class="dossier-title"><div class="eyebrow">${a.year} · ${esc(a.game)}</div><h2>${a.team} · ${esc(a.team_name)}</h2><p class="lede">${esc(a.robot||a.architecture)}</p></div><nav class="dossier-jumps" aria-label="Dossier sections"><a href="#tree/${a.id}">Knowledge tree</a>${geometryLink}${sections.map(([k,l])=>`<a href="#dossier-${k}" onclick="event.preventDefault();this.closest('article, #research-drawer-body').querySelector('#dossier-${k}').scrollIntoView({behavior:'smooth'})">${l}</a>`).join('')}</nav>
     <section id="dossier-overview"><h3>The whole robot</h3>${prose(review?.whole_robot_explanation||a.architecture)}${pictures.length?'<div class="gallery">'+pictures.slice(0,2).map(figure).join('')+'</div>':''}</section>
     <section id="dossier-flow"><h3>Follow the game piece</h3>${review?prose(review.piece_flow):Object.entries(a.subsystems).map(([k,v])=>`<p><b>${esc(k)}</b> ${esc(v)}</p>`).join('')}<h3>Packaging and movement</h3>${prose(review?.packaging_and_motion||a.analysis)}</section>
-    <section id="dossier-mechanisms"><h3>How the mechanisms work</h3>${mechanisms.map((m,i)=>`<div class="mechanism-chapter"><h4>${i+1} · ${esc(m.name)}</h4>${prose(m.construction)}${prose(m.operation)}${m.team_rationale?'<h5>Team rationale</h5>'+prose(m.team_rationale):''}${m.engineering_analysis?'<div class="inference"><h5>Engineering interpretation</h5>'+prose(m.engineering_analysis)+'</div>':''}${m.interfaces?'<h5>Interfaces</h5>'+prose(m.interfaces):''}${m.service_and_failure_modes?'<h5>Service and failure modes</h5>'+prose(m.service_and_failure_modes):''}${m.unknowns?'<details><summary>Evidence limits</summary>'+bullets(m.unknowns)+'</details>':''}<p class="small">${(m.source_urls||[]).map(u=>link(u,'Primary source')).join(' · ')}</p></div>`).join('')}</section>
+    <section id="dossier-mechanisms"><h3>How the mechanisms work</h3>
+    ${cad.assets.length?`<div class="arch-deps">${cad.assets.filter(x=>!x.assembly||x.assembly.paths?.some(p=>p.length<=2)).map(x=>`<a href="#tree/${x.id}">${esc(x.subsystem)} · STEP</a>`).join('')}</div>`:''}${mechanisms.map((m,i)=>`<div class="mechanism-chapter"><h4>${i+1} · ${esc(m.name)}</h4>${prose(m.construction)}${prose(m.operation)}${m.team_rationale?'<h5>Team rationale</h5>'+prose(m.team_rationale):''}${m.engineering_analysis?'<div class="inference"><h5>Engineering interpretation</h5>'+prose(m.engineering_analysis)+'</div>':''}${m.interfaces?'<h5>Interfaces</h5>'+prose(m.interfaces):''}${m.service_and_failure_modes?'<h5>Service and failure modes</h5>'+prose(m.service_and_failure_modes):''}${m.unknowns?'<details><summary>Evidence limits</summary>'+bullets(m.unknowns)+'</details>':''}<p class="small">${(m.source_urls||[]).map(u=>link(u,'Primary source')).join(' · ')}</p></div>`).join('')}</section>
     <section id="dossier-versions"><h3>Changes and versions</h3>${bullets(review?.revisions||a.versions)}${revisionDetails(a)}</section>
     <section><h3>Design lessons</h3>${bullets(review?.transferable_principles||[a.analysis])}${bullets(review?.disconfirming_conditions)}${architectureDetails(a)}</section>
     ${pictures.length>2?'<section><h3>Mechanism references</h3><div class="gallery">'+pictures.slice(2).map(figure).join('')+'</div></section>':''}
@@ -140,12 +143,12 @@ robots = function() {
   browseRobots();
   const filter = $('#family');
   if (filter?.options) for (const option of [...filter.options]) if (/supplement|historical|curated primary/i.test(option.value)) option.remove();
-  $('#view').insertAdjacentHTML('afterbegin',heading('Robot library','Find a robot by season, team or mechanism. Each dossier follows the complete piece path and links to the evidence.',`<a class="btn" href="#matrix">Decision matrix</a>`));
+  $('#view').insertAdjacentHTML('afterbegin',heading('Robot library','Find a robot by season, team or mechanism. Each dossier follows the complete piece path and links to the evidence.',`<a class="btn" href="#tree/geometry">Robot CAD</a> <a class="btn" href="#matrix">Decision matrix</a>`));
 };
 function openDossier(id) {
   state.year=id.slice(0,4);
   state.robot=id;
-  state.family='';
+  state.query='';state.family='';
   tab('robots');
   if(innerWidth<=860)focusDossier()
 }

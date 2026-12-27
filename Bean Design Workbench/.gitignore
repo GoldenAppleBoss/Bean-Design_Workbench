@@ -1,1 +1,4 @@
 node_modules/
+
+# Team STEP exports stay with the local operator.
+/dist/geometry/

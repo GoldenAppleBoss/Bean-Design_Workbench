@@ -8,6 +8,14 @@ Use this map after the independent baseline and human priority review. For a fre
 - In the standalone vault, open `Start.md` for linked notes. Read `map/matrix.json` for the full rules and decision order. No active manual, approvals or run state are included. An empty match means widen the search or report a gap.
 - In a CAD request, follow its own START-HERE contract. Use the map to verify pinned sources and interfaces. A CAD request grants no design approval.
 
+## Check geometry before detailing
+
+After the priority gate, start at `geometry` in the tree. Read `map/geometry.json` in a research packet when present. The standalone public vault lists source documents. A workstation with local CAD also lists the compressed objects, parent assemblies and retrieval commands. The original models stay on that workstation.
+
+1. Find the relevant assembly with `node agent.mjs geometry 2024-1678 intake` or substitute the season, team and mechanism. Compare the source element and event revision. Do not infer a team from a forum reply.
+2. Use `node agent.mjs extract step-ID intake.step` with the complete ID returned. Open the result and its parent in a CAD kernel. An extracted subsystem uses its own frame. Read the original robot for installed position.
+3. Record the STEP hash, definition ID, datum, measured geometry and uncertainty. For a slapdown inspect the pivot axis, stops, shaft spacing, bumper sweep, compression, return force path and handoff at both limits. Document which dimensions must change. A static export alone cannot establish loads, constraints, legal operation or match performance.
+
 ## Check the task before detailing
 
 Use the work file named by each queue row. In a new pass 2 packet, copy the array from `map/evidence-template.json` to the reply's top-level `evidence_checks`. Match each selected mechanism ID to a real record. Find short, exact observations from feature or operation by ID in `map/observations.jsonl`. Inspect the full record and its original context. Compare different teams. If no credible rival exists, explain the gap, the screened alternative and a test to close it.

@@ -3,6 +3,7 @@ const Library=(()=>{
  const path=id=>'agent/robot_packets/'+id+'.json';
  const chapter=y=>'docs/game_'+y+'.md';
  const label={
+  collection:'Robot CAD',onshape:'Onshape',step:'Local STEP',
   source:'Source',image:'Figure',context:'Document',video:'Video',match:'Match',benchmark:'Benchmark',cad:'CAD or code',root:'BEAN Robot Library',season:'Season',robot:'Robot',function:'Function',record:'Mechanism',
   comparison:'Comparison',route:'Decision rule',case:'Architecture',study:'Physical study',port:'Interface',publication:'Publication',parameter:'Parameter',
   review:'Source review',lesson:'Transfer conditions',coverage:'Evidence coverage',practice:'BEAN practice',guidance:'Practice section',topic:'Review question',tag:'Dossier tag',
@@ -17,6 +18,90 @@ const Library=(()=>{
   2025:'Coral alignment, algae handling and high placement',
   2026:'Fuel collection, bulk flow and shot recovery'
  };
+ // Sources are public locators. Only locally installed STEP objects can become geometry.
+ const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+ const positive=n=>Number.isSafeInteger(n)&&n>0;
+ // A product number is only meaningful inside its parent STEP snapshot.
+ function describeAsset({records,terms,inspect,...a}){
+  if(a.robot!=='2024-1678'||a.assembly?.source_sha256!=='8288e833835733f3144f0169ca81e7c84acc66cf666d2b8b48684d5bd4accc85')return a;
+  const intake='review:2024-1678:mechanism:1';
+  const notes={
+   212338:{records:[intake],terms:['slapdown','over-bumper','collector','note intake','four rollers','Epsilon','Citrus Circuits'],
+    inspect:'Check the four rollers, roller motor, side belts and pulleys against the parent robot. The indexer is a separate assembly. Use this original pivot for Epsilon measurements. The BEAN Onyx installation changed the pivot, plates and deployment drive.'},
+   44:{records:[intake,'study6-2024-1678:construction'],terms:['staging','indexer','handoff','Epsilon']},
+   1179867:{records:['review:2024-1678:mechanism:2'],terms:['amp rollers','Epsilon']}
+  };
+  const note=notes[a.assembly.id];
+  return note?{...a,...note}:a
+ }
+ function geometry(allowed){
+  const valid=new Set(DB.robots.map(r=>r.id).filter(id=>id!=='2024-1746'&&(!allowed||allowed.has(id))));
+  const sources=(typeof ONSHAPE_LINKS==='undefined'?[]:ONSHAPE_LINKS).filter(r=>!allowed||valid.has(r.robot)&&r.candidates.every(id=>valid.has(id)));
+  const seen=new Set();
+  const assets=(typeof GEOMETRY_ASSETS==='undefined'?[]:GEOMETRY_ASSETS).filter(a=>{
+   if(!a||!valid.has(a.robot)||a.document==='a6db8b72edf0991ef6907a18'||a.url?.includes?.('a6db8b72edf0991ef6907a18')||
+      typeof a.id!=='string'||!/^step-[a-f0-9]{64}$/.test(a.id)||seen.has(a.id)||
+      !sha(a.sha256)||a.path!=='objects/'+a.sha256+'.step.gz'||!positive(a.bytes)||!positive(a.compressedBytes)||
+      typeof a.name!=='string'||typeof a.subsystem!=='string'||!positive(a.solids)||
+      [a.provenance,a.revision,a.url,a.validation].some(t=>t!=null&&typeof t!=='string')||
+      a.url&&!/^https:\/\/[a-z0-9.-]+\.onshape\.com\/(documents|publications)\/[a-f0-9]{24}(?:\/|$)/i.test(a.url)||
+      a.assembly&&(!positive(a.assembly.id)||!sha(a.assembly.source_sha256)||!Array.isArray(a.assembly.parent_ids)||!a.assembly.parent_ids.every(positive)||!Array.isArray(a.assembly.paths)||!a.assembly.paths.every(p=>Array.isArray(p)&&p.every(positive)))||
+      a.kernel&&(!a.kernel.ok||!positive(a.kernel.solids))||a.products&&!Array.isArray(a.products))return false;
+   seen.add(a.id);return true
+  });
+  return {sources,assets:assets.map(describeAsset)}
+ }
+ function addGeometry({allowed,group,node,link,possible,facts,nodes}){
+  const {sources,assets}=geometry(allowed);
+  group('geometry','Robot CAD',assets.length+' compressed STEP files installed · '+sources.length+' Onshape references. Verify the version before measuring a mechanism. A link alone does not establish its design or match use.');
+  const byBot=new Set(),byLocator=new Map(),byAssembly=new Map();
+  const external=new Map();
+  for(const n of nodes.values())if(n.source)external.set(n.source,n.id);
+  const branch=robot=>{
+   const key='geometry/'+robot;
+   if(!byBot.has(robot)){
+    byBot.add(robot);
+    const count=assets.filter(a=>a.robot===robot).length;
+    node(key,'collection',robot+' · '+nodes.get(robot).title.split(' · ').slice(1).join(' · '),
+     count?count+' local STEP files. Open a subsystem to see its parent assembly, source and retrieval command.':'No local STEP files for this robot. Inspect the source and confirm the team and assembly before export.',{robot});
+    link('geometry',count?'Installed STEP':'Sources to inspect',key);
+    link(robot,'robot CAD',key)
+   }
+   return key
+  };
+  // Use the complete locator as the key. A different workspace, element or configuration
+  // is a different export even when several links point into the same document.
+  for(const r of sources){
+   const key='onshape/'+r.document+'/'+r.url.split('').reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261).toString(16);
+   const verified=r.status==='reviewed',description=r.posts[0]?.title||r.supplemental?.title||r.element||r.document;
+   const status={release:'Release post',reviewed:'Reviewed reference',conflict:'Conflicting attribution',unassigned:'Unassigned locator',lead:'Discussion lead'}[r.status];
+   node(key,'onshape',(r.robot||status)+' · '+description,status+'. Check the linked tab and revision before using this source.',
+    {robot:r.robot,source:r.url,version:r.version||r.microversion||(r.workspace?'Workspace snapshot required':'Revision unknown')});
+   facts(key,{'Document':r.document,'Element':r.element,'Configuration':r.configuration,'Candidates':r.candidates,'Review flags':r.flags,'Public sources':r.posts.map(x=>x.url)});
+   if(r.robot)link(branch(r.robot),verified?'Reviewed source':'Candidate source',key);
+   else link('geometry',status,key);
+   for(const id of r.candidates)if(id!==r.robot)possible(id,'candidate only · attribution unresolved',key);
+   for(const u of [...r.sourceUrls,...r.posts.map(x=>x.url)])possible(key,'source context',external.get(u));
+   byLocator.set(r.url,key)
+  }
+  const assemblyKey=(a,id)=>JSON.stringify([a.robot,a.url,a.revision,a.assembly.source_sha256,id]);
+  for(const a of assets){
+   const ass=a.assembly,role=ass?.root?'Complete assembly':ass?.parent_ids.length&&ass.paths?.some(p=>p.length===2)?'Subsystem':'Assembly';
+   node(a.id,'step',a.robot+' · '+a.name+' · STEP',a.provenance,{robot:a.robot,version:a.revision,source:a.url,
+    download:'geometry/'+a.path,compressedBytes:a.compressedBytes,
+    limit:'Use the parent assembly for placement. STEP does not preserve Onshape mate constraints or prove performance.'});
+   facts(a.id,{'Inspect':a.inspect,'Search terms':a.terms,'Subsystem':a.subsystem,'Product definition':ass?.id,'Part occurrences':ass?.leaf_occurrences,
+    'STEP solid definitions':a.solids,'Imported solids':a.kernel?.solids,'Validation':a.kernel?.ok?'Open CASCADE read-back':a.validation,
+    'SHA-256':a.sha256,'STEP bytes':a.bytes,'Extract':'node agent.mjs extract '+a.id+' '+a.robot+'-'+(ass?.id||a.sha256.slice(0,12))+'.step',
+    'Product names':a.products?.filter(s=>typeof s==='string').slice(0,40)});
+   link(branch(a.robot),role,a.id);
+   possible(a.id,'source assembly',byLocator.get(a.url));
+   if(ass)byAssembly.set(assemblyKey(a,ass.id),a.id);
+   // Explicitly checked by STEP snapshot.
+   for(const id of a.records||[])possible(id,'inspect mechanism geometry',a.id)
+  }
+  for(const a of assets)for(const parent of a.assembly?.parent_ids||[])possible(byAssembly.get(assemblyKey(a,parent)),'contains assembly',a.id)
+ }
  function build(allowed){
   const nodes=new Map(),edges=[],seen=new Set();
   function node(id,type,title,detail,extra={}){
@@ -452,6 +537,7 @@ const Library=(()=>{
      if(nodes.has(robot))link(robot,'played',id)
     }
    }
+   addGeometry({allowed,group,node,link,possible,facts,nodes});
    // Catalog-only records get an explicit boundary. Do not force a
    // manufacturer, team or event attribution from words in a URL.
    const cited=new Set(edges.filter(([,rel,b])=>rel!=='reference'&&b.startsWith('source/')).map(e=>e[2]));
@@ -523,6 +609,7 @@ const Library=(()=>{
    link('season/2026','tower observations',id);
    link('archetype/climb-cycle','check season-specific value',id)
   }
+  if(allowed)addGeometry({allowed,group,node,link,possible,facts,nodes});
   const neighbors=new Map([...nodes.keys()].map(id=>[id,[]]));
   for(const [a,rel,b] of edges){
    neighbors.get(a).push({id:b,rel});
@@ -543,7 +630,7 @@ const Library=(()=>{
  const relationLevel=(g,a,e)=>{
   const types=[g.nodes.get(a).type,g.nodes.get(e.id).type];
   if(types.some(t=>['root','ledger'].includes(t))||['method','selection basis','interpret using','unassigned source'].includes(e.rel))return 3;
-  if(types.some(t=>['topic','tag','season','function','guidance'].includes(t))||
+  if(types.some(t=>['topic','tag','season','function','guidance','onshape'].includes(t))||
     /text cue|possible function|candidate|thread|same team|shares reviewed|same publication page|outbound link|scope/.test(e.rel))return 2;
   if(types.some(t=>['practice','archetype','decision','route','comparison'].includes(t)))return 1;
   return 0
@@ -584,5 +671,5 @@ const Library=(()=>{
   }
   return {basis:'No supported path within eight links',steps:[]}
  }
- return {graph,write,label,path,chapter,trace}
+ return {graph,write,label,path,chapter,trace,geometry}
 })();

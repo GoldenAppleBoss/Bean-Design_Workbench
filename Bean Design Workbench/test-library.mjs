@@ -1,3 +1,4 @@
+import {inventory} from './onshape-inventory.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
@@ -8,7 +9,7 @@ const files=JSON.parse(read('assets.json'));
 const DB=JSON.parse(gunzipSync(fs.readFileSync('dist/'+files.database)));
 const zip=createRequire(import.meta.url)('./dist/'+files.fflate);
 const source=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n');
-const {Library:L,Matrix:M,Evidence:E,createPrecedentSearch:make}=vm.runInNewContext(source+';({Library,Matrix,Evidence,createPrecedentSearch})',{DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder});
+const {Library:L,Matrix:M,Evidence:E,createPrecedentSearch:make}=vm.runInNewContext(source+';({Library,Matrix,Evidence,createPrecedentSearch})',{DB,ONSHAPE_LINKS:inventory(DB),BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder});
 const g=L.graph(),visited=new Set(['home']);
 for(const id of visited)for(const edge of g.neighbors.get(id))visited.add(edge.id);
 assert.equal(visited.size,g.nodes.size);
