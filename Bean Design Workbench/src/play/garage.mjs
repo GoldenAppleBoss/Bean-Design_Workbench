@@ -65,16 +65,16 @@ export function families(Hub,Studio,lib,state){
   f.builtin.push({id,label:n,description:d,src:projectCover(k),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:projectCover('onyx-v2')},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:projectCover('onyx-v1')},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:projectCover('sounder')},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:projectCover('keystone')},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:projectCover('strata-d')})
- data.biobean.builtin.push({id:'biobean6.3',label:'BioBean v6.3',description:'Four exposed rollers.',count:2213,src:projectCover('biobean')},
- {id:'biobean6.2',label:'BioBean v6.2',description:'Four rollers with a ramp.',count:2231,src:projectCover('biobean')},
- {id:'biobean6.1',label:'BioBean v6.1',description:'Three rollers.',count:2220,src:projectCover('biobean')},
- {id:'biobean6',label:'BioBean v6',description:'Roller bank.',count:2294,src:projectCover('biobean')},
- {id:'biobean5.9',label:'BioBean v5.9',description:'Belt conveyor with driven nose roller.',count:2331,src:projectCover('biobean')},
- {id:'biobean5.8',label:'BioBean v5.8',description:'Internal drum drive.',count:2330,src:projectCover('biobean')},
- {id:'biobean5.7',label:'BioBean v5.7',description:'Segmented upper roller.',count:2327,src:projectCover('biobean')},
-  {id:'biobean5.6',label:'BioBean v5.6',description:'Compact belt intake with tapered internal guides.',count:2316,src:projectCover('biobean')},
-  {id:'biobean5.5',label:'BioBean v5.5',description:'Archived full-width drum.',count:2338,src:projectCover('biobean')},
-  {id:'biobean5.4',label:'BioBean v5.4',description:'Archived intake and MK5n drivetrain.',count:2316,src:projectCover('biobean')},
+ data.biobean.builtin.push({id:'biobean6.3',label:'BioBean v6.3',description:'Four exposed rollers.',count:2213,src:projectCover('biobean-v6.3')},
+ {id:'biobean6.2',label:'BioBean v6.2',description:'Four rollers with a ramp.',count:2231,src:projectCover('biobean-v6.2')},
+ {id:'biobean6.1',label:'BioBean v6.1',description:'Three rollers.',count:2220,src:projectCover('biobean-v6.1')},
+ {id:'biobean6',label:'BioBean v6',description:'Roller bank.',count:2294,src:projectCover('biobean-v6')},
+ {id:'biobean5.9',label:'BioBean v5.9',description:'Belt conveyor with driven nose roller.',count:2331,src:projectCover('biobean-v5.9')},
+ {id:'biobean5.8',label:'BioBean v5.8',description:'Internal drum drive.',count:2330,src:projectCover('biobean-v5.8')},
+ {id:'biobean5.7',label:'BioBean v5.7',description:'Segmented upper roller.',count:2327,src:projectCover('biobean-v5.7')},
+  {id:'biobean5.6',label:'BioBean v5.6',description:'Compact belt intake with tapered internal guides.',count:2316,src:projectCover('biobean-v5.6')},
+  {id:'biobean5.5',label:'BioBean v5.5',description:'Archived full-width drum.',count:2338,src:projectCover('biobean-v5.5')},
+  {id:'biobean5.4',label:'BioBean v5.4',description:'Archived intake and MK5n drivetrain.',count:2316,src:projectCover('biobean-v5.4')},
   {id:'biobean5.3',label:'BioBean v5.3',description:'Guarded Barn drives and padded battery keepers.',count:2396,src:projectCover('biobean-v5.3')},
   {id:'biobean5.2',label:'BioBean v5.2',description:'Flat 6061 bellypan with forty rail clamps and a rear battery exchange.',count:2120,src:projectCover('biobean-v5.2')},
   {id:'biobean5.1',label:'BioBean v5.1',description:'Formed bellypan with twelve independent clamps. Battery replacement requires lowering the pan.',count:1973,src:projectCover('biobean-v5.1')},
@@ -99,7 +99,7 @@ export function families(Hub,Studio,lib,state){
   target.builtin.push({id:'concept-'+i,label:c.name,studio:i,concept:c,description:c.reason||c.note||'Concept Studio · '+c.motors+' motors'})
  })
  if(!data.dumper.builtin.some(v=>v.legacyF))data.dumper.builtin.push({...archivedF,concept:Studio.preset(0)})
- if(!concepts.some(c=>c.detail&&c.revision==='E'))data.dumper.builtin.push({id:'archive-e',label:'Dumper E',description:'Archived assembly · open an editable copy in Studio.',archive:true,concept:{...Studio.preset(0),name:'Dumper E',revision:'E'}})
+ if(!concepts.some(c=>c.detail&&c.revision==='E'))data.dumper.builtin.push({id:'archive-e',label:'Dumper E',src:projectCover('archive-e'),description:'Archived assembly · open an editable copy in Studio.',archive:true,concept:{...Studio.preset(0),name:'Dumper E',revision:'E'}})
  for(const f of Object.values(data)){
   f.all=[...f.versions,...f.builtin]
   f.current=f.all.find(v=>v.id===f.active)||(f.id==='strata'?f.builtin.find(v=>v.id==='strata'):null)||f.all[0]

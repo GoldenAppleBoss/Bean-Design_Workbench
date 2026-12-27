@@ -1,10 +1,12 @@
+import {coverRevisions,bioSolids} from './src/cover-index.mjs'
+import {currentBio} from './src/play/bio-version.mjs'
 import {readAsset} from './read-step-asset.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import vm from 'node:vm'
 const read=n=>fs.readFileSync('src/'+n,'utf8'),asset=n=>JSON.parse(read(n+'.json'))
-const main={},nodes={'#view':main},ctx={BIOBEAN_SOLIDS:asset('bio/v5.4/counts').solids,LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
+const main={},nodes={'#view':main},ctx={COVER_REVISIONS:coverRevisions,BIOBEAN_SOLIDS:bioSolids(),LOW:asset('lowline'),CLIMB:asset('climb'),SECURE:asset('secure'),RELAY_DATA:asset('relay-assets'),$:k=>nodes[k]??=(k.includes('filter')?{value:''}:{}),Workbench:{glyph:()=>''},esc:s=>s,Studio:{board:()=>({list:[]})},Plan:{local:()=>true,saved:()=>{}}}
 vm.runInNewContext(read('organize.js')+';this.hub=Hub',ctx)
 const hub=ctx.hub
 assert.equal(hub.clips.length,32)
@@ -14,7 +16,7 @@ assert.equal(hub.projects.length,11)
 for(const cover of fs.readdirSync('src/covers').filter(path=>path.endsWith('.png'))){
  assert(fs.readFileSync('src/covers/'+cover).equals(fs.readFileSync('dist/assets/robots/covers/'+cover)),cover)
 }
-for(const [route,name,game,descr,img] of hub.projects){
+for(const [route,name] of hub.projects){
  hub.screens['cad-'+route]()
  const src=route==='summit'?'assets/lowline/summit-c.html':route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
  assert(main.innerHTML.includes(src))
@@ -34,13 +36,13 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3556)
   assert.match(data,/<title>Onyx v27/)
  }
- else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean5.4.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
+ else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean'+currentBio+'.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])
  for(let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1])
- assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
+ assert.equal(hub.projectCover(route),'assets/robots/covers/'+route+'.png?v='+coverRevisions[route])
  assert(typeof hub.screens[route]==='function'||read('workbench.js').includes(route+':'))
 }
-for(const [key,name,title,img,target,file] of hub.clips){
- assert(fs.existsSync('dist/assets/robots/'+img+(img.startsWith('strata')?'.jpg':'.png')))
+for(const [key,,,,target,file] of hub.clips){
+ assert.equal(hub.projectCover(target),'assets/robots/covers/'+target+'.png?v='+coverRevisions[target])
  assert(hub.projects.find(p=>p[0]===target))
  if(!file)continue
  hub.screens[key]()

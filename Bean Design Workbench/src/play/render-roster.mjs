@@ -12,7 +12,8 @@ import {f3} from './dumper-f3.mjs'
 import {referenceStrip} from './comparisons.mjs'
 const root=new URL('../../dist/play/',import.meta.url)
 globalThis.fetch=async url=>new Response(readFileSync(new URL(url,root)))
-const w=1728,h=1080
+// Supersample the 1152 x 720 card, including transparent guards and decals.
+const w=2304,h=1440
 const encode=`
 from PIL import Image,ImageFilter
 import sys
@@ -23,16 +24,16 @@ if not art.getbbox() or min(art.getbbox()[:2])<10 or art.getbbox()[2]>w-10 or ar
     raise ValueError('Empty or clipped projection')
 mask=Image.frombytes('L',(w,h),pixels[4*w*h:])
 floor=Image.new('RGBA',(w,h),(13,26,43,0))
-floor.putalpha(mask.filter(ImageFilter.GaussianBlur(h*.012)))
+floor.putalpha(mask.filter(ImageFilter.GaussianBlur(h*.016)))
 out=Image.alpha_composite(floor,art)
-out.resize((w//2,h//2),Image.Resampling.LANCZOS).save(sys.argv[3],quality=90,method=5)
+out.resize((w//2,h//2),Image.Resampling.LANCZOS).save(sys.argv[3],quality=94,method=5)
 `
 // Compare pairs of samples around each fragment. A sloped plane has
 // opposing gradients, while a recessed part is occluded on both sides.
-const samples=[[3,1],[-1,3],[7,-5],[5,7],[17,5],[5,-17],[29,-22],[22,29]]
+const samples=[[2,1],[-1,2],[6,-4],[4,6],[10,3],[-3,10],[14,-11],[11,14],[28,6],[-6,28],[33,-25],[25,33]]
  .map(([x,y])=>[x+y*w,Math.hypot(x,y)])
 function shade(buf,z){
- for(let y=30;y<h-30;y++)for(let ix=y*w+30;ix<(y+1)*w-30;ix++){
+ for(let y=34;y<h-34;y++)for(let ix=y*w+34;ix<(y+1)*w-34;ix++){
   const d=z[ix]
   if(!Number.isFinite(d))continue
   let occlusion=0
@@ -42,15 +43,15 @@ function shade(buf,z){
    const m=Math.abs(b)>r*5?0:b/(r+Math.abs(b))
    occlusion+=Math.max(0,l+m)
   }
-  const f=Math.max(.56,1-.075*occlusion)
+  const f=Math.max(.51,1-.068*occlusion)
   for(let k=ix*4;k<ix*4+3;k++)buf[k]=Math.round(buf[k]*f)
  }
 }
 function render(model,id,park){
  model.updateMatrixWorld(true)
  const rearIntake=id==='op25'||id==='manta'
- const stowed=rearIntake?'.95,-1,.63':'-.95,-1,.63'
- const deployed=rearIntake?'-.82,-1,.67':id==='citrus25'?'.77,1,.59':id==='ripcurrent'?'1,-.84,.81':'.82,-1,.71'
+ const stowed=rearIntake?'1.08,-1,.69':'-1.08,-1,.69'
+ const deployed=rearIntake?'-.95,-1,.62':id==='citrus25'?'.87,1,.59':id==='ripcurrent'?'1,-.89,.78':'.97,-1,.66'
  const view=process.env.VIEW||(park?stowed:deployed)
  const eye=new T.Vector3(...view.split(",").map(Number)).normalize()
  const u=new T.Vector3(-eye.y,eye.x,0).normalize(),v=u.clone().cross(eye)
@@ -69,13 +70,14 @@ function render(model,id,park){
   meshes.push({xyz,c,tone:n.material.color?.toArray(),i:g.index?.array,opacity:n.material.opacity,lines:n.isLineSegments})
  })
  const size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3())
- const scale=Math.min(.895*h/size.y,.908*w/size.x)
+ const scale=Math.min(.875*h/size.y,.91*w/size.x)
  if(!Number.isFinite(scale)||scale<=0)throw Error('Invalid projection '+id)
  const z=new Float32Array(w*h).fill(-Infinity),buf=Buffer.alloc(w*h*5),shadow=buf.subarray(w*h*4)
  const floorY=(floor-center.y*v.z-center.z*eye.z)*scale
  const ab=new T.Vector3(),ac=new T.Vector3(),normal=new T.Vector3()
- const key=new T.Vector3(-.49,-.78,.54).normalize(),rim=new T.Vector3(.78,-.50,-.38).normalize()
- const half=key.clone().add(new T.Vector3(0,0,1)).normalize()
+ const key=new T.Vector3(-.62,-.71,.53).normalize(),rim=new T.Vector3(.81,-.47,-.21).normalize()
+ const viewDir=new T.Vector3(0,0,1)
+ const half=key.clone().add(viewDir).normalize(),edge=rim.clone().add(viewDir).normalize()
  let shaded=false
  function paint(index,depth,col,opacity){
   if(depth<=z[index])return
@@ -108,9 +110,21 @@ function render(model,id,park){
    const inv=1/normal.z
    normal.normalize()
    if(normal.z<0)normal.negate()
-   const lum=.43+.71*Math.max(0,normal.dot(key))+.42*Math.max(0,normal.dot(rim))+.16*normal.z
-   const glint=.044*Math.max(0,normal.dot(half))**24
-   const col=[0,1,2].map(k=>Math.min(255,Math.round(255*Math.pow((c?c.array[ix*c.itemSize+k]:(tone?.[k]??.42))*lum+glint,1/2.2))))
+   // Softboxes illuminate both sides of the rig. Keep the finish intact:
+   // neutral stock has a stronger specular response than dyed bumper fabric.
+   const base=k=>c?c.array[ix*c.itemSize+k]:(tone?.[k]??.42)
+   const brightest=Math.max(base(0),base(1),base(2)),neutral=Math.min(base(0),base(1),base(2))
+   const reflect=.22+.78*Math.min(1,(neutral+.009)/(brightest+.045))
+   const up=normal.y*v.z+normal.z*eye.z
+   const sun=Math.max(0,normal.dot(key)),bounce=Math.max(0,normal.dot(rim))
+   const lum=.31+.10*up+.77*sun+.57*bounce+.15*normal.z
+   const highlight=reflect*(.073*Math.max(0,normal.dot(half))**22+.115*Math.max(0,normal.dot(edge))**30+.048*(1-normal.z)**4)
+   const col=[0,1,2].map(k=>{
+    const light=base(k)*(lum+(k-1)*(.017+.04*bounce-.021*sun))+highlight*(1+(k-1)*.09)
+    // Gradual shoulder preserves bright details on silver plates.
+    const mapped=light<.79?light:1-.21*Math.exp((.79-light)/.21)
+    return Math.round(255*Math.pow(Math.max(0,mapped),1/2.2))
+   })
    const x0=Math.ceil(Math.min(a.x,b.x,d.x)),x1=Math.floor(Math.max(a.x,b.x,d.x)),y0=Math.ceil(Math.min(a.y,b.y,d.y)),y1=Math.floor(Math.max(a.y,b.y,d.y))
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const s=((x-a.x)*ac.y-(y-a.y)*ac.x)*inv,t=(ab.x*(y-a.y)-ab.y*(x-a.x))*inv
@@ -122,9 +136,9 @@ function render(model,id,park){
     const height=(y-h*.495)*v.z+depth*eye.z-floorY
     if(opacity===1&&height<.32*scale){
      const sy=Math.round(y-height*v.z)
-     if(sy>=h-12)continue
+     if(sy>=h-18)continue
      const k=sy*w+x
-     shadow[k]=Math.max(shadow[k],Math.min(90,98-290*height/scale)*Math.min(1,(h-12-sy)/32))
+     shadow[k]=Math.max(shadow[k],Math.min(98,110-326*height/scale)*Math.min(1,(h-18-sy)/68))
     }
    }
   }
