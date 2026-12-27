@@ -51,15 +51,19 @@ function* references(value){
  }
 }
 
-// A review identifies one observed Onshape tab, including its configuration.
-// It cannot add a locator to the corpus or certify a sibling or a STEP export.
+// An observed default tab or redirect is scoped to one discovery URL.
+// Keep the original locator and its configuration, even after a redirect.
 const attributionFile='CAD-sources.json'
 const attributions=JSON.parse(fs.readFileSync(new URL(attributionFile,import.meta.url)))
 for(const [url,entry] of Object.entries(attributions)){
  const [ref]=references(url)
- if(!ref?.element||ref.url!==url||ref.document===excludedDocument||entry?.robot===excludedRobot||
+ const alias=entry?.exportedElement
+ if(!ref||ref.url!==url||ref.document===excludedDocument||entry?.robot===excludedRobot||
+    (!ref.element&&alias===undefined)||
+    (alias!==undefined&&(ref.type!=='documents'||!ref.workspace||typeof alias!=='string'||
+     !/^[a-f0-9]{24}$/.test(alias)||alias===ref.element))||
     !/^\d{4}-\d+$/.test(entry?.robot)||![entry.title,entry.evidence].every(v=>typeof v==='string'&&v.trim()))
-  throw Error('Expected an exact inventory element URL, robot, title and evidence in '+attributionFile+': '+url)
+  throw Error('Expected an exact source URL, a specific element, robot, title and evidence in '+attributionFile+': '+url)
 }
 
 export function inventory(DB){
@@ -135,9 +139,19 @@ export function inventory(DB){
    result.robot=verified.robot
    result.status='reviewed'
    result.flags=[...flags.filter(f=>f!=='no-robot-association'&&f!=='same-document-only'),'verified-attribution']
-   result.candidates=unique([...candidates,verified.robot])
-   result.relatedRobots=unique([...relatedRobots,verified.robot])
+   // The source discussion can be about another season's robot. Keep those
+   // associations in discovery without assigning the model to that season.
+   if(candidates.some(id=>id!==verified.robot))result.flags.push('corrected-attribution')
+   result.candidates=[verified.robot]
+   result.relatedRobots=[verified.robot]
    result.supplemental={...verified,source:attributionFile,url:ref.url}
+   if(verified.exportedElement){
+    const target=new URL(ref.url)
+    target.pathname=target.pathname.replace(/\/e\/[0-9a-f]{24}$/i,'')+'/e/'+verified.exportedElement
+    result.exportedElement=verified.exportedElement
+    result.exportedUrl=target.href
+    result.flags.push(ref.element?'verified-redirect':'verified-default-tab')
+   }
   }
   out.push(result)
  }

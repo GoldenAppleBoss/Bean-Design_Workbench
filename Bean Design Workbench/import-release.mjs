@@ -78,8 +78,10 @@ export async function importRelease(file,source,robot,title,{validate=false,gzip
    check((await stat(index)).size<64*1024*1024,'Oversized staged assembly index.')
    const data=JSON.parse(await readFile(index,'utf8'))
    check(data.roots.length===1,'Multiple roots in the source STEP.')
-   check(data.assemblies.length,'No nested assembly definitions in this export.')
-   if(validate)check(data.assemblies.every(a=>a.validation?.ok===true),'Incomplete kernel validation.')
+   const definitions=data.assemblies.length?data.assemblies:data.root_details
+   check(data.assemblies.length||definitions?.length===1&&definitions[0].id===data.roots[0]&&
+    definitions[0].direct_placements?.length>0,'No explicit assembly placements in this export.')
+   if(validate)check(definitions.every(a=>a.validation?.ok===true),'Incomplete kernel validation.')
   }catch(e){issue=e.message}
   // If the split was incomplete, release disk space before storing the source.
   // Do not mask a digest mismatch, storage error or partial publication.
@@ -97,6 +99,7 @@ export async function importRelease(file,source,robot,title,{validate=false,gzip
  const total=key=>assets.reduce((n,a)=>n+a[key],0)
  return {status:issue?'partial':'complete',issue,robot,url:meta.url,name:meta.name,source:assets[0].sha256,
   original:assets[0].id,assemblies:assets.length-1,roundTrips:assets.length,kernelChecks:assets.filter(a=>a.kernel?.ok).length,
+  directPlacements:!issue?assets[0].assembly?.direct_placements?.length:undefined,
   bytes:total('bytes'),compressedBytes:total('compressedBytes')}
 }
 

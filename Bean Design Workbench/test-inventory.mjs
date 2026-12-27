@@ -22,7 +22,16 @@ assert.equal(found.unassignedDocuments,11)
 assert.equal(found.relatedVariants,11)
 assert.equal(stats.unassignedDocuments,found.unassignedDocuments-rows.filter(r=>r.discovery?.flags.includes('no-robot-association')).length)
 assert.equal(stats.relatedVariants,found.relatedVariants-rows.filter(r=>r.discovery?.flags.includes('same-document-only')).length)
-assert.deepEqual(stats.seasons[2018],[])
+assert.deepEqual(found.seasons[2018],[])
+assert.ok(stats.seasons[2018].includes('2018-1678'))
+const lemon=rows.find(r=>r.robot==='2018-1678')
+assert.equal(lemon.status,'reviewed')
+assert.equal(lemon.supplemental.title,'TCA FRC 1678 2018 - LEMON ZEST | 1678-18-A-0000')
+assert.ok(lemon.flags.includes('corrected-attribution'))
+assert.equal(lemon.discovery.robot,'2023-1678')
+assert.deepEqual(lemon.discovery.candidates,['2023-1678'])
+assert.deepEqual(lemon.relatedRobots,['2018-1678'])
+assert.ok(lemon.posts.some(p=>p.id==='2023-1678-437632-200'))
 assert.deepEqual(stats.seasons[2019],[])
 assert.equal(new Set(rows.map(r=>r.url)).size,rows.length)
 for(const r of rows){
@@ -52,13 +61,39 @@ assert.ok(citrus.flags.includes('supplemental'))
 assert.equal(citrus.posts.length,0)
 for(const [url,evidence] of Object.entries(attributions)){
  const r=rows.find(row=>row.url===url)
- assert.ok(r?.element,'No inventory element for '+url)
+ assert.ok(r?.element||r?.exportedElement,'No inventory element for '+url)
  assert.equal(r.robot,evidence.robot)
  assert.equal(r.status,'reviewed')
  assert.ok(r.flags.includes('verified-attribution'))
  assert.ok(r.candidates.includes(r.robot)&&r.relatedRobots.includes(r.robot))
- assert.ok(r.discovery.candidates.every(id=>r.candidates.includes(id)))
+ assert.deepEqual(r.candidates,[evidence.robot])
  assert.deepEqual(r.supplemental,{...evidence,source:'CAD-sources.json',url})
+ if(evidence.exportedElement){
+  assert.equal(r.exportedElement,evidence.exportedElement)
+  assert.ok(r.workspace&&r.exportedElement!==r.element)
+  assert.ok(r.flags.includes(r.element?'verified-redirect':'verified-default-tab'))
+  const target=new URL(r.exportedUrl)
+  assert.equal(target.origin,new URL(url).origin)
+  assert.equal(target.pathname,'/documents/'+r.document+'/w/'+r.workspace+'/e/'+r.exportedElement)
+  assert.equal(target.search,new URL(url).search)
+ }else{
+  assert.equal(r.exportedElement,undefined)
+  assert.equal(r.exportedUrl,undefined)
+ }
+}
+for(const [robot,original,exported] of [
+ ['2023-1727',null,'20d17b214b6c8394e42de979'],
+ ['2025-111','7ef5d3d77b01fa800eb213c4','5c6733d88b92de2ba2b15f49']
+]){
+ const r=rows.find(row=>row.robot===robot&&row.exportedElement===exported)
+ assert.equal(r.element,original)
+ assert.equal(r.flags.includes('document-only'),!original)
+ assert.ok(r.sourceUrls.some(u=>u.startsWith(r.url)))
+ assert.ok(!r.sourceUrls.includes(r.exportedUrl))
+ const isolated=inventory({robots:[{id:robot}],notes:[r.url,r.exportedUrl,r.url+'?configuration=default']})
+ assert.equal(isolated.length,3)
+ assert.equal(isolated.filter(s=>s.status==='reviewed').length,1)
+ assert.equal(isolated.find(s=>s.status==='reviewed').url,r.url)
 }
 assert.equal(rows.filter(r=>r.flags.includes('verified-attribution')).length,Object.keys(attributions).length)
 for(const [robot,title] of [['2023-1678','1678-2023-B-0000 CAD Release'],['2025-1678','1678-2025-O-0000 CAD Release'],
@@ -79,7 +114,7 @@ assert.equal(linked.robot,verified.robot)
 assert.equal(linked.posts[0].id,'test-post')
 assert.equal(linked.discovery.robot,'2024-12')
 assert.deepEqual(linked.discovery.candidates,['2024-12'])
-assert.ok(linked.candidates.includes('2024-12'))
+assert.deepEqual(linked.candidates,[verified.robot])
 for(const url of alternatives){
  const sibling=probe.find(r=>r.url===url)
  assert.equal(sibling?.status,'unassigned')

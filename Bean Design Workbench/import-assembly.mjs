@@ -19,9 +19,10 @@ async function json(file){
 }
 function kernel(v){
  if(!v)return undefined
- const {solids,bounds_mm,ok}=v
- check(ok===true&&Number.isInteger(solids)&&solids>0&&bounds_mm?.length===6&&bounds_mm.every(Number.isFinite),'Assembly did not pass kernel checks.')
- return {ok,solids,bounds_mm}
+ const {solids,bounds_mm,ok,geometryKind,faces}=v
+ const surface=geometryKind==='surface'&&solids===0&&Number.isSafeInteger(faces)&&faces>0
+ check(ok===true&&(surface||Number.isSafeInteger(solids)&&solids>0)&&bounds_mm?.length===6&&bounds_mm.every(Number.isFinite),'Assembly did not pass kernel checks.')
+ return surface?{ok,solids,bounds_mm,geometryKind,faces}:{ok,solids,bounds_mm}
 }
 function engineeringName(name){
  return name.replace(/^\d{3,5}-\d{4}-[A-Z]-\d+\s+/, '').trim()||name
@@ -41,6 +42,14 @@ export async function importAssembly(file,stage,metadata,root=defaultRoot,onVeri
  const {source,roots,assemblies,root_details=[]}=data
  check(roots.length===1,'A single source assembly root is required.')
  const [id]=roots,top=root_details.find(d=>d.id===id)
+ if(!assemblies.length){
+  const placed=top?.direct_placements
+  check(Array.isArray(placed)&&placed.length&&placed.length===top.leaf_occurrences&&
+   top.children?.length===0&&top.parent_ids?.length===0&&
+   new Set(placed.map(p=>p.id)).size===placed.length&&placed.every(p=>p.parent===id&&
+    Number.isSafeInteger(p.id)&&p.id>0&&Number.isSafeInteger(p.child)&&p.child>0&&p.child!==id&&typeof p.name==='string'),
+   'Expected a source assembly with explicit direct placements.')
+ }
  const ids=new Set([id,...assemblies.map(a=>a.id)])
  check(ids.size===assemblies.length+1&&[...ids].every(Number.isSafeInteger),'Duplicate or invalid assembly IDs.')
  const main={...top,id,name:metadata.name||top?.name||path.parse(file).name,
@@ -62,6 +71,7 @@ export async function importAssembly(file,stage,metadata,root=defaultRoot,onVeri
    provenance:(metadata.provenance||'Local STEP file')+' Extracted assembly from the source STEP. Element URL refers to the source assembly.'}
   const assembly={id:a.id,root:isRoot,source_sha256:source.sha256,parent_ids:a.parent_ids,children:a.children,paths:a.paths,leaf_occurrences:a.leaf_occurrences,
    occurrences:(a.occurrences||[]).map(({id,parent,child,name})=>({id,parent,child,name}))}
+  if(isRoot&&!assemblies.length)assembly.direct_placements=a.direct_placements.map(({id,parent,child,name})=>({id,parent,child,name}))
   const [asset]=await ingest(root,src,meta,{assembly,kernel:kernel(a.validation),expected:a})
   // Reopen the delivered compressed bytes and compare to the original splitter
   // digest, independently of the hash accumulated by the compression pipeline.

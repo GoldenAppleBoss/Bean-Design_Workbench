@@ -302,7 +302,7 @@ def validate(path, digest, size=None):
     from OCP.BRepBndLib import BRepBndLib
     from OCP.IFSelect import IFSelect_RetDone
     from OCP.STEPControl import STEPControl_Reader
-    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID
     from OCP.TopExp import TopExp_Explorer
 
     reader = STEPControl_Reader()
@@ -322,7 +322,18 @@ def validate(path, digest, size=None):
     # dominate read-back time, and these boxes are not machining dimensions.
     BRepBndLib.Add_s(shape, box, False)
     bounds = list(box.Get())
-    return dict(solids=count, bounds_mm=bounds, ok=count > 0 and all(map(math.isfinite, bounds)))
+    # Surface-only vendor exports can be inspected but have no verified solid
+    # volume. A point, standalone curve or empty assembly must still fail.
+    result = dict(solids=count, bounds_mm=bounds, ok=all(map(math.isfinite, bounds)))
+    if count == 0:
+        exp = TopExp_Explorer(shape, TopAbs_FACE)
+        faces = 0
+        while exp.More():
+            faces += 1
+            exp.Next()
+        result.update(geometryKind="surface" if faces else "empty", faces=faces,
+                      ok=result["ok"] and faces > 0)
+    return result
 
 
 def check_space(directory, size):
@@ -387,7 +398,7 @@ def main():
         manifest = json.loads((target / "manifest.json").read_bytes())
         if sha256(args.source.read_bytes()).hexdigest() != manifest["source"]["sha256"]:
             raise ValueError("Staging manifest belongs to another source STEP")
-        check_all(manifest, target, target / "validated.json", args.jobs)
+        check_all(manifest, target, target / "validated.json", args.jobs, args.source)
         return
     with ExitStack() as stack:
         compact = CompactIndex(args.source, target, stack) if args.compact else None
@@ -396,12 +407,26 @@ def main():
         model.leaves.cache_clear()
         del model
     if args.validate:
-        check_all(manifest, target, target / "manifest.json", args.jobs)
+        check_all(manifest, target, target / "manifest.json", args.jobs, args.source)
 
 
 def split(model, target, top_only, gzip_stage=False):
     manifest = dict(source=model.source, roots=model.roots,
                     root_details=[model.describe(i) for i in model.roots], assemblies=[])
+
+    # A standalone mechanism can be a single explicit assembly of placed
+    # components. Preserve its actual usages without generating part-level
+    # assemblies. Rootless or flattened STEP files never enter this branch.
+    if len(model.roots) == 1 and not manifest["root_details"][0]["children"]:
+        root = model.roots[0]
+        placements = list(model.occurrences.values())
+        if not placements or any(o["parent"] != root for o in placements):
+            raise ValueError("Incomplete direct-part assembly")
+        for product in {root, *(o["child"] for o in placements)}:
+            record = model.records[product]
+            if not re.match(rb"PRODUCT_DEFINITION\s*\(", record, re.I):
+                raise ValueError(f"Expected a product definition at #{product}")
+        manifest["root_details"][0]["direct_placements"] = placements
 
     print(f"{len(model.records)} entities, {len(model.occurrences)} occurrences", flush=True)
     for i in sorted(model.paths, key=lambda k: (min(map(len, model.paths[k])), k)):
@@ -423,9 +448,16 @@ def split(model, target, top_only, gzip_stage=False):
     return manifest
 
 
-def check_all(manifest, target, output, jobs):
+def check_all(manifest, target, output, jobs, source=None):
     failed = []
     rows = manifest["assemblies"]
+    if not rows and len(manifest["root_details"]) == 1 and manifest["root_details"][0].get("direct_placements"):
+        root = manifest["root_details"][0]
+        root["validation"] = validate(source, manifest["source"]["sha256"], manifest["source"]["bytes"])
+        write(output, (json.dumps(manifest, indent=2) + "\n").encode())
+        if not root["validation"]["ok"]:
+            raise SystemExit("Standalone assembly read-back failed")
+        return
     for row in rows:
         file = row["file"]
         if not re.fullmatch(r"PD-\d+-[A-Za-z0-9.-]*\.step(?:\.gz)?", file):

@@ -21,6 +21,9 @@ const Library=(()=>{
  // Sources are public locators. Only locally installed STEP objects can become geometry.
  const sha=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
  const positive=n=>Number.isSafeInteger(n)&&n>0;
+ const surface=a=>a.geometryKind==='surface'&&a.solids===0&&positive(a.faces)&&
+  (positive(a.openShells)||positive(a.shells))&&positive(a.surfaceModels);
+ const form=a=>surface(a)?'Surface only':a.geometryKind==='mixed'?'Mixed solids and surfaces':undefined;
  // A product number is only meaningful inside its parent STEP snapshot.
  function describeAsset({records,terms,inspect,...a}){
   const snapshot=typeof CAD_ANNOTATIONS==='undefined'?null:CAD_ANNOTATIONS[a.assembly?.source_sha256];
@@ -30,6 +33,7 @@ const Library=(()=>{
    if(a.assembly.root)a.name+=' (visible shooter only)';
    a.provenance='Partial export. Only the shooter was visible. Use the hidden-inclusive assembly for the drivetrain, climbers and intake. '+a.provenance
   }
+  if(form(a))a.provenance=form(a)+'. Use surface geometry for reference only. Exclude it from volume and mass calculations. '+(a.provenance||'')
   const root=a.assembly?.paths?.[0]?.[0]
   const variant=snapshot?.robot===a.robot&&root?snapshot[root]?.terms:null
   if(variant?.length)return {...a,...note,terms:[...new Set([...variant,...(note?.terms||[])])]}
@@ -43,11 +47,11 @@ const Library=(()=>{
    if(!a||!valid.has(a.robot)||a.document==='a6db8b72edf0991ef6907a18'||a.url?.includes?.('a6db8b72edf0991ef6907a18')||
       typeof a.id!=='string'||!/^step-[a-f0-9]{64}$/.test(a.id)||seen.has(a.id)||
       !sha(a.sha256)||a.path!=='objects/'+a.sha256+'.step.gz'||!positive(a.bytes)||!positive(a.compressedBytes)||
-      typeof a.name!=='string'||typeof a.subsystem!=='string'||!positive(a.solids)||
+      typeof a.name!=='string'||typeof a.subsystem!=='string'||(!positive(a.solids)&&!surface(a))||
       [a.provenance,a.revision,a.url,a.validation].some(t=>t!=null&&typeof t!=='string')||
       a.url&&!/^https:\/\/[a-z0-9.-]+\.onshape\.com\/(documents|publications)\/[a-f0-9]{24}(?:\/|$)/i.test(a.url)||
       a.assembly&&(!positive(a.assembly.id)||!sha(a.assembly.source_sha256)||!Array.isArray(a.assembly.parent_ids)||!a.assembly.parent_ids.every(positive)||!Array.isArray(a.assembly.paths)||!a.assembly.paths.every(p=>Array.isArray(p)&&p.every(positive)))||
-      a.kernel&&(!a.kernel.ok||!positive(a.kernel.solids))||a.products&&!Array.isArray(a.products))return false;
+      a.kernel&&(!a.kernel.ok||(!positive(a.kernel.solids)&&!(surface(a)&&a.kernel.solids===0&&positive(a.kernel.faces))))||a.products&&!Array.isArray(a.products))return false;
    seen.add(a.id);return true
   });
   return {sources,assets:assets.map(describeAsset)}
@@ -55,7 +59,7 @@ const Library=(()=>{
  function addGeometry({allowed,group,node,link,possible,facts,nodes}){
   const {sources,assets}=geometry(allowed);
   group('geometry','Robot CAD',assets.length+' compressed STEP files installed · '+sources.length+' Onshape references. Verify the version before measuring a mechanism. A link alone does not establish its design or match use.');
-  const byBot=new Set(),byLocator=new Map(),byTab=new Map(),byAssembly=new Map();
+  const byBot=new Set(),byLocator=new Map(),byTab=new Map(),byExport=new Map(),byAssembly=new Map();
   const external=new Map();
   for(const n of nodes.values())if(n.source)external.set(n.source,n.id);
   const branch=robot=>{
@@ -78,12 +82,16 @@ const Library=(()=>{
    const status={release:'Release post',reviewed:'Reviewed reference',conflict:'Conflicting attribution',unassigned:'Unassigned locator',lead:'Discussion lead'}[r.status];
    node(key,'onshape',(r.robot||status)+' · '+description,status+'. Check the linked tab and revision before using this source.',
     {robot:r.robot,source:r.url,version:r.version||r.microversion||(r.workspace?'Workspace snapshot required':'Revision unknown')});
-   facts(key,{'Attribution':r.supplemental?.evidence,'Document':r.document,'Element':r.element,'Configuration':r.configuration,'Candidates':r.candidates,'Review flags':r.flags,'Public sources':r.posts.map(x=>x.url)});
+   facts(key,{'Attribution':r.supplemental?.evidence,'Document':r.document,'Element':r.element,'Exported element':r.exportedElement,'Configuration':r.configuration,'Candidates':r.candidates,'Review flags':r.flags,'Public sources':r.posts.map(x=>x.url)});
    if(r.robot)link(branch(r.robot),verified?'Reviewed source':'Candidate source',key);
    else link('geometry',status,key);
    for(const id of r.candidates)if(id!==r.robot)possible(id,'candidate only · attribution unresolved',key);
    for(const u of [...r.sourceUrls,...r.posts.map(x=>x.url)])possible(key,'source context',external.get(u));
    byLocator.set(r.url,key);
+   if(verified&&r.workspace&&r.exportedUrl&&r.exportedElement){
+    if(!byExport.has(r.exportedUrl))byExport.set(r.exportedUrl,[])
+    byExport.get(r.exportedUrl).push([r,key])
+   }
    const tab=r.url.split('?')[0]
    if(!byTab.has(tab))byTab.set(tab,[])
    byTab.get(tab).push([r.robot,key])
@@ -91,11 +99,11 @@ const Library=(()=>{
   const assemblyKey=(a,id)=>JSON.stringify([a.robot,a.url,a.revision,a.assembly.source_sha256,id]);
   for(const a of assets){
    const ass=a.assembly,role=ass?.root?'Source export':a.records?.length||ass?.paths?.some(p=>p.length===2)?'Subsystem':'Nested assembly';
-   node(a.id,'step',a.robot+' · '+a.name+' · STEP',a.provenance,{robot:a.robot,version:a.revision,source:a.url,
+   node(a.id,'step',a.robot+' · '+a.name+' · STEP'+(form(a)?' · '+form(a):''),a.provenance,{robot:a.robot,version:a.revision,source:a.url,
     download:'geometry/'+a.path,compressedBytes:a.compressedBytes,
     limit:'Use the parent assembly for placement. STEP does not preserve Onshape mate constraints or prove performance.'});
    facts(a.id,{'Inspect':a.inspect,'Search terms':a.terms,'Source snapshot':ass?.source_sha256,'Subsystem':a.subsystem,'Product definition':ass?.id,'Part occurrences':ass?.leaf_occurrences,
-    'STEP solid definitions':a.solids,'Imported solids':a.kernel?.solids,'Validation':a.kernel?.ok?'Open CASCADE read-back':a.validation,
+    'Geometry':form(a),'STEP surface models':a.surfaceModels,'STEP solid definitions':a.solids,'Imported solids':a.kernel?.solids,'Validation':a.kernel?.ok?'Open CASCADE read-back':a.validation,
     'SHA-256':a.sha256,'STEP bytes':a.bytes,'Extract':'node agent.mjs extract '+a.id+' '+a.robot+'-'+(ass?.id||a.sha256.slice(0,12))+'.step',
     'Product names':a.products?.filter(s=>typeof s==='string').slice(0,40)});
    link(branch(a.robot),role,a.id);
@@ -103,6 +111,11 @@ const Library=(()=>{
    if(exact)possible(a.id,'source assembly',exact)
    else for(const [robot,key] of byTab.get(a.url?.split('?')[0])||[]){
     if(robot===a.robot)possible(a.id,'same tab · configuration differs',key)
+   }
+   for(const [r,key] of byExport.get(a.url)||[]){
+    if(a.robot===r.robot&&a.document===r.document&&a.workspace===r.workspace&&a.element===r.exportedElement&&
+       (a.configuration??null)===r.configuration&&!a.version&&!a.microversion)
+     possible(a.id,r.element?'verified redirect':'verified default tab',key)
    }
    if(ass)byAssembly.set(assemblyKey(a,ass.id),a.id);
    // Explicitly checked by STEP snapshot.

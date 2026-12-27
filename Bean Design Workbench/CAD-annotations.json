@@ -1,4 +1,3311 @@
 {
+  "716e11dbea85917f70aa50ccffcc8a0018ca463aa2cb64d9e1c2dee4c7982286": {
+    "robot": "2023-5940",
+    "25": {
+      "terms": [
+        "BREAD",
+        "2.1 Elevator Bearing Block",
+        "standalone elevator guide",
+        "radial bearing"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:2",
+        "study6-2023-5940:construction"
+      ],
+      "inspect": "Inspect all 15 leaf occurrences in this standalone root. Check the quarter-inch ID, half-inch OD radial bearings, WCP-0212 and nylon-insert locknuts against the block. Verify rail contact, preload and internal Dyneema clearance in the full lift before reusing this guide."
+    }
+  },
+  "e38335a74a87737177ee9ca646342b73020ff58e2982d4d5c71c3ff16190eafa": {
+    "robot": "2023-3467",
+    "25": {
+      "terms": [
+        "Windham Windup",
+        "Double Jointed Arm",
+        "standalone arm",
+        "MAXSpline transmission"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Trace the 152-link and 230-link chains around the 24T and 48T sprockets and both dead axles. This standalone export has 1057 leaf occurrences versus 1058 in the arm inside the full robot. Check revision, encoder coupling and parent placement before combining them."
+    },
+    "448158": {
+      "terms": [
+        "MAX Spine Dead Axel instance 2",
+        "stepped bushings",
+        "arm pivot"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1"
+      ],
+      "inspect": "Place this second dead axle group by its transform in the standalone arm. Inspect the stepped bushings and support endcap against the chain line and confirm which axle revision is represented."
+    },
+    "638821": {
+      "terms": [
+        "MAX Spine Dead Axel instance 1",
+        "stepped bushings",
+        "arm pivot"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1"
+      ],
+      "inspect": "Locate the first axle group relative to the A-frame and sprockets. Check how the stepped bushings, support endcap and shaft transfer load before applying the reported hollow axle repair to this model."
+    },
+    "641139": {
+      "terms": [
+        "REV MAX Planetary instance 1",
+        "joint drive"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Follow the first gearbox output into the arm transmission using its parent transform. Verify the installed stages and downstream chain reduction before applying the approximate joint ratio discussed at Week Zero."
+    },
+    "1055834": {
+      "terms": [
+        "REV MAX Planetary instance 2",
+        "joint drive"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Align the second gearbox with its driven sprocket and check support and service access. Compare the ratio and encoder relationship with the other joint independently of the shared gearbox name."
+    }
+  },
+  "458b9a1a7c5c55ef1db8bbf5b1bc608e22020cf2735fd045d241df82fb67e9f9": {
+    "robot": "2023-3467",
+    "25": {
+      "terms": [
+        "Windham Windup",
+        "Claw V4",
+        "standalone claw",
+        "roller gripper",
+        "pneumatic flap"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:2",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Use this standalone root for all 47 leaf occurrences. Trace the BAG motor, 15T and 18T pulleys and 69T belt to the four-inch wheel and inspect the pneumatic flap. The full-robot v5 branch names a 70T belt. Verify the wrist interface before interchanging revisions."
+    }
+  },
+  "d3251a958db181a415e7fbbcd1c6d39a85b1ff42bc097a132ed4b00db2f25338": {
+    "robot": "2018-1678",
+    "25": {
+      "terms": [
+        "Lemon Zest",
+        "Citrus Circuits 2018",
+        "1678-18-A-0000"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:1",
+        "review:2018-1678:mechanism:2",
+        "review:2018-1678:mechanism:3",
+        "history-2018-1678-note-1:construction",
+        "history-2018-1678-note-2:construction",
+        "history-2018-1678-note-3:construction"
+      ],
+      "inspect": "Use the 1678-18 identifiers for this 2018 robot despite the later elevator discussion linking it. The team says it released the earlier horizontal roller intake and withheld its later 1323-derived tool. Check the reimport for omissions, hidden alternatives and mockups before measuring performance or mass."
+    },
+    "93877": {
+      "terms": [
+        "1678-18-A-0600",
+        "P-0610 bottom",
+        "flanged bushings"
+      ],
+      "records": [],
+      "inspect": "Locate P-0610 bottom, the P-0630 series parts and half-inch bushings against their mates in the parent. This numbered branch alone does not establish which moving member it supports."
+    },
+    "205663": {
+      "terms": [
+        "1678-18-A-0700",
+        "buddy climb",
+        "detachable hook",
+        "pneumatic deployment"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:3",
+        "history-2018-1678-note-3:construction"
+      ],
+      "inspect": "Identify the two pneumatic groups, clevis and detachable hook in the parent. Check engagement, deployment clearance and cable direction against the ramp study. The team reports stamped ramp dimples missing from the released CAD."
+    },
+    "226412": {
+      "terms": [
+        "hook assembly",
+        "climb latch"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:3",
+        "history-2018-1678-note-3:construction"
+      ],
+      "inspect": "Locate P-0721, P-0727 and P-0714 around the bushing. Check the hook load path and release clearance with A-0700 installed before evaluating the partner lift."
+    },
+    "227949": {
+      "terms": [
+        "1678-18-A-0500",
+        "775pro reduction",
+        "32 DP gears"
+      ],
+      "records": [],
+      "inspect": "Trace the 12T pinion and 100T gear between the sleeve bushing and flanged bearings. Identify the output by parent placement before attributing torque to a specific mechanism."
+    },
+    "386305": {
+      "terms": [
+        "PCM solenoid mount",
+        "pneumatic manifold"
+      ],
+      "records": [],
+      "inspect": "This root-level manifold contains eight 217-3233 groups. A second manifold appears under A-0100. Compare their positions and the active configuration before counting valves or assigning pneumatic channels."
+    },
+    "409192": {
+      "terms": [
+        "1678-18-A-0900",
+        "775pro drive",
+        "60T Versa pulleys"
+      ],
+      "records": [],
+      "inspect": "Trace both 60T pulleys, the 18T pulley, the pinion pair and the magnet housing. Verify the moving interface and check surface coverage before assigning this drive a role or estimating inertia."
+    },
+    "570566": {
+      "terms": [
+        "1678-18-A-0200",
+        "elevator",
+        "lift cable",
+        "bottom stage"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:2",
+        "history-2018-1678-note-2:construction"
+      ],
+      "inspect": "Follow the cable pulley and drum from the V2 bottom stage to the moving stages. Verify the anchor locations, cascade routing and conduit clearance through the wrist transfer. Check mixed solids and surfaces before deriving lifted mass."
+    },
+    "688674": {
+      "terms": [
+        "lift drum subset",
+        "cable routing"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:2",
+        "history-2018-1678-note-2:construction"
+      ],
+      "inspect": "Use this four-occurrence drum subset with the A-0200 bearings, pulley and drive. Verify the actual winding surface and rope path in the parent before assigning a cable speed."
+    },
+    "715768": {
+      "terms": [
+        "1678-18-A-0100",
+        "six-wheel drive",
+        "Colson wheels",
+        "front omnis"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:1"
+      ],
+      "inspect": "Check the Colson and six-inch omni positions against both two-speed gearboxes. Separate the drive chain and electronics mockups from physical hardware, then compare the nested pneumatic manifold with the one at the root."
+    },
+    "898478": {
+      "terms": [
+        "Mini CIM two-speed gearbox",
+        "ball shifter",
+        "drive transmission"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:1"
+      ],
+      "inspect": "Match this gearbox placement to the drive rail and output sprocket. Trace both shift positions through the shaft gears and confirm which ratios reach the wheel before calculating speed."
+    },
+    "1004826": {
+      "terms": [
+        "Mini CIM two-speed gearbox",
+        "shifter interface",
+        "drive transmission"
+      ],
+      "records": [
+        "review:2018-1678:mechanism:1"
+      ],
+      "inspect": "Align the second gearbox with its corresponding drive rail and verify the shift plate, ball shifter and 18T output sprocket against the opposite assembly. Use the parent for chain alignment."
+    }
+  },
+  "a82342881a09a1b74b8acc1d09c47219818080cd1f25be4b31d75faab864a54a": {
+    "robot": "2026-2046",
+    "25": {
+      "terms": [
+        "Bearricade MkII file",
+        "Hindenbearg MkII assembly",
+        "community reimport",
+        "unverified revision"
+      ],
+      "records": [],
+      "inspect": "Community reimport from a release discussion. The file says Bearricade MkII while the assembly says Hindenbearg MkII. The revision and match configuration are unverified. Use this as a geometry reference only. Check hidden instances and mixed surfaces before measuring."
+    },
+    "44": {
+      "terms": [
+        "HBCOPI",
+        "X44 chain drive",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Locate the paired X44 and chain drive groups relative to the axle and MK5n corner blocks. Confirm the collector pivot interface in this reimport before comparing ratios with a documented competition drive."
+    },
+    "379084": {
+      "terms": [
+        "HBHO",
+        "linear slide",
+        "hopper walls",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Trace the 500 mm MGN9 rail, MGN9H carriage and polycarbonate plates through the parent. Verify the stops and linkage before relating this revision to deployed storage volume. The carriage includes surface geometry."
+    },
+    "572640": {
+      "terms": [
+        "HBIN",
+        "roller floor drive",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Compare the X44, 19T hub and 20T tube roller hub positions to identify the driven stages. Measure the actual shaft spacing and ratios in the reimport independently of any published indexing speeds."
+    },
+    "680608": {
+      "terms": [
+        "BDBU",
+        "bumper foam",
+        "bumper mount",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Inspect the three foam references, cover, fastening plate and WCP mount cap together. Check how the angles and nut strip register against the frame in this revision."
+    },
+    "698234": {
+      "terms": [
+        "HBCH2",
+        "chassis",
+        "battery strap",
+        "MK5n",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Trace the battery strap tube, power distribution cover and bumper spacers to the frame and module interfaces. This chassis branch contains 7051 surface models alongside solids. Confirm solid coverage and component masses independently."
+    },
+    "2172351": {
+      "terms": [
+        "HBCO",
+        "collector roller drive",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Trace the stub roller hubs and spline adapter back to the X60 and 12T HTD pinion. Compare those contacts with the nearby chain drive by placement. Verify the active motor and roller count before reusing dimensions."
+    },
+    "2389326": {
+      "terms": [
+        "HBSS",
+        "shooter",
+        "hood backing",
+        "roller guide",
+        "community reference"
+      ],
+      "records": [],
+      "inspect": "Trace the billet shooter hub, roller adapter and tensioner against the printed hood backing. Measure the feed path and hood travel directly in this revision. Competition lane count and shooting rates remain unverified here."
+    }
+  },
+  "cdf29133e5e09e2e5461b37c7ae3882b51746d7f1aeb11287384cafd65cc710a": {
+    "robot": "2026-9496",
+    "25": {
+      "terms": [
+        "Matterhorn V2",
+        "LYNK Matterhorn",
+        "9496 V2"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:1",
+        "review:2026-9496:mechanism:2",
+        "review:2026-9496:mechanism:3",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Open the nested V2 assembly to trace the collector, floor, separate feed and fixed launcher. Hidden instances are included. Confirm the installed motors and hopper configuration before applying the team's early test data."
+    },
+    "44": {
+      "terms": [
+        "V2 TOP LEVEL ASSEM",
+        "Matterhorn",
+        "fixed-angle shooter system"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:1",
+        "review:2026-9496:mechanism:2",
+        "review:2026-9496:mechanism:3",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Use the seven groups together. Check intake and bumper contact against the sliding hopper and follow fuel through Floor V4 and Feeder V3 to Shooter V2. Compare side and forward sight lines at the fully extended position."
+    },
+    "68": {
+      "terms": [
+        "Feeder V3",
+        "uptake rollers",
+        "side cameras"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:2",
+        "review:2026-9496:mechanism:3",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Trace the 40T belt and machined roller tubes against the center back wall. Inspect side guide intrusion through the handoff and check both side camera mounts for occlusion as the hopper moves."
+    },
+    "82145": {
+      "terms": [
+        "Comp Hopper V5",
+        "sliding storage",
+        "slot skid"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:1",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Inspect the slot skid and angle supports with the intake and floor installed. Verify travel limits and net attachment at both extremes before treating the space above the walls as retained fuel volume."
+    },
+    "96235": {
+      "terms": [
+        "Comp Shooter V2",
+        "drum",
+        "fixed hood",
+        "brass flywheel"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:3",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Trace the 85T belt to the four-inch brass flywheel and measure the fixed exit geometry. Reconcile the mirrored and standard X60 occurrences against the reported four-motor drive before estimating stored energy."
+    },
+    "209459": {
+      "terms": [
+        "Intake V2",
+        "roller intake",
+        "passive deployment",
+        "kicker stop"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:1",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Trace the 50T and 70T belts and 24T tube hubs through the collector. Check the pivot gear, ramp and kicker stop against the bumper. Verify how the roller drive and passive deployment interact before modeling feed pulses."
+    },
+    "313161": {
+      "terms": [
+        "bumper",
+        "intake crash pad",
+        "slide pin"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:1"
+      ],
+      "inspect": "Inspect the crash pad relative to the intake stop and the slide pins against the chassis receivers. Verify the impact path and opening clearance with the collector deployed."
+    },
+    "322686": {
+      "terms": [
+        "Hopper Floor V4",
+        "roller bed",
+        "silicone rollers"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:2",
+        "study6-2026-9496:construction"
+      ],
+      "inspect": "Measure roller diameter, silicone thickness, center spacing and floor angle against the early study. Check the 40T belts and X60 placements for the later drive arrangement and measure the gap at Feeder V3."
+    },
+    "370775": {
+      "terms": [
+        "chassis",
+        "MK5n",
+        "feeder mounting"
+      ],
+      "records": [
+        "review:2026-9496:mechanism:2"
+      ],
+      "inspect": "Use the four SDS MK5n groups, feeder gussets and bumper receivers to establish the geometry of this release. Verify the event module selection independently and check floor and electrical service access."
+    }
+  },
+  "ab52831267814acc0e191788aa2038a4a00e9a38dec4c22b5d33ffa5ef69986f": {
+    "robot": "2023-1727",
+    "25": {
+      "terms": [
+        "INCLINE",
+        "1727 2023"
+      ],
+      "records": [
+        "review:2023-1727:mechanism:1",
+        "review:2023-1727:mechanism:2",
+        "review:2023-1727:mechanism:3",
+        "study6-2023-1727:construction"
+      ],
+      "inspect": "Use the root gas spring rod and body with the drive mounts, extending elevator and intake to inspect reach from floor to grid. Verify the hidden configurations and wheel revision. The elevator includes 116 surface models, so check solid coverage before deriving mass."
+    },
+    "10271": {
+      "terms": [
+        "Intake v4",
+        "direct roller head",
+        "compliant wheels"
+      ],
+      "records": [
+        "review:2023-1727:mechanism:3",
+        "study6-2023-1727:construction"
+      ],
+      "inspect": "Measure contact locations on the Lexan plates and 24T pulley drive. CAD names a four-inch WCP 60A wheel while the study lists 30A and 45A VEXpro wheels. Resolve wheel type and stiffness before simulating grip."
+    },
+    "137693": {
+      "terms": [
+        "Elevator v1",
+        "telescoping arm",
+        "chain drive"
+      ],
+      "records": [
+        "review:2023-1727:mechanism:2",
+        "study6-2023-1727:construction"
+      ],
+      "inspect": "Follow the stage tubes, bearing blocks and 22T sprocket past the chain attachment and gussets. Identify the pivot chain and lift rigging separately in the parent. Verify which components the 116 surface models represent before calculating the load."
+    },
+    "482553": {
+      "terms": [
+        "Drive v1",
+        "MAXSwerve",
+        "gas spring mounts",
+        "elevator stop"
+      ],
+      "records": [
+        "review:2023-1727:mechanism:1",
+        "review:2023-1727:mechanism:2"
+      ],
+      "inspect": "Locate the gas spring mount, hard stop and cross brace against the root actuator geometry. Check the separately named NEO and NEO 550 parts against the MAXSwerve model labeled without motors before assigning drive mass."
+    },
+    "3128390": {
+      "terms": [
+        "bumper assembly",
+        "mount gussets"
+      ],
+      "records": [
+        "review:2023-1727:mechanism:1"
+      ],
+      "inspect": "Trace the long side and short end backing members through the aluminum mount gussets. Check corner clearance to the direct roller head and verify the as-built attachment pattern with the drive parent."
+    }
+  },
+  "c34a4107fd4c5911688b020c11ec9faa6eeb0ec1b42c2d74b8579cee896fa284": {
+    "robot": "2025-604",
+    "25": {
+      "terms": [
+        "Quixshot",
+        "604 offseason",
+        "coral launcher"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "This offseason robot has its own intake, MK4i chassis and launcher. Keep it separate from The Flush and its competition statistics. Filter hidden instances and CORAL references. The four launcher motor modules use surface-only X60 models, so obtain mass independently."
+    },
+    "140": {
+      "terms": [
+        "Quixshot intake",
+        "deploy slider",
+        "coral pickup"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Place the slider and nested roller group together. Check how the one-time deployment latch engages and resets before deriving an intake sequence. Separate the launcher's release conditions from intake motion."
+    },
+    "164": {
+      "terms": [
+        "slider cleanup",
+        "intake deployment"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Inspect the base, slider and 30T plate sprocket against the deployed and retained intake positions. Identify the restraint and reset action in the parent before treating the assembly as retractable under power."
+    },
+    "29735": {
+      "terms": [
+        "roller intake",
+        "compliant wheel",
+        "coral transfer"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Locate the 12T hub sprocket and four-inch 35A compliant wheels relative to the slider. Check the coral path to the launcher and verify chain engagement across the deployment stroke."
+    },
+    "212729": {
+      "terms": [
+        "RPC Assembly",
+        "MK4i drivetrain",
+        "Falcon 500",
+        "electronics board"
+      ],
+      "records": [],
+      "inspect": "Use the four Falcon-equipped MK4i branches with the frame and electronics board. Check launcher support clearances in this chassis. The E Board Assembly contains four surface models alongside solids."
+    },
+    "2077402": {
+      "terms": [
+        "coral launcher assembly",
+        "launcher frames",
+        "camera mount"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Align the lower frame, upper camera support and launcher to the coral path. Separate the frame-mounted X60 from the four launcher motor modules. Their surface-only X60s cannot supply motor mass or inertia."
+    },
+    "2111670": {
+      "terms": [
+        "top frame",
+        "launcher camera",
+        "Arducam"
+      ],
+      "records": [],
+      "inspect": "Locate the Arducam and axle mount against the launcher and bottom frame. Check the line of sight and cable sweep at the mechanical stop before relating camera observations to release geometry."
+    },
+    "2371601": {
+      "terms": [
+        "launcher",
+        "differential wheel speeds",
+        "Stealth wheels"
+      ],
+      "records": [
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Trace the four Motor Module placements, 12T pulleys, four-inch 50A wheels and hard stop. Measure opposing wheel contacts before applying the tuned velocity differential. Supply independent mass and inertia for the four surface-only X60 definitions."
+    }
+  },
+  "f72dd6463ec7a8daea905e6b966a002092865f9823083a5c561ad2aac37db829": {
+    "robot": "2025-111",
+    "25": {
+      "terms": [
+        "25W",
+        "WildStang 2025",
+        "25W full robot"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1",
+        "review:2025-111:mechanism:2",
+        "review:2025-111:mechanism:3",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Use the replacement full-robot tab to trace the floor retrofit into the arm and lift. Treat the Reef as a field obstacle and exclude origin cubes from physical geometry. Check hidden alternatives and event revision before calculating mass or assessing the climb."
+    },
+    "38666": {
+      "terms": [
+        "25W3000",
+        "arm",
+        "coral and algae tools"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Relate the coral and algae contacts to the arm base and lift carriage. Check the inverted coral retention envelope during algae pickup and the direct handoff pose against the moving OTB roller."
+    },
+    "38690": {
+      "terms": [
+        "25W3200",
+        "algae intake",
+        "algae claw"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Locate the four-inch 35A wheel, polycarbonate claw side and upper reinforcement against the coral tool. Trace the Vortex drive and verify sensor clearance separately before applying the later LaserCAN control strategy."
+    },
+    "145550": {
+      "terms": [
+        "25W3300",
+        "arm base",
+        "tool interface"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2"
+      ],
+      "inspect": "Align the arm base with the 25W2300 carriage and both tool branches. Verify shaft support and tool clearances in the parent. Exclude the origin cube from collision checks."
+    },
+    "205584": {
+      "terms": [
+        "25W3100",
+        "coral intake",
+        "roller gripper"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1",
+        "review:2025-111:mechanism:2",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Trace the Vortex output, 36T aluminum spur gear and 11T and 24T pulleys through the arm-mounted gripper. Check roller engagement at the floor handoff and while the arm holds coral inverted."
+    },
+    "323215": {
+      "terms": [
+        "25W5000",
+        "climber",
+        "single-bar capture"
+      ],
+      "records": [
+        "review:2025-111:mechanism:3"
+      ],
+      "inspect": "Pair the mounting plate, arm and MAX Planetary branch with the drive rails. Verify the Spectra anchor points and the single-bar approach using the full chassis. Confirm the actual restraint path before estimating climb load."
+    },
+    "334579": {
+      "terms": [
+        "25W5100",
+        "climb arm",
+        "latch"
+      ],
+      "records": [
+        "review:2025-111:mechanism:3"
+      ],
+      "inspect": "Trace the latch and shaft in the arm parent against the cage bar. Check engagement at the travel limits and verify that the reinforced members match the intended climb revision."
+    },
+    "576713": {
+      "terms": [
+        "25W4000",
+        "OTB",
+        "over-the-bumper intake",
+        "direct handoff"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Combine the stationary and moving sections to inspect the floor pickup, L1 route and direct handoff. Check the floating leading roller travel relative to the middle shaft before setting compression."
+    },
+    "576737": {
+      "terms": [
+        "25W4200",
+        "fixed intake",
+        "OTB drive"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1"
+      ],
+      "inspect": "Trace the NEO and MAXPlanetary drive through the 16T sprocket. Check the retention collar, pivot axis and chain alignment against the moving intake and frame mounts."
+    },
+    "649353": {
+      "terms": [
+        "25W4100",
+        "moving intake",
+        "star wheels",
+        "surgical tubing"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Follow the tubing mount, return and tubing around the compliant roller support. Check the two five-inch star wheel bore types, pulley alignment and deflection space with the fixed drive and handoff tool installed."
+    },
+    "815460": {
+      "terms": [
+        "25W1000",
+        "drivebase",
+        "MAXSwerve",
+        "Spectrum corners"
+      ],
+      "records": [
+        "review:2025-111:mechanism:1",
+        "review:2025-111:mechanism:3"
+      ],
+      "inspect": "Inspect all four MAXSwerve corner and wheel protector groups with the bumpers. Locate the over-the-bumper intake pivots and lift clearance, then verify where the climbing braces reach the rails."
+    },
+    "2102471": {
+      "terms": [
+        "25W2000",
+        "two-stage lift",
+        "elevator rigging"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Locate the fixed stage, extension and carriage under the scoring arm. Trace the redirection pulleys and cable carrier supports over the lift range. Check moving mass and clearances for the floor-retrofit configuration."
+    },
+    "2102938": {
+      "terms": [
+        "25W2200",
+        "extension stage",
+        "lower pulley bracket"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2"
+      ],
+      "inspect": "Locate the lower pulley bracket, clevis pin and hard stop in the parent. Verify the moving strand path, bearing overlap and clearance to the carriage at full extension."
+    },
+    "2147422": {
+      "terms": [
+        "25W2100",
+        "fixed stage",
+        "lift gearbox"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2"
+      ],
+      "inspect": "Trace the MAXPlanetary and Vortex interface from the gearbox plate to the pulley brackets. Locate the cable carrier mounting points and verify access with the moving stage installed."
+    },
+    "2221488": {
+      "terms": [
+        "25W2300",
+        "carriage",
+        "arm support"
+      ],
+      "records": [
+        "review:2025-111:mechanism:2",
+        "study6-2025-111:construction"
+      ],
+      "inspect": "Inspect the reinforcement plate, poly strengthener, 16T sprocket and 72T gear. Check the arm pivot and cable carrier path through travel before assessing the effect of the lighter carriage revision."
+    }
+  },
+  "c1e3811acc22a24d3deeee351dad1c18be173c4ccd0705f71521debb71999cf3": {
+    "robot": "2023-3467",
+    "25": {
+      "terms": [
+        "Mid(as/night)",
+        "Midas",
+        "Midnight",
+        "Windham Windup 2023"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "review:2023-3467:mechanism:2",
+        "review:2023-3467:mechanism:3",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "The release combines hidden instances, game pieces and a reference sketch. Four Assembly 2 groups each include an MK4i, and Drivebase contains four additional module definitions. Resolve visibility and placement before deriving mass or wheel count. The model alone does not identify a specific event build."
+    },
+    "5573": {
+      "terms": [
+        "Assembly 2 instance 3",
+        "MK4i corner",
+        "motor megaplate"
+      ],
+      "records": [],
+      "inspect": "Locate module definition 382695 against the corresponding Drivebase corner. Check the Thrifty motor megaplate and motor alternatives in the parent before selecting the active hardware."
+    },
+    "836401": {
+      "terms": [
+        "CubeShooter",
+        "cube launcher",
+        "pneumatic cylinders"
+      ],
+      "records": [],
+      "inspect": "Trace the Falcon and roller hub relative to the shooter plate and both pneumatic cylinder groups. Keep the two Charged Up cubes as game-piece references. Confirm installation separately from the Week Zero arm and roller tool."
+    },
+    "931998": {
+      "terms": [
+        "v5",
+        "roller claw",
+        "pneumatic wrist",
+        "top flap"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:2",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Trace the four-inch Thrifty wheel and 70T HTD belt against the top flap and wrist. Check the pneumatic opening and contact geometry for both pieces. Verify the actual collector revision separately."
+    },
+    "1047150": {
+      "terms": [
+        "wrist assembly",
+        "pneumatic cylinder",
+        "rod end"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:2",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Inspect the cylinder, piston rod and ball rod end with the wrist plate in the v5 parent. Locate both anchors and check stroke and side loading at the grip limits."
+    },
+    "1049196": {
+      "terms": [
+        "Assembly 2 instance 4",
+        "MK4i corner",
+        "motor megaplate"
+      ],
+      "records": [],
+      "inspect": "Use definition 1049759 to locate this MK4i group in the full robot. Compare the corner transform and belt clearance with the separate Drivebase branch before treating it as installed."
+    },
+    "1050830": {
+      "terms": [
+        "Assembly 4",
+        "articulated arm",
+        "A-frame"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Assembly 4 wraps the Double Jointed Arm. Use the wrapper placement for the A-frame and gearbox interface to the chassis. Check arm travel against the v5 wrist and any enabled cube mechanism."
+    },
+    "1050854": {
+      "terms": [
+        "double jointed arm",
+        "MAXSpline",
+        "dead axle",
+        "chain transmission"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:1",
+        "study6-2023-3467:construction"
+      ],
+      "inspect": "Follow the 152-link and 230-link chains, 24T and 48T sprockets and both dead axles. Check gearbox play and encoder coupling at each joint. Confirm reduction and axle revision before applying Week Zero estimates."
+    },
+    "2097374": {
+      "terms": [
+        "Assembly 2 instance 1",
+        "MK4i corner",
+        "motor megaplate"
+      ],
+      "records": [],
+      "inspect": "Match MK4i definition 2097933 to the drive rails by transform. Check the CIM, Falcon and megaplate interfaces against the enabled configuration before assigning motor count."
+    },
+    "2099010": {
+      "terms": [
+        "drivebase",
+        "swerve",
+        "MK4i",
+        "power distribution"
+      ],
+      "records": [
+        "review:2023-3467:mechanism:3"
+      ],
+      "inspect": "Trace the four MK4i placements along the side rails and check access to the PDH. Resolve the four external Assembly 2 groups separately. This branch contains 12 surface models alongside solids. Check for missing volume before deriving mass or balance."
+    },
+    "4053601": {
+      "terms": [
+        "Assembly 2 instance 2",
+        "MK4i corner",
+        "motor megaplate"
+      ],
+      "records": [],
+      "inspect": "Locate module definition 4054169 against the corresponding Drivebase mounting face. Verify tread and steering clearance after selecting which overlapping corner geometry is active."
+    }
+  },
+  "d162cc971f9b2c4dc11ae59216c369eba779bf47946002a972bd8080fe2ed2a6": {
+    "robot": "2026-6329",
+    "25": {
+      "terms": [
+        "Roman II",
+        "Roman 2",
+        "6329 wide feed"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:1",
+        "review:2026-6329:mechanism:3",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Inspect the four-bar intake, pivoting roller floor and drum as one wide transfer path. Remove origin cubes and confirm active instances before measuring installed geometry. Separate this revision from Roman I despite shared intake and chassis numbers."
+    },
+    "167": {
+      "terms": [
+        "6329-26-3-A5000",
+        "drum shooter",
+        "powered hood",
+        "rolled feed plate"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:3",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Trace the drum and hood roller tape past the rolled feed plate and hood support. Measure the opposing contact gaps across the width. Confirm the drilled shell and feed sheet material independently of the print names."
+    },
+    "296316": {
+      "terms": [
+        "6329-26-A3000",
+        "four-bar intake",
+        "hopper side panels",
+        "X60 mount"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:1",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Trace the driven arm ribs and SplineXL plate around the polycarbonate bushings, X60 mount and hopper panels. Check lateral deflection space and the floor hinge interface before substituting the Roman I links."
+    },
+    "493874": {
+      "terms": [
+        "roller floor",
+        "floor latch",
+        "47T belt",
+        "electronics access"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:3",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Follow the X60 through the 47T belts, 25T stub hubs and taped poly tubes to the 30A flex wheels. Locate the latch and intake dead shaft in the parent to verify service travel. Exclude the origin cube before generating collisions."
+    },
+    "539246": {
+      "terms": [
+        "6329-26-A1000",
+        "Roman 2 chassis",
+        "MK5n",
+        "CANStar"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:3",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Locate the MK5N-A and MK5N-B mounts, four modules and CANStar board. Swing the floor about the intake shaft in the parent to check service access and compare clearance under the revised feed system."
+    }
+  },
+  "0c70928c7fc8f6794dd8bf4e0721fcfd7c01535b5c163edae05aa4e465f868d6": {
+    "robot": "2026-6329",
+    "25": {
+      "terms": [
+        "Roman I",
+        "Roman 1",
+        "6329 circular indexer"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:1",
+        "review:2026-6329:mechanism:2",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Reconstruct the four-bar collector, circular indexer, turret and launcher as one fuel path. Hidden instances and origin cubes require filtering. The later roller floor and wide drum are exclusive to the separate Roman II release."
+    },
+    "1350": {
+      "terms": [
+        "6329-26-A5000",
+        "shooter",
+        "flywheel",
+        "rack gearbox"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:2",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Locate the four-inch urethane wheel and brass flywheel relative to the two-inch contact and rack gearbox plate. Trace the X44 and X60 outputs against the turret before assigning hood or launch speeds."
+    },
+    "227321": {
+      "terms": [
+        "6329-26-A4000",
+        "turret",
+        "uptake rollers"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:2",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Inspect the seven-inch uptake shaft, compliant wheels and uptake gearbox. Check cantilever support, azimuth bearing engagement and the transition from the fixed bar into the turret as it rotates."
+    },
+    "390088": {
+      "terms": [
+        "6329-26-A2000",
+        "spindexer",
+        "rotating floor",
+        "center drum"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:2",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Use the spinner-to-floor print, angled flapper holder and removable panels to trace the circular path. Measure outer and central diameters against the reported 20.75 and six inches, then verify the clearance at the raised bar."
+    },
+    "531589": {
+      "terms": [
+        "6329-26-A3000",
+        "four-bar intake",
+        "flipdown",
+        "X44 drive"
+      ],
+      "records": [
+        "review:2026-6329:mechanism:1",
+        "study6-2026-6329:construction"
+      ],
+      "inspect": "Compare the 13.5-inch driving link and 18-inch driven link with the retract stop and SplineXL plate. Check the 60T belt, 23-inch roller and custom 30A wheel interfaces through deployment and impact folding."
+    },
+    "675109": {
+      "terms": [
+        "6329-26-A1000",
+        "Roman 1 chassis",
+        "MK5n",
+        "battery"
+      ],
+      "records": [],
+      "inspect": "Locate the four MK5n groups, mounting plates and battery under the indexer. Check extraction access with the removable floor panels in the parent. Verify the as-built electrical package independently."
+    }
+  },
+  "fa263eeaf72b99079876d9dd53d5743222bb51063268f3661d3bb57b5774d69c": {
+    "robot": "2026-3467",
+    "25": {
+      "terms": [
+        "Platypus",
+        "Windham Windup A-0000",
+        "dual-stream launcher"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1",
+        "tech-1e35160c2e3b44126d-23:construction",
+        "tech-1e35160c2e3b44126d-24:construction"
+      ],
+      "inspect": "Inspect the early divided feed and launcher pair. Remove the FRC Game Piece reference from robot mass and resolve the two A-0300 branches before combining measurements. Hidden instances are present. The later wide drum belongs to Perry."
+    },
+    "1429": {
+      "terms": [
+        "Assembly 3",
+        "ThriftyCam",
+        "camera support"
+      ],
+      "records": [
+        "tech-1e35160c2e3b44126d-25:construction"
+      ],
+      "inspect": "Locate the TTB-0241 camera in the robot and verify its mounting direction and brace clearance. Check the actual sight line before applying camera or hood control assumptions."
+    },
+    "56642": {
+      "terms": [
+        "A-0200",
+        "linear intake",
+        "rack pinions"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1",
+        "tech-1e35160c2e3b44126d-22:construction"
+      ],
+      "inspect": "Trace the 10DP pinions and X44 drive to the sliding collector and paired 6328-25-Roller branches. Check how the moving walls clear the passive kick-up shaft and standoffs through travel."
+    },
+    "277620": {
+      "terms": [
+        "A-0100",
+        "Platypus chassis",
+        "Thrifty Narrow Swerve"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1"
+      ],
+      "inspect": "Locate the four narrow swerve groups against the bumper foam and mounting studs. Verify the frame interface to the rack supports and distinguish A-series components from the later Perry chassis with the same assembly name."
+    },
+    "1243474": {
+      "terms": [
+        "A-0300 direct",
+        "roller floor",
+        "star wheel centering"
+      ],
+      "records": [
+        "tech-1e35160c2e3b44126d-23:construction"
+      ],
+      "inspect": "The root-level A-0300 has 566 leaf occurrences and includes the mirrored five-inch star wheel. Trace both floor paths and inspect compression immediately after the star roller. The nested A-0300 has a different count."
+    },
+    "1580472": {
+      "terms": [
+        "A-0400",
+        "dual launchers",
+        "adjustable hood"
+      ],
+      "records": [
+        "tech-1e35160c2e3b44126d-23:construction",
+        "tech-1e35160c2e3b44126d-24:construction",
+        "tech-1e35160c2e3b44126d-25:construction"
+      ],
+      "inspect": "Follow the divided feed through the two-inch flex wheels and three-inch 45A urethane launch wheels. Compare hood travel and camera clearance. This branch already contains its own A-0300 feed assembly."
+    },
+    "1894640": {
+      "terms": [
+        "A-0300 nested in A-0400",
+        "roller floor",
+        "dual feed"
+      ],
+      "records": [
+        "tech-1e35160c2e3b44126d-23:construction"
+      ],
+      "inspect": "This nested A-0300 has 632 leaf occurrences. Locate the dead axle rollers and 30T and 100T belts against the launch path. Compare with the direct 566-leaf definition before selecting an installed feed arrangement."
+    }
+  },
+  "38872a3a1f77724d37e2c2a96e1eeca8b8d26fc81387d098c1a09f1a143c6b66": {
+    "robot": "2026-3467",
+    "25": {
+      "terms": [
+        "Perry",
+        "Windham Windup B-0000",
+        "full-width drum"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1",
+        "review:2026-3467:mechanism:2"
+      ],
+      "inspect": "Follow the linear collector to the wide floor and drum. Hidden instances include a B-0400 directly under the root and another inside B-0500, each with 781 leaf occurrences. Resolve the installed configuration before counting motors, mass or collisions."
+    },
+    "44": {
+      "terms": [
+        "B-0300",
+        "flex wheel floor",
+        "wide feed"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:2"
+      ],
+      "inspect": "Locate the 25.125-inch rounded hex shaft and two-inch 45A flex wheels across the hopper exit. Measure their engagement with the first opposing contact on the drum approach and check for stalled fuel."
+    },
+    "89400": {
+      "terms": [
+        "B-0200",
+        "linear intake",
+        "rack drive"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1",
+        "tech-1e35160c2e3b44126d-22:construction"
+      ],
+      "inspect": "Inspect the 10DP gears, X60 and 6328-25-Roller group against the moving wall. Check clearance to the slide standoffs during retraction under wall deflection. Confirm which expansion hardware was installed before estimating capacity."
+    },
+    "322137": {
+      "terms": [
+        "B-0500",
+        "B-0400 wrapper",
+        "launcher placement"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:2"
+      ],
+      "inspect": "Compare parts B-0501 through B-0503 and the nested B-0400 against the direct B-0400 branch by transform. Verify visibility and mounting before treating these as simultaneous physical assemblies."
+    },
+    "333901": {
+      "terms": [
+        "B-0400 nested in B-0500",
+        "flywheel",
+        "drum drive",
+        "camera mounts"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:2",
+        "tech-1e35160c2e3b44126d-25:construction"
+      ],
+      "inspect": "Use this nested instance when examining B-0500 interfaces. Compare its four-inch brass flywheel, drive shafts and camera groups with the direct B-0400 placement before choosing which branch to measure."
+    },
+    "1068060": {
+      "terms": [
+        "C-0500",
+        "X44 gear drive"
+      ],
+      "records": [],
+      "inspect": "Locate the X44 and 10DP and 20DP gears in this numbered branch. Verify the driven feature and installation state against the parent before assigning this mechanism a role. A released option can be unbuilt."
+    },
+    "1124102": {
+      "terms": [
+        "A-0100",
+        "Perry chassis",
+        "Thrifty Narrow Swerve"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:1"
+      ],
+      "inspect": "The Perry chassis retains the A-0100 name and includes B-series parts, bumper hardware and four narrow swerve groups. Verify intake clearance and mounting differences against Platypus before interchanging frame parts."
+    },
+    "3367336": {
+      "terms": [
+        "B-0400 direct",
+        "drum shooter",
+        "brass flywheel",
+        "camera mounts"
+      ],
+      "records": [
+        "review:2026-3467:mechanism:2",
+        "tech-1e35160c2e3b44126d-25:construction"
+      ],
+      "inspect": "Use the root-level B-0400 to trace the X60 and X44 drives, brass flywheel and camera supports. Compare the progressive fuel arc with the floor exit and check hood clearance at the trench. Exclude overlapping alternatives before counting drives."
+    }
+  },
+  "eaac405e2ebd1634a3df296f0b3d3bd1bfd27f5af903e315998a9e16de5172b1": {
+    "robot": "2025-3005",
+    "25": {
+      "terms": [
+        "Relay",
+        "RoboChargers 2025",
+        "3005 2025 FULL ROBOT"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:1",
+        "review:2025-3005:mechanism:2",
+        "review:2025-3005:mechanism:3",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Trace station pickup from the chute and V2 serializer through the laterator and ejector. Check the independent algae gripper and V2 climb envelopes in this parent. Hidden instances are included and the team reports missing as-built bumper spacers."
+    },
+    "44": {
+      "terms": [
+        "coral chute",
+        "entry flap"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:1",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Follow the NEO 550 and UltraPlanetary through the flap pivot spacer and stop. Measure overlap with the serializer across angled coral arrivals to identify any resting position beyond powered contact."
+    },
+    "314819": {
+      "terms": [
+        "laterator",
+        "lateral stage",
+        "carriage guidance"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2"
+      ],
+      "inspect": "Inspect the carriage inside the base stage at both lateral extremes. Check retained guide engagement and shim clearance under reef contact. The team reported derailment and later shimming, so verify the actual revision before relying on nominal play."
+    },
+    "396373": {
+      "terms": [
+        "laterator base stage",
+        "lateral drive"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2"
+      ],
+      "inspect": "Trace the Vortex shaft gear and 44T gear into the laterator carriage drive. Check the fixed supports and end clearances against the applied load from the ejector."
+    },
+    "738013": {
+      "terms": [
+        "climber V2",
+        "cage capture",
+        "climb retention"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:3",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Combine the V2 arm with its drive in the robot parent. Locate the guide, lock and end-stop interfaces before interpreting the reported ratchet. Check what retains the load if power is lost before full travel."
+    },
+    "836174": {
+      "terms": [
+        "climber drive",
+        "power-off retention"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:3",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Trace the drive output into the V2 arm and identify any passive retention path. Confirm when the latch engages through the stroke before relying on partial climb retention."
+    },
+    "1359852": {
+      "terms": [
+        "coral serializer V2",
+        "powered flaps",
+        "flapper stacks"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:1",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Inspect the upper stack and all three left and right stack pairs together. Trace each molded flap contact against a skewed coral and check for dead pockets and reverse-clearing pinches. The low-load PLA sprocket has no confirmed placement in this branch."
+    },
+    "1410929": {
+      "terms": [
+        "upper serializer stack",
+        "flapper core"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:1",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Locate the 5C02 flap on the 5C01 core relative to both middle stacks. Check contact overlap and deflection space throughout rotation at the chute exit."
+    },
+    "1559949": {
+      "terms": [
+        "algae gripper",
+        "roller pivot"
+      ],
+      "records": [],
+      "inspect": "Follow the NEO 550 and UltraPlanetary through the roller pulley, wheel core and pivot spacers. Check clearance to the separate coral ejector and laterator in the full assembly."
+    },
+    "1849487": {
+      "terms": [
+        "continuous chain elevator",
+        "tower",
+        "three lift stages"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2"
+      ],
+      "inspect": "Combine the tower and all three moving stages. Trace the continuous chain through the sprocket idlers and inspect MAXLift block spacing and stage overlap before estimating travel or load."
+    },
+    "1954987": {
+      "terms": [
+        "elevator tower",
+        "lift gearbox"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2"
+      ],
+      "inspect": "Locate the 2x1 gearbox and pinion sprockets at the tower base. Check the fixed supports against the moving chain routes and verify adjustment access in the parent."
+    },
+    "2099285": {
+      "terms": [
+        "2x1 gearbox",
+        "chain lift drive"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2"
+      ],
+      "inspect": "Trace the 12T and 52T spur gears and the separate 12T and 16T chain sprockets. Confirm shaft connectivity and strand routing before multiplying ratios."
+    },
+    "2319636": {
+      "terms": [
+        "coral ejector",
+        "scoring rollers",
+        "pivot housing"
+      ],
+      "records": [
+        "review:2025-3005:mechanism:2",
+        "study6-2025-3005:construction"
+      ],
+      "inspect": "Trace the double pulley and roller core through the roller shaft tube and pivot housing. Check lateral loads into the laterator. Confirm the reported L4 cam and actual material layup separately from the STEP part names."
+    },
+    "2477214": {
+      "terms": [
+        "drivetrain",
+        "MAXSwerve",
+        "bumpers"
+      ],
+      "records": [],
+      "inspect": "Inspect the swerve and outer tube crush blocks, frame brackets and bumper latches together. The release identifies omitted bumper spacers. Check the as-built offset before using the modeled perimeter as a collision limit."
+    }
+  },
+  "7997682b8cce90cb88fc67cc069a2e369639db772f02cd30fe0f24f1baa9ad6f": {
+    "robot": "2025-1678",
+    "25": {
+      "terms": [
+        "Citrus Circuits",
+        "B-1100",
+        "Ghost Coral Intake",
+        "standalone intake reference"
+      ],
+      "records": [
+        "review:2025-1678:mechanism:1",
+        "study6-2025-1678:construction"
+      ],
+      "inspect": "This standalone reference includes hidden instances. O-0000 contains the B-1400 Orbit Intake. Verify the Ghost deployment envelope and handoff with the intended chassis before applying the team study to this variant."
+    },
+    "44": {
+      "terms": [
+        "B-1100",
+        "Ghost Coral Intake",
+        "compliant rollers",
+        "intake drive"
+      ],
+      "records": [
+        "review:2025-1678:mechanism:1"
+      ],
+      "inspect": "Trace both X60 outputs through the 30T and 60T gears, 16T and 32T sprockets, and 55T belt. Inspect the am-3462 and am-3949 wheel contact gaps. Confirm which shaft deploys the mechanism before calculating roller speed."
+    }
+  },
+  "2c335bbe18b2c3e103988b557bc7647d1acafad61d854b58eaaa8d4e43750f4e": {
+    "robot": "2025-1678",
+    "25": {
+      "terms": [
+        "Citrus Circuits",
+        "B-0900",
+        "Rembrandts Climber",
+        "standalone climber reference"
+      ],
+      "records": [
+        "review:2025-1678:mechanism:3",
+        "study6-2025-1678:construction"
+      ],
+      "inspect": "This export covers only the B-0900 climber, including hidden instances. The full O-0000 robot uses B-1800 Poof Climber. Compare the study for cage strategy and verify the actual installation and revision independently."
+    },
+    "44": {
+      "terms": [
+        "B-0900",
+        "Rembrandts Climber",
+        "sleeve bearings",
+        "MAX Planetary"
+      ],
+      "records": [
+        "review:2025-1678:mechanism:3"
+      ],
+      "inspect": "Locate the two sleeve bearing types and MAX Planetary output among the P-09 series parts. Check pivot support and capture geometry separately. The mixed surface and solid file lacks a robot-level mounting transform."
+    }
+  },
+  "dfa7b5c3537a88584908eef7d02c232eacd2b8c114c351b5c6f7991822b47e1d": {
+    "robot": "2025-1706",
+    "25": {
+      "terms": [
+        "Singularity",
+        "RS-000 Singularity",
+        "RS-000-Kraked",
+        "Ratchet Rockers 2025"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:1",
+        "review:2025-1706:mechanism:2",
+        "review:2025-1706:mechanism:3",
+        "study6-2025-1706:construction"
+      ],
+      "inspect": "The Singularity release wraps a single assembly named RS-000-Kraked. Start there for robot placement. Hidden instances are included. Check the later algae arm and cable carrier revision against the study before assigning that configuration to this export."
+    },
+    "44": {
+      "terms": [
+        "RS-000-Kraked",
+        "Singularity robot assembly"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:1",
+        "review:2025-1706:mechanism:2",
+        "review:2025-1706:mechanism:3",
+        "study6-2025-1706:construction"
+      ],
+      "inspect": "Use the RS-200 elevator and RS-700 climb placement to establish the scoring and cage axes. Verify the numbered RS-300, RS400 and RS-500 groups by their interfaces. The branch names alone do not identify a specific algae-arm revision."
+    },
+    "3319": {
+      "terms": [
+        "RS-900",
+        "bumpers"
+      ],
+      "records": [],
+      "inspect": "Locate these bumper pieces against RS-100. Check mounting, corner overlap and clearance to deployed mechanisms in the nested robot assembly."
+    },
+    "31158": {
+      "terms": [
+        "RS400-000",
+        "flex wheels",
+        "Stealth wheels",
+        "LaserCAN mount"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:1"
+      ],
+      "inspect": "Inspect the two-inch flex wheels, three-inch Stealth wheels, idlers and LaserCAN mount between the RS-400 plate and doubler. Verify contact orientation and connection to the carriage in the parent before assigning a scoring pose."
+    },
+    "243175": {
+      "terms": [
+        "RS-300-000",
+        "belt clamp",
+        "chain drive"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:1"
+      ],
+      "inspect": "Trace the RS-400 belt clamp, 66-link chain, 48T sprocket and reduction gears against the elevator. Confirm the driven output and attachment in RS-000-Kraked before calculating arm motion."
+    },
+    "516268": {
+      "terms": [
+        "RS-500",
+        "formed outside",
+        "16T spur gear"
+      ],
+      "records": [],
+      "inspect": "Locate Formed Outside and the 16T gear in the full assembly. Confirm the mating gear or rack and the driven contact from geometry before assigning this numbered branch a game-piece role."
+    },
+    "579190": {
+      "terms": [
+        "RS-700",
+        "harpoon mounting",
+        "gate latch",
+        "cage capture"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:3",
+        "study6-2025-1706:construction"
+      ],
+      "inspect": "Place the gate latch, climber mounting extrusion and MAX Planetary drive against the nested harpoon arm. Check the rear funnel clearance and single-bar capture path in the complete model."
+    },
+    "667595": {
+      "terms": [
+        "RS-600",
+        "harpoon climber",
+        "cage finger"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:3",
+        "study6-2025-1706:construction"
+      ],
+      "inspect": "Trace the finger and 40T plate sprocket to the RS-700 drive. Use the parent latch and bar approach to verify retention rather than inferring it from the finger profile alone."
+    },
+    "1058908": {
+      "terms": [
+        "RS-200",
+        "belt elevator",
+        "cable carrier",
+        "constant-force spring"
+      ],
+      "records": [
+        "review:2025-1706:mechanism:1",
+        "review:2025-1706:mechanism:2",
+        "study6-2025-1706:construction"
+      ],
+      "inspect": "Trace the tensioner block and toothed and smooth pulleys around the two stage tubes. Check the spring mount and wire pass-through against the funnel clearance through full travel. Verify the carrier path separately where flexible components are omitted."
+    },
+    "1327706": {
+      "terms": [
+        "RS-100",
+        "drivetrain",
+        "Thrifty Swerve",
+        "battery holder"
+      ],
+      "records": [],
+      "inspect": "Locate all four TTB-1706 modules and the short battery holder against the corner plates and bumper set. Check frame service access before installing the elevator and climb assembly."
+    }
+  },
+  "3426f1eebaeb38dd5e77d892fd81db5f3b2705e89746f9829710053d740f10d4": {
+    "robot": "2025-5940",
+    "25": {
+      "terms": [
+        "Taiyaki",
+        "A-0000-Taiyaki",
+        "BREAD 2025"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:1",
+        "review:2025-5940:mechanism:2",
+        "review:2025-5940:mechanism:3",
+        "tech-dd729524010212768b-67:construction"
+      ],
+      "inspect": "Trace floor pickup through the separately named intake and indexer to the elevator and end effector. Use the parent to check underbody access and cage clearance. Verify hidden instances and mixed surface geometry before estimating robot mass."
+    },
+    "44": {
+      "terms": [
+        "A-0500",
+        "end effector",
+        "coral and algae contacts"
+      ],
+      "records": [
+        "tech-dd729524010212768b-69:construction"
+      ],
+      "inspect": "Trace the X60 through the 20T and 24T gear-pulley groups to the three-inch squish and two-inch flex wheels. Compare contact speeds and check the paired CANrange sight lines against the held game pieces."
+    },
+    "186971": {
+      "terms": [
+        "A-0100",
+        "drivebase",
+        "X2i",
+        "underside service"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:3",
+        "tech-dd729524010212768b-71:construction"
+      ],
+      "inspect": "Locate the four simplified X2i branches against the frame, front protector, camera covers and electronics. Check the bottom access sequence in the parent. Confirm module detail and service clearance before reusing the low layout."
+    },
+    "591700": {
+      "terms": [
+        "A-0300",
+        "floor intake",
+        "floating roller",
+        "L1 restraint"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:1",
+        "tech-dd729524010212768b-66:construction",
+        "tech-dd729524010212768b-67:construction"
+      ],
+      "inspect": "Identify the double 24T pulley, 85T and 65T belts, 48T sprocket and star wheel spacer. Check floating roller travel against the slot endpoints and trace the centering and L1 restraint contacts across the indexer boundary."
+    },
+    "973322": {
+      "terms": [
+        "A-0600",
+        "climber",
+        "cage spear"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:3",
+        "tech-dd729524010212768b-70:construction"
+      ],
+      "inspect": "Locate the MAX Planetary drive, bushings and support spacers in the assembled robot. Check the single-tube load path, spring deployment and winch line against the cage study before using the reported lift time."
+    },
+    "1188146": {
+      "terms": [
+        "A-0400",
+        "indexer",
+        "coral handoff"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:2",
+        "tech-dd729524010212768b-67:construction"
+      ],
+      "inspect": "Trace the X60, 30T spur gear and WCP flex wheels into the handoff location. Use A-0300 as well to check the asymmetric centering contacts and verify the extra-piece rejection sensor position separately."
+    },
+    "1264511": {
+      "terms": [
+        "A-0200",
+        "cascade elevator",
+        "counterbalance"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:2",
+        "tech-dd729524010212768b-68:construction"
+      ],
+      "inspect": "Reassemble Stage 0, Stage 1 and the Stage 2 carriage before tracing the lift. Distinguish the Dyneema cascade, counterbalance springs and pivot chain drives. Verify the tensioner and anti-skip clearances throughout travel."
+    },
+    "1264542": {
+      "terms": [
+        "Stage 0",
+        "elevator base",
+        "spring mount"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:2",
+        "tech-dd729524010212768b-68:construction"
+      ],
+      "inspect": "Locate the constant-force spring, SDS elevator blocks, X60 and crush block in the stationary stage. Check cross-bracing and the rear camera package against the returning carriage."
+    },
+    "1423461": {
+      "terms": [
+        "Stage 1",
+        "cascade Dyneema run"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:2",
+        "tech-dd729524010212768b-68:construction"
+      ],
+      "inspect": "Follow the named Dyneema run past the SDS blocks to the base and carriage. Establish its anchor points in the parent before assigning the lift ratio."
+    },
+    "1436935": {
+      "terms": [
+        "Stage 2",
+        "carriage",
+        "pivot drive"
+      ],
+      "records": [
+        "review:2025-5940:mechanism:2",
+        "tech-dd729524010212768b-68:construction"
+      ],
+      "inspect": "Trace the X60 and ratchet plate on the moving carriage. Check the cantilevered end-effector support, chain tensioning and service access with A-0500 installed."
+    }
+  },
+  "866c07d8259a4b7834705400ccc8e9d4149bb26ca73a8150df45213581365a93": {
+    "robot": "2026-7769",
+    "25": {
+      "terms": [
+        "Chunk",
+        "The CREW 2026"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:1",
+        "review:2026-7769:mechanism:2",
+        "review:2026-7769:mechanism:3",
+        "review:2026-7769:mechanism:4",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Trace the collector through the Floor branch inside Shooter+Injector to the fixed launcher. The separate Limits object and origin cubes are reference geometry. Check hidden instances and operating poses before using the model for mass or swept-volume tests."
+    },
+    "1025": {
+      "terms": [
+        "chassis",
+        "MK5",
+        "bumper mounts",
+        "electrical packaging"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:1",
+        "review:2026-7769:mechanism:4"
+      ],
+      "inspect": "Locate the MK5 and frame groups, bumper brackets and kicker rest plate against the extended intake. Check the SB50 mount, PDH and Pigeon clearance to the climbing and service envelopes."
+    },
+    "271399": {
+      "terms": [
+        "L1 climb arm",
+        "cage access",
+        "slider bearing"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:4"
+      ],
+      "inspect": "Check the CIB bearing kit and 1x1 clamp slider block in the chassis pose. Confirm the actual attachment and load path before extrapolating the team's other proposed climb arrangements."
+    },
+    "279006": {
+      "terms": [
+        "intake",
+        "rack collector",
+        "kick bar"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:1",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Place the kick bar, moving roller and fixed guides together. Trace the separate roller and deployment drives and inspect rack engagement and cross-shaft alignment at both ends of travel."
+    },
+    "281174": {
+      "terms": [
+        "moving collector",
+        "roller drive"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:1",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Follow the X60 and 55T belt to the driven hub. Verify the roller contact surface and its gap to the kick bar with the fixed guides installed."
+    },
+    "361073": {
+      "terms": [
+        "fixed intake",
+        "slider guides",
+        "deploy drive"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:1",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Trace the X44, 10T gear and sprocket through the fixed branch. Check the paired slider guides and tensioners for binding and verify tooth engagement under side loading."
+    },
+    "462919": {
+      "terms": [
+        "Shooter+Injector",
+        "fuel injector",
+        "fixed launcher"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:2",
+        "review:2026-7769:mechanism:3",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Align the powered floor with the shooter and trace the compliant contact into the hood. Compare the lower roller drive state with the later jam correction before prescribing a feed sequence."
+    },
+    "462943": {
+      "terms": [
+        "shooter",
+        "fuel sensor",
+        "vectored wheels",
+        "hood"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:3",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Trace the 92-link chain, Stealth and compliant wheels, vectored wheels and fuel sensor through the entry. Check whether the roller arrangement matches the reported continuous drum revision before using its feed settings."
+    },
+    "817573": {
+      "terms": [
+        "hopper floor",
+        "belt conveyor",
+        "hinged service access"
+      ],
+      "records": [
+        "review:2026-7769:mechanism:2",
+        "study6-2026-7769:construction"
+      ],
+      "inspect": "Trace the X60 and MAXPlanetary drive to the 105T belt and 18T pulley. Verify floor hinge access against the hopper walls and net in the parent before modeling service or capacity."
+    }
+  },
+  "dbd0ec3723596c70bbf078ef0eee63e7891fac055591b6e0f1d590548c61d103": {
+    "robot": "2026-6800",
+    "25": {
+      "terms": [
+        "DOWNPOUR States",
+        "States",
+        "VR26A States",
+        "Valor 2026"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1",
+        "review:2026-6800:mechanism:2",
+        "tech-bae3039bd0aeeccdcb-29:construction",
+        "tech-bae3039bd0aeeccdcb-30:construction"
+      ],
+      "inspect": "Check the 5000M intake and 7000F hopper against the 4000E roller bed and 2000E shooter as one assembly. Keep the Manor serpentine and turret separate. Verify active instances and installed drives before applying the DCMP study to this export."
+    },
+    "44": {
+      "terms": [
+        "VR26A-7000F",
+        "States Hopper",
+        "guide idlers"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1",
+        "tech-bae3039bd0aeeccdcb-29:construction"
+      ],
+      "inspect": "Locate the 7200F horizontal group against 7100F stationary supports. Check the guide idler flanges, upper blocks and sponsor panel against the moving hopper pin and verify the net attachment separately."
+    },
+    "35451": {
+      "terms": [
+        "VR26A-4000E",
+        "hotdog rollers",
+        "roller floor"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-bae3039bd0aeeccdcb-30:construction"
+      ],
+      "inspect": "Place the 4100E bed between the intake and shooter ramp. Check the full transfer width and each contact gap before applying the reported four-wide feed behavior."
+    },
+    "35475": {
+      "terms": [
+        "VR26A-4100E",
+        "hotdog bed",
+        "stub rollers"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-bae3039bd0aeeccdcb-30:construction"
+      ],
+      "inspect": "Trace the X44, 45T HTD belt and 24T and 26T pulleys to the stub rollers. Compare the two-inch squish and solid urethane wheel contacts with the ramp entry in the parent."
+    },
+    "154571": {
+      "terms": [
+        "VR26A-1000A",
+        "States chassis",
+        "electrical panel",
+        "Swerve X2"
+      ],
+      "records": [
+        "tech-bae3039bd0aeeccdcb-29:construction"
+      ],
+      "inspect": "Use the VR26A-1300A electrical and 1400A Limelight placements with the VR25A frame and bumper groups. Check panel service access and hopper support clearance. The X2 module geometry is simplified."
+    },
+    "416459": {
+      "terms": [
+        "VR26A-5000M",
+        "States intake",
+        "cycloidal pivot",
+        "motor guard"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1",
+        "tech-bae3039bd0aeeccdcb-28:construction"
+      ],
+      "inspect": "Trace both Thrifty cycloidal interfaces, 32T pulleys, motor plates and guard into the chassis. Check the outer hopper pin and stop locations through the pivot sweep and follow the impact path around the lower bar."
+    },
+    "527382": {
+      "terms": [
+        "VR26A-2000E",
+        "States shooter",
+        "drum",
+        "four-wide transfer"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-bae3039bd0aeeccdcb-30:construction"
+      ],
+      "inspect": "Locate the back roller, lower ramp support, hood plates and flywheel hubs. Trace the 60T, 75T and 115T HTD belts and measure feeder and launch compression separately. Reconcile installed drive count against the study before estimating output."
+    }
+  },
+  "366b2260166d40f040c2ed24e5d4f7ae762a73c76d0d3d7ead5e0ef2cf56dc42": {
+    "robot": "2026-6800",
+    "25": {
+      "terms": [
+        "DOWNPOUR Manor",
+        "Manor",
+        "VR26A Manor",
+        "Valor 2026"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1",
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Trace the 5000F intake through the 4000B serpentine and 3000B raised feeder to the 2000C turret. Separate game pieces and hidden instances before estimating mass or capacity. Compare with the States roller bed and drum as a separate build."
+    },
+    "4889": {
+      "terms": [
+        "VR26A-1000A",
+        "Manor chassis",
+        "Swerve X2"
+      ],
+      "records": [],
+      "inspect": "Identify the VR25A frame and bumper groups alongside the 1300 electrical assembly. Check where the simplified X2 bodies omit detail before using these for steering or service clearance."
+    },
+    "223472": {
+      "terms": [
+        "VR26A-3000B",
+        "feeder",
+        "raised transfer"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Combine the 3100B superstructure and 3200B transfer to locate the elevated feed interface. Check the slope and compression between serpentine exit and turret inlet."
+    },
+    "245087": {
+      "terms": [
+        "VR26A-3200B",
+        "transfer rollers",
+        "feeder drive"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Trace the 70T HTD belt, back roller motor mount, one-inch urethane wheels and two-inch flex wheels. Check which contact carries fuel through the curve at the feeder exit."
+    },
+    "372509": {
+      "terms": [
+        "VR26A-5000F",
+        "Manor intake",
+        "cycloidal deployment"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1"
+      ],
+      "inspect": "Inspect the cycloidal housings, banana and raindrop plates and bottom roller shaft in this revision. Confirm the deployed stops and hopper coupling directly before applying details from the early rack collector."
+    },
+    "498859": {
+      "terms": [
+        "VR26A-7000",
+        "Manor hopper",
+        "horizontal extension"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:1",
+        "tech-7a7e0a4611c12ba4f1-26:construction"
+      ],
+      "inspect": "Locate 7200E Horizontal and 7100E Stationary with the top support rod in the parent. The single resolved occurrence has instance suffix <2>. Verify the placement and pin travel before duplicating hardware or deriving storage volume."
+    },
+    "534289": {
+      "terms": [
+        "VR26A-2000C",
+        "Manor shooter",
+        "turret launcher"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Combine the rotating 2200C and launching 2100C groups to check fuel transfer at azimuth extremes. Confirm mechanical stops and service routing before adopting the reported 400-degree sweep."
+    },
+    "534313": {
+      "terms": [
+        "VR26A-2200C",
+        "azimuth",
+        "turret vision"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Locate the 25-degree Limelight mount against the feeder centerline. Check sensor and cable clearance through turret travel with the launcher installed."
+    },
+    "673516": {
+      "terms": [
+        "VR26A-2100C",
+        "launcher",
+        "hood",
+        "flywheel"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Trace the 115T belt, flywheel insert, two-inch wheels and hood gearbox panel against the turret frame. Measure the exit geometry in the assembled pose."
+    },
+    "900327": {
+      "terms": [
+        "VR26A-4000B",
+        "serpentine indexer",
+        "star wheels"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Reconstruct the fuel route through both 4300B inner walls, floor and outer wall. Trace the separate GT2 and HTD drives and check the five-inch star wheels against the curved backing."
+    },
+    "1007049": {
+      "terms": [
+        "VR26A-4200B",
+        "curved serpentine panel",
+        "outer wall"
+      ],
+      "records": [
+        "review:2026-6800:mechanism:2",
+        "tech-7a7e0a4611c12ba4f1-27:construction"
+      ],
+      "inspect": "Locate the curved guide against the two inner walls. Distinguish the live and dead pulleys before tracing the 200T and 60T HTD belts and 85T GT2 belt around the outer path."
+    }
+  },
+  "06c8a325c7cc57abc56d73f467de58e5b54d7e737418a3d54fd691605b144b48": {
+    "robot": "2026-1987",
+    "25": {
+      "terms": [
+        "CYCLONE",
+        "Broncobots 2026",
+        "2026_1987_Main"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:1",
+        "review:2026-1987:mechanism:2",
+        "review:2026-1987:mechanism:3",
+        "tech-df1392177a72d1aa1e-21:construction"
+      ],
+      "inspect": "Join the V5 collector, both hopper branches and V3 shooter by parent placement. Separate hidden instances and origin cubes from operating geometry. Use the moving-shot study for control context and verify the feed path before deriving throughput."
+    },
+    "9879": {
+      "terms": [
+        "V5 intake",
+        "linear collector",
+        "floor pickup"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:1",
+        "tech-df1392177a72d1aa1e-18:construction"
+      ],
+      "inspect": "Trace the 10T spur gear and roller drive through the intake structure and sliding branch. Check the stowed and extended load paths into the chassis guides before applying the separate roller and deploy ratios."
+    },
+    "83983": {
+      "terms": [
+        "V5 intake slip and slide",
+        "kicker bar",
+        "roller hub"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:1",
+        "tech-df1392177a72d1aa1e-18:construction"
+      ],
+      "inspect": "Inspect the kicker plate and bar between the aluminum side plates. Check the two pulley hub interfaces against the 1.125-inch roller tube and verify how side impacts reach the carriage."
+    },
+    "161848": {
+      "terms": [
+        "Hopper",
+        "coaxial feed",
+        "rotor bearing"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:2",
+        "tech-df1392177a72d1aa1e-19:construction"
+      ],
+      "inspect": "Trace the 15T bevel gear, flex wheels and sprockets around the seven-inch X-contact bearing. Pair this branch with Hopper Assembly inside Drive Train Assembly to find the X60 drives and rotor wall."
+    },
+    "309474": {
+      "terms": [
+        "Drive Train Assembly",
+        "X2i",
+        "intake guide",
+        "rotor support"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:1",
+        "review:2026-1987:mechanism:2",
+        "tech-df1392177a72d1aa1e-18:construction"
+      ],
+      "inspect": "Locate the four X2I + CANnect groups, intake guide blocks and spring holders. Check the battery cover and bumper ramp against the collector sweep. The secondary hopper and its motors are nested here."
+    },
+    "673139": {
+      "terms": [
+        "Hopper Assembly",
+        "DYE rotor drives",
+        "independent feed"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:2",
+        "tech-df1392177a72d1aa1e-19:construction"
+      ],
+      "inspect": "Identify the two X60 mounts and V3 dye rotor wall in the chassis. Align the bearing support and 18T sprocket with the top-level Hopper and trace feed and rotation separately before applying the reported ratios."
+    },
+    "799318": {
+      "terms": [
+        "V3 shooter",
+        "turret",
+        "floating hood"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:2",
+        "review:2026-1987:mechanism:3",
+        "tech-df1392177a72d1aa1e-20:construction"
+      ],
+      "inspect": "Use the V2 turret structure, V3 hood and V3 shooter structure together. Trace feed through the central bore while checking the spring and harness sweep over the full aiming range."
+    },
+    "799342": {
+      "terms": [
+        "V2 turret structure",
+        "azimuth",
+        "encoder drive"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:2",
+        "review:2026-1987:mechanism:3",
+        "tech-df1392177a72d1aa1e-20:construction"
+      ],
+      "inspect": "Compare the two 18T sprockets around the X-contact bearing and locate the through-bore encoder and MAXPlanetary drive. Confirm the azimuth sensing relationship in the parent before using the angle for moving shots."
+    },
+    "970429": {
+      "terms": [
+        "V3 shooter hood",
+        "backspin",
+        "spring guide"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:3",
+        "tech-df1392177a72d1aa1e-20:construction"
+      ],
+      "inspect": "Trace the one-inch urethane wheels and hood encoder past the spring guide. Confirm the cycloidal drive connection and spring attachment in the full shooter before modeling preload."
+    },
+    "1019991": {
+      "terms": [
+        "V3 shooter structure",
+        "launch drive",
+        "hood actuation"
+      ],
+      "records": [
+        "review:2026-1987:mechanism:3",
+        "tech-df1392177a72d1aa1e-20:construction"
+      ],
+      "inspect": "Trace the X44 and X60 outputs into their respective driven components. Check wheel support and the seven-inch bearing interface against both adjoining assemblies before assigning motor torque."
+    }
+  },
+  "07732e8ce94736cf137aed6e570f523d508cb3b6b09ef025fd7da7df704e6637": {
+    "robot": "2026-1768",
+    "25": {
+      "terms": [
+        "Nightshift",
+        "Nightshift V3",
+        "RoboChiefs 2026 V3"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:1",
+        "review:2026-1768:mechanism:2",
+        "review:2026-1768:mechanism:3",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the deployed hopper through the live roller floor, kicker and drum. Compare with Nightshade V1 to isolate the feed redesign. Remove the game piece references and check hidden instances before using this for robot mass. The chassis branch contains only four blocks."
+    },
+    "77803": {
+      "terms": [
+        "X60 sprocket drive",
+        "newest"
+      ],
+      "records": [],
+      "inspect": "This branch is named newest. Locate the 12T chain sprocket, flanged bearings and X60 by parent placement before attributing drive power to a particular subsystem."
+    },
+    "132649": {
+      "terms": [
+        "chassis subset",
+        "Thrifty Swerve Narrow blocks"
+      ],
+      "records": [],
+      "inspect": "Only four Thrifty Swerve Narrow blocks occur in this branch. Use the parent for frame placement and check separately for module and wheel geometry before inferring wheel contact or chassis mass."
+    },
+    "186244": {
+      "terms": [
+        "live roller floor",
+        "fuel staging",
+        "entry rollers"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:2",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the four stub roller groups and live roller through the 30A flex wheels. Measure pitch and gap at the transition into the compliant entry wheels, then compare with the reported reduction in compression."
+    },
+    "286017": {
+      "terms": [
+        "four-bar intake",
+        "expandable hopper",
+        "MAXSpline jackshaft"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:1",
+        "review:2026-1768:mechanism:2",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the moving hopper plate and lower link pivot through stow and deployment. Separate the MAXSpline sprocket and chain stages from the 75T belt path and check the bottom roller arrangement against the team revision history."
+    },
+    "467854": {
+      "terms": [
+        "BAD Assembly",
+        "drum shooter",
+        "powered hood",
+        "kicker"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:2",
+        "review:2026-1768:mechanism:3",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Use the compliant wheels, loader rollers, KickerDrum and main drum to trace the J-shaped path. Inspect the hood sandwich gear and both belt drives. Verify installed motor count and hood engagement before modeling shot readiness."
+    },
+    "756963": {
+      "terms": [
+        "KickerDrum",
+        "fuel kicker"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:2",
+        "review:2026-1768:mechanism:3",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Use the parent to locate this four-occurrence subset relative to the loader wheel and main drum. Measure the entry gap at the narrowest point before setting simulated fuel compression."
+    },
+    "763901": {
+      "terms": [
+        "main drum",
+        "Drum Drive",
+        "drum plug"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:3",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the drive, spacer and plug through the drum axis. Measure the shell and identify the tape contact surface separately. Check the external flywheel location in the parent before assigning rotating inertia."
+    }
+  },
+  "a560420310f068036303b0e0cef06d9d6c902ed4b80d8fcb8c09e39d3fb26cb9": {
+    "robot": "2026-1768",
+    "25": {
+      "terms": [
+        "Nightshade",
+        "Nightshade V1",
+        "RoboChiefs 2026 V1"
+      ],
+      "records": [
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Use the V1 parent for the original spindexer, four-bar intake and Shooter V2 layout. The later drum and roller floor are in Nightshift V3. Exclude the game piece and verify hidden instances before deriving the robot mass."
+    },
+    "11399": {
+      "terms": [
+        "spindexer",
+        "fuel indexing",
+        "omni wheel"
+      ],
+      "records": [
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the six-inch omni wheel, 30T spur gear and Kraken X60 in the original indexing branch. Check paired paths and the center divider in the parent before assigning separate lane capacities."
+    },
+    "150847": {
+      "terms": [
+        "drive base",
+        "Thrifty Swerve Narrow",
+        "battery holder"
+      ],
+      "records": [],
+      "inspect": "Locate the four TTB-1706N modules, battery holder and power distribution components against the shooter back mount. Confirm roller and wiring clearance in the V1 parent before comparing with the V3 chassis subset."
+    },
+    "845970": {
+      "terms": [
+        "hopper wall",
+        "hopper frame",
+        "camera mount"
+      ],
+      "records": [
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "The generically named Assembly 3 contains HopperWall, HopperFrameGusset, frame tubing and two camera branches. Check the fixed edges against the moving hopper wall and intake links in the parent."
+    },
+    "865441": {
+      "terms": [
+        "four-bar intake",
+        "moving hopper wall",
+        "deploy drive"
+      ],
+      "records": [
+        "review:2026-1768:mechanism:1",
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Trace the upper and lower links, moving wall, 63-link chain and hard stop. Compare the WCP through-bore encoder and MAXPlanetary drive with the later intake before applying the documented deploy reduction."
+    },
+    "1043346": {
+      "terms": [
+        "Shooter V2",
+        "loader rollers",
+        "adjustable hood",
+        "ball deflector"
+      ],
+      "records": [
+        "study6-2026-1768:construction"
+      ],
+      "inspect": "Shooter V2 is the subsystem name inside Nightshade V1. Follow the loader rollers past the center deflector and reverse gear plate into the printed hood. Check RollerPlaceHolder before calculating contact or mass."
+    }
+  },
+  "e5fb0f6bf6d12907bd4414725eaa11bda633097ea6c77fa1dc4cede28f927e95": {
+    "robot": "2026-1706",
+    "25": {
+      "terms": [
+        "Mirage",
+        "Mirage Public Release",
+        "FUJIWHARA"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:1",
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Open the nested FUJIWHARA assembly for the robot placement. Hidden instances were included. Both shooter branches label the aluminum flywheel as five inches while the interview reports six inches. Measure the exported part before modeling inertia."
+    },
+    "44": {
+      "terms": [
+        "A-RB-00-FUJIWHARA",
+        "twin turret robot",
+        "twin spindexer"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:1",
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Follow each fuel path from intake through the spindexer and chassis ramps to its shooter. Use the two shooter occurrences and the chassis turret placements together. Confirm the two rotating paths in geometry because only one branch is named Spindexer."
+    },
+    "112699": {
+      "terms": [
+        "A-RB-70",
+        "spindexer",
+        "rotating floor",
+        "fuel indexer"
+      ],
+      "records": [
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Trace the X44, 10T sprocket and 81-link chain to the rotating elements. Check the cone interfaces against the chassis ramps and locate the downstream kickers in the parent before assigning feed timing."
+    },
+    "318016": {
+      "terms": [
+        "A-RB-50",
+        "shooter occurrence 2",
+        "flywheel",
+        "hood"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Match shooter occurrence 2 to its turret by transform. Trace the belt and spur gear paths to confirm front and rear roller direction. Check the part named Aluminum Flywheel 5 inches against the six-inch interview description before setting inertia."
+    },
+    "569433": {
+      "terms": [
+        "C-RB-20",
+        "intake",
+        "fuel collection",
+        "stow transition"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:1",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Trace the 65-link and 32-link chains between the X60 mounts and intake wheel shafts. Check the stowed plate clearance to the chassis poly ramp. Use the team's speed-dependent voltage limits only after matching the drive ratio."
+    },
+    "745457": {
+      "terms": [
+        "A-RB-10",
+        "chassis",
+        "kicker",
+        "uptake ramp",
+        "turret support"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:1",
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Use both mirrored kicker brackets, upper and lower ramp supports and the poly ramp to reconstruct the feed approach. Locate the CANcoder parts and both turret gears here before checking cable travel against the shooter assemblies."
+    },
+    "1025802": {
+      "terms": [
+        "A-RB-80",
+        "turret occurrence 1",
+        "azimuth gear"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "This subset contains a turret gear and bottom plate. Use the chassis parent for sensors and supports, then match to the shooter by placement to inspect the energy chain sweep."
+    },
+    "1059483": {
+      "terms": [
+        "A-RB-80",
+        "turret occurrence 2",
+        "azimuth gear"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Only the turret gear and bottom plate are isolated here. Check the second axis against chassis sensors and its shooter chain mount before evaluating the paired turret travel limits."
+    },
+    "1114560": {
+      "terms": [
+        "A-RB-50",
+        "shooter occurrence 1",
+        "flywheel",
+        "hood"
+      ],
+      "records": [
+        "review:2026-1706:mechanism:2",
+        "study6-2026-1706:construction"
+      ],
+      "inspect": "Locate shooter occurrence 1 by its transform and compare the one-inch and three-inch wheel paths with the second module. Resolve the five-inch flywheel label versus the six-inch interview by measuring this part directly."
+    }
+  },
+  "d2eb346c9bd697a854326d62335450d063766207dd3c9ac0b99b62673967fa5c": {
+    "robot": "2025-604",
+    "25": {
+      "terms": [
+        "The Flush",
+        "604 2025",
+        "in-season robot"
+      ],
+      "records": [
+        "review:2025-604:mechanism:1",
+        "review:2025-604:mechanism:2",
+        "review:2025-604:mechanism:3",
+        "study6-2025-604:construction",
+        "604-expansion-2025-5:construction"
+      ],
+      "inspect": "Use this in-season assembly to check the funnel, open gripper and arm near the Reef. Separate hidden alternatives, Reef, cage and bounding box references from robot geometry. The surface-only X60 models require independent mass data. Quixshot is a separate machine."
+    },
+    "44": {
+      "terms": [
+        "top roller"
+      ],
+      "records": [
+        "review:2025-604:mechanism:1",
+        "604-expansion-2025-3:construction"
+      ],
+      "inspect": "Locate these five occurrences in the parent and check their contact against the station feed path. Confirm which shaft drives the roller before assigning a control channel."
+    },
+    "126062": {
+      "terms": [
+        "single-stage elevator",
+        "chain lift",
+        "arm drive"
+      ],
+      "records": [
+        "review:2025-604:mechanism:2",
+        "study6-2025-604:construction",
+        "604-expansion-2025-2:construction"
+      ],
+      "inspect": "Compare the two chain paths around the stage and base. Locate the inline WCP bearing blocks and check the cross brace against the through-axle before attributing stiffness to the carriage. Supply motor masses independently of the surface geometry."
+    },
+    "153835": {
+      "terms": [
+        "arm gearbox",
+        "shoulder transmission"
+      ],
+      "records": [
+        "review:2025-604:mechanism:2",
+        "604-expansion-2025-2:construction"
+      ],
+      "inspect": "Locate the 8T, 20T and 52T gears and 16T sprocket on the first stage. Verify the axial shim stack in the parent and check the actual motor configuration against the release before estimating torque."
+    },
+    "315979": {
+      "terms": [
+        "elevator base",
+        "lift drive",
+        "camera mount"
+      ],
+      "records": [
+        "review:2025-604:mechanism:2",
+        "604-expansion-2025-2:construction"
+      ],
+      "inspect": "Trace the chain and spur gears into both sides of the lift and check the camera mount sight lines. X60 definitions 442013 and 459468 contain only surfaces. Use supplier mass per installed motor."
+    },
+    "664610": {
+      "terms": [
+        "station funnel",
+        "coral rollers",
+        "climber packaging",
+        "cage clearance"
+      ],
+      "records": [
+        "review:2025-604:mechanism:1",
+        "review:2025-604:mechanism:3",
+        "604-expansion-2025-3:construction",
+        "604-expansion-2025-4:construction"
+      ],
+      "inspect": "Check the rear ramp sweep above the Pinnacles climber and trace both feed contacts into the gripper. Keep GE-25231 as a field obstacle only. The X60 definition 754997 is surface-only and cannot supply motor mass."
+    },
+    "858911": {
+      "terms": [
+        "Pinnacles climber arm",
+        "cage capture"
+      ],
+      "records": [
+        "review:2025-604:mechanism:3",
+        "604-expansion-2025-4:construction"
+      ],
+      "inspect": "Use the funnel parent to position the seven arm occurrences against the cage. Verify the ramp clears deployment and trace the winch, redirect and surgical tubing separately before estimating mechanical advantage."
+    },
+    "866886": {
+      "terms": [
+        "chassis",
+        "Swerve X2",
+        "X2i",
+        "electronics covers"
+      ],
+      "records": [
+        "604-expansion-2025-1:construction"
+      ],
+      "inspect": "Inspect the four configurable X2 modules, corner and bumper mounts, side covers and power distribution location together. Verify the configured gearing against the documented in-season ratio before reusing a drive model."
+    },
+    "1301092": {
+      "terms": [
+        "open-top gripper",
+        "coral roller",
+        "algae roller"
+      ],
+      "records": [
+        "review:2025-604:mechanism:1",
+        "study6-2025-604:construction",
+        "604-expansion-2025-3:construction"
+      ],
+      "inspect": "Trace the two roller drives past their idlers, coral wheel groups, two-inch flex wheels and three-inch molded wheels. Check contact pairs and independent stop positions in the full handoff pose before counting active rollers."
+    },
+    "1513126": {
+      "terms": [
+        "arm",
+        "wrist",
+        "gripper positioning"
+      ],
+      "records": [
+        "review:2025-604:mechanism:2",
+        "study6-2025-604:construction",
+        "604-expansion-2025-2:construction"
+      ],
+      "inspect": "Align the arm and wrist gearbox with the shoulder transmission nested under the elevator stage. Check torsion support, gripper sweep and clearance to the station funnel through scoring positions."
+    },
+    "1577194": {
+      "terms": [
+        "wrist gearbox",
+        "wrist sprocket"
+      ],
+      "records": [
+        "review:2025-604:mechanism:2",
+        "604-expansion-2025-2:construction"
+      ],
+      "inspect": "Trace the spur gears and 16T chain sprocket between the wrist plates. Check backlash at the gripper using both the wrist and upstream shoulder interfaces."
+    }
+  },
+  "884fcb005f928ee4ac8bc2e1d9f413805708e4c729445729b93419797b622bbc": {
+    "robot": "2025-190",
+    "25": {
+      "terms": [
+        "25B",
+        "A-25B-0000",
+        "Gompei 2025"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "review:2025-190:mechanism:2",
+        "review:2025-190:mechanism:3",
+        "study6-2025-190:construction"
+      ],
+      "inspect": "Inspect the station funnel, elevator, claw and ground mechanism together. This export includes hidden instances and reuses the A-25A-5000 name for a different climber branch. Two elevator X60 definitions are surface-only. Use verified motor mass for each installed occurrence."
+    },
+    "44": {
+      "terms": [
+        "A-25B-6000",
+        "pinion",
+        "belt drive"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Locate the 10T 10DP gear, 24T and 15T pulleys, 65T belt and Limelight mount in the robot. Check their connection to the rack mechanism in the algae study. The explicitly named algae gearbox is under 25B-3100."
+    },
+    "191849": {
+      "terms": [
+        "A-25A-5000",
+        "grapple climber",
+        "rope drive"
+      ],
+      "records": [
+        "review:2025-190:mechanism:3"
+      ],
+      "inspect": "25B reuses the 25A assembly name. This branch has 90 leaf occurrences including a separate Grappling Hook child, versus 83 leaves under 25A. Compare the 18T gear and hook mounting before interchanging parts."
+    },
+    "341463": {
+      "terms": [
+        "grappling hook",
+        "grapple linkage"
+      ],
+      "records": [
+        "review:2025-190:mechanism:3"
+      ],
+      "inspect": "Place P-25A-0261 and P-25A-0260 in the climber parent to locate the pivots. Verify the over-center position and rope direction separately from this hook subset."
+    },
+    "356284": {
+      "terms": [
+        "A-25B-3100",
+        "station funnel",
+        "coral feed",
+        "algae gearbox mount"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "review:2025-190:mechanism:2",
+        "study6-2025-190:construction"
+      ],
+      "inspect": "Use the named funnel part, Thrifty Squish Wheel and am-3950 contact surfaces to trace coral travel. Check the closing path and beam line against the study. The nested A-25B-6001 gearbox also needs clearance here."
+    },
+    "597442": {
+      "terms": [
+        "A-25B-6001",
+        "algae drive gearbox"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Use the 25B-3100 placement to find the gearbox output and WCP-0941 interface. Trace the downstream mechanism across the parent before applying the documented reduction."
+    },
+    "611597": {
+      "terms": [
+        "A-25B-1000",
+        "drivetrain",
+        "MK4N swerve"
+      ],
+      "records": [],
+      "inspect": "Compare the frame and module bolt patterns with the 25A Drive Train. Confirm the module assembly from the parent because several supplier components retain MK4i part names."
+    },
+    "1085159": {
+      "terms": [
+        "A-25B-2000",
+        "elevator",
+        "carriage",
+        "lift rigging"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Combine the carriage, gearbox and moving stage placements to trace the reeving and lifting load path. Exclude origin cubes from the collision envelope. The two surface-only X60 definitions require external mass data."
+    },
+    "1085183": {
+      "terms": [
+        "A-25B-2003",
+        "carriage",
+        "belt tensioner"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Inspect the vertical plate and clamping plate around the toothed tensioner. Check cam follower and SDS bearing block guidance against the parent rails."
+    },
+    "1126133": {
+      "terms": [
+        "A-25B-2001",
+        "elevator gearbox",
+        "base hard stop"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Trace the X60 drive through the 14T and 56T 20DP gears to the 36T pulley. Check the base hard stop and installed motor count. X60 definitions 1210736 and 1329173 contain surfaces only. Use them for placement and source the mass separately."
+    },
+    "1352257": {
+      "terms": [
+        "A-25B-2002",
+        "elevator first stage",
+        "moving pulleys"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Trace the moving pulleys against the 2 by 1 stage tubing and check the second-stage hard stops in the parent. Identify the reference cube before measuring the stage envelope."
+    },
+    "1377449": {
+      "terms": [
+        "A-25B-4000",
+        "claw",
+        "star wheel",
+        "outtake"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Follow the claw idler, GUSTAV wheel shafts, am-3950 rollers and 55T belt. Compare the star wheel contact point with the release study and verify which surfaces engage coral and algae in each pose."
+    }
+  },
+  "5b3f92357fd450277b24920b83a1582161da1ae475503c69980462d26c0add42": {
+    "robot": "2025-190",
+    "25": {
+      "terms": [
+        "25A",
+        "A-25A-0000",
+        "Gompei 2025"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "review:2025-190:mechanism:2",
+        "review:2025-190:mechanism:3",
+        "study6-2025-190:construction"
+      ],
+      "inspect": "Compare the 25A roller, carriage and climber interfaces against the 25B parent. Both include hidden instances and a branch named A-25A-5000 with different contents. The release codes alone do not establish event use."
+    },
+    "50080": {
+      "terms": [
+        "A-25A-5000",
+        "grapple climber",
+        "gas spring"
+      ],
+      "records": [
+        "review:2025-190:mechanism:3"
+      ],
+      "inspect": "Locate the Bansbach component and Kraken X60 along the rope drive. This 83-leaf branch lacks the separate Grappling Hook child found under the same assembly name in 25B. Check the hook attachment in the full parent."
+    },
+    "196435": {
+      "terms": [
+        "A-25A-3000",
+        "squish wheel",
+        "belted roller"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "study6-2025-190:construction"
+      ],
+      "inspect": "Trace the four-inch Thrifty Squish Wheel, am-3950 wheel and 190T belt around the lift interface. Compare the contact path with the explicitly named funnel in 25B before assigning individual rollers a station feed role."
+    },
+    "644594": {
+      "terms": [
+        "elevator",
+        "lift rigging",
+        "downrun pulley"
+      ],
+      "records": [
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Identify the carriage, stage, downrun and tube-mounted pulley groups. Trace the return strand past the short-spacer SDS bearing blocks and confirm gearbox placement against the parent before selecting a reeving ratio."
+    },
+    "850811": {
+      "terms": [
+        "A-25A-4000",
+        "compliant wheel drive",
+        "idler"
+      ],
+      "records": [
+        "review:2025-190:mechanism:1",
+        "review:2025-190:mechanism:2"
+      ],
+      "inspect": "Trace the 55T belt, 18T pulley and idlers to the am-3949 and four-inch am-3480 wheels. Compare contact spacing against 25B-4000 before transferring the later star wheel arrangement."
+    },
+    "1106187": {
+      "terms": [
+        "drivetrain",
+        "MK4N swerve",
+        "Limelight shield"
+      ],
+      "records": [],
+      "inspect": "Locate all four MK4N units and trace the mounting surfaces back to the frame. Check wiring and service access around the power distribution hardware and Limelight shield."
+    }
+  },
+  "f894fbdd5f7e5a534ce479edae360ab364899ad6cb953c8b8003e3cacf2d378e": {
+    "robot": "2025-1778",
+    "25": {
+      "terms": [
+        "Chill Out 2025",
+        "1778 2025 Full Assembly"
+      ],
+      "records": [
+        "review:2025-1778:mechanism:1",
+        "review:2025-1778:mechanism:2",
+        "study6-2025-1778:construction"
+      ],
+      "inspect": "Use the parent placement to check the floor collector, elevator and arm through handoff and scoring on either side. Hidden instances were included. The four named branches leave the endgame mechanism unresolved."
+    },
+    "44": {
+      "terms": [
+        "drivetrain",
+        "chassis",
+        "bumper support"
+      ],
+      "records": [],
+      "inspect": "Trace the swerve corner and crush block into the rail and double bumper mount. Verify module and electronics clearances separately before treating the corner as a complete swerve assembly."
+    },
+    "276268": {
+      "terms": [
+        "manipulator",
+        "arm",
+        "coral handoff",
+        "compliant roller"
+      ],
+      "records": [
+        "review:2025-1778:mechanism:1",
+        "review:2025-1778:mechanism:2",
+        "review:2025-1778:mechanism:3"
+      ],
+      "inspect": "Follow the manipulator roller axle and three-inch 50A wheel through the belt and spur gear stages. Check the absolute encoder relationship against the arm study before assigning software travel limits."
+    },
+    "418932": {
+      "terms": [
+        "elevator",
+        "superstructure",
+        "lift carriage"
+      ],
+      "records": [
+        "review:2025-1778:mechanism:1",
+        "review:2025-1778:mechanism:3",
+        "study6-2025-1778:construction"
+      ],
+      "inspect": "Align the A-frame crush blocks, gearbox axle and SDS bearing blocks in the parent. Trace the internal belt to the carriage and check the hard stop against the arm transfer position. Exclude reference geometry from material estimates."
+    },
+    "829036": {
+      "terms": [
+        "intake",
+        "floor collector",
+        "coral centering",
+        "handoff"
+      ],
+      "records": [
+        "review:2025-1778:mechanism:1",
+        "review:2025-1778:mechanism:3",
+        "study6-2025-1778:construction"
+      ],
+      "inspect": "Follow the outer and center wheel axles, two-inch 45A flex wheels and 32T chain sprocket into the transfer path. Check bottom axle retention separately. The team reported tape on the physical collector."
+    }
+  },
+  "0f508cfc0b967016c85227d73370d1ab161a2f75c4f1331a2b27cb0b612ea46f": {
+    "robot": "2023-111",
+    "25": {
+      "terms": [
+        "WildStang",
+        "23W"
+      ],
+      "records": [
+        "review:2023-111:mechanism:1",
+        "review:2023-111:mechanism:2",
+        "review:2023-111:mechanism:3"
+      ],
+      "inspect": "This is the 23W WildStang assembly. Keep its geometry distinct from Team 112 designs discussed in the shared build log. Use the root to check lift, wrist and gripper clearance through a change of scoring side."
+    },
+    "635": {
+      "terms": [
+        "gripper",
+        "Polybelt",
+        "poly roller",
+        "cone",
+        "cube"
+      ],
+      "records": [
+        "review:2023-111:mechanism:2",
+        "study6-2023-111:construction"
+      ],
+      "inspect": "Trace the Polybelt and Poly Roller contact surfaces around the 27T gear. Compare the two faces of the tool for upright cones, tipped cones and cubes. Check carpet clearance and the release path independently of capture."
+    },
+    "99891": {
+      "terms": [
+        "elevator",
+        "open-top lift",
+        "stay",
+        "continuous rigging",
+        "Spectra"
+      ],
+      "records": [
+        "review:2023-111:mechanism:1",
+        "study6-2023-111:construction"
+      ],
+      "inspect": "Identify both stays, the corner bearing kits and the 23W2200 lift drive. Trace the line ends and compare left and right travel. Check which guides allow lateral float before adopting the carriage retention update described in the build log."
+    },
+    "268249": {
+      "terms": [
+        "lift stay",
+        "stay tube",
+        "elevator bracing"
+      ],
+      "records": [
+        "review:2023-111:mechanism:1"
+      ],
+      "inspect": "Locate this stay by its lower mount in 23W2000. Compare its installed length with 309662 and check the effect of adjustment on guide parallelism."
+    },
+    "309662": {
+      "terms": [
+        "lift stay",
+        "stay tube",
+        "elevator bracing"
+      ],
+      "records": [
+        "review:2023-111:mechanism:1"
+      ],
+      "inspect": "Compare this stay's upper and lower attachment offsets with definition 268249 in the lift. Measure both diagonals under the same carriage position before diagnosing skew."
+    },
+    "315476": {
+      "terms": [
+        "lift gearbox",
+        "Synchro Belt",
+        "drive capstan",
+        "NEO"
+      ],
+      "records": [
+        "review:2023-111:mechanism:1"
+      ],
+      "inspect": "Follow the NEO drive and 18T HTD pulley to the paired 23W2300 capstans. Distinguish synchronization belt motion from the winding radius used to calculate lift travel."
+    },
+    "559946": {
+      "terms": [
+        "23W3000",
+        "moving assembly",
+        "arm clearance",
+        "wrist clearance"
+      ],
+      "records": [
+        "review:2023-111:mechanism:2",
+        "review:2023-111:mechanism:3"
+      ],
+      "inspect": "Locate 23W3100 and 23W3200 between the lift and 23W4000 gripper in the parent. Confirm the axes driven by each NEO before assigning arm and wrist motion. Check that the documented carry pose clears the lift during a side change."
+    },
+    "1039398": {
+      "terms": [
+        "drivebase",
+        "REV MAXSwerve",
+        "bumper",
+        "cone trap support"
+      ],
+      "records": [
+        "review:2023-111:mechanism:2",
+        "review:2023-111:mechanism:3"
+      ],
+      "inspect": "Use the 3 inch MAXSwerve module placements, bumper and cone trap support plate to check acquisition from both faces. Verify controller and wiring access before transferring the module service layout."
+    },
+    "1817938": {
+      "terms": [
+        "bumper assembly",
+        "floor clearance"
+      ],
+      "records": [
+        "review:2023-111:mechanism:2",
+        "review:2023-111:mechanism:3"
+      ],
+      "inspect": "Use the mounted bumper contour in the drivebase to check gripper access from both sides. Verify the swept gripper edges during the coordinated lift and wrist transition."
+    }
+  },
+  "9eb8aa7a6520b286ef40b88e6cc8c43e34ba3b70b35a8a3e579638c46b06b0f5": {
+    "robot": "2023-930",
+    "25": {
+      "terms": [
+        "Cubert Conelius",
+        "Mukwonago BEARs"
+      ],
+      "records": [
+        "review:2023-930:mechanism:1",
+        "review:2023-930:mechanism:2",
+        "review:2023-930:mechanism:3"
+      ],
+      "inspect": "Open 930-23-0000 Robot inside this parent. It contains separate 0400 Intake and 0500 Manipulator definitions. Check which contact path is in service before comparing the release with the interview's proposed auxiliary collector."
+    },
+    "68": {
+      "terms": [
+        "manipulator",
+        "gripper",
+        "NEO",
+        "flex wheel"
+      ],
+      "records": [
+        "review:2023-930:mechanism:2",
+        "study6-2023-930:construction"
+      ],
+      "inspect": "Locate the WCP-0133 flex wheel and NEO in 0500. Check where the piece meets the tool and whether the running belts and carpet stand-offs described in the interview are actually present in this configuration."
+    },
+    "94236": {
+      "terms": [
+        "ground intake",
+        "auxiliary cube intake",
+        "Sushi Roller",
+        "NEO 550"
+      ],
+      "records": [
+        "review:2023-930:mechanism:3"
+      ],
+      "inspect": "Find the Sushi Roller, 30A flex wheel and UltraPlanetary in 0400. Measure the installed approach to the floor and check whether it can receive and release a cube independently of the arm. The release alone cannot establish match use."
+    },
+    "397688": {
+      "terms": [
+        "carriage V3",
+        "pass-through arm",
+        "chain drive",
+        "guide blocks"
+      ],
+      "records": [
+        "review:2023-930:mechanism:1",
+        "review:2023-930:mechanism:2",
+        "study6-2023-930:construction"
+      ],
+      "inspect": "Use the installed Rod Arm, chain and four bearing block assemblies to locate the arm axis on the carriage. Trace the 52-link #25 chain separately from the lift belt. Check fore and aft clearance through the open elevator."
+    },
+    "774240": {
+      "terms": [
+        "rod arm",
+        "through-frame motion",
+        "needle bearing"
+      ],
+      "records": [
+        "review:2023-930:mechanism:2"
+      ],
+      "inspect": "Use Carriage Assembly V3 as the parent for the rod arm's bearing housing. Measure the sweep with the 0500 tool installed. The part names alone cannot resolve the aluminum versus carbon revision."
+    },
+    "819123": {
+      "terms": [
+        "drivetrain",
+        "swerve",
+        "MK4i",
+        "bumper clearance"
+      ],
+      "records": [
+        "review:2023-930:mechanism:2",
+        "review:2023-930:mechanism:3"
+      ],
+      "inspect": "Locate the four MK4i modules in the frame child. Compare both contact mechanisms with the bumper openings and wheel contact plane. Check the accessible volume above the electrical panel before using the space for a moving assembly."
+    },
+    "1382112": {
+      "terms": [
+        "continuous elevator",
+        "internal belt",
+        "bearing blocks",
+        "gearbox V2"
+      ],
+      "records": [
+        "review:2023-930:mechanism:1",
+        "study6-2023-930:construction"
+      ],
+      "inspect": "Trace the belt from the gearbox through both uprights to the top and bottom carriage attachments described by the team. Check the internal path for interference with guide bolts and the pass-through arm."
+    },
+    "1411406": {
+      "terms": [
+        "elevator gearbox V2",
+        "HTD pulleys",
+        "NEO",
+        "lift reduction"
+      ],
+      "records": [
+        "review:2023-930:mechanism:1"
+      ],
+      "inspect": "Trace the 18T and 72T spur gears and the 30T and 32T custom pulleys to identify the lift output. Confirm shaft order and effective belt travel per revolution before deriving carriage speed."
+    }
+  },
+  "3b27e1af9a863276bdff17f1adb870e466def3a59e4b7fa2221b9d2f80750fdd": {
+    "robot": "2023-5940",
+    "25": {
+      "terms": [
+        "Pain d'Epi",
+        "Pain d’Epi",
+        "BREAD"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:1",
+        "review:2023-5940:mechanism:2",
+        "study6-2023-5940:construction"
+      ],
+      "inspect": "This 2023 release contains separate collector and gripper assemblies. Inspect the installed contact sequence for both cones and cubes. Confirm the event configuration before comparing the early cube-only prototype with the later cone handoff."
+    },
+    "44": {
+      "terms": [
+        "pivot arm",
+        "HTD pulley",
+        "gripper support"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:2"
+      ],
+      "inspect": "Locate the 85T and 18T pulleys relative to the arm supports. Trace the complete transmission before calculating reduction and check clearance between the gripper and elevator at the bottom of travel."
+    },
+    "219043": {
+      "terms": [
+        "electronics",
+        "battery crossbars",
+        "SB50"
+      ],
+      "records": [],
+      "inspect": "Check battery restraint and connector access around the crossbars. In the parent, verify replacement clearance with the collector retracted and the lift at its service position."
+    },
+    "341978": {
+      "terms": [
+        "rear intake",
+        "floor pickup",
+        "cone handoff",
+        "cube rollers",
+        "spring bias"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:1",
+        "study6-2023-5940:construction"
+      ],
+      "inspect": "Locate the cone intake pivot, hard stop and steamroller. Compare the two piece paths and check whether the opposing roller clears a cube at its pickup setpoint. Measure pivot travel under cone contact before assigning spring bias."
+    },
+    "1073416": {
+      "terms": [
+        "steamroller",
+        "intake",
+        "36T pulley"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:1"
+      ],
+      "inspect": "Locate the 36T pulley insert in the steamroller. Compare its working contact surface with the smaller flex-wheel shaft in the parent intake and check the cone travel to the handoff."
+    },
+    "1086533": {
+      "terms": [
+        "intake gearbox",
+        "collector deployment",
+        "Falcon 500"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:1"
+      ],
+      "inspect": "Use the deploy gearbox plate and Falcon mounting face to trace how the collector moves. Keep deployment motion distinct from the spring-biased contact in the cone intake."
+    },
+    "1158341": {
+      "terms": [
+        "gripper",
+        "flex wheel",
+        "handoff",
+        "cone",
+        "cube"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:1",
+        "review:2023-5940:mechanism:2",
+        "study6-2023-5940:construction"
+      ],
+      "inspect": "Trace the 45T and 75T belts and locate the 2, 3 and 4 inch flex wheels. Check the receiving opening relative to the collector in each handoff pose, including the distance a tipped cone must travel before the gripper can retain it."
+    },
+    "1419282": {
+      "terms": [
+        "hybrid climber",
+        "station forks",
+        "spring deployment"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:3"
+      ],
+      "inspect": "Compare the paired Hybrid Climber instances, their feet and the common gearbox. Check translation and rotation against the charge station surface. Verify the reported cam and string routing separately before assuming a deployment sequence."
+    },
+    "1816454": {
+      "terms": [
+        "drivebase",
+        "WCP Swerve X",
+        "flipped module"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:3"
+      ],
+      "inspect": "Locate the four configurable Swerve X modules and bumper mounts. Compare the contact plane of the wheels to the hybrid climber feet through the station approach."
+    },
+    "2095521": {
+      "terms": [
+        "elevator",
+        "Dyneema",
+        "internal rigging",
+        "carriage",
+        "overextension"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:2",
+        "study6-2023-5940:construction"
+      ],
+      "inspect": "Follow Stage 0 through Stage 2, locating each pulley and bearing block in the assembled elevator. Use the 2.5 gearbox and spool to check line take-up. Verify rope terminations and stage overlap against the reported internal routing."
+    },
+    "2387500": {
+      "terms": [
+        "gearbox",
+        "spool",
+        "elevator drive",
+        "rope winding"
+      ],
+      "records": [
+        "review:2023-5940:mechanism:2"
+      ],
+      "inspect": "Trace the Falcon drive through the pulley and gear stages to the spool. Measure the winding diameter and available width before estimating line travel, layer buildup and extension speed."
+    }
+  },
+  "2b9b9941f208e4f25296194e5ac1374abe27a572b6ca99d79be05f14a0f0ccb4": {
+    "robot": "2023-3005",
+    "25": {
+      "terms": [
+        "AMP",
+        "RoboChargers"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:1",
+        "review:2023-3005:mechanism:2",
+        "review:2023-3005:mechanism:3"
+      ],
+      "inspect": "This is the April 2023 CAD release. Trace the gripper and wrist directly to the telescoping arm and braced tower. Keep prototype iteration counts separate from the hardware actually installed at a particular event."
+    },
+    "44": {
+      "terms": [
+        "bumper",
+        "perimeter clearance"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:3"
+      ],
+      "inspect": "Locate the bumper perimeter relative to the retracted arm. Check whether the wrist, harness and gripper clear the front edge when moving between floor pickup and stow."
+    },
+    "12154": {
+      "terms": [
+        "drivetrain",
+        "REV MAXSwerve",
+        "power distribution hub"
+      ],
+      "records": [],
+      "inspect": "Inspect the four 3 inch MAXSwerve placements and the power distribution hub. Check module service access beneath the tower and locate the frame spacer blocks before transferring the mounting dimensions."
+    },
+    "2222906": {
+      "terms": [
+        "intake",
+        "gripper",
+        "wrist",
+        "cone",
+        "cube",
+        "tusk"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:3",
+        "study6-2023-3005:construction"
+      ],
+      "inspect": "Locate the tusk and UltraPlanetary assemblies relative to the wrist axis. Compare contact surfaces in the upright cone, tipped cone and cube poses. Determine which surfaces actually engage each piece before modeling direct retention."
+    },
+    "2442655": {
+      "terms": [
+        "tusk",
+        "gripper",
+        "wrist contact"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:3"
+      ],
+      "inspect": "Locate the Tusk Assembly in the 3 intake/gripper parent. Compare its approach angle to the other contact surfaces when the wrist changes piece orientation. Confirm the piece contact role from the installed geometry."
+    },
+    "2670042": {
+      "terms": [
+        "arm",
+        "tower",
+        "telescope",
+        "A-frame",
+        "pivot transmission"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:1",
+        "review:2023-3005:mechanism:2",
+        "study6-2023-3005:construction"
+      ],
+      "inspect": "Align the fixed tower, base arm, moving stage and arm gearbox in assembly 2. Measure the guide overlap at reach, check cable and chain clearance through rotation and locate the wrist harness near full retraction."
+    },
+    "2674873": {
+      "terms": [
+        "arm gearbox",
+        "turnbuckle",
+        "pivot chain",
+        "NEO"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:1"
+      ],
+      "inspect": "Follow the NEO inputs and locate the turnbuckles relative to the cross tube. Check adjustment range and collar clearance as the plates pivot. Keep chain adjustment hardware separate from load-lifting components."
+    },
+    "2812083": {
+      "terms": [
+        "tower",
+        "A-frame",
+        "arm supports"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:2"
+      ],
+      "inspect": "Identify both pivot support faces in the tower and measure their alignment relative to the frame attachments. Check how fore and aft arm loads reach the braces in the complete robot."
+    },
+    "3077608": {
+      "terms": [
+        "moving arm stage",
+        "extension",
+        "hard stop"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:2"
+      ],
+      "inspect": "Find the 2C13 hard stop and wrist-side drive. Check overlap with 2-02 at full travel and the moving cable path at the return end."
+    },
+    "3209926": {
+      "terms": [
+        "base arm stage",
+        "telescoping arm",
+        "harness"
+      ],
+      "records": [
+        "review:2023-3005:mechanism:2"
+      ],
+      "inspect": "Use the 2-02 base and 2-03 moving stage together to measure guide separation, usable stroke and harness clearance. Confirm the location of the cable carrier support from the installed arm."
+    }
+  },
   "8e533b4b34da5e78a95e64b572acae7f31660b5c1b7703b7e8caa6cf19003db5": {
     "robot": "2025-2910",
     "25": {
@@ -1061,6 +4368,17 @@
   },
   "ecbfd5634f9c153005d4de0bc88434581f7d9f402001f602439b3d1bd7466a36": {
     "robot": "2025-1678",
+    "25": {
+      "terms": [
+        "Citrus Circuits",
+        "O-0000",
+        "1678-2025-O-0000"
+      ],
+      "records": [
+        "study6-2025-1678:construction"
+      ],
+      "inspect": "This robot assembly uses the Orbit intake and indexer, Rembrandts Style end effector and Poof climber. The B-0900 and B-1100 mechanism references are separate exports. Confirm that hidden alternatives are excluded before measuring installed clearances."
+    },
     "44": {
       "terms": [
         "Citrus Circuits",

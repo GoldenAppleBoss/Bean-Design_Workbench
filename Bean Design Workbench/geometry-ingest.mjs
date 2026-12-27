@@ -76,8 +76,9 @@ async function entries(file){
  }finally{await handle.close()}
 }
 
-function stepScan(){
+function stepScan(collectProducts=true){
  let bytes=0,header='',tail='',overlap='',solids=0,shells=0,faces=0,faceted=0
+ let openShells=0,surfaceModels=0,voidBreps=0
  const digest=hash(),products=new Set()
  function feed(b){
   bytes+=b.length
@@ -87,11 +88,11 @@ function stepScan(){
   if(header.length<65536)header+=chunk.slice(0,65536-header.length)
   const text=overlap+chunk
   // Process names with chunk overlap, count entity declarations just once.
-  const decl=/#\s*\d+\s*=\s*(MANIFOLD_SOLID_BREP|BREP_WITH_VOIDS|FACETED_BREP|CLOSED_SHELL|ADVANCED_FACE|FACE_SURFACE|PRODUCT|NEXT_ASSEMBLY_USAGE_OCCURRENCE)\s*\(/gi
+  const decl=/#\s*\d+\s*=\s*(MANIFOLD_SOLID_BREP|BREP_WITH_VOIDS|FACETED_BREP|CLOSED_SHELL|OPEN_SHELL|SHELL_BASED_SURFACE_MODEL|ADVANCED_FACE|FACE_SURFACE|PRODUCT|NEXT_ASSEMBLY_USAGE_OCCURRENCE)\s*\(/gi
   for(const match of text.matchAll(decl)){
    const type=match[1].toUpperCase(),after=match.index+match[0].length
    if(type==='PRODUCT'||type==='NEXT_ASSEMBLY_USAGE_OCCURRENCE'){
-    if(products.size>=20000)continue
+    if(!collectProducts||products.size>=20000)continue
     const args=/^\s*'((?:[^']|'')*)'\s*,\s*'((?:[^']|'')*)'\s*,/.exec(text.slice(after,after+4096))
     if(args){
      const title=(args[2].trim()||args[1].trim()).replaceAll("''","'").replace(/\s*<\d+>$/,'').slice(0,256)
@@ -99,8 +100,14 @@ function stepScan(){
     }
    }else if(after>overlap.length){
     if(type==='CLOSED_SHELL')shells++
+    else if(type==='OPEN_SHELL')openShells++
+    else if(type==='SHELL_BASED_SURFACE_MODEL')surfaceModels++
     else if(type==='ADVANCED_FACE'||type==='FACE_SURFACE')faces++
-    else{solids++;if(type==='FACETED_BREP')faceted++}
+    else{
+     solids++
+     if(type==='FACETED_BREP')faceted++
+     if(type==='BREP_WITH_VOIDS')voidBreps++
+    }
    }
   }
   overlap=text.slice(-8192)
@@ -110,10 +117,18 @@ function stepScan(){
   requireOK(/^(?:\xef\xbb\xbf)?\s*ISO-10303-21\s*;\s*HEADER\s*;/i.test(header)&&
    /FILE_SCHEMA\s*\(/i.test(header)&&/ENDSEC\s*;\s*DATA\s*(?:\([^;]*\))?\s*;/i.test(header)&&
    /ENDSEC\s*;\s*END-ISO-10303-21\s*;\s*$/i.test(tail),'Invalid or incomplete ISO 10303-21 STEP file.')
-  requireOK(solids&&shells&&faces,'No STEP solid with shell and face declarations. Inspect the export.')
+  // Some vendor assemblies use only shell-based surfaces. Keep the original
+  // geometry without treating an open shell, face or empty product as a solid.
+  // BREP_WITH_VOIDS is a declared solid with an outer shell and internal voids.
+  const surface=surfaceModels>0&&openShells+shells>0
+  requireOK(faces&&(solids?shells:surface),'No STEP solid or shell-based surface model with faces. Inspect the export.')
+  const geometryKind=solids?(surface?'mixed':'solid'):'surface'
+  const validation=geometryKind==='surface'?'STEP structural scan · surface only, no declared solids':
+   geometryKind==='mixed'?'STEP structural scan · mixed solids and surfaces':'STEP structural scan'
   const schema=/FILE_SCHEMA\s*\(\s*\(\s*'([^']+)/i.exec(header)?.[1]?.slice(0,160)||null
   return {sha256:digest.digest('hex'),bytes,schema,solids,shells,faces,faceted,
-   products:[...products],productLimitReached:products.size===20000,validation:'STEP structural scan'}
+   geometryKind,openShells,surfaceModels,voidBreps,
+   products:[...products],productLimitReached:products.size===20000,validation}
  }
  return {feed,finish}
 }
@@ -132,7 +147,7 @@ async function editIndex(root,mutate){
    manifest=JSON.parse(await f.readFile(index,'utf8'))
   }catch(e){if(e.code!=='ENOENT')throw e}
   requireOK(manifest.version===1&&Array.isArray(manifest.assets),'Unsupported geometry manifest.')
-  mutate(manifest.assets)
+  if(mutate(manifest.assets)===false)return
   const data=JSON.stringify(manifest)+'\n'
   requireOK(Buffer.byteLength(data)<=maxIndex,'Geometry manifest exceeds 64 MiB.')
   await f.writeFile(temp,data,{flag:'wx',flush:true})
@@ -142,6 +157,88 @@ async function editIndex(root,mutate){
   await retryBusy(()=>f.unlink(lock))
   await retryBusy(()=>f.rm(temp,{force:true}))
  }
+}
+
+// Backfill only the new structural observations. Stored objects stay read-only.
+// Each verified object can back several records with distinct provenance.
+const observations=['geometryKind','openShells','surfaceModels','voidBreps']
+async function inspectStored(root,a){
+ requireOK(/^[a-f0-9]{64}$/.test(a.sha256)&&a.path==='objects/'+a.sha256+'.step.gz','Invalid object path.')
+ requireOK(Number.isSafeInteger(a.bytes)&&a.bytes>0&&a.bytes<=maxPart&&
+  Number.isSafeInteger(a.compressedBytes)&&a.compressedBytes>0,'Invalid recorded size.')
+ const file=path.join(root,a.path),info=await f.lstat(file)
+ requireOK(info.isFile()&&!path.relative(file,await f.realpath(file)),'Object must be a regular file in the library.')
+ requireOK(info.size===a.compressedBytes,'Stored gzip size mismatch.')
+ const scan=stepScan(false)
+ let bytes=0,packed=0
+ await pipeline(fs.createReadStream(file,{highWaterMark:128*1024}),
+  monitor(b=>{packed+=b.length;requireOK(packed<=a.compressedBytes,'Stored gzip size mismatch.')}),
+  createGunzip({chunkSize:128*1024}),async stream=>{
+   for await(const chunk of stream){
+    bytes+=chunk.length
+    requireOK(bytes<=a.bytes,'STEP exceeds recorded size.')
+    scan.feed(chunk)
+   }
+  })
+ const result=scan.finish()
+ requireOK(packed===a.compressedBytes&&result.bytes===a.bytes&&result.sha256===a.sha256,'STEP size or SHA-256 mismatch.')
+ return Object.fromEntries(observations.map(k=>[k,result[k]]))
+}
+
+export async function backfill(root,{all=false,onProgress}={}){
+ root=await f.realpath(root)
+ const index=path.join(root,'manifest.json')
+ requireOK((await f.stat(index)).size<=maxIndex,'Geometry manifest exceeds 64 MiB.')
+ const snapshot=JSON.parse(await f.readFile(index,'utf8'))
+ requireOK(snapshot.version===1&&Array.isArray(snapshot.assets),'Unsupported geometry manifest.')
+ const groups=new Map(),ids=new Set(),pending=new Map()
+ const report={records:snapshot.assets.length,skipped:0,verifiedObjects:0,updated:0,unchanged:0,conflicts:[],errors:[]}
+ for(const a of snapshot.assets){
+  requireOK(/^step-[a-f0-9]{64}$/.test(a?.id)&&!ids.has(a.id),'Missing or duplicate STEP ID.')
+  ids.add(a.id)
+  if(!all&&observations.every(k=>a[k]!=null)){report.skipped++;continue}
+  const key=JSON.stringify([a.path,a.sha256,a.bytes,a.compressedBytes])
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(a)
+ }
+ async function publish(){
+  if(!pending.size)return
+  // Scan without holding the lock. Re-read the latest catalog under lock,
+  // merge only matching observations and never replace a record wholesale.
+  await editIndex(root,assets=>{
+   let changed=false
+   for(const current of assets){
+    const next=pending.get(current.id)
+    if(!next)continue
+    pending.delete(current.id)
+    const {before,fields}=next
+    if(['sha256','bytes','compressedBytes','path'].some(k=>before[k]!==current[k])){
+     report.conflicts.push(current.id)
+    }else if(observations.every(k=>current[k]===fields[k]))report.unchanged++
+    else if(observations.some(k=>current[k]!==before[k]))report.conflicts.push(current.id)
+    else{
+     Object.assign(current,fields)
+     report.updated++;changed=true
+    }
+   }
+   return changed
+  })
+  report.conflicts.push(...pending.keys())
+  pending.clear()
+ }
+ for(const entries of groups.values()){
+  try{
+   const fields=await inspectStored(root,entries[0])
+   report.verifiedObjects++
+   for(const before of entries)pending.set(before.id,{before,fields})
+  }catch(e){
+   report.errors.push({ids:entries.map(a=>a.id),message:e.message})
+  }
+  if(onProgress)await onProgress(report.verifiedObjects+report.errors.length,groups.size)
+  if(pending.size>=32)await publish()
+ }
+ await publish()
+ return report
 }
 
 // Merge deferred CAD-kernel results without recompressing the STEP library or
@@ -204,8 +301,15 @@ export async function ingest(root,file,metadata,{assembly,kernel,expected}={}){
    if(entry.raw!==undefined)requireOK(count===entry.raw&&crc===entry.crc,'ZIP member CRC or length mismatch.')
    const scanData=scan.finish(),rel='objects/'+scanData.sha256+'.step.gz',dest=path.join(root,rel)
    if(expected)requireOK(scanData.sha256===expected.sha256&&scanData.bytes===expected.bytes,'STEP digest or length does not match assembly index.')
-   // Atomic publication, including recovery from a damaged local object.
-   await retryBusy(()=>f.rename(temp,dest))
+   // Standalone exports could already be cataloged as original-only. Keep
+   // that object in place after independently verifying its stored bytes.
+   const prior=assembly?.direct_placements?.length?await f.lstat(dest).catch(e=>{
+    if(e.code!=='ENOENT')throw e
+   }):null
+   if(prior){
+    await inspectStored(await f.realpath(root),{...scanData,path:rel,compressedBytes:prior.size})
+    compressedBytes=prior.size
+   }else await retryBusy(()=>f.rename(temp,dest))
    const member=entry.raw===undefined?null:entry.name
    const id='step-'+hash().update(JSON.stringify([data.robot,data.document,data.url,data.element,data.revision,data.workspace,data.version,data.configuration,data.subsystem,data.name,member,scanData.sha256])).digest('hex')
    const asset={id,...data,...scanData,path:rel,compressedBytes,member,assembly,kernel}
@@ -215,7 +319,7 @@ export async function ingest(root,file,metadata,{assembly,kernel,expected}={}){
     else{
      asset.assembly??=assets[i].assembly
      asset.kernel??=assets[i].kernel
-     assets[i]=asset
+     assets[i]=assembly?.direct_placements?{...assets[i],...asset}:asset
     }
    })
    assets.push(asset)
@@ -229,9 +333,18 @@ export async function ingest(root,file,metadata,{assembly,kernel,expected}={}){
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const [root,file,meta]=process.argv.slice(2)
-  requireOK(root&&file&&meta,'Usage: node geometry-ingest.mjs ROOT FILE METADATA.json')
-  requireOK((await f.stat(meta)).size<=4*MiB,'Metadata file exceeds 4 MiB.')
-  const metadata=JSON.parse((await f.readFile(meta,'utf8')).replace(/^\uFEFF/,''))
-  console.log(JSON.stringify(await ingest(root,file,metadata)))
+  if(root==='--backfill'){
+   requireOK(file&&(!meta||meta==='--all')&&process.argv.length<=5,'Usage: node geometry-ingest.mjs --backfill ROOT [--all]')
+   const result=await backfill(file,{all:meta==='--all',onProgress:(done,total)=>{
+    if(done%32===0||done===total)console.error('Scanned '+done+' / '+total+' stored STEP objects')
+   }})
+   console.log(JSON.stringify(result))
+   if(result.errors.length||result.conflicts.length)process.exitCode=1
+  }else{
+   requireOK(root&&file&&meta,'Usage: node geometry-ingest.mjs ROOT FILE METADATA.json or --backfill ROOT [--all]')
+   requireOK((await f.stat(meta)).size<=4*MiB,'Metadata file exceeds 4 MiB.')
+   const metadata=JSON.parse((await f.readFile(meta,'utf8')).replace(/^\uFEFF/,''))
+   console.log(JSON.stringify(await ingest(root,file,metadata)))
+  }
  }catch(e){console.error(e.message);process.exitCode=1}
 }

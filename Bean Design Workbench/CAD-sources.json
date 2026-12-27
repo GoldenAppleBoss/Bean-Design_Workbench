@@ -1,4 +1,9 @@
 {
+  "https://cad.onshape.com/documents/7acefafff6f02b38d6405db0/w/daa863ab8e25a55a8fb9b0be/e/db7a8880dca689c8e165eacb": {
+    "robot": "2018-1678",
+    "title": "TCA FRC 1678 2018 - LEMON ZEST | 1678-18-A-0000",
+    "evidence": "The Onshape tab and 1678-18-A-0000 assembly identify the 2018 Lemon Zest robot. The link appeared in a later Tangerine Tumbler elevator discussion."
+  },
   "https://1678.onshape.com/documents/0d5fb3dc444f66866c3df100/w/3aa4dce6ea2c22f3ef57d096/e/0f84fb27f2a02ead9cf842de": {
     "robot": "2025-1678",
     "title": "1678-2025-O-0000 CAD Release",
@@ -43,5 +48,267 @@
     "robot": "2025-2910",
     "title": "2025 Top Level Assembly",
     "evidence": "Team 2910’s 2025 assembly contains the drivebase, pivot, climber, arm and Intake & Wrist V3."
+  },
+  "https://cad.onshape.com/documents/5ae68917e8b44208b1678234/w/287d82b951af3794d3b1c016/e/bf79886b638c39653e8df947": {
+    "robot": "2023-111",
+    "title": "Main - 23W WildStang",
+    "evidence": "Onshape identifies the document as 23W - WildStang 2023. Main is a distinct tab from Proto Robot."
+  },
+  "https://cad.onshape.com/documents/230339548ba1828471e00cef/w/7608c62ea34bc84ee4acccd6/e/6a002e572ec5e1812bae3918": {
+    "robot": "2023-3005",
+    "title": "3005 2023: FULL ROBOT",
+    "evidence": "The public RoboChargers assembly groups the drivetrain, intake and gripper, arm and tower, and bumpers."
+  },
+  "https://5940.onshape.com/documents/a08a30adff511fc3f6559ad9/w/364883dad964afea8a87f8e7/e/5cb282f738d376113dfcf023?configuration=default": {
+    "robot": "2023-5940",
+    "title": "Pain D'Epi",
+    "evidence": "Team 5940’s 2023 release shows a separate elevator, gripper, intake, hybrid climber, arm, drivebase and electronics."
+  },
+  "https://cad.onshape.com/documents/c02d314fb955418d5f9176cc/w/1f468cead8ba92a8e09e7cc6/e/5608fb91a179b13d7920985a": {
+    "robot": "2023-930",
+    "title": "Cubert Conelius",
+    "evidence": "The wrapper contains 930-23-0000 Robot, with separate 0400 Intake and 0500 Manipulator definitions."
+  },
+  "https://cad.onshape.com/documents/07beed2a16f5d7898cc42c9c/w/a74e4d796ba952dabae8ff7e/e/42c6b0e68334934d197bf369": {
+    "robot": "2025-1778",
+    "title": "1778 · Full Assembly",
+    "evidence": "Drivetrain, elevator, arm and intake under the 2025 Full Assembly tab."
+  },
+  "https://frc190.onshape.com/documents/8a2726d5d7faa8a8c8571d66/v/af97062e79a41406438e8835/e/e6d0b198899ea73519561b9f?configuration=default": {
+    "robot": "2025-190",
+    "title": "A-25A-0000",
+    "evidence": "The released A robot includes the drive train, elevator, three numbered subsystems and a copy assembly. Check the alternates separately."
+  },
+  "https://frc190.onshape.com/documents/b6c840749d995b1ac1b29215/v/c2f65e25658d56c674449d2f/e/271cc80064eb69c77815f945?configuration=default": {
+    "robot": "2025-190",
+    "title": "A-25B-0000",
+    "evidence": "The second 190 version includes 25B-1000, 2000, 3100, 4000 and 6000, plus an A-25A-5000 instance."
+  },
+  "https://cad.onshape.com/documents/2d1e3ac103dba342712c2c99/w/060f69714e723dd87d33ba97/e/bbd3959b191284cc99eb4f56": {
+    "robot": "2025-341",
+    "title": "Miss Daisy XXIII",
+    "evidence": "The 341 release includes a lifter, full arm, climber and coral intake with deployment. The active assembly had no Export command."
+  },
+  "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default": {
+    "robot": "2025-5990",
+    "title": "TRIDOG · 0000-00 2025 robot assembly",
+    "evidence": "5990 listed a chassis, elevator and winch parts. The assembly menu offered no STEP export."
+  },
+  "https://cad.onshape.com/documents/456258752934a9d51b4e2c35/w/fc69fa497b3a80cf764a6ecd/e/946f925a33bc7c7ba6066a21": {
+    "robot": "2025-604",
+    "title": "2025 FRC604 Robot · The Flush",
+    "evidence": "The main robot includes a gripper, funnel, and top roller. Separate the Reef and bounding box references from robot hardware."
+  },
+  "https://cad.onshape.com/documents/23ba2ed5b3893ab97929c8b6/w/d7012e1e8978e09c9756ee4c/e/70526e43c92b434a946b53a6": {
+    "robot": "2026-1706",
+    "title": "Mirage Public Release",
+    "evidence": "The release wrapper contains A-RB-00-FUJIWHARA. Spindexer and shooter have separate assembly definitions."
+  },
+  "https://cad.onshape.com/documents/e69560710e95d0bc44da43f0/w/71df5c3fa572bfe86d193027/e/1a245beba64a947322a8cdd1": {
+    "robot": "2026-1768",
+    "title": "Nightshift · 2026 Executive Robot Assembly (V3)",
+    "evidence": "Team 1768’s Nightshift includes game piece reference geometry. Keep it separate from Nightshade."
+  },
+  "https://cad.onshape.com/documents/1d7aacb3a29f34b87ae45925/w/a8253a3979c6079645b4adc6/e/827e613aac03210899b7cdc6": {
+    "robot": "2026-1768",
+    "title": "Nightshade · 2026 Executive Robot Assembly (V1)",
+    "evidence": "The V1 release has a spindexer, Shooter V2 and a four-bar assembly under the 1768 release. Separate the game object for inspection."
+  },
+  "https://cad.onshape.com/documents/7f7a0e7897e017a2df0e247c/w/510b18fb1ae56f683adfc249/e/bf0a353c4f33ce0507c5c152": {
+    "robot": "2026-1987",
+    "title": "2026_1987_Main",
+    "evidence": "The Broncobots’ release identifies the hopper, V3 shooter and V5 intake. Separate FRC Game Piece from installed components."
+  },
+  "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551?configuration=default": {
+    "robot": "2026-6800",
+    "title": "VR26A-0000 Main · States hopper",
+    "evidence": "The revision with 7000F States Hopper has 4000E Hotdog Rollers, the 2000E shooter and the 5000M intake."
+  },
+  "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/4d637c0ad0806dbfe69f6666/e/8fdecbfb5ab3c774cb6a4551?configuration=default": {
+    "robot": "2026-6800",
+    "title": "VR26A-0000 Main · Manor · Assembly 1",
+    "evidence": "Manor shows a 2000C shooter, 3000B feeder, 4000B serpentine and 5000F intake. The two hopper rows in Onshape yielded one placement. Verify suppression before counting."
+  },
+  "https://cad.onshape.com/documents/18f50fd4a2add97e0a4e653f/w/4b4f1ebd5782c937c9d60635/e/0ea3046218c2a2321d4d3068": {
+    "robot": "2025-694",
+    "title": "HAL 2025 · HAL 00",
+    "evidence": "The 2025 release includes a combined arm and shooter, funnel, elevator, Froggy and cage eater. No STEP export offered."
+  },
+  "https://ostcse.onshape.com/documents/692fc43a78732f76f6a7fc01/w/68c7f5631809df4361fcb808/e/ae1887b4c2531db24673e5e9": {
+    "robot": "2026-7769",
+    "title": "Chunk",
+    "evidence": "The CHUNK assembly has intake, shooter and injector, chassis and L1 climb arm. The tower fixture has a different tab."
+  },
+  "https://cad.onshape.com/documents/7885d99e9c7eced04fe8963b/w/4740bdf19a59280a9fcf8153/e/c1372e176908bbdd9d386205": {
+    "robot": "2025-694",
+    "title": "694 Offseason Double-Jointed Arm Robot",
+    "evidence": "StuyPulse’s offseason design is separate from HAL. Viewable assembly, no Export option."
+  },
+  "https://cad.onshape.com/documents/b4b006831dc446b7c53590dd/w/1abc60d199415cbbea5042be/e/70529292d2e584e4c71615f3": {
+    "robot": "2025-694",
+    "title": "694 Hooded Shooter · Assembly 1",
+    "evidence": "StuyPulse offseason shooter study, separate from HAL. No STEP export offered."
+  },
+  "https://cad.onshape.com/documents/e023c1b6232de1a1301181ea/w/dbf453916f1631a5d2534bff/e/3f8a28f744b1a2cac56810ad": {
+    "robot": "2025-694",
+    "title": "694 Telescoping Arm · MAin",
+    "evidence": "Offseason reference from 694, separate from HAL. No STEP export offered."
+  },
+  "https://cad.onshape.com/documents/96a5f9f437337066b2987626/w/9644a0c5069d0349ab3cf5a6/e/01df3e1fb18f1f03077c9c5d": {
+    "robot": "2025-5940",
+    "title": "5940 BREAD 2025 · A-0000-Taiyaki",
+    "evidence": "Taiyaki has six defined subsystems spanning drivebase, elevator, intake, indexer, end effector and climber."
+  },
+  "https://cad.onshape.com/documents/4b02abefda59b1f999042049/w/bf40141578ddedca6b900af0/e/5e919c0d868af85f4440ce2a": {
+    "robot": "2025-1706",
+    "title": "RS-000 Singularity · Public Release",
+    "evidence": "The Blue Alliance’s 1706 profile for 2025 links this exact workspace. The released instance is RS-000-Kraked."
+  },
+  "https://cad.onshape.com/documents/be7ecb57773083221899273d/w/3ffbf14ecde31212fdcb4a6a/e/fe6648ecf44d2b65b2b452a4": {
+    "robot": "2025-3005",
+    "title": "3005 2025: FULL ROBOT",
+    "evidence": "Team 3005’s 2025 profile distinguishes the complete robot from the block layout. Eight top-level groups include Coral Serializer V2, Laterator and Climber V2."
+  },
+  "https://1678.onshape.com/documents/73be7aa2a89c3cbd0e9743fd/w/8b4ef973d4546e58bd832506/e/cd081f166783c758a1198ab6": {
+    "robot": "2025-1678",
+    "title": "1678-2025-B-0900 Rembrandts Climber",
+    "evidence": "Standalone climber release. The 1678 O-0000 assembly instead includes the B-1800 Poof climber."
+  },
+  "https://1678.onshape.com/documents/d215c211b1d9a52a9ded2eea/w/f43e86b13bd9c9507f75dcef/e/34d7db3c431882c4da6cbbb8": {
+    "robot": "2025-1678",
+    "title": "1678-2025-B-1100 Ghost Coral Intake",
+    "evidence": "Additional coral intake design, separate from the B-1400 Orbit intake in O-0000."
+  },
+  "https://cad.onshape.com/documents/2739c3e9cb45d741d69b414f/w/7201c98691e294823bf10f7b/e/c5ab938ca0a847e8f54ad849": {
+    "robot": "2026-3467",
+    "title": "3467-2026-B-0000 · Perry",
+    "evidence": "Released B robot with an A-0100 base plus B-0500 and C-0500 assemblies. Check which 0500 revisions were active."
+  },
+  "https://cad.onshape.com/documents/84cd5e2093675c89bf1f0483/w/51d2ffa6ab9a6583991baac1/e/a33699ce118f32005d005d13": {
+    "robot": "2026-3467",
+    "title": "3467-2026-A-0000 · Platypus",
+    "evidence": "Onshape identifies the 2026 Windham A robot as Platypus, distinct from Perry."
+  },
+  "https://cad.onshape.com/documents/014716f840fdbd882c1d691f/w/6f344cfa15ef9b0a4376698f/e/cd9bc0812c3416a4d99a3e17": {
+    "robot": "2026-6329",
+    "title": "6329-2026.2 · Roman II",
+    "evidence": "Roman II links a roller floor, a revised shooter, an intake and drivetrain. The origin cube is reference geometry."
+  },
+  "https://cad.onshape.com/documents/3b751a2d7ebe31cad43f1ec9/w/018d7ee027fd82ca76baee33/e/a05e47ce92279ac81a17313e": {
+    "robot": "2026-6329",
+    "title": "6329-2026.1 · Roman I",
+    "evidence": "Separate turret and indexer in addition to the drivetrain, shooter and intake. Compare the 2026.2 configuration separately."
+  },
+  "https://cad.onshape.com/documents/def28e0760269a9be32a3e45/w/d7728c8df4edd00646b1b835/e/659625b09aa6eca0aa9edc73": {
+    "robot": "2023-3467",
+    "title": "2023 Mid(as/night) · Full Robot",
+    "evidence": "Windham build log links the Full Robot tab with Drivebase and CubeShooter. Check the hidden cube, cone and reference sketch before measurements."
+  },
+  "https://cad.onshape.com/documents/ac9e5990fe4a758a1c5636ea/w/11d95f4e109fe5600879e51b": {
+    "robot": "2023-1727",
+    "title": "1727 2023",
+    "exportedElement": "20d17b214b6c8394e42de979",
+    "evidence": "The workspace link opened the 1727 2023 assembly as its default tab. This attribution applies to the observed tab only."
+  },
+  "https://cad.onshape.com/documents/cd6b1c3bcec743ac3a6bc559/w/f05c609292ec4546e43f6541/e/7ef5d3d77b01fa800eb213c4": {
+    "robot": "2025-111",
+    "title": "25W - WildStang 2025",
+    "exportedElement": "5c6733d88b92de2ba2b15f49",
+    "evidence": "The obsolete link redirects within the same workspace to 5c6733d88b92de2ba2b15f49. The active release includes 25W drivebase, lift, arm, OTB and climb groups."
+  },
+  "https://cad.onshape.com/documents/d145a3ab4be0936ea529ad55/w/9dcb4313b69da527de0b3b1b/e/44237ea4e776abac5d7f722f": {
+    "robot": "2025-604",
+    "title": "2025 FRC604 Offseason Robot",
+    "evidence": "Quixshot offseason design with RPC, coral launcher and intake. The CORAL instance is a game piece. Distinct from The Flush."
+  },
+  "https://cad.onshape.com/documents/768d7890bafac55a2a891aae/w/a270c1901be101ad8a97909d/e/df73afab8b112242516b9ad0": {
+    "robot": "2026-9496",
+    "title": "9496_2026_LYNK_Matterhorn_Public",
+    "evidence": "The 9496 public release opens TOP LEVEL with V2 TOP LEVEL ASSEM as its child."
+  },
+  "https://cad.onshape.com/documents/b688210822ea749239838b0a/w/706c14a2350996dae82cae05/e/5054bc79952157fea14ba2e0": {
+    "robot": "2023-930",
+    "title": "Team 930 2023 Offseason · 9930",
+    "evidence": "Separate offseason release. No Export command on its assembly. Do not assume these components were installed on Cubert Conelius."
+  },
+  "https://cad.onshape.com/documents/04f02d6baa9d4341721d2d98/w/56125f3b23caf69f28305983/e/9f1293cc99db97869a582260": {
+    "robot": "2023-3467",
+    "title": "Arm · Double Jointed Arm",
+    "evidence": "Windham’s 2023 build thread separates its arm, claw, drive and robot assembly. The linked arm tab contains base tubes, joints, sprockets and chain."
+  },
+  "https://cad.onshape.com/documents/6cecca5e2bb24b02f6a0d547/w/00e48070c84185ce776c92f3/e/9dc4111c29d75e9a5c07e693": {
+    "robot": "2023-3467",
+    "title": "Claw · v4",
+    "evidence": "Standalone 2023 Windham build study with a BAG motor, 15T/18T pulleys and 69T belts. Kept distinct from the extra rollers tab."
+  },
+  "https://cad.onshape.com/documents/48833030e2e8c53c9af5c277/w/c650dda728d4c9dfbaec0fc7/e/02a578d6f3c13d96a3904274": {
+    "robot": "2023-5940",
+    "title": "Elevator Block 2023 (FRC 5940) · 2.1 Elevator Bearing Block",
+    "evidence": "Standalone 18-instance carriage hardware reference from the elevator discussion. Verify revision against Pain d’Epi."
+  },
+  "https://cad.onshape.com/documents/04a54b2035c31e128e1dfced/w/505caf917c2302fdb0b5bdd9/e/4c7eedc3e2c9f9a4836827bf": {
+    "robot": "2023-2767",
+    "title": "Main Robot 2023",
+    "evidence": "The 2767 release includes Shoulder Tilter, Bevel Gear End Effector, Intake and Chassis Assembly 2023."
+  },
+  "https://cad.onshape.com/documents/28a885d3b8ad7de567efebbd/w/33b7dd39d54ec1ab15f2e2aa/e/3a56292a14fcabb1906c6575": {
+    "robot": "2023-2910",
+    "title": "2910 2023 Top Level Robot",
+    "evidence": "The 2023 assembly contains the arm, pivot, custom roller wrist, drivetrain and bumper assembly."
+  },
+  "https://cad.onshape.com/documents/6d982305f940a10db2b1ed60/w/89a5c915eae64021ccb1647b/e/865b936c58dbe56831fc7d25": {
+    "robot": "2022-2910",
+    "title": "FRC 2910, 2022 Robot, Climber Extended",
+    "evidence": "The extended configuration contains Climber Assembly REV3 and the 2022 feeder and bumpers. The intake-deployed and starting configurations are separate documents."
+  },
+  "https://cad.onshape.com/documents/065fb1a7f111b2de05ba208b/w/67f48a3bae8c68dc38e22239/e/e16d7c04df2851292695e2e5": {
+    "robot": "2024-1690",
+    "title": "1690-24-0000-manufacture v1 closed.SLDASM",
+    "evidence": "The closed 2024 assembly includes 1690-24-3100-1, 1690-24-4400-1 and the left and right holder assemblies."
+  },
+  "https://cad.onshape.com/documents/a41c17fdc034d46f856ebcc7/w/934e52886a6f6873c4be7558/e/a351f37bcb33c52e479db756": {
+    "robot": "2024-1706",
+    "title": "1706-RIOT",
+    "evidence": "CR-000-00 contains the CR200 shooter, CR500 indexer, CR600 elevator, drivetrain and climber."
+  },
+  "https://cad.onshape.com/documents/bcbf24dd5a87e45bf4e7feb1/w/ffa6c81a1dfe71234cde9aca/e/e925d7cf2a2b03135bc67046": {
+    "robot": "2024-1778",
+    "title": "1778 FullRobotAssembly",
+    "evidence": "The saved view exported only ShooterAssembly. Include hidden instances to recover the drivetrain, intake and left and right climbers."
+  },
+  "https://2910.onshape.com/documents/b05af223ad0d2a358074cc0a/v/0769959730f43a1859a1f370/e/9d8b5a55e5c746878f41c2bc?configuration=default": {
+    "robot": "2024-2910",
+    "title": "11 - 2024 Robot",
+    "evidence": "The 2910 release contains the 2024 intake, turret, shooter and feeder V2, climber V2 and drivebase."
+  },
+  "https://cad.onshape.com/documents/f1c0c9ce2309b0be3a22a379/w/c8169ca8774f2b499875ab45/e/b1639093afdfd702347929f0": {
+    "robot": "2024-3005",
+    "title": "3005 2024: FULL ROBOT",
+    "evidence": "The 2024 assembly includes the intake, launcher, pivot, diverter and telescoping climber."
+  },
+  "https://5940.onshape.com/documents/fc2ed487a3bcc1f0e49a6d9d/w/6c480d72591c00009984731f/e/6eefccfefe0d553debd9163f": {
+    "robot": "2024-5940",
+    "title": "Roti",
+    "evidence": "The 5940 assembly contains the drivetrain, elevator, intake and pod shooter with hidden instances included."
+  },
+  "https://cad.onshape.com/documents/201f606d504f880810571715/w/853b3ad6f05fc11c952eff08/e/d5e7c596d3f7c0b01175d779": {
+    "robot": "2024-604",
+    "title": "2024 FRC604",
+    "evidence": "The 2024 export includes the chassis mount gearbox, chassis, elevator, arm and intake."
+  },
+  "https://cad.onshape.com/documents/76609fe05a6594c5f9c4062a/w/437a97728f1629348e9dd7cf/e/465d3a35c190dab8355f1e5c": {
+    "robot": "2025-1690",
+    "title": "1690-25-0000 Post",
+    "evidence": "The 2025 Post assembly includes 1690-25-5200 new cylinder and a shortened 4100 release variant."
+  },
+  "https://cad.onshape.com/documents/7959d159451177786d52dd9a/w/535bc31b66b0cc442967f1d0/e/a263c1a625ed8cf2484ae82f": {
+    "robot": "2026-1114",
+    "title": "S26-A000",
+    "evidence": "The 1114 release contains the S26-IN-A200, S26-SH/BEL-A000, S26-DT-A000 and S26-FL-A000 assemblies."
+  },
+  "https://cad.onshape.com/documents/2fc7c67cf0caa47d6fd88b44/w/50f8171b9e5f18a6a9f1f1d8/e/6bf3af59f010e7afe9e0d482": {
+    "robot": "2024-3467",
+    "title": "NOCTURNE",
+    "evidence": "The 3467 assembly includes Nocturne intake 3/3/24 and a field source model. Exclude field geometry when studying the robot."
   }
 }

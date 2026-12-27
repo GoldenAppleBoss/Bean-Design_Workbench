@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
-import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises'
+import {mkdtemp,readFile,writeFile,rm,stat} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {gunzipSync} from 'node:zlib'
 import {importRelease} from './import-release.mjs'
+import {ingest} from './geometry-ingest.mjs'
 
 const dir=await mkdtemp(join(tmpdir(),'BEAN release test '))
 const root=join(dir,'library')
@@ -56,7 +57,34 @@ try{
  assert.equal(partial.assemblies,0)
  const rows=await index()
  assert.equal(rows.length,3)
+ assert.equal(rows[2].assembly,undefined)
  assert.deepEqual(gunzipSync(await readFile(join(root,rows[2].path))),await readFile(plain))
  assert.ok(!JSON.stringify(rows).includes('BEAN release test'))
- console.log('Verified release split, original-only fallback, provenance and exact STEP recovery.')
+ // Recreate an earlier partial import of a single root with two placements
+ // of one part. The richer row must keep its ID and original gzip.
+ const directFile=join(dir,'Standalone.step')
+ const direct=Buffer.from(fixture.toString('latin1')
+  .replace('#91002,#91005,$','#91002,#5,$').replace('#91005,#5,$','#91002,#5,$'),'latin1')
+ await writeFile(directFile,direct)
+ const [prior]=await ingest(root,directFile,rows[2])
+ const stored=join(root,prior.path)
+ const timestamp=(await stat(stored,{bigint:true})).mtimeNs
+ const complete=await run(directFile)
+ assert.equal(complete.status,'complete',complete.issue)
+ assert.equal(complete.assemblies,0)
+ assert.equal(complete.directPlacements,2)
+ assert.equal(complete.original,prior.id)
+ assert.equal((await run(directFile)).original,prior.id)
+ const enriched=await index()
+ assert.equal(enriched.length,4)
+ const top=enriched.find(a=>a.id===prior.id).assembly
+ assert.equal(top.id,91002)
+ assert.deepEqual(top.children,[])
+ assert.deepEqual(top.direct_placements.map(p=>p.id),[91006,91007])
+ assert.deepEqual(top.direct_placements.map(p=>p.child),[5,5])
+ assert.equal(top.leaf_occurrences,2)
+ assert.equal((await stat(stored,{bigint:true})).mtimeNs,timestamp)
+ assert.deepEqual(gunzipSync(await readFile(stored)),direct)
+ assert.deepEqual(await readFile(directFile),direct)
+ console.log('Verified release split, direct assembly upgrade, rootless fallback, provenance and exact STEP recovery.')
 }finally{await rm(dir,{recursive:true,force:true})}

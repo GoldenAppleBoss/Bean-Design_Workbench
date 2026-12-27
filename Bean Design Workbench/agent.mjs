@@ -80,7 +80,7 @@ function withGeometry(result,Library,robots){
  const matched=a=>a.records?.some(id=>priority.has(id))?1:0
  const assets=found.assets.filter(a=>!a.assembly||a.assembly.paths.some(p=>p.length<=2)||matched(a))
   .sort((a,b)=>matched(b)-matched(a))
-  .map(({robot,id,name,subsystem,assembly,records,terms,inspect})=>({robot,id,name,subsystem,definition:assembly?.id,records,terms,inspect}))
+  .map(({robot,id,name,subsystem,assembly,geometryKind,records,terms,inspect})=>({robot,id,name,subsystem,geometryKind,definition:assembly?.id,records,terms,inspect}))
  const sources=found.sources.map(({robot,url,status})=>({robot,url,status}))
  return {...result,geometry:{assets,sources,allFiles:found.assets.length,usage:found.usage+' Showing roots, top-level assemblies and linked studies. Search geometry for nested definitions.'}}
 }
