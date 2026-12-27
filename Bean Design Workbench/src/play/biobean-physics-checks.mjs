@@ -40,8 +40,8 @@ near(kickZ-15.875,30.125)
 near(hypot(leadX-kickX,leadZ-kickZ),168.14)
 near(leadZ-24.199,129.201)
 assert(liner.tip<mouth.x&&liner.open<.2074125)
-near(rollerReach(0),.686029,.000001)
-near(rollerReach(Math.PI/2),.718238,.000001)
+near(rollerReach(0),.722838,.000001)
+near(rollerReach(Math.PI/2),.748084,.000001)
 near(opening(0),.075);near(opening(Math.PI/2),.12834)
 let count=0,pinch=0,sideClosure=0,load=0,worst=0
 for(const speed of [.35,1,2.25,3.5,4.35]){

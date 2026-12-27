@@ -22,10 +22,10 @@ const origin='assets/robots/'
 const f3Viewer='play/Dumper-F3.html'
 function projectLinks(v){
  if(v.legacyF)return btn('tab/reference-f','Archived project')
- if(['biobean2','biobean3','biobean4','biobean5','biobean5.1','biobean5.2','biobean5.3','biobean5.4','biobean5.5','biobean5.6'].includes(v.id)){
+ if(['biobean2','biobean3','biobean4','biobean5','biobean5.1','biobean5.2','biobean5.3','biobean5.4','biobean5.5','biobean5.6','biobean5.7'].includes(v.id)){
   const prefix='play/inspect.html?inspect=biobean&amp;rev='+v.id.slice('biobean'.length)
   const modes=[['','View CAD'],['pair','Intake'],['seed','Silo'],['door','Door'],['climb','Climb']]
-  if(v.id==='biobean5.2'||v.id==='biobean5.3'||v.id==='biobean5.4'||v.id==='biobean5.5'||v.id==='biobean5.6')modes.push(['battery','Battery swap'])
+  if(v.id==='biobean5.2'||v.id==='biobean5.3'||v.id==='biobean5.4'||v.id==='biobean5.5'||v.id==='biobean5.6'||v.id==='biobean5.7')modes.push(['battery','Battery swap'])
   return modes.map(([run,name])=>`<a class="hub-action" target="_blank" rel="noopener" href="${prefix}${run?'&amp;run='+run+'&amp;auto=1':''}">${name}</a>`).join('')
  }
  if(!v.project)return ''
@@ -47,7 +47,8 @@ export function families(Hub,Studio,lib,state){
   f.builtin.push({id,label:n,description:d,src:projectCover(k),count:parts,project:k,clips:Hub.clips.filter(c=>c[4]===k)})
  }
  if(data.strata)data.strata.builtin.push({id:'archive-onyx-v2',label:'BEAN Onyx V2',description:'Spring extension and gated forks · two transfers',count:2483,legacyD:'onyx-v2',src:projectCover('onyx-v2')},{id:'archive-onyx-v1',label:'BEAN Onyx V1',description:'First Onyx · front hooks and three nested stages',count:2142,legacyD:'onyx-v1',src:projectCover('onyx-v1')},{id:'sounder',label:'Sounder',description:'Previous Crystal Caverns robot · cone and ring hand',count:1907,legacyD:'sounder',src:projectCover('sounder')},{id:'archive-keystone',label:'Keystone',description:'Previous Crystal Caverns robot · twin horizontal slides',count:1797,legacyD:'keystone',src:projectCover('keystone')},{id:'archive-strata-d',label:'Strata D',description:'Previous Crystal Caverns robot · angled elevator and folding arm',count:1295,legacyD:'strata-d',src:projectCover('strata-d')})
- data.biobean.builtin.push({id:'biobean5.6',label:'BioBean v5.6',description:'Compact belt intake with tapered internal guides.',count:2316,src:projectCover('biobean')},
+ data.biobean.builtin.push({id:'biobean5.7',label:'BioBean v5.7',description:'Segmented upper roller.',count:2327,src:projectCover('biobean')},
+  {id:'biobean5.6',label:'BioBean v5.6',description:'Compact belt intake with tapered internal guides.',count:2316,src:projectCover('biobean')},
   {id:'biobean5.5',label:'BioBean v5.5',description:'Archived full-width drum.',count:2338,src:projectCover('biobean')},
   {id:'biobean5.4',label:'BioBean v5.4',description:'Archived intake and MK5n drivetrain.',count:2316,src:projectCover('biobean')},
   {id:'biobean5.3',label:'BioBean v5.3',description:'Guarded Barn drives and padded battery keepers.',count:2396,src:projectCover('biobean-v5.3')},
@@ -222,7 +223,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
      <div class="rg-actions">${projectLinks(v)}
      ${(v.clips||[]).map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join('')}
      ${v.legacyD?['cad','intake','handoff','low','high','slot','gem','jewel',...(v.legacyD.startsWith('onyx-')?['grip','linkage']:[]),'climb',...(v.legacyD==='onyx-v2'?['traverse','summit']:[])].map(k=>`<a class="hub-action" href="assets/robots/cad-${v.legacyD}.html#${k}">${k.toUpperCase()}</a>`).join('')+'<a class="hub-action" href="assets/robots/'+v.legacyD+'.md">Design record</a>':''}
-    ${['biobean','biobean5.6','biobean5.5','biobean5.4','biobean5.3','biobean5.2','biobean5.1','biobean5','biobean4','biobean3'].includes(v.id)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?currentBio:v.id.slice('biobean'.length)}${suffix}.csv" download>${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
+    ${['biobean','biobean5.7','biobean5.6','biobean5.5','biobean5.4','biobean5.3','biobean5.2','biobean5.1','biobean5','biobean4','biobean3'].includes(v.id)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?currentBio:v.id.slice('biobean'.length)}${suffix}.csv" download>${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
     ${v.bioG?['cad','intake','score','door','climb'].map(k=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${k}">${k==='cad'?'View CAD':k}</a>`).join(''):''}
     ${v.history?link('archive/'+v.history+'/cad','View CAD')+['intake','score','door','climb'].map((k,j)=>link('archive/'+v.history+'/'+k,glyph('play')+['Intake','Scoring','Door','Climb'][j])).join(''):''}
      ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):v.legacyF?btn('archive-f','Open in Studio'):''}

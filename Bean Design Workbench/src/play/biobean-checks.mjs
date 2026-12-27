@@ -51,17 +51,17 @@ for(const track of v3.tracks){
 }
 // Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
-const current=JSON.parse(gunzipSync(read('biobean5.7.bin')))
+const current=JSON.parse(gunzipSync(read('biobean5.8.bin')))
 const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/counts.json',import.meta.url)))
 const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/metrics.json',import.meta.url)))
-assert.equal(current.source,JSON.parse(read('BioBean-v5.7.step.json')).sha256)
+assert.equal(current.source,JSON.parse(read('BioBean-v5.8.step.json')).sha256)
 assert.notEqual(current.source,v3.source)
-assert.equal(currentBio,5.7)
+assert.equal(currentBio,5.8)
 assert.equal(selectBio(3.1),3)
-assert.equal(selectBio(0),5.7)
+assert.equal(selectBio(0),5.8)
 assert.equal(selectBio(5.1),5.1)
 assert.equal(selectBio(5.2),5.2)
-for(const file of ['BioBean-v5.7.step.json','biobean5.7.csv','biobean5.7-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
+for(const file of ['BioBean-v5.8.step.json','biobean5.8.csv','biobean5.8-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
 assert.notEqual(current.source,v5.source)
@@ -161,10 +161,10 @@ assert(numbers.deployed.Kicker[0]>=30&&numbers.deployed.Intake[0]>=20)
 const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/as-built-channel.json',import.meta.url)))
 assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json',import.meta.url))))
 // Report the remaining installation allowance separately from the base ledger.
-const sections=current.parts.filter(p=>p[1]==='Upper roller section')
-assert.equal(sections.length,11)
-const rollerKg=sections.reduce((kg,p)=>kg+p[9]*.001,0)
-assert(Math.abs(rollerKg-.16409)<1e-6)
+assert.equal(current.parts.filter(p=>p[1]==='Continuous upper tread').length,1)
+assert(!current.parts.some(p=>p[1]==='Upper roller section'))
+const rollerKg=current.parts.filter(([id])=>+id>=4501&&+id<=4514).reduce((kg,p)=>kg+p[9]*.001,0)
+assert(Math.abs(rollerKg-.168488)<1e-6)
 const trimKg=2*.016453-rollerKg
 assert(!current.parts.some(([id])=>+id>=4301&&+id<=4322))
 {
@@ -183,8 +183,8 @@ assert(!current.parts.some(([id])=>+id>=4301&&+id<=4322))
  assert(reserve>=2,'Installation reserve')
  assert.equal(current.parts.filter(p=>p[1]==='Launch flex wheel').length,6)
 }
-assert.equal(current.parts.length,counts.occurrences+11)
-assert.equal(current.solids,counts.solids+11)
+assert.equal(current.parts.length,counts.occurrences+14)
+assert.equal(current.solids,counts.solids+14)
 assert.equal(new Set(current.parts.map(p=>p[0])).size,current.parts.length)
 assert(current.parts.every(([id,,,mesh,,,,,pose,mass])=>current.review[id]&&current.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
 assert.equal(current.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
@@ -208,8 +208,8 @@ for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upp
  const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean5.7.csv').toString('utf8')
-const custom=read('biobean5.7-custom.csv').toString('utf8')
+const bom=read('biobean5.8.csv').toString('utf8')
+const custom=read('biobean5.8-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
 assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
@@ -276,7 +276,7 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v5.7')
+assert.equal(m.bots[0].m.name,'BioBean v5.8')
 const stowHeight=333.5+424*Math.sin(160*Math.PI/180)-279.5*Math.cos(160*Math.PI/180)
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg+trimKg)<.001)
 assert(Math.abs(m.bots[0].top-.686923)<.001)
@@ -320,6 +320,7 @@ function checkEnvelope(model,version=currentBio){
    const expected=new Vector3(...envelope[name][key])
    // The transmission guard is now the highest point with the intake folded.
    if(version>=5.6&&key==='hi'&&name!=='pickup')expected.z=686.923
+   if(version===5.8&&key==='hi'&&name==='pickup')expected.x=679.301985+22.5
    if(version===5.5&&key==='hi'){
     if(name==='pickup')expected.x=810
     else expected.z=Math.max(expected.z,stowHeight)
@@ -499,7 +500,7 @@ function checkTreadReview(bot,model){
  applyPose(model,bot)
 }
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,JSON.parse(gunzipSync(read('biobean5.5.bin')))],[5.6,JSON.parse(gunzipSync(read('biobean5.6.bin')))],[5.7,current]]){
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,JSON.parse(gunzipSync(read('biobean5.5.bin')))],[5.6,JSON.parse(gunzipSync(read('biobean5.6.bin')))],[5.7,JSON.parse(gunzipSync(read('biobean5.7.bin')))],[5.8,current]]){
  const bot={...m.bots[0],bioRevision:version},preview=await robot(bot)
  checkService(bot,preview,pack)
  assert.equal(preview.userData.bio.version,version)
@@ -546,7 +547,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+current.solids+' v5.7 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v5.8 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

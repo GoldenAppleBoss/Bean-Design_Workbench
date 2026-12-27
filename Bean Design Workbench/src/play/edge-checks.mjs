@@ -43,8 +43,9 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
   if(b.acquiring?.fault)reason=b.acquiring.fault
   if(b.load===2&&seated(b)){reason=p.body?'wrong':'ok';break}
  }
- if(tag==='outside'||tag==='obstructed'||tag==='corner beyond reach'){
-  if(tag==='corner beyond reach')assert(minGap>0,'expected a measurable gap between the roller and the corner Seed')
+ if(tag==='corner drum')assert(minGap<=0,'drum must reach the corner Seed')
+ if(tag==='outside'||tag==='obstructed'){
+  if(tag==='outside')assert(minGap>0,'expected a measurable gap outside drum reach')
   assert(p.body&&b.load===1&&!b.acquiring,'invalid pickup in '+tag)
   if(tag==='obstructed')assert(held>0,'sweep should stay interlocked')
   reason='ok'
@@ -68,7 +69,7 @@ for(const s of [-1,1]){
   test('side',0,s*Y,-s*PI/2,a,yaw,1.6,0,side)
  for(const yaw of [0,45,90]){
   for(const d of [.58,.64,.675,rollerReach(yaw*rad)-.004])test('stopped',0,s*Y,-s*PI/2,0,yaw,d)
-  for(const d of [.725,.74,.75])test('outside',0,s*Y,-s*PI/2,0,yaw,d)
+  for(const d of [.755,.77,.79])test('outside',0,s*Y,-s*PI/2,0,yaw,d)
  }
  for(const step of [-.38,-.30,.30,.38])for(const yaw of [0,90])test('cluster',0,s*Y,-s*PI/2,0,yaw,.65,0,0,step)
  for(const yaw of [0,45,90])test('outside',0,s*Y,-s*PI/2,0,yaw,.856)
@@ -82,9 +83,9 @@ for(const s of [-1,1]){
   const u=.074+.05334*abs(sin(o)),v=.074+.05334*abs(cos(o)),r=.074+.05334*abs(sin(yaw*rad))
   const X=x+dir*u-r*cos(a),Z=s*(Y-v)-r*sin(a)
   for(const delay of [0,50]){
-   // A perfect bisector in a tight corner stops at both bumpers. Check
-   // actual separation and retain the same loose Seed in the world.
-   test('corner beyond reach',X,Z,a,0,yaw,1.45,delay)
+   // The new front tangent reaches a Seed on the bisector even at
+   // the bumper stop. Measure contact and require actual seating.
+   test('corner drum',X,Z,a,0,yaw,1.45,delay)
    // Approach a loose Seed 60 mm farther out on the same bisector.
    test('near corner',X+.060*cos(a),Z+.060*sin(a),a,0,yaw,1.45,delay)
   }

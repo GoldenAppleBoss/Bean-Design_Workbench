@@ -1,4 +1,4 @@
-import {riseLanes,rollerSections,liner} from './bio-channel.mjs'
+import {riseLanes,liner,drum,drumSpeed} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
@@ -14,6 +14,7 @@ const [A,B,M]=profile.rollers_mm.map(metres),[,K,T]=profile.ramp_mm.map(metres)
 // WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
 // ±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
 const EI=69e9*PI*(.0254**4-.022225**4)/64
+const drumCenter=[drum.x,drum.z]
 const leadRadius=.024199,liftRadius=.015875
 const path=profile.track.filter(([x])=>x>=510).map(([x,,z])=>[x*.001,z])
 function track(s){
@@ -28,7 +29,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
  const a=length/2,b=diameter/2
  const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
+  drum:{},top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
@@ -41,7 +42,6 @@ function fault(s,why){
 // Try the straight belt or deck first. At its upstream end, maximize the
 // separating distance of the supporting plane to the circular wrap or toe.
 function face(s,p,o,e,r){
- p.wrap=false
  let x=s.forward-o[0],z=s.z-o[1],nx,nz
  let d=0
  if(e){
@@ -53,7 +53,6 @@ function face(s,p,o,e,r){
    p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz;return
   }
  }
- p.wrap=true
  let t=atan2(z*s.w2,x*s.b*s.b)
  for(let j=0;j<5;j++){
   nx=cos(t);nz=sin(t)
@@ -66,29 +65,23 @@ function face(s,p,o,e,r){
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
 // Approximate pressure across the compressed cap by 1 - u² for
-// |u| <= 1. Integrate across the belts and the keyed sections on
-// the lead wrap only. The contact location follows
+// |u| <= 1. Integrate its area and first moment on each 15 mm Rise
+// strip. Missing material carries no load. The force location follows
 // the geometry, with no sensor, target-angle or signed steering term.
-const beltBands=riseLanes.map(y=>[y-7.5,y+7.5,1])
-// Estimated relative stiffness of the hollow TPU rim versus backed belt.
-const leadBands=beltBands.concat(rollerSections.map(([l,r])=>[l,r,.35]))
 function riseContact(s,p,x,y){
  const a2=s.a*s.a+s.b*s.b-s.w2-y*y
  const q=clip(p.g/p.d,0,1),half=sqrt(max(0,a2*q*(2-q)))
  if(half<1e-9)return 0
  const center=y*(1-q),side=s.side+center
  let area=0,moment=0
- p.rollerShare=0
- for(const [low,high,k] of p.wrap?leadBands:beltBands){
-  const l=max(-1,(low*.001-side)/half),r=min(1,(high*.001-side)/half)
-  if(l>=r)continue
-  const weight=k*(r-l-(r**3-l**3)/3)
-  if(k<1)p.rollerShare+=weight
-  area+=weight
-  moment+=k*((r*r-l*l)/2-(r**4-l**4)/4)
+ for(const mm of riseLanes){
+  const rel=mm*.001-side
+  if(abs(rel)>=half+.0075)continue
+  const l=max(-1,(rel-.0075)/half),r=min(1,(rel+.0075)/half)
+  area+=r-l-(r**3-l**3)/3
+  moment+=(r*r-l*l)/2-(r**4-l**4)/4
  }
  if(area<1e-10)return 0
- p.rollerShare/=area
  const dy=half*moment/area
  p.y=center+dy
  p.x=x*(1-q)+(s.cross-x*y)*dy/a2
@@ -113,9 +106,8 @@ function apply(s,p,dir,mu,share=1){
  const vx=s.v*s.tx+s.omega*y,vz=s.v*s.tz,vy=s.vy-s.omega*x
  const vn=vx*nx+vz*nz
  const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
- if(p===s.top&&p.rollerShare>0)s.rollerLoad=max(s.rollerLoad||0,N*p.rollerShare)
  const tx=-nz*dir,tz=nx*dir
- const drive=s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
+ const drive=p===s.drum?drumSpeed(s.speed):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub)*vy,twist=-s.omega*rad
@@ -190,11 +182,21 @@ function advance(s){
  s.w2=s.b*s.b+flat*j*j
  s.cross=flat*j*cos(s.yaw)
  face(s,top,A,M,leadRadius)
+ face(s,s.drum,drumCenter,null,drum.radius)
  face(s,bottom,B,null,liftRadius)
  face(s,deck,T,K,0)
  ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
  s.torque=s.lateralForce=0
  s.force=-s.mass*9.81*s.tz
+ // A continuous tread contacts the Seed ahead of the discrete Rise belts.
+ if(abs(s.side)<drum.half){
+  apply(s,s.drum,-1,s.grip)
+  if(s.drum.N>0){
+   s.firstDrum??=s.ticks
+   s.rollerLoad=max(s.rollerLoad||0,s.drum.N)
+   s.peakClosure=max(s.peakClosure,s.drum.g)
+  }
+ }
  apply(s,top,-1,s.grip)
  if(top.N>0)s.firstRoller??=s.ticks
  apply(s,ground,1,s.carpet)
