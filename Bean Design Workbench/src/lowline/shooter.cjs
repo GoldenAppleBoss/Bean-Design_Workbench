@@ -6,12 +6,33 @@ module.exports = function shooter(model) {
   const pick=id=>model.parts.find(b=>b.id===id)
   const remove=id=>{const i=model.parts.findIndex(b=>b.id===id);if(i<0)throw Error(id);model.parts.splice(i,1)}
   const along=s=>[[1,0,0],[0,0,s],[0,-s,0]]
+  // Datum chain in inches, positive toward the motor side. The non-drive
+  // bearing remains in the original cheek. The other moves into a pocket.
   const support=8.519, t=.1875, inside=support-t/2, seat=support+t/2,
-        carrier=.5125, flange=seat+carrier, face=flange+t, cap=12.515, end=cap+.095
-  const radius=1.485, height=1.565, wall=.090
-  // WCP-2057: flange underside at +.0781 from the BREP datum.
-  const bearing=seat-.0781, front=bearing+.1406, back=bearing-.1406
-  const shank=8.990, depth=1.215, shaftAF=.499
+        pocket=6.350, carrier=.5125, flange=pocket+carrier, face=flange+t,
+        guard=10.080, end=guard+.125, opening=2.830, thread=.340
+  const shank=8.990, inset=seat-pocket, depth=1.215, shaftAF=.499
+  const hull=groups=>{
+    // Tangents around machined bosses. Preserve a single closed outline.
+    const pts=groups.flatMap(([x,z,r=0])=>r?Array.from({length:32},(_,i)=>{
+      const a=i*Math.PI/16
+      return [x+r*Math.cos(a),z+r*Math.sin(a)]
+    }):[[x,z]]).sort(([a,b],[c,d])=>a-c||b-d)
+    const half=list=>{
+      const q=[]
+      for(const p of list){
+        while(q.length>=2){
+          const [x,z]=q.at(-2),[u,v]=q.at(-1)
+          if((u-x)*(p[1]-z)-(v-z)*(p[0]-x)>1e-8)break
+          q.pop()
+        }
+        q.push(p)
+      }
+      return q.slice(0,-1)
+    }
+    return [...half(pts),...half(pts.reverse())]
+  }
+  const extent=(web,h)=>[2*Math.max(...web.map(a=>Math.abs(a[0]))),h,2*Math.max(...web.map(a=>Math.abs(a[1])))]
   const coupling = s=>{
     // Measured WCP-0940H section at z=16 mm from the mounting face.
     // 15 lobes. Sampled flanks, relieved roots, 0.0016" radial allowance.
@@ -41,11 +62,12 @@ module.exports = function shooter(model) {
     const shaft=pick(bank)
     delete shaft.vendor
     delete shaft.rotation
-    Object.assign(shaft,{label:name+' 7075 half hex · internal 15-lobe SplineXS socket',size:dim([shaftAF,2*shank,shaftAF]),
+    Object.assign(shaft,{label:name+' 7075 half hex · internal 15-lobe SplineXS socket',center:dim([x,-s*inset/2,z]),size:dim([shaftAF,2*shank-inset,shaftAF]),
       material:'7075-T6',color:'#7e8a94',hex:shaftAF,turnedOD:.537,splineSocket:coupling(s),kg:.176})
     motor.center[1]=mm(s*face)
     motor.size=dim([2.367,2.9377016,2.630])
     for(const side of [-1,1]){
+      const bearing=(side===s?pocket:seat)-.0781,front=bearing+.1406,back=bearing-.1406
       pick(bank+'-B'+side).center[1]=mm(side*bearing)
       const clamp=pick(bank+'-C'+(-s))
       const b=side===s?{...clamp,id:bank+'-C'+s}:clamp
@@ -59,48 +81,73 @@ module.exports = function shooter(model) {
       add('pack'+side,'acetal flywheel keeper',[0,s*side*(last+back)/2,0],[.615,back-last-.008,.615],
           {material:'Acetal',color:'#394757',spin,shape:'roller',hexBore:.502})
     }
-    // Carrier clamps the 3/16 backbone to the two existing diagonal holes.
-    // Recess the two X60 screw heads within the carrier, on the 2-in BCD.
-    const posts=[]
-    for(const dx of [-1.21,1.21])for(const dz of [-1.28,1.28])posts.push([dx,dz,.201])
-    const frameHoles=[[-.51,.83,.196],[.51,-.83,.196]]
+    // Three stays surround the X60 and leave the ball-facing quadrant
+    // completely open. Rotate the whole pattern 180 degrees for the upper.
+    const posts=[[-1.33,-1], [1.58,-.49], [-.69,1.51]].map(([a,b])=>[-s*a,-s*b])
+    const ears=posts.map(([u,v])=>[u,v,.225])
+    const drill=d=>posts.map(([u,v])=>[u,v,d])
+    const saddle=hull([[0,0,.84],...ears])
+    const profile=hull([[-1,0,.275],[1,0,.275],[0,0,.89],...ears])
+    const bracket=(id,title,web,y,h,holesY,extra={})=>
+      add(id,title,[0,y,0],extent(web,h),{web,holesY,...extra})
+    // One 3/8-in tapped yoke carries the WCP-2057. The flanged race
+    // seats on the outboard face, with the shaft retained by its collar.
+    bracket('saddle','recessed bearing yoke · tapped #10-32',saddle,pocket-.1875,.375,
+      [[0,0,.875],...drill(.196)])
+    bracket('carrier','motor head relief and bearing bridge',profile,pocket+carrier/2,carrier,
+      [[0,0,1.205],[-1,0,.42],[1,0,.42],...drill(.201)])
     const plate=pick(s>0?'s355':'s336')
-    Object.assign(plate,{center:dim([x,s*(flange+t/2),z]),size:dim([2*radius,t,2*height]),bore:.754,
-       holesY:[[-1,0,.201],[1,0,.201],...posts],label:name+' X60 piloted 3/16 plate',color:'#adbcc7'})
+    delete plate.bore
+    Object.assign(plate,{center:dim([x,s*(flange+t/2),z]),size:dim(extent(profile,t)),web:profile,
+      holesY:[[0,0,.754],[-1,0,.201],[1,0,.201],...drill(.201)],
+      label:name+' X60 piloted three-ear plate',color:'#adbcc7'})
     remove(s>0?'s356':'s337');remove(s>0?'s357':'s338')
-    add('carrier','bearing bridge · tapped 10-32',[0,seat+carrier/2,0],[2*radius,carrier,2*height],
-        {bore:1.205,holesY:[...frameHoles,[-1,0,.42],[1,0,.42],...posts]})
-    for(const direction of [-1,1]){
-      for(const kind of ['washer','bolt']){
-        const item=pick(stem+direction+kind)
-        const off=kind==='washer'?.015748:.031496
-        item.center[1]=mm(s*(flange-off))
-        const dx=.51*direction
-        model.parts.push({...item,id:stem+'anchor'+direction+kind,label:name+' backbone '+kind,
-          center:dim([x+dx,s*(inside-off),z-.83*direction])})
+    for(const direction of [-1,1])for(const kind of ['washer','bolt']){
+      const item=pick(stem+direction+kind)
+      item.center[1]=mm(s*(flange-(kind==='washer'?.015748:.031496)))
+    }
+
+    // The entire fixed backbone is profiled around the can pass-through,
+    // far bearing and the welded seat on the existing 0.62-inch upper beam.
+    const spine=pick(s>0?'bankL':'bankR')
+    const far=pick(s>0?'Lowerdrum':'Upperdrum')
+    const dx=far.center[0]/25.4-x, dz=far.center[2]/25.4-z
+    const web=hull([[0,0,1.555],...ears,[dx,dz,1.02],[-11.9-x,8.37-z],[-10.49-x,8.37-z]])
+    const holesY=[[0,0,opening],...drill(.201),[dx,dz,.875]]
+    for(const [fraction,d] of [[.30,1.30],[.50,1.45],[.70,1.30]])holesY.push([dx*fraction,dz*fraction,d])
+    Object.assign(spine,{center:dim([x,s*support,z]),size:dim(extent(web,t)),web,holesY,
+      label:(s>0?'L':'R')+' deep launcher spar · welded to upper beam'})
+    // Open tripod at the lead end, with three narrow stand-offs in the
+    // direct strike paths. No surrounding shell or solid end panel.
+    const rays=[]
+    const ordered=posts.slice().sort(([a,b],[c,d])=>Math.atan2(b,a)-Math.atan2(d,c))
+    for(let j=0;j<3;j++){
+      const [u,v]=ordered[j],a=Math.atan2(v,u),[r,q]=ordered[(j+1)%3]
+      const delta=(Math.atan2(q,r)-a+Math.PI*2)%(Math.PI*2)
+      for(let k=-4;k<=4;k++){
+        const t=a+k*Math.PI/8
+        rays.push([u+.216*Math.cos(t),v+.216*Math.sin(t)])
+      }
+      for(let k=-2;k<=2;k++){
+        const t=a+delta/2+k*.105
+        rays.push([.685*Math.cos(t),.685*Math.sin(t)])
       }
     }
-    // The shell is clamped on its ends by four tie screws. The stand-offs
-    // seat the cover without transferring side loads to the Kraken case.
-    // Down/up service holes and a vented outer plate leave cable access.
-    add('wall','3-sided impact coverage + roof · hollow extrusion',[0,(face+cap)/2,0],
-       [2*radius,cap-face,2*height],{wallY:wall,holesZ:[[0,s*.96,.78]],color:'#536b80'})
-    const vent=[]
-    for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++)if(u*u+v*v<=5)vent.push([u*.355,v*.355,.20])
-    add('lid','removable ventilated end shield',[0,(cap+end)/2,0],[2*radius,end-cap,2*height],
-       {holesY:[...posts,...vent],color:'#8498ab'})
+    bracket('guard','open strike spider · 1/8 in',rays,(guard+end)/2,end-guard,[[0,0,.885],...drill(.201)])
     posts.forEach(([u,v],i)=>{
-      add('post'+i,'shield compression post',[u,(face+cap)/2,v],[.32,cap-face,.32],
-          {shape:'roller',bore:.201})
-      const length=end-flange+.35
-      add('tie'+i,'#10-32 cover tie · .35 in engagement',[u,end-length/2,v],[.19,length,.19],
+      for(const [id,desc,y0,y1] of [['leg','inboard motor stay',face,inside],['rail','outboard strike stay',seat,guard]]){
+        add(id+i,desc,[u,(y0+y1)/2,v],[.325,y1-y0,.325],{shape:'roller',bore:.201})
+      }
+      const length=end-pocket+thread
+      add('tie'+i,'#10-32 tie · .34 in thread engagement',[u,end-length/2,v],[.19,length,.19],
           {shape:'roller',bore:0,material:'Steel',color:'#515e66'})
-      add('cap'+i,'tie screw drive head',[u,end+.0775,v],[.312,.155,.312],
+      add('cap'+i,'tie screw socket head',[u,end+.0775,v],[.312,.155,.312],
           {shape:'roller',hexBore:.154,material:'Steel',color:'#414d53'})
     })
   }
   const drive=model.drives.find(d=>d.bodies?.includes('Uppermotor'))
-  drive.packaging='WCP-0940 direct drive, 15-lobe socket in 7075 hex. Both X60s inside removable 6061 guards.'
-  model.shooter={mountFaceIn:face,guardOutsideIn:end+.155,backboneSeatIn:seat,shaftEndIn:shank,
-    socketDepthIn:depth,driveRatio:1,service:'Remove four cover screws, shell and posts. Unbolt backbone anchors to withdraw motor and carrier together. Verify cable bend and socket fit on hardware.'}
+  drive.packaging='Recessed WCP-0940 direct drive with 15-lobe sockets and open three-point strike rails.'
+  model.shooter={mountFaceIn:face,guardOutsideIn:end+.155,backboneSeatIn:seat,driveBearingSeatIn:pocket,
+    shaftEndIn:shank-inset,oppositeShaftEndIn:shank,canApertureIn:opening,socketDepthIn:depth,
+    driveRatio:1,service:'Support the drum and saddle before releasing three ties. Remove the open spider, retain the spacers, disconnect leads and unbolt the motor plate. Validate connector bend, tie preload and weld distortion before fabrication.'}
 }

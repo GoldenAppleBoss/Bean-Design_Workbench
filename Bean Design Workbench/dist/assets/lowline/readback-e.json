@@ -1,0 +1,22 @@
+{
+  "instances": 1157,
+  "groups": 12,
+  "definitions": 914,
+  "vendor_instances": 286,
+  "vendor_definitions": 43,
+  "expected_solids": 1759,
+  "invalid_definitions": [],
+  "bytes": 188877700,
+  "roots": 1,
+  "solids": 1759,
+  "bounds_mm": [
+    -412.75,
+    -412.75,
+    -5.62970492620771e-14,
+    412.75,
+    412.75000000000006,
+    649.0559979677464
+  ],
+  "sha256": "b4afb59653260df391468852b6ccb58e2a674aa9a932648d98f7751d82d29f17",
+  "compressedBytes": 36931931
+}

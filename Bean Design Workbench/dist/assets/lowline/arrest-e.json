@@ -1,0 +1,1326 @@
+[
+  {
+    "level": "high",
+    "massKg": 46.5454899,
+    "holdSeconds": 9.529,
+    "dropIn": 0.1917155,
+    "slipIn": 0,
+    "peakN": 929.2903991,
+    "speedAtGround": 0.0076799,
+    "trials": [
+      {
+        "at": 6.077,
+        "dropIn": 0.0000667,
+        "slipIn": 0,
+        "lineN": 118.8323289,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.1655,
+        "dropIn": 0.0000667,
+        "slipIn": 0,
+        "lineN": 458.761241,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.2535,
+        "dropIn": 0.1917155,
+        "slipIn": 0,
+        "lineN": 929.2903991,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.3415,
+        "dropIn": 0.0412126,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.43,
+        "dropIn": 0.1002185,
+        "slipIn": 0,
+        "lineN": 741.6123958,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.518,
+        "dropIn": 0.135894,
+        "slipIn": 0,
+        "lineN": 811.970866,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.606,
+        "dropIn": 0.0749148,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.694,
+        "dropIn": 0.1111565,
+        "slipIn": 0,
+        "lineN": 763.5479617,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.7825,
+        "dropIn": 0.0696429,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.8705,
+        "dropIn": 0.107209,
+        "slipIn": 0,
+        "lineN": 755.6870147,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.9585,
+        "dropIn": 0.0463542,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.0465,
+        "dropIn": 0.0848766,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.135,
+        "dropIn": 0.1404836,
+        "slipIn": 0,
+        "lineN": 820.9039885,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.223,
+        "dropIn": 0.082665,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.311,
+        "dropIn": 0.1192981,
+        "slipIn": 0,
+        "lineN": 779.6893249,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.399,
+        "dropIn": 0.0603552,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.4875,
+        "dropIn": 0.1192982,
+        "slipIn": 0,
+        "lineN": 779.6896174,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.5755,
+        "dropIn": 0.0574326,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.6635,
+        "dropIn": 0.0957113,
+        "slipIn": 0,
+        "lineN": 732.5679793,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.7515,
+        "dropIn": 0.1318595,
+        "slipIn": 0,
+        "lineN": 804.2551522,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.84,
+        "dropIn": 0.0920003,
+        "slipIn": 0,
+        "lineN": 725.0460632,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.928,
+        "dropIn": 0.1276218,
+        "slipIn": 0,
+        "lineN": 796.0209648,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.016,
+        "dropIn": 0.0696909,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.104,
+        "dropIn": 0.1072181,
+        "slipIn": 0,
+        "lineN": 755.706279,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.1925,
+        "dropIn": 0.0675338,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.2805,
+        "dropIn": 0.1072181,
+        "slipIn": 0,
+        "lineN": 755.7062791,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.3685,
+        "dropIn": 0.1404847,
+        "slipIn": 0,
+        "lineN": 820.9063474,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.4565,
+        "dropIn": 0.0840637,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.545,
+        "dropIn": 0.1380668,
+        "slipIn": 0,
+        "lineN": 816.2679366,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.633,
+        "dropIn": 0.0814315,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.721,
+        "dropIn": 0.1192983,
+        "slipIn": 0,
+        "lineN": 779.6896773,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.809,
+        "dropIn": 0.0578686,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.8975,
+        "dropIn": 0.1152008,
+        "slipIn": 0,
+        "lineN": 771.5752812,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.9855,
+        "dropIn": 0.0533491,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.0735,
+        "dropIn": 0.0920003,
+        "slipIn": 0,
+        "lineN": 725.0460647,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.1615,
+        "dropIn": 0.1276218,
+        "slipIn": 0,
+        "lineN": 796.0209654,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.25,
+        "dropIn": 0.1296801,
+        "slipIn": 0,
+        "lineN": 768.3063016,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.338,
+        "dropIn": 0.1084657,
+        "slipIn": 0,
+        "lineN": 758.7634781,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.426,
+        "dropIn": 0.0432317,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 9.514,
+        "dropIn": 0.035517,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      }
+    ]
+  },
+  {
+    "level": "high",
+    "massKg": 51.9173134,
+    "holdSeconds": 9.3915,
+    "dropIn": 0.2480173,
+    "slipIn": 0.0272623,
+    "peakN": 1036.1790129,
+    "speedAtGround": 0.0069313,
+    "trials": [
+      {
+        "at": 6.077,
+        "dropIn": 0.0000598,
+        "slipIn": 0,
+        "lineN": 121.3374626,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.162,
+        "dropIn": 0.0000598,
+        "slipIn": 0,
+        "lineN": 462.2501622,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.2465,
+        "dropIn": 0.2480173,
+        "slipIn": 0.0272623,
+        "lineN": 1036.1790129,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.331,
+        "dropIn": 0.0585199,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.4155,
+        "dropIn": 0.1091395,
+        "slipIn": 0,
+        "lineN": 808.1694334,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.5005,
+        "dropIn": 0.1271648,
+        "slipIn": 0,
+        "lineN": 841.1149913,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.585,
+        "dropIn": 0.1213291,
+        "slipIn": 0,
+        "lineN": 829.3842608,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.6695,
+        "dropIn": 0.1160685,
+        "slipIn": 0,
+        "lineN": 819.2832996,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.754,
+        "dropIn": 0.1086197,
+        "slipIn": 0,
+        "lineN": 805.0968807,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.8385,
+        "dropIn": 0.1010013,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.9235,
+        "dropIn": 0.1110059,
+        "slipIn": 0,
+        "lineN": 809.7173675,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.008,
+        "dropIn": 0.1059909,
+        "slipIn": 0,
+        "lineN": 800.1486597,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.0925,
+        "dropIn": 0.096157,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.177,
+        "dropIn": 0.0913693,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.2615,
+        "dropIn": 0.0820907,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.3465,
+        "dropIn": 0.096157,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.431,
+        "dropIn": 0.0866789,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.5155,
+        "dropIn": 0.0776093,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.6,
+        "dropIn": 0.0689847,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.6845,
+        "dropIn": 0.0608479,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.7695,
+        "dropIn": 0.0732352,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.854,
+        "dropIn": 0.06484,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.9385,
+        "dropIn": 0.0569677,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.023,
+        "dropIn": 0.0462385,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.1075,
+        "dropIn": 0.0378366,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.1925,
+        "dropIn": 0.0532473,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.277,
+        "dropIn": 0.0429828,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.3615,
+        "dropIn": 0.0342299,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.446,
+        "dropIn": 0.1319239,
+        "slipIn": 0,
+        "lineN": 849.2614533,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.5305,
+        "dropIn": 0.1265933,
+        "slipIn": 0,
+        "lineN": 839.2351619,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.6155,
+        "dropIn": 0.0296238,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.7,
+        "dropIn": 0.1291962,
+        "slipIn": 0,
+        "lineN": 844.1384897,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.7845,
+        "dropIn": 0.1213344,
+        "slipIn": 0,
+        "lineN": 829.299567,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.869,
+        "dropIn": 0.116147,
+        "slipIn": 0,
+        "lineN": 819.4926029,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.9535,
+        "dropIn": 0.1059929,
+        "slipIn": 0,
+        "lineN": 800.1555928,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 9.0385,
+        "dropIn": 0.116147,
+        "slipIn": 0,
+        "lineN": 819.4926029,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 9.123,
+        "dropIn": 0.1110142,
+        "slipIn": 0,
+        "lineN": 809.743408,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 9.2075,
+        "dropIn": 0.1127224,
+        "slipIn": 0,
+        "lineN": 811.3617161,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 9.292,
+        "dropIn": 0.2278738,
+        "slipIn": 0,
+        "lineN": 970.3241766,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 9.3765,
+        "dropIn": 0.1162015,
+        "slipIn": 0,
+        "lineN": 821.5181143,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      }
+    ]
+  },
+  {
+    "level": "medium",
+    "massKg": 46.5454899,
+    "holdSeconds": 8.8655,
+    "dropIn": 0.195353,
+    "slipIn": 0,
+    "peakN": 882.7732884,
+    "speedAtGround": 0.1175317,
+    "trials": [
+      {
+        "at": 6.077,
+        "dropIn": 0.0000667,
+        "slipIn": 0,
+        "lineN": 118.8323289,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.1485,
+        "dropIn": 0.0000667,
+        "slipIn": 0,
+        "lineN": 364.4635366,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.2195,
+        "dropIn": 0.195353,
+        "slipIn": 0,
+        "lineN": 882.7732884,
+        "brakeNm": 16,
+        "impactMps": 0.1175317
+      },
+      {
+        "at": 6.2905,
+        "dropIn": 0.1604367,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.3615,
+        "dropIn": 0.0928902,
+        "slipIn": 0,
+        "lineN": 726.165275,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.433,
+        "dropIn": 0.1190126,
+        "slipIn": 0,
+        "lineN": 778.9287878,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.504,
+        "dropIn": 0.0730537,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.575,
+        "dropIn": 0.1239939,
+        "slipIn": 0,
+        "lineN": 788.9855622,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.646,
+        "dropIn": 0.081321,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.7175,
+        "dropIn": 0.0553809,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.7885,
+        "dropIn": 0.1111494,
+        "slipIn": 0,
+        "lineN": 763.534241,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.8595,
+        "dropIn": 0.0657978,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 6.9305,
+        "dropIn": 0.1193115,
+        "slipIn": 0,
+        "lineN": 779.7175075,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.0015,
+        "dropIn": 0.0750276,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.073,
+        "dropIn": 0.0513332,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.144,
+        "dropIn": 0.1072168,
+        "slipIn": 0,
+        "lineN": 755.7035984,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.215,
+        "dropIn": 0.0603555,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.286,
+        "dropIn": 0.115201,
+        "slipIn": 0,
+        "lineN": 771.5757905,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.3575,
+        "dropIn": 0.0920004,
+        "slipIn": 0,
+        "lineN": 725.0462759,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.4285,
+        "dropIn": 0.1404847,
+        "slipIn": 0,
+        "lineN": 820.9063556,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.4995,
+        "dropIn": 0.0994802,
+        "slipIn": 0,
+        "lineN": 740.1684291,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.5705,
+        "dropIn": 0.0555221,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.642,
+        "dropIn": 0.1276218,
+        "slipIn": 0,
+        "lineN": 796.0209695,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.713,
+        "dropIn": 0.0848778,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.784,
+        "dropIn": 0.1361496,
+        "slipIn": 0,
+        "lineN": 812.573353,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.855,
+        "dropIn": 0.0957113,
+        "slipIn": 0,
+        "lineN": 732.567987,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.926,
+        "dropIn": 0.0513362,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 7.9975,
+        "dropIn": 0.1234441,
+        "slipIn": 0,
+        "lineN": 787.8218958,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.0685,
+        "dropIn": 0.0814315,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.1395,
+        "dropIn": 0.1318595,
+        "slipIn": 0,
+        "lineN": 804.2551562,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.2105,
+        "dropIn": 0.0920003,
+        "slipIn": 0,
+        "lineN": 725.0460646,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.282,
+        "dropIn": 0.0657753,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.353,
+        "dropIn": 0.1192983,
+        "slipIn": 0,
+        "lineN": 779.6896773,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.424,
+        "dropIn": 0.0752637,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.495,
+        "dropIn": 0.1276218,
+        "slipIn": 0,
+        "lineN": 796.0209654,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.5665,
+        "dropIn": 0.1072181,
+        "slipIn": 0,
+        "lineN": 755.7062791,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.6375,
+        "dropIn": 0.1281004,
+        "slipIn": 0,
+        "lineN": 789.7864371,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.7085,
+        "dropIn": 0.1862101,
+        "slipIn": 0,
+        "lineN": 845.6089171,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.7795,
+        "dropIn": 0.1292392,
+        "slipIn": 0,
+        "lineN": 792.3337158,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      },
+      {
+        "at": 8.8505,
+        "dropIn": 0.0273652,
+        "slipIn": 0,
+        "lineN": 719.3194863,
+        "brakeNm": 16,
+        "impactMps": 0.0076799
+      }
+    ]
+  },
+  {
+    "level": "medium",
+    "massKg": 51.9173134,
+    "holdSeconds": 8.8235,
+    "dropIn": 0.2413039,
+    "slipIn": 0,
+    "peakN": 939.2770178,
+    "speedAtGround": 0.1206606,
+    "trials": [
+      {
+        "at": 6.077,
+        "dropIn": 0.0000598,
+        "slipIn": 0,
+        "lineN": 121.3374626,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.1475,
+        "dropIn": 0.0000598,
+        "slipIn": 0,
+        "lineN": 379.6299706,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.2175,
+        "dropIn": 0.169266,
+        "slipIn": 0,
+        "lineN": 861.8636223,
+        "brakeNm": 16,
+        "impactMps": 0.1206606
+      },
+      {
+        "at": 6.2875,
+        "dropIn": 0.2413039,
+        "slipIn": 0,
+        "lineN": 906.0645336,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.3575,
+        "dropIn": 0.0493328,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.4275,
+        "dropIn": 0.1043426,
+        "slipIn": 0,
+        "lineN": 798.9424536,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.4975,
+        "dropIn": 0.1061065,
+        "slipIn": 0,
+        "lineN": 800.7800406,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.5675,
+        "dropIn": 0.1209033,
+        "slipIn": 0,
+        "lineN": 827.9317857,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.6375,
+        "dropIn": 0.1318039,
+        "slipIn": 0,
+        "lineN": 848.8572816,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.7075,
+        "dropIn": 0.0371259,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.7775,
+        "dropIn": 0.0462157,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.8475,
+        "dropIn": 0.0608192,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.9175,
+        "dropIn": 0.0689824,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 6.9875,
+        "dropIn": 0.082095,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.058,
+        "dropIn": 0.1110159,
+        "slipIn": 0,
+        "lineN": 809.7487274,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.128,
+        "dropIn": 0.1213341,
+        "slipIn": 0,
+        "lineN": 829.2987183,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.198,
+        "dropIn": 0.1319235,
+        "slipIn": 0,
+        "lineN": 849.2601781,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.268,
+        "dropIn": 0.0369753,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.338,
+        "dropIn": 0.0496738,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.408,
+        "dropIn": 0.0608479,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.478,
+        "dropIn": 0.0732352,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.548,
+        "dropIn": 0.0820905,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.618,
+        "dropIn": 0.091369,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.688,
+        "dropIn": 0.104052,
+        "slipIn": 0,
+        "lineN": 796.4419815,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.758,
+        "dropIn": 0.1146823,
+        "slipIn": 0,
+        "lineN": 816.6958587,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.828,
+        "dropIn": 0.1213344,
+        "slipIn": 0,
+        "lineN": 829.2995663,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.898,
+        "dropIn": 0.1319239,
+        "slipIn": 0,
+        "lineN": 849.2614536,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 7.9685,
+        "dropIn": 0.0608479,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.0385,
+        "dropIn": 0.0732352,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.1085,
+        "dropIn": 0.0820905,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.1785,
+        "dropIn": 0.096157,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.2485,
+        "dropIn": 0.1059929,
+        "slipIn": 0,
+        "lineN": 800.1555928,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.3185,
+        "dropIn": 0.116147,
+        "slipIn": 0,
+        "lineN": 819.4926029,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.3885,
+        "dropIn": 0.1265933,
+        "slipIn": 0,
+        "lineN": 839.2351619,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.4585,
+        "dropIn": 0.0272194,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.5285,
+        "dropIn": 0.0398948,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.5985,
+        "dropIn": 0.0496738,
+        "slipIn": 0,
+        "lineN": 792.4336911,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.6685,
+        "dropIn": 0.1741098,
+        "slipIn": 0,
+        "lineN": 889.6387504,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.7385,
+        "dropIn": 0.1722231,
+        "slipIn": 0,
+        "lineN": 939.2770178,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      },
+      {
+        "at": 8.8085,
+        "dropIn": 0.1035749,
+        "slipIn": 0,
+        "lineN": 794.5051335,
+        "brakeNm": 16,
+        "impactMps": 0.0069313
+      }
+    ]
+  }
+]

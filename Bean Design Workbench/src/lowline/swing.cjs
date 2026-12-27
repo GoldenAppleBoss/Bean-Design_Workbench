@@ -1,10 +1,10 @@
-// Lowline Summit D deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit E deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-d.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-e.json')))
 // Swerve centers are wheel contact datums. Their collision boxes must use
 // the asymmetric installed solid extent, not the stock span around zero.
 function steeringEnvelope(){

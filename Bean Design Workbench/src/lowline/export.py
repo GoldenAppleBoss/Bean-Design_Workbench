@@ -355,7 +355,7 @@ def write_step(model, target, spec):
         TDataStd_Name.Set_s(instance, S(label))
     st.UpdateAssemblies()
     writer = STEPCAFControl_Writer()
-    if model.get('revision') == 'summit-d':
+    if model.get('revision') == 'summit-e':
         # Keep the analytic surfaces and 3D edge curves. Avoid duplicating
         # a 2D parameter curve on every face in the large supplier pack.
         from OCP.Interface import Interface_Static

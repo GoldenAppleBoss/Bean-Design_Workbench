@@ -75,7 +75,7 @@
    if(id==='biobean6.2')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.2)
    if(id==='biobean6.3')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.3)
    if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.4)
-   // Summit D is a full, standalone gzip archive, outside the legacy
+   // Summit E is a full, standalone gzip archive, outside the legacy
    // delta catalog. Stream it into a blob without building a second 491 MB array.
    if(id==='summit'){
     const url=new URL('../'+path,root)
@@ -83,9 +83,9 @@
     if(!globalThis.DecompressionStream){a.href=url.href;a.download=name+'.step.gz'}
     else{
      const r=await fetch(url)
-     if(!r.ok)throw Error('Cannot load the Summit D assembly ('+r.status+')')
+     if(!r.ok)throw Error('Cannot load the Summit E assembly ('+r.status+')')
      const file=await new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/step'}}).blob()
-     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('Incomplete Summit D STEP file')
+     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('Incomplete Summit E STEP file')
      a.download=name+'.step';a.href=URL.createObjectURL(file)
      setTimeout(()=>URL.revokeObjectURL(a.href),60000)
     }

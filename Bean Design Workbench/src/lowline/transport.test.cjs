@@ -4,7 +4,7 @@ require('./transport.js')
 const folder=path.join(__dirname,'../../dist/assets/lowline/')
 const traces=process.argv[3]
 if(traces)fs.mkdirSync(traces,{recursive:true})
-const robot=require(folder+'summit-d.json')
+const robot=require(folder+'summit-e.json')
 require(folder+'low-vendor.js')
 assert.deepEqual(robot.transport,LowFeed.arch)
 assert.throws(()=>LowFeed.run({dt:0}))
@@ -84,7 +84,7 @@ inspection.withSixLb=(installed+reserve+.142*6)/.45359237
 const run={inspection,defaults:LowFeed.run().options,cases:results}
 if(process.argv[2]){
  run.climb=JSON.parse(fs.readFileSync(process.argv[2])).summary
- fs.writeFileSync(path.join(folder,'results-d.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
+ fs.writeFileSync(path.join(folder,'results-e.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
 }
 console.log('Captured / released / through / time / automatic fallback')
 for(const [k,v] of Object.entries(summary))console.log(k,...v)

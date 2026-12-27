@@ -1,0 +1,1034 @@
+{
+ "scope": "Independent mechanical spot review of Lowline Summit E. Prototype only. No manufacturing release.",
+ "method": [
+  "Recover selected named occurrences from original AP214, including assembly placement chains. Transfer geometry with OCCT and measure dimensions, axial extents and minimum separation in mm. D and E have different stop support and motor mounting.",
+  "For 113 selected pairs in regenerated installed B-reps, compare closest distance and common volume. Each checks value is [gap_mm, common_mm3]. The shield-to-motor and shaft-to-motor fits use unscaled supplier geometry. AABB overlap along Y does not by itself establish torque capacity.",
+  "Rotate each moving cheek about its journal in 13 equally spaced poses over 103.5 degrees. Record [minimum gap in mm, first sample attaining minimum]. Hardware outside these pairs and intersample contacts remain unverified.",
+  "Read the selected installed solids from the E STEP, individually translate each in a disposable STEP, reopen and recover the displacement by centroid. Apply each recovered shift to the corresponding datum in a fresh copy of the registered model, recompute deployment and contact geometry, and replay the same transport model. This tests sensitivity of selected degrees of freedom. The simulator does not autonomously ingest arbitrary STEP edits.",
+  "Independently differentiate the linked centers of mass to predict gravitational torque at 129 configurations. Reconstruct opening-plane crossings from each trajectory by interpolation, independently of event labels. Vary friction from 0.92 to 0.23 and separately halve the nominal time step to 1/3600 s.",
+  "Separately inspect the WCP X60 tapped holes and the vendor #10-32 screw. The 2.413 mm major radius overlaps the 2.019 mm tapped pilot. The thread root measures 1.897 mm. Tip depth is 7.1375 mm in an 8.0645 mm pilot. A raw common-volume boolean on these detailed threads returned the full bolt volume, inconsistent with the measured exposed head, and was excluded from rigid-part collision counts."
+ ],
+ "limits": [
+  "Validate machining tolerance, axial retention and welds. The 0.0254 mm radial journal clearance and 0.0133 mm spline gap are nominal.",
+  "No verification of reducer availability, fold transmission torque capacity, cable bend space or impact load survival.",
+  "Uses the project solver for dynamics. No independent full-contact solver, full-robot clash certificate, complete stage-gate audit or physical test."
+ ],
+ "STEP_D": {
+  "source": "STEP reimport, selected original OCCT AP214 occurrences",
+  "dims": "mm",
+  "model_sha256": "3235d897c95f1fb6bc8603cee8fc4a0211f21297972e2a406e6dd5dfd3cb9612",
+  "step_sha256": "95f56caa2ce1c82a284a15feb08f8e1955a6780124a7395868f2bea4f8f20e2f",
+  "bearings": {
+   "L": {
+    "fixed_thickness": 5.556249999999977,
+    "moving_thickness": 6.0,
+    "sleeve_axial_overlap": 6.0,
+    "radial_gap": 0.1142999999999774,
+    "sleeve_to_fixed": 5.684341886080802e-14,
+    "stationary_to_moving": 4.794250000000034,
+    "pin_gap_i198": 0.41333362767010384,
+    "pin_gap_i201": 85.54474132114566
+   },
+   "R": {
+    "fixed_thickness": 5.556249999999977,
+    "moving_thickness": 6.0,
+    "sleeve_axial_overlap": 6.0,
+    "radial_gap": 0.1142999999999774,
+    "sleeve_to_fixed": 5.684341886080802e-14,
+    "stationary_to_moving": 4.794250000000034,
+    "pin_gap_i173": 0.41333362767008186,
+    "pin_gap_i176": 85.54474132114566
+   }
+  },
+  "motors": {
+   "Upper": {
+    "bounds": [
+     -196.93718309033,
+     199.18134989099983,
+     465.03767690967004,
+     -136.81881690966097,
+     311.1614936234392,
+     530.912156797906
+    ],
+    "side_margin": 15.863506376560792,
+    "rear_margin": 130.08781690966998,
+    "axial_overlap": 29.164650109000178
+   },
+   "Lower": {
+    "bounds": [
+     -316.06318309032997,
+     -311.1614936234392,
+     259.622203202094,
+     -255.944816909661,
+     -199.18134989099983,
+     325.49668309033
+    ],
+    "side_margin": 15.863506376560792,
+    "rear_margin": 10.961816909670006,
+    "axial_overlap": 29.164650109000178
+   }
+  }
+ },
+ "STEP_E": {
+  "source": "STEP reimport, selected original OCCT AP214 occurrences",
+  "dims": "mm",
+  "model_sha256": "78c592e25b83566383b2f743e714f78087463568e77d66cc3e1cc1beada63606",
+  "step_sha256": "b4afb59653260df391468852b6ccb58e2a674aa9a932648d98f7751d82d29f17",
+  "bearings": {
+   "L": {
+    "fixed_thickness": 6.350000000000023,
+    "moving_thickness": 6.0,
+    "sleeve_axial_overlap": 5.949200000000019,
+    "radial_gap": 0.025399999999974214,
+    "sleeve_to_fixed": 0.0,
+    "stationary_to_moving": 4.000499999999988,
+    "pin_gap_i198": 0.025399999999949224,
+    "pin_gap_i201": 0.025399999999933698,
+    "return_to_beam": 0.0,
+    "return_to_fixed": 0.0,
+    "dogs": [
+     {
+      "cheek_overlap": 5.8729999999999905,
+      "flange_overlap": 1.7017999999999915,
+      "gap": 3.860333628460841e-12
+     },
+     {
+      "cheek_overlap": 5.8729999999999905,
+      "flange_overlap": 1.7017999999999915,
+      "gap": 5.6559201766503975e-12
+     }
+    ]
+   },
+   "R": {
+    "fixed_thickness": 6.350000000000023,
+    "moving_thickness": 6.0,
+    "sleeve_axial_overlap": 6.0,
+    "radial_gap": 0.02539999999999054,
+    "sleeve_to_fixed": 0.0,
+    "stationary_to_moving": 4.000499999999988,
+    "pin_gap_i173": 0.02539999999994643,
+    "pin_gap_i176": 0.025399999999924726,
+    "return_to_beam": 0.0,
+    "return_to_fixed": 0.0
+   }
+  },
+  "motors": {
+   "Upper": {
+    "bounds": [
+     -196.93718309033,
+     141.70749989099986,
+     465.03767690967004,
+     -136.818816809661,
+     253.68764362343913,
+     530.912156797906
+    ],
+    "side_margin": 73.33735637656085,
+    "rear_margin": 130.08781690966998,
+    "axial_overlap": 29.16465010900012,
+    "guard_projection": 5.519356376560921,
+    "backbone_gap": 2.305443072502319,
+    "guard_gap": 2.3443799909999825
+   },
+   "Lower": {
+    "bounds": [
+     -316.06318309032997,
+     -253.68764362343913,
+     259.622203202094,
+     -255.94481680966103,
+     -141.70749989099986,
+     325.49668309033
+    ],
+    "side_margin": 73.33735637656085,
+    "rear_margin": 10.961816909670006,
+    "axial_overlap": 29.16465010900012,
+    "guard_projection": 5.519356376560864,
+    "backbone_gap": 2.3054430725023125,
+    "guard_gap": 2.3443799909999825
+   }
+  }
+ },
+ "installed_pairs": {
+  "model_sha256": "78c592e25b83566383b2f743e714f78087463568e77d66cc3e1cc1beada63606",
+  "source": "generated solids",
+  "open": [],
+  "checks": {
+   "i188/pivot-guide-L": [
+    0.0,
+    0.0
+   ],
+   "pivot-guide-L/cheekL": [
+    0.0254,
+    0
+   ],
+   "i188/cheekL": [
+    4.0005,
+    0
+   ],
+   "i188/Hinge-L-return": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-return/s183": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar1/s184": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar1/i188": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar1/Hinge-L-stud1": [
+    0.0127,
+    0
+   ],
+   "Hinge-L-stud1/Hinge-L-head1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-stud1/s184": [
+    0.4826,
+    0
+   ],
+   "i188/Hinge-L-stud1": [
+    0.4826,
+    0
+   ],
+   "Hinge-L-stud1/Hinge-L-nut1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-dog1/cheekL": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-dog1/Hinge-L-drive": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar-1/s184": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar-1/i188": [
+    0.0,
+    0.0
+   ],
+   "Lmotor-pillar-1/Hinge-L-stud-1": [
+    0.0127,
+    0
+   ],
+   "Hinge-L-stud-1/Hinge-L-head-1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-stud-1/s184": [
+    0.4826,
+    0
+   ],
+   "i188/Hinge-L-stud-1": [
+    0.4826,
+    0
+   ],
+   "Hinge-L-stud-1/Hinge-L-nut-1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-dog-1/cheekL": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-dog-1/Hinge-L-drive": [
+    0.0,
+    0.0
+   ],
+   "i198/i188": [
+    0.0254,
+    0
+   ],
+   "i201/i188": [
+    0.0254,
+    0
+   ],
+   "pivot-guide-L/Hinge-L-drive": [
+    0.0762,
+    0
+   ],
+   "Hinge-L-drive/pivot-adapter-L": [
+    0.0254,
+    0
+   ],
+   "pivot-guide-L/Hinge-L-thrust": [
+    0.0,
+    0.0
+   ],
+   "Hinge-L-thrust/cheekL": [
+    0.1016,
+    0
+   ],
+   "i163/pivot-guide-R": [
+    0.0,
+    0.0
+   ],
+   "pivot-guide-R/cheekR": [
+    0.0254,
+    0
+   ],
+   "i163/cheekR": [
+    4.0005,
+    0
+   ],
+   "i163/Hinge-R-return": [
+    0.0,
+    0.0
+   ],
+   "Hinge-R-return/s158": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar1/s159": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar1/i163": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar1/Hinge-R-stud1": [
+    0.0127,
+    0
+   ],
+   "Hinge-R-stud1/Hinge-R-head1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-R-stud1/s159": [
+    0.4826,
+    0
+   ],
+   "i163/Hinge-R-stud1": [
+    0.4826,
+    0
+   ],
+   "Hinge-R-stud1/Hinge-R-nut1": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar-1/s159": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar-1/i163": [
+    0.0,
+    0.0
+   ],
+   "Rmotor-pillar-1/Hinge-R-stud-1": [
+    0.0127,
+    0
+   ],
+   "Hinge-R-stud-1/Hinge-R-head-1": [
+    0.0,
+    0.0
+   ],
+   "Hinge-R-stud-1/s159": [
+    0.4826,
+    0
+   ],
+   "i163/Hinge-R-stud-1": [
+    0.4826,
+    0
+   ],
+   "Hinge-R-stud-1/Hinge-R-nut-1": [
+    0.0,
+    0.0
+   ],
+   "i173/i163": [
+    0.0254,
+    0
+   ],
+   "i176/i163": [
+    0.0254,
+    0
+   ],
+   "pivot-guide-R/Hinge-R-thrust": [
+    0.0,
+    0.0
+   ],
+   "Hinge-R-thrust/cheekR": [
+    0.1016,
+    0
+   ],
+   "cheekR/Hinge-R-retainer": [
+    0.1016,
+    0
+   ],
+   "Uppermotor/s355": [
+    0.0,
+    0.0
+   ],
+   "Uppermotor/launch-1-carrier": [
+    4.7625,
+    0
+   ],
+   "Uppermotor/launch-1-saddle": [
+    7.140455,
+    0
+   ],
+   "Uppermotor/launch-1-guard": [
+    2.34438,
+    0
+   ],
+   "Uppermotor/bankL": [
+    2.305443,
+    0
+   ],
+   "Uppermotor/Upperdrum": [
+    0.013319,
+    0
+   ],
+   "Uppermotor/launch-1-leg0": [
+    8.078947,
+    0
+   ],
+   "Uppermotor/launch-1-tie0": [
+    9.793447,
+    0
+   ],
+   "Uppermotor/launch-1-rail0": [
+    8.742382,
+    0
+   ],
+   "Uppermotor/launch-1-leg1": [
+    7.830936,
+    0
+   ],
+   "Uppermotor/launch-1-tie1": [
+    9.545436,
+    0
+   ],
+   "Uppermotor/launch-1-rail1": [
+    8.506537,
+    0
+   ],
+   "Uppermotor/launch-1-leg2": [
+    5.931246,
+    0
+   ],
+   "Uppermotor/launch-1-tie2": [
+    7.645746,
+    0
+   ],
+   "Uppermotor/launch-1-rail2": [
+    6.595008,
+    0
+   ],
+   "launch-1-leg0/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-leg0/s355": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail0/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail0/launch-1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch-1-leg1/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-leg1/s355": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail1/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail1/launch-1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch-1-leg2/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-leg2/s355": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail2/bankL": [
+    0.0,
+    0.0
+   ],
+   "launch-1-rail2/launch-1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch-1-saddle/Upperdrum-B1": [
+    0.0,
+    0.0
+   ],
+   "launch-1-saddle/launch-1-carrier": [
+    0.0,
+    0.0
+   ],
+   "launch-1-carrier/s355": [
+    0.0,
+    0.0
+   ],
+   "Lowermotor/s336": [
+    0.0,
+    0.0
+   ],
+   "Lowermotor/launch--1-carrier": [
+    4.7625,
+    0
+   ],
+   "Lowermotor/launch--1-saddle": [
+    7.140455,
+    0
+   ],
+   "Lowermotor/launch--1-guard": [
+    2.34438,
+    0
+   ],
+   "Lowermotor/bankR": [
+    2.305443,
+    0
+   ],
+   "Lowermotor/Lowerdrum": [
+    0.013319,
+    0
+   ],
+   "Lowermotor/launch--1-leg0": [
+    8.078947,
+    0
+   ],
+   "Lowermotor/launch--1-tie0": [
+    9.793447,
+    0
+   ],
+   "Lowermotor/launch--1-rail0": [
+    8.742382,
+    0
+   ],
+   "Lowermotor/launch--1-leg1": [
+    7.830936,
+    0
+   ],
+   "Lowermotor/launch--1-tie1": [
+    9.545436,
+    0
+   ],
+   "Lowermotor/launch--1-rail1": [
+    8.506537,
+    0
+   ],
+   "Lowermotor/launch--1-leg2": [
+    5.931246,
+    0
+   ],
+   "Lowermotor/launch--1-tie2": [
+    7.645746,
+    0
+   ],
+   "Lowermotor/launch--1-rail2": [
+    6.595008,
+    0
+   ],
+   "launch--1-leg0/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-leg0/s336": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail0/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail0/launch--1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch--1-leg1/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-leg1/s336": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail1/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail1/launch--1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch--1-leg2/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-leg2/s336": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail2/bankR": [
+    0.0,
+    0.0
+   ],
+   "launch--1-rail2/launch--1-guard": [
+    0.0,
+    0.0
+   ],
+   "launch--1-saddle/Lowerdrum-B-1": [
+    0.0,
+    0.0
+   ],
+   "launch--1-saddle/launch--1-carrier": [
+    0.0,
+    0.0
+   ],
+   "launch--1-carrier/s336": [
+    0.0,
+    0.0
+   ]
+  },
+  "L": {
+   "fixed_mm": 6.350000000000023,
+   "moving_mm": 6.0,
+   "sleeve_diam_mm": 21.5392,
+   "bore_diam_mm": 21.59,
+   "radial_gap_mm": 0.025399999999999423,
+   "journal_overlap_mm": 5.949199999999962,
+   "dog1": {
+    "cheek_mm": 5.873000000000047,
+    "drive_mm": 1.7017999999999915
+   },
+   "dog-1": {
+    "cheek_mm": 5.873000000000047,
+    "drive_mm": 1.7017999999999915
+   },
+   "i198_overlap_mm": 6.350000000000023,
+   "i201_overlap_mm": 6.350000000000023,
+   "13_pose_min_gap_mm_sample": {
+    "pivot-guide-L": [
+     0.0254,
+     10
+    ],
+    "i188": [
+     4.0005,
+     0
+    ],
+    "Hinge-L-return": [
+     27.511624,
+     0
+    ],
+    "Hinge-L-thrust": [
+     0.1016,
+     0
+    ],
+    "pivot-screw-L1": [
+     1.5875,
+     0
+    ],
+    "pivot-screw-L-1": [
+     1.5875,
+     0
+    ]
+   }
+  },
+  "R": {
+   "fixed_mm": 6.350000000000023,
+   "moving_mm": 6.0,
+   "sleeve_diam_mm": 21.5392,
+   "bore_diam_mm": 21.59,
+   "radial_gap_mm": 0.025399999999999423,
+   "journal_overlap_mm": 6.0,
+   "i173_overlap_mm": 6.350000000000023,
+   "i176_overlap_mm": 6.350000000000023,
+   "13_pose_min_gap_mm_sample": {
+    "pivot-guide-R": [
+     0.0254,
+     11
+    ],
+    "i163": [
+     4.0005,
+     0
+    ],
+    "Hinge-R-return": [
+     27.511624,
+     0
+    ],
+    "Hinge-R-thrust": [
+     0.1016,
+     0
+    ],
+    "pivot-screw-R1": [
+     1.5875,
+     0
+    ],
+    "pivot-screw-R-1": [
+     1.5875,
+     0
+    ]
+   }
+  },
+  "Uppermotor": {
+   "bounds_mm": [
+    -196.93718319033889,
+    141.70749989099997,
+    465.0376769096611,
+    -136.8188168096611,
+    253.68764362344035,
+    530.9121567979058
+   ],
+   "side_margin_mm": 73.33735637655963,
+   "long_margin_mm": 130.0878168096611,
+   "shaft_overlap_mm": 29.164650109000036,
+   "guard_projection_mm": 5.519356376559699
+  },
+  "Lowermotor": {
+   "bounds_mm": [
+    -316.0631830903389,
+    -253.68764362344035,
+    259.6222032020942,
+    -255.9448169096611,
+    -141.70749989099997,
+    325.49668309033893
+   ],
+   "side_margin_mm": 73.33735637655963,
+   "long_margin_mm": 10.961816909661081,
+   "shaft_overlap_mm": 29.164650109000064,
+   "guard_projection_mm": 5.519356376559642
+  }
+ },
+ "challenges": {
+  "source": "78c592e25b83566383b2f743e714f78087463568e77d66cc3e1cc1beada63606",
+  "controls": {
+   "Guard-tube": {
+    "control": {
+     "cg": [
+      226.80191799999858,
+      -1.0286980436575287e-14,
+      618.5939419999963
+     ],
+     "volume_mm3": 190540.58666016685,
+     "extents": [
+      210.74687485973,
+      -295.3385,
+      600.1928133927098,
+      242.85696114026,
+      295.3385,
+      636.9950706072808
+     ]
+    },
+    "intervention": {
+     "cg": [
+      283.199373383055,
+      6.935857178813778e-15,
+      632.1337731036335
+     ],
+     "volume_mm3": 190540.58665992547,
+     "extents": [
+      267.1443302427939,
+      -295.3385,
+      613.73264449635,
+      299.25441652332,
+      295.3385,
+      650.53490171092
+     ]
+    },
+    "requested_mm": [
+     56.39745538306525,
+     0,
+     13.53983110364251
+    ],
+    "recovered_mm": [
+     56.39745538305641,
+     1.7222837615389065e-14,
+     13.539831103637198
+    ]
+   },
+   "Lowerdrum": {
+    "control": {
+     "cg": [
+      -286.0039999999883,
+      33.361788082898116,
+      292.0999999999971
+     ],
+     "volume_mm3": 53087.97080902133,
+     "extents": [
+      -292.3413000000028,
+      -170.87215,
+      285.2801,
+      -279.66669999999726,
+      228.34600000000003,
+      298.91990000000004
+     ]
+    },
+    "intervention": {
+     "cg": [
+      -286.00399999998825,
+      33.36178808289815,
+      262.0999999999969
+     ],
+     "volume_mm3": 53087.9708090214,
+     "extents": [
+      -292.3413000000028,
+      -170.87215,
+      255.28010000000003,
+      -279.66669999999726,
+      228.34600000000003,
+      268.91990000000004
+     ]
+    },
+    "requested_mm": [
+     0,
+     0,
+     -30
+    ],
+    "recovered_mm": [
+     5.684341886080802e-14,
+     3.552713678800501e-14,
+     -30.000000000000227
+    ]
+   },
+   "cheekL": {
+    "control": {
+     "cg": [
+      215.17123981470917,
+      298.33850000000007,
+      461.33040223552445
+     ],
+     "volume_mm3": 281502.7030618811,
+     "extents": [
+      93.03709381175989,
+      295.3385,
+      220.90940429182888,
+      300.41260332505,
+      301.3385,
+      649.05599796774
+     ]
+    },
+    "intervention": {
+     "cg": [
+      215.17123981470934,
+      298.33850000000024,
+      511.33040223552473
+     ],
+     "volume_mm3": 281502.70306188107,
+     "extents": [
+      93.03709381175989,
+      295.3385,
+      270.9094042918289,
+      300.41260332505,
+      301.3385,
+      699.05599796774
+     ]
+    },
+    "requested_mm": [
+     0,
+     0,
+     50
+    ],
+    "recovered_mm": [
+     1.7053025658242404e-13,
+     1.7053025658242404e-13,
+     50.000000000000284
+    ]
+   }
+  },
+  "samples": {
+   "baseline": {
+    "force_N": {
+     "bash": 0,
+     "lower": 96.06,
+     "upper": 99.044
+    },
+    "reported": 6,
+    "rec": 6,
+    "cross": {
+     "0": [
+      -4.25,
+      46.21928061113475,
+      true
+     ],
+     "1": [
+      4.25,
+      46.21928061113475,
+      true
+     ],
+     "2": [
+      -4.25,
+      46.30231013596314,
+      true
+     ],
+     "3": [
+      4.25,
+      46.30231013596314,
+      true
+     ],
+     "4": [
+      -4.25,
+      46.18941436661074,
+      true
+     ],
+     "5": [
+      4.25,
+      46.18941436661074,
+      true
+     ]
+    },
+    "gravityNm": 10.363553707760095,
+    "foldSample": 0.1754476040049504,
+    "openTime": 0.4666666666666667,
+    "minV": 10.606093532051753
+   },
+   "Guard-tube": {
+    "force_N": {
+     "bash": 51.268,
+     "lower": 0,
+     "upper": 0
+    },
+    "reported": 0,
+    "rec": 0,
+    "cross": {},
+    "gravityNm": 10.36355370774609,
+    "foldSample": 0.1775484802834628,
+    "openTime": 0.4666666666666667,
+    "minV": 10.611552539253662
+   },
+   "Lowerdrum": {
+    "force_N": {
+     "bash": 0,
+     "lower": 15.478,
+     "upper": 0
+    },
+    "reported": 0,
+    "rec": 0,
+    "cross": {},
+    "gravityNm": 10.363553707760095,
+    "foldSample": 0.1754476040049504,
+    "openTime": 0.4666666666666667,
+    "minV": 10.610221956275783
+   },
+   "cheekL": {
+    "force_N": {
+     "bash": 0,
+     "lower": 96.06,
+     "upper": 99.043
+    },
+    "reported": 6,
+    "rec": 6,
+    "cross": {
+     "0": [
+      -4.25,
+      46.218321462390726,
+      true
+     ],
+     "1": [
+      4.25,
+      46.218321462390726,
+      true
+     ],
+     "2": [
+      -4.25,
+      46.30112254344392,
+      true
+     ],
+     "3": [
+      4.25,
+      46.30112254344392,
+      true
+     ],
+     "4": [
+      -4.25,
+      46.18828443502871,
+      true
+     ],
+     "5": [
+      4.25,
+      46.18828443502871,
+      true
+     ]
+    },
+    "gravityNm": 10.740701079039441,
+    "foldSample": 0.17120967520996824,
+    "openTime": 0.48333333333333334,
+    "minV": 10.601637140395093
+   },
+   "friction": {
+    "force_N": {
+     "bash": 0,
+     "lower": 0,
+     "upper": 0
+    },
+    "reported": 0,
+    "rec": 0,
+    "cross": {},
+    "gravityNm": 10.363553707760095,
+    "foldSample": 0.1754476040049504,
+    "openTime": 0.4666666666666667,
+    "minV": 10.611552539253662
+   },
+   "refinement": {
+    "force_N": {
+     "bash": 0,
+     "lower": 95.949,
+     "upper": 99.16
+    },
+    "reported": 6,
+    "rec": 6,
+    "cross": {
+     "0": [
+      -4.25,
+      45.926857012671015,
+      true
+     ],
+     "1": [
+      4.25,
+      45.926857012671015,
+      true
+     ],
+     "2": [
+      -4.25,
+      45.928495083273404,
+      true
+     ],
+     "3": [
+      4.25,
+      45.928495083273404,
+      true
+     ],
+     "4": [
+      -4.25,
+      45.920082927551704,
+      true
+     ],
+     "5": [
+      4.25,
+      45.920082927551704,
+      true
+     ]
+    },
+    "gravityNm": 10.363553707760095,
+    "foldSample": 0.174528549599278,
+    "openTime": 0.4666666666666667,
+    "minV": 10.602327837699477
+   }
+  },
+  "gravityMaxNmError129": 3.970885842363714e-10
+ }
+}

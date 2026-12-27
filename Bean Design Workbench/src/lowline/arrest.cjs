@@ -1,7 +1,7 @@
 // Test loss of power at different ratchet phases instead of inferring
 // the restraint margin from a single interruption.
 const assert=require('node:assert/strict'),fs=require('node:fs')
-const model=require('../../dist/assets/lowline/summit-d.json')
+const model=require('../../dist/assets/lowline/summit-e.json')
 const {run}=require('./climb.js')
 const report=[]
 for(const level of ['high','medium']){
@@ -23,5 +23,5 @@ for(const level of ['high','medium']){
   report.push({...summary,trials})
  }
 }
-fs.writeFileSync(require('node:path').join(__dirname,'../../dist/assets/lowline/arrest-d.json'),JSON.stringify(report,(k,v)=>typeof v==='number'?+v.toFixed(7):v,2)+'\n')
+fs.writeFileSync(require('node:path').join(__dirname,'../../dist/assets/lowline/arrest-e.json'),JSON.stringify(report,(k,v)=>typeof v==='number'?+v.toFixed(7):v,2)+'\n')
 assert(report.every(r=>r.dropIn<.5&&r.speedAtGround<.2))

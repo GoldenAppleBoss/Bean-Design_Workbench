@@ -3,15 +3,15 @@ import {readFileSync} from 'node:fs'
 import {Box3,Vector3} from 'three'
 import {buildSummit,studyMode} from './summit-c.mjs'
 import '../../dist/assets/lowline/low-vendor.js'
-import '../../dist/assets/lowline/low-fabricated-d.js'
+import '../../dist/assets/lowline/low-fabricated-e.js'
 
 const dist=path=>readFileSync(new URL('../../dist/'+path,import.meta.url),'utf8')
-const model=JSON.parse(dist('assets/lowline/summit-d.json'))
+const model=JSON.parse(dist('assets/lowline/summit-e.json'))
 const root=buildSummit(model,globalThis.LowFabricated,globalThis.LowVendor)
 const records=root.children.map(body=>body.userData.records[0])
-assert.equal(records.length,1145)
-assert.equal(new Set(records.map(r=>r.studyId)).size,1145)
-assert.equal(records.filter(r=>r.review[2]).length,294)
+assert.equal(records.length,1157)
+assert.equal(new Set(records.map(r=>r.studyId)).size,1157)
+assert.equal(records.filter(r=>r.review[2]).length,286)
 assert.equal(new Set(records.map(r=>r.assembly)).size,12)
 const extent=new Box3().setFromObject(root,true).getSize(new Vector3())
 assert.ok(Math.abs(extent.x-.8255)<.002&&Math.abs(extent.y-.8255)<.002&&Math.abs(extent.z-.64906)<.002,JSON.stringify(extent))
@@ -26,9 +26,9 @@ for(const fraction of [50,100,0,100]){
  }
 }
 assert.deepEqual(['cad','intake','climb','medium','high'].map(studyMode),['cad','feed','high','medium','high'])
-assert.match(dist('play/play.js'),/summit-d\.json/)
+assert.match(dist('play/play.js'),/summit-e\.json/)
 assert.match(dist('play/play.js'),/summit-legacy/)
-console.log('Summit D inspector geometry, assembly groups, suppliers, intake poses and build verified.')
+console.log('Summit E inspector geometry, assembly groups, suppliers, intake poses and build verified.')
 
 assert.equal(model.beltRegister.filter(b=>b.kind==='belt').length,16)
 assert.equal(model.parts.filter(b=>/^Shield-.*-cover$/.test(b.id)).length,6)

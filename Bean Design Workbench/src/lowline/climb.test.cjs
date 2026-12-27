@@ -4,7 +4,7 @@ const {readFileSync,writeFileSync,mkdirSync}=require('node:fs')
 const {join}=require('node:path')
 const {gzipSync}=require('node:zlib')
 const {run,masses,follower}=require('./climb.js')
-const robot=JSON.parse(readFileSync(process.argv[2]||join(__dirname,'../../dist/assets/lowline/summit-d.json')))
+const robot=JSON.parse(readFileSync(process.argv[2]||join(__dirname,'../../dist/assets/lowline/summit-e.json')))
 const parts=robot.parts, traces=process.argv[3]
 if(traces)mkdirSync(traces,{recursive:true})
 const model=masses(parts)

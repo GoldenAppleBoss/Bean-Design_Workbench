@@ -143,4 +143,5 @@ module.exports=function durable(m) {
   const apron=cassette('apron','i095','i096',1,null,11.974,12.71,skin,.439,.474,null,{fixed:true})
   apron.body('back','fixed pivot cassette back',[apron.L/2,0],11.9545,.039,apron.L+.948,.948,
     {web:apron.ring(.474),holesY:[[-apron.L/2,0,.64],[apron.L/2,0,.31]]})
+  require('./linkage.cjs')(m)
 }

@@ -1,4 +1,4 @@
-// Generate Summit revision D without changing the original study or match model.
+// Generate Summit revision E without changing the original study or match model.
 // Source CAD is mm. Shop dimensions and linkage pivots below are inches.
 const fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
@@ -171,11 +171,11 @@ for(let b of parts){
 const drives=old.drives.map(a=>({...a}))
 Object.assign(drives[0],{bodies:parts.filter(b=>b.vendor==='swerve').map(b=>b.id),packaging:'WCP-1702 X2i, integrated in corner'})
 Object.assign(drives[1],{bodies:drives[0].bodies,motor:'Kraken X60',packaging:'In X2i'})
-Object.assign(drives[5],{packaging:'Opposed 6-wheel banks, axial coupling design open'})
+Object.assign(drives[5],{packaging:'Opposed six-wheel banks, recessed motors and internal spline sockets'})
 Object.assign(drives[6],{motor:'Kraken X44',packaging:'Meter and bridge linked by 18T pulleys'})
 drives.find(x=>x.function.includes('synchronized')).motor='Kraken X60, 16:1 plus one-way backstop target'
 drives.push({function:'Counter roller',bodies:['K-drive','kick'],count:1,motor:'Kraken X44',packaging:'3:1 target, auxiliary rocker coupled to folding arm'})
-const model={title:'1833 Lowline Summit D',revision:'summit-d',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
+const model={title:'1833 Lowline Summit E',revision:'summit-e',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
 for(const mod of ['plates','fits','bridge','rocker','restraint','gates','weight','stock'])require('./'+mod+'.cjs')(model)
 for(const mod of ['shooter','interface','loops','durable'])require('./'+mod+'.cjs')(model)
 // Resolve metadata after the subsystem builders have added hardware.
@@ -188,7 +188,7 @@ for(const b of model.parts){
 if(model.parts.length!==new Set(model.parts.map(b=>b.id)).size)throw Error('Duplicate part ID')
 if(model.parts.some(b=>![...b.center,...b.size,...b.angles,b.kg].every(Number.isFinite)))throw Error('Invalid part dimensions or mass')
 if(!process.argv.includes('--new-volumes')){
- const volume=require('./mass-d.json')
+ const volume=require('./mass-e.json')
  for(const [id,[mm3,density,centroid]] of Object.entries(volume)){
   const p=model.parts.find(b=>b.id===id)
   if(!p||p.vendor)throw Error('Regenerate the material ledger for '+id)
@@ -208,7 +208,7 @@ if(model.drives.reduce((s,d)=>s+d.count,0)!==20)throw Error('Unexpected motor co
  b.dryLb=b.dryKg/.45359237
  b.limitLb=100
  model.deployment=require('./drive-load.cjs')(model)
- for(const p of model.parts)p.shield=/^Shield-|^launch-.*-(wall|lid|post\d|tie\d|cap\d)$/.test(p.id)
+ for(const p of model.parts)p.shield=/^Shield-|^launch-.*-(rail\d|tie\d|cap\d|guard)$/.test(p.id)
  b.notes='Budget before bumpers and battery. Includes mounts, retention, robot wiring and a 1.4 kg reserve. Dynamics use operating mass.'
  if(!process.argv.includes('--new-volumes')&&!(b.battery>0&&b.bumpers>0&&b.dryLb<100)) throw Error(JSON.stringify(b))
 }
