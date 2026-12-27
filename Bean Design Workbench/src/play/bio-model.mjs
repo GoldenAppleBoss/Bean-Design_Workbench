@@ -138,7 +138,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     const pick=link==='Lift',upper=mid.z>.25
     const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'||rec.label==='Upper companion belt'
     const crawler=link.startsWith('Truck')
-    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):rec.label==='162-3M-06 nose belt'?-36/(1000*Math.PI):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
     // The side-view hull runs from -X to +X along its bottom.
     // During a rear-first climb the lower working face travels toward +X.
     if(traction&&version>=5.3)rec.barnTrace=true

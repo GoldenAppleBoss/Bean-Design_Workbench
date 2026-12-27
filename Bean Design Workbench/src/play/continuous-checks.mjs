@@ -4,7 +4,8 @@ import * as T from 'three'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {beanRobot} from './bio-model.mjs'
-import {drum,liner} from './bio-channel.mjs'
+import {liner} from './bio-channel.mjs'
+const drum={x:.679301985,radius:.0225,half:.202}
 const b={bioRevision:5.8,team:0,mouth:1,leg:0,deploy:0,roll:0,rollerAngle:0}
 const root=await beanRobot(b,async id=>gunzipSync(readFileSync('../../dist/play/'+id+'.bin')),new T.MeshStandardMaterial(),[0xff0000],true)
 root.tick(b);root.updateMatrixWorld(true)

@@ -2,13 +2,13 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
-import continuousMass from './continuous-mass.json' with {type:'json'}
+import continuousMass from './side-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
  sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
- biobean:[61.283943,526,1.05,6.248977,.288925,.288925,5.87,.9],
+ biobean:[61.115455+continuousMass.reduce((g,p)=>g+p[0],0)/1000,526,1.05,6.248977,.288925,.288925,5.87,.9],
  summit:[51.1,492,1.11,5.97,.272,.276,6.24,.91],
  h2:[50.5,497,1.12,5.74,.272,.276,6.48,.93],
  hopper:[47.8,473,1.07,5.48,.27,.275,6.61,.94],
@@ -52,12 +52,12 @@ for(let i=0;i<pickupI.length;i++){
   moment+=g*1e-6*(333.5+(X-329)*s+(Z-333.5)*c)
  }
  pickupI[i]+=delta
- bioHeight[0][i]+=(moment-bioHeight[0][i]*(.168488-.032906))/61.283943
+ bioHeight[0][i]+=(moment-bioHeight[0][i]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
  if(!i){
   profiles.biobean[3]=pickupI[0]
   for(let j=0;j<pitchI.length;j++){
    pitchI[j]+=delta
-   bioHeight[1][j]+=(moment-bioHeight[1][j]*(.168488-.032906))/61.283943
+   bioHeight[1][j]+=(moment-bioHeight[1][j]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
   }
  }
 }

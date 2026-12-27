@@ -10,9 +10,9 @@ export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,t
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
-// Independent upper drum, metres in the deployed intake frame.
-export const drum=Object.freeze({x:.679301985,z:.1594,radius:.0225,half:.202})
-export const drumSpeed=v=>Math.min(3.5,Math.max(2,Math.abs(v)+.25))
+// Lead-driven upper drum, metres in the deployed intake frame.
+export const drum=Object.freeze({x:.680522625,z:.1594,radius:.0225,half:.202})
+export const drumSpeed=(tread=2.25)=>tread*24/15*drum.radius/.024199
 // Archived v5.7 shared Lead axle. Allow 0.6 mm running clearance beside each 15 mm
 // belt and keep both outer ends inside the original truss.
 export const rollerSections=Object.freeze(Array.from({length:riseLanes.length+1},(_,i)=>

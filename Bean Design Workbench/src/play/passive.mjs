@@ -107,7 +107,7 @@ function apply(s,p,dir,mu,share=1){
  const vn=vx*nx+vz*nz
  const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
  const tx=-nz*dir,tz=nx*dir
- const drive=p===s.drum?drumSpeed(s.speed):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
+ const drive=p===s.drum?drumSpeed(s.tread):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub)*vy,twist=-s.omega*rad
