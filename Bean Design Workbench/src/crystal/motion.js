@@ -149,6 +149,12 @@
     grip=(height-z0-5.35+dx*Math.sin(q.pitch))/Math.cos(q.pitch)
     X=baseX+(x0+dx*Math.cos(q.pitch)+grip*Math.sin(q.pitch)-baseX)*f
    }
+   if(pick){
+    // Align with the physical top sockets and the inspector's 61.3 in goal.
+    apply(B.solve(baseX+(x0-baseX)*f,Z))
+    const elapsed=Math.min((u-.39)*length.gem,(.67-u)*length.gem)
+    for(let i=0;i<3;i++)q['dogs'+i]=clamp((elapsed-.015*i)/.015)
+   }
    q.drop=grip*down
    q.gap=5.4-3.16*closed
    q.cone=loaded?[q.x-dx*Math.cos(q.pitch)-q.drop*Math.sin(q.pitch),0,q.z+dx*Math.sin(q.pitch)-q.drop*Math.cos(q.pitch)-5.35]:[x0,0,z0]

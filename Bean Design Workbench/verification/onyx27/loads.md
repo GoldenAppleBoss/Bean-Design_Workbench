@@ -1,4 +1,6 @@
-# Onyx under a 5g horizontal load
+# Onyx at f476378 under a 5g horizontal load
+
+This is the earlier stowed carriage study. The [stationary extension study](bumper/README.md) covers the new rails, lock seats and bumper contact. The earlier actuator-only results describe the unlocked case.
 
 **The supported carriage clears the stowed intake in the equivalent-static calculation. Full-speed collision survival remains unverified.** The worst case leaves **0.0499 in (1.27 mm)** after estimated allowances. The more serious uncertainty is the extended mast. Its lateral displacement is large enough to put the small-deflection model outside its reliable range.
 

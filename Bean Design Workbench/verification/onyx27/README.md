@@ -1,5 +1,7 @@
 # Onyx v27 verification
 
+See the [stationary, fully extended impact study](bumper/README.md), [mast](bumper-mast/mast.md), [locks](bumper-hold/README.md) and [assembly regeneration](bumper-step/README.md) for the ribbed mast release. Earlier impact, guide and reducer reports refer to their original CAD revisions.
+
 Run these scripts in this directory with Node 22 or newer. The mechanism and climb harnesses load the solver embedded in the released inspector and the adjacent Onyx binary. They skip rendering. The inspector computes contacts in SI units. The CAD transforms use inches.
 
 ```sh

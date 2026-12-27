@@ -230,6 +230,9 @@ def fe_cases(fe,arm,bracket,side,axial):
     return out
 def material(nm,mat):
     name=(nm+' '+mat).lower()
+    if '718' in mat:return 8190.
+    if 'copper winding' in mat.lower():return 8960.
+    if 'ndfeb' in mat.lower():return 7600.
     if '7075' in mat:return 2810.
     if '6061' in mat:return 2700.
     if any(q in name for q in ('polycarb','delrin','timing belt','tread','urethane','rubber')):return 1200.

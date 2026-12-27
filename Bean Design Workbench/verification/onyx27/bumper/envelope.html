@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onyx · Bumper impact at the Cave</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e40;background:#eff3f5;font:16px/1.45 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:4vw}header{font-size:.75rem;letter-spacing:.14em;color:#116764;font-weight:750}
+h1{line-height:1.1;font-size:clamp(2rem,4vw,3rem);margin:.4em 0 .25em}h2{font-size:1.15rem;margin:0 0 .4em}p{margin:.5em 0 1.4em}
+section{background:white;padding:clamp(14px,3vw,28px);border:1px solid #d2dfe2;border-radius:14px;margin:1em 0}
+label,.label{font-size:.85em;font-weight:600}select{font:inherit;display:block;padding:9px 12px;margin:.4em 0 0;color:inherit;background:white;border:1px solid #adc0c8;border-radius:6px;width:100%}
+nav,.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.metrics{grid-template-columns:1.4fr 1fr;margin:1.4em 0}
+strong{display:block;font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:44px auto minmax(110px,20%);align-items:center;min-height:38px;font-variant-numeric:tabular-nums;font-size:.91em}
+.track{height:20px;background:repeating-linear-gradient(90deg,#dae5e9 0 1px,transparent 1px 20%);position:relative}
+.bar{position:absolute;top:5px;height:10px;border-radius:4px;background:#81b1bb}
+.picked .bar{background:#006d68}.picked{font-weight:700;color:#00605c}.val{text-align:right}
+.warn{font-size:.91em;color:#8c410e;background:#fff4df;padding:12px 15px;border-left:4px solid #cc701f;margin-top:14px}
+small{display:block;margin:.65em 0;color:#456070}a{color:#085f6a}footer{font-size:.9em}
+@media(max-width:560px){nav{grid-template-columns:1fr 1fr}label:first-child{grid-column:1/-1}.metrics{display:block}.metrics div{margin-top:10px}.row{font-size:.8em}}
+</style>
+<main>
+<header>ONYX &nbsp; / &nbsp; CRYSTAL CAVERNS &nbsp; / &nbsp; MECHANICAL STUDY</header>
+<h1>Stationary at the Cave</h1>
+<p>Onyx faces the scoring structure at full extension. A 130 lb robot hits an exposed bumper.</p>
+<section><nav aria-label="Impact inputs">
+<label>Contact face<select id="face"><option value="rear">Rear · against Cave</option><option value="side">Side · free to slide</option></select></label>
+<label>Opponent speed<select id="speed"><option value="3">3.0 m/s</option><option>4.8</option><option>4.978</option><option selected>6.2</option></select></label>
+<label>Incidence from normal<select id="angle"></select></label></nav>
+<div aria-live="polite" class="metrics"><div><span class="label">Peak force on struck bumper</span><strong id="force"></strong><small id="us"></small></div><div><span class="label">Normal impact energy</span><strong id="energy"></strong><small>Opponent before contact</small></div></div>
+<h2>Peak contact force by angle</h2><small>Horizontal scale from 0 to 50 kN in 10 kN intervals. Ranges cover the completed foam scenarios.</small>
+<div id="chart"></div>
+<div class="warn" id="stop"></div>
+</section>
+<section><h2>What does 5g mean for the elevator?</h2>
+<p>At 70.75 kg, 5g takes a net force of 3.47 kN. A rear hit also pushes the nose into the Cave. Subtract its reaction to get net force. The direction can reverse during rebound.</p>
+<p>The 5g model predicts 1.43–2.73 in of lateral movement for 33–67 ms half-sine pulses, rising to 4.58 in at 150 ms. A severe side hit can exceed guide yield. These calculations cannot establish a safe impact speed.</p>
+<small>The model assumes 2–4 inches of two-face compression under a fixed reference strike at 6.2 m/s, two loading laws and two unloading fractions. Actual bumper curves are unknown.</small>
+<footer><a href="parked.csv">576 cases in CSV</a> &nbsp; · &nbsp; <a href="README.md">Assumptions and limitations</a></footer>
+</section></main>
+<script>
+const data={"side/3/0":[15.944799,15.944799,16.972273,16.972273,10.629861,10.629861,11.314844,11.314844,7.972391,7.972391,8.486132,8.486132],"rear/3/0":[16.452601,16.452601,17.049436,17.049436,10.968396,10.968396,11.366287,11.366287,8.226296,8.226296,8.524714,8.524714],"side/3/15":[15.401493,15.401493,16.205594,16.205594,10.267657,10.267657,10.803729,10.803729,7.700739,7.700739,8.102793,8.102793],"rear/3/15":[15.891992,15.891992,16.279275,16.279275,10.594657,10.594657,10.852847,10.852847,7.945992,7.945992,8.139634,8.139634],"side/3/30":[13.808601,13.808601,14.010301,14.010301,9.20573,9.20573,9.340199,9.340199,6.904293,6.904293,7.005147,7.005147],"rear/3/30":[14.248371,14.248371,14.073996,14.073996,9.49891,9.49891,9.382661,9.382661,7.124181,7.124181,7.036995,7.036995],"side/3/45":[11.274675,11.274675,10.691863,10.691863,7.516447,7.516447,7.127902,7.127902,5.637332,5.637332,5.345929,5.345929],"rear/3/45":[11.633746,11.633746,10.740473,10.740473,7.755827,7.755827,7.160313,7.160313,5.81687,5.81687,5.370235,5.370235],"side/3/60":[7.972399,7.972399,6.735449,6.735449,5.314931,5.314931,4.490299,4.490299,3.986196,3.986196,3.367723,3.367723],"rear/3/60":[8.226301,8.226301,6.76607,6.76607,5.484198,5.484198,4.510715,4.510715,4.113148,4.113148,3.383035,3.383035],"side/3/75":[4.126818,4.126818,2.799421,2.799421,2.75121,2.75121,1.86628,1.86628,2.063407,2.063407,1.39971,1.39971],"rear/3/75":[4.258247,4.258247,2.812149,2.812149,2.83883,2.83883,1.874765,1.874765,2.129122,2.129122,1.406074,1.406074],"side/4.8/0":[25.511678,25.511678,31.761434,31.761434,17.007778,17.007778,21.174273,21.174273,12.755826,12.755826,15.880706,15.880706],"rear/4.8/0":[26.324162,26.324162,31.905834,31.905834,17.549434,17.549434,21.270543,21.270543,13.162073,13.162073,15.952908,15.952908],"side/4.8/15":[24.642389,24.642389,30.326702,30.326702,16.428252,16.428252,20.217778,20.217778,12.321182,12.321182,15.163341,15.163341],"rear/4.8/15":[25.427188,25.427188,30.464574,30.464574,16.951451,16.951451,20.309706,20.309706,12.713587,12.713587,15.232278,15.232278],"side/4.8/30":[22.093761,22.093761,26.218474,26.218474,14.729167,14.729167,17.478974,17.478974,11.046869,11.046869,13.109228,13.109228],"rear/4.8/30":[22.797393,22.797393,26.337684,26.337684,15.198255,15.198255,17.558449,17.558449,11.39869,11.39869,13.168835,13.168835],"side/4.8/45":[18.039481,18.039481,20.008437,20.008437,12.026315,12.026315,13.338952,13.338952,9.019731,9.019731,10.004214,10.004214],"rear/4.8/45":[18.613994,18.613994,20.099415,20.099415,12.409324,12.409324,13.399606,13.399606,9.306991,9.306991,10.049703,10.049703],"side/4.8/60":[12.755839,12.755839,12.604532,12.604532,8.503889,8.503889,8.403018,8.403018,6.377913,6.377913,6.302263,6.302263],"rear/4.8/60":[13.162081,13.162081,12.661829,12.661829,8.774717,8.774717,8.441223,8.441223,6.581037,6.581037,6.330915,6.330915],"side/4.8/75":[6.602908,6.602908,5.238757,5.238757,4.401937,4.401937,3.492504,3.492504,3.301451,3.301451,2.619378,2.619378],"rear/4.8/75":[6.813194,6.813194,5.262575,5.262575,4.542128,4.542128,3.508383,3.508383,3.406595,3.406595,2.631287,2.631287],"side/4.978/0":[26.457736,26.457736,33.341495,33.341495,17.638483,17.638483,22.227628,22.227628,13.228855,13.228855,16.670735,16.670735],"rear/4.978/0":[27.30035,27.30035,33.493033,33.493033,18.200225,18.200225,22.328709,22.328709,13.650167,13.650167,16.746526,16.746526],"side/4.978/15":[25.556211,25.556211,31.835375,31.835375,17.037466,17.037466,21.223571,21.223571,12.778092,12.778092,15.917676,15.917676],"rear/4.978/15":[26.370113,26.370113,31.980055,31.980055,17.580068,17.580068,21.320069,21.320069,13.185049,13.185049,15.990051,15.990051],"side/4.978/30":[22.913072,22.913072,27.52278,27.52278,15.275374,15.275374,18.348511,18.348511,11.456524,11.456524,13.761381,13.761381],"rear/4.978/30":[23.642796,23.642796,27.647888,27.647888,15.761857,15.761857,18.431927,18.431927,11.821391,11.821391,13.823953,13.823953],"side/4.978/45":[18.708445,18.708445,21.003815,21.003815,12.472291,12.472291,14.002539,14.002539,9.354213,9.354213,10.501901,10.501901],"rear/4.978/45":[19.304262,19.304262,21.099313,21.099313,12.869503,12.869503,14.066196,14.066196,9.652126,9.652126,10.549652,10.549652],"side/4.978/60":[13.228868,13.228868,13.231572,13.231572,8.819241,8.819241,8.821045,8.821045,6.614427,6.614427,6.615783,6.615783],"rear/4.978/60":[13.650175,13.650175,13.291731,13.291731,9.100113,9.100113,8.861151,8.861151,6.825083,6.825083,6.645863,6.645863],"side/4.978/75":[6.847766,6.847766,5.499369,5.499369,4.565175,4.565175,3.666246,3.666246,3.423879,3.423879,2.749685,2.749685],"rear/4.978/75":[7.06585,7.06585,5.524375,5.524375,4.710565,4.710565,3.682916,3.682916,3.532923,3.532923,2.762187,2.762187],"side/6.2/0":[32.952584,32.952584,44.678666,44.678666,21.968379,21.968379,29.785805,29.785805,16.476275,16.476275,22.339341,22.339341],"rear/6.2/0":[34.002043,34.002043,44.881827,44.881827,22.668019,22.668019,29.921222,29.921222,17.001011,null,22.440898,22.440898],"side/6.2/15":[31.829752,31.829752,42.660472,42.660472,21.219825,21.219825,28.440307,28.440307,15.91486,15.91486,21.330218,21.330218],"rear/6.2/15":[32.843451,32.843451,42.854413,42.854413,21.895625,21.895625,28.569594,28.569594,16.421716,16.421716,21.427192,21.427192],"side/6.2/30":[28.537775,28.537775,36.881411,36.881411,19.025175,19.025175,24.587616,24.587616,14.268873,14.268873,18.440723,18.440723],"rear/6.2/30":[29.446633,29.446633,37.049157,37.049157,19.63108,19.63108,24.699426,24.699426,14.723308,14.723308,18.524567,18.524567],"side/6.2/45":[23.300996,23.300996,28.145823,28.145823,15.53399,15.53399,18.763875,18.763875,11.650486,11.650486,14.072902,14.072902],"rear/6.2/45":[24.043075,24.043075,28.273761,28.273761,16.02871,16.02871,18.849189,18.849189,12.02153,12.02153,14.136887,14.136887],"side/6.2/60":[16.476292,16.476292,17.730744,17.730744,10.98419,10.98419,11.820502,11.820502,8.238138,8.238138,8.865373,8.865373],"rear/6.2/60":[17.001021,17.001021,17.811353,17.811353,11.334009,11.334009,11.874236,11.874236,8.500506,8.500506,8.905681,8.905681],"side/6.2/75":[8.528756,8.528756,7.369336,7.369336,5.685835,5.685835,4.912894,4.912894,4.264374,4.264374,3.684671,3.684671],"rear/6.2/75":[8.800376,8.800376,7.402849,7.402849,5.866915,5.866915,4.935231,4.935231,4.400186,4.400186,3.701423,3.701423]}
+const el=id=>document.getElementById(id)
+const angles=[0,15,30,45,60,75]
+for(const a of angles)el('angle').add(new Option(a+'°',a))
+for(const opt of el('speed').options){const v=opt.value;opt.value=v;opt.text=v+' m/s'}
+function render(){
+ const v=el('speed').value, face=el('face').value, a=+el('angle').value
+ const bounds=i=>{
+   const values=data[face+'/'+v+'/'+i],r=values.filter(x=>x!=null)
+   return [Math.min(...r),Math.max(...r),r.length]
+ }
+ const [low,high,count]=bounds(a)
+ el('force').textContent=low.toFixed(2)+'–'+high.toFixed(2)+' kN'
+ el('us').textContent=[low,high].map(x=>Math.round(x*224.809).toLocaleString('en-US')).join('–')+' lbf'
+ el('energy').textContent=Math.round(.5*58.9670081*(v*Math.cos(a*Math.PI/180))**2).toLocaleString('en-US')+' J'
+ el('chart').innerHTML=angles.map(i=>{
+   const [lo,hi,num]=bounds(i)
+   return '<div class="row '+(a===i?'picked':'')+'"><span>'+i+'°</span><div class="track"><div class="bar" style="left:'+2*lo+'%;width:'+2*(hi-lo)+'%"></div></div><span class="val">'+lo.toFixed(1)+'–'+hi.toFixed(1)+' kN'+(num<12?'*':'')+'</span></div>'
+ }).join('')
+ el('stop').textContent=(bounds(0)[2]<12?'* One square strike used all the front foam travel. Its hard-stop peak is unknown and excluded. ':'')+count+' of 12 cases completed at the selected angle. The range is conditional on bumper compliance.'
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=render)
+render()
+</script></html>

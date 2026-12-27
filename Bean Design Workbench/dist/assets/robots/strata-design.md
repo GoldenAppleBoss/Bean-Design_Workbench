@@ -10,7 +10,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,482 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,546 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -36,7 +36,9 @@ The stowed intake has 0.09 in of nominal front frame clearance. In the default f
 
 The elevator travels with the intake stowed. Both carriers have integral captured slides and toothed belt seats. Each pressure bar clamps eight pitches of the lower HTD run. The right carrier, torque return and reducer bulkhead form a single machined part. Four through screws retain both stationary rings. A one-piece output spindle drives the matching 7/16-inch hex socket in the pivot boss.
 
-With the arm at home, the nominal clearance to the stowed intake is 0.124 in. The fixed towers support the stowed straps. A horizontal 5g load plus gravity leaves approximately 0.05 in of estimated clearance after allowances near the roller, assuming seated joints. The force response of the travel pads, belt capacity and raised-mast response to a collision still need physical verification. See the [load study and required checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/loads.md).
+The rigid carriage clears the stowed Citrus intake by 0.12445 in throughout the stroke. At the stationary top position, twelve pins lock both stages, the carriage and the arm. Search for HOLD in the parts list. The locks retract before the return stroke.
+
+Under a sustained 5g lateral load with a 1.747 kg payload, the ribbed rails reduce calculated carriage sway from 7.10 to 2.73 in. The 150 ms pulse reaches 4.58 in. A full-speed side hit can exceed the 5g design case and the estimated guide strength. Validate the lock fits, side clearance and bumper response on hardware. See the [parked impact study](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/bumper/README.md).
 
 The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 
@@ -62,4 +64,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 4ee68c4c2342e7ae4bfceafc062a00fd81c404e3be83fa0dfbc5d8db1451e566
+STEP SHA-256 95a5e71c3acd1917c91b9221484cc5c97149823a321bbc0a8e597a836250d1fa

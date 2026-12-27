@@ -83,15 +83,35 @@ def evaluate(path):
             p = basis @ center
             return [p[0]-radius,v[:,1].min(),p[2]-radius],[p[0]+radius,v[:,1].max(),p[2]+radius]
         q = v @ basis.T
-        return q.min(0), q.max(0)
+        low, high = q.min(0), q.max(0)
+        # Include the complete lateral movement between released and engaged.
+        # A projected interval remains conservative at every intermediate point.
+        for ancestor in ancestors(link):
+            if not ancestor.startswith('Hold'):
+                continue
+            joint = links[ancestor]
+            assert joint['type'] == 'slide'
+            offset = basis @ np.array(joint['axis']) * joint['stroke']
+            low += np.minimum(offset, 0)
+            high += np.maximum(offset, 0)
+        return low, high
 
-    tray, car = {}, {}
+    tray, car, fixed = {}, {}, {}
+    for branch, parent in [('Frame','Frame'), ('Mast1','Mast1'),
+                           ('Mast2','Mast2'), ('Arm','Carriage')]:
+        for side, sign in [('P', -1), ('N', 1)]:
+            joint = links['Hold'+branch+side]
+            assert joint['parent']==parent and joint['type']=='slide'
+            assert np.allclose(joint['axis'],[0,sign,0])
+            assert np.isclose(joint['stroke'],.125)
     for k,(_,name,link,*_) in items.items():
         chain = set(ancestors(link))
         if 'Mast1' in chain:
             car[k] = bounds(k,link)
         elif k.startswith('DR-') or 'Tray' in chain or link in {'GearA','GearB','Bridge2'}:
             tray[k] = bounds(k,link)
+        elif k.startswith('HOLD-'):
+            fixed[k] = bounds(k,link)
     print(f'{len(car)} elevator parts x {len(tray)} stowed intake parts, {len(car)*len(tray)} pairs')
     lo, hi = np.array(list(tray.values())).transpose(1,0,2)
     # Use an unbounded uphill ray, including the entire stroke and a further
@@ -104,6 +124,15 @@ def evaluate(path):
         sep = np.linalg.norm(np.maximum(0,np.maximum(a-hi-rollback,lo-b-travel)),axis=1)
         j = np.argmin(sep)
         nearest[k] = (float(sep[j]),k,names[j])
+    print('Hold hardware to stowed intake, released through full engagement')
+    holds = [row for k,row in nearest.items() if k.startswith('HOLD-')]
+    for k,(a,b) in fixed.items():
+        sep = np.linalg.norm(np.maximum(0,np.maximum(a-hi,lo-b)),axis=1)
+        j = np.argmin(sep)
+        holds.append((float(sep[j]),k,names[j]))
+    for gap,k,j in sorted(holds)[:4]:
+        print(f'{gap:.6f}  {k:16} / {j:18} {items[k][1]}')
+    assert min(holds)[0]>.123
     res = sorted(nearest.values())
     print('Nearest nominal lower bounds')
     for gap,k,j in res[:10]:
@@ -120,8 +149,8 @@ def evaluate(path):
     fasteners = sorted(row for k,row in nearest.items() if k.startswith('IMP-R-'))
     for gap,k,j in fasteners:
         print(f'{gap:.6f}  {k:16} / {j:18} {items[k][1]}')
-    assert len(car) == 659 and len(tray) == 152, 'Unexpected sweep inventory'
-    assert len(items) == len(data['items']) == 3482
+    assert len(car) == 705 and len(tray) == 152, 'Unexpected sweep inventory'
+    assert len(items) == len(data['items']) == 3546
     assert {'T0165','S1200'} <= nearest.keys()
     assert not {'T0172','V21-STUB','S1203'} & items.keys()
     assert len([k for k in car if k.startswith('IMP-G-Pad-')]) == 4

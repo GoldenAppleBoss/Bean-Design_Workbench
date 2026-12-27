@@ -1,0 +1,33 @@
+705 elevator parts x 152 stowed intake parts, 107160 pairs
+Hold hardware to stowed intake, released through full engagement
+1.755750  HOLD-AN-Barrel   / DR-UPPER-0         Polarized dog barrel | front 1/2-32 x .125 thread, face spanner holes, retained threadlocker
+1.755750  HOLD-AP-Barrel   / DR-UPPER-0         Polarized dog barrel | front 1/2-32 x .125 thread, face spanner holes, retained threadlocker
+1.775745  HOLD-AN-A        / DR-UPPER-0         Latching actuator front winding | bonded 72-turn AWG 30 pack
+1.775745  HOLD-AN-B        / DR-UPPER-0         Latching actuator aft winding | opposing 72-turn AWG 30 pack
+Nearest nominal lower bounds
+0.124452  S0826            / DR-UPPER-0         Carriage | transverse dog pocket, threaded arm-lock support and web
+0.124452  S1061            / DR-UPPER-0         Carriage | transverse dog pocket, threaded arm-lock support and web
+0.151208  S1080            / DR-UPPER-0         Kraken X60 arm motor
+0.176251  T0151            / DR-UPPER-0         Kraken pilot | four 10-32 tapped ears, two original countersinks
+0.176251  T0153            / DR-UPPER-0         72T internal ring | through-bolted flange, stage 1
+0.176251  T0162            / DR-UPPER-0         First case shoulder | captured by four tie bolts
+0.176251  T0164            / DR-UPPER-0         72T internal ring | through-bolted flange, stage 2
+0.176251  T0173            / DR-UPPER-0         Output shoulder | integral 0.010 in register extension
+0.208249  IMP-R-2          / DR-UPPER-0         10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope
+0.307890  S1137            / DR-UPPER-0         Annular pivot boss with integral lock tab | finish bore at settled arm index
+Fixed stow supports
+1.094627  S0974            / DR-MOUNTL-0
+1.094627  S0736            / DR-MOUNTR-0
+4.644843  S0974            / DR-FOOTL-0
+4.644843  S0736            / DR-FOOTR-0
+Reducer tie screws
+0.208249  IMP-R-2          / DR-UPPER-0         10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope
+1.087861  IMP-R-4          / DR-UPPER-0         10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope
+1.445792  IMP-R-1          / DR-UPPER-0         10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope
+2.325403  IMP-R-3          / DR-UPPER-0         10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope
+S1061 return 0.250000 in, bulkhead 0.125000 in
+S1061 section at X=-9.6, Z=15.5 has continuous Y 5.530000 to 7.822500 in
+S1061 bearing pocket across mesh chords 1.840428 in
+S0826 bearing pocket across mesh chords 1.840428 in
+Housing bore 0.562825, journal 0.522838, hex socket 0.438500, spindle 0.437500 in
+Four stowed Citrus centerlines and four reducer screw extents verified.

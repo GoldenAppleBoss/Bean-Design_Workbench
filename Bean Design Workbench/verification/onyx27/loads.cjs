@@ -23,6 +23,9 @@ const group=k=>k==='Carriage'||k==='Arm'||k==='Wrist'?k:group(d.links[k].parent)
 const bodyItems=d.items.filter(t=>onCarriage(t[2]))
 
 function density(name,mat) {
+ if(/718/i.test(mat))return 8190
+ if(/Copper winding/i.test(mat))return 8960
+ if(/NdFeB/i.test(mat))return 7600
  if(/steel|4140|A574/i.test(mat))return 7850
  if(/7075/.test(mat))return 2810
  if(/6061/.test(mat))return 2700

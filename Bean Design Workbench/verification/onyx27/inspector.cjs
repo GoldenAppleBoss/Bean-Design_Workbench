@@ -85,6 +85,7 @@ async function main() {
     }
     if (scoring.includes(name)) {
       if (!r.done || r.field === name.endsWith('-floor') || r.blocked || r.skips ||
+          (name.startsWith('gem')&&(!(r.lockedSeconds>.4)||!(r.pinErrorIn<.0003)||!r.released)) ||
           !r.placed || r.maxTray !== 0 || r.tray !== 0 || r.peakTravel < 12 ||
           Math.round(r.time*60) > {low:282,high:307,slot:289,gem:r.field?350:246}[name.split('-')[0]]) failures.push(name)
       continue
@@ -165,6 +166,7 @@ function readResult(){
      ?(f.fieldEnabled22?f.ringState.mode==='gem_held':f.phase==='Unloaded reach complete')
      :f.ringState.mode==='free'&&(f.fieldEnabled22?(f.mode==='slot'?f.inBin():f.onPost()):p.z<.08)
    return {...window.test31,time:f.time,phase:f.phase,done:f.done,blocked:f.self21.blocked,
+           ...(f.mode==='gem'?{lockedSeconds:f.peak21.locked,pinErrorIn:f.peak21.pinError,released:f.lock27?.clear}:{}),
            skips:f.peak21.skips,tray:f.pose.tray??(2.43*f.pose.deploy),placed,z:p?.z}
  }
  if(!f.done&&f.time<3.65)return null

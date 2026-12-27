@@ -1,0 +1,23 @@
+Lateral lock sweep, both directions, at settled full extension
+  HOLD-AN-Pin     to S1137 seated mesh clearance 0.001963
+  HOLD-AP-Pin     to S1200 seated mesh clearance 0.001963
+  HOLD-FLN-Pin    to S0686 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004996 / 0.0005004
+  HOLD-FLP-Pin    to S0921 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004996 / 0.0005004
+  HOLD-FUN-Pin    to S0686 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004996 / 0.0005004
+  HOLD-FUP-Pin    to S0921 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004996 / 0.0005004
+  HOLD-MLN-Pin    to S0757 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0005001 / 0.0005001
+  HOLD-MLP-Pin    to S0992 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0005001 / 0.0005001
+  HOLD-MUN-Pin    to S0757 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004998 / 0.0004999
+  HOLD-MUP-Pin    to S0992 seated mesh clearance 0.000500
+    Flat pilot play per side 0.0002500 / 0.0002500, seat play 0.0004998 / 0.0004999
+  HOLD-SN-Pin     to S0826 seated mesh clearance 0.001956
+  HOLD-SP-Pin     to S1061 seated mesh clearance 0.001956
+36 moving parts on 8 links
+284 candidate pairs, 12 seated pins, 12 release and 12 engagement stops

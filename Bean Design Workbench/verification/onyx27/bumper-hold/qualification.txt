@@ -1,0 +1,13 @@
+Worst row/arm single-pin sensitivity, separate maxima over 5g pulses
+Mast1 {'load_lbf': 570.989, 'dog_vm_ksi': 72.434, 'seat_bearing_ksi': 36.864, 'seat_tearout_ksi': 21.748, 'pilot_mean_ksi': 16.98, 'thread_bearing_ksi': 9.93}
+Mast2 {'load_lbf': 330.368, 'dog_vm_ksi': 41.909, 'seat_bearing_ksi': 21.329, 'seat_tearout_ksi': 12.583, 'pilot_mean_ksi': 9.824, 'thread_bearing_ksi': 5.746}
+Carriage {'load_lbf': 86.53, 'dog_vm_ksi': 8.876, 'seat_bearing_ksi': 2.641, 'seat_tearout_ksi': 1.233, 'pilot_mean_ksi': 1.873, 'thread_bearing_ksi': 1.505}
+Arm {'load_lbf': 525.444, 'dog_vm_ksi': 53.899, 'seat_bearing_ksi': 18.044, 'seat_tearout_ksi': 13.437, 'pilot_mean_ksi': 11.373, 'thread_bearing_ksi': 9.138}
+Single arm boss nominal root stress at .484 in (ksi) 11.48
+Opposed step, equal pin sharing, k (lbf/in), peak contact lbf, projected ksi 50000.0 425.43 27.47
+Opposed step, equal pin sharing, k (lbf/in), peak contact lbf, projected ksi 200000.0 556.6 35.94
+Opposed step, equal pin sharing, k (lbf/in), peak contact lbf, projected ksi 500000.0 732.16 47.27
+One pin first, 500 kip/in, projected ksi 76.33
+Electromagnetic screen {'aircore_min_N': 3.1252493732684137, 'aircore_max_N': 3.9005741565833976, 'R20_ohm': 1.595693284397062, 'V': 11.169852990779434, 'pulse_W': 78.18897093545604, 'pulse_dT_K': 1.4178173831911465}
+Moving kg, peak acceleration g, ejection demand N, transfer requirement N 0.005440906483687648 9.478388073532013 0.9490329904840377 2.407108943745925
+Bench acceptance 1.25..1.60 N end retention, >=2.60 N driven over full stroke

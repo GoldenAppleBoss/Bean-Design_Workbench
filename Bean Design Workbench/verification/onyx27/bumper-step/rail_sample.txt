@@ -1,0 +1,12 @@
+S0921 to S0977 flange mesh gap 0.002339 in
+S0686 to S0742 flange mesh gap 0.002339 in
+281 candidate moving pairs, 95 samples each
+The timing belt lands seat on the carriage. Travel extremities include padded stops.
+belt     S0826 S0759: 95 sample(s), shifts -18.49400 to 0.48400
+stop     S0826 IMP-G-Stop-N0: 1 sample(s), shifts 0.48400 to 0.48400
+stop     S0826 IMP-G-Pad-N0: 1 sample(s), shifts 0.48400 to 0.48400
+stop     S0826 IMP-G-Pad-N1: 1 sample(s), shifts -18.49400 to -18.49400
+belt     S1061 S0994: 95 sample(s), shifts -18.49400 to 0.48400
+stop     S1061 IMP-G-Stop-P0: 1 sample(s), shifts 0.48400 to 0.48400
+stop     S1061 IMP-G-Pad-P0: 1 sample(s), shifts 0.48400 to 0.48400
+stop     S1061 IMP-G-Pad-P1: 1 sample(s), shifts -18.49400 to -18.49400

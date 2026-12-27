@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3482)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3546)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -220,6 +220,13 @@ function angles(e,t){
     }
     E.FoldReturn=E.Elbow-.588; E.Index = a % 0.71, E.TransferIn = E.TransferOut = E.Return = a * Math.PI * 25.4 / 50, E.Feed = -(e.feed??a)/.89, E.FeedGear = -E.Feed, E.HoistOut = n * Math.PI * 25.4 / 85, E.HoistIn = -E.HoistOut;
     for (let r in t.links) r.includes("Pulley") && (E[r] = r.startsWith("Mast2Pulley") ? -E.Carriage*Math.PI*25.4/85 : E.HoistOut * (r.startsWith("Frame") ? 1 : 0.5));
+    // Twelve positive dogs share eight slide links. Pins on each rail move in pairs.
+    for(const [key,link] of Object.entries(t.links)){
+      if(!key.startsWith('Hold'))continue
+      const i=key.startsWith('HoldFrame')?0:key.startsWith('HoldMast1')?1:2
+      E[key]=(e['dogs'+i]||0)*link.stroke
+    }
+
     const drive26=e.chain26||{}
     E.TransferIn+=drive26.index?.[0]||0
     E.FoldReturn+=drive26.fold?.[0]||0

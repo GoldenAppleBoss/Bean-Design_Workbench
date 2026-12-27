@@ -1,0 +1,198 @@
+{
+  "sha256": {
+    "onyx-r9.bin": "a1ce24eab709356e0e6708dc8abc3cb972601eeb9330c55ec7b005ea67471b6b",
+    "onyx-match.bin": "d7bfaf10d68056f60bae8c096edf11bbf3b356390326a1ee575dc44553ba4565",
+    "r9-parts.csv": "4619d3b12b04dc432efd493924bfb31ff6f6f3db1e052103ba124ab7e461c926",
+    "Onyx-27.csv": "c8aa3606e8194c7e58f76009807b843670fe7cb6e540cafd0b3f5b66f1842f19",
+    "Onyx-27.delta.bin": "1d2c69118e637ed8f1ea20836c8ede21d2cd459ae364b2e0033a382773cfe721"
+  },
+  "stepSHA256": "95a5e71c3acd1917c91b9221484cc5c97149823a321bbc0a8e597a836250d1fa",
+  "stepBytes": 876864872,
+  "stepNativeSolids": 1746,
+  "occurrenceCount": 3546,
+  "subsystems": 10,
+  "productDefinitions": 1035,
+  "unchanged": 3452,
+  "retained": 3462,
+  "retired": [
+    "S0640",
+    "S0875",
+    "S0711",
+    "S0946",
+    "H0142",
+    "H0143",
+    "H0146",
+    "H0147",
+    "H0150",
+    "H0151",
+    "H0154",
+    "H0155",
+    "H0166",
+    "H0167",
+    "H0170",
+    "H0171",
+    "H0174",
+    "H0175",
+    "H0178",
+    "H0179"
+  ],
+  "replaced": [
+    "S0615",
+    "S0686",
+    "S0757",
+    "S0826",
+    "S0850",
+    "S0921",
+    "S0992",
+    "S1061",
+    "S1137",
+    "S1200"
+  ],
+  "additions": 84,
+  "nativeReimport": {
+    "1900": {
+      "firstOccurrence": "S0850",
+      "source": "S0850-rail.step",
+      "volumeIn3": 18.23466567094272,
+      "areaIn2": 656.6210653478906,
+      "faces": 228,
+      "representation": 24755177
+    },
+    "1899": {
+      "firstOccurrence": "S0615",
+      "source": "S0615-rail.step",
+      "volumeIn3": 18.23466567092787,
+      "areaIn2": 656.621065347994,
+      "faces": 228,
+      "representation": 24773567
+    },
+    "1902": {
+      "firstOccurrence": "S0921",
+      "source": "S0921-rail.step",
+      "volumeIn3": 21.493179264358393,
+      "areaIn2": 757.9211846315873,
+      "faces": 266,
+      "representation": 24794993
+    },
+    "1901": {
+      "firstOccurrence": "S0686",
+      "source": "S0686-rail.step",
+      "volumeIn3": 21.4931792643231,
+      "areaIn2": 757.9211846317695,
+      "faces": 266,
+      "representation": 24816303
+    },
+    "1904": {
+      "firstOccurrence": "S0992",
+      "source": "S0992-world.step",
+      "volumeIn3": 15.467679338751823,
+      "areaIn2": 293.2302341570052,
+      "faces": 180,
+      "representation": 24830043
+    },
+    "1509": {
+      "firstOccurrence": "S1061",
+      "source": "S1061-world.step",
+      "volumeIn3": 18.215277441821783,
+      "areaIn2": 114.81266535299736,
+      "faces": 160,
+      "representation": 24841910
+    },
+    "691": {
+      "firstOccurrence": "S1200",
+      "source": "S1200-world.step",
+      "volumeIn3": 2.111717770450284,
+      "areaIn2": 14.758701955180193,
+      "faces": 20,
+      "representation": 24843133
+    },
+    "1905": {
+      "firstOccurrence": "HOLD-FUP-Barrel",
+      "source": "HOLD-Keyed.step",
+      "volumeIn3": 0.035793782252948436,
+      "areaIn2": 2.0244322144008273,
+      "faces": 15,
+      "representation": 24843917
+    },
+    "1906": {
+      "firstOccurrence": "HOLD-FUP-Keeper",
+      "source": "HOLD-Cap.step",
+      "volumeIn3": 0.004027647445608409,
+      "areaIn2": 0.3056832483796009,
+      "faces": 6,
+      "representation": 24844283
+    },
+    "1907": {
+      "firstOccurrence": "HOLD-FUP-A",
+      "source": "HOLD-Coil.step",
+      "volumeIn3": 0.012494113983326881,
+      "areaIn2": 0.6285698581302787,
+      "faces": 4,
+      "representation": 24844481
+    },
+    "1908": {
+      "firstOccurrence": "HOLD-FUP-Pin",
+      "source": "HOLD-Stage.step",
+      "volumeIn3": 0.014672041287579724,
+      "areaIn2": 0.42451139771922247,
+      "faces": 10,
+      "representation": 24845092
+    },
+    "1909": {
+      "firstOccurrence": "HOLD-FUP-PM",
+      "source": "HOLD-PM.step",
+      "volumeIn3": 0.021400843315519034,
+      "areaIn2": 0.43621642313626613,
+      "faces": 3,
+      "representation": 24845206
+    },
+    "1910": {
+      "firstOccurrence": "HOLD-FUP-End",
+      "source": "HOLD-Tail.step",
+      "volumeIn3": 0.002377871479502121,
+      "areaIn2": 0.2175615744464022,
+      "faces": 3,
+      "representation": 24845320
+    },
+    "1911": {
+      "firstOccurrence": "HOLD-SP-Barrel",
+      "source": "HOLD-Can.step",
+      "volumeIn3": 0.0336903610772784,
+      "areaIn2": 2.007188679119762,
+      "faces": 12,
+      "representation": 24846067
+    },
+    "1912": {
+      "firstOccurrence": "HOLD-SP-Pin",
+      "source": "HOLD-Seat.step",
+      "volumeIn3": 0.019865232826444257,
+      "areaIn2": 0.46738102225987893,
+      "faces": 5,
+      "representation": 24846298
+    },
+    "1903": {
+      "firstOccurrence": "S0757",
+      "source": "S0757-world.step",
+      "volumeIn3": 15.46767933874496,
+      "areaIn2": 293.2302341569946,
+      "faces": 180,
+      "representation": 24860135
+    },
+    "1503": {
+      "firstOccurrence": "S0826",
+      "source": "S0826-world.step",
+      "volumeIn3": 16.858510649267522,
+      "areaIn2": 98.04041205133282,
+      "faces": 134,
+      "representation": 24870155
+    },
+    "689": {
+      "firstOccurrence": "S1137",
+      "source": "S1137-world.step",
+      "volumeIn3": 2.0936554857285676,
+      "areaIn2": 14.703302663251883,
+      "faces": 13,
+      "representation": 24870918
+    }
+  }
+}
