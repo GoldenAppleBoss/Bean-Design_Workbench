@@ -39,6 +39,12 @@ Open **Inspect**, pick a part or search a SKU. Use **Supplier CAD** to isolate t
 
 **Coverage.** Stock models include tube, hex stock, wheel banks, gears, bearings, pulleys, fasteners, power and controls. The other 640 occurrences include cut plates, restraints, simplified drives, hardware and other study geometry. The register records estimates. It is not a complete procurement list. The STEP is the stowed assembly. Colors and lighter display meshes aid inspection. The simulator poses the same occurrence IDs.
 
+## STEP verification
+
+Open CASCADE reopened the compressed release's source STEP as **one robot with 1,460 solids**, exactly matching the export count. The assembly graph has 12 subsystem assemblies and 895 occurrences. All 670 unique part definitions passed the pre-export BREP validity check. The 385,861,377 byte STEP matches the decompressed file by SHA-256.
+
+The stowed extremes are 866.39 × 825.50 × 618.30 mm (34.11 × 32.50 × 24.34 in) including bumpers. The frontmost geometry reaches 1.61 in beyond the bumper plane. The folded counter-roller sets the new height. Both dimensions exceed the previous 32.50 in square by 23.99 in layout. Check the starting frame and extension limits for this revision. Do not reuse the previous clearance claim. No field legality sign-off is implied by the tests.
+
 ## Limits of the evidence
 
 The intake sweep checked 13,659 moving pairs at 601 poses. The lift screen checked 2,288 pairs at 1,022 poses. No overlap candidates remained in those screens. The kicker belt cleared the bumper by 0.143 in and the cheek cleared the tie by 0.070 in. Local solid checks included the bridge and conveyor shafts, bearing seats and eight sampled gear positions. These checks omit other pairs, tolerance stack-up and bending.
