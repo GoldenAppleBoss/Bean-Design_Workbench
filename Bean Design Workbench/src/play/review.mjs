@@ -172,6 +172,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
   :id==='biobean'&&b.bioRevision===6.1?['BioBean-v6.1.step.json','Archived three-roller intake.']
+  :id==='biobean'&&b.bioRevision===6.2?['BioBean-v6.2.step.json','Archived ramp intake.']
   :id==='biobean'&&b.bioRevision===6?['BioBean-v6.step.json','Archived roller bank.']
   :id==='biobean'&&b.bioRevision===5.9?['BioBean-v5.9.step.json','Archived belt conveyor.']
   :id==='biobean'&&b.bioRevision===5.8?['BioBean-v5.8.step.json','Archived internal drive.']

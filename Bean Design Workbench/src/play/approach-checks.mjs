@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
-import {mouth,opening,rollerReach,passiveLimits,pickPose,pickTime,moveMouth,movePitch,rail,slot,seedPose,seedShape} from './bio-pick.mjs'
+import {approach,mouth,opening,rollerReach,passiveLimits,pickPose,pickTime,moveMouth,movePitch,rail,slot,seedPose,seedShape} from './bio-pick.mjs'
 // Both directions must match the CAD acceleration profile. Reversal and
 // disabled holding must keep the same physical angle.
 for(const [move,time] of [[moveMouth,mouth.time],[movePitch,rail.pitchTime]])for(const end of [1,0]){
@@ -25,7 +25,18 @@ for(const j of [0,1])for(const side of [-passiveLimits.feedY,0,passiveLimits.fee
  }
  assert(Math.hypot(...previous.map((v,k)=>v-seedPose(slot(j),0,side)[k]))<1e-7)
 }
-for(const [age,x] of [[.0363,mouth.x],[.0683,.585],[.1421,.520],[.1835,.470],[.2235,.390],[.2505,.345],[.272,.302259471]]){
+// Check travel time by arc length, including points between CAD stations.
+function travelTo(x){
+ let distance=0
+ for(let i=1;i<approach.length;i++){
+  const [a,,h]=approach[i-1],[b,,z]=approach[i]
+  const span=Math.min(a,mouth.face*1000)-Math.max(b,x*1000)
+  if(span>0)distance+=span*Math.hypot(1,(h-z)/(a-b))
+ }
+ return distance
+}
+for(const x of [mouth.x,.585,.520,.470,.390,.345,.302259471]){
+ const age=mouth.over*travelTo(x)/travelTo(0)
  const pose=pickPose({j:0,age,side:0,z:.07366,forward:mouth.face})
  assert(Math.abs(pose[0]-x)<1e-6)
 }

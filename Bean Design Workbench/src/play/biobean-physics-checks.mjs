@@ -5,7 +5,7 @@ import {studyReview,manualStudy} from './review-studies.mjs'
 import {barnPose,climbDuration} from './bio-barn.mjs'
 import {launchTrack,barnTrack} from './bio-motion.mjs'
 import {releaseSeed,launcher,stepShot} from './bio-shot.mjs'
-import {coastZone,advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
+import {poweredOverlap,advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
 import {diameter,railContact,beltOverlap,rollers,contact,height,liner} from './bio-channel.mjs'
 import {startPassive,stepPassive} from './passive.mjs'
 import profile from './bio-channel.json' with {type:'json'}
@@ -50,7 +50,7 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
   for(const f of [-.995,-.85,-.70,-.45,-.25,-.125,0,.125,.25,.45,.70,.85,.995]){
    const sample=startPassive({speed,forward,yaw,side:f*opening(yaw)})
    assert.equal(stepPassive(sample,1.25),'ready',[speed,angle,f,sample.fault].join(' '))
-   assert(sample.firstRoller!=null&&sample.transferWork>0)
+   assert(!sample.freeTicks&&sample.firstRoller!=null&&sample.transferWork>0)
    if(sample.firstGuide!=null){
     assert(sample.firstGuide<=liner.tip&&sample.firstGuide>=liner.end)
     assert(sample.guideTick>sample.firstRoller,'liner cannot be the first contact')
@@ -65,11 +65,11 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
 }
 console.log(count,'roller-first entries. Peak opposed / side compression (mm), side force (N), longest time (s)',
  ...[1000*pinch,1000*sideClosure,load,worst].map(x=>+x.toFixed(3)))
-// The transfer roller must propel the Seed even on a frictionless plate.
+// The transfer roller must propel the Seed without a supporting plate.
 for(let angle=-90;angle<=90;angle+=10){
  const yaw=angle*Math.PI/180
  for(const f of [-.995,-.7,0,.7,.995]){
-  const sample=startPassive({yaw,side:f*opening(yaw),forward:rollerReach(yaw),speed:4.511,deckFriction:0})
+  const sample=startPassive({yaw,side:f*opening(yaw),forward:rollerReach(yaw),speed:4.511})
   assert.equal(stepPassive(sample,1.25),'ready')
   assert(sample.firstTransfer<sample.firstRear&&sample.transferWork>0)
  }
@@ -83,14 +83,15 @@ for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
  for(const compliance of [.1,1,10])assert.equal(stepPassive(startPassive({...fixture,compliance}),1.25),'ready')
 }
 assert.equal(rollers.length,2)
-let unpowered=0
+let minimumDrive=Infinity
 for(let i=6800;i>=3023;i--){
- const {roof,above}=contact(i/10,height(i/10))
- for(let side=-28.4;side<=28.401;side+=.2)if(beltOverlap(roof,above,side)<=0){assert(coastZone(i/10));unpowered++;break}
+ const c=contact(i/10,height(i/10))
+ for(let side=-28.4;side<=28.401;side+=.2)minimumDrive=Math.min(minimumDrive,poweredOverlap(c,side))
 }
-assert(unpowered>=1000&&unpowered<1030)
-// Vary the cross-section without retuning the drives. Test both the 4°
-// belt split and the 37° launch. The free drops are bounds under gravity
+assert(minimumDrive>1)
+console.log('Minimum powered overlap (mm)',minimumDrive)
+// Vary the cross-section without retuning the drives. Test both the 4Â°
+// belt split and the 37Â° launch. The free drops are bounds under gravity
 // alone. A lower strip may make contact sooner. They cannot prove grip.
 const {minimum,maximum}=sectionEnvelope()
 near(minimum,147.1565,.001);near(maximum,147.6884,.001)
@@ -133,9 +134,9 @@ for(const [offset,gap,drop,rearGap,rearDrop] of [
  assert.equal(overlap<=0,offset<0)
  assert.equal(peak>20,offset>0)
  assert.equal(sectionFits(size),offset===0)
- console.log(size.toFixed(2)+' mm · 4° gap/drop '+(1000*span).toFixed(1)+'/'+sag.toFixed(3)+
-   ' mm · 37° gap/drop '+toWheel.toFixed(3)+'/'+(launcher.sag*1000).toFixed(3)+
-   ' mm · peak squeeze '+peak.toFixed(3)+' mm · '+(sectionFits(size)?'in model range':'outside model range'))
+ console.log(size.toFixed(2)+' mm Â· 4Â° gap/drop '+(1000*span).toFixed(1)+'/'+sag.toFixed(3)+
+   ' mm Â· 37Â° gap/drop '+toWheel.toFixed(3)+'/'+(launcher.sag*1000).toFixed(3)+
+   ' mm Â· peak squeeze '+peak.toFixed(3)+' mm Â· '+(sectionFits(size)?'in model range':'outside model range'))
 }
 const {first,last,minSpeed,sag,station,timeAt,finish}=rearMotion
 near(last-first,.0089313,1e-7);near(sag,.0004872)
@@ -280,4 +281,4 @@ for(const manual of [false,true]){
  assert(end.tread>abs(end.forward)&&end.leg===1&&end.done)
  m.dispose()
 }
-console.log('BioBean · channel fit, coast, both trajectories, launch commit, wall purge, independent stops and Barn interlocks passed')
+console.log('BioBean Â· channel fit, coast, both trajectories, launch commit, wall purge, independent stops and Barn interlocks passed')

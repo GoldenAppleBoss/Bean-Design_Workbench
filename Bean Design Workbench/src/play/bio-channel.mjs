@@ -1,14 +1,16 @@
-// BioBean v5 sagittal contact model in millimetres. Each belt is the offset
-// of its pulley centerline. Deck and finger coordinates are working faces.
+// BioBean v6.3. Sagittal contact in mm. Retain the carpet and receiver
+// stations and follow the powered roller arcs through the lift.
 import profile from './bio-channel.json' with {type:'json'}
-const {track,rollers_mm:[lead,lift,elbow,pivot],ramp_mm:[heel,knee,toe],bridge_mm,crown_mm,lip_mm}=profile
-export const approach=track,diameter=147.32
+const {track,rollers_mm:[lead,lift,elbow,pivot],bridge_mm,crown_mm,lip_mm}=profile
+export const approach=[...track.filter(([x])=>x>550),
+ ...[[550,113],[545,121],[540,137],[535,158],[530,171],[525,180],[520,187],[515,192],[510,197],[505,201],[500,204],[490,209],[480,213],[470,216],[460,217],[450,218],[440,220],[430,223],[420,226],[410,229],[400,232]].map(([x,z])=>[x,1,z]),
+ ...track.filter(([x])=>x<400)],diameter=147.32
 export const leadRoller=lead
 // Working faces of the bolt-on liners, in robot coordinates (SI).
 // The leading edge sits behind the roller, entirely within the truss.
 export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,tip:.600,end:.490})
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
-// symmetry on an end-on pickup. The matching Bend lane is at Ã¢Ë†â€™4 mm.
+// symmetry on an end-on pickup. The matching Bend lane is at ÃƒÂ¢Ã‹â€ Ã¢â‚¬â„¢4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
 // Archived v6 lead-driven upper drum, metres in the deployed intake frame.
 export const drum=Object.freeze({x:.680522625,z:.1594,radius:.0225,half:.202})
@@ -34,11 +36,11 @@ function acrossStrip(lanes,r,above,side,size){
 }
 const {hypot,min,max,atan2}=Math
 export const leadSlope=.2/404
-export const rollers=[[lead,24.199],[[454.37647,310.326939],22.5]]
+export const rollers=[[lead,24.199],[[411.474566,312.934351],22.5]]
 const upper=[...rollers.map(([o,r])=>[o,o,r]),[pivot,pivot,24.199],[...crown_mm,0]]
-export const transferRoller=[[454,110.887573548],18.5]
+export const transferRoller=[[455,137.569719],18.5]
 const [second,r2]=transferRoller
-const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037],[second,second,r2]]
+const lower=[[lift,lift,15.875],[...bridge_mm,0],[lip_mm,lip_mm,17.037],[second,second,r2]]
 function nearest(x,z,surfaces,ground){
  let gap=ground?z:Infinity,face=ground?0:-1
  for(let i=0;i<surfaces.length;i++){
@@ -74,7 +76,7 @@ export function section(x,z=height(x)){
  const angle=atan2(height(x-5)-height(x+5),10)
  return [angle,1-max(0,pinch)/diameter]
 }
-// Station increases toward the Door along the 4Ã‚Â° rail. At the split, use
+// Station increases toward the Door along the 4Ãƒâ€šÃ‚Â° rail. At the split, use
 // the closer of each fixed magazine surface and the rear pair of idlers.
 // 36T pulleys with rubber backing. The rear axes are 103 mm from the path.
 const {base_mm:base,rear_mm:rear,floor_mm}=profile

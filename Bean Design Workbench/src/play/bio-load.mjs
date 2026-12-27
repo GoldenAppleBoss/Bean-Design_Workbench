@@ -1,3 +1,4 @@
+import relay from './relay-delta.json' with {type:'json'}
 import four from './four-delta.json' with {type:'json'}
 import triangle from './triangle-delta.json' with {type:'json'}
 import rollers from './rollers-delta.json' with {type:'json'}
@@ -15,14 +16,15 @@ export async function loadBio(file,bin){
  try{
   const model=await read(file)
   if(file==='biobean5.8'&&(model.source!==delta.source||model.parts.length!==1890||model.mesh.length!==340))throw Error('Unexpected BioBean v5.8 model')
+  if(file==='biobean6.3'&&(model.source!==relay.source||model.parts.length!==1833||model.mesh.length!==349))throw Error('Unexpected BioBean v6.3 model')
   if(file==='biobean6.2'&&(model.source!==four.source||model.parts.length!==1851||model.mesh.length!==349))throw Error('Unexpected BioBean v6.2 model')
   if(file==='biobean6.1'&&(model.source!==triangle.source||model.parts.length!==1840||model.mesh.length!==337))throw Error('Unexpected BioBean v6.1 model')
   if(file==='biobean6'&&(model.source!==rollers.source||model.parts.length!==1915||model.mesh.length!==413))throw Error('Unexpected BioBean v6 model')
   if(file==='biobean5.9'&&(model.source!==side.source||model.parts.length!==1892||model.mesh.length!==343))throw Error('Unexpected BioBean v5.9 model')
   return model
  }catch(primary){
-  if(file!=='biobean5.8'&&file!=='biobean5.9'&&file!=='biobean6'&&file!=='biobean6.1'&&file!=='biobean6.2')throw primary
-  const revision=file==='biobean6.2'?four:file==='biobean6.1'?triangle:file==='biobean6'?rollers:file==='biobean5.9'?side:delta
+  if(file!=='biobean5.8'&&file!=='biobean5.9'&&file!=='biobean6'&&file!=='biobean6.1'&&file!=='biobean6.2'&&file!=='biobean6.3')throw primary
+  const revision=file==='biobean6.3'?relay:file==='biobean6.2'?four:file==='biobean6.1'?triangle:file==='biobean6'?rollers:file==='biobean5.9'?side:delta
   try{
    const model=await read('biobean5.6')
    if(model.source!==revision.base||model.parts.length!==1876||model.mesh.length!==326)throw Error('Unexpected BioBean v5.6 base')

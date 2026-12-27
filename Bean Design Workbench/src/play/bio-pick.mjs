@@ -34,7 +34,7 @@ export function rollerReach(yaw,z=.07366,r=.07366){
  return mouth.x+w*half(hi)+round(hi)
 }
 export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
-// Coordinates along the 4Â° feed path. Rear hardware and its Seed rotate
+// Coordinates along the 4Ãƒâ€šÃ‚Â° feed path. Rear hardware and its Seed rotate
 // about the last upper idler. The front pocket and Door remain fixed.
 export const pivot=[-.02374200471,0,.37384179139],stroke=33*Math.PI/180
 export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.34,transferTime:.20,feedTime:.16}
@@ -161,11 +161,15 @@ export function advanceSeed(b,j,dt){
  }
  return next
 }
-// CAD contact stations in millimetres and seconds. Interpolate between
-// adjacent stations, entering the curve at the measured X on a late pickup.
-// Past the throat, target about 2 m/s at the large rollers, slow at
-// the small crest, then hand off to the 1.325 m/s pocket conveyor.
-const feed=[[mouth.face*1000,0],[leadRoller[0],.0363],[585,.0683],[520,.1421],[470,.1835],[390,.2235],[345,.2505],[approach.at(-1)[0],mouth.over]]
+// Use distance along the actual roller path so the steep lift does not
+// create a speed jump during transfer, reversal or a late pickup.
+const feed=approach.filter(([x])=>x<=mouth.face*1000).map(([x,,z])=>[x,0,z])
+for(let i=1;i<feed.length;i++){
+ const [x,s,z]=feed[i-1]
+ feed[i][1]=s+hypot(feed[i][0]-x,feed[i][2]-z)
+}
+const length=feed.at(-1)[1]
+for(const point of feed)point[1]*=mouth.over/length
 function feedAge(forward){
  let i=1
  while(i<feed.length-1&&feed[i][0]>forward)i++
@@ -218,11 +222,13 @@ export function beamState([x,,z],j,size=diameter){
 }
 // Simulation envelope, not a material rating. Accept 0.5 mm of carpet
 // contact tolerance on the loose capsule before it takes the load.
-// Two short spans have deck support only. Integrate the first in passive.mjs.
-// Allow the second only with enough speed for gravity and deck friction.
-export const coastZone=x=>x>=471&&x<=534||x>=358&&x<=399
-const coastSpeed=Math.sqrt(2*9.81*(height(358)-height(399)+.10*41)*.001)
-// Require two-sided support elsewhere. Bound admissible
+// A driven tread or index belt must stay in contact. The floor
+// and fixed wear pad never count as propulsion.
+export function poweredOverlap({above,below,roof,bed},side=0,size=diameter){
+ const upper=beltOverlap(roof,above,side,size)
+ return bed===1||bed===4?max(upper,below):upper
+}
+// Bound admissible
 // diameters once, at 0.1 mm intervals, from the actual channel geometry.
 // A smaller section may lose contact, a larger one can exceed 20 mm
 // squeeze. Neither should be captured and moved along a nominal path.
@@ -236,7 +242,7 @@ export function sectionEnvelope(){
   }
   for(let i=6800;i>=3023;i--){
    const c=contact(i/10,height(i/10))
-   if(coastZone(i/10))c.above=Infinity
+   c.above=c.below=poweredOverlap(c)
    include(c)
   }
   for(let i=3040;i>=-1050;i--)include(railContact(i/10))
@@ -257,12 +263,13 @@ export function channelFault(x,z,size=diameter,roll=0,side=0){
  // On arrival one of the capsule end centers can sit lower than its
  // midpoint. The 53.34 mm straight half-length is the Rapier dimension.
  const floorReach=bed===0?53.34*abs(sin(roll)):0
- if((!coastZone(x*1000)&&beltOverlap(roof,above,side*1000,size)<=0)||below+floorReach<=(bed===0?-.5:0))return 'Lost contact'
+ if(x>.30226?poweredOverlap({above,below,roof,bed},side*1000,size)<=0||
+    bed===0&&below+floorReach<=-.5&&x>mouth.x:above<=0||below<=0)return 'Lost contact'
  if(pinch>20)return 'Excess compression'
  return ''
 }
-// A constrained feed follows the measured path only while driven, backed
-// on both sides and interlocked. Sample inside each 60 Hz tick so that a
+// A constrained feed follows the measured path only while driven
+// and interlocked. Sample inside each 60 Hz tick so that a
 // discontinuity narrower than a full tick cannot be skipped.
 function allowed(b,f){
  return f&&b.load<=2&&f.j>=0&&b.seedCenters.length===b.load&&b.mouth===1&&b.deploy===0&&!b.engaged&&!b.leg&&!b.tilting&&!b.indexing&&
@@ -326,7 +333,6 @@ export function advanceTransfer(b,dt,read=beamState){
   fault=channelFault(pose[0],pose[2],f.size,pickupRoll({...f,age}),f.side)
   if(fault)break
   if(!f.reverse&&f.transferred){
-   if(pose[0]>=.358&&pose[0]<=.399&&min(f.passive.v,mouth.transport*rate)<coastSpeed){fault='Insufficient coast speed';break}
    // Linearized two-strip nip. A skew loads one side first. Estimate
    // restoring stiffness using the 42 mm lane spacing and critical damping.
    if(pose[0]<.358&&pose[0]>.159){

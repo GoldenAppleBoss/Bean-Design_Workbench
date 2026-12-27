@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {contact,railContact,diameter,height,approach} from './bio-channel.mjs'
-import {coastZone,advanceTransfer,advancePickup,passiveLimits,beamState,feedRPM,mouth,pickTime,pickPose,rail,seedShape,seedPose,seated,slot} from './bio-pick.mjs'
+import {poweredOverlap,advanceTransfer,advancePickup,passiveLimits,beamState,feedRPM,mouth,pickTime,pickPose,rail,seedShape,seedPose,seated,slot} from './bio-pick.mjs'
 const dt=1/60
 const near=(a,b,t=1e-8)=>assert(Math.abs(a-b)<t,a+' != '+b)
 const span=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
-// Deck support must continue between roller contacts. Sample the interpolated
+// Powered contact must continue between roller contacts. Sample the interpolated
 // centerline between knots as well as the CAD points themselves.
 const roofs=new Set(),beds=new Set()
 let low=Infinity,peak=0,leastUpper=Infinity,leastLower=Infinity
 for(let i=0;i<=4000;i++){
  const x=680+(approach.at(-1)[0]-680)*i/4000,z=height(x)
  const {above,below,pinch,roof,bed}=contact(x,z)
- assert((above>0||coastZone(x))&&below>0&&pinch<20)
+ assert(poweredOverlap({above,below,roof,bed})>0&&pinch<20)
  roofs.add(roof);beds.add(bed)
  if(x<mouth.x*1000){
   leastUpper=Math.min(leastUpper,above);leastLower=Math.min(leastLower,below)
@@ -25,8 +25,8 @@ for(let i=0;i<=4000;i++){
  else if(x>303)near(scale*diameter,diameter-Math.max(0,pinch))
 }
 // v3 uses a separate 24.199 mm hinge contact between the bend run and crown.
-assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,2,6,3,4,5])
-near(peak,19.395,.01)
+assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,4,2,3])
+near(peak,19.254,.01)
 console.log('4001 sections from first contact to the fixed receiver. Peak pinch, minimum pinch aft of lead, minimum upper and lower overlap (mm)',...[peak,low,leastUpper,leastLower].map(x=>+x.toFixed(3)))
 // Check the 72 mm split separately. A nominal Seed can lose contact
 // here even if the first handoff into the fixed belts worked.
