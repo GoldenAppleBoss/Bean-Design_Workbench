@@ -224,7 +224,7 @@ const Plan=(()=>{
   if(!WB.brief.title?.trim()){error.textContent='Name this run first.';return}
   if(busy)return;
   const auto=!local();if(auto&&!WB.health.authenticated){showSetup();return}
-  const brief=structuredClone({...WB.brief,studio_mode:'board',packaging_contract:1,evidence_contract:1,checkpoint_contract:1,captain_contract:1});btn.disabled=busy=true;error.textContent='';
+  const brief=structuredClone({...WB.brief,studio_mode:'board',packaging_contract:1,evidence_contract:1,checkpoint_contract:1,captain_contract:1,route_contract:1});btn.disabled=busy=true;error.textContent='';
   const label=btn.textContent;
   try{
    btn.textContent='Reading manual…';
@@ -258,12 +258,13 @@ Open this archive with your file tools. Read the manual and relevant diagrams. I
 ${first?'Independent analysis only. No owner designs or historical evidence. Read any current answers in state.json. Record one manual_pages row with nonempty notes per physical page, numbered from 1. TXT and Markdown count as one page. Identify two competing strategies and at least two physically different tentative architecture_options with distinct IDs, pick one provisional ID. Choose one selected meta_hypothesis.': 'Open map/NEXT.json first. Read map/decisions.json including approvals and current answers, then map/pass-N.json for the last completed checkpoint. Look up older results selectively in state.json. Use the latest approved layouts and notes. Images are stored as images/ID.webp using their exact database IDs. Inspect the supplied evidence and images relevant to the task. Preserve approved action IDs and use only actual source and image IDs from this archive. Reopen the manual for any affected rule. Use the edited archetype.layout when supplied. State assumptions and recovery paths.'}
 ${k===3?'':DB.designWorkflow.stages[k].instructions.replace('Use the stage-1 restricted input packet described in docs/ARCHITECTURE_INDEPENDENCE.md.', 'Use only this restricted packet.').replace('Read the full stage-1 result and preserve its game action ids.', 'Read the saved strategy summary and inspect the relevant stage-1 records by key. Preserve game action IDs.').replace('Save and hash the complete baseline before revealing owner preferences.', 'The browser saves the independent baseline.')}
 ${k?'Decision matrix · '+Matrix.gates[k].library:'Keep the library closed until the independent result is saved and human priorities are confirmed. Resolve conflicting prerequisites first. In each action outcome or target name the piece, relevant size, shape, mass class, orientation, possession cap and required function when specified. Keep unknowns explicit.'}
-${Evidence.prompt(k,b.evidence_contract===1)}
+${Evidence.prompt(k,b.evidence_contract===1&&b.route_contract!==1)}
+${k===1&&b.route_contract===1?AgentRoute.prompt:k>1&&b.route_contract===1?'Start each task with map/work-N.json. Verify the recorded source observations, conditions and decision against the current geometry, loads and prior approvals. Reopen the affected choice if its reversal condition holds.':''}
 ${b.packaging_contract===1?Packaging.prompt(k):''}
 ${b.checkpoint_contract===1?Atlas.prompt(k):''}
 ${b.captain_contract===1?Captain.prompt(k,b):''}
 ${k===1?'task-evidence.json is a secondary keyword index. Check your choice against the complete packet. '+DB.reviewRules:k>1?'Retain the reviewed evidence and comparison. Explain decisions with measured or assumed inputs, adverse cases and exact body IDs. Include specific thresholds, owners and fallback designs for unresolved tests.':''}
-${k===1?DB.studioContract+' Use real robot IDs with at least one matching image observation. Use matching source IDs from research/catalog.jsonl, agent/retrieval_units.jsonl or data/sources.jsonl. Include a mechanism choice on every approved must task.':k===2?'Follow workbench/ENGINEERING.md. Use at most 400 bodies, primitive shapes, all required poses, checks, interfaces, drives and analysis_note for each passive or shared part. Make master.architecture the approved ID. Include a 500+ character recommendation with the exact fenced mermaid flowchart from diagram_markdown.':k===3?'Read master.json and workbench/ENGINEERING.md. Output studies for each powered mechanism, with shared drives identified and nominal plus adverse flywheel cases. The browser solves and checks the numbers. Do not claim results yet.':' '}
+${k===1?DB.studioContract+' Use real robot IDs with at least one matching image observation. Use construction or reviewed subsystem IDs from research/catalog.jsonl for mechanism_choices and evidence_checks. Include a mechanism choice on every approved must task.':k===2?'Follow workbench/ENGINEERING.md. Use at most 400 bodies, primitive shapes, all required poses, checks, interfaces, drives and analysis_note for each passive or shared part. Make master.architecture the approved ID. Include a 500+ character recommendation with the exact fenced mermaid flowchart from diagram_markdown.':k===3?'Read master.json and workbench/ENGINEERING.md. Output studies for each powered mechanism, with shared drives identified and nominal plus adverse flywheel cases. The browser solves and checks the numbers. Do not claim results yet.':' '}
 ${k===4?'Include the exact fenced mermaid flowchart in recommendation_markdown, at least 500 characters. Address every analysis body by its exact ID. Discuss failed assumptions, risks, build priorities and validation limits.':''}
 BRIEF\n${JSON.stringify(first?filtered:brief)}
 ${!first&&b.owner_review?'Read owner-review.json. Separate the original design, open requests, resolved records, planned tests and reported observations. Reconcile the active feedback with the independent result and explain changes.':''}
@@ -301,7 +302,7 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
       files['research/images.json']=txt(JSON.stringify(ids.map(id=>({id,robot:IMAGE_BY_ID[id].robot_id,path:'images/'+id+'.webp'}))))
      }
     }
-    Atlas.pack(files,j,k);
+    Atlas.pack(files,j,k,rec.brief.route_contract===1);
     await packetPhotos(files,ids)
    }
    if(record!==rec)throw Error('The active run changed. Download the new task.');
@@ -397,14 +398,14 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
  function fork(){
   if(!confirm('Replace the current brief draft with this run’s settings and manual? Your saved runs will stay unchanged.'))return;
   const {brief,result,raw}=record;
-  const {packaging_contract,evidence_contract,checkpoint_contract,captain_contract,...copy}=structuredClone(brief);
+  const {packaging_contract,evidence_contract,checkpoint_contract,captain_contract,route_contract,...copy}=structuredClone(brief);
   WB.brief={...copy,title:copy.title.slice(0,168)+' · revision'};
   WB.manual=new File([raw],result.manual_name);
   tab('create');captureBrief()
  }
  function panel(j){
   if(!j.handoff)return '';
-  const guide='Open the attached ZIP, read START-HERE.txt and complete only this pass. Return a downloadable reply.json following its output contract. Use file tools to create the file.';
+  const guide='Open the attached ZIP, read START-HERE.txt and complete only this pass.'+(j.stage&&record.brief.route_contract===1?' Follow map/NEXT.json, then map/work-N.json for each approved task.'+(j.stage===1?' Fill map/evidence-template.json and include those rows as evidence_checks.':''):'')+' Return a downloadable reply.json following its output contract. Use file tools to create the file.';
   return `<section class="plan-panel"><div class="plan-line"><span>${mem.has(j.id)?'Session only · Save a backup before closing':'Saved in this browser'}</span><button class="btn small" onclick="Plan.backup()">Save run</button></div>
   ${record.brief.packaging_contract===1?`<p class="notice"><b>Architecture review · pass ${Math.min(j.stage+1,5)}</b> ${esc(Packaging.gates[Math.min(j.stage,4)])}</p>`:''}<div class="pipe-drawers">${Packaging.comparison(j).length?'<details class="pipe-manual"><summary>Compare envelopes · inches</summary>'+Packaging.comparison(j).map(row=>'<p>'+esc(row)+'</p>').join('')+'</details>':''}${ledger(j)}
   <details class="pipe-manual" ontoggle="if(this.open)Plan.inspectManual()"><summary>Inspect manual · ${j.page_count} ${j.page_count===1?'page':'pages'}</summary>
@@ -415,7 +416,8 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
   </details></div>
   ${j.status==='handoff'?`<h2>${esc(PHASES[j.stage])}</h2>
   <p>Attach this task to a fresh ChatGPT chat, send the prompt and return its JSON file. The browser checks the reply before you approve the next step.</p>
-  ${j.stage===1?`<label class="pipe-full"><input type="checkbox" id="plan-full"> Include all ${Object.keys(IMAGE_ASSETS).length} figures instead of matched figures</label>${Evidence.preview(j)}`:''}
+  ${record.brief.route_contract===1?AgentRoute.overview(j):''}
+  ${j.stage===1?`<label class="pipe-full"><input type="checkbox" id="plan-full"> Include all ${Object.keys(IMAGE_ASSETS).length} figures instead of matched figures</label>${record.brief.route_contract===1?'':Evidence.preview(j)}`:''}
   <div class="actions"><button class="btn primary" id="plan-task" onclick="Plan.packet()">Download task</button><button class="btn teal" onclick="Plan.copy('plan-text')">Copy prompt</button><a href="https://chatgpt.com/" class="btn" target="_blank" rel="noopener noreferrer">Open ChatGPT</a></div>
   <details><summary>Prompt and task contents</summary><textarea aria-label="ChatGPT handoff prompt" readonly id="plan-text">${esc(guide)}</textarea>
   ${j.stage===0?'<p>The manual, goal, resources and binding limits go first. The preferred concept and research archive stay out until the baseline is saved.</p>':`<p>${Evidence.map(j).length} task cards of up to 4.5 KiB each. The manual, source packets and approvals remain available.</p>`}
@@ -482,6 +484,7 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
   }
   if(rec.brief.packaging_contract===1)Packaging.check(j,reply);
   if(rec.brief.captain_contract===1)Captain.validate(j,reply);
+  if(k===1&&rec.brief.route_contract===1)AgentRoute.validate(Evidence.map(j),reply);
   if(rec.brief.checkpoint_contract===1)Atlas.ingest(j,reply);
   else if(reply.pass===2)Evidence.check(j,reply,rec.brief.evidence_contract===1);
   return reply

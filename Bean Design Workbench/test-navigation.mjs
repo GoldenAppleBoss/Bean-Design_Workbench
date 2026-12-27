@@ -45,10 +45,18 @@ for(const [key,name,title,img,target,file] of hub.clips){
 const scenes=hub.clips.filter(c=>c[4]==='reference')
 assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup&count=24&lanes=3','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
 hub.screens.biobean()
-assert(main.innerHTML.includes('inspect=biobean&amp;rev=5.5&amp;run=battery&amp;auto=1'))
+const [bioTitle,bioStep]=JSON.parse(fs.readFileSync('dist/step/projects.json')).biobean
+const bioRev=bioTitle.match(/^BioBean v(\d+(?:\.\d+)?)$/)[1]
+assert.equal(bioTitle,hub.projects.find(p=>p[0]==='biobean')[1])
+assert.equal(bioStep,'play/BioBean-v'+bioRev+'.step.json')
+assert(fs.existsSync('dist/'+bioStep))
+assert(main.innerHTML.includes('inspect=biobean&amp;rev='+bioRev+'&amp;run=battery&amp;auto=1'))
 for(const rev of [2,3,4,5,5.1,5.2,5.3,5.4])assert(main.innerHTML.includes('rev='+rev+'"'))
-for(const suffix of ['.csv','-custom.csv'])assert(main.innerHTML.includes('play/biobean5.5'+suffix))
-assert(hub.clips.filter(c=>c[4]==='biobean').every(c=>c[5].url.includes('&rev=5.5&')))
+for(const suffix of ['.csv','-custom.csv']){
+ const file='play/biobean'+bioRev+suffix
+ assert(main.innerHTML.includes(file)&&fs.existsSync('dist/'+file),file)
+}
+assert(hub.clips.filter(c=>c[4]==='biobean').every(c=>c[5].url.includes('&rev='+bioRev+'&')))
 hub.screens.reference()
 for(const clip of scenes)assert(main.innerHTML.includes("tab('"+clip[0]+"')"))
 assert(main.innerHTML.includes('href="#playground/rebuilt/dumper"'))
@@ -79,7 +87,7 @@ nodes['#st-cycle'].value=6.5;nodes['#st-cycle'].oninput()
 assert.match(nodes['#st-score'].textContent,/1 RP  ·  Coopertition/)
 hub.screens.projects()
 assert(main.innerHTML.includes(hub.projects.find(p=>p[0]==='strata')[1]))
-assert(nodes['#hub-projects'].innerHTML.includes('BioBean v5.5'))
+assert(nodes['#hub-projects'].innerHTML.includes(bioTitle))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline Summit'))
 assert(nodes['#hub-projects'].innerHTML.includes('Lowline C2'))
 const game=nodes['#game-filter'];game.value='REBUILT';game.onchange()
@@ -92,6 +100,7 @@ assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,9
 filter.value='Lowline C2';filter.onchange()
 assert.equal(nodes['#motion-grid'].innerHTML.match(/class="hub-reel"/g).length,3)
 hub.screens.runs()
+assert(main.innerHTML.includes('node agent.mjs next')&&main.innerHTML.includes('href="#matrix"'))
 assert(main.innerHTML.includes('Plan.restore')&&main.innerHTML.includes('plan-runs'))
 hub.screens.park()
 const h=fs.readFileSync('dist/assets/robots/park.html','utf8')

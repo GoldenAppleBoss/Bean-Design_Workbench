@@ -172,7 +172,7 @@ const alliance=opts=>({size:3,rule:'p1',win:3,tie:1,loss:0,bonuses:[],endgame:'n
   score:[10,9],rp:3,awards:[],without:{score:[0,9],rp:0,awards:[]},basis:'test only'
  })))});
 const cp={choice:'A0',counter:'opponent wins first pickup',flip:'pickup over 3 seconds'};
-const manual={result:{...result,manual_pages:[{page:1,status:'read',notes:'Fixture'}],game_actions:[item('game_actions',{id:'pickup',manual_page:1,priority:'must'})],
+const manual={result:{...result,manual_pages:[{page:1,status:'read',notes:'Fixture'}],game_actions:[item('game_actions',{id:'pickup',outcome:'Collect fuel from the ground and feed the hopper',manual_page:1,priority:'must'})],
  meta_hypotheses:[true,false].map((selected,i)=>item('meta_hypotheses',{id:'s'+i,selected})),premise_challenge:'Consider denial',
  bottleneck_model:Object.fromEntries(Object.keys(DB.passFormat.properties.bottleneck_model.properties).map(k=>[k,'Fixture'])),
  architecture_options:options.slice(0,2),selected_architecture:'A0'},checkpoint:{...cp,alliance:alliance(options.slice(0,2)),
@@ -230,13 +230,23 @@ assert.match(txt(library['owner-review.json']),/SECRET-TEST-REVIEW/);
 assert.doesNotMatch(txt(library['START-HERE.txt']),/SECRET-TEST-REVIEW/);
 query('#pipe-query').value='pickup';P.inspectManual();assert.match(query('#pipe-pages').innerHTML,/1 linked task/);
 const rid='2026-2910',sid=E.records.find(x=>x.robot===rid).id,rival=E.records.find(x=>x.robot==='2026-125').id;
+const work=JSON.parse(txt(library['map/work-1.json']));
+const [row]=JSON.parse(txt(library['map/evidence-template.json']));
+assert.deepEqual(row.matrix.map(r=>r.id),['bulk','ground']);
+assert.deepEqual(row.matrix.map(r=>r.id),work.matrix.map(r=>r.id));
+assert.equal(work.task,'pickup');
+assert.ok(work.leads.every(r=>library[r.packet]));
+const observations=txt(library['map/observations.jsonl']).split('\n').map(r=>JSON.parse(r));
+const quote=id=>observations.find(r=>r.id===id).feature.split(/\s+/).slice(0,7).join(' ');
 const source={robot_id:rid,source_id:sid};
 const method=item('mechanism_choices',{...source,task_id:'pickup'});
 const analogy=item('analogy_checks',source);
 const research={packaging:options.map((o,i)=>({option_id:o.id,route:i?'raised':'low-direct',stowed_in:12+i,working_in:16,release_in:12,storage_center_in:10,handoffs:1,packaging:'Path over frame with battery below',cost:'More moving mass and cycle time',flip:'Switch after two dropped pieces'})),result:{...result,selected_robots:[rid],source_ids:[sid],image_observations:[item('image_observations',{image_id:DB.robots.find(x=>x.id===rid).images[0].id})],
  architecture_options:options,selected_architecture:'A0',mechanism_choices:[method],analogy_checks:[analogy],premise_challenge:'Recheck the pickup',
  comparison:options.map((o,i)=>item('comparison',{option_id:o.id,nominal:10-i,adverse:8-i,direction:'higher'}))},
- checkpoint:{...cp,alliance:alliance(options)},evidence_checks:[{task_id:'pickup',source_id:sid,rival_id:rival,practice_id:'BP-311',application:'Fixture',tradeoff:'Weight',flip_test:'Missed pickup'}],
+ checkpoint:{...cp,alliance:alliance(options)},evidence_checks:[{task_id:'pickup',source_id:sid,rival_id:rival,practice_id:work.practices[0].id,source_fact:quote(sid),rival_fact:quote(rival),
+ matrix:row.matrix.map(r=>({...r,decision:'apply',reason:r.id==='bulk'?'Avoid a single lane bottleneck at handoff':'Measure ground clearance under bumper deflection'})),
+ application:'Keep the full width through handoff',tradeoff:'Independent drives add wiring and mass',flip_test:'Switch if two of ten ground pickups fail'}],
  concepts:options.map(o=>({option:o.id,name:o.family,risk:'Stall',reason:'Test',frame:[27,28,4],motors:9,dof:1,path:[[0,0,0],[1,0,0]],
  parts:[0,1,2].map(i=>({name:'Part'+i,role:'intake',shape:'box',size:[1,1,1],start:[0,i,0],end:[0,i,0],a:0,b:0}))}))};
 assert.ok(library['packaging.json']&&library['agent/robot_packets/2024-1746.json']);
@@ -244,6 +254,24 @@ for(const bad of [undefined,[],research.packaging.map(r=>({...r,route:'raised'})
  const copy={...research,packaging:bad,ticket:j().ticket,pass:2};
  assert.throws(()=>P.parseReply(JSON.stringify(copy),stored()),/Architecture review/);
 }
+const parse=(change,legacy=false)=>{
+ const copy=structuredClone(research),rec=structuredClone(stored());
+ if(legacy)delete rec.brief.route_contract;
+ change(copy.evidence_checks[0]);
+ return P.parseReply(JSON.stringify({...copy,ticket:j().ticket,pass:2}),rec)
+};
+assert.doesNotThrow(()=>parse(c=>{delete c.matrix;delete c.source_fact},true));
+for(const [change,why] of [
+ [c=>delete c.matrix,/matrix rule/],
+ [c=>c.matrix.reverse().pop(),/matrix rule/],
+ [c=>c.matrix[0].decision='checked',/apply or reject/],
+ [c=>c.matrix[1].reason=c.matrix[0].reason,/distinct/],
+ [c=>c.source_fact='a fictional mechanism without a matching source',/source_fact/],
+ [c=>c.rival_id=E.records.find(x=>x.robot===rid&&x.id!==sid).id,/another team/],
+ [c=>c.practice_id='BP-99999',/suggested practice/],
+ [c=>c.rival_id=null,/screened_id/]
+]){assert.throws(()=>parse(change),why);check(1,'handoff')}
+assert.doesNotThrow(()=>parse(c=>{c.rival_id=null;c.screened_id=rival;c.gap='No comparable piece geometry found, measure slip';delete c.rival_fact}));
 await submit(research);check(2,'decision');
 await decide({choice:'A0',layout:j().concepts[0]});check(2,'handoff');
 await submit({result:{questions:[queryRow]}});check(2,'needs_input');
@@ -251,6 +279,12 @@ await decide({...j().reopen,revise:'archetype',note:'Different roller test'});
 check(1,'handoff');assert.equal(j().history.length,1);assert.ok(!j().concepts);
 await submit(research);check(2,'decision');
 await decide({choice:'A0'});check(2,'handoff');
+const integrated=await packet(),prior=JSON.parse(txt(integrated['map/work-1.json']));
+assert.equal(prior.retained.rival_id,rival);
+assert.equal(prior.retained.source_id,sid);
+assert.deepEqual(prior.retained.matrix,research.evidence_checks[0].matrix);
+assert.ok(prior.leads.every(r=>integrated[r.packet]));
+assert.ok(!integrated['map/observations.jsonl']);
 console.log('Verified checked baseline, priorities, evidence, four layouts, reopened architecture and replay.');
 const parts=['frame','bumper','drive','power','control','structure','intake','structure'].map((role,i)=>({
  id:'b'+i,label:role,role,shape:role==='intake'?'roller':'box',size:[40,40,40],center:[i*50,0,100],angles:[0,0,0],kg:1,tasks:i===6?['pickup']:[]
@@ -291,6 +325,7 @@ assert.match(txt(outputs['working.step']),/ISO-10303-21/);
 assert.equal(P.trace(j()).revisions.length,3);assert.match(P.panel(j()),/Earlier pass 4/);
 P.report();
 const exported=JSON.parse(saved.get('BEAN-'+originalId+'-decisions.json'));
+assert.deepEqual(exported.task_links[0].evidence.matrix,research.evidence_checks[0].matrix);
 assert.equal(exported.passes.length,5);assert.equal(exported.task_links[0].chosen[0].source_id,sid);
 await P.backup();
 const backup=saved.get('BEAN-'+originalId+'.bean');

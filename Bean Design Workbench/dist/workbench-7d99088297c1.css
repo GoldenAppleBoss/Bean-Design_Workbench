@@ -1543,3 +1543,13 @@ body .pr-record details,.pr-reference,.pr-reference details{font-size:.92rem;bor
 .lib-wrap [hidden]{display:none}
 @media(max-width:1024px){.lib-steps{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}#lib-gate{grid-template-columns:1fr;gap:.8rem}}
 @media(max-width:560px){.lib-steps{grid-template-columns:1fr}.lib-steps button{flex-direction:row;align-items:baseline;gap:.7rem;padding:.6rem}.lib-steps span{white-space:nowrap}.lib-search input{flex-basis:100%}}
+
+.route-summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.route-strip{margin:1rem 0;padding:.85rem 1rem;border:1px solid var(--strong-line);border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
+.route-strip summary{cursor:pointer;font-weight:650}
+.route-strip>div{border-top:1px solid var(--strong-line);padding:.8rem 0}
+.route-strip small{color:var(--muted)}
+.hub-agent .agent-process{margin-bottom:0;font-size:.93rem}
+.agent-process p{margin:.65rem 0 0}
+.agent-process code{font-size:.9em;background:var(--hover);padding:.12rem .25rem;border-radius:4px}
+.route-strip a{text-decoration:underline;text-underline-offset:.18em}

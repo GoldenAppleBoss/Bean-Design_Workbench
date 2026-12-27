@@ -113,6 +113,11 @@ const Hub=(()=>{
   $('#view').innerHTML=`<div class="hub hub-agent">${head('Agent',jump('create','New brief','plus','primary'))}
    <div class="hub-switch">${tabs([['runs','Saved runs'],['matrix','Decision matrix'],['agent','Evidence search']],'runs')}
     <button class="hub-action hub-setup" aria-label="Agent setup" onclick="showSetup()">${icon('controls')}<span>Setup</span></button></div>
+   <details class="route-strip agent-process"><summary>How agents work</summary>
+    <p><b>New game</b> · Start a brief with the manual. Approve priorities after the independent baseline. Each required task then needs a matrix decision, a library comparison or documented gap, and a test that could change the choice. Follow the evidence through layout, engineering and release.</p>
+    <p><b>Existing robot</b> · Open the <a href="#matrix">decision matrix</a>, describe the physical problem and download the agent task. Fill in the revision, target and evidence, then choose <b>Check completed task</b> before changing the model.</p>
+    <p>In the repository, use <code>node agent.mjs next task.zip</code> for a run or <code>node agent.mjs review task.json</code> to check a completed research task.</p>
+   </details>
    <div class="hub-storage"><span>Run storage · ${local?'This browser':'This computer'}</span>
     ${local?`<label class="hub-action" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}">${icon('export')}Import run<input type="file" accept=".bean" hidden onchange="Plan.restore(this.files[0])"></label>`:''}
    </div><section id="plan-runs" class="panel">${local?'Loading saved runs…':runList(WB.runs)}</section></div>`

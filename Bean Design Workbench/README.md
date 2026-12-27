@@ -1,3 +1,18 @@
+## Agent workflow
+
+For a new game, open **Agent → New brief**. The manual and independent baseline come first. After priorities are approved, Workbench builds a task queue from the deterministic matrix, robot library and BEAN practices. New runs check each required task's evidence on import and carry accepted decisions into layout, engineering and release. Older saved runs retain their original format.
+
+For a change to an existing robot, open **Agent → Decision matrix**, search for a physical task and choose **Download agent task**. Alternatively, from this directory with Node 22 or later, run the following offline.
+
+```sh
+node agent.mjs task "Feed fuel through the primer under uneven hopper loads" > task.json
+node agent.mjs record study6-2026-125:construction
+```
+
+Read the records for the chosen source and a competing team. Fill in `review` in the JSON, then choose **Check completed task** in the decision matrix or run `node agent.mjs review task.json`. These checks run locally. Save the completed JSON with the design. A CAD handoff includes the equivalent file at `map/work-1.json`. Keep working files outside version control.
+
+For a design run ZIP use `node agent.mjs next task.zip` to see the current pass, then add a task ID to select another action. Use `node agent.mjs check task.zip reply.json` to preflight new pass 2 evidence before import. Workbench validates the complete reply and records human approvals. The checks verify references and decision coverage. Engineering judgment and physical tests remain necessary. See the [agent workflow](../AGENTS.md) and [library map](src/AGENT_MAP.md).
+
 ## Dumper F3
 
 Select **Dumper F3** in Robots & Projects or the REBUILT garage. [Open the sourcing notes, CAD checks and rebuild instructions](src/dumper-f3/README.md) or download the [standalone CAD viewer](dist/play/Dumper-F3.html) to run locally. The viewer exports deployed and stowed STEP assemblies. The previous Dumper F is available in version history.

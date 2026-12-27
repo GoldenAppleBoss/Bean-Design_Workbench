@@ -27,6 +27,7 @@ const LibraryUI=(()=>{
     <button class="btn primary">Find evidence</button></form>
     <div class="actions">${samples.map(([title],i)=>`<button class="btn small" data-sample="${i}">${title}</button>`).join('')}</div>
     <div id="pr-seed"></div><div id="pr-status" role="status"></div><div id="lib-answer"></div>
+    <input type="file" id="route-file" accept=".json,application/json" hidden>
     <details class="pr-reference"><summary>How search works</summary><p>The Workbench interprets actions, piece geometry and constraints. It compares mechanism descriptions, operations, interfaces and failure reports, then looks for shared details in the strongest examples from different teams. Simple known tasks keep their matrix comparisons. More like this uses the selected record to rerank other robots.</p><p>Search runs locally. An inferred cue can be wrong. Open the source before assuming a mechanism will work.</p></details>
    </section>
   </div>`;
@@ -39,6 +40,19 @@ const LibraryUI=(()=>{
   steps.forEach((el,i)=>el.onclick=()=>select(i));select(0);
   const input=$('#lib-input'),year=$('#pr-year'),answer=$('#lib-answer'),seed=$('#pr-seed'),status=$('#pr-status');
   let like='',limit=6,last='';
+  const fileInput=$('#route-file');
+  fileInput.onchange=async()=>{
+   const file=fileInput.files[0],holder=$('#route-review');
+   if(!file||!holder)return;
+   fileInput.value='';
+   try{
+    if(file.size>12e6)throw Error('Task exceeds 12 MB.');
+    const {outcome,review:r,next}=AgentRoute.review(JSON.parse(await file.text()));
+    holder.innerHTML='<b>Evidence checked · '+esc(r.revision)+'</b><p>'+esc(outcome)+'<br>Target · '+esc(r.target)+'</p>'+
+     AgentRoute.trail(r.evidence)+'<p>'+esc(r.evidence.practice_id)+' · '+esc(r.evidence.application)+'</p><p>Reconsider if · '+esc(r.evidence.flip_test)+'</p><p>'+esc(next)+'</p>'
+   }catch(e){holder.textContent='Task needs review. '+e.message}
+   holder.hidden=false
+  };
   function run(){
    const outcome=input.value.trim();
    if(outcome!==last){like='';limit=6;last=outcome}
@@ -50,7 +64,12 @@ const LibraryUI=(()=>{
    const more=result.picks.length>limit;
    result.picks=result.picks.slice(0,limit);
    const open=[...answer.querySelectorAll('details[open]')].map(el=>el.closest('.pr-record')?.querySelector('[data-precedent]')?.dataset.precedent);
-   answer.innerHTML=Evidence.show(result,true);
+   answer.innerHTML='<div class="route-summary"><b>'+result.decision_rules.length+' matrix '+(result.decision_rules.length===1?'rule':'rules')+' · '+new Set(result.picks.map(p=>p.robot.split('-')[1])).size+' teams</b><div class="actions"><button class="btn small" id="route-export" type="button">Download agent task</button><button class="btn small" id="route-check" type="button">Check completed task</button></div></div><div id="route-review" class="route-strip" role="status" hidden></div>'+Evidence.show(result,true);
+   $('#route-check').onclick=()=>fileInput.click();
+   $('#route-export').onclick=()=>{
+    const task={...AgentRoute.assignment(result),search:{year:year.value||null,like:like||null}};
+    downloadBlob(new TextEncoder().encode(JSON.stringify(task,null,2)),'BEAN-research-task.json','application/json')
+   };
    status.textContent=result.picks.length?'Showing '+result.picks.length+(more?' of the closest matches':result.picks.length===1?' match':' matches')+(year.value?' from '+year.value:''):'No matches';
    for(const b of answer.querySelectorAll('[data-precedent]')){
     if(open.includes(b.dataset.precedent))b.closest('.pr-record').querySelector('details').open=true;
