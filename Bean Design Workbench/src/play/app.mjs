@@ -68,7 +68,7 @@ $('#drivers').onclick=()=>{
  $('#clearDrivers').onclick=()=>{slots.forEach(s=>delete s.driver);commit()}
 }
 const hopperFirst=$('#hopperFirst')
-hopperFirst.checked=new URLSearchParams(location.search).get('hopperFirst')!=='0'
+hopperFirst.checked=new URLSearchParams(location.search).get('hopperFirst')==='1'
 function configureDumpers(){
  const bots=sim.bots.filter(b=>b.m.id==='dumper')
  $('#dumperOrder').hidden=!bots.length

@@ -77,7 +77,7 @@ export function autoMenu({sim,seed,slots,custom,show,apply}){
   worker.onerror=()=>{if(worker!==active)return;state.textContent='Preview unavailable';active.terminate()}
   worker.onmessage=({data})=>{
    if(worker!==active)return
-   if(data.ready){active.postMessage({rehearse:true,hopperFirst:document.getElementById("hopperFirst")?.checked!==false,game:key,slots,models:library,custom:custom||[],count:1,seed,selection:mode});return}
+   if(data.ready){active.postMessage({rehearse:true,hopperFirst:document.getElementById("hopperFirst")?.checked===true,game:key,slots,models:library,custom:custom||[],count:1,seed,selection:mode});return}
    if(data.fraction!=null){state.textContent=Math.floor(100*data.fraction)+'%';return}
    const {frames,contacts,clearance,score}=data
    active.terminate()

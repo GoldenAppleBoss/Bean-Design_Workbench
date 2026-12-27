@@ -4,7 +4,7 @@ self.onmessage=async({data})=>{
  Object.assign(library,models)
  for(let i=0;i<count;i++){
   const m=new Match(game,slots,(seed+i)>>>0,custom,data.selection)
-  for(const b of m.bots)if(b.f3)b.hopper.hopperFirst=data.hopperFirst!==false
+  for(const b of m.bots)if(b.f3)b.hopper.hopperFirst=data.hopperFirst===true
   if(m.auton.errors.length){m.dispose();throw Error('Imported field blocks autonomous start')}
   if(data.rehearse){
    const frames=[],limit=m.g.auto*60

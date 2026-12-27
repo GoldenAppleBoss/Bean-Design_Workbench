@@ -45,6 +45,7 @@ export function setup(b){
  if(dumper)b.hopper={angle:b.remy?0:b.darwin||b.teamFuel?maxSlam:f3.fold,front:b.teamFuel?.33:b.remy?.33:b.darwin?darwinFront(maxSlam):f3.stow,crown:b.f3?f3.rim:.55,pressure:0,locks:[0,0,0,0],
   candidates:[],intake:[],rowTime:0,peak:0,relief:0,stall:0,bursts:0,widest:0,highest:0,
   lastVx:0,lastVy:0,lastW:0}
+ if(b.f3)b.hopper.hopperFirst=false
  if(b.teamFuel?.id==='cyclone')b.hopper.dye=initRotor()
 }
 export function newFuel(b,c,preload,from){

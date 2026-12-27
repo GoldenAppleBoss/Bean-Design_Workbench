@@ -19,9 +19,11 @@ assert(!liveF3(b))
 assert.equal(m.physics.world.numSolverIterations,3)
 for(let i=0;i<120;i++)m.step()
 assert.equal(m.physics.steps,240)
-for(const first of [true,false]){
+for(const first of [undefined,true,false]){
  const fixture=new Match("rebuilt"),car=fixture.bots[0],h=car.hopper
- Object.assign(h,{angle:0,front:f3.deploy,hopperFirst:first})
+ assert.equal(h.hopperFirst,false)
+ Object.assign(h,{angle:0,front:f3.deploy})
+ if(first!==undefined)h.hopperFirst=first
  car.x=car.y=0;car.transit=false;car.wantFire=fixture.goals[0]
  moveSystems(car,fixture)
  if(first){assert.equal(h.angle,0);assert(h.front<f3.deploy)}
