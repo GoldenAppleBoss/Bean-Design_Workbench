@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lowline Summit C · BEAN 1833</title>
+<title>Lowline Summit D · BEAN 1833</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;font:13px/1.4 Inter,"Segoe UI",system-ui,sans-serif;background:#f5f7fa;color:#162d48;--line:#d8e0e8;--blue:#135ecb}button,select,input{font:inherit;color:inherit;accent-color:var(--blue)}button,select,.action{cursor:pointer;min-height:32px;padding:5px 10px;background:white;border:1px solid var(--line);border-radius:7px;font-weight:550}button:hover,.action:hover{background:#e9f2ff;border-color:#a5c3eb}button:disabled{opacity:.48;cursor:wait}button.on,.primary{background:var(--blue);color:white;border-color:var(--blue)}header,nav,footer,.line,.row,.tools{display:flex;gap:7px;align-items:center}
 header{padding:11px 14px;justify-content:space-between;border-bottom:1px solid var(--line);background:white;flex-wrap:wrap}header strong{font-size:16px;letter-spacing:-.4px}small,.meta{font-size:11px;color:#536980}.meta{text-transform:uppercase;font-weight:700;letter-spacing:1.05px}header span{color:#145ab9;margin-right:8px}nav{gap:3px;background:#eff3f7;padding:3px;border-radius:9px}nav button{border-color:transparent;background:transparent}
@@ -14,18 +14,18 @@ footer{flex-direction:column;background:white;border-top:1px solid var(--line);p
 </style>
 </head>
 <body>
-<header><div class="brand"><strong><span>1833</span>Lowline Summit C</strong><div class="meta">Hero Heist · engineering study</div></div>
+<header><div class="brand"><strong><span>1833</span>Lowline Summit D</strong><div class="meta">Hero Heist · engineering study</div></div>
 <nav aria-label="Experiment"><button data-mode="cad">Inspect</button><button data-mode="feed">Pickup &amp; shot</button><button data-mode="high">High</button><button data-mode="medium">Medium</button></nav></header>
 <main><div id="stage">
-<div class="tools"><button id="home">Fit</button><button id="sideView">Side</button><button id="front">Front</button><select id="filter" aria-label="Subsystem"><option value="all">All systems</option><option value="flow">Ball path</option><option value="stock">Supplier CAD</option></select><button id="cut">Cutaway</button><button id="field">Field</button><button id="settings">Controls</button></div>
+<div class="tools"><button id="home">Fit</button><button id="sideView">Side</button><button id="front">Front</button><select id="filter" aria-label="Subsystem"><option value="all">All systems</option><option value="flow">Ball path</option><option value="stock">Supplier CAD</option></select><button id="guards" aria-pressed="false">Hide guards</button><button id="cut">Cutaway</button><button id="field">Field</button><button id="settings">Controls</button></div>
 <div id="notice"><b id="phase">Loading CAD…</b><small id="tip">Drag to orbit · Right-drag to pan · Scroll to zoom · Click a part</small></div></div>
 <aside id="side" class="collapse"><section id="setup"></section><section id="readout"></section><section id="focus"></section>
-<section><div class="meta">Review files</div><p><a id="bom" download="Lowline-C-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="Lowline-review.md" download>Engineering review</a> &nbsp; <a id="step" href="Lowline-Summit-C.step.gz" download>STEP.gz</a></p></section></aside></main>
+<section><div class="meta">Review files</div><p><a id="bom" download="Lowline-D-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="Lowline-review-d.md" download>Engineering review</a> &nbsp; <a id="step" href="Lowline-Summit-D.step.gz" download>STEP.gz</a></p></section></aside></main>
 <footer id="transport"><canvas id="graph"></canvas><input type="range" id="track" value="0" min="0" max="1" step="1" aria-label="Frame">
 <div class="line"><button id="first" title="Restart">Reset</button><button id="prev" aria-label="Previous frame">−1f</button><button id="play" class="primary">Play</button><button id="next" aria-label="Next frame">+1f</button>
 <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="loop">Loop</button><span class="grow"></span><span id="measure"></span><span id="clock"></span></div></footer>
 <script src="../robots/three-a396e8a64a3c.js"></script>
-<script src="low-fabricated.js"></script>
+<script src="low-fabricated-d.js"></script>
 <script src="low-vendor.js"></script>
 <script id="data" type="application/json">/*MODEL*/</script>
 <script id="engine" type="text/plain">/*ENGINE*/</script>

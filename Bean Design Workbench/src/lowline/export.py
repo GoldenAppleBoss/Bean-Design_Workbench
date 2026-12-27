@@ -122,12 +122,33 @@ def default_bore(b, dia):
 
 
 def custom(b):
+    if b.get('loop'):
+        from belt_loop import build
+        return build(b)
+    if b.get('interfaceCAD'):
+        from interface import build
+        return build(b)
     shape, size, label = b["shape"], b["size"], b["label"].lower()
     x, y, z = size
     if b.get("hex"):
         o = hex_prism(IN*b["hex"], y)
+        if b.get("turnedOD"):
+            from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+            # The 12-point WCP-2057 aperture clips unrelieved hex tips.
+            o = BRepAlgoAPI_Common(o, cylinder(1, IN*b["turnedOD"], y+2)).Shape()
         if b.get("bore"):
             o = subtract(o, cylinder(1, IN*b["bore"], y+2))
+        socket = b.get("splineSocket")
+        if socket:
+            side, depth = socket["end"], socket["depth"]*IN
+            if side not in (-1, 1) or not 0 < depth < y:
+                raise ValueError("Invalid splined end socket")
+            profile = BRepBuilderAPI_MakePolygon()
+            for u, v in socket["xz"]:
+                profile.Add(gp_Pnt(u*IN, side*(y/2+1), v*IN))
+            profile.Close()
+            face = BRepBuilderAPI_MakeFace(profile.Wire()).Face()
+            o = subtract(o, BRepPrimAPI_MakePrism(face, gp_Vec(0, -side*(depth+1), 0)).Shape())
         return o
     if shape in AXIS and not b.get("web"):
         axis = AXIS[shape]
@@ -334,6 +355,12 @@ def write_step(model, target, spec):
         TDataStd_Name.Set_s(instance, S(label))
     st.UpdateAssemblies()
     writer = STEPCAFControl_Writer()
+    if model.get('revision') == 'summit-d':
+        # Keep the analytic surfaces and 3D edge curves. Avoid duplicating
+        # a 2D parameter curve on every face in the large supplier pack.
+        from OCP.Interface import Interface_Static
+        if not Interface_Static.SetIVal_s('write.surfacecurve.mode', 0):
+            raise RuntimeError('STEP writer does not support compact export')
     writer.SetColorMode(True)
     writer.SetNameMode(True)
     if not writer.Transfer(doc, STEPControl_AsIs) or writer.Write(str(target)) != IFSelect_RetDone:

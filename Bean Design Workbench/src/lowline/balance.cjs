@@ -1,8 +1,8 @@
-// Summit C quasi-static screen. Run node src/lowline/balance.cjs [model.json].
+// Summit D quasi-static screen. Run node src/lowline/balance.cjs [model.json].
 // X forward, Y left, Z up. Inch ratios cancel in tip acceleration calculations.
 'use strict'
 const assert=require('node:assert/strict'),path=require('node:path')
-const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-c.json')))
+const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-d.json')))
 require('../../dist/assets/lowline/low-vendor.js')
 require('./transport.js')
 const {parts,massBudget:{installed,reserve},retention}=M
@@ -35,7 +35,7 @@ function posed([x,y,z],b,f){
  return [x+(b.face||0)*(f.jaw||0),y,z+(f.extension||0)*((b.line||b.tape) ? .5 : (b.stage||0)/7)]
 }
 const base=parts.map(datum)
-const feed=LowFeed.run({count:6,mass:retention.testMassKg,diameter:retention.diameterIn,mode:'retain',end:6,fps:15})
+const feed=LowFeed.run({deployment:M.deployment,count:6,mass:retention.testMassKg,diameter:retention.diameterIn,mode:'retain',end:6,fps:15})
 const balls=feed.frames.at(-1).balls.filter(b=>b.held&&!b.shot)
 assert.equal(balls.length,6,'Need an actual six-ball retention sample')
 const arm=Array.from({length:101},(_,i)=>({arm:i/100}))

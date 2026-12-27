@@ -155,6 +155,7 @@ function apply(){
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
   o.visible=(!cut||pos.y>=-.02&&!['J30','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  if($('guards')?.getAttribute('aria-pressed')==='true'&&b.shield)o.visible=false
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
   const pivot=b.pivot||b.hinge
   if(pivot){
@@ -267,7 +268,7 @@ function solve(){
  let w=pending=new Worker(url)
  w.onmessage=e=>{w.terminate();pending=null;result(e.data)}
  w.onerror=e=>{w.terminate();pending=null;$('solve').disabled=false;$('readout').textContent=e.message||'Could not start solver'}
- w.postMessage({mode,opts:options()})
+ w.postMessage({mode,opts:{...options(),deployment:model.deployment}})
 }
 function open(next){
  if(pending){pending.terminate();pending=null}
@@ -295,7 +296,8 @@ function open(next){
    for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
   };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
   $('arm').oninput=apply
-  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+row('Installed',fmt(model.massBudget.installed/.45359237,2)+' lb')+row('With allowance',fmt((model.massBudget.installed+model.massBudget.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>'
+  const mb=model.massBudget
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The fold drive requires qualification.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
  }else{
   $('solve').onclick=solve
   if($('flight'))$('flight').onclick=()=>fit('flight')
@@ -334,6 +336,13 @@ $('home').onclick=()=>fit();$('front').onclick=()=>fit('front');$('sideView').on
 $('settings').onclick=()=>$('side').classList.toggle('collapse')
 $('filter').onchange=apply
 $('cut').onclick=()=>{$('cut').classList.toggle('on',cut=!cut);apply()}
+if($('guards'))$('guards').onclick=()=>{
+ const off=$('guards').getAttribute('aria-pressed')!=='true'
+ $('guards').setAttribute('aria-pressed',String(off))
+ $('guards').classList.toggle('on',off)
+ $('guards').textContent=off?'Show guards':'Hide guards'
+ apply()
+}
 $('field').classList.add('on')
 $('field').onclick=()=>{$('field').classList.toggle('on',field=!field);apply()}
 $('track').onpointerdown=pause;$('track').oninput=()=>seek(+$('track').value)

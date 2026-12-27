@@ -1,0 +1,361 @@
+{
+  "source": "3235d897c95f1fb6bc8603cee8fc4a0211f21297972e2a406e6dd5dfd3cb9612",
+  "dry_lb": 86.23600758103343,
+  "control": {
+    "mm": [
+      31.75,
+      590.677,
+      25.4
+    ],
+    "mm4": 41731.53616042111,
+    "kg": 0.5144595839819998,
+    "mmAt400": 0.5964244970425494,
+    "MPaAt400": 22.46981117338619
+  },
+  "reducedWall": {
+    "mm": [
+      31.75,
+      590.677,
+      25.4
+    ],
+    "mm4": 24696.909142142915,
+    "kg": 0.27536346340719753,
+    "mmAt400": 1.0078066984835852,
+    "MPaAt400": 37.968303325046655
+  },
+  "loops": {
+    "i097": {
+      "centersMM": 39.66778267007121,
+      "angles": [
+        177.24115030220594,
+        177.24115030220602,
+        182.75884969779398,
+        182.75884969779395
+      ],
+      "volume": 516.8841134214358,
+      "valid": true
+    },
+    "i115": {
+      "centersMM": 332.4691964034652,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 11920.270072646972,
+      "valid": true
+    },
+    "i133": {
+      "centersMM": 97.38540223585186,
+      "angles": [
+        179.99999999999994,
+        180.0,
+        179.99999999999994,
+        180.0
+      ],
+      "volume": 4515.1305563671585,
+      "valid": true
+    },
+    "i151": {
+      "centersMM": 104.95088190024876,
+      "angles": [
+        179.99999999999994,
+        180.0,
+        179.99999999999994,
+        180.0
+      ],
+      "volume": 4753.443165795667,
+      "valid": true
+    },
+    "t233": {
+      "centersMM": 416.81399999999996,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 76870.08782813404,
+      "valid": true
+    },
+    "t235": {
+      "centersMM": 416.81399999999996,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 76870.08782813404,
+      "valid": true
+    },
+    "t279": {
+      "centersMM": 416.81399999999996,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 76870.08782813404,
+      "valid": true
+    },
+    "t281": {
+      "centersMM": 416.81399999999996,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 76870.08782813404,
+      "valid": true
+    },
+    "Z77": {
+      "centersMM": 43.94200000000001,
+      "angles": [
+        180.0,
+        180.00000000000003,
+        180.0,
+        180.00000000000003
+      ],
+      "volume": 499.8487540830399,
+      "valid": true
+    },
+    "Z163": {
+      "centersMM": 43.94200000000001,
+      "angles": [
+        180.0,
+        180.00000000000003,
+        180.0,
+        180.00000000000003
+      ],
+      "volume": 499.8487540830399,
+      "valid": true
+    },
+    "Z179": {
+      "centersMM": 56.642000000000024,
+      "angles": [
+        180.0,
+        179.99999999999997,
+        180.0,
+        179.99999999999997
+      ],
+      "volume": 2979.7841538175376,
+      "valid": true
+    },
+    "sloperight-1-1": {
+      "centersMM": 46.93007270567562,
+      "angles": [
+        180.00000000000003,
+        180.0,
+        180.00000000000003,
+        180.0
+      ],
+      "volume": 7065.369479829409,
+      "valid": true
+    },
+    "sloperight1-1": {
+      "centersMM": 46.93007270567562,
+      "angles": [
+        180.00000000000003,
+        180.0,
+        180.00000000000003,
+        180.0
+      ],
+      "volume": 7065.369479829409,
+      "valid": true
+    },
+    "B-belt-1": {
+      "centersMM": 122.67358537231803,
+      "angles": [
+        179.99999999999994,
+        180.0,
+        179.99999999999994,
+        180.0
+      ],
+      "volume": 5311.70832516584,
+      "valid": true
+    },
+    "slopeleft-1-1": {
+      "centersMM": 46.93007270567562,
+      "angles": [
+        180.00000000000003,
+        180.0,
+        180.00000000000003,
+        180.0
+      ],
+      "volume": 7065.369479829409,
+      "valid": true
+    },
+    "slopeleft1-1": {
+      "centersMM": 46.93007270567562,
+      "angles": [
+        180.00000000000003,
+        180.0,
+        180.00000000000003,
+        180.0
+      ],
+      "volume": 7065.369479829409,
+      "valid": true
+    },
+    "K-belt-1": {
+      "centersMM": 315.0000002569245,
+      "angles": [
+        180.0,
+        180.0,
+        180.0,
+        180.0
+      ],
+      "volume": 11369.990394030943,
+      "valid": true
+    }
+  },
+  "x60": {
+    "Lowermotor": {
+      "boundsMM": [
+        -316.0631830903389,
+        -311.16149362344044,
+        259.6222032020942,
+        -255.9448169096611,
+        -199.181349891,
+        325.49668309033893
+      ],
+      "sideMarginMM": 15.863506376559542,
+      "lidGapMM": 6.719506476559559,
+      "shellGapMM": 4.068316909661064,
+      "capFrameMM": 2.7939999999999827
+    },
+    "Uppermotor": {
+      "boundsMM": [
+        -196.93718319033889,
+        199.181349891,
+        465.0376769096611,
+        -136.8188168096611,
+        311.16149362344044,
+        530.9121567979058
+      ],
+      "sideMarginMM": 15.863506376559542,
+      "lidGapMM": 6.719506476559559,
+      "shellGapMM": 4.068316909661064,
+      "capFrameMM": 2.7939999999999827
+    }
+  },
+  "nose": {
+    "toPulleyMM": 0.0001171163269241472,
+    "toCoverMM": 7.437999999999988
+  },
+  "deploymentChallenge": {
+    "control": {
+      "mass": 0.514459583982,
+      "guard": [
+        25.155,
+        26.405,
+        7.73,
+        8.73
+      ],
+      "torque": 10.363553711416996,
+      "open": 0.4666666666666667,
+      "closed": 5.0872222222222225,
+      "crossings": 6,
+      "maxGuardForce": 0,
+      "final": 0
+    },
+    "reducedWall": {
+      "mass": 0.27536346340719753,
+      "guard": [
+        25.155,
+        26.405,
+        7.73,
+        8.73
+      ],
+      "torque": 9.483253642637541,
+      "open": 0.4666666666666667,
+      "closed": 5.024444444444445,
+      "crossings": 6,
+      "maxGuardForce": 0,
+      "final": 0
+    },
+    "guardObstruction": {
+      "mass": 0.514459583982,
+      "guard": [
+        25.155,
+        26.405,
+        5.564646,
+        6.564646
+      ],
+      "torque": 10.363553723578631,
+      "open": 0.4666666666666667,
+      "crossings": 0,
+      "maxGuardForce": 28.018,
+      "final": 1
+    }
+  },
+  "sweep": [
+    "Local X2i bounds [ -2.5, -2.5, 0 ] [ 4.6875, 4.6875, 6.588964462280273 ] steering radius 2.256909680946473",
+    "Deploy pairs 29457 poses 601 overlap candidates 0",
+    "",
+    "Lift pairs 8996 poses 1230 overlap candidates 0",
+    "",
+    "nose 23.8900 7.3800",
+    "bend 23.1400 11.1400",
+    "crest 20.1200 13.9600",
+    "kick 17.4800 2.8500",
+    "bridge 15.4500 16.1600",
+    "Q13 10.8400 17.6000",
+    "apron 13.8492 8.2596",
+    "kick-W6 bridge-W5 stowed 9.5435 deployed 11.4639 minimum 9.3016 at 0.1596",
+    "kick-W6 apron stowed 11.2099 deployed 4.1717 minimum 4.1717 at 1",
+    "crest-W6 bridge-W5 stowed 6.2819 deployed 3.1623 minimum 1.4677 at 0.7975",
+    "crest-W6 Q13 stowed 4.2718 deployed 8.0783 minimum 0.2465 at 0.3638",
+    "nose-W6 kick-W6 stowed 0.2674 deployed 5.8491 minimum 0.2674 at 0",
+    "bend-W6 kick-W6 stowed 4.0006 deployed 8.0379 minimum 4.0006 at 0",
+    "crest-W6 kick-W6 stowed 7.8484 deployed 9.4194 minimum 7.8484 at 0",
+    "K-belt-1 b038 minimum 0.1325",
+    "K-rocker1 b038 minimum 0.1528",
+    "K-carrier-1 Q19 minimum 0.0288",
+    "K-post-1 Z37 minimum 0.1203",
+    "K-post1 Z123 minimum 0.1203",
+    "bridge-W6 apron minimum 0.0657",
+    "cheekL tie minimum 0.07",
+    "crest-W0 Q19 minimum 0.1481",
+    "Verified both stop angles, 720 mm pitch, 1.10 in pitch axes and 61 reversing tooth phases.",
+    "Intake bounds X, |Y|, Z 12.7830 12.8425 25.5534",
+    "Nose to guard and deployed guard lower edge 0.3125 7.7300",
+    "400 N beam, span fraction 0.25 section MPa 16.85 load-point deflection mm 0.335 gap in 0.2993 strain energy J 0.0671",
+    "400 N beam, span fraction 0.5 section MPa 22.47 load-point deflection mm 0.596 gap in 0.289 strain energy J 0.1193",
+    "400 N beam, span fraction 0.75 section MPa 16.85 load-point deflection mm 0.335 gap in 0.2993 strain energy J 0.0671",
+    "Stowed frame candidates, excluding bumpers []",
+    "First contact at 6.55 in top { cheek: 2, bar: 0, roller: 33, clear: 62 }",
+    "First contact at 7.75 in top { cheek: 2, bar: 93, roller: 0, clear: 2 }",
+    "First contact at 8.5 in top { cheek: 2, bar: 93, roller: 0, clear: 2 }"
+  ],
+  "interfaces": [
+    "Model summit-d stop X mm 303.403 shaft Y mm -284.988",
+    "tie i161 common_mm3 0.0 gap_mm 0.0254 gap_in 0.001",
+    "tie i186 common_mm3 0.0 gap_mm 0.0254 gap_in 0.001",
+    "tie i097 common_mm3 0.0 gap_mm 5.038367 gap_in 0.1983609",
+    "pivot-adapter-L i097 common_mm3 0.0 gap_mm 2.437297 gap_in 0.0959566",
+    "pivot-adapter-L pivot-guide-L common_mm3 0.0 gap_mm 1.27 gap_in 0.05",
+    "pivot-adapter-R pivot-guide-R common_mm3 0.0 gap_mm 1.27 gap_in 0.05",
+    "pivot-collar-R-1 pivot-guide-R common_mm3 0.0 gap_mm 0.3302 gap_in 0.013",
+    "cheekR pivot-screw-R-1 common_mm3 0.0 gap_mm 2.38125 gap_in 0.09375",
+    "cheekR pivot-screw-R1 common_mm3 0.0 gap_mm 2.38125 gap_in 0.09375",
+    "cheekL pivot-screw-L-1 common_mm3 0.0 gap_mm 2.38125 gap_in 0.09375",
+    "cheekL pivot-screw-L1 common_mm3 0.0 gap_mm 2.38125 gap_in 0.09375",
+    "i095 i097 common_mm3 0.0 gap_mm 0.0 gap_in 0.0",
+    "i096 i097 common_mm3 0.0 gap_mm 0.0 gap_in 0.0",
+    "tie i197 common_mm3 0.0 gap_mm 0.662878 gap_in 0.0260976",
+    "tie i174 common_mm3 0.0 gap_mm 1.778 gap_in 0.07",
+    "tie i199 common_mm3 0.0 gap_mm 1.778 gap_in 0.07",
+    "B-belt-1 Q14 common_mm3 0.0 gap_mm 6.882 gap_in 0.2709449",
+    "K-belt-1 K-shaft-1 common_mm3 0.0 gap_mm 6.882 gap_in 0.2709449",
+    "B-belt-1 B-P0 common_mm3 0.0 gap_mm 0.000117 gap_in 4.6e-06",
+    "pivot-adapter-R i113 common_mm3 0.0 gap_mm 0.0254 gap_in 0.001",
+    "pivot-adapter-L i095 common_mm3 0.0 gap_mm 0.0254 gap_in 0.001",
+    "pivot-adapter-R pickup common_mm3 0.0 gap_mm 0.031408 gap_in 0.0012365",
+    "pivot-adapter-L fold common_mm3 0.0 gap_mm 0.031408 gap_in 0.0012365"
+  ],
+  "sha256Step": "95f56caa2ce1c82a284a15feb08f8e1955a6780124a7395868f2bea4f8f20e2f"
+}

@@ -2,7 +2,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
 const folder=path.join(__dirname,'../../dist/assets/lowline/')
-const robot=require(folder+'summit-c.json')
+const traces=process.argv[3]
+if(traces)fs.mkdirSync(traces,{recursive:true})
+const robot=require(folder+'summit-d.json')
 require(folder+'low-vendor.js')
 assert.deepEqual(robot.transport,LowFeed.arch)
 assert.throws(()=>LowFeed.run({dt:0}))
@@ -12,11 +14,17 @@ assert.equal(robot.drives.reduce((s,d)=>s+d.count,0),20)
 assert.equal(robot.parts.filter(p=>['X60','X60winch','X44','gateServo'].includes(p.vendor)).length+8,20)
 const {installed,reserve}=robot.massBudget
 assert(Math.abs(installed-robot.parts.reduce((s,b)=>s+b.kg,0))<1e-6)
-assert((installed+reserve+6*.142)/.45359237<100)
+{
+ const excluded=robot.parts.filter(p=>p.id==='battery'||p.role==='bumper').reduce((a,b)=>a+b.kg,0)
+ const dry=(installed+reserve-excluded)/.45359237
+ assert.ok(Math.abs(dry-robot.massBudget.dryLb)<1e-7&&dry<100)
+}
 for(const row of robot.drives)for(const id of row.bodies)assert(ids.has(id),id)
 const summary={},results={}
 function test(name,options,expected){
- const {frames,events,metrics:m}=LowFeed.run(options)
+ const {frames,events,metrics:m}=LowFeed.run({...options,deployment:robot.deployment})
+ if(traces&&['centered','halfStep','returnClear','offset0.75-auto','sensorLock','intake'].includes(name))
+   fs.writeFileSync(path.join(traces,name+'.json.gz'),require('node:zlib').gzipSync(JSON.stringify({options,frames,events,metrics:m})))
  for(const f of frames){
   assert(f.balls.every(b=>[b.x,b.y,b.z,b.v].every(Number.isFinite)))
   assert(f.current.every((i,k)=>Math.abs(i)<=[48,40,28,28,60,60][k]+1e-6))
@@ -70,12 +78,13 @@ for(const p of supplierParts){
 }
 const inspection={revision:robot.revision,count:ids.size,stockInstances:supplierParts.length,skus,estimatedKg:robot.parts.reduce((s,p)=>s+p.kg,0),allocationCount:robot.drives.reduce((s,d)=>s+d.count,0)}
 inspection.reserveKg=reserve
+inspection.dryLb=robot.massBudget.dryLb
 inspection.withReserveLb=(installed+reserve)/.45359237
 inspection.withSixLb=(installed+reserve+.142*6)/.45359237
 const run={inspection,defaults:LowFeed.run().options,cases:results}
 if(process.argv[2]){
  run.climb=JSON.parse(fs.readFileSync(process.argv[2])).summary
- fs.writeFileSync(path.join(folder,'results.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
+ fs.writeFileSync(path.join(folder,'results-d.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
 }
 console.log('Captured / released / through / time / automatic fallback')
 for(const [k,v] of Object.entries(summary))console.log(k,...v)

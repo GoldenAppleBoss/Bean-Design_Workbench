@@ -14,7 +14,10 @@ const wheels={nose:front,bend:front,crest:front,kicker:front.map(v=>Math.abs(v)>
 const arch={check,index,wheels,guard:[25.155,26.405,7.73,8.73],nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
  kicker:[17.48,2.85,1],bridge:[15.45,16.16,1],meter:[10.84,17.60,.89],lower:[-11.26,11.50,1.5],upper:[-6.57,19.6234,1.5],
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
+const reference=arch
 function run(opts={}){
+ const fold=opts.deployment
+ const arch=fold?.contact||reference
  const o={count:6,drive:2.1,spacing:.62,diameter:7,mass:.142,mu:.92,drag:.43,mode:'auto',fault:'none',offset:0,creep:1.1,feed:1.45,pack:12.5,packR:.017,other:34,
   dt:1/1800,fps:60,end:8,bridge:true,powerRamp:true,kicker:arch.kicker,launchK:11800,ratio:2,aim:0,ports:false, ...opts}
  if(!Number.isInteger(o.count)||o.count<1||o.count>6||!(o.dt>=1/20000&&o.dt<=1/900)||!(o.end>0&&o.end<=30)||!(o.fps>0&&o.fps<=240)||![o.mass,o.diameter,o.drive,o.pack].every(v=>Number.isFinite(v)&&v>0))throw RangeError('Check ball count, physical parameters and integration limits')
@@ -164,9 +167,17 @@ function run(opts={}){
    if(clearFor>=.080){folding=true;stowLocked=false;stats.foldStart=now;log('Stow permitted')}
    else if(!stowLocked){stowLocked=true;stats.lockAt=now;log('Stow inhibited')}
   }
-  armAmps=clamp(106*((folding?0:1)-arm)-7*armW-3.15*g*inch*.187*Math.cos(phi)/(4.11/279*gear*.79),-30,Math.min(35,Math.max(0,(bus-12*w/(7758*rpm))*279/12)))
-  armW+=(armAmps*(4.11/279)*gear*.79+3.15*g*inch*.187*Math.cos(phi)-1.3*armW)/.42*dt
-  arm=clamp(arm+armW*dt/(103.5*rad),0,1)
+  let torque=3.15*g*inch*.187*Math.cos(phi),J=.42,gradient=0
+  if(fold){
+   const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
+   const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
+   torque=t0+t*(t1-t0)
+   J=j0+t*(j1-j0)+.000055*gear**2
+   gradient=(j1-j0)*n/fold.th
+  }
+  armAmps=clamp(106*((folding?0:1)-arm)-7*armW-torque/(4.11/279*gear*.79),-30,Math.min(35,Math.max(0,(bus-12*w/(7758*rpm))*279/12)))
+  armW+=(armAmps*(4.11/279)*gear*.79+torque-1.3*armW-.5*gradient*armW**2)/J*dt
+  arm=clamp(arm+armW*dt/(fold?.th||103.5*rad),0,1)
   if(arm===1||!arm)armW=0
   for(let j=0;j<2;j++){
     const torque=flapLoad[j]-check.preload-check.rate*flap[j]-.0014*flapW[j]

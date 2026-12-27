@@ -1,10 +1,10 @@
-// Lowline Summit C deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit D deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-c.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-d.json')))
 // Swerve centers are wheel contact datums. Their collision boxes must use
 // the asymmetric installed solid extent, not the stock span around zero.
 function steeringEnvelope(){
@@ -38,6 +38,14 @@ const parts=model.parts.map(b=>{
   a=Math.abs(tr(0,steer.half));w=Math.abs(tr(1,steer.half));d=Math.abs(tr(2,steer.half))
  }
  if(b.vendor==='X44'){w=2.9375/2;a=d=.868;y-=b.rotation[1][2]*w}
+ if(b.vendor==='X60'){
+  const [lo,hi]=globalThis.LowVendor.spec.X60.bounds
+  y+=b.rotation[1][2]*(lo[2]+hi[2])/2
+  w=(hi[2]-lo[2])/2
+  a=d=Math.max(...[lo[0],lo[1],hi[0],hi[1]].map(Math.abs))
+ }
+ // The local origin of this screw is the mounting surface.
+ if(b.interfaceCAD==='screw')y+=b.side*(.095-w)
  assert.ok(!b.angles?.[0]&&!b.angles?.[2],b.id+' needs 3D SAT')
  const [px,pz,A]=b.pivot||[0,0,0]
  const disc=(b.shape==='roller'||!!b.teeth)&&Math.abs(a-d)<1e-4
@@ -127,6 +135,30 @@ function gap(a,b){
  // Verify the five concentric hub fits by axis position, bore type and
  // local section. A shifted journal falls through to the overlap screen.
  const mid=Math.hypot(dx,dz)
+ if(b.b.loop?.axis==='Y'&&!a.b.loop)return gap(b,a)
+ if(a.b.loop?.axis==='Y'&&b.disc){
+  const loop=a.b.loop
+  for(let i=0;i<2;i++){
+   const k=(i-.5)*dim(loop.centers)
+   const e=Math.hypot(dx-a.c*k,dz+a.s*k)
+   // Clear bore of an endless belt. A pulley touches only across its
+   // driving land. Reject a belt which rides on either larger flange.
+   const engaged=[loop.first,loop.last][i]===b.b.id
+   if(engaged&&e<1e-5){
+    const halfFace=b.b.vendor==='pulley18'?5.14375:b.b.faceMM/2
+    const land=b.b.vendor==='pulley18'?13.751883:b.b.contactRadiusMM
+    if(Number.isFinite(halfFace)&&Number.isFinite(land))
+     return Math.min(dim(halfFace)-a.w-Math.abs(a.y-b.y),dim(loop.inside[i]-land)-e)
+   }
+   const g=dim(loop.inside[i])-e-b.a
+   if(g>=0)return Math.max(g,axial)
+  }
+ }
+ // Round journal penetrations and registered concentric running fits.
+ if(a.disc&&b.disc&&mid<1e-5){
+  const inner=Math.max((a.b.bore||0)/2-b.a,(b.b.bore||0)/2-a.a)-mid
+  if(inner>=0)return Math.max(inner,axial)
+ }
  if(a.b.vendor==='bearing'&&b.b.eye==='both')return gap(b,a)
  if(mid<1e-5&&a.b.id.startsWith('K-meter-bearing')&&b.b.id==='Q14'){
   assert.ok(b.b.vendor==='hex'&&a.b.vendor==='bearing'&&Math.abs(b.a-.25)<1e-6)
@@ -271,7 +303,12 @@ for(const fraction of [.25,.50,.75]){
 const frame=[]
 for(const p of parts.filter(p=>p.b.role!=='bumper')){
  const a=pose(p,0),xz=a.disc?Math.abs(a.x)+a.a:Math.max(...outline(a).map(pt=>Math.abs(pt[0])))
- const limit=Math.max(xz,Math.abs(a.y)+a.w)
+ // A rotated rectangle around an endless loop includes fictitious square
+ // corners. Support each end of the actual two-radius tangent envelope.
+ const loop=p.b.loop
+ const extent=loop?.axis==='Y'?Math.max(...loop.inside.map((r,i)=>
+    Math.abs(a.x+(i-.5)*a.c*dim(loop.centers))+dim(r+loop.backing))):xz
+ const limit=Math.max(extent,Math.abs(a.y)+a.w)
  if(limit>12.87501)frame.push([a.b.id,+limit.toFixed(4)])
 }
 console.log('Stowed frame candidates, excluding bumpers',frame)
