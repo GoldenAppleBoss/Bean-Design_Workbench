@@ -1,0 +1,205 @@
+{
+  "step_sha256": "4ee68c4c2342e7ae4bfceafc062a00fd81c404e3be83fa0dfbc5d8db1451e566",
+  "test": "node src/onyx-intake/handoff.cjs",
+  "clock": "First carpet contact to sustained bilateral jaw grip",
+  "results": [
+    {
+      "start": "mine",
+      "ground_s": 0.4333333333333333,
+      "touch_s": 0.7166666666666672,
+      "handoff_s": 1.4666666666666648,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 14.895,
+      "sweep_samples": 208,
+      "blocked": 0
+    },
+    {
+      "start": "0",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6333333333333336,
+      "handoff_s": 1.399999999999999,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.038,
+      "sweep_samples": 190,
+      "blocked": 0
+    },
+    {
+      "start": "5.5",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.616666666666665,
+      "grip": true,
+      "under_1_6": false,
+      "max_observed_roller_overlap_mm": 13.49,
+      "sweep_samples": 193,
+      "blocked": 0
+    },
+    {
+      "start": "-5.5",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.3833333333333324,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 12.969,
+      "sweep_samples": 189,
+      "blocked": 0
+    },
+    {
+      "start": "3",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6500000000000004,
+      "handoff_s": 1.5166666666666653,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.708,
+      "sweep_samples": 199,
+      "blocked": 0
+    },
+    {
+      "start": "-3",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6500000000000004,
+      "handoff_s": 1.4666666666666655,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 15.164,
+      "sweep_samples": 194,
+      "blocked": 0
+    },
+    {
+      "start": "0/0",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6333333333333336,
+      "handoff_s": 1.3833333333333324,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 12.826,
+      "sweep_samples": 187,
+      "blocked": 0
+    },
+    {
+      "start": "7/20",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.7000000000000005,
+      "handoff_s": 1.7333333333333314,
+      "grip": true,
+      "under_1_6": false,
+      "max_observed_roller_overlap_mm": 13.987,
+      "sweep_samples": 190,
+      "blocked": 0
+    },
+    {
+      "start": "-7/20",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.7000000000000005,
+      "handoff_s": 1.499999999999999,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.036,
+      "sweep_samples": 196,
+      "blocked": 0
+    },
+    {
+      "start": "6.2/14",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.8166666666666644,
+      "grip": true,
+      "under_1_6": false,
+      "max_observed_roller_overlap_mm": 13.379,
+      "sweep_samples": 216,
+      "blocked": 0
+    },
+    {
+      "start": "-6.2/14",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.3333333333333328,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.086,
+      "sweep_samples": 187,
+      "blocked": 0
+    },
+    {
+      "start": "4.5/10",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.483333333333332,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.062,
+      "sweep_samples": 187,
+      "blocked": 0
+    },
+    {
+      "start": "-4.5/10",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.4999999999999987,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 15.196,
+      "sweep_samples": 188,
+      "blocked": 0
+    },
+    {
+      "start": "5.8/19",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.9499999999999973,
+      "grip": true,
+      "under_1_6": false,
+      "max_observed_roller_overlap_mm": 13.1,
+      "sweep_samples": 208,
+      "blocked": 0
+    },
+    {
+      "start": "-5.8/19",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.6833333333333338,
+      "handoff_s": 1.3499999999999994,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.619,
+      "sweep_samples": 187,
+      "blocked": 0
+    },
+    {
+      "start": "1/5",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6500000000000004,
+      "handoff_s": 1.399999999999999,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 14.498000000000001,
+      "sweep_samples": 189,
+      "blocked": 0
+    },
+    {
+      "start": "-1/5",
+      "ground_s": 0.2333333333333333,
+      "touch_s": 0.6500000000000004,
+      "handoff_s": 1.616666666666665,
+      "grip": true,
+      "under_1_6": false,
+      "max_observed_roller_overlap_mm": 12.716000000000001,
+      "sweep_samples": 185,
+      "blocked": 0
+    },
+    {
+      "start": "0/20",
+      "ground_s": 0.21666666666666665,
+      "touch_s": 0.6500000000000004,
+      "handoff_s": 1.5166666666666655,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 13.487,
+      "sweep_samples": 197,
+      "blocked": 0
+    }
+  ]
+}

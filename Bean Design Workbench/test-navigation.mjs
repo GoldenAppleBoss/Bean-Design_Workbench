@@ -25,7 +25,7 @@ for(const [route,name,game,descr,img] of hub.projects){
   assert(!main.innerHTML.includes('cad-reference.html'))
   assert.equal(JSON.parse(gunzipSync(fs.readFileSync('src/dumper-f3/model.json.gz'))).parts.length,hub.projects.find(p=>p[0]===route)[5])
  }else if(route==='strata'){
-  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3474)
+  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3467)
   assert.match(data,/<title>Onyx v27/)
  }
  else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean5.4.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])

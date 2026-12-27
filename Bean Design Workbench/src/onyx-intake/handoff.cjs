@@ -31,6 +31,10 @@ assert.equal(parts('ROOT').length,8)
 assert.equal(new Set(parts('ROOT').map(a=>a[2])).size,1)
 assert.equal(parts('UPPER').length,1)
 assert(!cad.items.some(a=>/^DR-(CARRY|RUN|DECK|GUIDE|TIE-|BEAM|STAY|BAR)/.test(a[0])))
+assert(cad.links.Bridge2.center.every((x,i)=>Math.abs(x-cad.links.Return.center[i])<1e-9))
+for(const key of ['SKIN','UPPER','MID','KICK']){
+ assert.equal(parts(key)[0][7],'Polycarbonate')
+}
 const distance=(a,b)=>Math.hypot(...cad.links[a].center.map((x,i)=>x-cad.links[b].center[i]))
 for(const [a,b,inches] of [['Roll0','Relay',3.60730],['Roll0','Bridge1',5.54823],['Bridge1','Roll1',4.05629]]){
  assert(Math.abs(distance(a,b)-inches)<.00001)

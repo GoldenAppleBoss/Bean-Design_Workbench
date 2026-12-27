@@ -4,7 +4,7 @@ for(const file of ['src/play/onyx-match.bin','src/crystal/onyx-r9.bin']){
  const d=JSON.parse(z.gunzipSync(fs.readFileSync(p+file)))
  const {Roll0,Roll1,...links}=d.links;d.links={...links,Roll0,Roll1}
  if(file.includes('crystal'))for(const [id,,,m] of d.items){
-  if(!/^DR-E248B(4|14|21|32)-/.test(id))continue
+  if(!/^DR-(E248B(4|14|21|32)|LINK[LR])-/.test(id))continue
   const mesh=d.mesh[m]
   const boxes=[],v=mesh[0],box=d.contact21[m],h=box[5]
   for(let x=Math.floor(box[0]-box[3]);x<box[0]+box[3];x+=45){

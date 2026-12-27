@@ -6,7 +6,7 @@ The four rollers, roller motor, side belts and pulleys come from the [1678 Epsil
 
 ## Measured geometry
 
-Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. All four axes move together through 2.29 radians.
+Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. All four axes move together through 2.43 radians.
 
 | Component | Onyx search ID | Diameter | X | Z |
 | --- | --- | ---: | ---: | ---: |
@@ -17,11 +17,41 @@ Dimensions are in inches. The deployed center coordinates use the Onyx model fra
 
 Onshape Measure gave front to kicker 3.60730, front to middle 5.54823 and middle to rear 4.05629. The nearest front-to-kicker surface gap is 1.98230. An 11 OD × 7 ID Crystal has a 2.000 section, giving nominal interference of 0.01770. This dimension alone cannot establish reliable pickup.
 
+## Stowed frame clearance
+
+![Stowed position](stowed.png)
+
+The tray axis moved from (−14.90, 8.0989) to (−12.36, 10.94) in the X–Z plane. The green wheels now share the lower index return axis. The shaft extension joins the two existing journals. This clears the opening below the roof guide. The deployment gears and supports sit inboard. The new cheek straps connect the original mounting holes to the pivot.
+
+Using the −13.00 front frame edge, the nominal minimum front allowance is 0.09 in at the stationary mount. The moving pack reaches X = −12.81 when folded. The bumper face is farther out. Check the stop, backlash and tolerances on hardware. This is a CAD clearance check, not a certification of match legality.
+
+## Pickup physics
+
+The 2.75 in front center height leaves 1.75 in under the drum, requiring 0.25 in of compression for a flat ring before it even reaches the kicker. The kicker center sits 0.172 in above the center of a flat ring section. Its normal force initially has a downward component. A leading edge needs sufficient tangential grip to climb the kicker while the rest of the ring bends under the front drum.
+
+The old solver applied an extra upward force based on ring position, and moved the ring out of upper rollers independently of the ground and lower contacts. Both paths are disabled for intake. The inspector now solves pickup at 360 Hz, with 12 solver iterations, one deployment axis, the 12-to-32 roller reduction and contact shear reflected back to the motor. The conservative approach and feed speeds are experimental. No hardware measurements of the foam bending stiffness or rolling traction are available.
+
+## Reference measurements and assumptions
+
+The [FIRST 2024 manual](https://firstfrc.blob.core.windows.net/frc2024/Manual/HTML/2024GameManual.htm) gives a NOTE outside diameter of 14 in, bore of 10 in, thickness of 2 in and nominal mass of 8.3 oz. Crystal Caverns specifies 11 in, 7 in and 3.851 lb. The two sections are alike. The simulated Crystal retains its own dimensions and mass, about 7.42 times the nominal NOTE mass.
+
+[Team 3061's incline tests](https://www.chiefdelphi.com/t/frc-3061-huskie-robotics-2024-season-build-thread/447553/7) found initial slip at 13.9° on carpet and 50.5° on polycarbonate. The solver uses tan(angle), about 0.247 and 1.213 respectively, as Coulomb estimates. The four full-width surfaces are modeled as polycarbonate at the original diameters. [The 1678 release discussion](https://www.chiefdelphi.com/t/citrus-circuits-2024-code-cad-and-strategy-release/466792/114) mentions polycarbonate tubes. The installed finish, wear, dynamic friction and load dependence are unverified. The carpet and roller estimates are separate. The green wheel compound is unchanged.
+
+[Team 2357](https://www.chiefdelphi.com/t/2357-system-meltdown-2024-open-alliance-build-thread/447112) reported 0.25 in lower roller ground clearance and 1.75 in belt spacing on a different prototype. A troubleshooting trial at that lower clearance did not complete pickup. Onyx retains its original deployed roller positions. Neither the reference gaps nor incline tests determine a foam force–deflection curve.
+
 ## Verification status
 
-The sampled mesh check covers moving intake parts against nearby stationary parts and the mating deployment gear at 48 positions. It excludes pairs within the moving assembly. The rigid-body solver uses a separate set of contact shapes and a reduced drivetrain model. Legacy shoulder and fold diagnostics do not describe physical motors on this revision.
+The sampled mesh check covers moving intake parts against nearby stationary parts and the mating deployment gear at 48 positions. It excludes pairs within the moving assembly. The rigid-body solver uses a separate set of contact shapes and a reduced drivetrain model. Legacy fold diagnostics do not describe a physical motor on this revision. The old idler tessellation and its new mating gear show a small projected overlap. Verify the native tooth profiles and backlash before cutting gears.
 
-**Pickup remains unresolved.** The mine, centered and flat starts all made contact. None achieved confirmed grip in the 3.65 s test window. The ring can slip below the intake. The handoff test keeps the 1.60 s requirement and fails when grip is absent. Previous performance results do not apply. Confirm gear phasing, shaft retention, mount strength, actual roller grip and bumper clearance with hardware before fabrication or competition use.
+The early model wedged at the front pair. With revised surface friction the ring climbed the kicker but ran into the transfer shaft. The green wheels now sit below the receiving path, and retraction starts as the ring center passes X = −24 in. The long approach overlaps deployment. The controller chooses its closing speed from initial lateral error. Inside one section radius it commands 2.1 m/s. While lateral correction is below the strafe limit it commands 1.9 m/s, dropping to 1.45 m/s when lateral correction saturates. The acceptance timer still starts at first ground contact and requires 0.05 s of stable bilateral jaw contact. The separate completion animation takes longer.
+
+| Start | Ground to confirmed handoff |
+| --- | ---: |
+| Chute (mine) | 1.467 s |
+| Centered, 12° (0) | 1.400 s |
+| Centered, flat (0/0) | 1.383 s |
+
+These are simulated checks, not guarantees. Of the [18 simulated starts](pickup-results.json), all 18 achieved grip. Thirteen were under 1.60 s. Five off-center runs took 1.617 to 1.950 s. The full acceptance command exits with a failure. The measured maximum roller overlap in the results is a numerical diagnostic, not real foam deformation. Reducing the assumed roller friction coefficient by 10% caused the centered flat pickup to miss and the centered 12° pickup to exceed 1.60 s. The ring remains a rigid assembly of contact spheres. Verify flex, contact grip, deployment stops, welds and retention before building.
 
 ## Reproduction
 
@@ -34,6 +64,7 @@ python mount.py
 node --max-old-space-size=6200 install.cjs "$WB"
 python proxy.py "$WB"
 python motion.py "$WB"
+python inboard.py "$WB"
 node contacts.cjs "$WB"
 python check.py "$WB"
 cd "$WB"

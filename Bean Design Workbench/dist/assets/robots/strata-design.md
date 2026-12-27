@@ -10,7 +10,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,474 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,467 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -30,7 +30,7 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-The current intake contacts the ring but did not complete pickup in the mine, centered or flat starts. Previous handoff times are obsolete. See the intake test notes before using this assembly.
+The stowed intake has 0.09 in of nominal front frame clearance. The updated inspector measured 1.47 s from the chute, 1.40 s on the centered drop and 1.38 s on a flat drop. Off-center pickup is less reliable. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
 
 ## Six #25 chains
 
@@ -52,4 +52,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 dca16d1c85e67922509db92a0ee6dc3fce170fc5461bbda603257a5aa07b7cd5
+STEP SHA-256 4ee68c4c2342e7ae4bfceafc062a00fd81c404e3be83fa0dfbc5d8db1451e566

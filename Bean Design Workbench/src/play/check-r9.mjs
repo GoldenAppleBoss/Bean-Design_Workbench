@@ -11,12 +11,12 @@ for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
  let count=0;root.traverse(o=>{if(o.isMesh){count+=o.userData.records.length;assert(o.geometry.attributes.position.count>0);if(inspect)assert(o.userData.records.at(-1).start<o.geometry.attributes.position.array.length)}})
- assert.equal(count,3474)
+ assert.equal(count,3467)
  const rig=root.children[0],arm=rig.getObjectByName('Arm')
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27citrus')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27inboard')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)
@@ -60,14 +60,24 @@ function checkAssembly21(rig,root,b){
  root.updateMatrixWorld(true);
  const inv=new T.Matrix4().copy(rig.matrixWorld).invert();
  const changed=new Map(placements.map(([idx,p,a])=>[idx,[p,a]]));
- let worst=0;
+ let worst=0,margin=Infinity;
  for(const [i,[id,,link,,,p,a]] of data.items.entries()){
    const frame=new T.Matrix4().multiplyMatrices(inv,rig.getObjectByName(link).matrixWorld);
    const compose=(p,a)=>new T.Matrix4().makeRotationFromEuler(new T.Euler(...a,'ZYX')).setPosition(...p);
    const actual=frame.multiply(compose(p,a)),step=compose(...(changed.get(i)||[p,a]));
+   if(id.startsWith('DR-')){
+     const [xyz]=data.mesh[data.items[i][3]],v=new T.Vector3()
+     for(let j=0;j<xyz.length;j+=3){
+       v.fromArray(xyz,j).multiplyScalar(.001).applyMatrix4(actual)
+       margin=Math.min(margin,v.x+13,18.10-v.x,14.25-Math.abs(v.y))
+       assert(margin>=0,'Stowed intake outside frame perimeter at '+id)
+     }
+   }
    const delta=Math.max(...actual.elements.map((v,j)=>Math.abs(v-step.elements[j])));
    assert(delta<1e-6,'Stowed STEP mismatch '+id+' '+delta);worst=Math.max(delta,worst);
  }
+ assert(Number.isFinite(margin))
+ console.log('Intake frame clearance (in)',margin)
  const wheel=rig.getObjectByName('Wheel0'),steer=rig.getObjectByName('Steer0');
  root.tick({...b,x:0,y:0,a:0});root.tick({...b,x:.0508,y:0,a:0});
  assert(Math.abs(wheel.matrix.elements[0]-Math.cos(1))<1e-6,'One radian of forward travel');

@@ -18,13 +18,15 @@ still=[];moving=[];other={}
 for id,n,k,m,color,p,a,mat,sy in d['items']:
  v,t=d['mesh'][m];v=np.array(v).reshape(-1,3)*.001@rot(a).T+p
  b=np.r_[v.min(0),v.max(0)]
+ if id.startswith("DR-"):
+  assert b[0]>=-13 and b[1]>=-14.25 and b[4]<=14.25 and b[3]<=18.1,(id,b)
  if k in ('Tray','Roll0','Roll1','Relay','Bridge1'):moving.append((id,v,t))
  elif k=="GearB":other[id]=(v,t,k);still.append((id,b[:3],b[3:],poly(v,t)))
- elif k in ('Frame','TrayInput','TrayIdler','Bridge2','GearA','GearB','Return','Roll2') and b[0]<-7 and b[2]<23:still.append((id,b[:3],b[3:],poly(v,t)))
+ elif k in ('Frame','TrayInput','TrayIdler','Bridge2','GearA','GearB','Return','Roll2') and b[0]<0 and b[2]<32:still.append((id,b[:3],b[3:],poly(v,t)))
 lo=np.array([r[1] for r in still]);hi=np.array([r[2] for r in still])
 center=d['links']['Tray']['center']
 seen=set()
-for u in np.linspace(0,2.29,48):
+for u in np.linspace(0,2.43,48):
  hits=set();xmin=0
  for i,w,t in moving:
   v=(w-center)@rot([0,-u,0]).T+center
@@ -41,5 +43,5 @@ for u in np.linspace(0,2.29,48):
    x.SetCollisionModeToFirstContact();x.Update()
    if x.GetNumberOfContacts():hits.add((i,key))
  seen.update(hits)
- if hits or u in [0,2.29]:print(round(u,3),round(xmin,3),sorted(hits),flush=True)
+ if hits or u in [0,2.43]:print(round(u,3),round(xmin,3),sorted(hits),flush=True)
 assert not seen,seen

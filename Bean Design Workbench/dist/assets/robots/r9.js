@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3474)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3467)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -206,7 +206,7 @@ function prepare(T,data,lite){
 }
 function angles(e,t){
     let o = t.home, E = {}, a = e.belt || 0, s = e.spin || 0, n = (e.sx - o.sx) * Math.hypot(1, 0.65);
-    E.Mast1 = E.Mast2 = Math.max(0, n - 18.45) / 2, E.Carriage = n - 2 * E.Mast1, E.Arm = o.a - e.a, E.Wrist = e.pitch - o.pitch - E.Arm, E.Shoulder = -.309-1.631*e.deploy + (e.shoulder || 0), E.Elbow = .588-.418*e.deploy+(e.elbow || 0), E.TrayInput = E.Tray = -(e.tray??(e.deploy * 2.29)), E.TrayIdler = -E.Tray, E.IntakeInput = E.IntakeHub = E.Roll2 = s, E.Roll1 = s - E.Shoulder, E.Roll0 = E.Roll1 - E.Elbow;
+    E.Mast1 = E.Mast2 = Math.max(0, n - 18.45) / 2, E.Carriage = n - 2 * E.Mast1, E.Arm = o.a - e.a, E.Wrist = e.pitch - o.pitch - E.Arm, E.Shoulder = -.309-1.631*e.deploy + (e.shoulder || 0), E.Elbow = .588-.418*e.deploy+(e.elbow || 0), E.TrayInput = E.Tray = -(e.tray??(e.deploy * 2.43)), E.TrayIdler = -E.Tray, E.IntakeInput = E.IntakeHub = E.Roll2 = s, E.Roll1 = s - E.Shoulder, E.Roll0 = E.Roll1 - E.Elbow;
     for (let [r, l] of [["Right", -1], ["Left", 1]]) {
       E[r] = l * (Math.asin(Math.max(-1, Math.min(1, (e.gap - 4.26) / 6.65))) - Math.asin((o.gap - 4.26) / 6.65));
       for (let h = 1; h <= 4; h++) E[r + h] = (e.drop || 0) / 4;
@@ -445,7 +445,7 @@ function matchChains26(){
   const frames=tick-last
   const goal={low:-(pose.lean||0)*48/18,high:-(pose.tilt||0)*48/18,
    slap:-1.631*(pose.deploy||0)+(pose.shoulder||0),
-   tray:-(pose.tray??(pose.deploy||0)*2.29),
+   tray:-(pose.tray??(pose.deploy||0)*2.43),
    fold:-.418*(pose.deploy||0)+(pose.elbow||0),
    index:(pose.belt||0)*Math.PI*25.4/50}
   const q={...pose,chain26:{}}
