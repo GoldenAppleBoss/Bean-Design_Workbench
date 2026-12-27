@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3845)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3794)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -314,10 +314,10 @@ function matchTreads27(T,data,meshes,links,inspect){
   const wheels=[]
   for(let i=0;i<r.length;i++){
    const row=byId.get(r[i].id)
-   if(!row||!(/Straight Flex|Compliant Wheel/.test(row[1])||/^V19-Sleeve/.test(row[0])))continue
+   if(!row||!(/Straight Flex|Continuous drum/.test(row[1])||/^V19-Sleeve/.test(row[0])))continue
    const first=inspect?r[i].start:3*r[i].base
    wheels.push({first,end:inspect?(r[i+1]?.start??o.geometry.attributes.position.array.length):first+3*r[i].count,
-     center:row[5],r:row[2]!=='Roll2'?1.125:Math.abs(Math.abs(row[5][1])-3.87)<.001?1.21875:1})
+     center:row[5],half:row[2]==='Roll2'?.5:9.5,r:row[2]!=='Roll2'?1.125:Math.abs(Math.abs(row[5][1])-3.87)<.001?1.21875:1})
   }
   if(wheels.length)rows.push({o,wheels,rest:o.geometry.attributes.position})
  }
@@ -344,10 +344,10 @@ function matchTreads27(T,data,meshes,links,inspect){
     let radial=0,ux=0,uz=0,side=0
     if(ring)for(let i=0;i<x.length;i++){
      const dy=cy-y[i]
-     if(Math.abs(dy)>=1.5)continue
-     const dx=x[i]-cx,dz=z[i]-cz,r=Math.hypot(dx,dz),h=Math.max(0,Math.abs(dy)-.5)
+     if(Math.abs(dy)>=w.half+1)continue
+     const dx=x[i]-cx,dz=z[i]-cz,r=Math.hypot(dx,dz),h=Math.max(0,Math.abs(dy)-w.half)
      const depth=Math.sqrt(1-h*h)+w.r-r
-     if(r>1e-6&&depth>radial){radial=depth;ux=dx/r;uz=dz/r;side=dy}
+     if(r>1e-6&&depth>radial){radial=depth;ux=dx/r;uz=dz/r;side=dy*.5/w.half}
     }
     if(!radial&&!w.active)continue
     if(!row.attr){

@@ -368,16 +368,16 @@
   ],
   "geometry": {
     "version": 27,
-    "bytes": 830259637,
-    "defs": 11623808,
-    "refs": 13082952,
-    "bodies": 1548,
-    "products": 940,
-    "mounts": 3855,
-    "cylinders": 27500,
-    "occurrences": 3845,
+    "bytes": 830499132,
+    "defs": 11628105,
+    "refs": 13087647,
+    "bodies": 1560,
+    "products": 941,
+    "mounts": 3804,
+    "cylinders": 27519,
+    "occurrences": 3794,
     "subsystems": 10,
-    "stepHash": "6e81ddd76332b05e57279e7bc79947e9460a684d34b9b3bd81ac8bb2e901a0c4"
+    "stepHash": "7d2166b1a9e98ba35242b56f6c428f3008a877fcc45a45ebee4ff7211ab300a9"
   },
   "engineSHA256": "54f878797ea1d58baa1e884d90d931e73175f24ce0f0ffe5c175e5be6ba221d0",
   "massKg": 1.74678421687,
@@ -4543,102 +4543,97 @@
     "high": 539.0109427065336
   },
   "intake": {
-    "engineSHA256": "d91679332c54f468df7cf55ef38d756ac96610c50cafd1d4f26356dae2178c6b",
+    "engineSHA256": "d97f3da22c3411725a38eff4a8f2c504a66522cacdecc4655a9db4723ab73038",
     "results": {
       "mine": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.3833,
-        "wheelResidualMM": 1.289
-      },
-      "flat": {
-        "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.3833,
-        "wheelResidualMM": 1.289
+        "handoffSeconds": 2.0167,
+        "wheelResidualMM": 2.387
       },
       "0": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.1,
-        "wheelResidualMM": 3.001
+        "handoffSeconds": 1.2333,
+        "wheelResidualMM": 2.3
       },
       "5.5": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2,
-        "wheelResidualMM": 2.29
+        "handoffSeconds": 1.3167,
+        "wheelResidualMM": 2.072
       },
       "-5.5": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.1667,
-        "wheelResidualMM": 3.011
+        "handoffSeconds": 1.6167,
+        "wheelResidualMM": 1.877
       },
       "3": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2167,
-        "wheelResidualMM": 2.246
+        "handoffSeconds": 1.6333,
+        "wheelResidualMM": 2.548
       },
       "-3": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.6,
-        "wheelResidualMM": 2.405
+        "handoffSeconds": 1.6667,
+        "wheelResidualMM": 2.776
       },
       "0/0": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2167,
-        "wheelResidualMM": 1.821
+        "handoffSeconds": 1.2333,
+        "wheelResidualMM": 1.749
       },
       "7/20": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.15,
-        "wheelResidualMM": 1.261
+        "handoffSeconds": 1.3333,
+        "wheelResidualMM": 2.628
       },
       "-7/20": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.1667,
-        "wheelResidualMM": 1.02
+        "handoffSeconds": 1.35,
+        "wheelResidualMM": 2.656
       },
       "6.2/14": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.5333,
-        "wheelResidualMM": 2.063
+        "handoffSeconds": 1.3,
+        "wheelResidualMM": 2.277
       },
       "-6.2/14": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.35,
-        "wheelResidualMM": 2.56
+        "handoffSeconds": 1.5833,
+        "wheelResidualMM": 1.975
       },
       "4.5/10": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.1167,
-        "wheelResidualMM": 1.133
+        "handoffSeconds": 1.55,
+        "wheelResidualMM": 1.635
       },
       "-4.5/10": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2167,
-        "wheelResidualMM": 1.281
+        "handoffSeconds": 1.2833,
+        "wheelResidualMM": 2.705
       },
       "5.8/19": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.25,
-        "wheelResidualMM": 3.874
+        "handoffSeconds": 1.7833,
+        "wheelResidualMM": 2.811
       },
       "-5.8/19": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2167,
-        "wheelResidualMM": 1.97
+        "handoffSeconds": 1.3833,
+        "wheelResidualMM": 2.092
       },
       "1/5": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2,
-        "wheelResidualMM": 3.391
+        "handoffSeconds": 1.2667,
+        "wheelResidualMM": 2.63
       },
       "-1/5": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.1667,
-        "wheelResidualMM": 3.523
+        "handoffSeconds": 1.5667,
+        "wheelResidualMM": 3.105
       },
       "0/20": {
         "result": "Complete · ring held by SRS V2 jaws",
-        "handoffSeconds": 1.2,
-        "wheelResidualMM": 2.03
+        "handoffSeconds": 1.3,
+        "wheelResidualMM": 1.642
       },
       "low": {
         "result": "Complete · ring scored on L1",
@@ -4661,6 +4656,6 @@
         "wheelResidualMM": 0
       }
     },
-    "previousData": "Field, floor, cycles, starts, strand forces and engineSHA256 at the top level describe the previous intake."
+    "previousData": "Field, floor, cycles, starts, strand forces and engineSHA256 at the top level describe the earlier baseline."
   }
 }

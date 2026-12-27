@@ -1,52 +1,55 @@
-"""Generate local XY tray parts. -X points toward the lip. Input inches, STEP mm."""
-import cadquery as c, math,json
+"""Onyx A09 shop parts, inches. OCCT import/export is in mm."""
 from pathlib import Path
+import cadquery as cq, math, hashlib,json
 U=25.4
-def slab(a,b,y,Y,z,Z):
- return c.Solid.makeBox((b-a)*U,(Y-y)*U,(Z-z)*U,(-b*U,y*U,z*U))
-parts=[];shapes=[];bolts=[]
-def add(old,key,label,s,x,y,z,stock='6061-T6',color='#BCC5CE'):
- assert len(s.Solids())==1 and s.isValid(),key
- shapes.append(s)
- local=s.translate((x*U,-y*U,-z*U))
- c.exporters.export(local,key+'.step')
- a=c.importers.importStep(key+'.step').val()
+stock=Path('Round26.step')
+assert hashlib.sha256(stock.read_bytes()).hexdigest()=='e825ec07653e0d80908424bed0c9d9c047c75efc9d45cdc0fe9ef57647e34a65'
+parts=[]
+def cyl(r,l,z=0):
+ return cq.Solid.makeCylinder(r*U,l*U,(0,0,(z-l/2)*U))
+def tube(r,i,l):return cyl(r,l).cut(cyl(i,l+.1))
+def box(x,y,z):return cq.Solid.makeBox(x*U,y*U,z*U,(-x*U/2,-y*U/2,-z*U/2))
+def put(id,name,s,mat,placements):
+ assert s.isValid() and len(s.Solids())==1,id
+ cq.exporters.export(s,id+'.step')
+ a=cq.importers.importStep(id+'.step').val()
  assert a.isValid() and len(a.Solids())==1
- v,t=local.tessellate(.04,.22)
- parts.append([old,key,label,stock,color,[x,y,z],[[round(w/U*1000) for p in v for w in p.toTuple()],[j for f in t for j in f]]])
-# Open belt channels, takeoff wheel windows and clearance to the side rails.
-deck=slab(.915,16.3383,-9.57,9.57,-.125,0)
-for sign in [-1,1]:
- for center,width,end in [(3.87,.76,13.045),(6.84,.75,1.59)]:
-  y=sign*center
-  deck=deck.cut(slab(0,end,y-width/2,y+width/2,-1,1))
-slots=iter(['V20-SKID--1','V20-LEAD-R','V20-SKID-1','V20-SLOT-RO','V20-LIP','V20-SLOT-LO','V20-SLOT-RI','V20-LEAD-L','V20-SLOT-LI'])
-for j,x in enumerate([2.55,7.50,11.55]):
- for side,lo,hi in [('R',-9.6,-4.355),('C',-3.385,3.385),('L',4.355,9.6)]:
-  rib=slab(x-.205,x+.205,lo,hi,-.375,-.125)
-
-  add(next(slots),'TR-RIB-'+side+str(j+1),'Deck tie '+side+str(j+1),rib,x,(lo+hi)/2,-.25)
-# Stepped bearer carries both sheet and entry edge. Nose top stays on the belt datum.
-bearer=slab(15.52,16.69,-9.6,9.6,-.33,-.125).fuse(slab(16.3383,16.69,-9.6,9.6,-.125,-.040)).clean()
-toe=slab(16.3383,17.3383,-9.6,9.6,-.04,0)
-add('V20-SKID','V20-SKID','One-piece slotted ramp deck',deck,8.6125,0,-.0625)
-add('V20-TOE','V20-TOE','Welded aluminum entry edge',toe,16.8383,0,-.02)
-add('V20-LAND','V20-LAND','Stepped nose crossmember',bearer,16.105,0,-.185)
-for sign in [-1,1]:
- rail=slab(.3301,16.0281,sign*9.68-.08,sign*9.68+.08,-.406,0).fuse(slab(16.0281,16.69,sign*9.68-.08,sign*9.68+.08,-.33,0)).clean()
- key='V20-EDGE'+str(sign)
- add(key,key,'Tray side rail with nose landing',rail,8.5101,sign*9.68,-.203)
-# Shaft flats are normal to X. The supplier file has a corner on X.
-import hashlib
-source=Path('AM225-source.step')
-assert hashlib.sha256(source.read_bytes()).hexdigest()=='e36adf43984f783371db91a9244f49236366f0ce5ca0ffda2bfe016f418d14e3'
-wheel=c.importers.importStep(str(source)).val().rotate((0,0,0),(0,0,1),30)
-add(None,'AM225','AndyMark 2.25 in Compliant Wheel 35A',wheel,0,0,0,'AndyMark 35A half-inch hex','#59AF31')
-# Face the existing 0.500 acetal spacers down to 0.250.
-spacer=c.Workplane('XY').circle(.318*U).circle(.294*U).extrude(.25*U).val().translate((0,0,-.125*U))
-add(None,'AM-GAP','Reworked 0.250 in spacer',spacer,0,0,0,'POM','#414f60')
-for i,a in enumerate(shapes[:14]):
- for b in shapes[:i]:
-  assert a.intersect(b).Volume()<1e-4
-print(len(parts))
-Path('parts.json').write_text(json.dumps([parts[:14],parts[14:]]))
+ v,t=s.tessellate(.035,.18)
+ parts.append([id,name,mat,placements,[[round(w*1000/U) for p in v for w in p.toTuple()],[i for f in t for i in f]]])
+arms=['Roll0','Roll1']
+al='6061-T6'
+span=[[k,0] for k in arms]
+core=cq.importers.importStep(str(stock)).val().translate((0,0,13*U)).intersect(box(2,2,19))
+assert abs(core.Volume()/U**3-19*math.pi*(.625**2-.5625**2))<1e-5
+put('TUBE','WCP 1.250 x 0.0625 roller tube cut to 19 in',core,al,span)
+plug=cyl(.561,.80).cut(cq.Workplane('XY').polygon(6,.503*U/math.cos(math.pi/6)).extrude(U,both=True).val().rotate((0,0,0),(0,0,1),30))
+put('HUB','Bonded hex drive insert 0.503 AF',plug,al,[[k,y] for k in arms for y in [-9.1,9.1]])
+put('SKIN','Continuous drum tread 2.25 OD x 19',tube(1.125,.625,19),'Black foam rubber',span)
+D=15.52
+def sides(x,z,y):return [['Tray',sg*y,x,z] for sg in [-1,1]]
+# Turned kicker, continuous body with two belt tracks. Shaft and tread bonded.
+body=cyl(.46,19.08).cut(cyl(.188,20))
+for z in [-3.87,3.87]:body=body.cut(tube(.55,.385,.66).translate((0,0,z*U)))
+put('KICK','Grooved through kicker 19.08 in',body,'Black urethane',[['RampRollR2',0,D,-.41]])
+put('LIVE','Kicker live shaft 0.375',cyl(.1875,19.94),'Steel',[['RampRollR2',0,D,-.41]])
+put('BUSH','Press fit kicker journal',tube(.25,.189,.16),'Bronze',sides(D,-.41,9.68))
+put('RING','Bonded shaft stop',tube(.255,.188,.17),'Steel',[['RampRollR2',y,D,-.41] for y in [-9.86,9.86]])
+# XY maps to tray X,Z. Profile extends around both journal seats.
+wire=[(-.3301,0),(-D,0),(-D-.30,-.12),(-D-.34,-.55),(-D-.14,-.75),(-D+.55,-.75),(-D+1.4,-.406),(-.3301,-.406)]
+rail=cq.Workplane('XY').polyline([(x*U,y*U) for x,y in wire]).close().extrude(.08*U,both=True).val().cut(cyl(.25,1).translate((-D*U,-.41*U,0)))
+put('RAIL','Kicker bearing side plate',rail,al,sides(0,0,9.68))
+for key,z in [('CARRY',.0125)]:
+ s=box(D-.955,.075,.59)
+ put(key,'Conveyor belt '+key.lower(),s,'Black rubber',sides((D+.955)/2,z,3.87))
+# Tangent from the return shoe to the front groove.
+a=math.atan2(.091,D-6.68)+math.asin(.385/math.hypot(.091,D-6.68))
+def bot(r):return (-D+r*math.sin(a),-.41-r*math.cos(a))
+path=[bot(.46),bot(.385),(-6.68,-.319),(-2.50,-.319),(-1.0734,-.77634),(-1.09647,-.8477),(-2.50,-.394),(-6.68,-.394)]
+s=cq.Workplane('XY').polyline([(x*U,y*U) for x,y in path]).close().extrude(.295*U,both=True).val()
+put('RETURN','Conveyor belt return',s,'Black rubber',sides(0,0,3.87))
+def edge(r):return (r*math.sin(a)*U,-r*math.cos(a)*U)
+s=cq.Workplane('XY').moveTo(0,.46*U).threePointArc((-.46*U,0),edge(.46)).lineTo(*edge(.385)).threePointArc((-.385*U,0),(0,.385*U)).close().extrude(.295*U,both=True).val()
+put('NOSE','Conveyor wrap nose',s,'Black rubber',sides(D,-.41,3.87))
+put('RUN','Bonded UHMW guide strip',box(12,.125,.5),'Black UHMW',sides(7.8,-.0625,1.7))
+Path('new.json').write_text(json.dumps(parts))
+print(len(parts),sum(len(p[3]) for p in parts))
