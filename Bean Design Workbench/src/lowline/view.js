@@ -1,0 +1,361 @@
+(()=>{
+'use strict'
+const T=THREE,$=id=>document.getElementById(id), V=T.Vector3,pi=Math.PI,r=pi/180,model=JSON.parse($('data').textContent),stage=$('stage')
+const gl=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})
+gl.setPixelRatio(Math.min(1.8,devicePixelRatio));stage.prepend(gl.domElement)
+const canvas=gl.domElement,scene=new T.Scene(),camera=new T.OrthographicCamera(-30,30,30,-30,.1,1100)
+camera.up.set(0,0,1);scene.background=new T.Color('#e9eef4')
+scene.add(new T.HemisphereLight(0xffffff,0xbfc8d5,1.64))
+for(const [x,y,z,p] of [[25,-35,55,2.08],[-45,28,26,1.2]]){
+ const light=new T.DirectionalLight(0xfffdfa,p);light.position.set(x,y,z);scene.add(light)
+}
+const grid=new T.GridHelper(490,98,0xc2cdd9,0xd7dfe8);grid.rotation.x=pi/2;grid.position.z=-.14;scene.add(grid)
+const shadowMap=document.createElement('canvas');shadowMap.width=shadowMap.height=256
+const ctx=shadowMap.getContext('2d')
+ctx.filter='blur(14px)';ctx.fillStyle='#233553';ctx.fillRect(36,36,184,184)
+const shadow=new T.Mesh(new T.PlaneGeometry(45,45),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowMap),transparent:true,depthWrite:false}))
+shadow.position.z=-.06;scene.add(shadow)
+const axis=new V(0,1,0),up=new V(0,0,1)
+const unit=v=>new V(...v).multiplyScalar(1/25.4)
+const group=new T.Group();scene.add(group)
+const mat=(color,alpha=1)=>new T.MeshStandardMaterial({color,metalness:.17,roughness:.65,transparent:alpha<1,opacity:alpha,depthWrite:alpha===1})
+function box(parent,size,p,color,alpha){
+ const m=new T.Mesh(new T.BoxGeometry(...size),mat(color,alpha));m.position.set(...p);parent.add(m);return m
+}
+const pad=new T.Group(),gate=new T.Group();scene.add(pad,gate)
+box(pad,[13,24,6],[2.4,0,68.5],0x526b87,.58)
+for(let i of [-1,1]){
+ box(pad,[.14,24,.22],[2.4+i*6.5,0,65.5],0xf0a130)
+ box(gate,[1,1,22],[-157.18,i*10.5,46],0x1851b4)
+ box(gate,[1,20,1],[-157.18,0,46+i*10.5],0x1851b4)
+}
+// The pad is a free-space test fixture. Its scale is an annotation, never
+// an extra reaction point or a simulated structural support.
+const scaleMarker=new T.Group();pad.add(scaleMarker)
+const scaleX=-25.5
+box(pad,[.13,.13,65.5],[scaleX,0,32.75],0x6c829b)
+box(pad,[16, .08,.08],[scaleX+8,0,65.5],0x789aba,.62)
+box(scaleMarker,[4.2,.18,.4],[scaleX+2,0,0],0x1260bf)
+function caption(parent,text,x,y,z,wide=8){
+ const sheet=document.createElement('canvas');sheet.width=384;sheet.height=112
+ const a=sheet.getContext('2d');a.fillStyle='rgba(249,252,255,.94)';a.fillRect(0,0,384,112)
+ a.fillStyle='#304965';a.font='bold 66px Arial';a.textAlign='center';a.fillText(text,192,79)
+ const mesh=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(sheet),transparent:true,depthWrite:false}))
+ mesh.position.set(x,y,z);mesh.scale.set(wide,wide*112/384,1);parent.add(mesh)
+}
+for(let z=0;z<=65;z+=5)box(pad,[z%10?.75:1.5,.10,.12],[scaleX,0,z],0x607891)
+for(let z of [0,20,38,47,55,65.5]){
+ box(pad,[1.65,.16,.22],[scaleX-.75,0,z],0x557291)
+ caption(pad,z+' in',scaleX-7,0,z,z===65.5?10:8)
+}
+caption(gate,'12 ft',-157,0,62,15)
+const marks=new T.Group();scene.add(marks)
+function number(x,y,z,d){
+ const c=document.createElement('canvas');c.width=512;c.height=144
+ const a=c.getContext('2d');a.font='italic 950 130px Arial';a.fillStyle='#f9fcff';a.textAlign='center';a.fillText('1833',248,117)
+ const q=new T.Mesh(new T.PlaneGeometry(13.4,4.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}))
+ q.rotation.order='ZXY';q.rotation.x=pi/2;q.rotation.z=d;q.position.set(x,y,z);marks.add(q)
+}
+number(0,-16.26,3.8,0);number(0,16.26,3.8,pi);number(16.26,0,3.8,pi/2);number(-16.26,0,3.8,-pi/2)
+const quat=(dir,a)=>new T.Quaternion().setFromAxisAngle(dir,a)
+const entries=[],byId=new Map(),roles=[...new Set(model.parts.map(b=>b.role))]
+const stock=b=>LowVendor.spec[b.vendor]
+const mcount=model.parts.filter(b=>b.vendor).length
+for(let name of roles)$('filter').add(new Option(name[0].toUpperCase()+name.slice(1),name))
+function primitive(b){
+ const [x,y,z]=b.size.map(q=>q/25.4),c=b.color
+ let g,body=new T.Group()
+ if(b.web||(b.shape==='box'&&b.holesY?.length)){
+   const sh=new T.Shape((b.web||[[-x/2,-z/2],[x/2,-z/2],[x/2,z/2],[-x/2,z/2]]).map(p=>new T.Vector2(...p)))
+   for(let [u,v,d] of [...(b.holesY||[]),...((b.hexBore||b.bore)?[[0,0,b.hexBore||b.bore]]:[])]){
+    if(!d)continue
+    const path=new T.Path();path.absarc(u,v,d/2,0,pi*2);sh.holes.push(path)
+   }
+   g=new T.ExtrudeGeometry(sh,{bevelEnabled:false,depth:y,curveSegments:22});g.translate(0,0,-y/2);g.rotateX(pi/2)
+  }else if(b.shape==='box'){
+  if(b.material==='Fabric and foam'){
+   const g0=new T.Shape(),a=x/2-.185,d=y/2-.185
+   g0.moveTo(-a,-d);g0.lineTo(a,-d);g0.lineTo(a,d);g0.lineTo(-a,d);g0.closePath()
+   g=new T.ExtrudeGeometry(g0,{depth:z-.36,bevelThickness:.18,bevelSize:.18,bevelSegments:6,steps:1})
+   g.center()
+   const sign=Math.sign(b.center[x>y?1:0])
+   for(const h of [-1,1]){
+    const long=x>y
+    const seam=box(body,long?[x-.4,.032,.044]:[.032,y-.4,.044],long?[0,sign*y/2,h*2.27]:[sign*x/2,0,h*2.27],0x3267bd)
+    seam.material.roughness=.96
+    if(long)box(body,[1.02,y+.035,z-.28],[h*(x/2-1.34),0,0],0x154ba6)
+   }
+  }else if(b.eye){
+   let sh=new T.Shape(),e=(b.eyeOD||1.18)/2
+   sh.moveTo(-x/2,-z/2);sh.lineTo(x/2,-z/2);sh.lineTo(x/2,-e);sh.absarc(x/2,0,e,-pi/2,pi/2)
+   sh.lineTo(x/2,z/2);sh.lineTo(-x/2,z/2)
+   if(b.eye==='both')sh.absarc(-x/2,0,e,pi/2,1.5*pi)
+   sh.closePath()
+   for(let h of b.eye==='both'?[-1,1]:[1]){let a=new T.Path();a.absarc(h*x/2,0,((h<0?b.eyeStart:b.eyeEnd)??.875)/2,0,pi*2);sh.holes.push(a)}
+   g=new T.ExtrudeGeometry(sh,{bevelEnabled:false,depth:y});g.translate(0,0,-y/2);g.rotateX(pi/2)
+  }else if(b.wall){
+   const h=b.wall
+   for(let j of [-1,1]){box(body,[x,h,z],[0,(y-h)*j/2,0],c);box(body,[h,y-2*h,z],[(x-h)*j/2,0,0],c)}
+   return body
+  }else g=new T.BoxGeometry(x,y,z)
+ }else{
+  let i=b.shape==='wheel'?0:b.shape==='post'?2:1,len=[x,y,z][i],d=[x,y,z][(i+1)%3]
+  if(b.bore>0&&b.bore<d){
+   const sh=new T.Shape(),hole=new T.Path()
+   sh.absarc(0,0,d/2,0,pi*2);hole.absarc(0,0,b.bore/2,0,pi*2);sh.holes.push(hole)
+   g=new T.ExtrudeGeometry(sh,{bevelEnabled:false,depth:len,curveSegments:14});g.translate(0,0,-len/2);g.rotateX(-pi/2)
+  }else g=new T.CylinderGeometry(d/2,d/2,len,32)
+  if(i===0)g.rotateZ(pi/2);if(i===2)g.rotateX(pi/2)
+ }
+ const q=new T.Mesh(g,mat(c,b.material==='Polycarbonate'?.38:1));body.add(q)
+ if(b.shape==='box'&&x*y*z>1&&b.material!=='Fabric and foam'){let edge=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:0x46566a,transparent:true,opacity:.43}));body.add(edge)}
+ return body
+}
+for(let b of model.parts){
+ const o=new T.Group(),u=b.vendor?LowVendor.make(T,b.vendor,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size)/25.4:null):primitive(b)
+ if(b.rotation)u.quaternion.setFromRotationMatrix(new T.Matrix4().set(...b.rotation[0],0,...b.rotation[1],0,...b.rotation[2],0,0,0,0,1))
+ else u.rotation.set(...b.angles.map(a=>a*r),'ZYX')
+ o.add(u);group.add(o);o.userData.assembly=b.id
+ let x={b,o,u,pos:unit(b.center),base:u.quaternion.clone(),wheel:u.getObjectByName('wheelSpin')}
+ entries.push(x);byId.set(b.id,x)
+}
+const balls=[]
+for(let i=0;i<6;i++){
+ let m=new T.Mesh(new T.SphereGeometry(1,36,24),mat(0xffa52a))
+ const stripe=new T.Mesh(new T.TorusGeometry(.999,.013,6,48),mat(0xffe3a3));m.add(stripe)
+ m.userData.rest=m.geometry.attributes.position.array.slice();balls.push(m);scene.add(m)
+}
+const highlight=new T.BoxHelper(entries[0].o,0xe88a00);scene.add(highlight);highlight.visible=false
+let mode='cad',cut=false,field=true,focus=null,clip=null,frame=0,playing=false,repeat=false,pending=null,cam='iso'
+let yaw=-.91,el=.51,span=53,center=new V(3,0,11),drag=null,raf=null,start=0
+const climb=()=>mode==='high'||mode==='medium'
+const fmt=(x,n=1)=>Number.isFinite(x)?x.toFixed(n):'—'
+function orbit(){
+ const factor=stage.clientWidth/Math.max(1,stage.clientHeight)
+ camera.top=span/2;camera.bottom=-span/2;camera.right=factor*span/2;camera.left=-camera.right
+ camera.position.set(Math.cos(yaw)*Math.cos(el),Math.sin(yaw)*Math.cos(el),Math.sin(el)).multiplyScalar(450).add(center)
+ camera.lookAt(center);camera.updateProjectionMatrix()
+}
+function draw(){
+ raf=null;orbit()
+ if(highlight.visible)highlight.update()
+ gl.render(scene,camera)
+}
+const paint=()=>{if(raf===null)raf=requestAnimationFrame(draw)}
+function fit(view='iso'){
+ cam=view
+ yaw=view==='side'?-pi/2:view==='front'?0:-.94;el=view==='iso'?.465:0
+ const aspect=stage.clientWidth/Math.max(stage.clientHeight,1)
+ const wide=view==='flight',h=climb()?100:wide?91:46
+ span=Math.max(h,(climb()?80:wide?214:60)/aspect)
+ center.set(wide?-65:climb()?-4:3,0,climb()?36:wide?29:11);if(wide)yaw=-pi/2;paint()
+}
+// Flatten the loaded contact patch along its measured normal. Elastic
+// overlap is shared between foam and rollers. The solver owns the motion.
+function deform(m,s,radius){
+ const p=m.geometry.attributes.position,rest=m.userData.rest
+ if(!s.contacts.length&&!m.userData.loaded)return
+ p.array.set(rest);m.userData.loaded=s.contacts.length>0
+ for(let [id,force,mm,,,x,y,z] of s.contacts){
+  if(force<=0)continue
+  const n=new V(x,y,z).applyAxisAngle(axis,-s.angle)
+  const fraction=/ball|nose|kicker|bridge|bend|crest|upper|lower|meter/.test(id)?.5:1
+  const plane=1-Math.min(.4,fraction*mm/(25.4*radius))
+  for(let i=0;i<p.count;i++){
+   const a=p.getX(i),b=p.getY(i),c=p.getZ(i),q=-n.x*a-n.y*b-n.z*c-plane
+   if(q>0)p.setXYZ(i,a+q*n.x,b+q*n.y,c+q*n.z)
+  }
+ }
+ p.needsUpdate=true;m.geometry.computeVertexNormals()
+}
+function apply(){
+ let f=clip?.frames[frame]||{arm:+($('arm')?.value||0)/100},a=f.arm||0,h=f.up||0,ext=f.extension||0
+ const filter=$('filter').value
+ const spin={grip:0,meter:1,right:2,left:3,upper:4,lower:5,kick:6}
+ for(let e of entries){
+  let {o,b,pos,u,base,wheel}=e
+  o.visible=(!cut||pos.y>=-.02&&!['J30','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
+  const pivot=b.pivot||b.hinge
+  if(pivot){
+    const p=new V(pivot[0],0,pivot[1]),angle=b.pivot?pivot[2]*a*r:b.face*(f.unfold||0)*pi/2
+    o.quaternion.setFromAxisAngle(axis,angle);o.position.sub(p).applyQuaternion(o.quaternion).add(p)
+  }
+  o.position.x+=(b.face||0)*(f.jaw||0)
+  o.position.z+=ext*(b.stage||0)/7
+  if(b.line||b.tape){o.position.z+=ext/2;o.scale.z=1+ext/(b.size[2]/25.4)}
+  if(b.spool||['Z177','Z178','Z173'].includes(b.id))o.rotation.y=f.drumRad||0
+  if(b.label.includes('opposed thread screw'))o.rotation.x=f.screwRad||0
+  if(/friction shoe/.test(b.label)&&f.unfold>.995){let d=b.face>0?f.frontIn:f.rearIn;o.scale.x=Math.max(.2,1-d/.14);o.position.x+=b.face*d/2}
+  if(b.spin){let ang=(f.q?.[spin[b.spin]]||0)*(b.spinRatio||1);u.quaternion.copy(base).premultiply(quat(axis,ang))}
+  if(b.gate)o.position.z-=b.gate==='in'?4.45*(f.gate||0):4.2*(f.open?.[b.lane]||0)
+  if(b.rack)o.rotation.y=(b.rack==='in'?4.45*(f.gate||0):-4.2*(f.open?.[b.lane]||0))/.455
+  if(wheel){wheel.rotation.y=(f.travel||0)/2;u.getObjectByName('steer').rotation.z=-Math.atan2(b.rotation[1][0],b.rotation[0][0])}
+ }
+ group.position.set(f.alignX||0,0,h);marks.position.copy(group.position)
+ marks.visible=!cut&&(filter==='all'||filter==='bumper')
+ shadow.visible=field&&!cut&&filter==='all'
+ shadow.material.opacity=.27/(1+h*.12);shadow.position.x=group.position.x;shadow.scale.setScalar(1+h*.009)
+ scaleMarker.position.z=h
+ grid.visible=field;pad.visible=climb()&&field;gate.visible=mode==='feed'&&field
+ for(let [i,b] of balls.entries()){
+  let s=f.balls?.[i];b.visible=!!s&&!s.done&&(!cut||s.y>=0)
+  if(b.visible){b.position.set(s.x,s.y,s.z);b.rotation.y=s.angle;b.scale.setScalar((clip.options?.diameter||7)/2);deform(b,s,b.scale.x)}
+ }
+ if(focus){highlight.setFromObject(focus.o);highlight.visible=focus.o.visible}else highlight.visible=false
+ if(clip){
+  $('phase').textContent=f.phase+'  ·  '+(climb()?fmt(h)+' in lift':f.exits+' released / '+f.hits+' through')
+  $('clock').textContent=fmt(f.t,2)+' / '+fmt(clip.frames.at(-1).t,2)+' s'
+  $('track').value=frame
+  $('live').innerHTML=(climb()?metric('Lift',fmt(h)+' in')+metric('Line pull',fmt(f.tensionN,0)+' N')+metric('Winch motor',fmt(Math.abs(f.rpm),0)+' rpm'):metric('Captured',f.balls.filter(b=>b.held).length+' / '+f.balls.length)+metric('Flywheel',fmt(f.speed[4],0)+' rpm')+metric('Through',f.hits+' / '+f.balls.length))+metric('Battery',fmt(f.volts,2)+' V')
+  $('measure').textContent=climb()?'Total line pull · N':'Upper bank · rpm'
+  graph()
+ }else $('phase').textContent=mode==='cad'?(focus?.b.label||'Assembly inspection'):'Solving loads and contacts…'
+ paint()
+}
+function graph(){
+ const c=$('graph'),w=c.clientWidth,h=c.clientHeight
+ if(!w||!h)return
+ if(c.width!==w*2||c.height!==h*2){c.width=w*2;c.height=h*2}
+ let a=c.getContext('2d');a.setTransform(2,0,0,2,0,0);a.clearRect(0,0,w,h);a.beginPath()
+ let y=f=>climb()?f.tensionN:f.speed[4],max=Math.max(1,...clip.frames.map(y))
+ clip.frames.forEach((f,i)=>a.lineTo(w*i/(clip.frames.length-1),h-2-(h-5)*y(f)/max))
+ a.strokeStyle='#1466c4';a.lineWidth=1.4;a.stroke()
+ a.fillStyle='#0f2945';a.fillRect(w*frame/(clip.frames.length-1),0,2,h)
+}
+const metric=(label,x)=>'<div><small>'+label+'</small><strong>'+x+'</strong></div>'
+const row=(label,x)=>'<div class="row"><span>'+label+'</span><b>'+x+'</b></div>'
+function select(e){
+ focus=e
+ const b=e?.b,v=b&&stock(b)
+ $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(v?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a><p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ if(b)$('clear').onclick=()=>select(null)
+ apply()
+}
+function pause(){playing=false;$('play').textContent='Play'}
+function seek(i){if(!clip)return;pause();frame=Math.max(0,Math.min(clip.frames.length-1,i));apply()}
+function tick(t){
+ if(!playing||!clip)return
+ if(!start)start=t-clip.frames[frame].t*1000/Number($('rate').value)
+ let sec=(t-start)*.001*Number($('rate').value)
+ while(frame<clip.frames.length-1&&clip.frames[frame+1].t<=sec)frame++
+ apply()
+ if(frame===clip.frames.length-1){if(repeat){frame=0;start=0}else {pause();return}}
+ requestAnimationFrame(tick)
+}
+function toggle(){
+ if(!clip)return
+ if(playing)return pause()
+ if(frame>=clip.frames.length-1)frame=0
+ playing=true;start=0;$('play').textContent='Pause';requestAnimationFrame(tick)
+}
+const choose=(label,id,list)=>'<label>'+label+'<select id="'+id+'">'+list.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>'
+const options=()=>climb()?{level:mode,parts:model.parts,fault:$('fault').value,ratio:+$('ratio').value,voltage:+$('voltage').value}:
+ {count:+$('count').value,drive:+$('drive').value,diameter:+$('diameter').value,mode:$('plan').value,offset:+$('offset').value,fault:$('fault').value,mu:+$('grip').value,rpm:+$('rpm').value}
+function csv(id,rows){
+ let q=$(id)
+ if(q.href.startsWith('blob:'))URL.revokeObjectURL(q.href)
+ q.href=URL.createObjectURL(new Blob([rows.map(a=>a.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
+ q.download='Lowline-B-'+(id==='bom'?'BOM':mode)+'.csv'
+}
+function result(c){
+ clip=c;frame=0;let s=c.metrics
+ $('track').max=c.frames.length-1
+ $('readout').innerHTML='<div class="meta">Live telemetry</div><div class="metrics" id="live"></div><div class="meta">Run summary</div>'+
+ (climb()?row('Result',s.outcome)+row('Settled hold',s.holdS?fmt(s.holdS,2)+' s':'—')+row('Peak line pull',fmt(s.peakTensionN,0)+' N')+row('Maximum drop',fmt(s.maxDropIn,2)+' in')+row('Test load',fmt(s.massKg)+' kg'):
+ row('Result',s.status)+(s.alternate?row('Sensor fallback','Alternating'):'')+row('Through opening',s.hits+' / '+c.options.count)+row('Last exit',s.shots.length?fmt(s.shots.at(-1).t,2)+' s':'—')+row('Contact deflection',fmt(s.peakCompressionMm)+' mm'))+
+ row('Lowest bus',fmt(s.minV,2)+' V')+'<p><small>'+(climb()?'Coupled lift model · Assumed 13 in pad, 15% mass margin. Backstop capacity requires a bench test.':'Contact model · 7 in nominal bubble. Friction and stiffness require bench measurements. Fixed 30° banks, 12 ft test station.')+'</small></p>'
+ $('solve').disabled=false;$('transport').hidden=false;$('trace').hidden=false
+ csv('trace',climb()?[['seconds','phase','lift_in','extension_in','rpm','current_A','bus_V','line_N','normal_N','brake_Nm'],...c.frames.map(f=>[f.t,f.phase,f.up,f.extension,f.rpm,f.amps,f.volts,f.tensionN,f.normalN,f.brakeNm])]:
+ [['seconds','phase','id','x_in','y_in','z_in','speed_m_s','captured','released','hits','upper_rpm','lower_rpm','bus_V','supply_A','contacts'],...c.frames.flatMap(f=>f.balls.map(b=>[f.t,f.phase,b.id,b.x,b.y,b.z,b.v,b.held,b.shot,f.hits,f.speed[4],f.speed[5],f.volts,f.amps,JSON.stringify(b.contacts)]))])
+ apply()
+}
+const url=URL.createObjectURL(new Blob([$('engine').textContent,'\nself.onmessage=({data:{mode,opts}})=>self.postMessage((mode==="feed"?LowFeed:LowClimb).run(opts));'],{type:'text/javascript'}))
+function solve(){
+ pause();if(pending)pending.terminate();clip=null;frame=0;$('transport').hidden=true;$('trace').hidden=true
+ $('readout').innerHTML='<p>Integrating forces…</p>';$('solve').disabled=true;apply()
+ let w=pending=new Worker(url)
+ w.onmessage=e=>{w.terminate();pending=null;result(e.data)}
+ w.onerror=e=>{w.terminate();pending=null;$('solve').disabled=false;$('readout').textContent=e.message||'Could not start solver'}
+ w.postMessage({mode,opts:options()})
+}
+function open(next){
+ if(pending){pending.terminate();pending=null}
+ pause();mode=next;frame=0;clip=null;focus=null;cut=false
+ $('filter').value='all';$('cut').classList.remove('on')
+ for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('on',b.dataset.mode===mode)
+ $('transport').hidden=$('trace').hidden=true
+ $('setup').innerHTML='<div class="row"><div class="meta">'+(mode==='cad'?'Assembly':climb()?'Lift study':'Transport study')+'</div><button class="mobile" id="hide">Hide</button></div>'+
+ (mode==='cad'?'<h2>Inspect the build</h2><label>Intake<input type="range" id="arm" min="0" max="100" value="0"></label><input id="find" placeholder="Part name, ID or SKU" aria-label="Part search"><select id="pick" aria-label="Matching parts"></select>':
+ (climb()?choose('Reduction','ratio',[[16,'16:1'],[12,'12:1'],[8,'8:1 original']])+choose('Battery','voltage',[[12.4,'12.4 V'],[11.4,'11.4 V']])+choose('Condition','fault',[['none','Nominal'],['miss','Off center'],['slip','Low friction'],['power','Power cut'],['brake','Brake failure']]):
+ choose('Release','plan',[['auto','Auto · beam timing'],['pair','Paired'],['single','Alternating'],['stagger','Offset pickup'],['retain','Brake & hold']])+
+ choose('Bubbles','count',[6,5,4,3,2,1].map(t=>[t,t]))+choose('Approach','drive',[2.1,1.6,2.8,3.5].map(t=>[t,t+' m/s']))+
+ choose('Diameter','diameter',[7,6.9,7.1].map(t=>[t,t+' in']))+choose('Grip μ','grip',[.92,.83,.69].map(t=>[t,t]))+
+ choose('Lateral offset','offset',[0,.4,-.4,.75,-.75].map(t=>[t,t+' in']))+
+ choose('Drum rpm','rpm',[[0,'Automatic'],[2200,2200],[2400,2400],[2750,2750],[3000,3000]])+
+ choose('Condition','fault',[['none','Nominal'],['intake','Intake off'],['meter','Meter off'],['belt','Belts off'],['sensor','Lost sensor'],['launcher','Drums off']]))+
+ '<button class="primary" id="solve">Run again</button>'+(climb()?'':' <button id="flight">Shot view</button>'))
+ $('hide').onclick=()=>$('side').classList.add('collapse')
+ $('hide').hidden=!matchMedia('(max-width:690px),(max-height:460px)').matches
+ $('focus').innerHTML='';select(null)
+ if(mode==='cad'){
+  let fill=()=>{const q=$('find').value.toLowerCase()
+   $('pick').replaceChildren(new Option('Select component…',''))
+   for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
+  };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
+  $('arm').oninput=apply
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Mass estimate',fmt(model.parts.reduce((s,b)=>s+b.kg,0),2)+' kg')+'<p class="note">Engineering preview. Estimate exceeds the strict 100 lb target by 4.64 kg. Verify the drives, brake and grip before building.</p>'
+ }else{
+  $('solve').onclick=solve
+  if($('flight'))$('flight').onclick=()=>fit('flight')
+  for(let c of $('setup').querySelectorAll('select'))c.onchange=solve
+  solve()
+ }
+ fit()
+}
+const point=e=>new T.Vector2(2*(e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth-1,1-2*(e.clientY-canvas.getBoundingClientRect().top)/canvas.clientHeight)
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,total:0,pan:e.button!==0||e.shiftKey}}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const x=e.clientX-drag.x,y=e.clientY-drag.y
+ drag.total+=Math.abs(x)+Math.abs(y);drag.x=e.clientX;drag.y=e.clientY
+ if(drag.pan)center.add(new V(-x,y,0).applyQuaternion(camera.quaternion).multiplyScalar(span/canvas.clientHeight))
+ else{yaw-=x*.007;el=Math.max(-1.54,Math.min(1.54,el+y*.007))}
+ paint()
+}
+canvas.onpointercancel=()=>drag=null
+canvas.onpointerup=e=>{
+ if(drag?.total<4&&!drag.pan){
+  let ray=new T.Raycaster();ray.setFromCamera(point(e),camera)
+  let hit=ray.intersectObjects(entries.filter(t=>t.o.visible).map(t=>t.o),true).find(x=>x.object.isMesh)?.object
+  while(hit&&!hit.userData.assembly)hit=hit.parent
+  select(hit?byId.get(hit.userData.assembly):null)
+ }
+ drag=null
+}
+canvas.onwheel=e=>{
+ e.preventDefault();const p=point(e),n=Math.max(3,Math.min(330,span*Math.exp(e.deltaY*.0011)))
+ center.add(new V(p.x*canvas.clientWidth/canvas.clientHeight,p.y,0).applyQuaternion(camera.quaternion).multiplyScalar((span-n)/2))
+ span=n;paint()
+}
+$('home').onclick=()=>fit();$('front').onclick=()=>fit('front');$('sideView').onclick=()=>fit('side')
+$('settings').onclick=()=>$('side').classList.toggle('collapse')
+$('filter').onchange=apply
+$('cut').onclick=()=>{$('cut').classList.toggle('on',cut=!cut);apply()}
+$('field').classList.add('on')
+$('field').onclick=()=>{$('field').classList.toggle('on',field=!field);apply()}
+$('track').onpointerdown=pause;$('track').oninput=()=>seek(+$('track').value)
+$('play').onclick=toggle;$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('first').onclick=()=>seek(0)
+$('rate').onchange=()=>start=0
+$('loop').onclick=()=>$('loop').classList.toggle('on',repeat=!repeat)
+document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return
+ if([' ','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else seek(frame+(e.key==='ArrowLeft'?-1:1))}
+}
+document.onvisibilitychange=()=>{if(document.hidden)pause()}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
+new ResizeObserver(()=>{gl.setSize(stage.clientWidth,stage.clientHeight,false);paint();if(clip)graph()}).observe(stage)
+csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...model.parts.map(b=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor==='swerve'?'Includes 2 X60 geometries. Account for both motors separately when purchasing.':''])])
+const modeArg=new URLSearchParams(location.search).get('run')
+open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
+})()

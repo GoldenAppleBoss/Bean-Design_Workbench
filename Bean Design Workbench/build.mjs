@@ -80,6 +80,7 @@ for(const f of ['index.html','app.js','review.js','review.css']){
 }
 
 fs.cpSync('src/covers','dist/assets/robots/covers',{recursive:true});
+await import('./src/lowline/build.cjs')
 const hubText=read('organize.js')
 const listing=Function(hubText.slice(hubText.indexOf(' const projects='),hubText.indexOf(' const clips='))+';return projects')()
 const paths=Function('LOW','SECURE','CLIMB','RELAY_DATA','return '+hubText.split('const cadFiles=')[1].split('\n')[0])(...['lowline','secure','climb','relay-assets'].map(n=>JSON.parse(read(n+'.json'))))

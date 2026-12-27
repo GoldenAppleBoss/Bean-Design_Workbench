@@ -1,0 +1,2702 @@
+{
+  "inspection": {
+    "revision": "summit-b",
+    "count": 895,
+    "stockInstances": 255,
+    "skus": {
+      "WCP-0921": 4,
+      "WCP-1492": 1,
+      "REV-11-1850": 1,
+      "am-3000a": 1,
+      "WCP-2212": 1,
+      "am-0282": 1,
+      "WCP-0563": 10,
+      "WCP-0941": 5,
+      "WCP-0914": 16,
+      "WCP-1271": 6,
+      "WCP-0940": 3,
+      "WCP-2057": 34,
+      "WCP-1702": 4,
+      "WCP-0260": 24,
+      "WCP-1296": 63,
+      "WCP-0799": 9,
+      "WCP-1299": 24,
+      "WCP-0266": 16,
+      "WCP-0197": 16,
+      "WCP-1238": 12,
+      "WCP-1006": 2,
+      "WCP-0707": 2
+    },
+    "estimatedKg": 50.002478483,
+    "allocationCount": 26
+  },
+  "defaults": {
+    "count": 6,
+    "drive": 2.1,
+    "spacing": 0.62,
+    "diameter": 7,
+    "mass": 0.142,
+    "mu": 0.92,
+    "drag": 0.43,
+    "mode": "auto",
+    "fault": "none",
+    "offset": 0,
+    "creep": 1.1,
+    "feed": 1.45,
+    "pack": 12.5,
+    "packR": 0.017,
+    "other": 34,
+    "dt": 0.000555556,
+    "fps": 60,
+    "end": 8,
+    "bridge": true,
+    "powerRamp": true,
+    "kicker": [
+      17.48,
+      2.85,
+      1
+    ],
+    "launchK": 11800,
+    "ratio": 2,
+    "aim": 0,
+    "ports": false
+  },
+  "cases": {
+    "centered": {
+      "options": {},
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.979488758,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666681333,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": true,
+          "height": 46.697618145,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": true,
+          "height": 46.697618145,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": true,
+          "height": 46.697321949,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": true,
+          "height": 46.697321949,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": true,
+          "height": 46.861559468,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": true,
+          "height": 46.861559468,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.735,
+      "status": "All through"
+    },
+    "halfStep": {
+      "options": {
+        "dt": 0.000277778
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.023765897,
+      "peakForceN": 99.250209633,
+      "peakSupplyA": 109.275515786,
+      "minV": 10.666767824,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.432222222,
+          "speed": 8.619102557,
+          "angle": 29.077048537,
+          "drum": 2245.280973289,
+          "hit": true,
+          "height": 46.594350268,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.432222222,
+          "speed": 8.619102557,
+          "angle": 29.077048537,
+          "drum": 2245.280973289,
+          "hit": true,
+          "height": 46.594350268,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.775277778,
+          "speed": 8.623167967,
+          "angle": 29.066032438,
+          "drum": 2246.427467334,
+          "hit": true,
+          "height": 46.647581731,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.775277778,
+          "speed": 8.623167967,
+          "angle": 29.066032438,
+          "drum": 2246.427467334,
+          "hit": true,
+          "height": 46.647581731,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.188333333,
+          "speed": 8.619513057,
+          "angle": 29.073260499,
+          "drum": 2245.598553693,
+          "hit": true,
+          "height": 46.596334194,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.188333333,
+          "speed": 8.619513057,
+          "angle": 29.073260499,
+          "drum": 2245.598553693,
+          "hit": true,
+          "height": 46.596334194,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.133055556,
+      "duration": 4.719444444,
+      "status": "All through"
+    },
+    "display30": {
+      "options": {
+        "fps": 30
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.979488758,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666681333,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": true,
+          "height": 46.697618145,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": true,
+          "height": 46.697618145,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": true,
+          "height": 46.697321949,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": true,
+          "height": 46.697321949,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": true,
+          "height": 46.861559468,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": true,
+          "height": 46.861559468,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.735,
+      "status": "All through"
+    },
+    "load1": {
+      "options": {
+        "count": 1
+      },
+      "alternate": false,
+      "hits": 1,
+      "misses": 0,
+      "taken": 1,
+      "exits": 1,
+      "peakCompressionMm": 14.943489199,
+      "peakForceN": 98.847296477,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.689737485,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.192222222,
+          "speed": 8.607208689,
+          "angle": 29.095099052,
+          "drum": 2192.104934171,
+          "hit": true,
+          "height": 46.480215518,
+          "y": -4.25
+        }
+      ],
+      "stored": 1,
+      "peakDrumA": 60,
+      "fire": 1.892777778,
+      "duration": 2.723888889,
+      "status": "All through"
+    },
+    "load2": {
+      "options": {
+        "count": 2
+      },
+      "alternate": false,
+      "hits": 2,
+      "misses": 0,
+      "taken": 2,
+      "exits": 2,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.066615955,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666660144,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.192222222,
+          "speed": 8.637632556,
+          "angle": 29.066845776,
+          "drum": 2245.393939185,
+          "hit": true,
+          "height": 46.798420981,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 2.192222222,
+          "speed": 8.637632556,
+          "angle": 29.066845776,
+          "drum": 2245.393939185,
+          "hit": true,
+          "height": 46.798420981,
+          "y": 4.25
+        }
+      ],
+      "stored": 2,
+      "peakDrumA": 60,
+      "fire": 1.892777778,
+      "duration": 2.722222222,
+      "status": "All through"
+    },
+    "load3": {
+      "options": {
+        "count": 3
+      },
+      "alternate": false,
+      "hits": 3,
+      "misses": 0,
+      "taken": 3,
+      "exits": 3,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.856676194,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.691372663,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.812777778,
+          "speed": 8.617728254,
+          "angle": 29.080692158,
+          "drum": 2192.784514981,
+          "hit": true,
+          "height": 46.61418994,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.112777778,
+          "speed": 8.609845884,
+          "angle": 29.08954756,
+          "drum": 2192.190391488,
+          "hit": true,
+          "height": 46.50491494,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.972777778,
+          "speed": 8.613446755,
+          "angle": 29.07980487,
+          "drum": 2193.11630908,
+          "hit": true,
+          "height": 46.568224757,
+          "y": -4.25
+        }
+      ],
+      "stored": 3,
+      "peakDrumA": 60,
+      "fire": 2.512777778,
+      "duration": 4.503888889,
+      "status": "All through"
+    },
+    "load4": {
+      "options": {
+        "count": 4
+      },
+      "alternate": false,
+      "hits": 4,
+      "misses": 0,
+      "taken": 4,
+      "exits": 4,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.031783218,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694567,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.812777778,
+          "speed": 8.63836393,
+          "angle": 29.053322247,
+          "drum": 2247.708532652,
+          "hit": true,
+          "height": 46.807382697,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 2.812777778,
+          "speed": 8.63836393,
+          "angle": 29.053322247,
+          "drum": 2247.708532652,
+          "hit": true,
+          "height": 46.807382697,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.545555556,
+          "speed": 8.632422401,
+          "angle": 29.078766745,
+          "drum": 2244.816964495,
+          "hit": true,
+          "height": 46.753626371,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.545555556,
+          "speed": 8.632422401,
+          "angle": 29.078766745,
+          "drum": 2244.816964495,
+          "hit": true,
+          "height": 46.753626371,
+          "y": 4.25
+        }
+      ],
+      "stored": 4,
+      "peakDrumA": 60,
+      "fire": 2.512777778,
+      "duration": 4.075555556,
+      "status": "All through"
+    },
+    "load5": {
+      "options": {
+        "count": 5
+      },
+      "alternate": false,
+      "hits": 5,
+      "misses": 0,
+      "taken": 5,
+      "exits": 5,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.090297178,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.66669514,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.432777778,
+          "speed": 8.621041667,
+          "angle": 29.115380499,
+          "drum": 2244.333389139,
+          "hit": true,
+          "height": 46.669657461,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.432777778,
+          "speed": 8.634892748,
+          "angle": 29.059115262,
+          "drum": 2244.333389139,
+          "hit": true,
+          "height": 46.75369537,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.736111111,
+          "speed": 8.612463309,
+          "angle": 29.084093099,
+          "drum": 2192.273369624,
+          "hit": true,
+          "height": 46.529478538,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 4.618888889,
+          "speed": 8.608224209,
+          "angle": 29.093062953,
+          "drum": 2192.137097889,
+          "hit": true,
+          "height": 46.489905181,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 5.166111111,
+          "speed": 8.603530399,
+          "angle": 29.102824167,
+          "drum": 2191.98319888,
+          "hit": true,
+          "height": 46.445562885,
+          "y": -4.25
+        }
+      ],
+      "stored": 5,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 5.698333333,
+      "status": "All through"
+    },
+    "approach1.6": {
+      "options": {
+        "drive": 1.6
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 14.91232983,
+      "peakForceN": 99.065087518,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666693492,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.356111111,
+          "speed": 8.615423843,
+          "angle": 29.111571485,
+          "drum": 2242.665952901,
+          "hit": true,
+          "height": 46.590790209,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.356111111,
+          "speed": 8.615423843,
+          "angle": 29.111571485,
+          "drum": 2242.665952901,
+          "hit": true,
+          "height": 46.590790209,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.693333333,
+          "speed": 8.616338123,
+          "angle": 29.046301802,
+          "drum": 2246.17908329,
+          "hit": true,
+          "height": 46.562455919,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.693333333,
+          "speed": 8.616338123,
+          "angle": 29.046301802,
+          "drum": 2246.17908329,
+          "hit": true,
+          "height": 46.562455919,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.13,
+          "speed": 8.645319929,
+          "angle": 29.051379014,
+          "drum": 2246.284425047,
+          "hit": true,
+          "height": 46.870469248,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.13,
+          "speed": 8.645319929,
+          "angle": 29.051379014,
+          "drum": 2246.284425047,
+          "hit": true,
+          "height": 46.870469248,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.056111111,
+      "duration": 4.658888889,
+      "status": "All through"
+    },
+    "approach2.8": {
+      "options": {
+        "drive": 2.8
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.712407729,
+      "peakForceN": 99.074049811,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666643993,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.541111111,
+          "speed": 8.615710861,
+          "angle": 29.051412015,
+          "drum": 2246.506454326,
+          "hit": true,
+          "height": 46.569074731,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.541111111,
+          "speed": 8.615710861,
+          "angle": 29.051412015,
+          "drum": 2246.506454326,
+          "hit": true,
+          "height": 46.569074731,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.882222222,
+          "speed": 8.617155603,
+          "angle": 29.03735711,
+          "drum": 2245.601902802,
+          "hit": true,
+          "height": 46.547465308,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.882222222,
+          "speed": 8.617155603,
+          "angle": 29.03735711,
+          "drum": 2245.601902802,
+          "hit": true,
+          "height": 46.547465308,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.317777778,
+          "speed": 8.63911809,
+          "angle": 29.063742674,
+          "drum": 2245.544059653,
+          "hit": true,
+          "height": 46.811652702,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.317777778,
+          "speed": 8.63911809,
+          "angle": 29.063742674,
+          "drum": 2245.544059653,
+          "hit": true,
+          "height": 46.811652702,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.240555556,
+      "duration": 4.847222222,
+      "status": "All through"
+    },
+    "approach3.5": {
+      "options": {
+        "drive": 3.5
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 17.999628348,
+      "peakForceN": 118.83640806,
+      "peakSupplyA": 115.612942932,
+      "minV": 10.557667848,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.648333333,
+          "speed": 8.616134023,
+          "angle": 29.105029748,
+          "drum": 2242.233842072,
+          "hit": true,
+          "height": 46.581126598,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.648333333,
+          "speed": 8.616134023,
+          "angle": 29.105029748,
+          "drum": 2242.233842072,
+          "hit": true,
+          "height": 46.581126598,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.986111111,
+          "speed": 8.619290504,
+          "angle": 29.107027665,
+          "drum": 2243.393625044,
+          "hit": true,
+          "height": 46.636764003,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.986111111,
+          "speed": 8.619290504,
+          "angle": 29.107027665,
+          "drum": 2243.393625044,
+          "hit": true,
+          "height": 46.636764003,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.426666667,
+          "speed": 8.632641144,
+          "angle": 29.057236052,
+          "drum": 2248.111833679,
+          "hit": true,
+          "height": 46.757238321,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.426666667,
+          "speed": 8.632641144,
+          "angle": 29.057236052,
+          "drum": 2248.111833679,
+          "hit": true,
+          "height": 46.757238321,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.348333333,
+      "duration": 4.956666667,
+      "status": "All through"
+    },
+    "size6.9": {
+      "options": {
+        "diameter": 6.9
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 14.046451505,
+      "peakForceN": 87.672199637,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.66669752,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.431111111,
+          "speed": 8.674867922,
+          "angle": 28.662951813,
+          "drum": 2257.015958371,
+          "hit": true,
+          "height": 46.518928178,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.431111111,
+          "speed": 8.674867922,
+          "angle": 28.662951813,
+          "drum": 2257.015958371,
+          "hit": true,
+          "height": 46.518928178,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.776666667,
+          "speed": 8.663521735,
+          "angle": 28.642076959,
+          "drum": 2257.123887326,
+          "hit": true,
+          "height": 46.27178067,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.776666667,
+          "speed": 8.663521735,
+          "angle": 28.642076959,
+          "drum": 2257.123887326,
+          "hit": true,
+          "height": 46.27178067,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.203888889,
+          "speed": 8.680831942,
+          "angle": 28.656425313,
+          "drum": 2257.623907679,
+          "hit": true,
+          "height": 46.58614036,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.203888889,
+          "speed": 8.680831942,
+          "angle": 28.656425313,
+          "drum": 2257.623907679,
+          "hit": true,
+          "height": 46.58614036,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.727222222,
+      "status": "All through"
+    },
+    "size7.1": {
+      "options": {
+        "diameter": 7.1
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 16.319078919,
+      "peakForceN": 118.131968763,
+      "peakSupplyA": 109.837248048,
+      "minV": 10.659721901,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.568227804,
+          "angle": 29.298033209,
+          "drum": 2229.800400305,
+          "hit": true,
+          "height": 46.3248038,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.568227804,
+          "angle": 29.298033209,
+          "drum": 2229.800400305,
+          "hit": true,
+          "height": 46.3248038,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.756111111,
+          "speed": 8.56177536,
+          "angle": 29.242411102,
+          "drum": 2230.383244857,
+          "hit": true,
+          "height": 46.181090853,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.756111111,
+          "speed": 8.56177536,
+          "angle": 29.242411102,
+          "drum": 2230.383244857,
+          "hit": true,
+          "height": 46.181090853,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.228888889,
+          "speed": 8.555691577,
+          "angle": 29.256620443,
+          "drum": 2229.311110229,
+          "hit": true,
+          "height": 46.093883356,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.228888889,
+          "speed": 8.555691577,
+          "angle": 29.256620443,
+          "drum": 2229.311110229,
+          "hit": true,
+          "height": 46.093883356,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.766111111,
+      "status": "All through"
+    },
+    "bridge1.2-false": {
+      "options": {
+        "drive": 1.2,
+        "count": 2,
+        "bridge": false
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 0,
+      "exits": 0,
+      "peakCompressionMm": 14.926200448,
+      "peakForceN": 83.907138003,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "bridge1.2-true": {
+      "options": {
+        "drive": 1.2,
+        "count": 2,
+        "bridge": true
+      },
+      "alternate": false,
+      "hits": 2,
+      "misses": 0,
+      "taken": 2,
+      "exits": 2,
+      "peakCompressionMm": 14.926200448,
+      "peakForceN": 98.893661348,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666660651,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.053888889,
+          "speed": 8.615703543,
+          "angle": 29.052004906,
+          "drum": 2246.561477514,
+          "hit": true,
+          "height": 46.57073494,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 2.053888889,
+          "speed": 8.615703543,
+          "angle": 29.052004906,
+          "drum": 2246.561477514,
+          "hit": true,
+          "height": 46.57073494,
+          "y": 4.25
+        }
+      ],
+      "stored": 2,
+      "peakDrumA": 60,
+      "fire": 1.754444444,
+      "duration": 2.584444444,
+      "status": "All through"
+    },
+    "bridge2.1-false": {
+      "options": {
+        "drive": 2.1,
+        "count": 2,
+        "bridge": false
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 0,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "bridge2.1-true": {
+      "options": {
+        "drive": 2.1,
+        "count": 2,
+        "bridge": true
+      },
+      "alternate": false,
+      "hits": 2,
+      "misses": 0,
+      "taken": 2,
+      "exits": 2,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.066615955,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666660144,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.192222222,
+          "speed": 8.637632556,
+          "angle": 29.066845776,
+          "drum": 2245.393939185,
+          "hit": true,
+          "height": 46.798420981,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 2.192222222,
+          "speed": 8.637632556,
+          "angle": 29.066845776,
+          "drum": 2245.393939185,
+          "hit": true,
+          "height": 46.798420981,
+          "y": 4.25
+        }
+      ],
+      "stored": 2,
+      "peakDrumA": 60,
+      "fire": 1.892777778,
+      "duration": 2.722222222,
+      "status": "All through"
+    },
+    "bridge3-false": {
+      "options": {
+        "drive": 3,
+        "count": 2,
+        "bridge": false
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 0,
+      "exits": 0,
+      "peakCompressionMm": 16.427628258,
+      "peakForceN": 105.334215261,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "bridge3-true": {
+      "options": {
+        "drive": 3,
+        "count": 2,
+        "bridge": true
+      },
+      "alternate": false,
+      "hits": 2,
+      "misses": 0,
+      "taken": 2,
+      "exits": 2,
+      "peakCompressionMm": 16.427628258,
+      "peakForceN": 105.334215261,
+      "peakSupplyA": 109.809978405,
+      "minV": 10.66643488,
+      "shots": [
+        {
+          "id": 0,
+          "t": 2.330555556,
+          "speed": 8.637841738,
+          "angle": 29.066370827,
+          "drum": 2245.416567779,
+          "hit": true,
+          "height": 46.800221625,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 2.330555556,
+          "speed": 8.637841738,
+          "angle": 29.066370827,
+          "drum": 2245.416567779,
+          "hit": true,
+          "height": 46.800221625,
+          "y": 4.25
+        }
+      ],
+      "stored": 2,
+      "peakDrumA": 60,
+      "fire": 2.031111111,
+      "duration": 2.860555556,
+      "status": "All through"
+    },
+    "single": {
+      "options": {
+        "mode": "single"
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.022218131,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.691371759,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.600116855,
+          "angle": 29.010451374,
+          "drum": 2192.872208223,
+          "hit": true,
+          "height": 46.260923708,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.734444444,
+          "speed": 8.59969606,
+          "angle": 29.025912277,
+          "drum": 2193.179496818,
+          "hit": true,
+          "height": 46.300775376,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 4.207777778,
+          "speed": 8.621561773,
+          "angle": 29.079648152,
+          "drum": 2192.564143806,
+          "hit": true,
+          "height": 46.651331557,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 4.706111111,
+          "speed": 8.617967291,
+          "angle": 29.080771095,
+          "drum": 2192.768531482,
+          "hit": true,
+          "height": 46.616882291,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 5.252777778,
+          "speed": 8.59939612,
+          "angle": 29.111184283,
+          "drum": 2191.846311851,
+          "hit": true,
+          "height": 46.405940308,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 5.845,
+          "speed": 8.599023708,
+          "angle": 29.00971821,
+          "drum": 2192.946076194,
+          "hit": true,
+          "height": 46.247869375,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 6.376666667,
+      "status": "All through"
+    },
+    "stagger": {
+      "options": {
+        "mode": "stagger"
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 14.94496354,
+      "peakForceN": 98.946623949,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694915,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.627392338,
+          "angle": 29.070794099,
+          "drum": 2248.631905774,
+          "hit": true,
+          "height": 46.7379062,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.624719187,
+          "angle": 29.092088746,
+          "drum": 2248.631905774,
+          "hit": true,
+          "height": 46.761772306,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.774444444,
+          "speed": 8.620885555,
+          "angle": 29.053963227,
+          "drum": 2243.239032306,
+          "hit": true,
+          "height": 46.597160943,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.775,
+          "speed": 8.63953046,
+          "angle": 29.096311083,
+          "drum": 2248.945369487,
+          "hit": true,
+          "height": 46.865036983,
+          "y": 4.25
+        },
+        {
+          "id": 5,
+          "t": 4.198888889,
+          "speed": 8.59859229,
+          "angle": 29.074875921,
+          "drum": 2234.841678548,
+          "hit": true,
+          "height": 46.299981961,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.201111111,
+          "speed": 8.679802146,
+          "angle": 29.063764453,
+          "drum": 2257.665383175,
+          "hit": true,
+          "height": 47.317877533,
+          "y": -4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.731666667,
+      "status": "All through"
+    },
+    "retain": {
+      "options": {
+        "mode": "retain"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 6,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666681333,
+      "shots": [],
+      "stored": 6,
+      "peakDrumA": 60,
+      "duration": 8,
+      "status": "Hold"
+    },
+    "offset0.4-auto": {
+      "options": {
+        "offset": 0.4,
+        "mode": "auto"
+      },
+      "alternate": true,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.974177005,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.691371824,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.593969424,
+          "angle": 29.073302685,
+          "drum": 2194.242822321,
+          "hit": true,
+          "height": 46.362871737,
+          "y": -3.85
+        },
+        {
+          "id": 1,
+          "t": 3.734444444,
+          "speed": 8.598669553,
+          "angle": 29.016599275,
+          "drum": 2193.089653327,
+          "hit": true,
+          "height": 46.263875003,
+          "y": 4.514949439
+        },
+        {
+          "id": 2,
+          "t": 4.216111111,
+          "speed": 8.60736641,
+          "angle": 29.078588201,
+          "drum": 2193.563122969,
+          "hit": true,
+          "height": 46.502434302,
+          "y": -4.409196052
+        },
+        {
+          "id": 3,
+          "t": 4.733888889,
+          "speed": 8.595027173,
+          "angle": 29.118271416,
+          "drum": 2191.551615789,
+          "hit": true,
+          "height": 46.357424341,
+          "y": 3.06130348
+        },
+        {
+          "id": 4,
+          "t": 5.308888889,
+          "speed": 8.594750921,
+          "angle": 29.120088647,
+          "drum": 2191.594085678,
+          "hit": true,
+          "height": 46.35965175,
+          "y": -4.515689044
+        },
+        {
+          "id": 5,
+          "t": 5.953333333,
+          "speed": 8.617729283,
+          "angle": 29.08068143,
+          "drum": 2192.787952105,
+          "hit": true,
+          "height": 46.614254489,
+          "y": 4.437268508
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 6.484444444,
+      "status": "All through"
+    },
+    "offset0.4-pair": {
+      "options": {
+        "offset": 0.4,
+        "mode": "pair"
+      },
+      "alternate": false,
+      "hits": 4,
+      "misses": 2,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 100.160138731,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694431,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.432777778,
+          "speed": 8.617363702,
+          "angle": 29.105569632,
+          "drum": 2242.388025959,
+          "hit": true,
+          "height": 46.597153326,
+          "y": -3.85
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.625272882,
+          "angle": 29.073416329,
+          "drum": 2248.09557583,
+          "hit": true,
+          "height": 46.719164024,
+          "y": 4.514949439
+        },
+        {
+          "id": 3,
+          "t": 3.774444444,
+          "speed": 8.712275029,
+          "angle": 29.079816486,
+          "drum": 2226.686963754,
+          "hit": true,
+          "height": 47.657102095,
+          "y": 3.859380474
+        },
+        {
+          "id": 2,
+          "t": 3.778333333,
+          "speed": 8.712174167,
+          "angle": 29.072064737,
+          "drum": 2266.619779835,
+          "hit": true,
+          "height": 47.717018189,
+          "y": -4.476019152
+        },
+        {
+          "id": 4,
+          "t": 4.207777778,
+          "speed": 9.480161882,
+          "angle": 29.264883311,
+          "drum": 2414.175991215,
+          "hit": false,
+          "height": 55.971523293,
+          "y": -4.263902953
+        },
+        {
+          "id": 5,
+          "t": 4.589444444,
+          "speed": 9.483830084,
+          "angle": 29.24928202,
+          "drum": 2413.502499574,
+          "hit": false,
+          "height": 55.95762475,
+          "y": 3.891472025
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 5.073333333,
+      "status": "Miss"
+    },
+    "offset-0.4-auto": {
+      "options": {
+        "offset": -0.4,
+        "mode": "auto"
+      },
+      "alternate": true,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.996167364,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.691371824,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.597728734,
+          "angle": 29.008838914,
+          "drum": 2193.032415913,
+          "hit": true,
+          "height": 46.232365871,
+          "y": -4.514949439
+        },
+        {
+          "id": 1,
+          "t": 3.733888889,
+          "speed": 8.59580818,
+          "angle": 29.118591249,
+          "drum": 2191.689984758,
+          "hit": true,
+          "height": 46.372173302,
+          "y": 3.85008047
+        },
+        {
+          "id": 2,
+          "t": 4.205555556,
+          "speed": 8.614922485,
+          "angle": 29.078773903,
+          "drum": 2192.351545135,
+          "hit": true,
+          "height": 46.552142865,
+          "y": -4.523110294
+        },
+        {
+          "id": 3,
+          "t": 4.705,
+          "speed": 8.62152271,
+          "angle": 29.078551062,
+          "drum": 2192.521111297,
+          "hit": true,
+          "height": 46.645285747,
+          "y": 4.274831425
+        },
+        {
+          "id": 4,
+          "t": 5.403888889,
+          "speed": 8.602197388,
+          "angle": 29.105543482,
+          "drum": 2191.939195824,
+          "hit": true,
+          "height": 46.432847347,
+          "y": -4.468839203
+        },
+        {
+          "id": 5,
+          "t": 6.007777778,
+          "speed": 8.61676701,
+          "angle": 29.077218488,
+          "drum": 2192.404351511,
+          "hit": true,
+          "height": 46.574708311,
+          "y": 4.348663468
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 6.538888889,
+      "status": "All through"
+    },
+    "offset-0.4-pair": {
+      "options": {
+        "offset": -0.4,
+        "mode": "pair"
+      },
+      "alternate": false,
+      "hits": 4,
+      "misses": 2,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 100.160138731,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694431,
+      "shots": [
+        {
+          "id": 1,
+          "t": 3.432777778,
+          "speed": 8.617363702,
+          "angle": 29.105569632,
+          "drum": 2242.388025959,
+          "hit": true,
+          "height": 46.597153326,
+          "y": 3.85
+        },
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.625272882,
+          "angle": 29.073416329,
+          "drum": 2248.09557583,
+          "hit": true,
+          "height": 46.719164024,
+          "y": -4.514949439
+        },
+        {
+          "id": 2,
+          "t": 3.774444444,
+          "speed": 8.712275029,
+          "angle": 29.079816486,
+          "drum": 2226.686963754,
+          "hit": true,
+          "height": 47.657102095,
+          "y": -3.859380474
+        },
+        {
+          "id": 3,
+          "t": 3.778333333,
+          "speed": 8.712174167,
+          "angle": 29.072064737,
+          "drum": 2266.619779835,
+          "hit": true,
+          "height": 47.717018189,
+          "y": 4.476019152
+        },
+        {
+          "id": 5,
+          "t": 4.207777778,
+          "speed": 9.480161882,
+          "angle": 29.264883311,
+          "drum": 2414.175991215,
+          "hit": false,
+          "height": 55.971523293,
+          "y": 4.263902953
+        },
+        {
+          "id": 4,
+          "t": 4.589444444,
+          "speed": 9.483830084,
+          "angle": 29.24928202,
+          "drum": 2413.502499574,
+          "hit": false,
+          "height": 55.95762475,
+          "y": -3.891472025
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 5.073333333,
+      "status": "Miss"
+    },
+    "offset0.75-auto": {
+      "options": {
+        "offset": 0.75,
+        "mode": "auto"
+      },
+      "alternate": true,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 99.008856945,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.69137199,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.598353637,
+          "angle": 29.013495836,
+          "drum": 2193.069541228,
+          "hit": true,
+          "height": 46.25206862,
+          "y": -3.553558108
+        },
+        {
+          "id": 1,
+          "t": 3.733888889,
+          "speed": 8.600258874,
+          "angle": 29.109364113,
+          "drum": 2191.876657254,
+          "hit": true,
+          "height": 46.414156205,
+          "y": 4.488440192
+        },
+        {
+          "id": 2,
+          "t": 4.206111111,
+          "speed": 8.599092436,
+          "angle": 29.009800611,
+          "drum": 2192.940962646,
+          "hit": true,
+          "height": 46.248766166,
+          "y": -4.490743679
+        },
+        {
+          "id": 3,
+          "t": 4.707222222,
+          "speed": 8.594622329,
+          "angle": 29.06841219,
+          "drum": 2194.137566333,
+          "hit": true,
+          "height": 46.357252052,
+          "y": 4.411949301
+        },
+        {
+          "id": 4,
+          "t": 5.400555556,
+          "speed": 8.600662115,
+          "angle": 29.108647247,
+          "drum": 2191.888358131,
+          "hit": true,
+          "height": 46.418139777,
+          "y": -4.495576887
+        },
+        {
+          "id": 5,
+          "t": 5.995555556,
+          "speed": 8.6209578,
+          "angle": 29.08007787,
+          "drum": 2192.587357296,
+          "hit": true,
+          "height": 46.646074541,
+          "y": 3.684651802
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 6.526111111,
+      "status": "All through"
+    },
+    "offset0.75-pair": {
+      "options": {
+        "offset": 0.75,
+        "mode": "pair"
+      },
+      "alternate": false,
+      "hits": 4,
+      "misses": 2,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 100.132948859,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694488,
+      "shots": [
+        {
+          "id": 1,
+          "t": 3.432777778,
+          "speed": 8.618534547,
+          "angle": 29.108180457,
+          "drum": 2242.963048685,
+          "hit": true,
+          "height": 46.630178514,
+          "y": 4.488467419
+        },
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.627074925,
+          "angle": 29.075155766,
+          "drum": 2248.669699618,
+          "hit": true,
+          "height": 46.745319612,
+          "y": -3.553558108
+        },
+        {
+          "id": 3,
+          "t": 3.773888889,
+          "speed": 8.754454433,
+          "angle": 29.131000479,
+          "drum": 2224.742280683,
+          "hit": true,
+          "height": 48.282211264,
+          "y": 4.48641414
+        },
+        {
+          "id": 2,
+          "t": 3.778333333,
+          "speed": 8.715562177,
+          "angle": 29.080094174,
+          "drum": 2270.363583902,
+          "hit": true,
+          "height": 47.787752404,
+          "y": -3.826585787
+        },
+        {
+          "id": 5,
+          "t": 4.207777778,
+          "speed": 9.500584142,
+          "angle": 29.237982853,
+          "drum": 2411.93123535,
+          "hit": false,
+          "height": 56.039564585,
+          "y": 3.73649237
+        },
+        {
+          "id": 4,
+          "t": 4.571111111,
+          "speed": 9.488554936,
+          "angle": 29.228807337,
+          "drum": 2412.54751183,
+          "hit": false,
+          "height": 55.937974125,
+          "y": -3.71329841
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 5.054444444,
+      "status": "Miss"
+    },
+    "offset-0.75-auto": {
+      "options": {
+        "offset": -0.75,
+        "mode": "auto"
+      },
+      "alternate": true,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.97907647,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.69137199,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.432777778,
+          "speed": 8.596354836,
+          "angle": 29.117405097,
+          "drum": 2191.719075911,
+          "hit": true,
+          "height": 46.377176324,
+          "y": -4.488467419
+        },
+        {
+          "id": 1,
+          "t": 3.733888889,
+          "speed": 8.598404066,
+          "angle": 29.014585721,
+          "drum": 2193.073130312,
+          "hit": true,
+          "height": 46.255397754,
+          "y": 3.553558108
+        },
+        {
+          "id": 2,
+          "t": 4.207222222,
+          "speed": 8.610585487,
+          "angle": 29.088098217,
+          "drum": 2192.213347801,
+          "hit": true,
+          "height": 46.512030319,
+          "y": -4.459134384
+        },
+        {
+          "id": 3,
+          "t": 4.717777778,
+          "speed": 8.617072344,
+          "angle": 29.077290417,
+          "drum": 2192.411242929,
+          "hit": true,
+          "height": 46.578441993,
+          "y": 3.010014147
+        },
+        {
+          "id": 4,
+          "t": 5.275,
+          "speed": 8.622344403,
+          "angle": 29.078724165,
+          "drum": 2192.537576793,
+          "hit": true,
+          "height": 46.657355065,
+          "y": -3.718386633
+        },
+        {
+          "id": 5,
+          "t": 5.936111111,
+          "speed": 8.608672916,
+          "angle": 29.092114289,
+          "drum": 2192.151722564,
+          "hit": true,
+          "height": 46.494103488,
+          "y": 4.476606913
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 6.467777778,
+      "status": "All through"
+    },
+    "offset-0.75-pair": {
+      "options": {
+        "offset": -0.75,
+        "mode": "pair"
+      },
+      "alternate": false,
+      "hits": 4,
+      "misses": 2,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 100.132948859,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694488,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.432777778,
+          "speed": 8.618534547,
+          "angle": 29.108180457,
+          "drum": 2242.963048685,
+          "hit": true,
+          "height": 46.630178514,
+          "y": -4.488467419
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.627074925,
+          "angle": 29.075155766,
+          "drum": 2248.669699618,
+          "hit": true,
+          "height": 46.745319612,
+          "y": 3.553558108
+        },
+        {
+          "id": 2,
+          "t": 3.773888889,
+          "speed": 8.754454433,
+          "angle": 29.131000479,
+          "drum": 2224.742280683,
+          "hit": true,
+          "height": 48.282211264,
+          "y": -4.48641414
+        },
+        {
+          "id": 3,
+          "t": 3.778333333,
+          "speed": 8.715562177,
+          "angle": 29.080094174,
+          "drum": 2270.363583902,
+          "hit": true,
+          "height": 47.787752404,
+          "y": 3.826585787
+        },
+        {
+          "id": 4,
+          "t": 4.207777778,
+          "speed": 9.500584142,
+          "angle": 29.237982853,
+          "drum": 2411.93123535,
+          "hit": false,
+          "height": 56.039564585,
+          "y": -3.73649237
+        },
+        {
+          "id": 5,
+          "t": 4.571111111,
+          "speed": 9.488554936,
+          "angle": 29.228807337,
+          "drum": 2412.547511829,
+          "hit": false,
+          "height": 55.937974125,
+          "y": 3.71329841
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 5.054444444,
+      "status": "Miss"
+    },
+    "sensor": {
+      "options": {
+        "fault": "sensor"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 6,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666681333,
+      "shots": [],
+      "stored": 6,
+      "peakDrumA": 60,
+      "duration": 8,
+      "status": "Hold"
+    },
+    "launcher": {
+      "options": {
+        "fault": "launcher"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 6,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 6,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Hold"
+    },
+    "meter": {
+      "options": {
+        "fault": "meter"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 4,
+      "exits": 0,
+      "peakCompressionMm": 19.863996811,
+      "peakForceN": 81.68100315,
+      "peakSupplyA": 93.173337814,
+      "minV": 10.982083038,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "belt": {
+      "options": {
+        "fault": "belt"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 4,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 101.875217601,
+      "minV": 10.80743111,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "intake": {
+      "options": {
+        "fault": "intake"
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 4,
+      "exits": 0,
+      "peakCompressionMm": 17.718687647,
+      "peakForceN": 93.058388874,
+      "peakSupplyA": 90.039830266,
+      "minV": 11.034369323,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "aimOff": {
+      "options": {
+        "aim": 2
+      },
+      "alternate": false,
+      "hits": 3,
+      "misses": 3,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.979488758,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666681333,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": false,
+          "height": 46.697618145,
+          "y": -9.276548246
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.626051071,
+          "angle": 29.061495991,
+          "drum": 2248.429635587,
+          "hit": true,
+          "height": 46.697618145,
+          "y": -0.776548246
+        },
+        {
+          "id": 2,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": false,
+          "height": 46.697321949,
+          "y": -9.276548246
+        },
+        {
+          "id": 3,
+          "t": 3.776666667,
+          "speed": 8.626054588,
+          "angle": 29.092586824,
+          "drum": 2244.117824359,
+          "hit": true,
+          "height": 46.697321949,
+          "y": -0.776548246
+        },
+        {
+          "id": 4,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": false,
+          "height": 46.861559468,
+          "y": -9.276548246
+        },
+        {
+          "id": 5,
+          "t": 4.205555556,
+          "speed": 8.643572589,
+          "angle": 29.052673776,
+          "drum": 2247.063852771,
+          "hit": true,
+          "height": 46.861559468,
+          "y": -0.776548246
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.735,
+      "status": "Miss"
+    },
+    "tiredBattery": {
+      "options": {
+        "pack": 11.5
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 98.977233309,
+      "peakSupplyA": 116.391653386,
+      "minV": 9.617471228,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.433333333,
+          "speed": 8.606561621,
+          "angle": 29.061248747,
+          "drum": 2236.109385722,
+          "hit": true,
+          "height": 46.456264582,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.433333333,
+          "speed": 8.606561621,
+          "angle": 29.061248747,
+          "drum": 2236.109385722,
+          "hit": true,
+          "height": 46.456264582,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.780555556,
+          "speed": 8.62412108,
+          "angle": 29.050832493,
+          "drum": 2234.965447185,
+          "hit": true,
+          "height": 46.61750732,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.780555556,
+          "speed": 8.62412108,
+          "angle": 29.050832493,
+          "drum": 2234.965447185,
+          "hit": true,
+          "height": 46.61750732,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.214444444,
+          "speed": 8.604659539,
+          "angle": 29.084210589,
+          "drum": 2236.652800872,
+          "hit": true,
+          "height": 46.497190943,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.214444444,
+          "speed": 8.604659539,
+          "angle": 29.084210589,
+          "drum": 2236.652800872,
+          "hit": true,
+          "height": 46.497190943,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.746111111,
+      "status": "All through"
+    },
+    "lossOfGrip": {
+      "options": {
+        "mu": 0.69
+      },
+      "alternate": false,
+      "hits": 6,
+      "misses": 0,
+      "taken": 6,
+      "exits": 6,
+      "peakCompressionMm": 15.054518743,
+      "peakForceN": 100.21607521,
+      "peakSupplyA": 109.294010534,
+      "minV": 10.664173247,
+      "shots": [
+        {
+          "id": 0,
+          "t": 3.436666667,
+          "speed": 8.565879607,
+          "angle": 28.91274822,
+          "drum": 2245.37298806,
+          "hit": true,
+          "height": 45.635149989,
+          "y": -4.25
+        },
+        {
+          "id": 1,
+          "t": 3.436666667,
+          "speed": 8.565879607,
+          "angle": 28.91274822,
+          "drum": 2245.37298806,
+          "hit": true,
+          "height": 45.635149989,
+          "y": 4.25
+        },
+        {
+          "id": 2,
+          "t": 3.780555556,
+          "speed": 8.559587829,
+          "angle": 28.979506225,
+          "drum": 2247.66958174,
+          "hit": true,
+          "height": 45.738149029,
+          "y": -4.25
+        },
+        {
+          "id": 3,
+          "t": 3.780555556,
+          "speed": 8.559587829,
+          "angle": 28.979506225,
+          "drum": 2247.66958174,
+          "hit": true,
+          "height": 45.738149029,
+          "y": 4.25
+        },
+        {
+          "id": 4,
+          "t": 4.210555556,
+          "speed": 8.564040603,
+          "angle": 28.929439565,
+          "drum": 2245.82798139,
+          "hit": true,
+          "height": 45.656234059,
+          "y": -4.25
+        },
+        {
+          "id": 5,
+          "t": 4.210555556,
+          "speed": 8.564040603,
+          "angle": 28.929439565,
+          "drum": 2245.82798139,
+          "hit": true,
+          "height": 45.656234059,
+          "y": 4.25
+        }
+      ],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 4.743888889,
+      "status": "All through"
+    },
+    "counterOff": {
+      "options": {
+        "kicker": false
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 0,
+      "exits": 0,
+      "peakCompressionMm": 11.555642911,
+      "peakForceN": 103.380274542,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "passiveRamp": {
+      "options": {
+        "powerRamp": false
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 6,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.666694185,
+      "shots": [],
+      "stored": 6,
+      "peakDrumA": 60,
+      "fire": 3.132777778,
+      "duration": 8,
+      "status": "Feed incomplete"
+    },
+    "beltStop": {
+      "options": {
+        "creep": 0
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 4,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "slowQueue": {
+      "options": {
+        "creep": 0.45
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 4,
+      "exits": 0,
+      "peakCompressionMm": 15.104063003,
+      "peakForceN": 85.626281315,
+      "peakSupplyA": 109.276657084,
+      "minV": 10.727111409,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 8,
+      "status": "Pickup incomplete"
+    },
+    "lowVoltage": {
+      "options": {
+        "pack": 7.2
+      },
+      "alternate": false,
+      "hits": 0,
+      "misses": 0,
+      "taken": 0,
+      "exits": 0,
+      "peakCompressionMm": 0,
+      "peakForceN": 0,
+      "peakSupplyA": 87.037727344,
+      "minV": 6.573216171,
+      "shots": [],
+      "stored": 0,
+      "peakDrumA": 0,
+      "duration": 0.003333333,
+      "status": "Brownout"
+    }
+  },
+  "climb": {
+    "high": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.6555,
+      "peak": 855.635669241,
+      "height": 46.978592827,
+      "drop": 0.047739866,
+      "slip": 0
+    },
+    "medium": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.0705,
+      "peak": 855.635669241,
+      "height": 37.97783167,
+      "drop": 0.04899929,
+      "slip": 0
+    },
+    "half-step": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.6545,
+      "peak": 855.568334668,
+      "height": 46.978319842,
+      "drop": 0.049400851,
+      "slip": 0
+    },
+    "other-display-rate": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.6555,
+      "peak": 855.635669241,
+      "height": 46.978592827,
+      "drop": 0.047739866,
+      "slip": 0
+    },
+    "float-0.26": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.6555,
+      "peak": 855.635669241,
+      "height": 46.978592827,
+      "drop": 0.047739866,
+      "slip": 0
+    },
+    "lock-0.26": {
+      "result": "close",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "float0.26": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.6555,
+      "peak": 855.635669241,
+      "height": 46.978592827,
+      "drop": 0.047739866,
+      "slip": 0
+    },
+    "lock0.26": {
+      "result": "close",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "edge": {
+      "result": "jam",
+      "pass": false,
+      "time": null,
+      "peak": 132.268560371,
+      "height": 0,
+      "drop": 0,
+      "slip": 0.254522886
+    },
+    "misaligned": {
+      "result": "miss",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "missing": {
+      "result": "miss",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "noGrip": {
+      "result": "miss",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "softFace": {
+      "result": "miss",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "noStator": {
+      "result": "stall",
+      "pass": false,
+      "time": null,
+      "peak": 69.827465925,
+      "height": 0.000013777,
+      "drop": 0.006840492,
+      "slip": 0
+    },
+    "noSpring": {
+      "result": "raise",
+      "pass": false,
+      "time": null,
+      "peak": 0,
+      "height": 0,
+      "drop": 0,
+      "slip": 0
+    },
+    "oldRatio": {
+      "result": "stall",
+      "pass": false,
+      "time": null,
+      "peak": 568.32309694,
+      "height": 0,
+      "drop": 0.000045625,
+      "slip": 0
+    },
+    "tired-pack": {
+      "result": "hold",
+      "pass": true,
+      "time": 7.815,
+      "peak": 855.635669241,
+      "height": 46.9781476,
+      "drop": 0.050528863,
+      "slip": 0
+    },
+    "cut": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 855.635669241,
+      "height": 21.762284328,
+      "drop": 0.044172846,
+      "slip": 0
+    },
+    "two-way": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 1062.4098916,
+      "height": 20.913052164,
+      "drop": 0.733825155,
+      "slip": 0.379804435
+    },
+    "clutch": {
+      "result": "brake",
+      "pass": false,
+      "time": null,
+      "peak": 855.635669241,
+      "height": 0.000013773,
+      "drop": 21.785726189,
+      "slip": 0
+    },
+    "loss": {
+      "result": "slip",
+      "pass": false,
+      "time": null,
+      "peak": 1193.269857991,
+      "height": 0,
+      "drop": 19.15465607,
+      "slip": 3.810843941
+    },
+    "undersized": {
+      "result": "brake",
+      "pass": false,
+      "time": 7.6555,
+      "peak": 854.531567369,
+      "height": 0.000013777,
+      "drop": 47.006853938,
+      "slip": 0
+    },
+    "loss-0": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 69.827465925,
+      "height": 0,
+      "drop": 0,
+      "slip": 0
+    },
+    "loss-1": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 124.266637072,
+      "height": 0,
+      "drop": 0,
+      "slip": 0
+    },
+    "loss-2": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 75.908369011,
+      "height": 0.000012862,
+      "drop": 0.00005868,
+      "slip": 0
+    },
+    "loss-3": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 289.213251769,
+      "height": 0,
+      "drop": 0.00006319,
+      "slip": 0
+    },
+    "loss-4": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 973.778583773,
+      "height": 0.205352894,
+      "drop": 0.235748698,
+      "slip": 0.055242715
+    },
+    "loss-5": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 987.61917692,
+      "height": 0.664790768,
+      "drop": 0.28326209,
+      "slip": 0.07919141
+    },
+    "loss-6": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 855.635669241,
+      "height": 43.784526441,
+      "drop": 0.044172847,
+      "slip": 0
+    },
+    "loss-7": {
+      "result": "cut",
+      "pass": false,
+      "time": null,
+      "peak": 936.645448216,
+      "height": 46.893822146,
+      "drop": 0.152001991,
+      "slip": 0.006387111
+    }
+  }
+}
