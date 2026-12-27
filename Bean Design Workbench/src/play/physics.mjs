@@ -50,7 +50,11 @@ export class Physics{
   const w=this.world=new R.World(vec(0,0,-G))
   this.mines=match.key==='crystal'&&!custom.length
   this.steps=0;this.pairs=new Map();this.impacts=new Map()
-  w.timestep=sub;w.numSolverIterations=5;w.maxCcdSubsteps=4
+  // Keep drive and swept scoring at 120 Hz. Bound work on dense fuel piles.
+  const rebuilt=match.key==='rebuilt'
+  w.timestep=sub
+  w.numSolverIterations=rebuilt?3:5
+  w.maxCcdSubsteps=rebuilt?2:4
   this.queue=new R.EventQueue(true);this.vehicles=new Map();this.ballBodies=new Map()
   this.troughs=new Map();this.field(custom)
   for(let b of match.bots)this.vehicle(b)

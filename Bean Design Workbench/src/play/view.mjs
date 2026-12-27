@@ -127,7 +127,7 @@ export class Arena{
     try{
      const id=b.m.skinId
      if(id&&!uploads.has(id))uploads.set(id,read(id))
-     let mesh=id?assemble(await uploads.get(id)):await robot(b,locals.get(b.m.id))
+     let mesh=id?assemble(await uploads.get(id)):await robot(b,locals.get(b.m.id),sim.key==='crystal')
      if(scene!==this.scene)return
      let node=this.robots[b.i]
      node.body.remove(node.mesh);dispose(node.mesh)

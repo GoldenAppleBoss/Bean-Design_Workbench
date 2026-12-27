@@ -91,6 +91,7 @@ for(const [output,imports] of [['garage.js',['step.js','catalog.json']]]){
 }
 
 for(const code of ['op25','op26'])fs.writeFileSync(dst+code+'.bin',gzipSync(fs.readFileSync(code+'.json')))
+fs.copyFileSync('onyx-match.bin',dst+'onyx-match.bin')
 fs.copyFileSync('inspect.css',dst+'inspect.css')
 fs.writeFileSync(dst+'inspect.html',fs.readFileSync('inspect.html','utf8').replace('play.js"', 'play.js?v='+id('play.js')+'"').replace('inspect.css"','inspect.css?v='+id('inspect.css')+'"'))
 

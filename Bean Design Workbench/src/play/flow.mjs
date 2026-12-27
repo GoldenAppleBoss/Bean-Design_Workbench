@@ -116,13 +116,23 @@ function substep(b,ax,ay,angular){
   b.deploy=h.angle/.30
   h.front=.330+h.angle*cos(rackTilt)
  }else if(b.f3){
-  // The arm and the 11.6 in slide are one degree of freedom. Leave room
-  // for a loaded pile and back off briefly if contact stalls the last row.
-  let goal=loading||occupied?0:top*(1-clip((b.load-12)/(f3.capacity-12),0,1))
+  // Approximate the first wall press and return with a rate-limited slide.
+  // Hold the arm down during the press. Bridge brief gaps between shots.
+  if(b.load&&!b.transit&&h.hopperFirst!==false&&(b.wantFire||b.feeding)){
+   h.pressHold=.25
+   h.pressStage??=1
+  }else if(!b.load||b.transit||h.hopperFirst===false||(h.pressHold=(h.pressHold||0)-dt)<=0){
+   h.pressStage=null
+   h.pressHold=0
+  }
+  const pressing=h.pressStage===1||h.pressStage===2
+  let goal=pressing||loading||occupied?0:top*(1-clip((b.load-12)/(f3.capacity-12),0,1))
   if(h.relief>0){goal=max(0,h.angle-.24);h.relief-=dt}
   const effort=1/(1+min(14,h.pressure)*.53)
   h.angle=approach(h.angle,goal,dt*(goal<h.angle?f3.open:f3.close*effort))
-  h.front=desiredWall(h.angle)
+  const wallGoal=pressing&&h.angle<.027?(h.pressStage===1?f3.stow:f3.deploy):desiredWall(h.angle)
+  h.front=approach(h.front,wallGoal,dt*.6858)
+  if(pressing&&h.angle<.027&&h.front===wallGoal)h.pressStage++
   b.deploy=1-h.angle/top
  }else{
  const old=h.angle,oldFront=h.front

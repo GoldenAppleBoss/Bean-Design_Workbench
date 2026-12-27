@@ -1,9 +1,8 @@
-import {prepareF3} from './dumper-live.mjs'
 import {library,games} from './engine.mjs'
 import {mean,physical,season,norms,bonuses} from './season.mjs'
 if(typeof document==='undefined'){
  self.onmessage=async({data:f})=>{
-  try{await prepareF3(f.slots);postMessage({sides:physical(f)})}
+  try{postMessage({sides:physical(f)})}
   catch(e){postMessage({error:e.message})}
  }
 }else init()

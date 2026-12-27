@@ -148,10 +148,7 @@ function reset(load=true){
   roster()
   const version=++loadId
   $('#hint').textContent='Loading CAD…'
-  // Load the contact mesh before advancing even one F3 frame. Reset
-  // reuses the same rig and the same indexed collision geometry.
-  view.awaitingF3=sim.bots.some(b=>b.m.id==='dumper')
-  view.load(sim,custom[key]?.mesh,local).then(()=>{if(version===loadId){view.awaitingF3=false;hud()}})
+  view.load(sim,custom[key]?.mesh,local).then(()=>{if(version===loadId)hud()})
  }else{view.sim=sim;view.dirty=true;view.snap=true}
  refresh()
 }
@@ -211,7 +208,7 @@ $('#section').onclick=e=>{
  view[prop]=!view[prop];e.currentTarget.setAttribute('aria-pressed',view[prop]);view.dirty=true
 }
 $('#stepFrame').onclick=()=>{
- if(playing||player>=0||sim.done||view.awaitingF3)return
+ if(playing||player>=0||sim.done)return
  sim.step();view.dirty=true;refresh()
 }
 $('#track').onchange=e=>{view.seat=+e.target.value;view.dirty=true;view.snap=true;hud()}
@@ -415,14 +412,14 @@ $('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Cavern
  <p>Before a match choose Mechanism and a climb-capable station. Preview climb runs its endgame motion at the assigned fixture. The load has to transfer to a closed grip before the chassis can rise. Summit uses the fold-flat study. Manta’s side arm captures and rotates the deep cage. Filler designs use telescoping jaws or winch hooks.</p>
  <h3>Inside Dumper F3</h3>
  <p>The pickup pivots 108° and the hopper wall travels 11.6 inches. Select Hopper first in Lineups to press with the wall before folding the arm. Clear it to fold the arm first. The setting applies to every Dumper F3 in the live match. Two roller banks feed the primer and up to four balls can enter the drum together. The live hood changes the launch angle from 60° for a hub shot to 50° for a pass.</p>
- <p>Dumper F3 tests foam contacts against its CAD at 960 Hz. The load includes balls at the mouth. BPS in counts successful handoffs. On discharge the intake controller increases pulse amplitude from zero and backs off under load. The display shows pulse amplitude and estimated resistance at the pivot. A dense row can still jam. The net bends at individual knots as fuel presses up against it. Grip, net stiffness and high-speed compression are estimates. The 52-fuel limit includes the intake and throat. Batch matches, autonomous rehearsals and physical season matches use the same controller. Quick estimates use the season model. <a href="inspect.html?inspect=dumper&amp;run=hopper&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">Compare 36-ball trials</a> or <a href="Dumper-F3.html?run=pickup&amp;count=24&amp;lanes=3&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">try a larger pickup</a>.</p>
+ <p>Matches use a simplified hopper, roller and wall model. Fuel travels as rigid balls on the field. The 52-ball capacity includes the intake and throat. For detailed foam contacts, <a href="inspect.html?inspect=dumper&amp;run=hopper&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">compare 36-ball trials</a> or <a href="Dumper-F3.html?run=pickup&amp;count=24&amp;lanes=3&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">try a larger pickup</a>.</p>
  <h3>Inspect a shot</h3>
  <p>Select Mechanism and a station. Watch at 0.1× or pause and use +1f for one control frame (${SUBSTEPS} physics steps). Toggle Cutaway to see the complete BEAN robot or expose its feed path. Dashed lines follow the shot channels. The thin trail shows the recent flight, including rebounds. The ball inherits velocity from chassis travel and rotation.</p>
  <p>BEAN centerlines come from the working CAD. Rollers constrain the piece until release. 6328 uses separate CAD assemblies with inferred contact surfaces. Filler robots and the KitBots use estimated paths. Imported models inherit the chosen robot’s mechanism. Hood settings, feed speeds and shot spread are estimates.</p>
  ${key==='heist'?'<p>Commanders square up before insertion. Downtown takes a flat panel, Uptown takes an angled panel and the Foothills receive a vertical panel from above. The rollers engage after about 8 inches of travel. The 24-inch, 2.75-pound panel has a half-inch web. Slot heights, pitch, lifts and pocket depths are estimates.</p>':''}
  <h3>Physics</h3>
  <p>Rapier updates contacts, wheel forces and flying game pieces at ${physicsHz} Hz. Controllers and match rules run at 60 Hz. Braking slows each wheel before position hold engages. Drive force depends on the motors, wheel speed and carpet grip. Turning uses some of the same traction as acceleration and braking. Each pickup changes chassis mass and rotational inertia. Incoming pieces transfer momentum and shots produce recoil. Press the period key during play for loaded mass, speed, wheel force, slip, yaw rate, angular acceleration, inertia, angular momentum and torque. The match export includes the drive estimates. Balls bounce off the field, chassis, goal rims and one another. Release speed, aim, robot motion and recent impacts affect where a shot lands. Scoring requires a downward crossing of a goal opening. Clock time holds between auto and teleop while loose balls and shots keep moving.</p>
- <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Some mechanisms follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. Live F3 shows foam compression at contact points. Field balls use rigid spheres. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
+ <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Some mechanisms follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
  ${key==='rebuilt'?'<p>Try the BUMP in Mechanism view at 0.1× speed. Each wheel follows the ramp independently. A fast approach can lift all four wheels. The robot coasts until traction returns. The readout shows airtime, rise, pitch and roll. The model estimates tire compliance, damping and center of mass. The collision box follows chassis height and yaw, with no rollover simulation.</p>':''}
  <h3>Model library</h3><p>Open Robot specs for season-specific models and drive settings. Three team assemblies are adapted from public assets by 1678 and 3467. Seventeen BEAN team studies reconstruct mechanisms from team design references. <a href="licenses.txt" target="_blank" rel="noopener">Team assembly sources, credits and conversion notes</a>. The Lowline series, Relay and Dumper F3 come from the project CAD masters. The 2025 and 2026 fields, KitBots, Manta and Darwin use simplified meshes bundled from the <a href="https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/tag/archive-v1" target="_blank" rel="noopener">AdvantageScope asset archive</a>. Online models are cached with this release. <a href="licenses.txt" target="_blank">Credits and licenses</a></p><p>Controller defaults follow the <a href="https://frsim.com/reefscape" target="_blank" rel="noopener">2025</a> and <a href="https://frsim.com/rebuilt" target="_blank" rel="noopener">2026</a> FRS settings. The simulation and filler robots are independent BEAN models.</p>`)
 
@@ -529,7 +526,7 @@ function loop(now){
   if(u.report&&!prev.report)report()
   if(u.gear)gear=[0,.42,.74,1][u.gear]
   if(u.low!==prev.low)view.ease()
-  if(playing&&!view.awaitingF3){
+  if(playing){
    acc+=elapsed*(player>=0?1:+$('#rate').value)
    let action={...u,speed:gear}
    const pulse=key==='crystal'?['set']:taps
@@ -538,13 +535,14 @@ function loop(now){
     action[k]=queued[k]||0
    }
    // Never skip physics ticks to catch up. Keep accelerated, fuel-heavy games responsive.
-   const deadline=performance.now()+36
+   const fuelMatch=key==='rebuilt'
+   const deadline=performance.now()+(fuelMatch?(player>=0?11:18):36)
    let steps=0
    while(acc>=dt&&!sim.done){
     sim.step(player,action);acc-=dt
     if(!steps&&consumed&&acc>=dt)action={...inputs(key,keys,touch.input(pad),view.heading||0),speed:gear}
     for(let k of pulse)action[k]=queued[k]=0
-    if(++steps%6===0&&performance.now()>=deadline){acc=Math.min(acc,.25);break}
+    if(++steps%(fuelMatch?1:6)===0&&performance.now()>=deadline){acc=Math.min(acc,.25);break}
    }
   if(sim.done){pause();view.dirty=true;if(!sim.demo)pendingReport=sim}
   }

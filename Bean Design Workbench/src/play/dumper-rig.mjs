@@ -1,7 +1,6 @@
 import * as T from 'three'
 import {f3} from './dumper-f3.mjs'
 import DF from '../dumper-f3/motion.js'
-import {registerF3} from './dumper-live.mjs'
 
 // CAD uses inches and mesh vertices in thousandths of an inch. Bake the rest
 // pose once per rigid link, retaining the source triangles and per-part colour.
@@ -66,7 +65,7 @@ function wheelLink(p){
 function batches(data,inspect,colors){
  if(!inspect&&cache.has(data))return cache.get(data)
  const assembly=JSON.parse(new TextDecoder().decode(data)),{parts,mesh,replay}=assembly,links=new Map(),axes=[]
- if(!inspect)registerF3(assembly)
+ // The match rig is visual only. Engineering checks opt into CAD contacts explicitly.
  for(const p of parts){
   const [module,joint]=wheelLink(p)
   // A gear, spacer or tread may have its own CAD origin. Each SDS fork and

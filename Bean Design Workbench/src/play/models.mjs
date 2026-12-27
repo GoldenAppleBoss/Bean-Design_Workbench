@@ -337,8 +337,8 @@ function accessory(b,root,steps){
  }
 }
 import {chopshop} from './chopshop.mjs'
-export async function robot(b,local){
- if(!local&&b.m.id==='strata')return onyxPreview(b,colors,chassis.inspect)
+export async function robot(b,local,crystalMatch=false){
+ if(!local&&b.m.id==='strata')return onyxPreview(b,colors,chassis.inspect,crystalMatch)
  if(!local&&b.m.id==='sounder')return strata(b,skin,colors,chassis.inspect)
  if(!local&&b.m.id==='biobean')return beanRobot(b,bin,skin,colors,chassis.inspect)
  const updates=[],root=new T.Group()
