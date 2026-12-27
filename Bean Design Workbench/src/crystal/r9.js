@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3794)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3851)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -231,6 +231,7 @@ function angles(e,t){
       const drive=E.Return*.689+E.Tray*.5883
       E['RampRoll'+side+'0']=-drive/.5883
       E['RampRoll'+side+'1']=E['RampRoll'+side+'2']=drive/.460
+      for(let i=1;i<=7;i++)E['Bridge'+i]=drive/.460
     }
     E.CommonLift=(e.drop||0)/.405; E.LiftInput=-6*E.CommonLift; for(let i=0;i<4;i++){E["Wheel"+i]=e["wheel"+i]||0; E["Steer"+i]=e["steer"+i]||0} 
     {

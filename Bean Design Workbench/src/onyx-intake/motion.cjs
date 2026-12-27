@@ -1,19 +1,51 @@
-const fs=require('fs'),z=require('zlib'),p=process.argv[2],f=p+'/src/crystal/Onyx-27.html',s=fs.readFileSync(f,'utf8'),a=s.indexOf('id="asset-play">')+'id="asset-play">'.length,b=s.indexOf('<',a),code=z.gunzipSync(Buffer.from(s.slice(a,b),'base64')).toString()
-if(!code.includes('Decompose the aluminum'))throw Error('expected bank release')
-let t=code.slice(0,code.indexOf(' // Decompose the aluminum'))+code.slice(code.indexOf(' f.cadPhysics={links:'))
-t=t.replaceAll('Straight Flex|Compliant Wheel','Straight Flex|Continuous drum').replace("wheel=name.includes('Straight Flex')","wheel=name.includes('Straight Flex')||name.startsWith('Continuous drum')")
-.replace(/:\[-9,-7\.75,.*?\]\.indexOf\(p\[1\]\)/,':0')
-.replace(/:\[-9,-7\.75,.*?\]\)\.map\(y=>g85/,':[0]).map(y=>g85')
-.replace('B.cylinder(.5*hI,(j===2','B.cylinder((j===2?.5:9.5)*hI,(j===2')
-.replace('edge=pC(p.y/(.5*hI)','edge=pC(p.y/((t.row===2?.5:9.5)*hI)')
-.replace('(rest[j+1]-base.y)/radius','(rest[j+1]-base.y)/(key==="Roll2"?radius:9.5)')
-.replaceAll('row===0?.0381:.0254','row===2?.0254:.028575')
-.replace("if(j==='Tray')f.internal.rampCols","if(j==='Tray'||id.startsWith('DR-KICK'))f.internal.rampCols")
-.replace('/^V20-(CARRY|TURNBACK|TURNTOE)/','/^DR-(CARRY|NOSE|KICK)|^V20-TURNBACK/')
-.replace("if(j==='Tube27Hose'){","if(id.startsWith('DR-KICK')){kind='cylinder';desc=Pg.ColliderDesc.cylinder(9.54*hI,.46*hI);Object.assign(q,We(0,0,0))}else if(j==='Tube27Hose'){")
-.replace("const simple=/^V20-","const simple=id.startsWith('DR-CARRY')||/^V20-")
-.replace("ramp?'Ramp'","ramp?'Kicker'")
-.replaceAll('3845 parts','3794 parts')
-if(!t.includes(':[0]).map(y=>g85')||t.includes('-9,-7.75,'))throw Error('roller layout')
-t=t.replace("let friction=/^V20-","let friction=/^DR-(CARRY|NOSE|RETURN)|^DR-RUN|^TR-RIB|^V20-").replace('l.boxes.filter(b=>/^V20-','l.boxes.filter(b=>/^DR-CARRY|^DR-RUN|^TR-RIB|^V20-').replace("const simple=id.startsWith('DR-CARRY')","const simple=id.startsWith('DR-RUN')||id.startsWith('TR-RIB')||id.startsWith('DR-CARRY')")
-fs.writeFileSync(f,s.slice(0,a)+z.gzipSync(t).toString('base64')+s.slice(b))
+// Recover the full-width roller solver from the preceding public release.
+const fs=require('fs'),z=require('zlib'),cp=require('child_process'),p=process.argv[2]
+const file=p+'/src/crystal/Onyx-27.html',page=fs.readFileSync(file,'utf8')
+const marker='id="asset-play">',start=page.indexOf(marker)+marker.length
+const prior=cp.execFileSync('git',['show','82e7958:Bean Design Workbench/src/crystal/Onyx-27.html'],{cwd:p,maxBuffer:80000000}).toString()
+const code=z.gunzipSync(Buffer.from(prior.split(marker)[1].split('<')[0],'base64')).toString()
+function patch(s){
+ // Drum rad/s, conveyor in/s and approach m/s. Hold the original motor and current limits.
+ const cfg={drum:155,feed:104,push:2.7}
+ // The barrel and inserts are fully enclosed by the single live kicker collider.
+ return s.replace('c=null;const ax=new Gg.Matrix4()', 'if(/^DR-(SPINE|PLUG)-/.test(id))desc.setCollisionGroups(0);c=null;const ax=new Gg.Matrix4()')
+ .replace('a > 1.2 ? 3.7 : 2.05','a > 1.2 ? 3.7 : 3.25')
+ .replace('n+18+Math.min','n+14+Math.min')
+ .replace('run?103:0','run?'+cfg.drum+':0')
+ .replaceAll('goal*.627','goal*(r.xIn>-9?85:'+cfg.feed+')/'+cfg.drum)
+ .replaceAll('C.xIn< -25?-1.76','C.xIn< -18?-'+cfg.push)
+.replace("E['RampRoll'+side+'1']=E['RampRoll'+side+'2']=drive/.460","E['RampRoll'+side+'1']=E['RampRoll'+side+'2']=drive/.460;for(let i=1;i<=7;i++)E['Bridge'+i]=drive/.460")
+.replaceAll("id.startsWith('DR-KICK')","/^DR-(KICK|MID|CREST|TURN|ROOT)-/.test(id)")
+.replace('9.54*hI,.46*hI','ext[2],ext[0]')
+.replace('/^DR-(CARRY|NOSE|KICK)|^V20-TURNBACK/','/^DR-(KICK|MID|CREST|TURN|ROOT)-/')
+.replace("ramp?'Kicker'","ramp?'Lower rollers'")
+.replace('const loads=this.wheelLoad27',`const tractionLimit=cols=>{
+  let impulse=0
+  for(const col of cols)this.world.contactPairsWith(col,other=>{
+   if(other.parent()?.handle!==this.ringBody.handle)return
+   this.world.contactPair(col,other,m=>{
+    for(let k=0;k<m.numContacts();k++)impulse+=Math.abs(m.contactImpulse(k))
+   })
+  })
+  return .8*impulse/A
+ }
+ const loads=this.wheelLoad27`)
+.replace(/ if\(ramp&&this.internal.carry.some[\s\S]+?\n if\(row>=0 &&/,` if(ramp&&this.speed!==0){
+ // No applied transport force. Rotating surfaces supply traction.
+ let shear=0
+ for(const col of this.internal.carry)this.world.contactPairsWith(col,other=>{
+   if(other.parent()?.handle!==this.ringBody.handle)return
+   this.world.contactPair(col,other,m=>{
+    for(let i=0;i<m.numContacts();i++)shear+=Math.hypot(m.contactTangentImpulseX(i),m.contactTangentImpulseY(i))*col.radius()
+   })
+ })
+ this.drag21.index=shear/A
+ }
+ if(row>=0 &&`)
+.replace('let friction=/^DR-', 'let friction=/^DR-(KICK|MID|CREST|TURN|ROOT)-/.test(id)?.8:/^DR-')
+.replace('const F=pC((this.beltSpeed-w*hI)*64,-76,76);this.drag21.index=F*.01;',`const cap=Math.min(76,tractionLimit(this.internal.belts)+tractionLimit(this.internal.cleats));const F=pC((this.beltSpeed-w*hI)*64,-cap,cap);this.drag21.index=(this.drag21.index||0)+F*.01;`)
+}
+
+const out=patch(code).replaceAll('3794 parts','3851 parts')
+if(!out.includes('Bridge')||!out.includes('tractionLimit')||out.includes('this.beltSpeed-loss'))throw Error('Unexpected solver version')
+fs.writeFileSync(file,page.slice(0,start)+z.gzipSync(out).toString('base64')+page.slice(page.indexOf('<',start)))
