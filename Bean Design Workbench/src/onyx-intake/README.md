@@ -1,19 +1,26 @@
-# Onyx intake
+# Onyx full-width drums and kicker
 
-The only new purchased part is the AndyMark wheel from FRCDesignLib. The supplied Part Studio is linked in ../onyx.md. AM225-source.step is its unmodified export. The generator verifies the file digest before clocking the hex to the axle flats. The remaining new shapes are shop work. Keep the existing shafts, bearings, pulleys, fold links and belting.
+![Deployed intake in the Onyx assembly](deployed.png)
 
-To reproduce the CAD patch, start from d14e2bc in a disposable checkout with the 815e633 base objects available. Copy this directory into it. From this directory run the commands below with CadQuery, NumPy, fast-simplification and Node. The installer regenerates assets from the pinned base and will overwrite subsequent Onyx edits.
+The native FRCDesignLib tube blank is the only new vendor import. Its pinned Part Studio is linked in [Onyx](../onyx.md). The generator checks its SHA-256 before cutting both tubes. The hubs, bonded sleeve geometry, kicker and belt paths, side plates, bushings, shaft, stops and UHMW runners are shop designs or material envelopes. Reuse the existing hex drive shafts, end spacers, pulleys, bearings, outboard fold hardware and friction transfer. Confirm adhesives and fits with coupons before assembly. The kicker bearing seats show nominal diameters. Set the interference for the selected bushings and check the shaft after pressing.
+
+The reference target was the earlier 1.60 s maximum handoff for a 3.851 lb ring. A 103 rad/s commanded shaft speed gives 2.94 m/s unloaded at the 2.25 in tread. The belts turn the common kicker and the receiver handles the final transfer. See the intake section of onyx27-tests.json for measured times and the slow default approach.
+
+## Rebuild
+
+Use a disposable worktree with the 3de4c5b objects available. The installer reads that revision and overwrites generated Onyx files. Use Node, Python and CadQuery. Start here with the current source tree.
 
 ```
 python intake.py
 node install.cjs ../..
-node guide.cjs ../..
-python proxy.py ../..
+node motion.cjs ../..
 cd ../..
 node src/onyx-vision/verify.mjs --seal
 node src/play/build.cjs
 node build.mjs
-node src/onyx-intake/screentray.cjs mine flat 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20 low high slot gem
+node src/play/check-r9.mjs
+node src/play/match-lite-checks.mjs
+node verification/onyx27/mechanisms.cjs mine 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20 low high slot gem
 ```
 
-Retain the 27banks asset version in the two view loaders. Update the STEP digest and test record on regeneration. The tray screen checks mesh triangles against guide regions with a 0.002 in inset at 50 ms intervals. It does not resolve fabrication tolerances or test every pair on the robot.
+Refresh the STEP hash, preview and verification record after regeneration. The deployed image shows the intake at full travel with the chassis cropped.

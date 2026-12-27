@@ -12,11 +12,11 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 The exact stowed STEP contains 3,845 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
-## Compliant intake
+## Full-width intake and kicker
 
-The 1678 reference informed the two driven pickup rows and outboard supports. Onyx retains the two folding links, outboard drive, fixed receiver and center belts for the Crystal Caverns ring. Each pickup shaft now carries 17 [FRCDesignLib AndyMark compliant wheels](https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8e274a735cb1225bea5338ee) with a 2.25 in diameter, 1 in width, 35A tread and half-inch hex. The green comes from the supplier STEP. Nine wheels meet across the middle. Eight existing spacers per shaft are faced to 0.250 in for the wings. The original end spacers locate the stack between the pulleys.
+Two 19 in driven drums fold over the bumper. Each uses one [FRCDesignLib WCP round tube](https://cad.onshape.com/documents/360f7941a43b138116bd29b6/v/faaf4aa14a82c97b10bb846b/e/f0d4f761ca2ee14189e9628f) cut from 1.25 in OD × 0.0625 in wall stock, bonded half-inch hex inserts and a continuous black foam sleeve with a 2.25 in outside diameter. The 1678 image informed the architecture. The dimensions, materials and drive details are Onyx design choices.
 
-The lower guide is a fabricated aluminum weldment. The sheet and entry edge meet at a step on V20-LAND. Weld the sheet underside to the nine TR-RIB ties and nose bearer, join the ties to the belt cheeks and outer rails, and join the outer rails to the pivot cheeks at V20-BOSS. Keep welds off the running surface and out of the bearing seats. The CAD shows mating faces. Weld beads, heat distortion and final fit require shop validation. The entry edge comes within roughly 0.002 in of the modeled floor. Check carpet contact, shaft end float, belt tracking, fold current and roller compression before driving.
+Search for DR-KICK in A09. Two traction belts wrap grooves on the same 19.08 in kicker. The roller turns with its bonded 3/8 in shaft in two bronze journals. The side plates carry impact loads through the cross ties and hinge cheeks to the pivot. Two half-inch-wide UHMW strips sit on the three center ties to keep the ring from tipping through the open frame. The returns run over the wear shoes to clear the bumper. The fixed receiver retains its original wheels.
 
 Use **Ring pickup** and choose **Rollers** or **Tubing** under Piece controls. Pause and step through the contact. Select **Full view** to return to the robot.
 
@@ -24,7 +24,7 @@ The two shoulder springs have been replaced by paired amber surgical tubes. The 
 
 Each tube has a nominal 1/8 in bore, 1/4 in outside diameter and 1.30 in working length before stretching. With an assumed 0.28 MPa shear modulus, the model estimates 20.33 N per tube at stow and 2.21 N down. The combined moment peaks at 1.25 N·m. The solver applies the torque in deployment, retraction and climb staging. Verify the force curve, compression fittings, welds and service life before use. The stowed active length reaches 3.16 times the relaxed length.
 
-The inspector resolves 16 sectors per compliant wheel, with radial, axial and tangential displacement driven by contact impulses and traction. The hub stays fixed to its shaft. Both bonded sleeves follow the underlying web. The contact solver feeds back an effective support radius. This reduced model reaches its displacement limits in some pickups. Actual rubber stiffness, grip and hysteresis require measurements. Playground uses local geometric contact with the posed ring for the six-robot view. Use the inspector to evaluate loads and replay.
+The inspector resolves 16 sectors per continuous drum or receiver wheel, with radial, axial and tangential displacement driven by contact impulses and traction. The hub stays fixed to its shaft. Both bonded sleeves follow the underlying web. The contact solver feeds back an effective support radius. This reduced model reaches its displacement limits in some pickups. Actual rubber stiffness, grip and hysteresis require measurements. Playground uses local geometric contact with the posed ring for the six-robot view. Use the inspector to evaluate loads and replay.
 
 ## Battery and chassis
 
@@ -40,7 +40,7 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-All 19 pickup runs reached the jaws in 1.10–1.60 s from ground contact. The mine and flat labels repeat the default start. The largest sampled wheel contact residual was 3.874 mm. L1, L2, Classifier and Gemstone trials completed. The tray check sampled 1,063 poses with no detected intrusion into the screened guide regions.
+All 18 pickup runs reached the jaws. The measured handoff times were 1.23–2.02 s, including one repeated zero-offset case. The longest run exceeded the previous 1.60 s maximum. L1, L2, Classifier and Gemstone trials completed. The largest sampled wheel contact residual was 3.105 mm. The kicker uses a cylindrical contact envelope across the belt tracks. The drum model shares compliance along each axis. Bench-check belt tracking and pretension, shaft retention, bond strength, foam compression, floor clearance and off-axis capture before fabrication release.
 
 ## Eight #25 chains
 
@@ -64,4 +64,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 6e81ddd76332b05e57279e7bc79947e9460a684d34b9b3bd81ac8bb2e901a0c4
+STEP SHA-256 7d2166b1a9e98ba35242b56f6c428f3008a877fcc45a45ebee4ff7211ab300a9

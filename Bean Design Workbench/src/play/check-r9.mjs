@@ -11,12 +11,12 @@ for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
  let count=0;root.traverse(o=>{if(o.isMesh){count+=o.userData.records.length;assert(o.geometry.attributes.position.count>0);if(inspect)assert(o.userData.records.at(-1).start<o.geometry.attributes.position.array.length)}})
- assert.equal(count,3845)
+ assert.equal(count,3794)
  const rig=root.children[0],arm=rig.getObjectByName('Arm')
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27banks')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27drums')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)
@@ -29,7 +29,7 @@ for(const inspect of [false,true]){
  // Hold a ring tangent to the center wheel with 0.10 in interference.
  // Confirm contact affects the correct mesh and clears on unloading.
  const wheelRow=rig.getObjectByName('Roll0')
- const tread=wheelRow.children.find(m=>m.userData.records?.some(r=>r.id==='V20-W0-8'))
+ const tread=wheelRow.children.find(m=>m.userData.records?.some(r=>r.id==='DR-SKIN-0'))
  assert(tread)
  const unloaded=tread.geometry.attributes.position.array.slice()
  rig.updateMatrixWorld(true)
