@@ -25,7 +25,7 @@ for(const j of [0,1])for(const side of [-passiveLimits.feedY,0,passiveLimits.fee
  }
  assert(Math.hypot(...previous.map((v,k)=>v-seedPose(slot(j),0,side)[k]))<1e-7)
 }
-for(const [age,x] of [[.0363,mouth.x],[.0683,.585],[.1421,.520],[.1993,.470],[.2571,.390],[.2896,.345],[.320,.302259471]]){
+for(const [age,x] of [[.0363,mouth.x],[.0683,.585],[.1421,.520],[.1835,.470],[.2235,.390],[.2505,.345],[.272,.302259471]]){
  const pose=pickPose({j:0,age,side:0,z:.07366,forward:mouth.face})
  assert(Math.abs(pose[0]-x)<1e-6)
 }

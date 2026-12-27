@@ -1,3 +1,4 @@
+import rollers from './rollers-delta.json' with {type:'json'}
 import side from './side-delta.json' with {type:'json'}
 import delta from './continuous-delta.json' with {type:'json'}
 
@@ -12,25 +13,29 @@ export async function loadBio(file,bin){
  try{
   const model=await read(file)
   if(file==='biobean5.8'&&(model.source!==delta.source||model.parts.length!==1890||model.mesh.length!==340))throw Error('Unexpected BioBean v5.8 model')
+  if(file==='biobean6'&&(model.source!==rollers.source||model.parts.length!==1915||model.mesh.length!==413))throw Error('Unexpected BioBean v6 model')
   if(file==='biobean5.9'&&(model.source!==side.source||model.parts.length!==1892||model.mesh.length!==343))throw Error('Unexpected BioBean v5.9 model')
   return model
  }catch(primary){
-  if(file!=='biobean5.8'&&file!=='biobean5.9')throw primary
-  const revision=file==='biobean5.9'?side:delta
+  if(file!=='biobean5.8'&&file!=='biobean5.9'&&file!=='biobean6')throw primary
+  const revision=file==='biobean6'?rollers:file==='biobean5.9'?side:delta
   try{
    const model=await read('biobean5.6')
    if(model.source!==revision.base||model.parts.length!==1876||model.mesh.length!==326)throw Error('Unexpected BioBean v5.6 base')
-   if(revision===side){
-    model.parts=model.parts.filter(p=>p[0]!=='4105').map(p=>side.changed.find(q=>q[0]===p[0])||p)
-    delete model.review['4105']
-    for(const [k,mesh] of Object.entries(side.plates)){
+   if(revision!==delta){
+    const retired=new Set(revision.remove||['4105'])
+    model.parts=model.parts.filter(p=>!retired.has(p[0])).map(p=>revision.changed.find(q=>q[0]===p[0])||p)
+    for(const id of retired)delete model.review[id]
+    for(const k of revision.empty||[]){model.mesh[k]=null;delete model.play[k]}
+    for(const [k,mesh] of Object.entries(revision.plates)){
      model.mesh[k]=mesh
      delete model.play[k]
     }
    }
    model.parts.push(...revision.parts)
    model.mesh.push(...revision.mesh)
-   model.axes.Drum=revision.axis
+   if(revision.axes)Object.assign(model.axes,revision.axes)
+   else model.axes.Drum=revision.axis
    Object.assign(model.review,revision.review)
    model.solids=revision.solids
    model.source=revision.source

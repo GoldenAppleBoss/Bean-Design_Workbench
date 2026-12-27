@@ -1,4 +1,4 @@
-import {riseLanes,liner,drum,drumSpeed} from './bio-channel.mjs'
+import {rollers,leadSlope,liner,drum,drumSpeed} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
@@ -12,8 +12,9 @@ const L=passiveLimits
 const metres=pair=>pair.map(v=>v*.001)
 const [A,B,M]=profile.rollers_mm.map(metres),[,K,T]=profile.ramp_mm.map(metres)
 // WCP-1270 aluminum sleeve support, 1 in OD, 7/8 in ID, bearings at
-// ±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
+// Â±209 mm. E = 69 GPa estimate. Keep a rigid-shaft control for comparison.
 const EI=69e9*PI*(.0254**4-.022225**4)/64
+const bank=rollers.slice(0,3).map(([point,r])=>[metres(point),r*.001])
 const drumCenter=[drum.x,drum.z]
 const leadRadius=.024199,liftRadius=.015875
 const path=profile.track.filter(([x])=>x>=510).map(([x,,z])=>[x*.001,z])
@@ -25,11 +26,11 @@ function track(s){
  s.tx=-1/sqrt(1+slope*slope);s.tz=-s.tx*slope
 }
 export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
-  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1}={}){
+  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1,taper=leadSlope}={}){
  const a=length/2,b=diameter/2
- const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,
+ const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  drum:{},top:{},bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
+  drum:{},top:{},faces:bank.map(()=>({})),bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
@@ -38,7 +39,7 @@ export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0
 function fault(s,why){
  s.fault=why;s.status='fault'
 }
-// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and b².
+// A flat ellipsoid projects to an ellipse with squared semiaxes w2 and bÂ².
 // Try the straight belt or deck first. At its upstream end, maximize the
 // separating distance of the supporting plane to the circular wrap or toe.
 function face(s,p,o,e,r){
@@ -64,31 +65,7 @@ function face(s,p,o,e,r){
  }
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
-// Approximate pressure across the compressed cap by 1 - u² for
-// |u| <= 1. Integrate its area and first moment on each 15 mm Rise
-// strip. Missing material carries no load. The force location follows
-// the geometry, with no sensor, target-angle or signed steering term.
-function riseContact(s,p,x,y){
- const a2=s.a*s.a+s.b*s.b-s.w2-y*y
- const q=clip(p.g/p.d,0,1),half=sqrt(max(0,a2*q*(2-q)))
- if(half<1e-9)return 0
- const center=y*(1-q),side=s.side+center
- let area=0,moment=0
- for(const mm of riseLanes){
-  const rel=mm*.001-side
-  if(abs(rel)>=half+.0075)continue
-  const l=max(-1,(rel-.0075)/half),r=min(1,(rel+.0075)/half)
-  area+=r-l-(r**3-l**3)/3
-  moment+=(r*r-l*l)/2-(r**4-l**4)/4
- }
- if(area<1e-10)return 0
- const dy=half*moment/area
- p.y=center+dy
- p.x=x*(1-q)+(s.cross-x*y)*dy/a2
- // The effective spring constant describes a nominal 15/38 coverage.
- return min(1,area*(3/4)*(38/15))
-}
-// For the supporting normal n, contact location is -Q n / sqrt(n·Q n).
+// For the supporting normal n, contact location is -Q n / sqrt(nÂ·Q n).
 // A positive skew puts the first lower reaction at y<0, giving negative
 // generalized torque y Fx - x Fy. The silicone sleeve has no lateral bias.
 // Elastoviscous normal force and a shared Coulomb budget for slip and spin.
@@ -97,22 +74,25 @@ function apply(s,p,dir,mu,share=1){
  const {nx,nz,d,g}=p
  p.N=0;p.tau=0
  if(g<=0)return
- let y=-s.cross*nx/d,x=-s.w2*nx/d
+ const ny=p===s.faces[0]?-s.taper:0
+ const width2=s.a*s.a+s.b*s.b-s.w2
+ const support=sqrt(d*d+2*s.cross*nx*ny+width2*ny*ny)
+ let y=-(s.cross*nx+width2*ny)/support,x=-(s.w2*nx+s.cross*ny)/support
  if(p===s.top){
-  share*=riseContact(s,p,x,y)
-  if(!share)return
-  x=p.x;y=p.y
+  if(abs(s.side+y)>.187)return
+  const q=clip(g/d,0,1)
+  x*=1-q;y*=1-q
  }
  const vx=s.v*s.tx+s.omega*y,vz=s.v*s.tz,vy=s.vy-s.omega*x
- const vn=vx*nx+vz*nz
+ const vn=vx*nx+vz*nz+vy*ny
  const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
  const tx=-nz*dir,tz=nx*dir
- const drive=p===s.drum?drumSpeed(s.tread):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
+ const drive=p===s.drum?drumSpeed(s.tread):s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub)*vy,twist=-s.omega*rad
  const k=N*mu/max(s.creep,hypot(du,dy,twist))
- const shear=k*du,lat=k*dy,fx=N*nx+tx*shear,fz=N*nz+tz*shear
+ const shear=k*du,lat=k*dy+N*ny,fx=N*nx+tx*shear,fz=N*nz+tz*shear
  s.force+=fx*s.tx+fz*s.tz
  s.lateralForce+=lat
  p.tau=y*fx-x*lat+rad*k*twist
@@ -177,18 +157,30 @@ function guide(s){
 }
 
 function advance(s){
- const {top,bottom,deck,ground}=s
+ const {bottom,deck,ground}=s
  const flat=s.a*s.a-s.b*s.b,j=sin(s.yaw)
  s.w2=s.b*s.b+flat*j*j
  s.cross=flat*j*cos(s.yaw)
- face(s,top,A,M,leadRadius)
+ // Use the supporting cylinder with deepest contact, never a virtual
+ // belt spanning the gaps between rollers.
+ let top=s.faces[0]
+ for(let i=0;i<bank.length;i++){
+  const p=s.faces[i],[center,r]=bank[i]
+  face(s,p,center,null,r)
+  // The lead sleeve is a shallow cone. Contact depth and the normal
+  // both follow the same slope, including at exactly end-on yaw.
+  if(!i)p.g+=s.taper*clip(s.side-s.cross*p.nx/p.d,-.187,.187)
+  p.radius=r
+  if(p.g>top.g)top=p
+ }
+ s.top=top
  face(s,s.drum,drumCenter,null,drum.radius)
  face(s,bottom,B,null,liftRadius)
  face(s,deck,T,K,0)
  ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
  s.torque=s.lateralForce=0
  s.force=-s.mass*9.81*s.tz
- // A continuous tread contacts the Seed ahead of the discrete Rise belts.
+ // A continuous tread contacts the Seed ahead of the full-width lead roller.
  if(abs(s.side)<drum.half){
   apply(s,s.drum,-1,s.grip)
   if(s.drum.N>0){

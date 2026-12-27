@@ -8,7 +8,7 @@ export const leadRoller=lead
 // The leading edge sits behind the roller, entirely within the truss.
 export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,tip:.600,end:.490})
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
-// symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
+// symmetry on an end-on pickup. The matching Bend lane is at âˆ’4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
 // Lead-driven upper drum, metres in the deployed intake frame.
 export const drum=Object.freeze({x:.680522625,z:.1594,radius:.0225,half:.202})
@@ -20,13 +20,11 @@ export const rollerSections=Object.freeze(Array.from({length:riseLanes.length+1}
 export const bendLanes=Object.freeze([-118,-42,-4,38,114])
 export const indexLanes=Object.freeze([-99,-23,19,95])
 const lowerLanes=[-92,0,92],meterLanes=[-95,-23,23,95]
-// The upper belts are discrete, so a nominal sagittal overlap is not
-// sufficient. Project a broadside ellipsoid across the nearest strip.
-// At the 3° transfer limit its effective half-span remains over 126.8 mm.
+// Continuous intake faces span the full internal opening. Only the
+// independent magazine still runs on narrow index strips.
 export function beltOverlap(roof,above,side=0,size=diameter){
- if(roof==null)return above
- const lanes=roof===0?riseLanes:roof===1?bendLanes:indexLanes
- return acrossStrip(lanes,roof===1?4.5:7.5,above,side,size)
+ if(roof==null||roof<5)return above
+ return acrossStrip(indexLanes,7.5,above,side,size)
 }
 function acrossStrip(lanes,r,above,side,size){
  let offset=Infinity
@@ -35,7 +33,11 @@ function acrossStrip(lanes,r,above,side,size){
  return above-size*.5*(1-Math.sqrt(Math.max(0,1-dy*dy)))
 }
 const {hypot,min,max,atan2}=Math
-const upper=[[lead,elbow,24.199],[elbow,pivot,20.199],[pivot,pivot,24.199],[...crown_mm,0]]
+export const leadSlope=.2/374
+export const rollers=[
+ [lead,24.199],[[592.395259,203.839504],24.1],[[554.012264,256.296588],24.1],
+ [[455.228716,315.540009],24.1],[[389.241742,316.851199],16.5]]
+const upper=[...rollers.map(([o,r])=>[o,o,r]),[pivot,pivot,24.199],[...crown_mm,0]]
 const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
 function nearest(x,z,surfaces,ground){
  let gap=ground?z:Infinity,face=ground?0:-1
@@ -72,7 +74,7 @@ export function section(x,z=height(x)){
  const angle=atan2(height(x-5)-height(x+5),10)
  return [angle,1-max(0,pinch)/diameter]
 }
-// Station increases toward the Door along the 4° rail. At the split, use
+// Station increases toward the Door along the 4Â° rail. At the split, use
 // the closer of each fixed magazine surface and the rear pair of idlers.
 // 36T pulleys with rubber backing. The rear axes are 103 mm from the path.
 const {base_mm:base,rear_mm:rear,floor_mm}=profile

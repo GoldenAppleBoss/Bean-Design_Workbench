@@ -76,7 +76,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
  for(const {link,joint,pc,pod,rec,geo,phase} of rigs.get(key)){
   if(!frames.has(link)){
    let l=root
-   if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*160*d)
+   if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*(version>=6?136:160)*d)
    if(link==='Pitch')l=frame('Shooter',root,[-.02374200471,0,.37384179139],(a,o)=>a.rotation.y=(o.deploy||0)*33*d)
    const s=link.endsWith('L')?1:-1,angle=o=>(o.leg||0)*Math.acos(1-258/218)
    if(link.startsWith('Truck'))l=frame('Barn carrier',root,[0,0,0],(a,o)=>a.position.set(0,s*.218*Math.sin(angle(o)),.218*(Math.cos(angle(o))-1)))
@@ -138,7 +138,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     const pick=link==='Lift',upper=mid.z>.25
     const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'||rec.label==='Upper companion belt'
     const crawler=link.startsWith('Truck')
-    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):rec.label==='162-3M-06 nose belt'?-36/(1000*Math.PI):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):(rec.label==='162-3M-06 nose belt'||rec.label==='204-3M-09 side belt')?-36/(1000*Math.PI):rec.label.endsWith('5M-09 side belt')?-50/(1000*Math.PI):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
     // The side-view hull runs from -X to +X along its bottom.
     // During a rear-first climb the lower working face travels toward +X.
     if(traction&&version>=5.3)rec.barnTrace=true

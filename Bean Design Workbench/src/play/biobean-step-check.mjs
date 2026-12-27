@@ -3,7 +3,7 @@ import {strict as assert} from 'node:assert'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 globalThis.fetch=async url=>new Response(await readFile(url))
-for(const revision of process.argv.length>2?process.argv.slice(2).map(Number):[3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9]){
+for(const revision of process.argv.length>2?process.argv.slice(2).map(Number):[3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6]){
  const file=new URL('../../dist/play/BioBean-v'+revision+'.step.json',import.meta.url)
  const index=JSON.parse(await readFile(file))
  assert(index.files.length>0&&index.files.every(([path,size])=>path.startsWith('biobean'+revision+'-step/')&&size>0))

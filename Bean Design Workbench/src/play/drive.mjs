@@ -2,7 +2,7 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
-import continuousMass from './side-mass.json' with {type:'json'}
+import continuousMass from './rollers-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={
@@ -40,10 +40,17 @@ const profiles={
 const pickupI=[6.248977,6.34062,6.470127,6.631188,6.808353,6.979132,7.118397,7.203949,7.221702,7.169043,7.055408]
 const pitchI=[6.248977,6.254078,6.25799,6.260671,6.262092,6.262237,6.261106,6.258712,6.255081,6.250254,6.244285]
 const bioHeight=[[0.216908,0.218574,0.219264,0.218924,0.217582,0.215342,0.212375,0.208914,0.205225,0.201594,0.198304],[0.216908,0.217993,0.219092,0.220202,0.221318,0.222437,0.223555,0.224669,0.225775,0.22687,0.227948]]
+// Resample the old arm at the 136 degree stop, including the change in
+// static height and inertia for the independent launcher sweep.
+for(const [curve,stationary] of [[pickupI,pitchI],[bioHeight[0],bioHeight[1]]]){
+ const original=curve.slice()
+ for(let i=0;i<=10;i++)curve[i]=yawInertia(original,.15+.085*i)
+ for(let i=0;i<=10;i++)stationary[i]+=curve[0]-original[0]
+}
 // The trimmed tips remove 16.453 g from each side of the v5.4
 // intake. Rotate their measured centroids about the original hinge.
 for(let i=0;i<pickupI.length;i++){
- const a=(10-i)*16*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+ const a=(10-i)*13.6*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
  const x=.329+.2562232*c+.2570337*s,z=.3335+.2562232*s-.2570337*c
  let delta=-.032906*(x*x+.1871085**2),moment=-.032906*z
  for(const [g,X,Y,Z,ix,,iz,ixz] of continuousMass){

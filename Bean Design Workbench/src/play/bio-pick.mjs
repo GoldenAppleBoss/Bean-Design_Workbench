@@ -5,7 +5,7 @@ export {approach,passiveLimits}
 const {hypot,cos,sin,min,max,abs,atan2}=Math
 export const mouth={
  // Stroke time and the three pickup milestones in seconds.
- time:.74,over:.320,rear:.615,front:.485,
+ time:.64,over:.272,rear:.581,front:.381,
  // The carpet approach and the older curved feed have separate bounds.
  face:.680,back:.574,ceiling:.084,roll:5*Math.PI/180,
  // Lead roller center and radius.
@@ -163,7 +163,9 @@ export function advanceSeed(b,j,dt){
 }
 // CAD contact stations in millimetres and seconds. Interpolate between
 // adjacent stations, entering the curve at the measured X on a late pickup.
-const feed=[[mouth.face*1000,0],[leadRoller[0],.0363],[585,.0683],[520,.1421],[470,.1993],[390,.2571],[345,.2896],[approach.at(-1)[0],mouth.over]]
+// Past the throat, target about 2 m/s at the large rollers, slow at
+// the small crest, then hand off to the 1.325 m/s pocket conveyor.
+const feed=[[mouth.face*1000,0],[leadRoller[0],.0363],[585,.0683],[520,.1421],[470,.1835],[390,.2235],[345,.2505],[approach.at(-1)[0],mouth.over]]
 function feedAge(forward){
  let i=1
  while(i<feed.length-1&&feed[i][0]>forward)i++

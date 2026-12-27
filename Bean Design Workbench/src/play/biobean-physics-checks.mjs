@@ -6,7 +6,7 @@ import {barnPose,climbDuration} from './bio-barn.mjs'
 import {launchTrack,barnTrack} from './bio-motion.mjs'
 import {releaseSeed,launcher,stepShot} from './bio-shot.mjs'
 import {advanceSeed,rail,seedPose,seedShape,sectionEnvelope,sectionFits,rollerReach,opening,mouth,rearMotion,rearFeed,seated} from './bio-pick.mjs'
-import {diameter,railContact,beltOverlap,riseLanes,bendLanes,contact,height,liner} from './bio-channel.mjs'
+import {diameter,railContact,beltOverlap,rollers,contact,height,liner} from './bio-channel.mjs'
 import {startPassive,stepPassive} from './passive.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 const {hypot,sin,cos,abs}=Math
@@ -65,22 +65,21 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
 }
 console.log(count,'roller-first entries. Peak opposed / side compression (mm), side force (N), longest time (s)',
  ...[1000*pinch,1000*sideClosure,load,worst].map(x=>+x.toFixed(3)))
-// A perfectly rigid roller at an exact symmetry point can stall. With
-// estimated tube compliance there is a small real lateral reaction.
+// A cylindrical, rigid control has no way to turn an exactly end-on Seed.
 for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
  const fixture={side:mm*.001,yaw:Math.PI/2}
- const rigid=startPassive({...fixture,compliance:0})
+ const rigid=startPassive({...fixture,compliance:0,taper:0})
  assert.equal(stepPassive(rigid,1.25),'fault')
  assert.equal(rigid.fault,'Feed timeout')
  for(const compliance of [.1,1,10])assert.equal(stepPassive(startPassive({...fixture,compliance}),1.25),'ready')
 }
-assert(Math.min(...riseLanes.flatMap(a=>bendLanes.map(b=>abs(a-b))))>=19)
+assert.equal(rollers.length,5)
 let minOverlap=Infinity
 for(let i=5200;i>=3023;i--){
  const {roof,above}=contact(i/10,height(i/10))
  for(let side=-28.4;side<=28.401;side+=.2)minOverlap=Math.min(minOverlap,beltOverlap(roof,above,side))
 }
-assert(minOverlap>.4,'Continuous support on the discrete Rise and Bend strips')
+assert(minOverlap>.4,'Continuous support between the cylindrical roller contacts')
 // Vary the cross-section without retuning the drives. Test both the 4°
 // belt split and the 37° launch. The free drops are bounds under gravity
 // alone. A lower strip may make contact sooner. They cannot prove grip.
