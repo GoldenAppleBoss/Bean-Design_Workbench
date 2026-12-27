@@ -15,7 +15,23 @@ for(let v of process.argv.slice(2)){
  console.log('CAD',f.cadPhysics.count,'kg',f.ringBody?.mass(),f.cadPhysics.byID.size)
  const watch=new Map(f.cadPhysics.parts.map(p=>[p.c,p.id]))
  let max=0,contact=new Set()
- let step=f.projectContacts.bind(f);f.projectContacts=()=>{step();if(!f.ringBody)return; if(process.env.TRACE){for(let [id,c] of f.cadPhysics.byID)if(c.handle!==undefined)watch.set(c,id)}for(let k=0;k<f.ringBody.numColliders();k++){let t=f.ringBody.collider(k);f.world.contactPairsWith(t,c=>{if(watch.has(c)){const p=c.contactCollider(t,.0001);if(p){contact.add(watch.get(c));if(f.internal.rows.some(r=>r.cols.includes(c)))max=Math.max(max,-p.distance)}}})}}
+ // Observe the actual body at every physics substep, including free flight.
+ let capture={peakZ:0,peakTilt:0,backslide:0,escaped:false},furthest=-Infinity
+ function observe(){
+  if(mode!=='intake'||f.touchAt==null||!f.ringBody)return
+  const p=f.ringBody.translation(),q=f.ringBody.rotation(),b=f.bot
+  const x=((p.x-b.x)*Math.cos(b.a)+(p.y-b.y)*Math.sin(b.a))/.0254
+  const y=((p.y-b.y)*Math.cos(b.a)-(p.x-b.x)*Math.sin(b.a))/.0254
+  const tilt=Math.acos(Math.min(1,Math.abs(1-2*(q.x*q.x+q.y*q.y))))*180/Math.PI
+  furthest=Math.max(furthest,x)
+  capture.peakZ=Math.max(capture.peakZ,p.z/.0254)
+  capture.peakTilt=Math.max(capture.peakTilt,tilt)
+  capture.backslide=Math.max(capture.backslide,furthest-x)
+  // Outside the leading roller plus ring radius, beyond cheek plates,
+  // above the receiving plane by a ring radius, or retreat by a radius.
+  if(x< -25.056-1-5.5||Math.abs(y)>12||capture.peakZ>11+5.5||capture.backslide>5.5)capture.escaped=true
+ }
+ let step=f.projectContacts.bind(f);f.projectContacts=()=>{step();observe();if(!f.ringBody)return; if(process.env.TRACE){for(let [id,c] of f.cadPhysics.byID)if(c.handle!==undefined)watch.set(c,id)}for(let k=0;k<f.ringBody.numColliders();k++){let t=f.ringBody.collider(k);f.world.contactPairsWith(t,c=>{if(watch.has(c)){const p=c.contactCollider(t,.0001);if(p){contact.add(watch.get(c));if(f.internal.rows.some(r=>r.cols.includes(c)))max=Math.max(max,-p.distance)}}})}}
  console.time('test')
  for(let i=0;i<(mode==='intake'?73:700)&&!f.done;i++){
  f.step(.05)
@@ -23,6 +39,7 @@ for(let v of process.argv.slice(2)){
  contact.clear()
  }
  console.timeEnd('test')
+ if(mode==='intake')console.log('capture',v,JSON.stringify(capture))
  console.log('RESULT',v,JSON.stringify([f.time,f.groundAt,f.touchAt,f.handoffSeconds,f.phase,f.done,Math.round(max*1000000)*.001,f.ringState?.xIn,f.ringState?.zIn,f.ringBody?.translation().z,f.gemBody?.translation().z]))
  console.log('sweep',f.self21.sweeps,f.self21.blocked, JSON.stringify(f.peak21),f.self21.hit,Math.max(...Object.values(f.drives21).map(m=>m.peak)))
  let events=[...f.self21.events.values()].sort((a,b)=>b.v-a.v).map(o=>o.v.toFixed(3)+' '+o.at.toFixed(2)+' '+o.id+' '+o.k+' '+o.n)

@@ -3,9 +3,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const dir=path.resolve('verification/onyx27')
 const scenarios='mine 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20'.split(' ')
 if(process.argv.length===2)process.argv.push(...scenarios)
-let count=0,errors=[]
+let count=0,captures=0,errors=[]
 const log=console.log
 console.log=(tag,...args)=>{
+ if(tag==='capture'){
+  const [name,text]=args, report=JSON.parse(text)
+  captures++
+  if(report.escaped||!(report.peakZ>0)||!Number.isFinite(report.peakTilt))errors.push(name+' lost containment')
+ }
  if(tag==='RESULT'){
   const [name,text]=args, [time,ground,touch,handoff,phase,done]=JSON.parse(text)
   count++
@@ -18,6 +23,7 @@ console.log=(tag,...args)=>{
  log(tag,...args)
 }
 process.once('beforeExit',()=>{
+ assert.equal(captures,count)
  assert.equal(count,process.argv.length-2)
  assert.deepEqual(errors,[])
 })

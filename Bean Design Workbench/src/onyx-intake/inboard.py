@@ -1,6 +1,22 @@
 """Apply after motion.py to the previous 27citrus solver. No changes to the timing gate."""
 from pathlib import Path
 import sys,gzip,base64,re
+def follow_through(s):
+ # Continue driving into the piece once it clears the kicker. Brake before
+ # the center reaches the gripper. Only issue chassis and shaft setpoints.
+ old="I.requestX=C.xIn< -27.5?-.5*ci(I.a):0,I.requestY=C.xIn< -27.5?-.5*vC(I.a):0"
+ assert s.count(old)==1 and s.count("goal*85/115")==2
+ s=s.replace('    if(C.approachSpeed==null){',"""    // Match the rolling entry, coast over the kicker, then follow through
+    // at 1 m/s inside the rear roller. Release drive 12.65 in before grip.
+    const forward=C.xIn< -27.5?-.5:C.xIn> -17&&C.xIn< -6?-1:0
+    if(C.approachSpeed==null){""")
+ s=s.replace(old,'I.requestX=forward*ci(I.a),I.requestY=forward*vC(I.a)')
+ shaft=" const load=f.drag21"
+ assert s.count(shaft)==1
+ return s.replace('goal*85/115','transfer').replace(shaft,""" // Reduce transfer speed before jaw entry to limit impact and rebound.
+ const transfer=reverse?-52*85/115:!run?0:r.xIn< -5?85:60
+ const load=f.drag21""")
+
 def adapt(s):
  s=s.replace('if(this.backUntil>this.time){I.requestX=',"""// Select a closing speed once, before the strafe reduces the observed error.
     // One foam radius of lateral error is the straight approach band.
@@ -72,7 +88,7 @@ def patch(s):
  # the ring has reached the lower roller pair, before losing traction.
  s=s.replace('i.deploy>.949 && (this.time<.75','(i.deploy>.949||C.xIn< -52) && (this.time<.75').replace('B = C.xIn < -2 ? 1 : 0','B = C.xIn < -24 ? 1 : 0')
  assert 'Math.tan(13.9' in s and 'Math.tan(50.5' in s and 'B = C.xIn < -24' in s
- return adapt(s).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
+ return follow_through(adapt(s)).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
 if __name__=='__main__':
  f=Path(sys.argv[1])/'src/crystal/Onyx-27.html'
  page=f.read_text(encoding='utf8')
