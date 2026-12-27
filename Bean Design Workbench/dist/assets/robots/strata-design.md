@@ -2,7 +2,13 @@
 
 ## Estimated dry mass
 
-The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **107.66 lb** for the modeled parts, down from 109.09 lb before the rail and joint changes. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 2.34 lb margin to 110 lb. Weigh the assembled robot.
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **108.88 lb** for the modeled parts, up from 107.66 lb before the pivot and camera repairs. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 1.12 lb margin to 110 lb. Weigh the assembled robot.
+
+## Intake pivot
+
+The [pivot drawings and load checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/pivot/README.md) trace the drive from the X44 to the left arm. Each arm bolts to both original Citrus cheek holes. Each tower supports a half-inch spindle in two bearings. Search for DR-LINK, DR-PIN and P30 to inspect the joint.
+
+The intake weighs 6.31 lb moving. At the worst angle, modeled static support needs about 44.5 A at the motor. The Inspector's 32 A command limit and simplified gravity model cannot establish lift capacity. Verify the drive on a restrained mechanism. The four single-piece mast rails have no external torque boxes. Full-extension 5g sway still exceeds the earlier limits.
 
 ## Chain adjustment and transfer
 
@@ -12,13 +18,13 @@ Each of the four pivot chains has its own slotted roller. Search for V29-TAKE to
 
 Two Limelight 4 cameras mount on the inboard faces of the fixed braces. Search for VIS-L and VIS-R in the parts list. The 24 vision placements are in A05 Elevator and are included in both STEP export modes, the inspector and Playground. The right camera is rolled 180° to keep its connections accessible. Set the actual roll and calibrate both cameras independently.
 
-Each cap wraps the brace and locates on the existing hoist screw head (B0081 left, B0053 right). Each vented aluminum guard sits 0.171 in ahead of the lens. Its four recessed screws also secure the camera. Support the camera before removing the guard.
+The two aluminum backplates seat on the fixed braces. Each cap wraps the brace and locates on the existing hoist screw head (B0081 left, B0053 right). Each vented aluminum guard sits 0.171 in ahead of the lens. Its four recessed screws also secure the camera. Support the camera before removing the guard.
 
 In Crystal Caverns the useful sightline depends on robot position. Acquire Cave tags on approach. Look for the higher tags from farther away and check for jaw occlusion before using a pose. The camera geometry is installed. The simulation does not synthesize sensor detections.
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,536 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,565 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 

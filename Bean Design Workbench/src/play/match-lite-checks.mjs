@@ -42,7 +42,7 @@ preview.traverse(o=>{
  parts+=o.userData.records.length
  faces+=o.geometry.index.count/3
 })
-assert.equal(parts,3536)
+assert.equal(parts,3565)
 assert(faces<300000)
 for(let i=0;i<30;i++){c.step();preview.tick(a)}
 preview.updateMatrixWorld(true)

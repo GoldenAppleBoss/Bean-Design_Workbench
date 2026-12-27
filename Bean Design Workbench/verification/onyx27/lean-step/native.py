@@ -279,6 +279,8 @@ class Builder:
                 self.add_part(e['shape'], Path(paths[e['shape']]), e['item'])
             new[e['id']] = self.place(e)
         assert set(new) == set(plan['ids'])
+        from vision_axes import place_vision
+        place_vision(self, plan, new)
         self.host_lists()
         old_defs = {p:r for p,r,_ in self.original.values()}
         new_defs = {p:r for p,r,_ in new.values()}

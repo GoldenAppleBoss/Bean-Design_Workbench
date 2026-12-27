@@ -366,7 +366,7 @@ def beams(frame,arm,weights,s,sections):
 
 def evaluate_post(tray):
     # Credited only inward. Two seated stops or one-sided catch on initial contact.
-    # Y-axis torque orientation +Y drives the strap toward its machined abutment.
+    # Y-axis torque orientation +Y drives the blade toward its machined abutment.
     arm=1.96
     R=tray['momentNm'][0]+abs(tray['momentNm'][1])
     torque=R/(N*.0254)
@@ -381,20 +381,23 @@ def evaluate_post(tray):
     for count in [2,1]:
         force=torque/arm/count
         tilt=(torque/count+tray['mass_kg']*5*g0/N*4.6/count)*4.6/(E*I)
-        # Extending strap is loaded by its upper pin at 3.81 in from pivot.
-        # Keep the lower journal radial fit and the unsupported strap above
-        # the effective contact as separate drift sources.
-        k=.19*.78**3/12
+        # Lower fastener is nearest the stop. Bound bending with the
+        # .925 in wide straight throat and its actual plate thickness.
+        k=.275*.925**3/12
         extension=3.81-arm
-        strap=force*extension**3/(3*E*k*3.81)
-        land=force*.75**3/(3*E*.100)  # net hollow stow land
-        journal=force*.6**3/(3*29e6*(np.pi*.372**4/64))
-        elastic=7.37*(tilt+strap+(journal+land)/arm)
-        yield_screen=force*extension*(.78/2)/k
+        blade=force*extension**3/(3*E*k*3.81)
+        land=force*.75**3/(3*E*.100)
+        # Two press-fit bushes, .500 journal and .375 AF outboard end.
+        # Bound end compliance with an inscribed round for the hex.
+        span=12.525-10.49
+        overhang=(13.449+13.17372)/2-12.525
+        journal=force*overhang**2/(3*29e6)*(span/(np.pi*.5**4/64)+overhang/(np.pi*.375**4/64))
+        elastic=7.37*(tilt+blade+(journal+land)/arm)
+        yield_screen=force*extension*(.925/2)/k
         tray['two_stops' if count==2 else 'single_stop']=dict(reaction_lbf=force,arm_in=arm,
             strap_bend_screen_psi=yield_screen,post_I_in4=I,elastic_normal_in=elastic,
             post_bend_psi=(torque+tray['mass_kg']*5*g0/N*4.6)*max(x0+12.91,-10.85-x0)/count/I,
-            journal_play_in=.002*7.37/arm)
+            journal_play_in=.002*(1+2*overhang/span)*7.37/arm)
     return tray
 
 def tower_load(frame,arm,weights,s):

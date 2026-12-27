@@ -1,0 +1,52 @@
+{
+  "drive": {
+    "trayParts": 141,
+    "movingLb": 6.310432244791665,
+    "cgInRelativeToHinge": [
+      2.512153028458093,
+      9.600641934504495
+    ],
+    "peakGravityLbIn": 62.623922790558204,
+    "peakAtDegrees": 104.66354275260962,
+    "extendedGravityLbIn": 51.569616578005125,
+    "outerRadiusBoundLbIn": 77.63182679477568,
+    "assumedEfficiency": 0.724704663312,
+    "idealGravityA": 31.935590169632633,
+    "estimatedGravityA": 44.49230253494534,
+    "outerRadiusBoundA": 56.63177994447324,
+    "gravity": {
+      "pivotNm": 7.0755532078004215,
+      "chainDeltaLbf": 109.24207583159227,
+      "worstMeshLbf": 162.94731454882367,
+      "approxLewisKsi": 76.3815536947611,
+      "worstIdlerJournalKsi": 52.19720596700044,
+      "pivotHexTorsionKsi": 6.474757087054548,
+      "countershaftThreadRootKsi": 56.4225026096703
+    },
+    "at60StatorA": {
+      "pivotNm": 9.223853934076862,
+      "chainDeltaLbf": 142.41048315700507,
+      "worstMeshLbf": 212.4218678323904,
+      "approxLewisKsi": 99.572750546433,
+      "worstIdlerJournalKsi": 68.04547849004285,
+      "pivotHexTorsionKsi": 8.440642289818351,
+      "countershaftThreadRootKsi": 73.55367239595056
+    }
+  },
+  "support": {
+    "boltPitchIn": 1.5521774215117838,
+    "oneSideWeightLb": 6.310432244791665,
+    "boltDemandLbf": 25.58431579774529,
+    "boltThreadShearKsi": 0.8479530039223719,
+    "compositeBearingKsi": 0.4332286139657148,
+    "bladeBearingKsi": 0.3721355025126587,
+    "bladeNominalBendingKsi": 1.596891317589106,
+    "journalSpanIn": 2.035,
+    "overhangIn": 0.7863602362200002,
+    "innerBearingLbf": 193.7377378139558,
+    "outerBearingLbf": 26.64325983124847,
+    "peakProjectedBearingPsi": 1549.9019025116463,
+    "spindleNominalBendingKsi": 7.529981211426639,
+    "spindleNominalVonMisesKsi": 13.50807369884868
+  }
+}

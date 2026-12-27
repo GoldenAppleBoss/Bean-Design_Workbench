@@ -41,8 +41,11 @@ for(const [id,k,pos,color,roll] of parts){
  d.partReview[id]=[url?'Supplier STEP · '+k:'BEAN · bare 6061-T6 · '+(k.startsWith('Carrier')?'tap #10-32':k.startsWith('Indexed')?'locate over hoist screw head':'vented lens guard'),url,'','Frame']
  rows+=[id,k,'A05','Frame',k,i,...pos,...a,color].map(quote).join(',')+'\n'
  catalog+=[id,k,'A05',i,url||'BEAN vision mount'].map(quote).join(',')+'\n'
- const pt=emit("CARTESIAN_POINT('',("+pos.map(x=>(25.4*x).toFixed(8)).join(',')+"))"),axis=emit("DIRECTION('',(0.,0.,"+(roll?'-':'')+"1.))")
- const ref=emit("AXIS2_PLACEMENT_3D('',#"+pt+",#"+axis+",#14)");axes.push('#'+ref)
+ // CAD robot coordinates are inches. STEP uses (-Y, X - 2.55, Z) in mm.
+ const point=[-pos[1],pos[0]-2.55,pos[2]]
+ const pt=emit("CARTESIAN_POINT('',("+point.map(x=>(25.4*x).toFixed(8)).join(',')+"))"),axis=emit("DIRECTION('',(0.,0.,"+(roll?'-':'')+"1.))")
+ const xdir=emit("DIRECTION('',(0.,1.,0.))")
+ const ref=emit("AXIS2_PLACEMENT_3D('',#"+pt+",#"+axis+",#"+xdir+")");axes.push('#'+ref)
  const off=defs[k],usage=emit("NEXT_ASSEMBLY_USAGE_OCCURRENCE('"+id+"','"+id+" "+k+"','',#23843202,#"+(off+5)+",$)")
  const ps=emit("PRODUCT_DEFINITION_SHAPE('','',#"+usage+")"),tr=emit("ITEM_DEFINED_TRANSFORMATION('','',#"+(off+11)+",#"+ref+")")
  const rr=emit("(REPRESENTATION_RELATIONSHIP('','',#"+(off+10)+",#23843199)REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION(#"+tr+")SHAPE_REPRESENTATION_RELATIONSHIP())")

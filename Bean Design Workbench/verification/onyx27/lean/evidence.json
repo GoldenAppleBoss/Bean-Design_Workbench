@@ -1,19 +1,19 @@
 {
   "sha256": {
-    "onyx-r9.bin": "85ce3e8bc5e6a667bc2a77ce81c9b784c06c19d089c37f10bd2030adab7a602c",
-    "onyx-match.bin": "4d910d06a5a6161a5debfe1fe8138b727cacfe742ed6ba7821bbcd529729c44c",
-    "r9-parts.csv": "3c4c9b9660d90eff0dd976c08d8367b91535539196a9845293f89baab20db80f",
-    "Onyx-27.csv": "d9a89e4bb34fe58363874703aa4b97d60f3179627372df037be533088e4b7551",
-    "Onyx-27.delta.bin": "6a6869c60dbbed7606eb83056b13650592a02ca1b4f536fedf72e5eb0a3c4e0e"
+    "onyx-r9.bin": "9fd6b54c559b9ed872f1b6562a9297ded565362340fcf1f27d70d5a4944c5c0c",
+    "onyx-match.bin": "5d96375e171399f64e308b20cda1615cbd3e530063494e2f8a4c2717e3af80f4",
+    "r9-parts.csv": "471cd83ee25d3a10502ec6464f9f64ac9d2005388d76991d8d6f6b8013453c36",
+    "Onyx-27.csv": "edbb205733e334e23ef12d33413b69decb251fba4a0d03d35520406fa7eccf6f",
+    "Onyx-27.delta.bin": "cb5e1dc5ecee5cb0ef0a6594197c330f719111f378b6346ebf6eb74932e979e4"
   },
-  "stepSHA256": "913fb8b2a966a4b23d8f6353f0dbfee72874ea25f01bf0cae2aea983a2450d42",
-  "stepBytes": 897494329,
-  "stepNativeSolids": 1813,
-  "occurrenceCount": 3536,
+  "stepSHA256": "772d26afa1a9eb2b15078b2b02267f959e034e55270ac3b7b78d497195e9aea9",
+  "stepBytes": 900842711,
+  "stepNativeSolids": 1845,
+  "occurrenceCount": 3565,
   "subsystems": 10,
-  "productDefinitions": 1103,
-  "unchanged": 3007,
-  "retained": 3496,
+  "productDefinitions": 1135,
+  "unchanged": 2981,
+  "retained": 3493,
   "retired": [
     "S1606",
     "S1607",
@@ -64,7 +64,10 @@
     "V17R2P2_W87",
     "V17R2P2_B88",
     "V17R2P2_N89",
-    "V17R2P2_W90"
+    "V17R2P2_W90",
+    "DR-DOWELL-0",
+    "DR-DOWELR-0",
+    "T0342"
   ],
   "replaced": [
     "B0042",
@@ -75,6 +78,11 @@
     "B0074",
     "B0084",
     "B0088",
+    "DR-BUSHL-0",
+    "DR-BUSHR-0",
+    "DR-CAPR-0",
+    "DR-COLLARL-0",
+    "DR-COLLARR-0",
     "DR-E157B0-0",
     "DR-E162B0-0",
     "DR-E167B0-0",
@@ -100,8 +108,19 @@
     "DR-E248B4-0",
     "DR-FOOTL-0",
     "DR-FOOTR-0",
+    "DR-GEAR0-0",
+    "DR-GEAR1-0",
+    "DR-GEAR2-0",
+    "DR-LINKL-0",
+    "DR-LINKR-0",
+    "DR-LUGL-0",
+    "DR-LUGR-0",
     "DR-MOUNTL-0",
     "DR-MOUNTR-0",
+    "DR-PIN0-0",
+    "DR-PIN1-0",
+    "DR-PINL-0",
+    "DR-PINR-0",
     "H0041",
     "H0042",
     "H0043",
@@ -166,6 +185,9 @@
     "H0823",
     "H0826",
     "H0828",
+    "H0877",
+    "H0878",
+    "H0880",
     "K-1b0",
     "K-1b1",
     "K-1b2",
@@ -493,8 +515,10 @@
     "T0055",
     "T0056",
     "T0057",
+    "T0078",
     "T0091",
     "T0092",
+    "T0093",
     "T0094",
     "T0108",
     "T0121",
@@ -525,6 +549,8 @@
     "T0290",
     "T0291",
     "T0298",
+    "T0335",
+    "T0343",
     "V001",
     "V002",
     "V003",
@@ -557,7 +583,7 @@
     "VIS-L01",
     "VIS-R12"
   ],
-  "additions": 40,
+  "additions": 72,
   "nativeReimport": {
     "1913": {
       "firstOccurrence": "K-1s0",
@@ -1786,10 +1812,10 @@
     "1821": {
       "firstOccurrence": "DR-MOUNTL-0",
       "source": "DR-MOUNTL-0.step",
-      "volumeIn3": 6.896799349591769,
-      "areaIn2": 78.35974737961848,
-      "faces": 66,
-      "representation": 25400160
+      "volumeIn3": 6.732141395284563,
+      "areaIn2": 77.89281316676261,
+      "faces": 72,
+      "representation": 25400842
     },
     "1822": {
       "firstOccurrence": "DR-FOOTL-0",
@@ -1797,7 +1823,7 @@
       "volumeIn3": 1.025442149258875,
       "areaIn2": 10.464389804282023,
       "faces": 14,
-      "representation": 25401126
+      "representation": 25401808
     },
     "1101": {
       "firstOccurrence": "V17K44_WMP_L1",
@@ -1805,23 +1831,23 @@
       "volumeIn3": 2.485659595244814,
       "areaIn2": 33.445899755631366,
       "faces": 64,
-      "representation": 25406056
+      "representation": 25406738
     },
     "1662": {
       "firstOccurrence": "VIS-L01",
-      "source": "VIS-L01.step",
-      "volumeIn3": 2.649484876207435,
-      "areaIn2": 33.03752766658883,
-      "faces": 46,
-      "representation": 25409626
+      "source": "carrier.step",
+      "volumeIn3": 2.958933652721219,
+      "areaIn2": 31.750274594212705,
+      "faces": 28,
+      "representation": 25408992
     },
     "1829": {
       "firstOccurrence": "DR-MOUNTR-0",
       "source": "DR-MOUNTR-0.step",
-      "volumeIn3": 6.947409276265203,
-      "areaIn2": 78.28194897914476,
-      "faces": 62,
-      "representation": 25414530
+      "volumeIn3": 6.811114167013478,
+      "areaIn2": 77.98377266723719,
+      "faces": 66,
+      "representation": 25414380
     },
     "1830": {
       "firstOccurrence": "DR-FOOTR-0",
@@ -1829,7 +1855,7 @@
       "volumeIn3": 1.0254421492588746,
       "areaIn2": 10.464389804282023,
       "faces": 14,
-      "representation": 25415544
+      "representation": 25415394
     },
     "1061": {
       "firstOccurrence": "V17K44_WMP_R1",
@@ -1837,15 +1863,15 @@
       "volumeIn3": 2.4856595952448104,
       "areaIn2": 33.445899755631764,
       "faces": 64,
-      "representation": 25420550
+      "representation": 25420400
     },
     "1663": {
       "firstOccurrence": "VIS-R12",
-      "source": "VIS-R12.step",
-      "volumeIn3": 2.6494848762074388,
-      "areaIn2": 33.037527666588645,
-      "faces": 46,
-      "representation": 25424200
+      "source": "carrier-right.step",
+      "volumeIn3": 2.958933652721307,
+      "areaIn2": 31.750274594212797,
+      "faces": 28,
+      "representation": 25422734
     },
     "499": {
       "firstOccurrence": "H0814",
@@ -1853,7 +1879,15 @@
       "volumeIn3": 1.9743126734435341,
       "areaIn2": 24.334938486729445,
       "faces": 19,
-      "representation": 25425346
+      "representation": 25423880
+    },
+    "497": {
+      "firstOccurrence": "H0802",
+      "source": "H0802.step",
+      "volumeIn3": 0.06690462006647746,
+      "areaIn2": 1.9030151344206738,
+      "faces": 168,
+      "representation": 25439802
     },
     "750": {
       "firstOccurrence": "S2354",
@@ -1861,7 +1895,7 @@
       "volumeIn3": 3.126557523226988,
       "areaIn2": 61.570189762552275,
       "faces": 17,
-      "representation": 25426644
+      "representation": 25441100
     },
     "1503": {
       "firstOccurrence": "S0826",
@@ -1869,7 +1903,7 @@
       "volumeIn3": 10.620068689470697,
       "areaIn2": 102.77898794816544,
       "faces": 181,
-      "representation": 25440546
+      "representation": 25455002
     },
     "1509": {
       "firstOccurrence": "S1061",
@@ -1877,7 +1911,7 @@
       "volumeIn3": 13.509868731307266,
       "areaIn2": 121.432375718274,
       "faces": 188,
-      "representation": 25454764
+      "representation": 25469220
     },
     "1903": {
       "firstOccurrence": "S0757",
@@ -1885,7 +1919,7 @@
       "volumeIn3": 11.823727111799181,
       "areaIn2": 324.63359553326666,
       "faces": 198,
-      "representation": 25469852
+      "representation": 25484308
     },
     "1904": {
       "firstOccurrence": "S0992",
@@ -1893,7 +1927,7 @@
       "volumeIn3": 11.823727111806253,
       "areaIn2": 324.6335955332756,
       "faces": 198,
-      "representation": 25484892
+      "representation": 25499348
     },
     "1899": {
       "firstOccurrence": "S0615",
@@ -1901,7 +1935,7 @@
       "volumeIn3": 13.382009670917231,
       "areaIn2": 375.1488413482274,
       "faces": 211,
-      "representation": 25501888
+      "representation": 25516344
     },
     "1900": {
       "firstOccurrence": "S0850",
@@ -1909,7 +1943,7 @@
       "volumeIn3": 13.382009670920455,
       "areaIn2": 375.1488413482002,
       "faces": 211,
-      "representation": 25519020
+      "representation": 25533476
     },
     "1901": {
       "firstOccurrence": "S0686",
@@ -1917,7 +1951,7 @@
       "volumeIn3": 15.238344944353678,
       "areaIn2": 408.90704063162195,
       "faces": 263,
-      "representation": 25539896
+      "representation": 25554352
     },
     "1902": {
       "firstOccurrence": "S0921",
@@ -1925,7 +1959,7 @@
       "volumeIn3": 15.238344944361424,
       "areaIn2": 408.90704063158574,
       "faces": 263,
-      "representation": 25560936
+      "representation": 25575392
     },
     "2001": {
       "firstOccurrence": "B0042",
@@ -1933,7 +1967,7 @@
       "volumeIn3": 2.3359130836374558,
       "areaIn2": 43.28575999885314,
       "faces": 53,
-      "representation": 25565264
+      "representation": 25579720
     },
     "2002": {
       "firstOccurrence": "B0070",
@@ -1941,7 +1975,7 @@
       "volumeIn3": 2.3359130836374558,
       "areaIn2": 43.28575999885314,
       "faces": 53,
-      "representation": 25569592
+      "representation": 25584048
     },
     "2003": {
       "firstOccurrence": "B0056",
@@ -1949,7 +1983,7 @@
       "volumeIn3": 1.4328792363465042,
       "areaIn2": 27.076856212734977,
       "faces": 44,
-      "representation": 25573142
+      "representation": 25587598
     },
     "2004": {
       "firstOccurrence": "B0084",
@@ -1957,7 +1991,7 @@
       "volumeIn3": 1.4328792363465042,
       "areaIn2": 27.076856212734977,
       "faces": 44,
-      "representation": 25576692
+      "representation": 25591148
     },
     "1577": {
       "firstOccurrence": "H0534",
@@ -1965,7 +1999,7 @@
       "volumeIn3": 3.4876146447572713,
       "areaIn2": 50.7561517422492,
       "faces": 36,
-      "representation": 25579656
+      "representation": 25594112
     },
     "733": {
       "firstOccurrence": "H0548",
@@ -1973,7 +2007,7 @@
       "volumeIn3": 2.940894540514443,
       "areaIn2": 51.91034314752917,
       "faces": 28,
-      "representation": 25581798
+      "representation": 25596254
     },
     "732": {
       "firstOccurrence": "H0525",
@@ -1981,7 +2015,7 @@
       "volumeIn3": 1.4402185567410544,
       "areaIn2": 23.137446844373436,
       "faces": 26,
-      "representation": 25583422
+      "representation": 25597878
     },
     "734": {
       "firstOccurrence": "H0539",
@@ -1989,7 +2023,7 @@
       "volumeIn3": 1.4402185567410544,
       "areaIn2": 23.137446844373436,
       "faces": 26,
-      "representation": 25585046
+      "representation": 25599502
     },
     "232": {
       "firstOccurrence": "R0004",
@@ -1997,7 +2031,7 @@
       "volumeIn3": 1.0844680251101073,
       "areaIn2": 14.38093145529254,
       "faces": 17,
-      "representation": 25586310
+      "representation": 25600766
     },
     "236": {
       "firstOccurrence": "R0011",
@@ -2005,7 +2039,7 @@
       "volumeIn3": 1.0844680251101073,
       "areaIn2": 14.38093145529254,
       "faces": 17,
-      "representation": 25587574
+      "representation": 25602030
     },
     "686": {
       "firstOccurrence": "S0849",
@@ -2013,7 +2047,7 @@
       "volumeIn3": 1.8439460442520117,
       "areaIn2": 30.269127757735955,
       "faces": 38,
-      "representation": 25590700
+      "representation": 25605156
     },
     "2005": {
       "firstOccurrence": "R0002",
@@ -2021,7 +2055,7 @@
       "volumeIn3": 1.30279469984336,
       "areaIn2": 21.91012349427864,
       "faces": 216,
-      "representation": 25611252
+      "representation": 25625708
     },
     "2006": {
       "firstOccurrence": "R0003",
@@ -2029,7 +2063,7 @@
       "volumeIn3": 1.2737068507583977,
       "areaIn2": 21.860122488541148,
       "faces": 216,
-      "representation": 25631804
+      "representation": 25646260
     },
     "2007": {
       "firstOccurrence": "R0009",
@@ -2037,7 +2071,7 @@
       "volumeIn3": 1.3027946998433813,
       "areaIn2": 21.910123494279112,
       "faces": 216,
-      "representation": 25652356
+      "representation": 25666812
     },
     "2008": {
       "firstOccurrence": "R0010",
@@ -2045,7 +2079,7 @@
       "volumeIn3": 1.273706850758375,
       "areaIn2": 21.8601224885411,
       "faces": 216,
-      "representation": 25672908
+      "representation": 25687364
     },
     "2009": {
       "firstOccurrence": "V17R2P1_W81",
@@ -2053,7 +2087,7 @@
       "volumeIn3": 0.003808053309802454,
       "areaIn2": 0.30143483336424065,
       "faces": 4,
-      "representation": 25673106
+      "representation": 25687562
     },
     "2010": {
       "firstOccurrence": "V29-TAKE-R-BASE",
@@ -2061,7 +2095,7 @@
       "volumeIn3": 0.9062446435969443,
       "areaIn2": 17.878483926040214,
       "faces": 52,
-      "representation": 25677241
+      "representation": 25691697
     },
     "2011": {
       "firstOccurrence": "S1539",
@@ -2069,7 +2103,7 @@
       "volumeIn3": 0.006616256567614292,
       "areaIn2": 0.29805096886993704,
       "faces": 8,
-      "representation": 25677589
+      "representation": 25692045
     },
     "2012": {
       "firstOccurrence": "V29-TAKE-R-LOW-PIN",
@@ -2077,7 +2111,7 @@
       "volumeIn3": 0.05071220750800052,
       "areaIn2": 1.5804221666855076,
       "faces": 7,
-      "representation": 25677939
+      "representation": 25692395
     },
     "2013": {
       "firstOccurrence": "V29-TAKE-R-LOW-ROLL",
@@ -2085,7 +2119,7 @@
       "volumeIn3": 0.43398477237440775,
       "areaIn2": 4.158670977890851,
       "faces": 8,
-      "representation": 25678349
+      "representation": 25692805
     },
     "2014": {
       "firstOccurrence": "V29-TAKE-R-LOW-CAP",
@@ -2093,7 +2127,7 @@
       "volumeIn3": 0.011252870725893524,
       "areaIn2": 0.5916875603771103,
       "faces": 4,
-      "representation": 25678547
+      "representation": 25693003
     },
     "2015": {
       "firstOccurrence": "V29-TAKE-R-LOW-BOLT",
@@ -2101,7 +2135,7 @@
       "volumeIn3": 0.07281112987971947,
       "areaIn2": 1.3714394303458657,
       "faces": 13,
-      "representation": 25679270
+      "representation": 25693726
     },
     "2016": {
       "firstOccurrence": "V29-TAKE-R-LOW-NUT",
@@ -2109,7 +2143,7 @@
       "volumeIn3": 0.03143394313181843,
       "areaIn2": 0.996009288614539,
       "faces": 11,
-      "representation": 25679946
+      "representation": 25694402
     },
     "2017": {
       "firstOccurrence": "V29-TAKE-R-HIGH-PIN",
@@ -2117,7 +2151,7 @@
       "volumeIn3": 0.15551024064461466,
       "areaIn2": 2.8354884317947127,
       "faces": 7,
-      "representation": 25680269
+      "representation": 25694725
     },
     "2018": {
       "firstOccurrence": "V29-TAKE-R-HIGH-BOLT",
@@ -2125,7 +2159,447 @@
       "volumeIn3": 0.09735482248589021,
       "areaIn2": 1.7641385120446151,
       "faces": 13,
-      "representation": 25681010
+      "representation": 25695466
+    },
+    "1825": {
+      "firstOccurrence": "DR-BUSHL-0",
+      "source": "DR-BUSHL-0.step",
+      "volumeIn3": 0.02721816970207982,
+      "areaIn2": 1.1028890877656112,
+      "faces": 4,
+      "representation": 25695808
+    },
+    "2019": {
+      "firstOccurrence": "P30-OUT-L",
+      "source": "P30-OUT-L.step",
+      "volumeIn3": 0.027218169702080033,
+      "areaIn2": 1.1028890877656194,
+      "faces": 4,
+      "representation": 25696006
+    },
+    "2020": {
+      "firstOccurrence": "P30-SHCS-L0",
+      "source": "P30-SHCS-L0.step",
+      "volumeIn3": 0.0728628174883947,
+      "areaIn2": 1.3826551087856684,
+      "faces": 12,
+      "representation": 25696676
+    },
+    "2021": {
+      "firstOccurrence": "P30-WASH-L0",
+      "source": "P30-WASH-L0.step",
+      "volumeIn3": 0.015073471507667047,
+      "areaIn2": 0.6703985935164788,
+      "faces": 4,
+      "representation": 25696874
+    },
+    "2022": {
+      "firstOccurrence": "P30-NUT-L0",
+      "source": "P30-NUT-L0.step",
+      "volumeIn3": 0.029168822432443526,
+      "areaIn2": 0.8085862344633102,
+      "faces": 9,
+      "representation": 25697468
+    },
+    "2023": {
+      "firstOccurrence": "P30-SHCS-L1",
+      "source": "P30-SHCS-L1.step",
+      "volumeIn3": 0.07286281748839472,
+      "areaIn2": 1.3826551087856684,
+      "faces": 12,
+      "representation": 25698138
+    },
+    "2024": {
+      "firstOccurrence": "P30-WASH-L1",
+      "source": "P30-WASH-L1.step",
+      "volumeIn3": 0.01507347150766704,
+      "areaIn2": 0.6703985935164788,
+      "faces": 4,
+      "representation": 25698336
+    },
+    "2025": {
+      "firstOccurrence": "P30-NUT-L1",
+      "source": "P30-NUT-L1.step",
+      "volumeIn3": 0.029168822432443512,
+      "areaIn2": 0.8085862344633102,
+      "faces": 9,
+      "representation": 25698930
+    },
+    "1823": {
+      "firstOccurrence": "DR-LINKL-0",
+      "source": "DR-LINKL-0.step",
+      "volumeIn3": 1.7108369859469421,
+      "areaIn2": 17.09930000504144,
+      "faces": 36,
+      "representation": 25701674
+    },
+    "1833": {
+      "firstOccurrence": "DR-BUSHR-0",
+      "source": "DR-BUSHR-0.step",
+      "volumeIn3": 0.027218169702078618,
+      "areaIn2": 1.1028890877654949,
+      "faces": 4,
+      "representation": 25701888
+    },
+    "2026": {
+      "firstOccurrence": "P30-OUT-R",
+      "source": "P30-OUT-R.step",
+      "volumeIn3": 0.02721816970207886,
+      "areaIn2": 1.1028890877655029,
+      "faces": 4,
+      "representation": 25702102
+    },
+    "2027": {
+      "firstOccurrence": "P30-SHCS-R0",
+      "source": "P30-SHCS-R0.step",
+      "volumeIn3": 0.07286281748838974,
+      "areaIn2": 1.3826551087855252,
+      "faces": 12,
+      "representation": 25702800
+    },
+    "2028": {
+      "firstOccurrence": "P30-WASH-R0",
+      "source": "P30-WASH-R0.step",
+      "volumeIn3": 0.01507347150766639,
+      "areaIn2": 0.6703985935164567,
+      "faces": 4,
+      "representation": 25703014
+    },
+    "2029": {
+      "firstOccurrence": "P30-NUT-R0",
+      "source": "P30-NUT-R0.step",
+      "volumeIn3": 0.029168822432444376,
+      "areaIn2": 0.8085862344632826,
+      "faces": 9,
+      "representation": 25703600
+    },
+    "2030": {
+      "firstOccurrence": "P30-SHCS-R1",
+      "source": "P30-SHCS-R1.step",
+      "volumeIn3": 0.07286281748838974,
+      "areaIn2": 1.3826551087855252,
+      "faces": 12,
+      "representation": 25704298
+    },
+    "2031": {
+      "firstOccurrence": "P30-WASH-R1",
+      "source": "P30-WASH-R1.step",
+      "volumeIn3": 0.015073471507666383,
+      "areaIn2": 0.6703985935164567,
+      "faces": 4,
+      "representation": 25704512
+    },
+    "2032": {
+      "firstOccurrence": "P30-NUT-R1",
+      "source": "P30-NUT-R1.step",
+      "volumeIn3": 0.029168822432444393,
+      "areaIn2": 0.8085862344632826,
+      "faces": 9,
+      "representation": 25705098
+    },
+    "1831": {
+      "firstOccurrence": "DR-LINKR-0",
+      "source": "DR-LINKR-0.step",
+      "volumeIn3": 1.7108369859648913,
+      "areaIn2": 17.099300005105025,
+      "faces": 36,
+      "representation": 25707906
+    },
+    "1826": {
+      "firstOccurrence": "DR-PINL-0",
+      "source": "DR-PINL-0.step",
+      "volumeIn3": 0.533757072312418,
+      "areaIn2": 5.924977241340065,
+      "faces": 21,
+      "representation": 25709164
+    },
+    "1827": {
+      "firstOccurrence": "DR-LUGL-0",
+      "source": "DR-LUGL-0.step",
+      "volumeIn3": 0.08098379810650527,
+      "areaIn2": 2.0445182209255734,
+      "faces": 4,
+      "representation": 25709362
+    },
+    "1828": {
+      "firstOccurrence": "DR-COLLARL-0",
+      "source": "DR-COLLARL-0.step",
+      "volumeIn3": 0.010339609741494839,
+      "areaIn2": 0.5310799549040565,
+      "faces": 4,
+      "representation": 25709560
+    },
+    "2033": {
+      "firstOccurrence": "PIV-SCREW-L-IN",
+      "source": "PIV-SCREW-L-IN.step",
+      "volumeIn3": 0.021042430387363628,
+      "areaIn2": 0.5911634112367813,
+      "faces": 13,
+      "representation": 25710313
+    },
+    "2034": {
+      "firstOccurrence": "PIV-WASHER-L-OUT",
+      "source": "PIV-WASHER-L-OUT.step",
+      "volumeIn3": 0.010339609741494839,
+      "areaIn2": 0.5310799549040565,
+      "faces": 4,
+      "representation": 25710511
+    },
+    "2035": {
+      "firstOccurrence": "PIV-SCREW-L-OUT",
+      "source": "PIV-SCREW-L-OUT.step",
+      "volumeIn3": 0.0210424303873649,
+      "areaIn2": 0.5911634112368359,
+      "faces": 13,
+      "representation": 25711235
+    },
+    "1834": {
+      "firstOccurrence": "DR-PINR-0",
+      "source": "DR-PINR-0.step",
+      "volumeIn3": 0.5337570723123848,
+      "areaIn2": 5.9249772413395965,
+      "faces": 21,
+      "representation": 25712501
+    },
+    "1835": {
+      "firstOccurrence": "DR-LUGR-0",
+      "source": "DR-LUGR-0.step",
+      "volumeIn3": 0.08098379810607173,
+      "areaIn2": 2.044518220916145,
+      "faces": 4,
+      "representation": 25712715
+    },
+    "1837": {
+      "firstOccurrence": "DR-CAPR-0",
+      "source": "DR-CAPR-0.step",
+      "volumeIn3": 0.029549817461870652,
+      "areaIn2": 0.8916552086697698,
+      "faces": 9,
+      "representation": 25713309
+    },
+    "1836": {
+      "firstOccurrence": "DR-COLLARR-0",
+      "source": "DR-COLLARR-0.step",
+      "volumeIn3": 0.010339609741494839,
+      "areaIn2": 0.5310799549040565,
+      "faces": 4,
+      "representation": 25713507
+    },
+    "2036": {
+      "firstOccurrence": "PIV-SCREW-R-IN",
+      "source": "PIV-SCREW-R-IN.step",
+      "volumeIn3": 0.0210424303873649,
+      "areaIn2": 0.5911634112368359,
+      "faces": 13,
+      "representation": 25714231
+    },
+    "2037": {
+      "firstOccurrence": "PIV-WASHER-R-OUT",
+      "source": "PIV-WASHER-R-OUT.step",
+      "volumeIn3": 0.010339609741494839,
+      "areaIn2": 0.5310799549040565,
+      "faces": 4,
+      "representation": 25714429
+    },
+    "2038": {
+      "firstOccurrence": "PIV-SCREW-R-OUT",
+      "source": "PIV-SCREW-R-OUT.step",
+      "volumeIn3": 0.021042430387363628,
+      "areaIn2": 0.5911634112367813,
+      "faces": 13,
+      "representation": 25715182
+    },
+    "535": {
+      "firstOccurrence": "H0878",
+      "source": "H0878.step",
+      "volumeIn3": 0.07888029583587003,
+      "areaIn2": 1.9645389540144989,
+      "faces": 163,
+      "representation": 25730748
+    },
+    "1817": {
+      "firstOccurrence": "DR-GEAR0-0",
+      "source": "DR-GEAR0-0.step",
+      "volumeIn3": 0.0803689097849585,
+      "areaIn2": 1.951577192876367,
+      "faces": 163,
+      "representation": 25746314
+    },
+    "1819": {
+      "firstOccurrence": "DR-GEAR1-0",
+      "source": "DR-GEAR1-0.step",
+      "volumeIn3": 0.08036890978640823,
+      "areaIn2": 1.951577192919187,
+      "faces": 163,
+      "representation": 25761880
+    },
+    "1820": {
+      "firstOccurrence": "DR-GEAR2-0",
+      "source": "DR-GEAR2-0.step",
+      "volumeIn3": 0.06527280006540025,
+      "areaIn2": 1.8764999394234396,
+      "faces": 168,
+      "representation": 25777802
+    },
+    "1816": {
+      "firstOccurrence": "DR-PIN0-0",
+      "source": "DR-PIN0-0.step",
+      "volumeIn3": 0.012722193609977154,
+      "areaIn2": 0.3779273130415626,
+      "faces": 5,
+      "representation": 25778006
+    },
+    "1818": {
+      "firstOccurrence": "DR-PIN1-0",
+      "source": "DR-PIN1-0.step",
+      "volumeIn3": 0.01272219360997707,
+      "areaIn2": 0.3779273130415626,
+      "faces": 5,
+      "representation": 25778210
+    },
+    "537": {
+      "firstOccurrence": "H0880",
+      "source": "H0880.step",
+      "volumeIn3": 0.021677597796997135,
+      "areaIn2": 0.6462334628250838,
+      "faces": 6,
+      "representation": 25778498
+    },
+    "2039": {
+      "firstOccurrence": "PIV-IDLER-WASHER",
+      "source": "PIV-IDLER-WASHER.step",
+      "volumeIn3": 0.0011275176033733886,
+      "areaIn2": 0.12067485700969342,
+      "faces": 4,
+      "representation": 25778696
+    },
+    "2040": {
+      "firstOccurrence": "PIV-IDLER-SCREW",
+      "source": "PIV-IDLER-SCREW.step",
+      "volumeIn3": 0.005583137117824333,
+      "areaIn2": 0.24578627662392186,
+      "faces": 12,
+      "representation": 25779378
+    },
+    "577": {
+      "firstOccurrence": "T0093",
+      "source": "T0093.step",
+      "volumeIn3": 0.5560139685348577,
+      "areaIn2": 5.994250937566444,
+      "faces": 23,
+      "representation": 25780726
+    },
+    "2041": {
+      "firstOccurrence": "PIV-WASHER-INPUT-IN",
+      "source": "PIV-WASHER-INPUT-IN.step",
+      "volumeIn3": 0.010339609741494829,
+      "areaIn2": 0.5310799549040552,
+      "faces": 4,
+      "representation": 25780924
+    },
+    "2042": {
+      "firstOccurrence": "PIV-SCREW-INPUT-IN",
+      "source": "PIV-SCREW-INPUT-IN.step",
+      "volumeIn3": 0.021042430387362226,
+      "areaIn2": 0.5911634112367206,
+      "faces": 13,
+      "representation": 25781677
+    },
+    "2043": {
+      "firstOccurrence": "PIV-WASHER-INPUT-OUT",
+      "source": "PIV-WASHER-INPUT-OUT.step",
+      "volumeIn3": 0.01661886805785745,
+      "areaIn2": 0.8026706398068912,
+      "faces": 4,
+      "representation": 25781875
+    },
+    "2044": {
+      "firstOccurrence": "PIV-SCREW-INPUT-OUT",
+      "source": "PIV-SCREW-INPUT-OUT.step",
+      "volumeIn3": 0.021042430387363486,
+      "areaIn2": 0.5911634112367758,
+      "faces": 13,
+      "representation": 25782599
+    },
+    "1536": {
+      "firstOccurrence": "H0877",
+      "source": "H0877.step",
+      "volumeIn3": 0.5383114311592344,
+      "areaIn2": 11.093860745498372,
+      "faces": 19,
+      "representation": 25783643
+    },
+    "2045": {
+      "firstOccurrence": "PIV-BUSH-INPUT-0",
+      "source": "PIV-BUSH-INPUT-0.step",
+      "volumeIn3": 0.027218169702080026,
+      "areaIn2": 1.1028890877656194,
+      "faces": 4,
+      "representation": 25783841
+    },
+    "2046": {
+      "firstOccurrence": "PIV-BUSH-INPUT-1",
+      "source": "PIV-BUSH-INPUT-1.step",
+      "volumeIn3": 0.027218169702080006,
+      "areaIn2": 1.1028890877656194,
+      "faces": 4,
+      "representation": 25784039
+    },
+    "2047": {
+      "firstOccurrence": "T0335",
+      "source": "T0335.step",
+      "volumeIn3": 0.40725654264267347,
+      "areaIn2": 5.578794732394016,
+      "faces": 17,
+      "representation": 25785067
+    },
+    "571": {
+      "firstOccurrence": "T0078",
+      "source": "T0078.step",
+      "volumeIn3": 0.03890328965179885,
+      "areaIn2": 1.197507236838279,
+      "faces": 16,
+      "representation": 25786107
+    },
+    "2048": {
+      "firstOccurrence": "PIV-WASHER-OUTPUT",
+      "source": "PIV-WASHER-OUTPUT.step",
+      "volumeIn3": 0.016618868057857457,
+      "areaIn2": 0.8026706398068912,
+      "faces": 4,
+      "representation": 25786305
+    },
+    "2049": {
+      "firstOccurrence": "PIV-SCREW-OUTPUT",
+      "source": "PIV-SCREW-OUTPUT.step",
+      "volumeIn3": 0.02104243038736287,
+      "areaIn2": 0.5911634112369085,
+      "faces": 13,
+      "representation": 25787029
+    },
+    "2050": {
+      "firstOccurrence": "T0343",
+      "source": "T0343.step",
+      "volumeIn3": 0.7552666190956574,
+      "areaIn2": 13.892351277606508,
+      "faces": 14,
+      "representation": 25787677
+    },
+    "2051": {
+      "firstOccurrence": "PIV-BUSH-OUTPUT-0",
+      "source": "PIV-BUSH-OUTPUT-0.step",
+      "volumeIn3": 0.027218169702080075,
+      "areaIn2": 1.1028890877656194,
+      "faces": 4,
+      "representation": 25787875
+    },
+    "2052": {
+      "firstOccurrence": "PIV-BUSH-OUTPUT-1",
+      "source": "PIV-BUSH-OUTPUT-1.step",
+      "volumeIn3": 0.02721816970208006,
+      "areaIn2": 1.1028890877656194,
+      "faces": 4,
+      "representation": 25788073
     }
   }
 }

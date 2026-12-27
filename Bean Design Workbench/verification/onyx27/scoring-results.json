@@ -1,7 +1,7 @@
 {
-  "step_sha256": "913fb8b2a966a4b23d8f6353f0dbfee72874ea25f01bf0cae2aea983a2450d42",
-  "cad_sha256": "85ce3e8bc5e6a667bc2a77ce81c9b784c06c19d089c37f10bd2030adab7a602c",
-  "inspector_sha256": "dada7564f7298523643fa233020738ee8e004a586138d07790d2cd3a9dd7fef7",
+  "step_sha256": "772d26afa1a9eb2b15078b2b02267f959e034e55270ac3b7b78d497195e9aea9",
+  "cad_sha256": "9fd6b54c559b9ed872f1b6562a9297ded565362340fcf1f27d70d5a4944c5c0c",
+  "inspector_sha256": "20fa5a859b04d87a2746b18ad5bb0e18a1effd37946e9a40f0278fa92fd455bf",
   "browser_command": "node verification/onyx27/inspector.cjs",
   "baseline": "2f1e7cf",
   "units": {
@@ -595,7 +595,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.5075910091400146
+      "z": 0.5075557231903076
     },
     {
       "name": "high",
@@ -609,7 +609,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.8377264142036438
+      "z": 0.8374960422515869
     },
     {
       "name": "slot",
@@ -623,7 +623,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.024896247312426567
+      "z": 0.02490250952541828
     },
     {
       "name": "low-floor",
@@ -665,7 +665,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.02508769929409027
+      "z": 0.02492581494152546
     },
     {
       "name": "gem",

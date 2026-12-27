@@ -9,7 +9,10 @@ assert base64.b64decode(html.split('id="asset-onyx-r9">')[1].split('<')[0])==cad
 assert Path('dist/assets/robots/onyx-r9.bin').read_bytes()==cad
 meta=json.loads(Path('dist/step/Onyx-27.json').read_bytes())
 assert meta['sha']==hashlib.sha256(cad).hexdigest() and meta['sha'] in html
-assert len(model['items'])==meta['parts']==3536
+assert len(model['items'])==meta['parts']==len({item[0] for item in model['items']})
+for key,y in [('VIS-L01',8.65),('VIS-R12',-8.65)]:
+    carrier,=[item for item in model['items'] if item[0]==key]
+    assert carrier[2]=='Frame' and carrier[5:7]==[[16.62,y,15.45],[0,0,0]],key
 assert json.loads(gzip.decompress(Path('dist/play/onyx-match.bin').read_bytes()))['items']==model['items']
 def rotate(ang,xyz):
     for i,angle in enumerate(ang):
@@ -28,6 +31,8 @@ for key,name,link,m,c,pos,ang,*_ in model['items']:
     sign=int(np.sign(pos[1]))
     if key.startswith('VIS-'):
         assert link=='Frame' and hi[0]<18.1
+        if key in ('VIS-L01','VIS-R12'):
+            assert np.allclose([lo[0],hi[0],max(abs(xyz[:,1]))],[16.37,17.08,11.82],atol=.001),key
         kit.append([name,sign,c,xyz.round(4).flatten().tolist(),t])
     elif hi[0]>13 and hi[2]>8 and lo[2]<21 and max(abs(xyz[:,1]))>6:
         context.append([name,sign,xyz.round(4).flatten().tolist(),t])

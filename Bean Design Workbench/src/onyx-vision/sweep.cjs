@@ -21,7 +21,11 @@ function configure(d,angles){
    const [v,t]=d.mesh[i]
    return {id,k,t,v,matrix,box:meshes[i].clone().applyMatrix4(matrix)}
  })
- const kit=d.items.filter(p=>p[0].startsWith('VIS-')&&!p[1].startsWith('Carrier')&&!p[1].startsWith('Indexed')).map(([id,,k,i,,pos,r])=>meshes[i].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))).expandByScalar(.002))
+ // Split the stepped carriers and caps below. Identify them by occurrence
+ // so a change of description cannot introduce a solid box across the cutouts.
+ const split=new Set(['VIS-L01','VIS-R12','VIS-L02','VIS-R13'])
+ for(const id of split)if(!d.items.some(p=>p[0]===id))throw Error('Missing '+id)
+ const kit=d.items.filter(p=>p[0].startsWith('VIS-')&&!split.has(p[0])).map(([id,,k,i,,pos,r])=>meshes[i].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))).expandByScalar(.002))
  for(const s of [-1,1])for(const [x,X,y,Y,h] of [[16.37,16.62,6.97,10.46,1.66],[16.37,17.08,10.32,10.55,1],[16.88,17.08,10.55,11.82,1]]){
    kit.push(new T.Box3(vec([x,s>0?y:-Y,15.45-h]),vec([X,s>0?Y:-y,15.45+h])).expandByScalar(.002))
  }

@@ -48,6 +48,8 @@ def sub(a,b):
  s=s.replace(a,b)
 sub(re.search(r'const current=new Set\(\[.*?\]\)',s)[0],'const current=new Set('+json.dumps(keys,separators=(',',':'))+')')
 sub(re.search(r' const cells=\[.*\]',s)[0],' const cells='+json.dumps(grid,separators=(',',':')))
+# Each gear rotates on its own shaft. Frame clustering freezes the idlers in the contact sweep.
+sub("'Elbow','Tray','Low','High'","'Elbow','Tray','TrayInput','TrayIdler','GearA','GearB','Low','High'")
 l=re.search(r'const detail27=new Set\((\[.*?\])\)',s)
 detail=sorted((set(json.loads(l[1]))|set(keys))-set(d['removed']))
 sub(l[0],'const detail27=new Set('+json.dumps(detail,separators=(',',':'))+')')

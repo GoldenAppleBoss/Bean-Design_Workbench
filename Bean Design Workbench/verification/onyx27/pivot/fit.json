@@ -1,0 +1,48 @@
+{
+  "assembly": {
+    "driveParts": 38,
+    "neighborsAfterBroadPhase": 160,
+    "seats": 47,
+    "idlerNominalRadialClearanceIn": 0.0002493591943875245,
+    "unexpectedStowedContacts": 0
+  },
+  "gears": {
+    "samplesPerPair": 73,
+    "approachTravelIn": 0.00165,
+    "flanks": [
+      {
+        "pair": [
+          "H0802",
+          "H0878"
+        ],
+        "minIn": 0.0014113585484838887,
+        "maxIn": 0.0014176626396217547
+      },
+      {
+        "pair": [
+          "H0878",
+          "DR-GEAR0-0"
+        ],
+        "minIn": 0.001411188209146209,
+        "maxIn": 0.0014180383920688994
+      },
+      {
+        "pair": [
+          "DR-GEAR0-0",
+          "DR-GEAR1-0"
+        ],
+        "minIn": 0.0014108363665978477,
+        "maxIn": 0.0014185191384491875
+      },
+      {
+        "pair": [
+          "DR-GEAR1-0",
+          "DR-GEAR2-0"
+        ],
+        "minIn": 0.0014105760427157855,
+        "maxIn": 0.0014192521227658795
+      }
+    ],
+    "nominalContactRatio": 1.5568383033751587
+  }
+}

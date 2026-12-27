@@ -93,13 +93,13 @@ D22,A09,Roller spacer 1.4,R14-gap1.4,0.09681,0.003987,0.0,R14 material 1140 kg/m
 D23,A09,Roller spacer 1.4,R14-gap1.4,0.09681,0.003987,0.0,R14 material 1140 kg/m3
 D24,A09,Roller spacer 0.470,V19-0470,0.0325,0.001339,0.0,R14 material 1140 kg/m3
 D25,A09,Roller spacer 0.6,R14-gap0.6,0.04149,0.001709,0.0,R14 material 1140 kg/m3
-DR-BUSHL-0,A09,Pivot bronze sleeve,Bronze,0.015301,0.004754,0.0,CAD 8600 kg/m3
-DR-BUSHR-0,A09,Pivot bronze sleeve,Bronze,0.015301,0.004754,0.0,CAD 8600 kg/m3
-DR-CAPR-0,A09,Pivot inner retention,Steel,0.018023,0.005111,0.0,CAD 7850 kg/m3
-DR-COLLARL-0,A09,Pivot retention,Steel,0.01562,0.00443,0.0,CAD 7850 kg/m3
-DR-COLLARR-0,A09,Pivot retention,Steel,0.01562,0.00443,0.0,CAD 7850 kg/m3
-DR-DOWELL-0,A09,Flush welded locating pin,Steel,0.020845,0.005912,0.0,CAD 7850 kg/m3
-DR-DOWELR-0,A09,Flush welded locating pin,Steel,0.020845,0.005912,0.0,CAD 7850 kg/m3
+DR-BUSHL-0,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.0064899,0.0017359,STEP at 6600 kg/m3
+DR-BUSHR-0,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.0064899,0.0017359,STEP at 6600 kg/m3
+DR-CAPR-0,A09,Broached idle spindle thrust ring,4340 Q&T,0.0295498,0.0083803,0.0032693,STEP at 7850 kg/m3
+DR-COLLARL-0,A09,Hardened thrust washer L-IN,4340 Q&T,0.0103396,0.0029323,-0.0014977,STEP at 7850 kg/m3
+DR-COLLARR-0,A09,Hardened thrust washer R-IN,4340 Q&T,0.0103396,0.0029323,-0.0014977,STEP at 7850 kg/m3
+DR-DOWELL-0,A09,,,0,0,-0.005912,Removed
+DR-DOWELR-0,A09,,,0,0,-0.005912,Removed
 DR-E142B0-0,A09,1678-24-P-0813,6061-T6,0.111787,0.010904,0.0,CAD 2700 kg/m3
 DR-E143B0-0,A09,6455K43_Plastic Ball Bearing,Steel,0.007453,0.002114,0.0,CAD 7850 kg/m3
 DR-E144B0-0,A09,6455K43_Plastic Ball Bearing,Steel,0.00745,0.002113,0.0,CAD 7850 kg/m3
@@ -211,9 +211,9 @@ DR-E248B7-0,A09,Citrus E0800 body 7,6061-T6,0.687918,0.067102,0.0,CAD 2700 kg/m3
 DR-E248B9-0,A09,Citrus E0800 body 9,6061-T6,0.442208,0.043135,0.0,CAD 2700 kg/m3
 DR-FOOTL-0,A09,Perimeter hinge saddle shoe,6061-T6,1.0254421,0.1000254,-0.0585916,STEP at 2700 kg/m3
 DR-FOOTR-0,A09,Perimeter hinge saddle shoe,6061-T6,1.0254421,0.1000254,-0.0585916,STEP at 2700 kg/m3
-DR-GEAR0-0,A09,Deployment 20T 24DP,Steel,0.076947,0.021822,0.0,CAD 7850 kg/m3
-DR-GEAR1-0,A09,Deployment 20T 24DP,Steel,0.076948,0.021822,0.0,CAD 7850 kg/m3
-DR-GEAR2-0,A09,Deployment 20T 24DP,Steel,0.064033,0.01816,0.0,CAD 7850 kg/m3
+DR-GEAR0-0,A09,"Deployment 20T 24DP gear, .188 journal",4340 Q&T,0.0803689,0.0227926,0.0009706,STEP at 7850 kg/m3
+DR-GEAR1-0,A09,"Deployment 20T 24DP gear, .188 journal",4340 Q&T,0.0803689,0.0227926,0.0009706,STEP at 7850 kg/m3
+DR-GEAR2-0,A09,"Deployment 20T 24DP gear, .3755 AF",4340 Q&T,0.0652728,0.0185113,0.0003513,STEP at 7850 kg/m3
 DR-INSERT0-0,A09,Bonded wheel insert,6061-T6,0.168071,0.016394,0.0,CAD 2700 kg/m3
 DR-INSERT1-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m3
 DR-INSERT2-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m3
@@ -223,17 +223,17 @@ DR-INSERT5-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m
 DR-INSERT6-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m3
 DR-INSERT7-0,A09,Bonded wheel insert,6061-T6,0.168071,0.016394,0.0,CAD 2700 kg/m3
 DR-KICK-0,A09,1678 P-0816 full width roller,Polycarbonate,5.690791,0.246711,0.0,CAD 1200 kg/m3
-DR-LINKL-0,A09,Pivot extension strap,6061-T6,0.642011,0.062624,0.0,CAD 2700 kg/m3
-DR-LINKR-0,A09,Pivot extension strap,6061-T6,0.642011,0.062624,0.0,CAD 2700 kg/m3
-DR-LUGL-0,A09,Welded spindle boss,6061-T6,0.099531,0.009709,0.0,CAD 2700 kg/m3
-DR-LUGR-0,A09,Welded spindle boss,6061-T6,0.099531,0.009709,0.0,CAD 2700 kg/m3
+DR-LINKL-0,A09,Two-bolt broached intake pivot arm,7075-T6,1.710837,0.1736802,0.1110562,STEP at 2810 kg/m3
+DR-LINKR-0,A09,Two-bolt broached intake pivot arm,7075-T6,1.710837,0.1736802,0.1110562,STEP at 2810 kg/m3
+DR-LUGL-0,A09,Shoulder spacer L,7075-T6,0.0809838,0.0082213,-0.0014877,STEP at 2810 kg/m3
+DR-LUGR-0,A09,Shoulder spacer R,7075-T6,0.0809838,0.0082213,-0.0014877,STEP at 2810 kg/m3
 DR-MID-0,A09,1678 P-0817 full width roller,Polycarbonate,5.571178,0.241526,0.0,CAD 1200 kg/m3
-DR-MOUNTL-0,A09,Windowed hinge tower with full stop land,6061-T6,6.8967993,0.6727392,-0.5185878,STEP at 2700 kg/m3
-DR-MOUNTR-0,A09,Windowed hinge tower with full stop land,6061-T6,6.9474093,0.6776759,-0.5185851,STEP at 2700 kg/m3
-DR-PIN0-0,A09,Idler journal,Steel,0.010349,0.002935,0.0,CAD 7850 kg/m3
-DR-PIN1-0,A09,Idler journal,Steel,0.010349,0.002935,0.0,CAD 7850 kg/m3
-DR-PINL-0,A09,Pivot spindle,Steel,0.340348,0.096522,0.0,CAD 7850 kg/m3
-DR-PINR-0,A09,Pivot spindle,Steel,0.340348,0.096522,0.0,CAD 7850 kg/m3
+DR-MOUNTL-0,A09,Twin-seat pivot tower with integral stowed stop,6061-T6,6.7321414,0.6566779,-0.5346491,STEP at 2700 kg/m3
+DR-MOUNTR-0,A09,Twin-seat pivot tower with integral stowed stop,6061-T6,6.8111142,0.6643812,-0.5318798,STEP at 2700 kg/m3
+DR-PIN0-0,A09,Headed idler spindle 0,4340 Q&T,0.0127222,0.003608,0.000673,STEP at 7850 kg/m3
+DR-PIN1-0,A09,Headed idler spindle 1,4340 Q&T,0.0127222,0.003608,0.000673,STEP at 7850 kg/m3
+DR-PINL-0,A09,Ground dual-journal spindle L,4340 Q&T,0.5337571,0.1513731,0.0548511,STEP at 7850 kg/m3
+DR-PINR-0,A09,Ground dual-journal spindle R,4340 Q&T,0.5337571,0.1513731,0.0548511,STEP at 7850 kg/m3
 DR-ROOT-0,A09,Compliant transfer wheel,Green urethane,1.112149,0.048215,0.0,CAD 1200 kg/m3
 DR-ROOT-1,A09,Compliant transfer wheel,Green urethane,0.904799,0.039226,0.0,CAD 1200 kg/m3
 DR-ROOT-2,A09,Compliant transfer wheel,Green urethane,0.904799,0.039226,0.0,CAD 1200 kg/m3
@@ -298,9 +298,9 @@ H0046,A09,Saddle bridge · #10 clearance pair,F25-H0046,0.720926,0.070322,0.0,R1
 H0047,A09,Flange saddle,P0383,0.695307,0.067823,0.0,R14 material 2700 kg/m3
 H0048,A09,Saddle bridge · #10 clearance pair,F25-H0048,0.720926,0.070322,0.0,R14 material 2700 kg/m3
 H0049,A05,Flange saddle,P0385,0.695336,0.067826,0.0,R14 material 2700 kg/m3
-H0050,A05,Saddle bridge · #10 clearance pair,IM7/8552 CFRP | balanced laminate,0.720926,0.0416722,-0.0286498,Retained mesh at 1600 kg/m3
+H0050,A05,Saddle bridge Â· #10 clearance pair,IM7/8552 CFRP | balanced laminate,0.720926,0.0416722,-0.0286498,Retained mesh at 1600 kg/m3
 H0051,A05,Flange saddle,P0386,0.695354,0.067827,0.0,R14 material 2700 kg/m3
-H0052,A05,Saddle bridge · #10 clearance pair,IM7/8552 CFRP | balanced laminate,0.720926,0.0416722,-0.0286498,Retained mesh at 1600 kg/m3
+H0052,A05,Saddle bridge Â· #10 clearance pair,IM7/8552 CFRP | balanced laminate,0.720926,0.0416722,-0.0286498,Retained mesh at 1600 kg/m3
 H0057,A08,Tower backing strip,P0391,0.188127,0.018351,0.0,R14 material 2700 kg/m3
 H0058,A08,Tower backing strip,P0392,0.187786,0.018317,0.0,R14 material 2700 kg/m3
 H0059,A08,Tower backing strip,P0393,0.188128,0.018351,0.0,R14 material 2700 kg/m3
@@ -713,11 +713,11 @@ H0526,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850
 H0527,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
 H0528,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
 H0529,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0530,A05,Hoist leg · recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
+H0530,A05,Hoist leg Â· recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
 H0531,A05,Bearing pedestal,IM7/8552 CFRP | balanced laminate,1.635775,0.0945538,-0.0650062,Retained mesh at 1600 kg/m3
 H0532,A05,Hoist shear tie · rear motor relief,F24-H0532,0.190893,0.01862,0.0,R14 material 2700 kg/m3
 H0533,A05,Hoist rail return · shortened,F24-H0533,0.044403,0.004331,0.0,R14 material 2700 kg/m3
-H0534,A05,Hoist truss · two bearing seats and reducer clearance | relieved,7075-T6,3.4876146,0.3540546,-0.0337194,STEP at 2810 kg/m3
+H0534,A05,Hoist truss Â· two bearing seats and reducer clearance | relieved,7075-T6,3.4876146,0.3540546,-0.0337194,STEP at 2810 kg/m3
 H0535,A05,Bed to front tube,P0554,0.383174,0.037376,0.0,R14 material 2700 kg/m3
 H0536,A03,Battery end shoe · twin side returns,HDPE 0.375 in,2.886209,0.099057,0.0,CAD 950 kg/m3
 H0537,A01,8-32 × 3/8 in socket cap · battery shoe,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
@@ -727,7 +727,7 @@ H0540,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850
 H0541,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
 H0542,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
 H0543,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0544,A05,Hoist leg · recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
+H0544,A05,Hoist leg Â· recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
 H0545,A05,Bearing pedestal,IM7/8552 CFRP | balanced laminate,1.635775,0.0945538,-0.0650062,Retained mesh at 1600 kg/m3
 H0546,A05,Hoist shear tie · motor relief,P23-H0546-clear,0.167979,0.016385,0.0,R14 material 2700 kg/m3
 H0547,A05,Hoist rail return · motor relief,P23-H0547-clear,0.066063,0.006444,0.0,R14 material 2700 kg/m3
@@ -810,10 +810,10 @@ H0639,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.01988
 H0640,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
 H0660,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
 H0661,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
-H0666,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-H0667,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-H0669,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-H0670,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0666,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0667,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0669,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0670,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0672,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
 H0673,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
 H0675,A09,10-32 × 0.3125 in reduced head socket screw,F24-H0675,0.015977,0.004531,0.0,R14 material 7850 kg/m3
@@ -853,7 +853,7 @@ H0773,A07,REV SRS V2 Left roller continuous,REV-41-3336,1.567361,0.1322774,-0.00
 H0779,A07,REV SRS V2 Left jaw position,REV-41-3334,1.567362,0.136687,0.0,SRS V2 budget
 H0784,A07,Tapped wrist bridge saddle,6061-T6 weldment,0.327059,0.031903,0.0,CAD 2700 kg/m3
 H0796,A09,Kraken X44 Tray,T-tipWCP-09410.73,6.944153,0.75,0.0,X44 assembly
-H0802,A09,Ground journal H0802,Ti-6Al-4V,0.234146,0.0374736,-0.0289304,Retained mesh at 4430 kg/m3
+H0802,A09,"Deployment 20T 24DP gear, .3755 AF",4340 Q&T,0.0669046,0.0189741,-0.0474299,STEP at 7850 kg/m3
 H0813,A09,Roller reducer output,P0679,0.115459,0.032744,0.0,R14 material 7850 kg/m3
 H0814,A09,Six-web passive bearing support,6061-T6,1.9743127,0.1925817,-0.0962983,STEP at 2700 kg/m3
 H0815,A09,Roller reducer output,P0679,0.115459,0.032744,0.0,R14 material 7850 kg/m3
@@ -903,10 +903,10 @@ H0871,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
 H0872,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
 H0874,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
 H0875,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0877,A09,Tray gear · fitted bronze sleeve,B25-H0877,0.00283,0.000144,0.0,R14 material 1410 kg/m3
-H0878,A09,Tray idler 20T,P0724,0.077343,0.021934,0.0,R14 material 7850 kg/m3
+H0877,A09,Threaded tray input bearing carrier,17-4 PH,0.5383114,0.1516923,0.1515483,STEP at 7800 kg/m3
+H0878,A09,"Deployment 20T 24DP gear, .250 liner seat",4340 Q&T,0.0788803,0.0223704,0.0004364,STEP at 7850 kg/m3
 H0879,A09,Tray idler liner,P0725,0.003509,0.000179,0.0,R14 material 1410 kg/m3
-H0880,A09,Tray idler spindle,P0726,0.009397,0.002665,0.0,R14 material 7850 kg/m3
+H0880,A09,Tray idler stepped journal,4340 Q&T,0.0216776,0.0061478,0.0034828,STEP at 7850 kg/m3
 HOLD-AN-A,A05,Latching actuator front winding | bonded 72-turn AWG 30 pack,Copper winding,0.012489,0.004043,0.0,Copper
 HOLD-AN-B,A05,Latching actuator aft winding | opposing 72-turn AWG 30 pack,Copper winding,0.012489,0.004043,0.0,Copper
 HOLD-AN-Barrel,A05,"Polarized dog barrel | front 1/2-32 x .125 thread, face spanner holes, retained threadlocker",17-4 PH stainless steel,0.033676,0.009551,0.0,CAD 7850 kg/m3
@@ -1054,6 +1054,38 @@ N0704,A02,"Motor setback, clocked web",6061-T6 aluminum,0.128073,0.0124927,-0.04
 N0708,A02,"Motor setback, clocked web",6061-T6 aluminum,0.0866765,0.0084547,-0.0174663,STEP at 2700 kg/m3
 N0712,A02,"Motor setback, clocked web",6061-T6 aluminum,0.128073,0.0124927,-0.0411983,STEP at 2700 kg/m3
 N0716,A02,"Motor setback, clocked web",6061-T6 aluminum,0.0866765,0.0084547,-0.0174663,STEP at 2700 kg/m3
+P30-NUT-L0,A09,"1/4-28 thin all-metal locknut, 7/16 AF",Steel,0.0291688,0.0082723,0.0082723,STEP at 7850 kg/m3
+P30-NUT-L1,A09,"1/4-28 thin all-metal locknut, 7/16 AF",Steel,0.0291688,0.0082723,0.0082723,STEP at 7850 kg/m3
+P30-NUT-R0,A09,"1/4-28 thin all-metal locknut, 7/16 AF",Steel,0.0291688,0.0082723,0.0082723,STEP at 7850 kg/m3
+P30-NUT-R1,A09,"1/4-28 thin all-metal locknut, 7/16 AF",Steel,0.0291688,0.0082723,0.0082723,STEP at 7850 kg/m3
+P30-OUT-L,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.0064899,0.0064899,STEP at 6600 kg/m3
+P30-OUT-R,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.0064899,0.0064899,STEP at 6600 kg/m3
+P30-SHCS-L0,A09,1/4-28 x 1 socket head cap screw,Alloy steel,0.0728628,0.0206638,0.0206638,STEP at 7850 kg/m3
+P30-SHCS-L1,A09,1/4-28 x 1 socket head cap screw,Alloy steel,0.0728628,0.0206638,0.0206638,STEP at 7850 kg/m3
+P30-SHCS-R0,A09,1/4-28 x 1 socket head cap screw,Alloy steel,0.0728628,0.0206638,0.0206638,STEP at 7850 kg/m3
+P30-SHCS-R1,A09,1/4-28 x 1 socket head cap screw,Alloy steel,0.0728628,0.0206638,0.0206638,STEP at 7850 kg/m3
+P30-WASH-L0,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
+P30-WASH-L1,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
+P30-WASH-R0,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
+P30-WASH-R1,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
+PIV-BUSH-INPUT-0,A09,Oil bronze journal INPUT 0,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
+PIV-BUSH-INPUT-1,A09,Oil bronze journal INPUT 1,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
+PIV-BUSH-OUTPUT-0,A09,Oil bronze journal OUTPUT 0,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
+PIV-BUSH-OUTPUT-1,A09,Oil bronze journal OUTPUT 1,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
+PIV-IDLER-SCREW,A09,4-40 x 5/16 socket screw,Alloy steel,0.0055831,0.0015834,0.0015834,STEP at 7850 kg/m3
+PIV-IDLER-WASHER,A09,No. 4 idler thrust washer,4340 Q&T,0.0011275,0.0003198,0.0003198,STEP at 7850 kg/m3
+PIV-SCREW-INPUT-IN,A09,10-32 x 1/2 button socket screw INPUT-IN,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-INPUT-OUT,A09,10-32 x 1/2 button socket screw INPUT-OUT,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-L-IN,A09,10-32 x 1/2 button socket screw L-IN,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-L-OUT,A09,10-32 x 1/2 button socket screw L-OUT,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-OUTPUT,A09,10-32 x 1/2 button socket screw OUTPUT,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-R-IN,A09,10-32 x 1/2 button socket screw R-IN,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-SCREW-R-OUT,A09,10-32 x 1/2 button socket screw R-OUT,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
+PIV-WASHER-INPUT-IN,A09,Hardened thrust washer INPUT-IN,4340 Q&T,0.0103396,0.0029323,0.0029323,STEP at 7850 kg/m3
+PIV-WASHER-INPUT-OUT,A09,Hardened thrust washer INPUT-OUT,4340 Q&T,0.0166189,0.0047131,0.0047131,STEP at 7850 kg/m3
+PIV-WASHER-L-OUT,A09,Hardened thrust washer L-OUT,4340 Q&T,0.0103396,0.0029323,0.0029323,STEP at 7850 kg/m3
+PIV-WASHER-OUTPUT,A09,Hardened thrust washer OUTPUT,4340 Q&T,0.0166189,0.0047131,0.0047131,STEP at 7850 kg/m3
+PIV-WASHER-R-OUT,A09,Hardened thrust washer R-OUT,4340 Q&T,0.0103396,0.0029323,0.0029323,STEP at 7850 kg/m3
 Q0000,A05,36T sun,T-G3-660-530input,0.305371,0.086603,0.0,R14 material 7850 kg/m3
 Q0001,A05,72T internal ring,T-G3-660-530r,0.3365,0.034161,0.0,R14 material 2810 kg/m3
 Q0002,A05,Three pin carrier,T-G3-660-530c,0.160873,0.045623,0.0,R14 material 7850 kg/m3
@@ -1632,18 +1664,18 @@ S1297,A08,56T low winch lock · three direct stops,"300M VAR steel · 1,500 MPa 
 S1298,A08,Lock keeper cheek · bronze thrust surface,1018 steel · welded to stator and guide rails,0.133266,0.037794,0.0,CAD 7850 kg/m3
 S1299,A08,Lock keeper cheek · bronze thrust surface,1018 steel · welded to stator and guide rails,0.133266,0.037794,0.0,CAD 7850 kg/m3
 S1300,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1301,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1302,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1303,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1301,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1302,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1303,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
 S1304,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1305,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1306,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1307,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1305,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1306,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1307,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
 S1308,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1309,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1310,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1311,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1312,A08,Winch journal · positive local end,300M VAR steel · 1500 MPa minimum certified yield,0.8700852,0.2467555,-1.0463685,STEP at 7850 kg/m3
+S1309,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1310,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1311,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1312,A08,Winch journal Â· positive local end,300M VAR steel Â· 1500 MPa minimum certified yield,0.8700852,0.2467555,-1.0463685,STEP at 7850 kg/m3
 S1313,A08,12T involute pinion,P0129,0.182298,0.0517,0.0,R14 material 7850 kg/m3
 S1326,A08,36T webbed gear,R13-gearP0130,1.565468,0.152701,0.0,R14 material 2700 kg/m3
 S1363,A08,Drum cheek,P0131,0.05846,0.005702,0.0,R14 material 2700 kg/m3
@@ -1692,18 +1724,18 @@ S1406,A08,44T lock rim · three positive stops · High,"300M VAR steel · 1,500 
 S1407,A08,Lock keeper cheek · bronze thrust surface,1018 steel · welded to stator and guide rails,0.133266,0.037794,0.0,CAD 7850 kg/m3
 S1408,A08,Lock keeper cheek · bronze thrust surface,1018 steel · welded to stator and guide rails,0.133266,0.037794,0.0,CAD 7850 kg/m3
 S1409,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1410,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1411,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1412,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1410,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1411,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1412,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
 S1413,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1414,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1415,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1416,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1414,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1415,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1416,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
 S1417,A08,Winch bearing plate,7075-T6,0.5330845,0.0541175,-0.0103005,STEP at 2810 kg/m3
-S1418,A08,Winch support · journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
-S1419,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1420,A08,8-32 x 0.375 SHCS,Ti-6Al-4V · certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
-S1421,A08,Winch journal · positive local end,300M VAR steel · 1500 MPa minimum certified yield,0.8350284,0.2368134,-0.9361036,STEP at 7850 kg/m3
+S1418,A08,Winch support Â· journal housing,7075-T6,0.0778634,0.0079045,-0.0197535,STEP at 2810 kg/m3
+S1419,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1420,A08,8-32 x 0.375 SHCS,Ti-6Al-4V Â· certified Grade 5,0.015641,0.0025032,-0.0019328,Retained mesh at 4430 kg/m3
+S1421,A08,Winch journal Â· positive local end,300M VAR steel Â· 1500 MPa minimum certified yield,0.8350284,0.2368134,-0.9361036,STEP at 7850 kg/m3
 S1422,A08,12T involute pinion,P0149,0.182298,0.0517,0.0,R14 material 7850 kg/m3
 S1435,A08,36T webbed gear,R13-gearP0150,1.565468,0.152701,0.0,R14 material 2700 kg/m3
 S1472,A08,Drum cheek,P0131,0.05846,0.005702,0.0,R14 material 2700 kg/m3
@@ -1767,7 +1799,7 @@ S1529,A08,Outer idler,P0156,0.00642,0.000327,0.0,R14 material 1410 kg/m3
 S1530,A08,Outer lead,P0163,0.011465,0.000411,0.0,R14 retained
 S1531,A08,Pivot entry,P0166,0.002211,8e-05,0.0,R14 retained
 S1532,A08,Guide shoe,P0167,2.700953,0.092699,0.0,R14 material 950 kg/m3
-S1533,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+S1533,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Â· certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1534,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.1145063,0.1087131,-0.0188439,STEP at 2700 kg/m3
 S1535,A08,Tower return,P0170,0.116122,0.011327,0.0,R14 material 2700 kg/m3
 S1536,A08,Tower return · lap cleat,F25-S1536,0.872569,0.085114,0.0,R14 material 2700 kg/m3
@@ -1775,7 +1807,7 @@ S1537,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1538,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1539,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1540,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
-S1541,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+S1541,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Â· certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1542,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.2114852,0.1181727,-0.0094233,STEP at 2700 kg/m3
 S1543,A08,Tower return,P0174,0.114805,0.011198,0.0,R14 material 2700 kg/m3
 S1544,A08,Tower return,P0175,0.48812,0.047613,0.0,R14 material 2700 kg/m3
@@ -1787,31 +1819,31 @@ S1549,A08,Trunnion · twin fairlead,B25-S1549,0.150564,0.0427,0.0,R14 material 7
 S1550,A08,Captive trunnion support · center,B25-S1550,0.023647,0.006706,0.0,R14 material 7850 kg/m3
 S1551,A08,Captive trunnion support · outboard,B25-S1551,0.014255,0.001391,0.0,R14 material 2700 kg/m3
 S1552,A08,Climber angle IC • TMAG3001,TI TMAG3001A1YBGR,3.5e-05,3e-06,0.0,Aluminum estimate
-S1553,A08,Low pivot · sleeve housing,7075-T6,0.3863639,0.0392228,-0.0064152,STEP at 2810 kg/m3
+S1553,A08,Low pivot Â· sleeve housing,7075-T6,0.3863639,0.0392228,-0.0064152,STEP at 2810 kg/m3
 S1554,A08,18T involute pinion,T-S1554,0.038178,0.003724,0.0,R14 material 2700 kg/m3
 S1555,A08,48T involute gear,P0182,0.255863,0.024958,0.0,R14 material 2700 kg/m3
 S1575,A08,Cable fairlead,P0183,0.132096,0.006729,0.0,R14 material 1410 kg/m3
-S1576,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.7537363,0.0430241,-0.0687359,STEP at 1580 kg/m3
-S1577,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
+S1576,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.7537363,0.0430241,-0.0687359,STEP at 1580 kg/m3
+S1577,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
 S1578,A08,Wear pad,P0186,0.00567,0.000195,0.0,R14 material 950 kg/m3
-S1579,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.7550331,0.0430981,-0.0687859,STEP at 1580 kg/m3
-S1580,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
+S1579,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.7550331,0.0430981,-0.0687859,STEP at 1580 kg/m3
+S1580,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
 S1581,A08,Wear pad,P0186,0.00567,0.000195,0.0,R14 material 950 kg/m3
 S1582,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1583,A08,Sheave pin,P0189,0.009356,0.002653,0.0,R14 material 7850 kg/m3
-S1584,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
-S1585,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
+S1584,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
+S1585,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
 S1586,A08,Wear pad,P0192,0.005832,0.0002,0.0,R14 material 950 kg/m3
-S1587,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
-S1588,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
+S1587,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
+S1588,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
 S1589,A08,Wear pad,P0192,0.005832,0.0002,0.0,R14 material 950 kg/m3
 S1590,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1591,A08,Sheave pin,P0193,0.00779,0.002209,0.0,R14 material 7850 kg/m3
-S1592,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
-S1593,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
+S1592,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
+S1593,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
 S1594,A08,Wear pad,P0196,0.004365,0.00015,0.0,R14 material 950 kg/m3
-S1595,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
-S1596,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
+S1595,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
+S1596,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
 S1597,A08,Wear pad,P0196,0.004365,0.00015,0.0,R14 material 950 kg/m3
 S1598,A08,Pull up,P0197,0.038969,0.001398,0.0,R14 retained
 S1599,A08,Lift return,P0198,0.036419,0.001307,0.0,R14 retained
@@ -1820,64 +1852,64 @@ S1601,A08,Pull up,P0200,0.002742,9.8e-05,0.0,R14 retained
 S1602,A08,Lift return,P0201,0.036708,0.001317,0.0,R14 retained
 S1603,A08,Haul down,P0202,0.002304,8.3e-05,0.0,R14 retained
 S1604,A08,Hook foot,7075-T6,0.9858805,0.1000843,-0.0255617,STEP at 2810 kg/m3
-S1605,A08,Climb hook · continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
+S1605,A08,Climb hook Â· continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
 S1606,A08,,,0,0,-0.041213,Removed
 S1607,A08,,,0,0,-0.005247,Removed
 S1608,A08,Seat doubler,P0207,0.046436,0.00453,0.0,R14 material 2700 kg/m3
-S1609,A08,Climb hook · continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
+S1609,A08,Climb hook Â· continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
 S1610,A08,,,0,0,-0.041319,Removed
 S1611,A08,,,0,0,-0.005247,Removed
 S1612,A08,Seat doubler,P0210,0.04663,0.004548,0.0,R14 material 2700 kg/m3
 S1613,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1614,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1614,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1615,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1616,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1616,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1617,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1618,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1618,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1619,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1620,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1620,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1621,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1622,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1622,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1623,A08,Optical rung seat • VCNL4040,Vishay VCNL4040,0.000556,5.4e-05,0.0,Aluminum estimate
 S1624,A08,Sensor window,P0215,0.00052,2.3e-05,0.0,R14 material 1200 kg/m3
-S1625,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V · certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
-S1626,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
-S1627,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1625,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V Â· certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
+S1626,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1627,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1628,A08,Captive trunnion support · inboard,B25-S1628,0.027265,0.00266,0.0,R14 material 2700 kg/m3
 S1629,A08,Climber angle IC • TMAG3001,TI TMAG3001A1YBGR,3.5e-05,3e-06,0.0,Aluminum estimate
-S1630,A08,High pivot · sleeve housing,7075-T6,0.5360804,0.0544216,-0.0029284,STEP at 2810 kg/m3
+S1630,A08,High pivot Â· sleeve housing,7075-T6,0.5360804,0.0544216,-0.0029284,STEP at 2810 kg/m3
 S1631,A08,18T involute pinion,T-S1631,0.054002,0.005268,0.0,R14 material 2700 kg/m3
 S1632,A08,48T involute gear,P0182,0.255863,0.024958,0.0,R14 material 2700 kg/m3
 S1652,A08,Cable fairlead,P0218,0.132065,0.006727,0.0,R14 material 1410 kg/m3
-S1653,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4982553,0.028441,-0.031621,STEP at 1580 kg/m3
-S1654,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
+S1653,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4982553,0.028441,-0.031621,STEP at 1580 kg/m3
+S1654,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
 S1655,A08,Wear pad,P0221,0.00567,0.000195,0.0,R14 material 950 kg/m3
-S1656,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4969585,0.0283669,-0.0315701,STEP at 1580 kg/m3
-S1657,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
+S1656,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4969585,0.0283669,-0.0315701,STEP at 1580 kg/m3
+S1657,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
 S1658,A08,Wear pad,P0221,0.00567,0.000195,0.0,R14 material 950 kg/m3
 S1659,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1660,A08,Sheave pin,P0223,0.005113,0.00145,0.0,R14 material 7850 kg/m3
-S1661,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
-S1662,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
+S1661,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
+S1662,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
 S1663,A08,Wear pad,P0226,0.005832,0.0002,0.0,R14 material 950 kg/m3
-S1664,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
-S1665,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
+S1664,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
+S1665,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
 S1666,A08,Wear pad,P0226,0.005832,0.0002,0.0,R14 material 950 kg/m3
 S1667,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1668,A08,Sheave pin,P0193,0.00779,0.002209,0.0,R14 material 7850 kg/m3
-S1669,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
-S1670,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
+S1669,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
+S1670,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
 S1671,A08,Wear pad,P0229,0.004365,0.00015,0.0,R14 material 950 kg/m3
-S1672,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
-S1673,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
+S1672,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
+S1673,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
 S1674,A08,Wear pad,P0229,0.004365,0.00015,0.0,R14 material 950 kg/m3
 S1675,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1676,A08,Sheave pin,P0230,0.006201,0.001759,0.0,R14 material 7850 kg/m3
-S1677,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
-S1678,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
+S1677,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
+S1678,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
 S1679,A08,Wear pad,P0233,0.002898,9.9e-05,0.0,R14 material 950 kg/m3
-S1680,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
-S1681,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
+S1680,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
+S1681,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
 S1682,A08,Wear pad,P0233,0.002898,9.9e-05,0.0,R14 material 950 kg/m3
 S1683,A08,Pull up,P0234,0.02468,0.000886,0.0,R14 retained
 S1684,A08,Lift return,P0235,0.024118,0.000865,0.0,R14 retained
@@ -1889,31 +1921,31 @@ S1689,A08,Pull up,P0237,0.000904,3.2e-05,0.0,R14 retained
 S1690,A08,Lift return,P0240,0.024984,0.000896,0.0,R14 retained
 S1691,A08,Haul down,P0241,0.000318,1.2e-05,0.0,R14 retained
 S1692,A08,Hook foot,7075-T6,0.9858805,0.1000843,-0.0255617,STEP at 2810 kg/m3
-S1693,A08,Climb hook · continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
+S1693,A08,Climb hook Â· continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
 S1694,A08,,,0,0,-0.041213,Removed
 S1695,A08,,,0,0,-0.005247,Removed
 S1696,A08,Seat doubler,P0207,0.046436,0.00453,0.0,R14 material 2700 kg/m3
-S1697,A08,Climb hook · continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
+S1697,A08,Climb hook Â· continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
 S1698,A08,,,0,0,-0.041319,Removed
 S1699,A08,,,0,0,-0.005247,Removed
 S1700,A08,Seat doubler,P0210,0.04663,0.004548,0.0,R14 material 2700 kg/m3
 S1701,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1702,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1702,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1703,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1704,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1704,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1705,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1706,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1706,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1707,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1708,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1708,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1709,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1710,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1710,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1711,A08,Optical rung seat • VCNL4040,Vishay VCNL4040,0.000556,5.4e-05,0.0,Aluminum estimate
 S1712,A08,Sensor window,P0215,0.00052,2.3e-05,0.0,R14 material 1200 kg/m3
-S1713,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V · certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
-S1714,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
-S1715,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1713,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V Â· certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
+S1714,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1715,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1716,A08,Guide shoe,P0167,2.700953,0.092699,0.0,R14 material 950 kg/m3
-S1717,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+S1717,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Â· certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1718,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.2114852,0.1181727,-0.0094233,STEP at 2700 kg/m3
 S1719,A08,Tower return,P0170,0.116122,0.011327,0.0,R14 material 2700 kg/m3
 S1720,A08,Tower return · lap cleat,F25-S1720,0.872569,0.085114,0.0,R14 material 2700 kg/m3
@@ -1921,7 +1953,7 @@ S1721,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1722,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1723,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1724,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
-S1725,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+S1725,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Â· certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1726,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.1145063,0.1087131,-0.0188439,STEP at 2700 kg/m3
 S1727,A08,Tower return,P0246,0.114804,0.011198,0.0,R14 material 2700 kg/m3
 S1728,A08,Tower return,P0247,0.488118,0.047613,0.0,R14 material 2700 kg/m3
@@ -1933,31 +1965,31 @@ S1733,A08,Trunnion · twin fairlead,B25-S1549,0.150564,0.0427,0.0,R14 material 7
 S1734,A08,Captive trunnion support · center,B25-S1550,0.023647,0.006706,0.0,R14 material 7850 kg/m3
 S1735,A08,Captive trunnion support · outboard,B25-S1551,0.014255,0.001391,0.0,R14 material 2700 kg/m3
 S1736,A08,Climber angle IC • TMAG3001,TI TMAG3001A1YBGR,3.5e-05,3e-06,0.0,Aluminum estimate
-S1737,A08,Low pivot · sleeve housing,7075-T6,0.3863639,0.0392228,-0.0064152,STEP at 2810 kg/m3
+S1737,A08,Low pivot Â· sleeve housing,7075-T6,0.3863639,0.0392228,-0.0064152,STEP at 2810 kg/m3
 S1738,A08,18T involute pinion,T-S1738,0.038178,0.003724,0.0,R14 material 2700 kg/m3
 S1739,A08,48T involute gear,P0248,0.255863,0.024958,0.0,R14 material 2700 kg/m3
 S1759,A08,Cable fairlead,P0249,0.132093,0.006729,0.0,R14 material 1410 kg/m3
-S1760,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.7550331,0.0430981,-0.0687859,STEP at 1580 kg/m3
-S1761,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
+S1760,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.7550331,0.0430981,-0.0687859,STEP at 1580 kg/m3
+S1761,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
 S1762,A08,Wear pad,P0186,0.00567,0.000195,0.0,R14 material 950 kg/m3
-S1763,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.7537363,0.0430241,-0.0687359,STEP at 1580 kg/m3
-S1764,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
+S1763,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.7537363,0.0430241,-0.0687359,STEP at 1580 kg/m3
+S1764,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.4621989,0.0263828,-0.0445902,STEP at 1580 kg/m3
 S1765,A08,Wear pad,P0186,0.00567,0.000195,0.0,R14 material 950 kg/m3
 S1766,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1767,A08,Sheave pin,P0189,0.009356,0.002653,0.0,R14 material 7850 kg/m3
-S1768,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
-S1769,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
+S1768,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
+S1769,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
 S1770,A08,Wear pad,P0192,0.005832,0.0002,0.0,R14 material 950 kg/m3
-S1771,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
-S1772,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
+S1771,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.5830424,0.0332807,-0.0567613,STEP at 1580 kg/m3
+S1772,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3783433,0.0215963,-0.0377827,STEP at 1580 kg/m3
 S1773,A08,Wear pad,P0192,0.005832,0.0002,0.0,R14 material 950 kg/m3
 S1774,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1775,A08,Sheave pin,P0193,0.00779,0.002209,0.0,R14 material 7850 kg/m3
-S1776,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
-S1777,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
+S1776,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
+S1777,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
 S1778,A08,Wear pad,P0196,0.004365,0.00015,0.0,R14 material 950 kg/m3
-S1779,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
-S1780,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
+S1779,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4358421,0.0248784,-0.0452146,STEP at 1580 kg/m3
+S1780,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.294419,0.0168058,-0.0298962,STEP at 1580 kg/m3
 S1781,A08,Wear pad,P0196,0.004365,0.00015,0.0,R14 material 950 kg/m3
 S1782,A08,Pull up,P0197,0.038969,0.001398,0.0,R14 retained
 S1783,A08,Lift return,P0198,0.036419,0.001307,0.0,R14 retained
@@ -1966,64 +1998,64 @@ S1785,A08,Pull up,P0200,0.002742,9.8e-05,0.0,R14 retained
 S1786,A08,Lift return,P0201,0.036708,0.001317,0.0,R14 retained
 S1787,A08,Haul down,P0202,0.002304,8.3e-05,0.0,R14 retained
 S1788,A08,Hook foot,7075-T6,0.9858805,0.1000843,-0.0255617,STEP at 2810 kg/m3
-S1789,A08,Climb hook · continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
+S1789,A08,Climb hook Â· continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
 S1790,A08,,,0,0,-0.041319,Removed
 S1791,A08,,,0,0,-0.005247,Removed
 S1792,A08,Seat doubler,P0254,0.04663,0.004548,0.0,R14 material 2700 kg/m3
-S1793,A08,Climb hook · continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
+S1793,A08,Climb hook Â· continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
 S1794,A08,,,0,0,-0.041213,Removed
 S1795,A08,,,0,0,-0.005247,Removed
 S1796,A08,Seat doubler,P0257,0.046436,0.00453,0.0,R14 material 2700 kg/m3
 S1797,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1798,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1798,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1799,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1800,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1800,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1801,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1802,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1802,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1803,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1804,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1804,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1805,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1806,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1806,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1807,A08,Optical rung seat • VCNL4040,Vishay VCNL4040,0.000556,5.4e-05,0.0,Aluminum estimate
 S1808,A08,Sensor window,P0215,0.00052,2.3e-05,0.0,R14 material 1200 kg/m3
-S1809,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V · certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
-S1810,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
-S1811,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1809,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V Â· certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
+S1810,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1811,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1812,A08,Captive trunnion support · inboard,B25-S1628,0.027265,0.00266,0.0,R14 material 2700 kg/m3
 S1813,A08,Climber angle IC • TMAG3001,TI TMAG3001A1YBGR,3.5e-05,3e-06,0.0,Aluminum estimate
-S1814,A08,High pivot · sleeve housing,7075-T6,0.5360804,0.0544216,-0.0029284,STEP at 2810 kg/m3
+S1814,A08,High pivot Â· sleeve housing,7075-T6,0.5360804,0.0544216,-0.0029284,STEP at 2810 kg/m3
 S1815,A08,18T involute pinion,T-S1815,0.054002,0.005268,0.0,R14 material 2700 kg/m3
 S1816,A08,48T involute gear,P0248,0.255863,0.024958,0.0,R14 material 2700 kg/m3
 S1836,A08,Cable fairlead,P0258,0.13207,0.006728,0.0,R14 material 1410 kg/m3
-S1837,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4969585,0.0283669,-0.0315701,STEP at 1580 kg/m3
-S1838,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
+S1837,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4969585,0.0283669,-0.0315701,STEP at 1580 kg/m3
+S1838,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
 S1839,A08,Wear pad,P0221,0.00567,0.000195,0.0,R14 material 950 kg/m3
-S1840,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4982553,0.028441,-0.031621,STEP at 1580 kg/m3
-S1841,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
+S1840,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4982553,0.028441,-0.031621,STEP at 1580 kg/m3
+S1841,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.3178113,0.018141,-0.028115,STEP at 1580 kg/m3
 S1842,A08,Wear pad,P0221,0.00567,0.000195,0.0,R14 material 950 kg/m3
 S1843,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1844,A08,Sheave pin,P0223,0.005113,0.00145,0.0,R14 material 7850 kg/m3
-S1845,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
-S1846,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
+S1845,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
+S1846,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
 S1847,A08,Wear pad,P0226,0.005832,0.0002,0.0,R14 material 950 kg/m3
-S1848,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
-S1849,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
+S1848,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.4263843,0.0243385,-0.0277355,STEP at 1580 kg/m3
+S1849,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2611715,0.014908,-0.023875,STEP at 1580 kg/m3
 S1850,A08,Wear pad,P0226,0.005832,0.0002,0.0,R14 material 950 kg/m3
 S1851,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1852,A08,Sheave pin,P0193,0.00779,0.002209,0.0,R14 material 7850 kg/m3
-S1853,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
-S1854,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
+S1853,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
+S1854,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
 S1855,A08,Wear pad,P0229,0.004365,0.00015,0.0,R14 material 950 kg/m3
-S1856,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
-S1857,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
+S1856,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.3432713,0.0195943,-0.0230167,STEP at 1580 kg/m3
+S1857,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.2037762,0.0116318,-0.0189322,STEP at 1580 kg/m3
 S1858,A08,Wear pad,P0229,0.004365,0.00015,0.0,R14 material 950 kg/m3
 S1859,A08,Cascade sheave,P0188,0.005479,0.000279,0.0,R14 material 1410 kg/m3
 S1860,A08,Sheave pin,P0230,0.006201,0.001759,0.0,R14 material 7850 kg/m3
-S1861,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
-S1862,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
+S1861,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
+S1862,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
 S1863,A08,Wear pad,P0233,0.002898,9.9e-05,0.0,R14 material 950 kg/m3
-S1864,A08,Windowed telescope web,"CFRP · axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
-S1865,A08,Perforated stage return,"CFRP · axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
+S1864,A08,Windowed telescope web,"CFRP Â· axial bias, co-cured sleeve",0.2265495,0.0129317,-0.0169033,STEP at 1580 kg/m3
+S1865,A08,Perforated stage return,"CFRP Â· axial bias, co-cured sleeve",0.1455047,0.0083056,-0.0133964,STEP at 1580 kg/m3
 S1866,A08,Wear pad,P0233,0.002898,9.9e-05,0.0,R14 material 950 kg/m3
 S1867,A08,Pull up,P0234,0.02468,0.000886,0.0,R14 retained
 S1868,A08,Lift return,P0235,0.024118,0.000865,0.0,R14 retained
@@ -2035,29 +2067,29 @@ S1873,A08,Pull up,P0237,0.000904,3.2e-05,0.0,R14 retained
 S1874,A08,Lift return,P0240,0.024984,0.000896,0.0,R14 retained
 S1875,A08,Haul down,P0241,0.000318,1.2e-05,0.0,R14 retained
 S1876,A08,Hook foot,7075-T6,0.9858805,0.1000843,-0.0255617,STEP at 2810 kg/m3
-S1877,A08,Climb hook · continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
+S1877,A08,Climb hook Â· continuous J plate,7075-T6,0.8608156,0.087388,-0.010606,STEP at 2810 kg/m3
 S1878,A08,,,0,0,-0.041319,Removed
 S1879,A08,,,0,0,-0.005247,Removed
 S1880,A08,Seat doubler,P0254,0.04663,0.004548,0.0,R14 material 2700 kg/m3
-S1881,A08,Climb hook · continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
+S1881,A08,Climb hook Â· continuous J plate,7075-T6,0.858069,0.0871092,-0.0104208,STEP at 2810 kg/m3
 S1882,A08,,,0,0,-0.041213,Removed
 S1883,A08,,,0,0,-0.005247,Removed
 S1884,A08,Seat doubler,P0257,0.046436,0.00453,0.0,R14 material 2700 kg/m3
 S1885,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1886,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1886,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1887,A08,Crown spacer,P0211,0.021482,0.002095,0.0,R14 material 2700 kg/m3
-S1888,A08,8-32 × 3/4 seat screw,Ti-6Al-4V · certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
+S1888,A08,8-32 × 3/4 seat screw,Ti-6Al-4V Â· certified Grade 5,0.022199,0.0035528,-0.0027432,Retained mesh at 4430 kg/m3
 S1889,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1890,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1890,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1891,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1892,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1892,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1893,A08,Web standoff,P0213,0.022447,0.00219,0.0,R14 material 2700 kg/m3
-S1894,A08,8-32 x 0.75 SHCS,Ti-6Al-4V · certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
+S1894,A08,8-32 x 0.75 SHCS,Ti-6Al-4V Â· certified Grade 5,0.023291,0.0037276,-0.0028774,Retained mesh at 4430 kg/m3
 S1895,A08,Optical rung seat • VCNL4040,Vishay VCNL4040,0.000556,5.4e-05,0.0,Aluminum estimate
 S1896,A08,Sensor window,P0215,0.00052,2.3e-05,0.0,R14 material 1200 kg/m3
-S1897,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V · certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
-S1898,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
-S1899,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1897,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V Â· certified Grade 5,0.0239645,0.0038354,-0.0020466,STEP at 4430 kg/m3
+S1898,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
+S1899,A08,8-32 x 0.625 SHCS,Ti-6Al-4V Â· certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1905,A09,Kraken X44 roller motor,T-tipWCP-09411.1,6.963451,0.75,0.0,X44 assembly
 S2354,A09,Bias reinforced hollow hex S2354,CFRP hollow hex,3.1265575,0.1784674,-0.1278186,STEP at 1580 kg/m3
 S2355,A09,WCP-2057 flanged bearing,R14-2057,0.106829,0.030297,0.0,R14 material 7850 kg/m3
@@ -2292,8 +2324,8 @@ T0018-L135,A08,Low-R · #25 single Inner link 135,Steel · Tsubaki RS25 dimensio
 T0018-L136,A08,Low-R · #25 single Outer link 136,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0018-L137,A08,Low-R · #25 single Inner link 137,Steel · Tsubaki RS25 dimensions · bushed link,0.00675,0.0019583,4.43e-05,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0018-L138,A08,Low-R · #25 single Outer link 138,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
-T0019,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
-T0020,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
+T0019,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
+T0020,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
 T0021,A08,WCP 1/2 hex flange bearing,T-0783,0.240518,0.064,0.0,R14 retained
 T0022,A08,Low pivot · hollow 1/2 hex quill,F24-T0022,0.185683,0.018112,0.0,R14 material 2700 kg/m3
 T0023,A08,Low-L · #25 single Inner link 1,Steel · Tsubaki RS25 dimensions · bushed link,0.00675,0.0019583,4.43e-05,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
@@ -2434,8 +2466,8 @@ T0023-L135,A08,Low-L · #25 single Inner link 135,Steel · Tsubaki RS25 dimensio
 T0023-L136,A08,Low-L · #25 single Outer link 136,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0023-L137,A08,Low-L · #25 single Inner link 137,Steel · Tsubaki RS25 dimensions · bushed link,0.00675,0.0019583,4.43e-05,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0023-L138,A08,Low-L · #25 single Outer link 138,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
-T0024,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
-T0025,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
+T0024,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
+T0025,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.10934,0.0174992,-0.0135098,Retained mesh at 4430 kg/m3
 T0026,A08,WCP 1/2 hex flange bearing,T-0783,0.240518,0.064,0.0,R14 retained
 T0027,A08,Low pivot · hollow 1/2 hex quill,F24-T0022,0.185683,0.018112,0.0,R14 material 2700 kg/m3
 T0028,A08,Inboard HighBridge torque shaft,7075-T6,2.4999722,0.2537914,-0.1841766,STEP at 2810 kg/m3
@@ -2561,8 +2593,8 @@ T0029-L119,A08,High-R · #25 single Inner link 119,Steel · Tsubaki RS25 dimensi
 T0029-L120,A08,High-R · #25 single Outer link 120,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0029-L121,A08,High-R · #25 single Inner link 121,Steel · Tsubaki RS25 dimensions · bushed link,0.00675,0.0019583,4.43e-05,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0029-L122,A08,High-R · #25 single Outer link 122,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
-T0030,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
-T0031,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
+T0030,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
+T0031,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
 T0032,A08,WCP 1/2 hex flange bearing,T-0783,0.240518,0.064,0.0,R14 retained
 T0033,A08,HighPivotDrive torque shaft,T-Highinner,0.20007,0.019516,0.0,R14 material 2700 kg/m3
 T0034,A08,High pivot socket,T-reducer,0.06162,0.006011,0.0,R14 material 2700 kg/m3
@@ -2688,27 +2720,27 @@ T0035-L119,A08,High-L · #25 single Inner link 119,Steel · Tsubaki RS25 dimensi
 T0035-L120,A08,High-L · #25 single Outer link 120,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0035-L121,A08,High-L · #25 single Inner link 121,Steel · Tsubaki RS25 dimensions · bushed link,0.00675,0.0019583,4.43e-05,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0035-L122,A08,High-L · #25 single Outer link 122,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
-T0036,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
-T0037,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V · TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
+T0036,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
+T0037,A08,16T #25 sprocket · indexed teeth,Ti-6Al-4V Â· TiN coated,0.109339,0.017499,-0.013509,Retained mesh at 4430 kg/m3
 T0038,A08,WCP 1/2 hex flange bearing,T-0783,0.240518,0.064,0.0,R14 retained
 T0039,A08,HighPivotDrive torque shaft,T-Highinner,0.20007,0.019516,0.0,R14 material 2700 kg/m3
 T0040,A08,High pivot socket,T-reducer,0.06162,0.006011,0.0,R14 material 2700 kg/m3
 T0041,A08,X44 locating plate · 82° seats,6061-T6,0.9000331,0.0877926,-0.0162924,STEP at 2700 kg/m3
-T0042,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-T0043,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+T0042,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+T0043,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 T0044,A08,Output plate · 7/8 precision seat,6061-T6,0.6735265,0.0656983,-0.1693677,STEP at 2700 kg/m3
-T0045,A08,28T · 16 DP pivot drive gear,Ti-6Al-4V · TiN coated,0.4945405,0.0791482,-0.0875908,STEP at 4430 kg/m3
-T0046,A08,28T · 16 DP pivot bridge gear,Ti-6Al-4V · TiN coated,0.4945405,0.0791482,-0.0875908,STEP at 4430 kg/m3
+T0045,A08,28T · 16 DP pivot drive gear,Ti-6Al-4V Â· TiN coated,0.4945405,0.0791482,-0.0875908,STEP at 4430 kg/m3
+T0046,A08,28T · 16 DP pivot bridge gear,Ti-6Al-4V Â· TiN coated,0.4945405,0.0791482,-0.0875908,STEP at 4430 kg/m3
 T0047,A08,Carrier output · ground journal and 1/2 hex,4140 Q&T steel,0.144825,0.0410723,0.0269453,Retained mesh at 7850 kg/m3
 T0048,A08,Carrier tie rib · ring relief,P23-rib,0.215204,0.020992,0.0,R14 material 2700 kg/m3
 T0049,A08,Carrier tie rib · ring relief,P23-rib,0.215204,0.020992,0.0,R14 material 2700 kg/m3
 T0050,A08,Bridge tie,T-strap720,0.169646,0.016548,0.0,R14 material 2700 kg/m3
 T0051,A08,X44 locating plate · 82° seats,6061-T6,0.9000331,0.0877926,-0.0162924,STEP at 2700 kg/m3
-T0052,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-T0053,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V · certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+T0052,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+T0053,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 T0054,A08,Output plate · 7/8 precision seat,6061-T6,0.6735265,0.0656983,-0.1693677,STEP at 2700 kg/m3
-T0055,A08,44T · 16 DP pivot drive gear,7075-T6 · hardcoat,0.9762987,0.0991116,-0.2566834,STEP at 2810 kg/m3
-T0056,A08,44T · 16 DP pivot bridge gear,7075-T6 · hardcoat,0.9762987,0.0991116,-0.2566834,STEP at 2810 kg/m3
+T0055,A08,44T · 16 DP pivot drive gear,7075-T6 Â· hardcoat,0.9762987,0.0991116,-0.2566834,STEP at 2810 kg/m3
+T0056,A08,44T · 16 DP pivot bridge gear,7075-T6 Â· hardcoat,0.9762987,0.0991116,-0.2566834,STEP at 2810 kg/m3
 T0057,A08,Carrier output · ground journal and 1/2 hex,4140 Q&T steel,0.144825,0.0410723,0.0269453,Retained mesh at 7850 kg/m3
 T0058,A08,Motor carrier leg,T-leg727-0.8125,0.116375,0.011352,0.0,R14 material 2700 kg/m3
 T0059,A08,Motor carrier leg,T-leg7270.8125,0.116375,0.011352,0.0,R14 material 2700 kg/m3
@@ -2896,13 +2928,13 @@ T0075-L177,A09,Tray · #25 single Inner link 177,Steel · Tsubaki RS25 dimension
 T0075-L178,A09,Tray · #25 single Outer link 178,Steel · Tsubaki RS25 dimensions · pin plates,0.008322,0.0019583,-0.0004017,"Tsubaki RS25 single, .094 lb/ft per 48 pitches"
 T0076,A09,16T #25 sprocket · indexed teeth,Steel · RS25B custom 0.137 in seating diameter,0.109339,0.031008,0.0,CAD 7850 kg/m3
 T0077,A09,16T #25 sprocket · indexed teeth,Steel · RS25B custom 0.137 in seating diameter,0.109339,0.031008,0.0,CAD 7850 kg/m3
-T0078,A09,Output796 torque shaft,T-Output796,0.452485,0.044137,0.0,R14 material 2700 kg/m3
+T0078,A09,Broached output sprocket driver,4340 Q&T,0.0389033,0.0110329,-0.0331041,STEP at 7850 kg/m3
 T0079,A09,Motor carrier leg,T-leg796-0.8125,0.115425,0.011259,0.0,R14 material 2700 kg/m3
 T0080,A09,Motor carrier leg,T-leg7960.8125,0.115425,0.011259,0.0,R14 material 2700 kg/m3
 T0081,A09,Carrier flange,T-foot796,0.62377,0.060845,0.0,R14 material 2700 kg/m3
 T0091,A08,"Ladder bearing tower, drilled for motor bridge",7075-T6,2.0219778,0.2052665,-0.1850065,STEP at 2810 kg/m3
 T0092,A08,"Ladder bearing tower, drilled for motor bridge",7075-T6,2.0219778,0.2052665,-0.1850065,STEP at 2810 kg/m3
-T0093,A08,TrayInput torque shaft,T-TrayEnd,0.226026,0.022047,0.0,R14 material 2700 kg/m3
+T0093,A08,Tray input integral gear and chain spindle,4340 Q&T,0.556014,0.1576851,0.1356381,STEP at 7850 kg/m3
 T0094,A04,"Sponsor graphic, .003 in",Printed PET overlaminate with PSA,1.3086969,0.0676099,-0.6888171,STEP at 1430 kg/m3
 T0095,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
 T0096,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
@@ -2984,14 +3016,14 @@ T0184,A08,Carrier hub,7075-T6,0.020106,0.0020411,1e-07,Retained mesh at 2810 kg/
 T0185,A08,Case shoulder,T-G4-650-277band,0.031068,0.003154,0.0,R14 material 2810 kg/m3
 T0186,A08,18T sun,T-G5-650-277sun,0.030424,0.008628,0.0,R14 material 7850 kg/m3
 T0187,A08,72T internal ring,T-G5-650-277r,0.17591,0.017858,0.0,R14 material 2810 kg/m3
-T0188,A08,Three pin carrier,Ti-6Al-4V · certified Grade 5,0.113695,0.0181962,-0.0140478,Retained mesh at 4430 kg/m3
+T0188,A08,Three pin carrier,Ti-6Al-4V Â· certified Grade 5,0.113695,0.0181962,-0.0140478,Retained mesh at 4430 kg/m3
 T0189,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0190,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
 T0191,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0192,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
 T0193,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0194,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
-T0195,A08,Carrier hub,Ti-6Al-4V · certified Grade 5,0.00637,0.0010195,0.0003725,Retained mesh at 4430 kg/m3
+T0195,A08,Carrier hub,Ti-6Al-4V Â· certified Grade 5,0.00637,0.0010195,0.0003725,Retained mesh at 4430 kg/m3
 T0196,A08,Case shoulder,T-G5-650-277band,0.040393,0.004101,0.0,R14 material 2810 kg/m3
 T0197,A08,Kraken pilot plate · flat head seats,6061-T6,0.6139179,0.0598838,-0.0123662,STEP at 2700 kg/m3
 T0198,A08,18T sun,T-G4-650-277input,0.016448,0.004665,0.0,R14 material 7850 kg/m3
@@ -3007,14 +3039,14 @@ T0207,A08,Carrier hub,7075-T6,0.020106,0.0020411,1e-07,Retained mesh at 2810 kg/
 T0208,A08,Case shoulder,T-G4-650-277band,0.031068,0.003154,0.0,R14 material 2810 kg/m3
 T0209,A08,18T sun,T-G5-650-277sun,0.030424,0.008628,0.0,R14 material 7850 kg/m3
 T0210,A08,72T internal ring,T-G5-650-277r,0.17591,0.017858,0.0,R14 material 2810 kg/m3
-T0211,A08,Three pin carrier,Ti-6Al-4V · certified Grade 5,0.113695,0.0181962,-0.0140478,Retained mesh at 4430 kg/m3
+T0211,A08,Three pin carrier,Ti-6Al-4V Â· certified Grade 5,0.113695,0.0181962,-0.0140478,Retained mesh at 4430 kg/m3
 T0212,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0213,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
 T0214,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0215,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
 T0216,A08,27T planet,T-G5-650-277p,0.096963,0.027499,0.0,R14 material 7850 kg/m3
 T0217,A08,Planet pin,T-G5-650-277d,0.005666,0.001607,0.0,R14 material 7850 kg/m3
-T0218,A08,Carrier hub,Ti-6Al-4V · certified Grade 5,0.00637,0.0010195,0.0003725,Retained mesh at 4430 kg/m3
+T0218,A08,Carrier hub,Ti-6Al-4V Â· certified Grade 5,0.00637,0.0010195,0.0003725,Retained mesh at 4430 kg/m3
 T0219,A08,Case shoulder,T-G5-650-277band,0.040393,0.004101,0.0,R14 material 2810 kg/m3
 T0220,A10,Kraken pilot plate · flat head seats,F24-T0220,0.310147,0.030253,0.0,R14 material 2700 kg/m3
 T0221,A10,36T transfer sun · WCP SplineXS bore,F24-T0221XS,0.364516,0.103376,0.0,R14 material 7850 kg/m3
@@ -3053,7 +3085,7 @@ T0253,A07,Planet pin · ground journal,Hardened alloy steel,0.015529,0.004404,0.
 T0254,A07,Carrier hub,T-G4-710-9320boss,0.00637,0.000647,0.0,R14 material 2810 kg/m3
 T0255,A07,Case shoulder,T-G4-710-932band,0.033731,0.003424,0.0,R14 material 2810 kg/m3
 T0256,A08,18T sun · stage 1,P23-r0-sun,0.015898,0.004509,0.0,R14 material 7850 kg/m3
-T0257,A08,72T fixed ring · stage 1,7075-T6 · hardcoat,0.365144,0.0370686,-4e-07,Retained mesh at 2810 kg/m3
+T0257,A08,72T fixed ring · stage 1,7075-T6 Â· hardcoat,0.365144,0.0370686,-4e-07,Retained mesh at 2810 kg/m3
 T0258,A08,Planet carrier · stage 1,7075-T6,0.104486,0.0106072,-0.0190248,Retained mesh at 2810 kg/m3
 T0259,A08,27T planet · stage 1,P23-r0-gear0,0.062784,0.017805,0.0,R14 material 7850 kg/m3
 T0260,A08,Planet dowel · stage 1,P23-r0-pin,0.004141,0.001174,0.0,R14 material 7850 kg/m3
@@ -3064,18 +3096,18 @@ T0264,A08,Planet dowel · stage 1,P23-r0-pin,0.004141,0.001174,0.0,R14 material 
 T0265,A08,Integral carrier boss · stage 1,7075-T6,0.001056,0.0001072,2e-07,Retained mesh at 2810 kg/m3
 T0266,A08,Indexed case flange · stage 1,P23-r0-spacer,0.194265,0.019721,0.0,R14 material 2810 kg/m3
 T0267,A08,18T sun · stage 3,P23-r2-sun,0.04765,0.013513,0.0,R14 material 7850 kg/m3
-T0268,A08,72T fixed ring · stage 3,7075-T6 · hardcoat,0.587095,0.0596005,-5e-07,Retained mesh at 2810 kg/m3
-T0269,A08,Planet carrier · stage 3,Ti-6Al-4V · certified Grade 5,0.176103,0.0281842,-0.0217588,Retained mesh at 4430 kg/m3
+T0268,A08,72T fixed ring · stage 3,7075-T6 Â· hardcoat,0.587095,0.0596005,-5e-07,Retained mesh at 2810 kg/m3
+T0269,A08,Planet carrier · stage 3,Ti-6Al-4V Â· certified Grade 5,0.176103,0.0281842,-0.0217588,Retained mesh at 4430 kg/m3
 T0270,A08,27T planet · stage 3,P23-r2-gear0,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0271,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
 T0272,A08,27T planet · stage 3,P23-r2-gear1,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0273,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
 T0274,A08,27T planet · stage 3,P23-r2-gear2,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0275,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
-T0276,A08,Integral carrier boss · stage 3,Ti-6Al-4V · certified Grade 5,0.002436,0.0003899,0.0001429,Retained mesh at 4430 kg/m3
+T0276,A08,Integral carrier boss · stage 3,Ti-6Al-4V Â· certified Grade 5,0.002436,0.0003899,0.0001429,Retained mesh at 4430 kg/m3
 T0277,A08,Indexed case flange · stage 3,P23-r2-spacer,0.302435,0.030703,0.0,R14 material 2810 kg/m3
 T0278,A08,18T sun · stage 1,P23-r0-sun,0.015898,0.004509,0.0,R14 material 7850 kg/m3
-T0279,A08,72T fixed ring · stage 1,7075-T6 · hardcoat,0.365144,0.0370686,-4e-07,Retained mesh at 2810 kg/m3
+T0279,A08,72T fixed ring · stage 1,7075-T6 Â· hardcoat,0.365144,0.0370686,-4e-07,Retained mesh at 2810 kg/m3
 T0280,A08,Planet carrier · stage 1,7075-T6,0.104486,0.0106072,-0.0190248,Retained mesh at 2810 kg/m3
 T0281,A08,27T planet · stage 1,P23-r0-gear0,0.062784,0.017805,0.0,R14 material 7850 kg/m3
 T0282,A08,Planet dowel · stage 1,P23-r0-pin,0.004141,0.001174,0.0,R14 material 7850 kg/m3
@@ -3086,15 +3118,15 @@ T0286,A08,Planet dowel · stage 1,P23-r0-pin,0.004141,0.001174,0.0,R14 material 
 T0287,A08,Integral carrier boss · stage 1,7075-T6,0.001056,0.0001072,2e-07,Retained mesh at 2810 kg/m3
 T0288,A08,Indexed case flange · stage 1,P23-r0-spacer,0.194265,0.019721,0.0,R14 material 2810 kg/m3
 T0289,A08,18T sun · stage 3,P23-r2-sun,0.04765,0.013513,0.0,R14 material 7850 kg/m3
-T0290,A08,72T fixed ring · stage 3,7075-T6 · hardcoat,0.587095,0.0596005,-5e-07,Retained mesh at 2810 kg/m3
-T0291,A08,Planet carrier · stage 3,Ti-6Al-4V · certified Grade 5,0.176103,0.0281842,-0.0217588,Retained mesh at 4430 kg/m3
+T0290,A08,72T fixed ring · stage 3,7075-T6 Â· hardcoat,0.587095,0.0596005,-5e-07,Retained mesh at 2810 kg/m3
+T0291,A08,Planet carrier · stage 3,Ti-6Al-4V Â· certified Grade 5,0.176103,0.0281842,-0.0217588,Retained mesh at 4430 kg/m3
 T0292,A08,27T planet · stage 3,P23-r2-gear0,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0293,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
 T0294,A08,27T planet · stage 3,P23-r2-gear1,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0295,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
 T0296,A08,27T planet · stage 3,P23-r2-gear2,0.104201,0.029551,0.0,R14 material 7850 kg/m3
 T0297,A08,Planet dowel · stage 3,P23-r2-pin,0.006703,0.001901,0.0,R14 material 7850 kg/m3
-T0298,A08,Integral carrier boss · stage 3,Ti-6Al-4V · certified Grade 5,0.002436,0.0003899,0.0001429,Retained mesh at 4430 kg/m3
+T0298,A08,Integral carrier boss · stage 3,Ti-6Al-4V Â· certified Grade 5,0.002436,0.0003899,0.0001429,Retained mesh at 4430 kg/m3
 T0299,A08,Indexed case flange · stage 3,P23-r2-spacer,0.302435,0.030703,0.0,R14 material 2810 kg/m3
 T0322,A09,18T sun,T-G4-630-482input,0.023226,0.006587,0.0,R14 material 7850 kg/m3
 T0323,A09,54T internal ring,T-G4-630-482r,0.221229,0.022459,0.0,R14 material 2810 kg/m3
@@ -3109,15 +3141,15 @@ T0331,A09,Carrier hub,T-G4-630-4820boss,0.030358,0.003082,0.0,R14 material 2810 
 T0332,A09,Case shoulder,T-G4-630-482band,0.030129,0.003059,0.0,R14 material 2810 kg/m3
 T0333,A09,18T sun,T-G4-630-482sun,0.048561,0.013772,0.0,R14 material 7850 kg/m3
 T0334,A09,54T internal ring,T-G4-630-482r,0.221229,0.022459,0.0,R14 material 2810 kg/m3
-T0335,A09,Three pin carrier,T-G4-630-482c,0.073211,0.020763,0.0,R14 material 7850 kg/m3
+T0335,A09,Integral three-pin carrier and output spindle,4340 Q&T,0.4072565,0.1154976,0.0947346,STEP at 7850 kg/m3
 T0336,A09,18T planet · lined journal,Steel gear / SAE 841 bronze bushing,0.06504,0.020208,0.0,CAD 8600 kg/m3
 T0337,A09,Planet pin · ground journal,Hardened alloy steel,0.008741,0.002479,0.0,CAD 7850 kg/m3
 T0338,A09,18T planet · lined journal,Steel gear / SAE 841 bronze bushing,0.06504,0.020208,0.0,CAD 8600 kg/m3
 T0339,A09,Planet pin · ground journal,Hardened alloy steel,0.008741,0.002479,0.0,CAD 7850 kg/m3
 T0340,A09,18T planet · lined journal,Steel gear / SAE 841 bronze bushing,0.06504,0.020208,0.0,CAD 8600 kg/m3
 T0341,A09,Planet pin · ground journal,Hardened alloy steel,0.008741,0.002479,0.0,CAD 7850 kg/m3
-T0342,A09,Carrier hub,T-G4-630-4821boss,0.00637,0.000647,0.0,R14 material 2810 kg/m3
-T0343,A09,Case shoulder,T-G4-630-482band,0.030129,0.003059,0.0,R14 material 2810 kg/m3
+T0342,A09,,,0,0,-0.000647,Removed
+T0343,A09,Registered reducer bearing end cover,7075-T6,0.7552666,0.0766729,0.0736139,STEP at 2810 kg/m3
 V001,A10,Punched indexer header V001,CFRP box tube,1.952136,0.1114301,-0.0789889,Retained mesh at 1580 kg/m3
 V002,A10,Indexer hanger cheek V002,Quasi-isotropic CFRP,0.740207,0.0414496,-0.0307534,Retained mesh at 1550 kg/m3
 V003,A10,Indexer hanger cheek V003,Quasi-isotropic CFRP,0.740207,0.0414496,-0.0307534,Retained mesh at 1550 kg/m3
@@ -3437,12 +3469,12 @@ V21-XS-inner,A07,Kraken pinion inner spacer,Custom 6061 spacer,0.008172,0.000797
 V21-XS-outer,A07,Kraken pinion outer spacer,Custom 6061 spacer,0.0089,0.000868,0.0,CAD 2700 kg/m3
 V21-XS-retain,A07,10-32 shaft retention screw,F24-V21-XS-retain,0.011466,0.003252,0.0,Hardware estimate
 V23-720-B,A08,Carrier · fitted bronze sleeve,B25-V23-720-B,0.069481,0.021587,0.0,Part notes 8600 kg/m3
-V23-720-K0,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-720-K1,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-720-K2,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-720-K3,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-720-K0,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-720-K1,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-720-K2,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-720-K3,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
 V23-720-P00,A08,24T sun · stage 2,P23-r1-sun,0.07773,0.022044,0.0,Part notes 7850 kg/m3
-V23-720-P01,A08,60T fixed ring · stage 2,7075-T6 · hardcoat,0.497472,0.0505022,-0.0905808,Retained mesh at 2810 kg/m3
+V23-720-P01,A08,60T fixed ring · stage 2,7075-T6 Â· hardcoat,0.497472,0.0505022,-0.0905808,Retained mesh at 2810 kg/m3
 V23-720-P02,A08,Planet carrier · stage 2,7075-T6,0.165191,0.0167698,-0.0300782,Retained mesh at 2810 kg/m3
 V23-720-P03,A08,18T planet · stage 2,P23-r1-gear0,0.051677,0.014656,0.0,Part notes 7850 kg/m3
 V23-720-P04,A08,Planet dowel · stage 2,P23-r1-pin,0.005467,0.00155,0.0,Part notes 7850 kg/m3
@@ -3453,12 +3485,12 @@ V23-720-P08,A08,Planet dowel · stage 2,P23-r1-pin,0.005467,0.00155,0.0,Part not
 V23-720-P09,A08,Integral carrier boss · stage 2,7075-T6,0.001274,0.0001293,5.3e-06,Retained mesh at 2810 kg/m3
 V23-720-P10,A08,Indexed case flange · stage 2,P23-r1-spacer,0.238416,0.023256,0.0,Part notes 2700 kg/m3
 V23-727-B,A08,Carrier · fitted bronze sleeve,B25-V23-720-B,0.069481,0.021587,0.0,Part notes 8600 kg/m3
-V23-727-K0,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-727-K1,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-727-K2,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
-V23-727-K3,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V · certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-727-K0,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-727-K1,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-727-K2,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
+V23-727-K3,A08,10-32 × 1-9/16 case tie · flat head,Ti-6Al-4V Â· certified Grade 5,0.04347,0.0069571,-0.0053709,Retained mesh at 4430 kg/m3
 V23-727-P00,A08,24T sun · stage 2,P23-r1-sun,0.07773,0.022044,0.0,Part notes 7850 kg/m3
-V23-727-P01,A08,60T fixed ring · stage 2,7075-T6 · hardcoat,0.497472,0.0505022,-0.0905808,Retained mesh at 2810 kg/m3
+V23-727-P01,A08,60T fixed ring · stage 2,7075-T6 Â· hardcoat,0.497472,0.0505022,-0.0905808,Retained mesh at 2810 kg/m3
 V23-727-P02,A08,Planet carrier · stage 2,7075-T6,0.165191,0.0167698,-0.0300782,Retained mesh at 2810 kg/m3
 V23-727-P03,A08,18T planet · stage 2,P23-r1-gear0,0.051677,0.014656,0.0,Part notes 7850 kg/m3
 V23-727-P04,A08,Planet dowel · stage 2,P23-r1-pin,0.005467,0.00155,0.0,Part notes 7850 kg/m3
@@ -3521,24 +3553,24 @@ V26-END-H0839,A07,WCP-0941 rear terminal insert · lift,WCP-0941 terminal,0.1530
 V26-XS-feed,A07,WCP-0941 SplineXS · feed output,"Steel, tooth profile from 1010",0.051118,0.014497,0.0,CAD 7850 kg/m3
 V26-XS-retain,A07,Feed retention · #10-32 × 1/4 low head screw,F24-V21-XS-retain,0.011466,0.003252,0.0,Hardware estimate
 V27-LOW-COLLAR,A08,Low winch overload collar,Hardened steel · controlled interference,0.390477,0.110739,0.0,CAD 7850 kg/m3
-V28-HIGH-BOND-A,A08,Winch · structural bond A,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
-V28-HIGH-BOND-B,A08,Winch · structural bond B,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
-V28-HIGH-FAR,A08,Winch journal · negative local end,300M VAR steel · 1500 MPa minimum certified yield,0.8332716,0.2363152,0.2363152,STEP at 7850 kg/m3
-V28-HIGH-TUBE,A08,Winch · hollow torque tube,CFRP · torque laminate,2.58396,0.1474953,0.1474953,STEP at 1580 kg/m3
-V28-LINER-S1301,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1305,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1309,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1410,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1414,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1418,A08,Winch support · bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
-V28-LINER-S1553,A08,Pivot · fitted bronze journal,C93200 bearing bronze,0.0815453,0.0263079,0.0263079,STEP at 8930 kg/m3
-V28-LINER-S1630,A08,Pivot · fitted bronze journal,C93200 bearing bronze,0.0519211,0.0167506,0.0167506,STEP at 8930 kg/m3
-V28-LINER-S1737,A08,Pivot · fitted bronze journal,C93200 bearing bronze,0.0815453,0.0263079,0.0263079,STEP at 8930 kg/m3
-V28-LINER-S1814,A08,Pivot · fitted bronze journal,C93200 bearing bronze,0.0519211,0.0167506,0.0167506,STEP at 8930 kg/m3
-V28-LOW-BOND-A,A08,Winch · structural bond A,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
-V28-LOW-BOND-B,A08,Winch · structural bond B,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
-V28-LOW-FAR,A08,Winch journal · negative local end,300M VAR steel · 1500 MPa minimum certified yield,0.8718458,0.2472548,0.2472548,STEP at 7850 kg/m3
-V28-LOW-TUBE,A08,Winch · hollow torque tube,CFRP · torque laminate,2.9271098,0.1670827,0.1670827,STEP at 1580 kg/m3
+V28-HIGH-BOND-A,A08,Winch Â· structural bond A,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
+V28-HIGH-BOND-B,A08,Winch Â· structural bond B,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
+V28-HIGH-FAR,A08,Winch journal Â· negative local end,300M VAR steel Â· 1500 MPa minimum certified yield,0.8332716,0.2363152,0.2363152,STEP at 7850 kg/m3
+V28-HIGH-TUBE,A08,Winch Â· hollow torque tube,CFRP Â· torque laminate,2.58396,0.1474953,0.1474953,STEP at 1580 kg/m3
+V28-LINER-S1301,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1305,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1309,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1410,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1414,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1418,A08,Winch support Â· bronze journal,C93200 bearing bronze,0.0196745,0.0063473,0.0063473,STEP at 8930 kg/m3
+V28-LINER-S1553,A08,Pivot Â· fitted bronze journal,C93200 bearing bronze,0.0815453,0.0263079,0.0263079,STEP at 8930 kg/m3
+V28-LINER-S1630,A08,Pivot Â· fitted bronze journal,C93200 bearing bronze,0.0519211,0.0167506,0.0167506,STEP at 8930 kg/m3
+V28-LINER-S1737,A08,Pivot Â· fitted bronze journal,C93200 bearing bronze,0.0815453,0.0263079,0.0263079,STEP at 8930 kg/m3
+V28-LINER-S1814,A08,Pivot Â· fitted bronze journal,C93200 bearing bronze,0.0519211,0.0167506,0.0167506,STEP at 8930 kg/m3
+V28-LOW-BOND-A,A08,Winch Â· structural bond A,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
+V28-LOW-BOND-B,A08,Winch Â· structural bond B,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
+V28-LOW-FAR,A08,Winch journal Â· negative local end,300M VAR steel Â· 1500 MPa minimum certified yield,0.8718458,0.2472548,0.2472548,STEP at 7850 kg/m3
+V28-LOW-TUBE,A08,Winch Â· hollow torque tube,CFRP Â· torque laminate,2.9271098,0.1670827,0.1670827,STEP at 1580 kg/m3
 V29-TAKE-L-BASE,A08,Paired pivot chain take-up carrier,7075-T651,0.9062446,0.0919999,0.0919999,STEP at 2810 kg/m3
 V29-TAKE-L-HIGH-BOLT,A08,1/4-28 x 1.5 socket screw,Alloy steel,0.0973548,0.0276098,0.0276098,STEP at 7850 kg/m3
 V29-TAKE-L-HIGH-CAP,A08,Hardened roller thrust washer,Alloy steel,0.0112529,0.0031913,0.0031913,STEP at 7850 kg/m3
@@ -3562,7 +3594,7 @@ V29-TAKE-R-LOW-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.
 V29-TAKE-R-LOW-PIN,A08,"Low pivot roller, stepped dead axle",Ground alloy steel,0.0507122,0.0143819,0.0143819,STEP at 7850 kg/m3
 V29-TAKE-R-LOW-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
 VIS-L00,A05,Limelight 4,Limelight 4,6.494321,0.3,0.05,Vendor specification
-VIS-L01,A05,Relieved optical carrier L,Quasi-isotropic CFRP,2.6494849,0.148364,-0.140277,STEP at 1550 kg/m3
+VIS-L01,A05,Optical carrier L,6061-T6,2.9589337,0.2886253,-1.57e-05,STEP at 2700 kg/m3
 VIS-L02,A05,Indexed cap L,Indexed cap L,0.68867,0.067175,0.0,Aluminum camera mount
 VIS-L03,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
 VIS-L04,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
@@ -3574,7 +3606,7 @@ VIS-L09,A05,WCP-0255,WCP-0255,0.029147,0.002843,0.0,Aluminum estimate
 VIS-L10,A05,WCP-0255,WCP-0255,0.029147,0.002843,0.0,Aluminum estimate
 VIS-L22,A05,Lens grille,Lens grille,0.525453,0.051255,0.0,Aluminum camera mount
 VIS-R11,A05,Limelight 4,Limelight 4,6.494321,0.3,0.05,Vendor specification
-VIS-R12,A05,Relieved optical carrier R,Quasi-isotropic CFRP,2.6494849,0.148364,-0.140277,STEP at 1550 kg/m3
+VIS-R12,A05,Optical carrier R,6061-T6,2.9589337,0.2886253,-1.57e-05,STEP at 2700 kg/m3
 VIS-R13,A05,Indexed cap R,Indexed cap R,0.68867,0.067175,0.0,Aluminum camera mount
 VIS-R14,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
 VIS-R15,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
