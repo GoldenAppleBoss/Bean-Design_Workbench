@@ -76,7 +76,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
  for(const {link,joint,pc,pod,rec,geo,phase} of rigs.get(key)){
   if(!frames.has(link)){
    let l=root
-   if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*(version>=6?136:160)*d)
+   if(link==='Lift')l=frame('Pickup',root,[.329,0,.3335],(a,o)=>a.rotation.y=((o.mouth||0)-1)*(version>=6.4?155:version>=6?136:160)*d)
    if(link==='Pitch')l=frame('Shooter',root,[-.02374200471,0,.37384179139],(a,o)=>a.rotation.y=(o.deploy||0)*33*d)
    const s=link.endsWith('L')?1:-1,angle=o=>(o.leg||0)*Math.acos(1-258/218)
    if(link.startsWith('Truck'))l=frame('Barn carrier',root,[0,0,0],(a,o)=>a.position.set(0,s*.218*Math.sin(angle(o)),.218*(Math.cos(angle(o))-1)))

@@ -38,7 +38,7 @@ export const upper=[[lead,bend,24.199],[bend,pivot,24.199],[pivot,pivot,24.199],
 export const transferRoller=[[454,110.887574],17.5]
 const [second,r2]=transferRoller
 const idler=(x,z)=>[[x,z],[x,z],12]
-export const lower=[[lift,lift,15.875],[second,second,r2],idler(426,162),idler(370,164),[...bridge_mm.slice().reverse(),0],[lip_mm,lip_mm,17.037],[...profile.floor_mm,0]]
+export const lower=[[lift,lift,15.875],[second,second,r2],idler(426,162),idler(395,164),[...bridge_mm.slice().reverse(),0],[lip_mm,lip_mm,17.037],[...profile.floor_mm,0]]
 function nearest(x,z,surfaces,ground){
  let gap=ground?z:Infinity,face=ground?0:-1
  for(let i=0;i<surfaces.length;i++){

@@ -49,7 +49,7 @@ def valid(body):
     assert not it.More()
 
 def turn(shape,back=False):
-    axes=[((329,0,333.5),(0,1,0),-136),((0,0,0),(0,0,1),-90)]
+    axes=[((329,0,333.5),(0,1,0),-155),((0,0,0),(0,0,1),-90)]
     for center,d,angle in (reversed(axes) if back else axes):
         tr=gp_Trsf()
         tr.SetRotation(gp_Ax1(gp_Pnt(*center),gp_Dir(*d)),math.radians(-angle if back else angle))
@@ -162,7 +162,7 @@ for y in (-57,57):
     add('Index transfer band',belt((X,Z),P,23.199,y,1,1,46),'PU-coated fabric',.8,'#414951')
     add('Transfer band drum',hex_cut(tube(y-24,y+24,22.199,0,*P),*P),'PA6-CF (light infill)',.65,'#989ea7','Hinge input')
 # Dead axles carry two bushed free-running tubes over the bumper.
-for x,z in [(426,162),(370,164)]:
+for x,z in [(426,162),(395,164)]:
     add('Receiver dead axle',tube(-210.55,210.55,4,2,x,z),'6061',2.7,'#a5a8ae')
     add('Receiver idler',tube(-199,199,12,11,x,z),'CFRP',1.55,'#ced1d4')
     for d in [-1,1]:
@@ -251,7 +251,7 @@ def record(s,g,y):
 # Rotate only the retained Lift occurrences about the global hinge.
 # The other components under the same STEP parent include stationary motors.
 def restow(block,starts):
-    angle=math.radians(160-136)
+    angle=math.radians(160-155)
     c,s=math.cos(angle),math.sin(angle)
     edits=[]
     for k in starts:
@@ -262,7 +262,7 @@ def restow(block,starts):
             b=block.index(b')',a)
             x,y,z=map(float,block[a:b].split(b','))
             if j==1 and str(4001+(k-3272846)//4) in shift:
-                t=math.radians(-136)
+                t=math.radians(-155)
                 p=(x,-329-(X-329)*math.cos(t)-(Z-333.5)*math.sin(t),333.5-(X-329)*math.sin(t)+(Z-333.5)*math.cos(t))
                 edits.append((a,b,','.join(f'{v:.12f}' for v in p).encode()))
                 continue
@@ -300,6 +300,10 @@ def modify(window,edge=False):
                 outline=outline[:12]+[(609,122),(597,116),(580,101),(564,85),(550,84),(537,78),(528,67),(525,54),(525,36)]+outline[23:]
         if ident in (4159,4160):
             outline=outline[:-4]+[(475,36),(440,86),(438,110),(438,152),(405,265)]
+        # Pull back the transmission cover clear of the tread lock.
+        if ident in (4142,4143):
+            outline[:4]=[(440,314),(443,327),(452,338),(466,344)]
+            outline[-1]=(449,265)
         anchors=[(513.1624057,246.8658015),(502.844544,90.2052074),(580.301985,155.4)]
         def plate(path,w):
             return prism([(x,z,-w/2) for x,z in path],(0,0,w))
@@ -320,12 +324,12 @@ def modify(window,edge=False):
             s=local(belt((A,H),(X,Z),60/math.pi,y,.7,1.1),y)
             doc['review']['4058']=['108T HTD 5M, 9 mm wide, 210 mm centers. Pitch envelope.','540-5M-09','','']
         elif ident in (4064,4100):
-            profile=[(308.3,333.5),(311,344),(319,352),(329,354.2),(510,351),(531,345),(644,190),(648,179),(648,146),(639,136),(598,117),(565,84),(519,44),(511,30),(500,27),(488,31),(481,44),(439,111),(438,151),(368,151),(358,157),(358,171),(369,179),(425,181),(427,225),(390,286),(349,307),(313,320)]
+            profile=[(308.3,333.5),(311,344),(319,352),(329,354.2),(510,351),(531,345),(644,190),(648,179),(648,146),(639,136),(598,117),(565,84),(519,44),(511,30),(500,27),(488,31),(481,44),(439,111),(438,151),(395,151),(386,157),(386,171),(395,179),(425,181),(427,225),(390,286),(349,307),(313,320)]
             if ident==4100:
                 profile=profile[:10]+[(588,109),(578,100),(566,87),(552,86),(542,82),(531,70),(525,56)]+profile[13:]
             s=plate(profile,3.175)
             s=drill(s,*D,9.52)
-            for u,v in [(426,162),(370,164)]:s=drill(s,u,v,4.08)
+            for u,v in [(426,162),(395,164)]:s=drill(s,u,v,4.08)
             holes=[P,(X,Z),(A,H),(499.933134,46)]
             if ident==4064:holes.append((531.202018,71.958939))
             for u,v in holes:s=drill(s,u,v,11.1125)
@@ -345,10 +349,7 @@ def modify(window,edge=False):
                 step=1.1/math.dist(prev,nxt)
                 inset.append((u+(nxt[1]-prev[1])*step,v-(nxt[0]-prev[0])*step))
             s=cut(plate(outline,w),plate(inset,w+1))
-            if ident==4142:
-                # Clear the outboard tread lock while retaining the full
-                # belt and pulley enclosure at the inboard end.
-                s=cut(s,prism([(x,z,10) for x,z in [(360,334),(429,334),(429,360),(360,360)]],(0,0,25)))
+
         else:
             s=plate(outline,1 if ident==4141 else 1.6)
             for u,v in anchors:s=drill(s,u,v,6 if ident==4141 else 2.6)

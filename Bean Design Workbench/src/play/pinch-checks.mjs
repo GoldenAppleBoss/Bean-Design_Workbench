@@ -64,6 +64,16 @@ const hit=new Map(),bb=new T.Box3(),mat=new T.Matrix4(),identity=new T.Matrix4()
 for(let i=0;i<=100;i++){
  b.mouth=Math.max(0,1-i/80);b.deploy=Math.max(0,(i-80)/20)
  root.tick(b);root.updateMatrixWorld(true)
+ if(i===80){
+  const rail=base.find(o=>o.userData.records[0].studyId==='1004')
+  const edge=new T.Box3().setFromObject(rail,true).max.x
+  assert(Math.abs(edge-.3556)<1e-5)
+  for(const o of [...base,...added]){
+   if(o.userData.records[0].link!=='Lift')continue
+   const {min,max}=new T.Box3().setFromObject(o,true)
+   assert(Math.max(max.x,-min.x,max.y,-min.y)<=edge-.002,o.name+' exceeds stow envelope')
+  }
+ }
  for(const o of [...added,...base.filter(q=>['4064','4100','4160','4141','4142','4143','4159','4058','4002','4056','4102','4066'].includes(q.userData.records[0].studyId))]){
   const a=o.geometry.boundingBox.clone().expandByScalar(-.000002)
   const inv=o.matrixWorld.clone().invert()
