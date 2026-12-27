@@ -9,6 +9,12 @@ node climb.cjs low summit heavy sag heavysag off off-summit miss slip
 node climb.cjs cut2.6 heavysagcut3 cut3.55 heavysagcut4.2 cut4.75 heavysagcut5 cut5.5 heavysagcut6 cut6.5 heavysagcut7.1 cut7.8 heavysagcut8.5 cut9 heavysagcut9.5 cut9.9 heavysagcut10.5 cut11.1 heavysagcut11.4 cut11.75 heavysagcut11.9 cut12
 ```
 
+### Scoring regression
+
+From the Workbench root, run `node verification/onyx27/inspector.cjs low high slot low-floor high-floor slot-floor gem gem-floor` in Chrome. Without arguments the script also tests all 31 pickups. It checks the actual post or bin position after release, watches the pivot during carriage travel and requires zero blocked steps and tooth skips. On open carpet it checks that the released ring reaches the floor. See [Chrome scoring results](scoring-results.json).
+
+Run `python verification/onyx27/clearance.py . .075 .12` with NumPy from the same root. This computes a conservative lower bound on the separation of the roller assembly and carriage meshes at each fixed intake angle, over the entire outward slide. The time-dependent check remains active in the inspector. The original pickup-only results in src/onyx-intake identify the earlier build used for the 31-case Chrome baseline.
+
 For the seven open-floor routines, set the environment variable **FLOOR** to **1** and run `node mechanisms.cjs flat low high slot gem climb summit`. Remove the variable before running field routines.
 
 Pickup arguments are lateral offset in inches and optional pitch in degrees. Each RESULT row shows simulated time, carpet contact, first intake contact, time to secure handoff, outcome, end flag, greatest sampled wheel overlap in millimeters, ring coordinates in robot inches, and piece heights in world meters. The sweep row includes guideMM, peak load in newtons per strand, tooth skips and the blocked count.

@@ -60,7 +60,8 @@ function pose(b){
   return q
  }
  const q=j?motion.sample(j.mode,motion.length[j.mode]*j.t,{stack:j.target.stack?.length||0}):b.gem?motion.sample('gem',motion.length.gem):{...rest}
- q.deploy=b.rollerDown||0;q.spin=-(b.roll||0)
+ q.deploy=motion===onyxMotion?Math.max(q.deploy||0,b.rollerDown||0):b.rollerDown||0
+ q.spin=-(b.roll||0)
  return q
 }
 // The inspector needs one addressable solid per part. Instanced meshes are

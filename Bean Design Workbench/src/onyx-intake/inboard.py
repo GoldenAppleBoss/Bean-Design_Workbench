@@ -1,6 +1,42 @@
 """Apply after motion.py to the previous 27citrus solver. No changes to the timing gate."""
 from pathlib import Path
 import sys,gzip,base64,re
+def score_clearance(s):
+ def sub(a,b):
+  nonlocal s
+  assert s.count(a)==1,a
+  s=s.replace(a,b)
+ # Smaller travel than a pickup. Reduce velocity-loop gain to avoid hunting across the chain backlash.
+ sub('const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*85+load',"""const gain=id==='tray'&&carriageMode(f)?24:85
+   const demand=(goal-(chained?.72*rpmOut+.28*m.v:m.v))*J*gain+load""")
+ sub('error=target-prev,rate=Math.sign','error=target-prev,rate=scoring?7*error:Math.sign')
+ # Slow the last part of L2 descent to keep the arm chain off the transfer wheels.
+ sub('i.f = this.servo(i,"f",0,1.15,A)','i.f = this.servo(i,"f",0,B&&i.f<.18?.85:1.15,A)')
+ sub('function drive21(f,dt){','''// The rear drum crosses the carriage path near home. Keep the rollers off
+// and use the same motor, gearing, load and sweep checks as pickup.
+function carriageMode(f){return ['high','low','slot','gem'].includes(f.mode)}
+function drive21(f,dt){''')
+ sub(" if(f.mode==='intake'){\n  p.gap=Math.min(p.gap,6.53)", """ const scoring=carriageMode(f)
+ if(f.mode==='intake'||scoring){
+  if(!scoring)p.gap=Math.min(p.gap,6.53)
+  if(scoring&&f.done)f.parkIntake=true""")
+ sub('const target=p.deploy>b.deploy?','const target=scoring?(f.parkIntake?0:.12):p.deploy>b.deploy?')
+ sub(" if(['high','low','gem','slot'].includes(f.mode)){"," if(scoring){")
+ sub(' for(const axis of Object.values(f.drives21))axis.safe=axis.x',''' // Keep simulating after release until the pivot has actually returned.
+ if(scoring&&f.done&&(Math.abs(f.pose.tray)>.004||Math.abs(f.drives21.tray.v)>.12)){
+  f.done=false
+  f.phase='Stowing intake'
+ }
+ for(const axis of Object.values(f.drives21))axis.safe=axis.x''')
+ sub('this.pickupSeconds=this.handoffSeconds=this.groundAt=this.touchAt=null;this.heldFlip=false;', 'this.parkIntake=false;this.pickupSeconds=this.handoffSeconds=this.groundAt=this.touchAt=null;this.heldFlip=false;')
+ sub('  controlTick(A) {\n    if(this.grab.active)',"""  controlTick(A) {
+    if(this.mode==='gem'&&!this.fieldEnabled22&&this.stage==='approach'&&(this.pose.tray??0)<.075){
+      this.phase='Clearing the carriage path'
+      return
+    }
+    if(this.grab.active)""")
+ return s
+
 def follow_through(s):
  # Continue driving into the piece once it clears the kicker. Brake before
  # the center reaches the gripper. Only issue chassis and shaft setpoints.
@@ -92,7 +128,7 @@ def patch(s):
  s=s.replace('i.deploy>.949 && (this.time<.75','(i.deploy>.55||C.xIn< -52) && (this.time<.75').replace('B = C.xIn < -2 ? 1 : 0','B = C.xIn < -25 ? 1 : 0')
  assert 'Math.tan(13.9' in s and 'Math.tan(50.5' in s and 'B = C.xIn < -25' in s
  assert 'i.deploy>.55||C.xIn< -52' in s and 'r.xIn< -24?130:115' in s and 'offset>6?12.2:' in s
- return follow_through(adapt(s)).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
+ return score_clearance(follow_through(adapt(s))).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
 if __name__=='__main__':
  f=Path(sys.argv[1])/'src/crystal/Onyx-27.html'
  page=f.read_text(encoding='utf8')

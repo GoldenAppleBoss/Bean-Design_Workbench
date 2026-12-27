@@ -65,6 +65,9 @@
   const u=clamp(t/length[mode]||0),s=(a,b)=>{const x=clamp((u-a)/(b-a));return x*x*(3-2*x)}
   const q={...B.base(),belt:0,cone:null,ring:null,status:'Travel lock'}
   const apply=p=>Object.assign(q,p)
+  // Swing the stopped intake clear before the carriage leaves home.
+  // Reserve the same travel at the end without changing the release cues.
+  const clearance=.08
   if(mode==='cad'){
    q.deploy=opt.pivot??0
    if(opt.height!=null||opt.swing!=null){
@@ -112,7 +115,7 @@
    q.status=u<.218?'Deploy below the bumper line':u<.39?'Pull the rim in with the tread':u<.66?'Roll over the bumper':hold?'Hold · receiver blocked':u<.86?'Feed the receiver':'Seat in scoring rollers'
   }else if(mode==='high'||mode==='low'){
    const high=mode==='high',tip=high?42:29,x=target[mode],clear=tip+2.4
-   const f=s(0,.41)-s(.672,1),down=s(.41,.505)-s(.594,.672)
+   const f=s(clearance,.41)-s(.672,1-clearance),down=s(.41,.505)-s(.594,.672)
    // Ease up ahead of the first pole. The chain determines pitch everywhere.
    const k=high?.83:.68
    const rise=f<k-.08?f/k:f>k+.08?1:1-(k+.08-f)**2/(.32*k)
@@ -123,7 +126,7 @@
    q.ring=u<.535?[q.x,0,q.z]:[x,0,Math.max(floor,tip-.85-193.045*elapsed*elapsed)]
    q.status=u<.41?(high?'Run the carriage through both stages':'Raise inside the posts'):u<.506?'Lower the bore around the pole':u<.594?'Release after engagement':u<.672?'Lift the open hand clear':'Return along the mast'
   }else if(mode==='slot'){
-   const f=s(0,.432)-s(.59,1)
+   const f=s(clearance,.432)-s(.59,1-clearance)
    apply(B.solve(6.65+18.05*f,11+17.6*f))
    q.angle=q.pitch;q.belt=Math.max(0,u-.447)*138;q.ring=u>.55?null:[q.x+q.belt,0,q.z]
    q.status=u<.432?'Align with the lower opening':u<.55?'Run the side rollers':'Retract and lower'
@@ -131,7 +134,7 @@
    // Telescoping roller spindles pinch the cone 5.35 inches above its base.
    // Solve the chain-defined hand pitch with that lateral jaw closure.
    const pick=mode==='gem',loaded=pick?u>=.53:u<.49
-   const f=pick?s(0,.37)-s(.68,1):s(0,.30)-s(.72,1)
+   const f=pick?s(clearance,.37)-s(.68,1):s(0,.30)-s(.72,1-clearance)
    const closed=pick?s(.46,.53):1-s(.49,.56)
    const baseX=loaded?10.6:6.65,baseZ=loaded?18.3:11
    const gap=2.24,dx=6.65-Math.sqrt(6.65**2-(gap+1.06-5.32)**2)
@@ -152,6 +155,10 @@
    q.gap=5.4-3.16*closed
    q.cone=loaded?[q.x-dx*Math.cos(q.pitch)-q.drop*Math.sin(q.pitch),0,q.z+dx*Math.sin(q.pitch)-q.drop*Math.cos(q.pitch)-5.35]:[x0,0,z0]
    q.status=pick?(u<.37?'Clear the poles':u<.53?'Close on the taper':u<.68?'Raise the cone':'Carry upright'):(u<.30?'Extend toward center':u<.49?'Lower onto the base':'Release and retract')
+  }
+  if(['low','high','slot','gem','jewel'].includes(mode)){
+   // Gem carry is beyond the interference zone at the gem/jewel transition.
+   q.deploy=(.12/2.43)*(s(0,clearance)-s(1-clearance,1))
   }
   return q
  }

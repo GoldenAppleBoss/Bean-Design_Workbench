@@ -66,7 +66,7 @@ Open dist/play/Onyx-27.html without parameters to reproduce the resting start. T
 
 An escape means outward retreat over a ring radius, center travel past the front roller plus both radii, lateral center offset beyond 12 in, or a center more than one radius above the 11 in handoff plane. Brief free flight between contacts is possible. The model still treats the ring as a rigid body with spherical contacts. Reported overlaps are solver diagnostics, not measured foam compression. Maximum observed overlap was 16.85 mm. Physical tests must verify grip, bending, traction, stops and retention.
 
-Run `node verification/onyx27/inspector.cjs` from the Workbench root with Node 22 and Chrome installed. Set CHROME_PATH if Chrome is outside the default Windows location. The test opens a temporary Chrome profile. For a shorter check append start names such as `floor mine -5.5 7/10`. Both harnesses read starts.json. The browser script monitors the live controller and fails on escape, late grip, stalled entry, a blocked mechanism or skipped teeth.
+Run `node verification/onyx27/inspector.cjs` from the Workbench root with Node 22 and Chrome installed. Set CHROME_PATH if Chrome is outside the default Windows location. The test opens a temporary Chrome profile. This also runs the scoring and Gemstone checks. For a shorter check append start names such as `floor mine -5.5 7/10`. Both harnesses read starts.json. The browser script monitors the live controller and fails on escape, late grip, stalled entry, a blocked mechanism or skipped teeth.
 
 ## Reproduction
 

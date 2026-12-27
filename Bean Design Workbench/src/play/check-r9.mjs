@@ -7,6 +7,19 @@ import assert from 'node:assert/strict'
 import motion from '../crystal/motion.js'
 const asset=path=>readFileSync(new URL('../../dist'+path,import.meta.url))
 globalThis.fetch=async url=>new Response(asset(url.split('?')[0]))
+for(const mode of ['low','high','slot','gem','jewel']){
+ const home=motion.sample('cad',0).sx
+ let crossings=0
+ for(let i=0;i<=200;i++){
+  const q=motion.sample(mode,motion.length[mode]*i/200)
+  if(i===0||i===200)assert.equal(q.deploy,0)
+  if(q.sx-home>.4&&q.sx-home<3.5){
+   assert(q.deploy*2.43>=.1,mode+' carriage moved before the rear drum cleared')
+   crossings++
+  }
+ }
+ assert(crossings>0)
+}
 for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
@@ -51,6 +64,12 @@ for(const inspect of [false,true]){
   if(Math.abs(arm.matrix.elements[0]-1)>.001)changed=true
  }
  assert(changed)
+ for(const mode of ['low','high','slot']){
+  root.tick({...b,job:{mode,t:.25,target:{}}})
+  assert(Math.abs(root.pose.deploy*2.43-.12)<1e-6)
+  root.tick({...b,job:{mode,t:1,target:{}}})
+  assert.equal(root.pose.deploy,0)
+ }
  console.log(inspect,count, new T.Box3().setFromObject(root).getSize(new T.Vector3()))
 }
 

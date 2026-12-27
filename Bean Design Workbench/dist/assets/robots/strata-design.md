@@ -32,6 +32,12 @@ A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles
 
 The stowed intake has 0.09 in of nominal front frame clearance. In the default floor pickup the ring center reaches 3 in above the carpet 0.100 s after first roller contact, down from 0.300 s. The 31 simulated starts take 1.033–1.267 s from carpet contact to confirmed grip. The default floor start takes 1.267 s, leaving two 60 Hz frames before the 1.300 s cutoff. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
 
+## Ring scoring
+
+Onyx pivots the intake 0.12 rad (6.9°) during the approach so the rear roller clears the carriage mount. The roller drive stays off. The tray stays out while the elevator moves and returns after retraction. The L2 descent slows near home to clear the handoff wheels. The Gemstone routine uses the same carriage clearance.
+
+With field elements enabled the inspector checks the ring on the selected Cave post or inside the Classifier bin. With the field off each routine releases the ring onto the carpet. These are simulated outcomes.
+
 ## Six #25 chains
 
 The 734 links cover the dual low and high drives, tray and indexer. The original shoulder and fold-return loops were removed during the conversion. Legacy load estimates for those axes are not measurements of the new intake.

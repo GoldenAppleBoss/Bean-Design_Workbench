@@ -1,6 +1,6 @@
 // Project and motion indexes. All studies retain their own public URLs.
 const Hub=(()=>{
- const projectCover=id=>'assets/robots/covers/'+id+'.png?v=20261226'+(id==='biobean'?'54':id==='reference'?'f3':'')
+ const projectCover=id=>'assets/robots/covers/'+id+'.png?v=20261226'+(id==='biobean'?'54':id==='reference'?'f3':id==='strata'?'8ad9ac40':'')
  const icon=k=>Workbench.glyph(k)
  const dumperViewer='play/Dumper-F3.html'
  const dumperStep=dumperViewer+'?export=step'
