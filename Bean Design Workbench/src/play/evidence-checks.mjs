@@ -14,7 +14,7 @@ function verifyView(id,pose){
  const hash=createHash('sha256').update(bytes).digest('hex').slice(0,12)
  assert.equal(url,'play/'+pose+'/'+id+'.webp?v='+hash,id)
  assert.equal(bytes.toString('ascii',8,16),'WEBPVP8X',id)
- assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[864,540],id)
+ assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[1152,720],id)
  assert(bytes[20]&16,'Missing transparency on '+id)
  views++
  return url
@@ -35,7 +35,7 @@ for(const [id,m] of Object.entries(library)){
   if(m.teamModel&&m.game==='rebuilt')assert(html.includes(run.bps+' <small>BPS'))
  }})
 }
-console.log(views,'versioned Playground renders with alpha and 864 x 540 framing')
+console.log(views,'versioned Playground renders with alpha and 1152 x 720 framing')
 assert.equal(links.size,19)
 assert(readings.poofs26.burst>=25&&readings.poofs26.burst<=28)
 assert(readings.reblitz.burst>=30&&readings.reblitz.burst<=34)

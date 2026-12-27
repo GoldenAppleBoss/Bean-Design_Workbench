@@ -4,14 +4,17 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const z = require('node:zlib')
-const T = require('./play/node_modules/three/build/three.cjs')
+const play = require('node:module').createRequire(path.join(__dirname,'play/build.cjs'))
+const T = play('three')
+const {bioVersions,currentBio} = play('./bio-version.mjs')
+const typography=()=>new (play('three/addons/loaders/FontLoader.js').FontLoader)().parse(play('three/examples/fonts/helvetiker_bold.typeface.json'))
 const {pose} = require('./dumper-f3/motion.js')
 const rad = Math.PI / 180
 const inputs = file => fs.readFileSync(path.join(__dirname, file))
 const gzipJson = file => JSON.parse(z.gunzipSync(inputs(file)))
 const archives = ['onyx-v1','onyx-v2','sounder','keystone','strata-d']
 const projects = ['strata','biobean','reference','summit','h2','capture','hopper','relay','park','climb','lowline']
-const variants = ['archive-f','biobean-v2','biobean-v3','biobean-v4','biobean-v5','biobean-v5.1','biobean-v5.2','biobean-v5.3',...'ABCDEFG'.split('').map(x=>'bio-'+x),...archives]
+const variants = ['archive-e','archive-f',...bioVersions.slice(1).map(v=>'biobean-v'+v),...'ABCDEFG'.split('').map(x=>'bio-'+x),...archives]
 const models = [...projects,...variants]
 const vector = (...args) => new T.Vector3(...args)
 const transform = (p,a,scale=1,order='ZYX') => new T.Matrix4()
@@ -21,12 +24,19 @@ const transform = (p,a,scale=1,order='ZYX') => new T.Matrix4()
 // panelArt23 in the inspector is a canvas decal, absent from the solid
 // geometry. Project the same 2048 × 1296 lockup using the bundled typeface.
 function onyxDecal(add,vertices,matrix) {
-  const {FontLoader} = require('./play/node_modules/three/examples/jsm/loaders/FontLoader.js')
-  const font = new FontLoader().parse(require('./play/node_modules/three/examples/fonts/helvetiker_bold.typeface.json'))
+  const font = typography()
   const bounds = new T.Box3().setFromArray(vertices), size = bounds.getSize(vector())
-  const panel = matrix.clone().multiply(new T.Matrix4()
-    .makeTranslation(bounds.min.x,bounds.min.y,bounds.max.z+1)
-    .scale(vector(size.x/2048,size.y/1296,1)))
+  // The machined v27 overlaminate is already in the chassis XZ plane.
+  // Place the lettering on the strip below the two camera openings.
+  const panel = size.y<size.z
+    ? matrix.clone().multiply(new T.Matrix4()
+      .makeTranslation(bounds.min.x,bounds.min.y-1,bounds.min.z+920)
+      .multiply(new T.Matrix4().makeRotationX(Math.PI/2))
+      .scale(vector(size.x/2048,size.z/1540,1)))
+      .multiply(new T.Matrix4().makeTranslation(0,-284,0))
+    : matrix.clone().multiply(new T.Matrix4()
+      .makeTranslation(bounds.min.x,bounds.min.y,bounds.max.z+1)
+      .scale(vector(size.x/2048,size.y/1296,1)))
   function decal(geo,color) {
     add(geo.attributes.position.array,geo.index.array,panel.clone(),color,1,true)
   }
@@ -49,11 +59,50 @@ function onyxDecal(add,vertices,matrix) {
 function assembly(id, add) {
   if (id==='strata') {
     const model = gzipJson('crystal/onyx-r9.bin')
-    for (const [,label,,mesh,color,p,a,material] of model.items) {
-      const clear = !/^Sponsor face/.test(label) && /polycarbonate|shield040/i.test(material)
-      const matrix=transform(p,a,.001)
-      if (/^Sponsor face/.test(label) && p[1]<0) onyxDecal(add,model.mesh[mesh][0],matrix)
-      add(...model.mesh[mesh],matrix,color,clear ? .36 : 1)
+    // Render the actual travel lock, including both intake pivots and chains.
+    require('./crystal/r9.js')
+    const robot=globalThis.BeanR9.rig(T,model)
+    robot.updatePose({deploy:0})
+    robot.updateMatrixWorld(true)
+    const rows=new Map(model.items.map(r=>[r[0],r]))
+    robot.traverse(o=>{
+      if(!o.isMesh)return
+      const records=o.userData.records,xyz=o.geometry.attributes.position.array,idx=o.geometry.index.array
+      for(const [i,{id,start,base,count}] of records.entries()){
+        const [,label,,mesh,color,p,a,material]=rows.get(id)
+        const clear = !/^Sponsor face/.test(label) && /polycarbonate|shield040/i.test(material)
+        const front=/^Sponsor face/.test(label)?p[1]<0:/^Sponsor graphic/.test(label)&&model.mesh[mesh][0][1]<0
+        if(front)onyxDecal(add,model.mesh[mesh][0],transform(p,a,.001))
+        const end=records[i+1]?.start/3||idx.length
+        const triangles=idx.subarray(start/3,end).map(n=>n-base)
+        add(xyz.subarray(3*base,3*(base+count)),triangles,o.matrixWorld.clone(),color,clear ? .36 : 1)
+      }
+    })
+  } else if(id==='summit'){
+    // Load the same manufactured meshes, vendor assemblies and fold as Inspect CAD.
+    const {buildSummit}=play('./summit-c.mjs')
+    require('../dist/assets/lowline/low-fabricated.js')
+    require('../dist/assets/lowline/low-vendor.js')
+    const robot=buildSummit(JSON.parse(inputs('../dist/assets/lowline/summit-c.json')),globalThis.LowFabricated,globalThis.LowVendor)
+    robot.updateMatrixWorld(true)
+    for(const o of robot.children){
+      const g=o.geometry,attr=g.attributes
+      const idx=g.index?.array??Uint32Array.from({length:attr.position.count},(_,i)=>i)
+      const colors=attr.color&&new Uint32Array(attr.color.count)
+      if(colors){
+        const c=new T.Color()
+        for(let i=0;i<colors.length;i++)colors[i]=c.fromBufferAttribute(attr.color,i).getHex()
+      }
+      add(attr.position.array,idx,o.matrixWorld.clone(),'#'+o.material.color.getHexString(),o.material.opacity,false,colors)
+    }
+    // 1833 is a decal in the simulator, not a separate solid.
+    const numbers=new T.ShapeGeometry(typography().generateShapes('1833',1),6)
+    numbers.center().computeBoundingBox()
+    const sz=numbers.boundingBox.getSize(vector())
+    numbers.scale(8.3/sz.x,2.9/sz.y,1).applyMatrix4(new T.Matrix4().makeShear(0,0,.16,0,0,0))
+    for(const [x,y,d] of [[0,-16.26,0],[0,16.26,180],[16.26,0,90],[-16.26,0,-90]]){
+      const mat=transform([x*.0254,y*.0254,4.15*.0254],[Math.PI/2,0,d*rad],.0254,'ZXY')
+      add(numbers.attributes.position.array,numbers.index.array,mat,'#f9fcff',1,true)
     }
   } else if (id==='reference') {
     const model = gzipJson('dumper-f3/model.json.gz')
@@ -65,7 +114,7 @@ function assembly(id, add) {
   } else if (id.startsWith('biobean')) {
     // Use the full occurrence meshes, including bearings and hardware. The
     // optional play LOD is for six-robot matches only.
-    const model = gzipJson('../dist/play/biobean'+(id==='biobean'?'5.4':id.slice('biobean-v'.length))+'.bin')
+    const model = gzipJson('../dist/play/biobean'+(id==='biobean'?currentBio:id.slice('biobean-v'.length))+'.bin')
     for (const [,,,mesh,color,material,,,m] of model.parts) {
       const matrix = new T.Matrix4().set(...m,0,0,0,1).scale(vector(.01,.01,.01))
       add(...model.mesh[mesh],matrix,color,material==='Polycarbonate' ? .4 : 1)
@@ -87,9 +136,9 @@ function assembly(id, add) {
     // Original standalone CAD documents are the source for the older studies.
     const files = '../dist/assets/robots/'
     const bio = id.startsWith('bio-')
-    const html = bio && id!=='bio-G' ? z.gunzipSync(inputs(files+id+'.gz')).toString()
+    const html = id==='archive-e' ? null : bio && id!=='bio-G' ? z.gunzipSync(inputs(files+id+'.gz')).toString()
       : inputs(files+'cad-'+(bio?'biobean':id==='archive-f'?'reference':id)+'.html').toString()
-    const model = JSON.parse(html.split(bio?'const DATA=':'const master=')[1].split(bio?';</script>':',hinges=')[0])
+    const model = id==='archive-e' ? gzipJson('../dist/'+require('./assets.json').database).designExample.archiveE : JSON.parse(html.split(bio?'const DATA=':'const master=')[1].split(bio?';</script>':',hinges=')[0])
     function unpack(arr,Type) {
       if (Array.isArray(arr)) return arr.flat()
       const buf = Buffer.from(arr,'base64')
@@ -117,16 +166,16 @@ function assembly(id, add) {
 // Orthographic framing uses all projected vertices instead of model extents.
 function render(id) {
   const [azimuth,elevation] = {
-    strata:[-128,24],reference:[-52,32],relay:[-58,32],climb:[-43,31],
-    park:[-56,35],summit:[-53,34],capture:[-47,32],h2:[-60,30],hopper:[-43,34]
-  }[id] || (archives.includes(id)?[-53,23]:[-51,29])
+    strata:[-122,23],reference:[-47,28],relay:[-54,29],climb:[-38,26],
+    park:[-52,31],summit:[-43,24],capture:[-43,28],h2:[-53,26],hopper:[-40,28]
+  }[id] || (archives.includes(id)?[-48,21]:[-46,25])
   const az = azimuth*rad, el = elevation*rad
   const eye = vector(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el))
   const right = vector(-Math.sin(az),Math.cos(az),0)
   const camera = new T.Matrix4().makeBasis(right,right.clone().cross(eye),eye).transpose()
   const items = [], bounds = new T.Box3()
   let occurrences=0
-  assembly(id,(vertices,triangles,matrix,color,alpha=1,decal=false)=>{
+  assembly(id,(vertices,triangles,matrix,color,alpha=1,decal=false,colors)=>{
     if (!decal) occurrences++
     if (!vertices.length || !triangles.length || !/^#[a-f0-9]{6}$/i.test(color)) throw Error('Invalid CAD mesh for '+id)
     const coords = new Float32Array(vertices.length), p = vector()
@@ -135,17 +184,17 @@ function render(id) {
       p.fromArray(vertices,j).applyMatrix4(matrix).toArray(coords,j)
       bounds.expandByPoint(p)
     }
-    items.push({coords,triangles,color:parseInt(color.slice(1),16),alpha})
+    items.push({coords,triangles,colors,color:parseInt(color.slice(1),16),alpha})
   })
-  const samples=2, width=(projects.slice(0,3).includes(id)?1152:896)*samples, height=width*3/4
+  const samples=2, width=(projects.includes(id)?1280:1024)*samples, height=width*3/4
   const size = bounds.getSize(vector()), center = bounds.getCenter(vector())
-  const scale = .953*Math.min(width/size.x,height/size.y)
+  const scale = .929*Math.min(width/size.x,height/size.y)
   if (!(scale>0 && isFinite(scale))) throw Error('Invalid projection for '+id)
   const depth = new Float32Array(width*height).fill(-Infinity)
   const rgb = new Uint32Array(depth.length), coverage = new Uint8Array(depth.length)
   const group = new Uint16Array(depth.length)
   items.sort((a,b)=>b.alpha-a.alpha)
-  items.forEach(({coords:p,triangles:t,color,alpha},index)=>{
+  items.forEach(({coords:p,triangles:t,color:baseColor,colors,alpha},index)=>{
     for (let j=0;j<p.length;j+=3) {
       p[j]=(p[j]-center.x)*scale+width/2
       p[j+1]=(p[j+1]-center.y)*scale+height/2
@@ -160,8 +209,10 @@ function render(id) {
       const nx=(b*g-c*e)/det,ny=(c*d-a*g)/det,len=Math.hypot(1,nx,ny)
       const sun=Math.max(0,(-.48*nx-.72*ny+.5)/len)
       const rim=Math.max(0,(.85*nx-.49*ny+.18)/len)
-      const light=.61+.53*sun+.36*rim
-      const glint=40*rim**16+36*sun**22+18*(1-1/len)**4+3
+      const color=colors?colors[t[j]]:baseColor
+      const sky=Math.max(0,(.45-.89*ny)/len)
+      const light=.56+.45*sun+.29*rim+.21*sky
+      const glint=44*rim**15+30*sun**20+19*(1-1/len)**4+9*sky**8+2
       const r=Math.min(255,(color>>16)*light+glint)
       const green=Math.min(255,((color>>8)&255)*light+glint)
       const blue=Math.min(255,(color&255)*light+glint)
@@ -185,8 +236,8 @@ function render(id) {
   })
   // Local contact shading and a fine edge at assembly boundaries, followed
   // by premultiplied downsampling to avoid dark edges on light backgrounds.
-  const taps = Array.from({length:19},(_,i)=>{
-    const angle=2.4*i,r=2+width*.024*(i/19)**1.6
+  const taps = Array.from({length:24},(_,i)=>{
+    const angle=2.4*i,r=2+width*.019*(i/24)**1.6
     return [Math.round(r*Math.cos(angle))+width*Math.round(r*Math.sin(angle)),r]
   })
   const out=Buffer.alloc(height/samples*(width/samples*4+1))
@@ -204,7 +255,7 @@ function render(id) {
           if(dz>.65*tap[1] && dz<width*.1) occ+=Math.min(1,dz/tap[1]-.65)
         }
         const edge=group[i]!==group[i-1]||group[i]!==group[i-width]
-        const f=(1-.025*occ)*(edge?.83:1)*opacity
+        const f=(1-.022*occ)*(edge?.81:1)*opacity
         R+=f*(rgb[i]>>16);G+=f*((rgb[i]>>8)&255);B+=f*(rgb[i]&255);A+=opacity
       }
       if(A) {

@@ -9,10 +9,11 @@ import {stlSolids} from './solids.mjs'
 import {importModel} from './cad-manager.mjs'
 import {assemble,signals,preview,cycle} from './articulate.mjs'
 import {allowed,populate} from './registry.mjs'
+import {coverRevisions} from '../cover-index.mjs'
 import {families,listingVersion} from './garage.mjs'
 import {games,lineup,Match,library} from './engine.mjs'
 const read=path=>fs.readFileSync(new URL(path,import.meta.url))
-const ctx={SECURE:JSON.parse(read('../secure.json')),LOW:JSON.parse(read('../lowline.json')),CLIMB:JSON.parse(read('../climb.json')),RELAY_DATA:JSON.parse(read('../relay-assets.json'))}
+const ctx={COVER_REVISIONS:coverRevisions,SECURE:JSON.parse(read('../secure.json')),LOW:JSON.parse(read('../lowline.json')),CLIMB:JSON.parse(read('../climb.json')),RELAY_DATA:JSON.parse(read('../relay-assets.json'))}
 runInNewContext(read('../organize.js')+';this.Hub=Hub',ctx)
 const fixtures={board:()=>({list:[]}),preset:()=>({})}
 const data=families(ctx.Hub,fixtures,library,{families:{},studio:{}})
@@ -61,10 +62,18 @@ for(const id of Object.keys(library)){
  assert(row?.src?.match(/\?v=[0-9a-f]+$/),'Missing or stale roster cover for '+id)
 }
 const projectCovers=versions.filter(v=>v.src?.startsWith('assets/robots/covers/'))
-assert.equal(new Set(projectCovers.map(v=>v.src)).size,31)
+assert.equal(projectCovers.length,42)
+assert.equal(new Set(projectCovers.map(v=>v.src)).size,projectCovers.length)
+const pngHashes=new Set()
 for(const v of projectCovers){
  const png=read('../covers/'+v.src.split('/').at(-1))
  assert.equal(png.toString('ascii',1,4),'PNG',v.id)
+ const digest=createHash('sha256').update(png).digest('hex').slice(0,12)
+ assert.ok(v.src.endsWith('?v='+digest),v.id)
+ assert(!pngHashes.has(digest),'Duplicate CAD cover for '+v.id)
+ pngHashes.add(digest)
+ if(/^biobean\d/.test(v.id))assert.ok(v.src.includes('/biobean-v'+v.id.slice(7)+'.png?'),v.id)
+ assert(png.readUInt32BE(16)>=1024,v.id)
 }
 console.log(Object.keys(library).length,'roster entries and',projectCovers.length,'distinct project and archive covers checked.')
 const clips=versions.flatMap(v=>v.clips||[])
