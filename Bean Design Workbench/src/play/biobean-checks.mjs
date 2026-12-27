@@ -279,7 +279,7 @@ let m=new Match('beforecore',undefined,1833,[],'1')
 assert.equal(m.bots[0].m.name,'BioBean v6.4')
 const stowHeight=333.5+424*Math.sin(160*Math.PI/180)-279.5*Math.cos(160*Math.PI/180)
 assert(Math.abs(m.bots[0].empty-metrics.stowed.kg+trimKg)<.001)
-assert(Math.abs(m.bots[0].top-.698703)<.001)
+assert(Math.abs(m.bots[0].top-.693577)<.001)
 assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg+trimKg)<.01)
 // Preserve both steering and independent rolling in batched and inspection rigs.
 // The order here is the same four signed coordinates used by drive.mjs.
@@ -319,7 +319,7 @@ function checkEnvelope(model,version=currentBio){
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
    const expected=new Vector3(...envelope[name][key])
    // The transmission guard is now the highest point with the intake folded.
-   if(version>=5.6&&key==='hi'&&name!=='pickup')expected.z=version>=6.1?698.703:version>=6?725.427:686.923
+   if(version>=5.6&&key==='hi'&&name!=='pickup')expected.z=version>=6.4?693.577:version>=6.1?698.703:version>=6?725.427:686.923
    if(version===5.8&&key==='hi'&&name==='pickup')expected.x=679.301985+22.5
    if(version>=5.9&&key==='hi'&&name==='pickup')expected.x=version>=6.1?656:680.522625+22.5
    if(version===5.5&&key==='hi'){
