@@ -59,7 +59,16 @@ function mesh(p,c){
 }
 const cache=new Map()
 async function bin(id){
- if(!cache.has(id))cache.set(id,fetch(id+'.bin',/^biobean(?:\d+(?:\.\d+)?)?$/.test(id)?{cache:'no-cache'}:undefined).then(async r=>{if(!r.ok)throw Error('Missing model '+id);return gunzipSync(new Uint8Array(await r.arrayBuffer()))}))
+ if(!cache.has(id))cache.set(id,(async()=>{
+  const bio=/^biobean(?:\d+(?:\.\d+)?)?$/.test(id)
+  const r=await fetch(id+'.bin',bio?{cache:'no-cache'}:undefined)
+  if(!r.ok)throw Error('Missing model '+id+' (HTTP '+r.status+')')
+  const bytes=new Uint8Array(await r.arrayBuffer())
+  // Some servers send Content-Encoding: gzip and the browser unwraps the file.
+  if(bio&&bytes[0]===123)return bytes
+  if(bio&&(bytes[0]!==31||bytes[1]!==139))throw Error(id+'.bin did not contain a model')
+  return gunzipSync(bytes)
+ })().catch(error=>{cache.delete(id);throw error}))
  return cache.get(id)
 }
 export async function cad(id,team){

@@ -1,3 +1,4 @@
+import {loadBio} from './bio-load.mjs'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {readFileSync} from 'node:fs'
@@ -17,6 +18,13 @@ root.traverse(o=>{
 assert.equal(added.length,14)
 const baseData=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean5.6.bin')))
 const data=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean5.8.bin')))
+const recovered=await loadBio('biobean5.8',async id=>{
+ if(id==='biobean5.8')throw 'invalid gzip data'
+ assert.equal(id,'biobean5.6')
+ return gunzipSync(readFileSync('../../dist/play/'+id+'.bin'))
+})
+assert.deepEqual(recovered,data)
+await assert.rejects(loadBio('biobean5.8',async()=>new TextEncoder().encode('<html>')),/Recovery failed/)
 assert.deepEqual(data.parts.slice(0,baseData.parts.length),baseData.parts)
 assert.deepEqual(data.mesh.slice(0,baseData.mesh.length),baseData.mesh)
 assert.deepEqual(data.axes.Lead,baseData.axes.Lead)

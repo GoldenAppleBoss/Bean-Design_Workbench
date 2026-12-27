@@ -22,6 +22,7 @@ from OCP.TopLoc import TopLoc_Location
 root=Path(__file__).resolve().parents[2]
 dist=root/'dist/play'
 doc=json.loads(gzip.decompress((dist/'biobean5.6.bin').read_bytes()))
+base_source=doc['source']
 def prism(points,vector):
     wire=BRepBuilderAPI_MakePolygon()
     for p in points:
@@ -140,6 +141,10 @@ print('Added',len(rows),'solids, grams',sum(x[0] for x in mass),flush=True)
 
 
 def save():
+    delta=dict(base=base_source,source=doc['source'],solids=doc['solids'],axis=doc['axes']['Drum'],
+               parts=doc['parts'][-14:],mesh=doc['mesh'][-14:],
+               review={str(p[0]):doc['review'][str(p[0])] for p in doc['parts'][-14:]})
+    (root/'src/play/continuous-delta.json').write_bytes((json.dumps(delta,separators=(',',':'))+'\n').encode())
     (dist/'biobean5.8.bin').write_bytes(gzip.compress(json.dumps(doc,separators=(',',':')).encode(),5,mtime=0))
     (root/'src/play/continuous-mass.json').write_bytes((json.dumps(mass,indent=1)+'\n').encode())
 if '--publish' not in sys.argv:
