@@ -135,22 +135,25 @@ class Build:
                  'Nominal thread. Degrease and use removable threadlocker. Torque per screw supplier and witness mark.')
     def pivots(self):
         c=PIVOT
+        inner=13.11122047244+.0625
+        outer=inner+.375
+        shoulder=12.880
         for side,sign in [('L',1),('R',-1)]:
-            shaft=rod(c,.25,10.360,12.655).fuse(hexagon(c,.375,10.201,10.360),
-                     hexagon(c,.375,12.655,13.448))
-            shaft=shaft.cut(rod(c,.095,10.19,10.78),rod(c,.095,12.87,13.46))
+            shaft=rod(c,.25,10.360,shoulder).fuse(hexagon(c,.375,10.201,10.360),
+                     hexagon(c,.375,shoulder,outer-.001))
+            shaft=shaft.cut(rod(c,.095,10.19,10.78),rod(c,.095,outer-.551,outer+.01))
             self.add('DR-PIN'+side+'-0','Ground dual-journal spindle '+side,'Tray',
                      mirror(shaft,sign),STEEL,
                      'Turn and grind .500 journals, mill both .375 AF ends in phase. Tap 10-32 x .55 deep both ends. Leave .001 clamp relief.')
             self.add('DR-LUG'+side+'-0','Shoulder spacer '+side,'Tray',
-                     mirror(tube(c,.625,.438,12.655,13.11122047244+.0625),sign),ALLOY,
-                     'Face parallel to .51872 length. Round through bore clears .375 AF corners for axial shoulder preload.')
+                     mirror(tube(c,.625,.438,shoulder,inner),sign),ALLOY,
+                     'Face parallel to .29372 length. Round through bore clears .375 AF corners for axial shoulder preload.')
             if sign<0:
                 self.add('DR-CAPR-0','Broached idle spindle thrust ring','Tray',
                          mirror(rod(c,.625/2,10.2,10.36).cut(hexagon(c,.3755,10.19,10.37)),sign),
                          STEEL,'Broach to .3755 AF. Inboard stop substitutes for gear at the passive end.')
             self.end(side+'-IN','Tray',c,sign*10.2,-sign,'DR-COLLAR'+side+'-0')
-            self.end(side+'-OUT','Tray',c,sign*13.449,sign)
+            self.end(side+'-OUT','Tray',c,sign*outer,sign)
     def train(self):
         for i,phase in enumerate(phases()):
             bore=['.3755 AF','.250 liner seat','.188 journal','.188 journal','.3755 AF'][i]
@@ -182,13 +185,9 @@ class Build:
                  'Insert from outside. .500 ground journal, .375 AF inboard gear, integral outboard .500 AF. Tap both ends 10-32 x .55 deep.')
         self.end('INPUT-IN','TrayInput',c,10.198,-1)
         self.end('INPUT-OUT','TrayInput',c,13.162,1,od=.68)
-        # Thread envelope at the pilot, two wrench flats on a full shouldered steel barrel.
-        support=rod(c,.3125,10.365,10.545).fuse(hexagon(c,.800,10.545,10.795),
-                    rod(c,.375,10.795,12.88)).cut(rod(c,.259,10.35,12.90),
-                    rod(c,.3125,10.565,10.815),rod(c,.3125,12.645,12.90))
-        self.add('H0877','Threaded tray input bearing carrier','Frame',support,STAINLESS,
-                 '5/8-24 male pilot in tapped tower. Seat hex shoulder against wall and secure with retaining compound. Line ream the two .625 seats.')
-        self.liners(c,'INPUT',10.565,12.645)
+        # Separate seats permit service from either side after welding.
+        self.rows.append(dict(id='H0877',remove=True))
+        self.liners(c,'INPUT',10.365,12.625)
     def liners(self,c,tag,near,far):
         for i,y in enumerate((near,far)):
             self.add('PIV-BUSH-'+tag+'-'+str(i),'Oil bronze journal '+tag+' '+str(i),'Frame',

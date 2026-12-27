@@ -2,13 +2,13 @@
 
 ## Estimated dry mass
 
-The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **108.88 lb** for the modeled parts, up from 107.66 lb before the pivot and camera repairs. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 1.12 lb margin to 110 lb. Weigh the assembled robot.
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **109.82 lb** for the modeled parts, up from 108.88 lb before the stock-plate pivot revision. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and are likely to exceed the 0.18 lb margin to 110 lb. Weigh the assembled robot.
 
 ## Intake pivot
 
-The [pivot drawings and load checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/pivot/README.md) trace the drive from the X44 to the left arm. Each arm bolts to both original Citrus cheek holes. Each tower supports a half-inch spindle in two bearings. Search for DR-LINK, DR-PIN and P30 to inspect the joint.
+The [pivot drawings and load checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/pivot/README.md) trace the drive from the X44 to the left arm. Each 3/8 in 7075-T6 arm bolts to both original Citrus cheek holes. Two 1/4 in plates support each spindle above a 3/8 in base. Search for DR-LINK, DR-MOUNT, P31 and DR-FOOT to inspect the joint. The module screws and welded joints need a physical load test.
 
-The intake weighs 6.31 lb moving. At the worst angle, modeled static support needs about 44.5 A at the motor. The Inspector's 32 A command limit and simplified gravity model cannot establish lift capacity. Verify the drive on a restrained mechanism. The four single-piece mast rails have no external torque boxes. Full-extension 5g sway still exceeds the earlier limits.
+The intake weighs 6.65 lb moving. At the worst angle, modeled static support needs about 45.1 A at the motor. The Inspector's 32 A command limit and simplified gravity model cannot establish lift capacity. Verify the drive on a restrained mechanism. The four single-piece mast rails have no external torque boxes. Full-extension 5g sway still exceeds the earlier limits.
 
 ## Chain adjustment and transfer
 
@@ -24,7 +24,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,565 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,572 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 

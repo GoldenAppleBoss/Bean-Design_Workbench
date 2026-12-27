@@ -18,8 +18,8 @@ def main(mesh,ledger):
     bolt=W*(.5+math.hypot(X,Z)/pitch)
     trayTorque=case['peakGravityLbIn']
     # Journal overhang starts at the center of the outside bearing.
-    span=12.525-10.49
-    over=(13.449+13.17372047244)/2-12.525
+    span=12.75-10.49
+    over=(13.54872047244+13.17372047244)/2-12.75
     gearOver=10.49-10.28
     radial=case['gravity']['worstMeshLbf']/math.cos(math.radians(20))
     r1=radial*(1+gearOver/span)+W*over/span
@@ -31,11 +31,11 @@ def main(mesh,ledger):
     torsion=trayTorque*.1875/J
     result=dict(boltPitchIn=pitch,oneSideWeightLb=W,boltDemandLbf=bolt,
         boltThreadShearKsi=bolt/(math.pi*.196**2/4)/1000,
-        compositeBearingKsi=bolt/(.23622*.25)/1000,bladeBearingKsi=bolt/(.275*.25)/1000,
-        bladeNominalBendingKsi=6*trayTorque/(.275*.925**2)/1000,
+        compositeBearingKsi=bolt/(.23622*.25)/1000,bladeBearingKsi=bolt/(.375*.25)/1000,
+        bladeNominalBendingKsi=6*trayTorque/(.375*1.50**2)/1000,
         journalSpanIn=span,overhangIn=over,innerBearingLbf=r1,outerBearingLbf=r2,
         peakProjectedBearingPsi=max(r1,r2)/(.5*.25),
         spindleNominalBendingKsi=bend/1000,spindleNominalVonMisesKsi=math.hypot(bend,math.sqrt(3)*torsion)/1000)
-    assert pitch>1.55 and span>2 and over<.79
+    assert pitch>1.55 and span>=2.26 and over<.612
     print(json.dumps(dict(drive=case,support=result),indent=2))
 if __name__=='__main__':main(*sys.argv[1:])

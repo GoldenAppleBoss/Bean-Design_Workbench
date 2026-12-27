@@ -108,7 +108,7 @@ def evaluate(path):
         chain = set(ancestors(link))
         if 'Mast1' in chain:
             car[k] = bounds(k,link)
-        elif k.startswith(('DR-', 'P30-', 'PIV-')) or 'Tray' in chain or link in {'GearA','GearB','Bridge2'}:
+        elif k.startswith(('DR-', 'P30-', 'P31-', 'PIV-')) or 'Tray' in chain or link in {'GearA','GearB','Bridge2'}:
             tray[k] = bounds(k,link)
         elif k.startswith('HOLD-'):
             fixed[k] = bounds(k,link)
@@ -152,8 +152,8 @@ def evaluate(path):
     assert {'S0686','S0921','S0757','S0992'} <= car.keys()
     assert not any(k.startswith(('BOX-S','BOND-S')) for k in items)
     assert not any(k in links for k in ['Spring0684','Spring0755','Spring0919','Spring0990'])
-    assert len(car) == 695 and len(tray) == 182, 'Unexpected sweep inventory'
-    assert len(items) == len(data['items']) == 3565
+    assert len(car) == 695 and len(tray) == 192, 'Unexpected sweep inventory'
+    assert len(items) == len(data['items']) == 3572
     assert {'T0165','S1200'} <= nearest.keys()
     assert not {'T0172','V21-STUB','S1203'} & items.keys()
     assert len([k for k in car if k.startswith('IMP-G-Pad-')]) == 4

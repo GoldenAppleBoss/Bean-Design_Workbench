@@ -1,0 +1,41 @@
+{
+  "gravity": {
+    "trayWeightLbf": 6.651470535080335,
+    "peakGravityInLb": 63.39006719964469,
+    "worstScrewCoupleLbf": 134.89492845208738
+  },
+  "stowed5gByActiveTowerCount": {
+    "1": {
+      "rollMomentInLb": 466.2672300283466,
+      "pitchMomentInLb": 475.60961546535134,
+      "priorUnsupportedBridge": {
+        "rollBendingKsi": 96.7819547734514,
+        "bendingInertiaIn4": 0.00030110677083333335
+      },
+      "integratedBase": {
+        "rollBendingKsi": 8.841808213870868,
+        "bendingInertiaIn4": 0.0098876953125
+      },
+      "foreAftScrewCoupleLbf": 951.2192309307027,
+      "lateralEdgeReactionPerScrewLbf": 1575.227128474144,
+      "lineWeldNormalEnvelopeKsi": 5.663716693215916,
+      "lineWeldShearEnvelopeKsi": 0.36614994692123914
+    },
+    "2": {
+      "rollMomentInLb": 233.1336150141733,
+      "pitchMomentInLb": 237.80480773267567,
+      "priorUnsupportedBridge": {
+        "rollBendingKsi": 48.3909773867257,
+        "bendingInertiaIn4": 0.00030110677083333335
+      },
+      "integratedBase": {
+        "rollBendingKsi": 4.420904106935434,
+        "bendingInertiaIn4": 0.0098876953125
+      },
+      "foreAftScrewCoupleLbf": 475.60961546535134,
+      "lateralEdgeReactionPerScrewLbf": 787.613564237072,
+      "lineWeldNormalEnvelopeKsi": 2.831858346607958,
+      "lineWeldShearEnvelopeKsi": 0.18307497346061957
+    }
+  }
+}

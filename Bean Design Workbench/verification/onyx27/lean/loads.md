@@ -23,7 +23,7 @@ The twelve locks remain installed. The [lock screen](lock-screen.txt) gives the 
 
 ## Stowed intake
 
-The rigid lower bound over the entire stroke is 0.12445 in. Sweeping the region nearest the stowed intake under horizontal 5g loading gives **0.04084 in** after play and allowances, including the one-stop case. The arm boss and return have 0.01596 in estimated remaining room at the elevated reaction check. The milled post model uses the narrow ligaments and a 0.100 in⁴ stow land. It assumes a rigidly coupled shoe and crown. The static stow check and the full-extension pulse results answer different questions.
+The rigid lower bound over the entire stroke is 0.12445 in. Sweeping the region nearest the stowed intake under horizontal 5g loading gives **0.04799 in** after play and allowances, including the one-stop case. The arm boss and return have 0.01596 in estimated remaining room at the elevated reaction check. The post model credits only the front and rear shear webs coupled by the upright plates. It includes the narrow end of the outer plate and solid stop bar in series. Verify base rocking, welds and the original module threads separately. The static stow check and the full-extension pulse results answer different questions.
 
 ## Limits of the impact model
 

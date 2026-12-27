@@ -14,4 +14,11 @@ for f in map(Path,sys.argv[2:]):
         rows[r['id']]=r
 assert all(rows['DR-DOWEL'+s+'-0']['remove'] for s in 'LR')
 assert not any(k.startswith(('BOX-S','BOND-S')) for k in rows)
-dest.write_text(json.dumps(list(rows.values()),indent=1),encoding='utf8')
+# The sleeves moved from the arm manifest to the tower manifest. Keep
+# their installed mesh order for the inspector's contact traversal.
+order=list(rows)
+for side in 'LR':
+    for key in ('DR-BUSH'+side+'-0','P30-OUT-'+side):
+        order.remove(key)
+        order.insert(order.index('P30-SHCS-'+side+'0'),key)
+dest.write_text(json.dumps([rows[k] for k in order],indent=1),encoding='utf8')

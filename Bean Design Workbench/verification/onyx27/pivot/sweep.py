@@ -22,7 +22,7 @@ O={k:obj(v,t) for k,(v,t,r) in g.items()}
 a=np.array([-12.36,0.,10.94]); stats={}
 def checks(k):
     if k.startswith(('DR-LINK','P30-NUT','P30-SHCS','P30-WASH')):return 1
-    if k.startswith(('DR-MOUNT','P30-OUT','DR-BUSH')):return 2
+    if k.startswith(('DR-MOUNT','P30-OUT','DR-BUSH','P31-','DR-FOOT')):return 2
     return 0
 def on_arm(link):
     while link and link!='Frame':
@@ -62,12 +62,12 @@ for k,(v,t,r) in g.items():
     O[k].setTransform(fcl.Transform(np.eye(3),np.zeros(3)))
 for side in 'LR':
     link='DR-LINK'+side+'-0'
-    assert min(dist for i,dist in stats[link,link.replace('LINK','MOUNT')] if i==0)<1e-5
+    assert min(dist for i,dist in stats[link,'P31-STOP-'+side] if i==0)<1e-5
     for seat in ('P30-OUT-'+side,'DR-BUSH'+side+'-0'):
         gap=stats['DR-PIN'+side+'-0',seat]
         assert len(gap)==281 and min(v for i,v in gap)>.0008
 for (k,b),samples in stats.items():
     hit=[i for i,val in samples if val<=0]
     if hit:
-        assert k in ('DR-LINKL-0','DR-LINKR-0') and b==k.replace('LINK','MOUNT') and hit==[0],(k,b,hit)
+        assert k in ('DR-LINKL-0','DR-LINKR-0') and b=='P31-STOP-'+k[7] and hit==[0],(k,b,hit)
     print('sweep',k,b,round(min(v for i,v in samples),5),len(hit),hit[:1],hit[-1:])

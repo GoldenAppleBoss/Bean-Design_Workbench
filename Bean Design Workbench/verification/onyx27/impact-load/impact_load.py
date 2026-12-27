@@ -370,33 +370,36 @@ def evaluate_post(tray):
     arm=1.96
     R=tray['momentNm'][0]+abs(tray['momentNm'][1])
     torque=R/(N*.0254)
-    # Rear and front tower ribs form a portal over the moving input
-    # shaft. This is a beam idealization with a rigid foot, not a joint test.
-    # Minimum cut at z = 8.86 in, rectangular lands on either side
-    # of each through window. Assume the cap and shoe couple the flanges.
-    sections=[(-12.7875,.245,.445),(-11.405,.15,.76),(-10.925,.15,.76)]
+    # Credit only the continuous 1/8 in front and rear sheet webs.
+    # Both run from base to cap. The quarter-inch bearing plates
+    # couple the pair. Omit their own bending stiffness and the lid.
+    sections=[(-12.8975,.125,2.010),(-10.7725,.125,1.625)]
     x0=sum(x*b*w for x,b,w in sections)/sum(b*w for _,b,w in sections)
     I=sum(b*w*(b*b/12+(x-x0)**2) for x,b,w in sections)
-    assert abs(I-.20826944)<1.e-7
+    assert .50<I<.52
     for count in [2,1]:
         force=torque/arm/count
         tilt=(torque/count+tray['mass_kg']*5*g0/N*4.6/count)*4.6/(E*I)
         # Lower fastener is nearest the stop. Bound bending with the
-        # .925 in wide straight throat and its actual plate thickness.
-        k=.275*.925**3/12
+        # 1.50 in wide straight throat and its actual plate thickness.
+        k=.375*1.50**3/12
         extension=3.81-arm
         blade=force*extension**3/(3*E*k*3.81)
-        land=force*.75**3/(3*E*.100)
+        # Stop bar and the narrowest .75 x .25 upper extension in series.
+        # Bound the arm of the load from the base of the outer miter.
+        ear_I=.25*.75**3/12
+        block_I=2*.75**3/12
+        land=force/(3*E)*(1.315**3/ear_I+.625**3/block_I)
         # Two press-fit bushes, .500 journal and .375 AF outboard end.
         # Bound end compliance with an inscribed round for the hex.
-        span=12.525-10.49
-        overhang=(13.449+13.17372)/2-12.525
+        span=12.75-10.49
+        overhang=(13.54872+13.17372)/2-12.75
         journal=force*overhang**2/(3*29e6)*(span/(np.pi*.5**4/64)+overhang/(np.pi*.375**4/64))
         elastic=7.37*(tilt+blade+(journal+land)/arm)
-        yield_screen=force*extension*(.925/2)/k
+        yield_screen=force*extension*(1.50/2)/k
         tray['two_stops' if count==2 else 'single_stop']=dict(reaction_lbf=force,arm_in=arm,
             strap_bend_screen_psi=yield_screen,post_I_in4=I,elastic_normal_in=elastic,
-            post_bend_psi=(torque+tray['mass_kg']*5*g0/N*4.6)*max(x0+12.91,-10.85-x0)/count/I,
+            post_bend_psi=(torque+tray['mass_kg']*5*g0/N*4.6)*max(x0+12.96,-10.71-x0)/count/I,
             journal_play_in=.002*(1+2*overhang/span)*7.37/arm)
     return tray
 

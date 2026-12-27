@@ -112,11 +112,11 @@ def assembly(out,viewer):
         group('DR-PIN'+tail,cap,'DR-LUG'+tail,'PIV-SCREW-'+side+'-IN','PIV-SCREW-'+side+'-OUT')
         group('DR-COLLAR'+tail,cap,'PIV-SCREW-'+side+'-IN')
         group('DR-LINK'+tail,'DR-LUG'+tail,'PIV-WASHER-'+side+'-OUT')
-    group('DR-MOUNTL-0','DR-PIN0-0','DR-PIN1-0','H0877','H0880')
+    group('DR-MOUNTL-0','DR-PIN0-0','DR-PIN1-0','H0880','PIV-BUSH-INPUT-0')
     group('T0093','H0802','T0077','PIV-SCREW-INPUT-IN','PIV-SCREW-INPUT-OUT')
     group('H0802','PIV-WASHER-INPUT-IN')
     group('T0077','PIV-WASHER-INPUT-OUT')
-    group('H0877','PIV-BUSH-INPUT-0','PIV-BUSH-INPUT-1')
+    group('P31-OUT-L','PIV-BUSH-INPUT-1')
     group('H0879','H0878')
     group('H0880','PIV-IDLER-WASHER','PIV-IDLER-SCREW')
     group('PIV-IDLER-SCREW','PIV-IDLER-WASHER')
@@ -145,6 +145,8 @@ def assembly(out,viewer):
     for p,val in checked.items():
         if p in seats or p==pair('H0879','H0880'):continue
         assert val>0,(p,val)
+    for i in range(2):
+        assert abs(checked[pair(f'PIV-BUSH-INPUT-{i}','T0093')]-.001)<.00006
     for i in range(4):
         assert .001<checked[pair(*GEARS[i:i+2])]<.0018
     for side in 'LR':

@@ -36,7 +36,7 @@ export async function inspect(){
   const run=({pair:'intake',seed:'score',door:'door',climb:'climb'})[params.get('run')]||'cad'
   location.replace('../assets/robots/cad-biobean.html#'+run);return
  }
- if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27pivot');location.replace('Onyx-27.html?'+q+location.hash);return}
+ if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27brace');location.replace('Onyx-27.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26

@@ -1,0 +1,57 @@
+{
+  "L": {
+    "weldFacesIn2": {
+      "DR-MOUNTL-0": 0.5624999999999973,
+      "P31-OUT-L": 0.5624999999999973,
+      "P31-FRONT-L": 0.2512500000000011,
+      "P31-REAR-L": 0.2031250000000009
+    },
+    "filletToExistingHardwareIn": 0.19575155056177512,
+    "nearestOtherIn": 0.040000033220895403,
+    "nearestOther": "S0025",
+    "spacer": "H0047",
+    "module": "H0020",
+    "moduleTopToSoleIn": 0.05600000000000005,
+    "nearestChainIn": 0.3190474896093285,
+    "toolToAdjacentIn": 0.07856583136996267,
+    "screwStackIn": {
+      "H0063": {
+        "pilotRadius": 0.07912016177941049,
+        "nominalThreadOverlap": 0.15525000000000055,
+        "headRadialClearance": 0.018749979814274037
+      },
+      "H0064": {
+        "pilotRadius": 0.07912016177941049,
+        "nominalThreadOverlap": 0.15525000000000055,
+        "headRadialClearance": 0.018749979814274037
+      }
+    }
+  },
+  "R": {
+    "weldFacesIn2": {
+      "DR-MOUNTR-0": 0.5624999999999973,
+      "P31-OUT-R": 0.5624999999999973,
+      "P31-FRONT-R": 0.2512500000000011,
+      "P31-REAR-R": 0.2031250000000009
+    },
+    "filletToExistingHardwareIn": 0.3150396383793698,
+    "nearestOtherIn": 0.039999955144574884,
+    "nearestOther": "S0025",
+    "spacer": "H0045",
+    "module": "H0010",
+    "moduleTopToSoleIn": 0.05600000000000005,
+    "toolToAdjacentIn": 0.07856583136996267,
+    "screwStackIn": {
+      "H0061": {
+        "pilotRadius": 0.07912016177941049,
+        "nominalThreadOverlap": 0.15525000000000055,
+        "headRadialClearance": 0.018749979814274037
+      },
+      "H0062": {
+        "pilotRadius": 0.07912016177941049,
+        "nominalThreadOverlap": 0.15525000000000055,
+        "headRadialClearance": 0.018749979814274037
+      }
+    }
+  }
+}

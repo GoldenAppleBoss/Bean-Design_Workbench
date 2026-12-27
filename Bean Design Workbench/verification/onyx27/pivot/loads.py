@@ -74,7 +74,10 @@ def load(f,m):
                     approxLewisKsi=tooth*24/(.16*.32)/1.e3,
                     worstIdlerJournalKsi=bend(pin_reaction*.085,.1875,.112),
                     pivotHexTorsionKsi=.5*bend(t,.375,.19),
-                    countershaftThreadRootKsi=bend(chain*(13.11-10.545)+tooth*(10.545-10.28)/cos(radians(20)),.570,.518))
+                    # Overhung chain and pinion on a two-bearing input. Bound each
+                    # end with the smaller tapped hex.
+                    inputSpindleBendingKsi=bend(max(chain*(13.11-12.75),
+                        tooth*(10.49-10.28)/cos(radians(20))),.375,.19))
     return dict(trayParts=count,movingLb=total,cgInRelativeToHinge=([x/total,z/total]),
                 peakGravityLbIn=peak,peakAtDegrees=alpha*180/pi,extendedGravityLbIn=abs(x*cos(2.43)-z*sin(2.43)),
                 outerRadiusBoundLbIn=bound,assumedEfficiency=eff,idealGravityA=amps_needed(peak*Nm/16),
