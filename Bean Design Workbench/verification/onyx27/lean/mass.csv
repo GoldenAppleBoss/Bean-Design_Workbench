@@ -87,14 +87,6 @@ B0085,A05,Headstock support · fitted bronze sleeve,B25-B0043,0.064268,0.018226,
 B0086,A05,Headstock journal sleeve,4140 steel,0.05757,0.016327,0.0,CAD 7850 kg/m3
 B0087,A05,Bearing spacer,P0351,0.134819,0.013151,0.0,R14 material 2700 kg/m3
 B0088,A05,Shaft extension B0088,Ti-6Al-4V,0.204872,0.0327885,-0.0253135,Retained mesh at 4430 kg/m3
-BOND-S0615,A05,Isolated structural lap | torque box to rail,2216 B/A epoxy with glass isolation veil,0.2790964,0.0151245,0.0151245,STEP at 1500 kg/m3
-BOND-S0686,A05,Isolated structural lap | torque box to rail,2216 B/A epoxy with glass isolation veil,0.6189014,0.0335388,0.0335388,STEP at 1500 kg/m3
-BOND-S0850,A05,Isolated structural lap | torque box to rail,2216 B/A epoxy with glass isolation veil,0.2790964,0.0151245,0.0151245,STEP at 1500 kg/m3
-BOND-S0921,A05,Isolated structural lap | torque box to rail,2216 B/A epoxy with glass isolation veil,0.6189014,0.0335388,0.0335388,STEP at 1500 kg/m3
-BOX-S0615,A05,Co-cured ribbed torque box | fixed lift stage,"IM7/8552 CFRP | 0, +/-45 and 90 degree balanced laminate",6.5298373,0.3774485,0.3774485,STEP at 1600 kg/m3
-BOX-S0686,A05,Co-cured ribbed torque box | first moving lift stage,"IM7/8552 CFRP | 0, +/-45 and 90 degree balanced laminate",8.1714125,0.4723376,0.4723376,STEP at 1600 kg/m3
-BOX-S0850,A05,Co-cured ribbed torque box | fixed lift stage,"IM7/8552 CFRP | 0, +/-45 and 90 degree balanced laminate",6.5298373,0.3774485,0.3774485,STEP at 1600 kg/m3
-BOX-S0921,A05,Co-cured ribbed torque box | first moving lift stage,"IM7/8552 CFRP | 0, +/-45 and 90 degree balanced laminate",8.1714125,0.4723376,0.4723376,STEP at 1600 kg/m3
 D20,A09,Roller spacer 0.6,R14-gap0.6,0.04149,0.001709,0.0,R14 material 1140 kg/m3
 D21,A09,Roller spacer 0.470,V19-0470,0.0325,0.001339,0.0,R14 material 1140 kg/m3
 D22,A09,Roller spacer 1.4,R14-gap1.4,0.09681,0.003987,0.0,R14 material 1140 kg/m3
@@ -413,18 +405,18 @@ H0184,A05,Follower ear,P0426,0.007598,0.000741,0.0,R14 material 2700 kg/m3
 H0185,A05,Follower ear,P0427,0.007598,0.000741,0.0,R14 material 2700 kg/m3
 H0186,A05,Follower ear,P0428,0.0076,0.000741,0.0,R14 material 2700 kg/m3
 H0187,A05,Follower ear,P0429,0.0076,0.000741,0.0,R14 material 2700 kg/m3
-H0188,A05,Spring arbor,P0430,0.068067,0.019304,0.0,R14 material 7850 kg/m3
-H0189,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0190,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0191,A05,Spring arbor,P0430,0.068067,0.019304,0.0,R14 material 7850 kg/m3
-H0192,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0193,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0194,A05,Spring arbor,P0430,0.068067,0.019304,0.0,R14 material 7850 kg/m3
-H0195,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0196,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0197,A05,Spring arbor,P0430,0.068067,0.019304,0.0,R14 material 7850 kg/m3
-H0198,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
-H0199,A05,Reel cheek,IM7/8552 CFRP | balanced laminate,0.098024,0.0056661,-0.0038959,Retained mesh at 1600 kg/m3
+H0188,A05,,,0,0,-0.019304,Removed
+H0189,A05,,,0,0,-0.009562,Removed
+H0190,A05,,,0,0,-0.009562,Removed
+H0191,A05,,,0,0,-0.019304,Removed
+H0192,A05,,,0,0,-0.009562,Removed
+H0193,A05,,,0,0,-0.009562,Removed
+H0194,A05,,,0,0,-0.019304,Removed
+H0195,A05,,,0,0,-0.009562,Removed
+H0196,A05,,,0,0,-0.009562,Removed
+H0197,A05,,,0,0,-0.019304,Removed
+H0198,A05,,,0,0,-0.009562,Removed
+H0199,A05,,,0,0,-0.009562,Removed
 H0202,A08,Braid bend,P0434,0.001176,5e-05,0.0,R14 retained
 H0203,A08,Braid bend,P0434,0.001176,5e-05,0.0,R14 retained
 H0204,A08,Braid bend,P0434,0.001176,5e-05,0.0,R14 retained
@@ -642,8 +634,8 @@ H0443,A08,Tower anchor sole,P0524,0.031752,0.003097,0.0,R14 material 2700 kg/m3
 H0444,A08,Tower anchor heel,P0525,0.146286,0.014269,0.0,R14 material 2700 kg/m3
 H0445,A08,Pivot drive bridge,T-H0445,0.149493,0.014582,0.0,R14 material 2700 kg/m3
 H0446,A08,Pivot drive ear,P0527,0.005011,0.000489,0.0,R14 material 2700 kg/m3
-H0447,A09,Feed hanger · offset lap tab,F25-H0447,1.276181,0.124483,0.0,R14 material 2700 kg/m3
-H0448,A09,Feed carrier tie,P0529,0.072026,0.007026,0.0,R14 material 2700 kg/m3
+H0447,A09,,,0,0,-0.124483,Removed
+H0448,A09,,,0,0,-0.007026,Removed
 H0449,A09,Motor flange,P0537,0.673855,0.06573,0.0,R14 material 2700 kg/m3
 H0450,A09,Motor side tie,P0538,0.229327,0.022369,0.0,R14 material 2700 kg/m3
 H0451,A09,Motor rail,P0532,0.206336,0.020127,0.0,R14 material 2700 kg/m3
@@ -1245,7 +1237,7 @@ S0610,A05,Forward brace,IM7/8552 CFRP | balanced laminate,2.943859,0.1701658,-0.
 S0611,A05,Aft stay,P0030,0.205021,0.019998,0.0,R14 material 2700 kg/m3
 S0612,A05,Forward stay,IM7/8552 CFRP | balanced laminate,0.82895,0.0479163,-0.0329427,Retained mesh at 1600 kg/m3
 S0613,A05,Kraken X60 hoist motor,T-short-input,12.114408,1.2,0.0,X60 assembly
-S0615,A05,"Captured lift rail | integral closure, follower ears and dog seats",7075-T6,10.7024083,1.0864838,-0.7647482,STEP at 2810 kg/m3
+S0615,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,13.3820097,1.3585107,-0.4927213,STEP at 2810 kg/m3
 S0616,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0617,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0641,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1269,9 +1261,9 @@ S0680,A05,Shoulder stud S0680,Ti-6Al-4V,0.056777,0.0090868,-0.0070152,Retained m
 S0681,A05,Bearing flange · relieved seat,6061-T6,0.064428,0.006285,0.0,CAD 2700 kg/m3
 S0682,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.057282,0.016245,0.0,CAD 7850 kg/m3
 S0683,A05,Headshaft,P0046,0.130566,0.037028,0.0,R14 material 7850 kg/m3
-S0684,A05,Return spring drum,P0047,1.03766,0.2,0.0,R14 allocation
-S0685,A05,Constant force strip,P0048,0.250478,0.071035,0.0,R14 allocation
-S0686,A05,"Captured lift rail | integral closure, follower ears and dog seats",7075-T6,12.290666,1.24772,-0.934312,STEP at 2810 kg/m3
+S0684,A05,,,0,0,-0.2,Removed
+S0685,A05,,,0,0,-0.071035,Removed
+S0686,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,15.2383449,1.5469616,-0.6350704,STEP at 2810 kg/m3
 S0687,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0688,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0712,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1295,8 +1287,8 @@ S0751,A05,Shoulder stud S0751,Ti-6Al-4V,0.056777,0.0090868,-0.0070152,Retained m
 S0752,A05,Bearing flange · relieved seat,6061-T6,0.064428,0.006285,0.0,CAD 2700 kg/m3
 S0753,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.057282,0.016245,0.0,CAD 7850 kg/m3
 S0754,A05,Redirect journal pin S0754,Ti-6Al-4V,0.123509,0.0197669,-0.0152601,Retained mesh at 4430 kg/m3
-S0755,A05,Return spring drum,P0047,1.03766,0.2,0.0,R14 allocation
-S0756,A05,Constant force strip,P0048,0.250478,0.071035,0.0,R14 allocation
+S0755,A05,,,0,0,-0.2,Removed
+S0756,A05,,,0,0,-0.071035,Removed
 S0757,A05,Inner mast | deep fluted shoulder with dog bores and shoe seat,7075-T6,11.8237271,1.2003175,-0.3699375,STEP at 2810 kg/m3
 S0759,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0782,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
@@ -1342,7 +1334,7 @@ S0845,A05,Forward brace,IM7/8552 CFRP | balanced laminate,2.943859,0.1701658,-0.
 S0846,A05,Aft stay,P0030,0.205021,0.019998,0.0,R14 material 2700 kg/m3
 S0847,A05,Forward stay,IM7/8552 CFRP | balanced laminate,0.82895,0.0479163,-0.0329427,Retained mesh at 1600 kg/m3
 S0849,A05,Hoist double cheek bearing block | relieved,7075-T6,1.843946,0.1871931,-0.3094839,STEP at 2810 kg/m3
-S0850,A05,"Captured lift rail | integral closure, follower ears and dog seats",7075-T6,10.7024083,1.0864838,-0.7647482,STEP at 2810 kg/m3
+S0850,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,13.3820097,1.3585107,-0.4927213,STEP at 2810 kg/m3
 S0851,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0852,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0876,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1366,9 +1358,9 @@ S0915,A05,Shoulder stud S0915,Ti-6Al-4V,0.056777,0.0090868,-0.0070152,Retained m
 S0916,A05,Bearing flange · relieved seat,6061-T6,0.064428,0.006285,0.0,CAD 2700 kg/m3
 S0917,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.057282,0.016245,0.0,CAD 7850 kg/m3
 S0918,A05,Headshaft,P0060,0.130566,0.037029,0.0,R14 material 7850 kg/m3
-S0919,A05,Return spring drum,P0047,1.03766,0.2,0.0,R14 allocation
-S0920,A05,Constant force strip,P0048,0.250478,0.071035,0.0,R14 allocation
-S0921,A05,"Captured lift rail | integral closure, follower ears and dog seats",7075-T6,12.290666,1.24772,-0.934312,STEP at 2810 kg/m3
+S0919,A05,,,0,0,-0.2,Removed
+S0920,A05,,,0,0,-0.071035,Removed
+S0921,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,15.2383449,1.5469616,-0.6350704,STEP at 2810 kg/m3
 S0922,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0923,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0947,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1392,8 +1384,8 @@ S0986,A05,Shoulder stud S0986,Ti-6Al-4V,0.056777,0.0090868,-0.0070152,Retained m
 S0987,A05,Bearing flange · relieved seat,6061-T6,0.064428,0.006285,0.0,CAD 2700 kg/m3
 S0988,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.057282,0.016245,0.0,CAD 7850 kg/m3
 S0989,A05,Redirect journal pin S0989,Ti-6Al-4V,0.123509,0.0197669,-0.0152601,Retained mesh at 4430 kg/m3
-S0990,A05,Return spring drum,P0047,1.03766,0.2,0.0,R14 allocation
-S0991,A05,Constant force strip,P0048,0.250478,0.071035,0.0,R14 allocation
+S0990,A05,,,0,0,-0.2,Removed
+S0991,A05,,,0,0,-0.071035,Removed
 S0992,A05,Inner mast | deep fluted shoulder with dog bores and shoe seat,7075-T6,11.8237271,1.2003175,-0.3699375,STEP at 2810 kg/m3
 S0994,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S1017,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
@@ -1781,16 +1773,16 @@ S1535,A08,Tower return,P0170,0.116122,0.011327,0.0,R14 material 2700 kg/m3
 S1536,A08,Tower return · lap cleat,F25-S1536,0.872569,0.085114,0.0,R14 material 2700 kg/m3
 S1537,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1538,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1539,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1540,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
+S1539,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
+S1540,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1541,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1542,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.2114852,0.1181727,-0.0094233,STEP at 2700 kg/m3
 S1543,A08,Tower return,P0174,0.114805,0.011198,0.0,R14 material 2700 kg/m3
 S1544,A08,Tower return,P0175,0.48812,0.047613,0.0,R14 material 2700 kg/m3
 S1545,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1546,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1547,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1548,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
+S1547,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
+S1548,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1549,A08,Trunnion · twin fairlead,B25-S1549,0.150564,0.0427,0.0,R14 material 7850 kg/m3
 S1550,A08,Captive trunnion support · center,B25-S1550,0.023647,0.006706,0.0,R14 material 7850 kg/m3
 S1551,A08,Captive trunnion support · outboard,B25-S1551,0.014255,0.001391,0.0,R14 material 2700 kg/m3
@@ -1927,16 +1919,16 @@ S1719,A08,Tower return,P0170,0.116122,0.011327,0.0,R14 material 2700 kg/m3
 S1720,A08,Tower return · lap cleat,F25-S1720,0.872569,0.085114,0.0,R14 material 2700 kg/m3
 S1721,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1722,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1723,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1724,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
+S1723,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
+S1724,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1725,A08,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V · certified Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
 S1726,A08,Pivot tower · captive 3/4 in eye,6061-T6,1.1145063,0.1087131,-0.0188439,STEP at 2700 kg/m3
 S1727,A08,Tower return,P0246,0.114804,0.011198,0.0,R14 material 2700 kg/m3
 S1728,A08,Tower return,P0247,0.488118,0.047613,0.0,R14 material 2700 kg/m3
 S1729,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
 S1730,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1731,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
-S1732,A08,1-8 blind rivet,P0172,0.005108,0.000498,0.0,R14 material 2700 kg/m3
+S1731,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
+S1732,A08,"1/8 structural blind rivet, .2595 in installed grip",High strength steel rivet,0.0066163,0.0018764,0.0013784,STEP at 7850 kg/m3
 S1733,A08,Trunnion · twin fairlead,B25-S1549,0.150564,0.0427,0.0,R14 material 7850 kg/m3
 S1734,A08,Captive trunnion support · center,B25-S1550,0.023647,0.006706,0.0,R14 material 7850 kg/m3
 S1735,A08,Captive trunnion support · outboard,B25-S1551,0.014255,0.001391,0.0,R14 material 2700 kg/m3
@@ -2067,7 +2059,7 @@ S1897,A08,8-32 x 0.750 through both J tongues,Ti-6Al-4V · certified Grade 5,0.0
 S1898,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1899,A08,8-32 x 0.625 SHCS,Ti-6Al-4V · certified Grade 5,0.020741,0.0033195,-0.0025625,Retained mesh at 4430 kg/m3
 S1905,A09,Kraken X44 roller motor,T-tipWCP-09411.1,6.963451,0.75,0.0,X44 assembly
-S2354,A09,Bias reinforced hollow hex S2354,CFRP hollow hex,3.139983,0.1792338,-0.1270522,Retained mesh at 1580 kg/m3
+S2354,A09,Bias reinforced hollow hex S2354,CFRP hollow hex,3.1265575,0.1784674,-0.1278186,STEP at 1580 kg/m3
 S2355,A09,WCP-2057 flanged bearing,R14-2057,0.106829,0.030297,0.0,R14 material 7850 kg/m3
 S2358,A09,"20T 5M transfer pulley, 0.502 AF",R14-P0297hex,0.455721,0.023214,0.0,R14 material 1410 kg/m3
 S2359,A09,WCP-2057 flanged bearing,R14-2057,0.106829,0.030297,0.0,R14 material 7850 kg/m3
@@ -3191,32 +3183,32 @@ V17K44_WMP_L1,A07,L ribbed SRS V2 deck,6061-T6,2.4856596,0.2424604,-0.0518206,ST
 V17K44_WMP_R1,A07,R ribbed SRS V2 deck,6061-T6,2.4856596,0.2424604,-0.0518206,STEP at 2700 kg/m3
 V17R2B1,A03,Transfer belt 90T HTD 5M x 9 mm,WCP-0623,0.521818,0.022622,0.0,Elastomer
 V17R2B2,A03,Transfer belt 90T HTD 5M x 9 mm,WCP-0623,0.521818,0.022622,0.0,Elastomer
-V17R2P1,A03,"Roll 2 bearing plate, blind relief at neutral web",6061-T6 aluminum,2.4047274,0.234566,-0.062629,STEP at 2700 kg/m3
-V17R2P1_B73,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P1_B76,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
+V17R2P1,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.6957279,0.2629512,-0.0342438,STEP at 2700 kg/m3
+V17R2P1_B73,A03,,,0,0,-0.008289,Removed
+V17R2P1_B76,A03,,,0,0,-0.008289,Removed
 V17R2P1_B79,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
 V17R2P1_B82,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P1_N74,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-V17R2P1_N77,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
+V17R2P1_N74,A03,,,0,0,-0.000907,Removed
+V17R2P1_N77,A03,,,0,0,-0.000907,Removed
 V17R2P1_N80,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17R2P1_N83,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-V17R2P1_W75,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P1_W78,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P1_W81,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P1_W84,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P2,A03,"Roll 2 bearing plate, blind relief at neutral web",6061-T6 aluminum,2.4047274,0.234566,-0.062629,STEP at 2700 kg/m3
-V17R2P2_B85,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P2_B88,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
+V17R2P1_W75,A03,,,0,0,-0.001073,Removed
+V17R2P1_W78,A03,,,0,0,-0.001073,Removed
+V17R2P1_W81,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
+V17R2P1_W84,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
+V17R2P2,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.6957279,0.2629512,-0.0342438,STEP at 2700 kg/m3
+V17R2P2_B85,A03,,,0,0,-0.008289,Removed
+V17R2P2_B88,A03,,,0,0,-0.008289,Removed
 V17R2P2_B91,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
 V17R2P2_B94,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P2_N86,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-V17R2P2_N89,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
+V17R2P2_N86,A03,,,0,0,-0.000907,Removed
+V17R2P2_N89,A03,,,0,0,-0.000907,Removed
 V17R2P2_N92,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17R2P2_N95,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-V17R2P2_W87,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P2_W90,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P2_W93,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17R2P2_W96,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
+V17R2P2_W87,A03,,,0,0,-0.001073,Removed
+V17R2P2_W90,A03,,,0,0,-0.001073,Removed
+V17R2P2_W93,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
+V17R2P2_W96,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
 V19-SleeveL,A09,Transfer sleeve - bonded urethane 7/32,Sleeve,1.431368,0.062054,0.0,Sleeve
 V19-SleeveR,A09,Transfer sleeve - bonded urethane 7/32,Sleeve,1.431368,0.062054,0.0,Sleeve
 V19-V19-0680L,A09,Roller spacer 0.680,V19-0680,0.047022,0.004587,0.0,Aluminum estimate
@@ -3547,6 +3539,28 @@ V28-LOW-BOND-A,A08,Winch · structural bond A,Toughened structural epoxy,0.02445
 V28-LOW-BOND-B,A08,Winch · structural bond B,Toughened structural epoxy,0.0244573,0.0011045,0.0011045,STEP at 1250 kg/m3
 V28-LOW-FAR,A08,Winch journal · negative local end,300M VAR steel · 1500 MPa minimum certified yield,0.8718458,0.2472548,0.2472548,STEP at 7850 kg/m3
 V28-LOW-TUBE,A08,Winch · hollow torque tube,CFRP · torque laminate,2.9271098,0.1670827,0.1670827,STEP at 1580 kg/m3
+V29-TAKE-L-BASE,A08,Paired pivot chain take-up carrier,7075-T651,0.9062446,0.0919999,0.0919999,STEP at 2810 kg/m3
+V29-TAKE-L-HIGH-BOLT,A08,1/4-28 x 1.5 socket screw,Alloy steel,0.0973548,0.0276098,0.0276098,STEP at 7850 kg/m3
+V29-TAKE-L-HIGH-CAP,A08,Hardened roller thrust washer,Alloy steel,0.0112529,0.0031913,0.0031913,STEP at 7850 kg/m3
+V29-TAKE-L-HIGH-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.0089146,0.0089146,STEP at 7850 kg/m3
+V29-TAKE-L-HIGH-PIN,A08,"High pivot roller, stepped dead axle",Ground alloy steel,0.1555102,0.0441026,0.0441026,STEP at 7850 kg/m3
+V29-TAKE-L-HIGH-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
+V29-TAKE-L-LOW-BOLT,A08,1/4-28 x 1 socket screw,Alloy steel,0.0728111,0.0206492,0.0206492,STEP at 7850 kg/m3
+V29-TAKE-L-LOW-CAP,A08,Hardened roller thrust washer,Alloy steel,0.0112529,0.0031913,0.0031913,STEP at 7850 kg/m3
+V29-TAKE-L-LOW-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.0089146,0.0089146,STEP at 7850 kg/m3
+V29-TAKE-L-LOW-PIN,A08,"Low pivot roller, stepped dead axle",Ground alloy steel,0.0507122,0.0143819,0.0143819,STEP at 7850 kg/m3
+V29-TAKE-L-LOW-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
+V29-TAKE-R-BASE,A08,Paired pivot chain take-up carrier,7075-T651,0.9062446,0.0919999,0.0919999,STEP at 2810 kg/m3
+V29-TAKE-R-HIGH-BOLT,A08,1/4-28 x 1.5 socket screw,Alloy steel,0.0973548,0.0276098,0.0276098,STEP at 7850 kg/m3
+V29-TAKE-R-HIGH-CAP,A08,Hardened roller thrust washer,Alloy steel,0.0112529,0.0031913,0.0031913,STEP at 7850 kg/m3
+V29-TAKE-R-HIGH-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.0089146,0.0089146,STEP at 7850 kg/m3
+V29-TAKE-R-HIGH-PIN,A08,"High pivot roller, stepped dead axle",Ground alloy steel,0.1555102,0.0441026,0.0441026,STEP at 7850 kg/m3
+V29-TAKE-R-HIGH-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
+V29-TAKE-R-LOW-BOLT,A08,1/4-28 x 1 socket screw,Alloy steel,0.0728111,0.0206492,0.0206492,STEP at 7850 kg/m3
+V29-TAKE-R-LOW-CAP,A08,Hardened roller thrust washer,Alloy steel,0.0112529,0.0031913,0.0031913,STEP at 7850 kg/m3
+V29-TAKE-R-LOW-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.0089146,0.0089146,STEP at 7850 kg/m3
+V29-TAKE-R-LOW-PIN,A08,"Low pivot roller, stepped dead axle",Ground alloy steel,0.0507122,0.0143819,0.0143819,STEP at 7850 kg/m3
+V29-TAKE-R-LOW-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
 VIS-L00,A05,Limelight 4,Limelight 4,6.494321,0.3,0.05,Vendor specification
 VIS-L01,A05,Relieved optical carrier L,Quasi-isotropic CFRP,2.6494849,0.148364,-0.140277,STEP at 1550 kg/m3
 VIS-L02,A05,Indexed cap L,Indexed cap L,0.68867,0.067175,0.0,Aluminum camera mount

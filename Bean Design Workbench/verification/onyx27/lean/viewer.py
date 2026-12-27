@@ -10,7 +10,7 @@ def asset(key):
  tag='id="asset-'+key+'">'
  return t.split(tag,1)[1].split('<',1)[0]
 d=json.loads((p/'plan.json').read_bytes())
-keys=[e['id'] for e in d['edits'] if not e.get('stockOnly')]
+keys=[e['id'] for e in d['edits'] if not e.get('stockOnly') and not e.get('nativeOnly')]
 s=gzip.decompress(base64.b64decode(asset('play'))).decode()
 # Conservatively reserve the existing broad-phase grid in each parent frame.
 # Only bounding dimensions and original order survive. No prior contact
@@ -20,8 +20,11 @@ def fp(t):return struct.unpack('f',struct.pack('f',t))[0]
 prior=set(json.loads(re.search(r'const current=new Set\((\[.*?\])\)',s)[1]))
 keys=sorted((set(keys)|prior)-set(d['removed']))
 grid=json.loads(re.search(r' const cells=(\[.*\])',s)[1])
+# Discard retired return reels, including cells of any obsolete hinge.
+joints={'Spring0684','Spring0755','Spring0919','Spring0990'}
+grid=[r for r in grid if r[1] not in joints]
 for k,o in json.loads((p/'prior.json').read_bytes()).items():
- if k in prior:continue
+ if k in prior or k in d["removed"]:continue
  v=o['mesh'][0]
  _,_,j,_,_,pt,r,*_=o['item']
  lo=[fp(min(v[i::3])*.0000254) for i in range(3)]

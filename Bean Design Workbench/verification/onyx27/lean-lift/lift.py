@@ -84,69 +84,27 @@ def cap(k,s,fixed):
     b=11.30
     c=y-.463
     d=y+.463
-    # Fixed cap sits on a new continuous machined closing web over the
-    # pulley route. The moving rail retains its original closing web.
-    upper=q.intersect(box(-14,14,6,13,z,6))
-    # A wider foot on the first moving stage brings its bond out over
-    # both supporting walls. Raise the floor inside the existing envelope.
-    lift=.017 if fixed else .026
-    high=upper.cut(box(a-1,b+1,6,13,z-.1,z+lift))
-    if not fixed:
-        high=high.fuse(box(a,b,y-1.032,d,z+lift,z+lift+.046)).clean()
-    else:
-        high=high.fuse(box(a,b,c,y+2.41,z+lift,z+lift+.046)).clean()
-    upper=high
+    # Trim the original profile above the follower ears. Keep the belt
+    # channel closed and leave the guide jaws and dog seats unmodified.
     if fixed:
         lo=q.cut(box(-14,14,6,13,z-.005,6))
         lo=lo.fuse(box(a,b,c,d,1.980,z-.005)).clean()
     else:
         lo=q.cut(box(-14,14,6,13,z,6)).cut(box(a,b,c,d,z-.005,6)).clean()
-    # Mill open side flanks clear of the guide jaws, follower bosses and
-    # attachment feet. Retain 0.045 in walls and full roof and guide lands.
-    for i,j in [(c-.015,c+.011),(d-.011,d+.015)]:
-        steps=[(-9.28,-3.75,1.71),(-3.50,9.25,1.958)] if fixed else [(-9.28,9.25,1.955)]
-        for u,v,h in steps:
-            tool=box(u,v,i,j,.917,h)
-            tool=cq.Workplane('XY').newObject([tool]).edges('|Y').fillet(.135*25.4).val()
-            lo=lo.cut(tool)
-    # Lighten the co-cured shell from the inside, keeping the wide sole and
-    # transverse bulkhead. Each outer wall is .041, the central rib .046.
-    if fixed:
-        for u,v in [(c+.041,y+.40),(y+.46,y+1.389),(y+1.435,y+2.41-.041)]:
-            upper=upper.cut(box(a-.1,b+.1,u,v,z+lift+.046,2.455-.041))
-        for u,v in [(2.501,3.3545),(3.4005,4.30-.041)]:
-            upper=upper.cut(box(2.3,b+.1,c+.041,d-.041,u,v))
-    else:
-        for u,v in [(z+lift+.046,3.3215),(3.3675,4.625-.041)]:
-            upper=upper.cut(box(a-.1,b+.1,y-1.032+.041,y+.27-.041,u,v))
-    film=box(a,b,c,d,z-.005,z+lift)
-    common=dict(pos=[O[0],s*y,O[2]],rot=[0,-R,0],link='Frame' if fixed else 'Mast1')
-    def centered(shape):
-        return (shape if s==1 else shape.mirror('XZ')).translate(xyz(0,-s*y,0))
-    emit(k,centered(lo),'Captured lift rail | integral closure, follower ears and dog seats',
-      'Finish-machine the guide faces after bonding. Probe both dog bores, the follower holes and the end return.','7075-T6',**common)
-    emit('BOX-'+k,centered(upper),'Co-cured ribbed torque box | '+('fixed' if fixed else 'first moving')+' lift stage',
-      'Cure and trim over removable mandrels. Verify ply book, compression and panel buckling with shop coupons.',
-      'IM7/8552 CFRP | 0, +/-45 and 90 degree balanced laminate',density=1600,keepContacts=False,color='#303238',**common)
-    if fixed:
-        # The High arm swings through the original lower heel. Machine the
-        # paired recesses and expose both rectangular envelopes to collision.
-        first=rows[-1]
-        shell=cq.importers.importStep(first['file']).val()
-        shell=shell.cut(box(-4,-2.4,-3,3,1.8,5)).cut(box(2.2,2.8,-3,3,2.455,5)).clean()
-        assert len(shell.Solids())==1 and shell.isValid()
-        cq.exporters.export(shell.Solids()[0],first['file'])
-        first['contacts']=[4.45,s*.9735,2.2435,6.85,1.4365,.2115,7.05,0.,3.3775,4.25,.463,.9225]
-    emit('BOND-'+k,centered(film),'Isolated structural lap | torque box to rail',
-      'FPL preparation or validated equivalent and glass veil isolation. Fixture the full bond and inspect voids and edges before proof load.',
-      '2216 B/A epoxy with glass isolation veil',density=1500,keepContacts=False,color='#BCC5CE',**common)
-    if fixed:
-        coat=cq.importers.importStep(rows[-1]['file']).val()
-        coat=coat.cut(box(-4,-2.4,-3,3,1.8,5)).clean()
-        assert len(coat.Solids())==1 and coat.isValid()
-        cq.exporters.export(coat.Solids()[0],rows[-1]['file'])
-        upper,film=shell,coat
-    print(k,'saved',lb(orig)-lb(lo)-lb(upper,1600)-lb(film,1500),flush=True)
+    # Keep the side walls full thickness and leave more stock on the
+    # inside of the original extrusion, outside the .590 inch belt.
+    # The follower reliefs begin beyond x = +/-9.47. No external ribs.
+    for direction in (-1,1):
+        j,u=sorted([y+direction*.407,y+direction*.347])
+        ranges=[(-9.31,-3.60,1.754),(-3.60,9.31,1.980)] if fixed else [(-9.31,9.31,2.015)]
+        for x,X,top in ranges:
+            lo=lo.fuse(box(x,X,j,u,.885,top)).clean()
+    if s==-1:lo=lo.mirror('XZ')
+    q=lo.translate(xyz(0,-s*y,0))
+    emit(k,q,'Captured lift rail | internal wall stock and integral follower ears',
+         '7075 guide. Finish both dog bores and the follower seats. Maintain .694 in internal width for belt passage.',
+         '7075-T6',pos=[O[0],s*y,O[2]],rot=[0,-R,0],link='Frame' if fixed else 'Mast1')
+    print(k,'one-piece rail lb',lb(q),flush=True)
 
 carbon='IM7/8552 CFRP | balanced laminate'
 def stock(k,material=carbon,density=1600,note='Seal cut edges and glass-isolate dissimilar materials. Verify bolt bearing, bondline and crush under preload.'):
@@ -252,9 +210,10 @@ def main():
     for k in ['R0002','R0003','R0009','R0010']:cut(k,spokes)
     for k in ('H0050','H0052','R0007','R0014'):
         stock(k)
-    for k,(_,nm,sub,link,mat,*_) in raw.items():
-        if sub!='A05':continue
-        if nm=='Reel cheek':stock(k)
-    assert len({r['id'] for r in rows})==len(rows)==97
+    # Legacy frame and Mast1 return reels had no connection to the next
+    # stage. The driven belts and all four mechanical holding interfaces stay.
+    retired=['S%04d'%i for i in [684,685,755,756,919,920,990,991]]+['H%04d'%i for i in range(188,200)]
+    rows.extend(dict(id=k,remove=True) for k in retired)
+    assert len({r['id'] for r in rows})==len(rows)==101
     Path('lift.json').write_text(json.dumps(rows,indent=2)+'\n')
 if __name__=='__main__':main()

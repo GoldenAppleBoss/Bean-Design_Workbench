@@ -61,4 +61,4 @@ with (out/'mass.csv').open('w',encoding='utf8',newline='') as f:
 print(len(bom),'occurrences',len(edits),'edits',len(d['removed']),'retired')
 for s in sorted(previous):print(s,round(previous[s],4),round(final[s],4),'saves',round(previous[s]-final[s],4))
 print('Previous lb',previous.total(),'Revised dry lb',final.total(),'Balance lb',110-final.total())
-(out/'mass.json').write_text(json.dumps(dict(sha=d['sha'],dryLb=final.total(),byID=masses),separators=(',',':')))
+(out/'mass.json').write_text(json.dumps(dict(sha=d['sha'],dryLb=final.total(),byID=masses),indent=1)+'\n',encoding='utf8')

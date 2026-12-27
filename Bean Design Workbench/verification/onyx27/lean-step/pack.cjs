@@ -37,6 +37,13 @@ const write = (name, full) => {
     }
     assert(pending.size<count,'Missing parent or cycle in '+[...pending.keys()])
   }
+  for(const joint of ['Spring0684','Spring0755','Spring0919','Spring0990']){
+    const users=d.items.filter(row=>row[2]===joint)
+    if(!users.length||!users.every(r=>changes.get(r[0])?.remove))continue
+    assert(!Object.values(d.links).some(l=>l.parent===joint))
+    delete d.links[joint]
+    delete d.followers[joint]
+  }
   const users = new Map(), claimed = new Set(), slot = new Map()
   for(const [id,,,m] of d.items){
     if(!users.has(m))users.set(m,[])
@@ -59,7 +66,7 @@ const write = (name, full) => {
   if(full){
     const prior = {}
     d.items.forEach((item,index)=>{
-      if(!changes.has(item[0])||changes.get(item[0]).stockOnly)return
+      if(!changes.has(item[0])||changes.get(item[0]).stockOnly||changes.get(item[0]).nativeOnly)return
       const m=item[3]
       prior[item[0]]={index,item,mesh:d.mesh[m],contact21:d.contact21[m],lod22:d.lod22[m]}
     })
@@ -77,7 +84,13 @@ const write = (name, full) => {
     const item = [e.id, e.description??base[1], e.link??base[2], ref?.[3],
                   e.color??base[4], e.pos??base[5], e.rot??base[6],
                   e.material??base[7], e.subsystem??base[8]]
-    if(e.shape){
+    if(e.nativeOnly){
+      // S2354's retained viewer geometry is already in local Z. The
+      // legacy solid had its length along X, missing both bearings.
+      assert(e.id==='S2354'&&e.shape&&old&&users.get(old[3]).length===1)
+      assert(!e.link&&!e.pos&&!e.rot&&!e.contacts)
+      item[3]=old[3]
+    }else if(e.shape){
       let m = slot.get(e.shape)
       if(m===undefined)slot.set(e.shape,m=d.mesh.length)
       item[3]=m

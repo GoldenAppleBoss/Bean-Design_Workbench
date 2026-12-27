@@ -33,7 +33,7 @@ for(const [route,name] of hub.projects){
   assert.deepEqual(JSON.parse(fs.readFileSync('dist/step/projects.json')).summit,['Lowline Summit C','assets/lowline/Lowline-Summit-C.step.gz'])
   assert.match(data,/LowFeed/)
  }else if(route==='strata'){
-  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3556)
+  assert.equal(JSON.parse(gunzipSync(fs.readFileSync('dist/assets/robots/onyx-r9.bin'))).items.length,3536)
   assert.match(data,/<title>Onyx v27/)
  }
  else assert.equal(route==='biobean'?JSON.parse(gunzipSync(fs.readFileSync('dist/play/biobean'+currentBio+'.bin'))).solids:JSON.parse(data.split('const master=')[1].split(',hinges=')[0]).parts.length,hub.projects.find(p=>p[0]===route)[5])

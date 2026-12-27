@@ -1,0 +1,197 @@
+{
+  "seats": [
+    {
+      "pair": [
+        "V17R2P1",
+        "S1536"
+      ],
+      "gapIn": 2.2379298764097643e-15,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "V17R2P1",
+        "S2355"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "S1536",
+        "S1534"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "S1536",
+        "S1542"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "V17R2P2",
+        "S1720"
+      ],
+      "gapIn": 2.2379298764097643e-15,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "V17R2P2",
+        "S2359"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "S1720",
+        "S1718"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    },
+    {
+      "pair": [
+        "S1720",
+        "S1726"
+      ],
+      "gapIn": 0.0,
+      "overlapIn3": 0.0
+    }
+  ],
+  "bolts": [
+    {
+      "bolt": "V17R2P1_B79",
+      "contacts": [
+        {
+          "pair": [
+            "V17R2P1",
+            "V17R2P1_B79"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "S1536",
+            "V17R2P1_W81"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "V17R2P1_W81",
+            "V17R2P1_N80"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        }
+      ],
+      "threadsBeyondNut": 3.4820001259843805
+    },
+    {
+      "bolt": "V17R2P1_B82",
+      "contacts": [
+        {
+          "pair": [
+            "V17R2P1",
+            "V17R2P1_B82"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "S1536",
+            "V17R2P1_W84"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "V17R2P1_W84",
+            "V17R2P1_N83"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        }
+      ],
+      "threadsBeyondNut": 3.4820001259843805
+    },
+    {
+      "bolt": "V17R2P2_B91",
+      "contacts": [
+        {
+          "pair": [
+            "V17R2P2",
+            "V17R2P2_B91"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "S1720",
+            "V17R2P2_W93"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "V17R2P2_W93",
+            "V17R2P2_N92"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        }
+      ],
+      "threadsBeyondNut": 3.4820001259843805
+    },
+    {
+      "bolt": "V17R2P2_B94",
+      "contacts": [
+        {
+          "pair": [
+            "V17R2P2",
+            "V17R2P2_B94"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "S1720",
+            "V17R2P2_W96"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        },
+        {
+          "pair": [
+            "V17R2P2_W96",
+            "V17R2P2_N95"
+          ],
+          "gapIn": 0.0,
+          "overlapIn3": 0.0
+        }
+      ],
+      "threadsBeyondNut": 3.4820001259843805
+    }
+  ],
+  "radialClearanceIn": {
+    "V17R2P1": 0.16649999999999843,
+    "V17R2P2": 0.16649999999999843
+  },
+  "oldHangerGapIn": 0.0019999999999992554,
+  "oldTieToTowerGapIn": 0.43100000000000066,
+  "cadSHA256": "85ce3e8bc5e6a667bc2a77ce81c9b784c06c19d089c37f10bd2030adab7a602c"
+}

@@ -366,7 +366,7 @@ def solve(ds,dx,dt,pulses,external=None):
             return sum(delta*max(1,2*abs(target-x)/span) for x,span in
                 [(u,2.90),(1.5*h,guide_span(rails,h,2)*2/3),(.5*h,guide_span(rails,h,1)*2/3)])
         result['clearance_play_in'][group]=dict(lateral=play(.002),normal=play(.004))
-    result['panel_buckling_estimates_psi']=skin_limits()
+    if any(len(m[2])>1 for m in rails.values()):result['panel_buckling_estimates_psi']=skin_limits()
     return result
 
 def main():

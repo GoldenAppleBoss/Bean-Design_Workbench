@@ -1,7 +1,7 @@
 {
-  "step_sha256": "2fd45f2da838d7d692edf6bf3e626dd56bc540949bf24870ccc048992b8f6ea3",
-  "cad_sha256": "bc154803317652d536b47a106b6f6e4885471da3ec5c5f38f0d3369806ba43f6",
-  "inspector_sha256": "217ab01bf89a52f8417a5f80bd3a3ec526ee453087f011c7f9c519dbefe3150a",
+  "step_sha256": "913fb8b2a966a4b23d8f6353f0dbfee72874ea25f01bf0cae2aea983a2450d42",
+  "cad_sha256": "85ce3e8bc5e6a667bc2a77ce81c9b784c06c19d089c37f10bd2030adab7a602c",
+  "inspector_sha256": "dada7564f7298523643fa233020738ee8e004a586138d07790d2cd3a9dd7fef7",
   "browser_command": "node verification/onyx27/inspector.cjs",
   "baseline": "2f1e7cf",
   "units": {
@@ -52,7 +52,7 @@
       "ground": 0.4333333333333333,
       "touch": 0.7166666666666672,
       "rise": 0.11666666666666703,
-      "surfaceChecks": 5459,
+      "surfaceChecks": 5449,
       "detailLoads": 0,
       "handoff": 1.0499999999999996,
       "time": 1.7999999999999985,
@@ -214,7 +214,7 @@
       "ground": 0.21666666666666665,
       "touch": 0.55,
       "rise": 0.13333333333333375,
-      "surfaceChecks": 6261,
+      "surfaceChecks": 6251,
       "detailLoads": 0,
       "handoff": 1.1666666666666667,
       "time": 1.6999999999999988,
@@ -268,7 +268,7 @@
       "ground": 0.2333333333333333,
       "touch": 0.49999999999999994,
       "rise": 0.1500000000000004,
-      "surfaceChecks": 5420,
+      "surfaceChecks": 5400,
       "detailLoads": 0,
       "handoff": 1.1166666666666667,
       "time": 1.5833333333333326,
@@ -286,7 +286,7 @@
       "ground": 0.21666666666666665,
       "touch": 0.5166666666666666,
       "rise": 0.15000000000000047,
-      "surfaceChecks": 5958,
+      "surfaceChecks": 5951,
       "detailLoads": 0,
       "handoff": 1.1666666666666667,
       "time": 1.6833333333333322,
@@ -340,7 +340,7 @@
       "ground": 0.2333333333333333,
       "touch": 0.5166666666666666,
       "rise": 0.15000000000000047,
-      "surfaceChecks": 5576,
+      "surfaceChecks": 5562,
       "detailLoads": 0,
       "handoff": 1.1,
       "time": 1.649999999999999,
@@ -376,7 +376,7 @@
       "ground": 0.21666666666666665,
       "touch": 0.55,
       "rise": 0.13333333333333375,
-      "surfaceChecks": 6579,
+      "surfaceChecks": 6567,
       "detailLoads": 0,
       "handoff": 1.2333333333333332,
       "time": 1.7666666666666653,
@@ -466,7 +466,7 @@
       "ground": 0.21666666666666665,
       "touch": 0.5166666666666666,
       "rise": 0.16666666666666718,
-      "surfaceChecks": 6246,
+      "surfaceChecks": 6235,
       "detailLoads": 0,
       "handoff": 1.2333333333333332,
       "time": 1.7666666666666653,
@@ -538,7 +538,7 @@
       "ground": 0.2333333333333333,
       "touch": 0.5166666666666666,
       "rise": 0.13333333333333375,
-      "surfaceChecks": 5769,
+      "surfaceChecks": 5760,
       "detailLoads": 0,
       "handoff": 1.0666666666666669,
       "time": 1.6166666666666658,
@@ -574,7 +574,7 @@
       "ground": 0.2333333333333333,
       "touch": 0.5166666666666666,
       "rise": 0.13333333333333375,
-      "surfaceChecks": 5587,
+      "surfaceChecks": 5567,
       "detailLoads": 0,
       "handoff": 1.15,
       "time": 1.649999999999999,
@@ -595,7 +595,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.5075557231903076
+      "z": 0.5075910091400146
     },
     {
       "name": "high",
@@ -609,7 +609,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.8374960422515869
+      "z": 0.8377264142036438
     },
     {
       "name": "slot",
@@ -623,7 +623,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.02490250952541828
+      "z": 0.024896247312426567
     },
     {
       "name": "low-floor",
@@ -665,7 +665,7 @@
       "skips": 0,
       "tray": 0,
       "placed": true,
-      "z": 0.02492581494152546
+      "z": 0.02508769929409027
     },
     {
       "name": "gem",

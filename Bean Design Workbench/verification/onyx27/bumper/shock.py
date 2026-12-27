@@ -64,7 +64,7 @@ def main(work):
         beam=max(x['peak'] for k,x in vals.items() if k.endswith('_bending_psi'))
         guide=max(x['peak'] for k,x in vals.items() if k.endswith('_root_psi'))
         data[name]=dict(g_min=min(hist),g_max=max(hist),duration_ms=len(hist)*step*1000,
-            rail_ksi=beam/1000,guide_ksi=guide/1000,over_70ksi=max(beam,guide)>70000)
+            rail_ksi=beam/1000,guide_ksi=guide/1000,over_70ksi=bool(max(beam,guide)>70000))
         print(name,'%.2f to %.2f g, %.1f rail, %.1f guide ksi'%(min(hist),max(hist),beam/1000,guide/1000))
     (work/'shock.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 if __name__=='__main__':main(Path(sys.argv[1]))

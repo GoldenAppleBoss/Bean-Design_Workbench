@@ -60,7 +60,14 @@ async function play(name) {
   await send('Page.navigate',{url:url.href})
   for (let i=0; i<(climbs.includes(name)?960:540); i++) {
     await delay(300)
-    const {result} = await send('Runtime.evaluate',{expression:'window.readResult?.()',returnByValue:true})
+    const {result,exceptionDetails} = await send('Runtime.evaluate',{expression:'window.readResult?.()',returnByValue:true})
+    if(exceptionDetails)throw Error(name+' '+(exceptionDetails.exception?.description||exceptionDetails.text))
+    if(i%60===15){
+      const diag=await send('Runtime.evaluate',{expression:'({err:window.testError,time:window.onyxLive?.time,body:document.body.innerText.slice(0,400)})',returnByValue:true})
+      const details=diag.result?.value
+      if(details?.err)throw Error(name+' '+details.err)
+      if(process.env.ONYX_TRACE)console.error(name,i,JSON.stringify(details))
+    }
     if (result.value?.name !== name) continue
     await send('Page.removeScriptToEvaluateOnNewDocument',{identifier})
     await send('Page.navigate',{url:'about:blank'})
@@ -76,6 +83,7 @@ async function main() {
   const failures = []
   for (const name of cases) {
     const r = await play(name)
+    if(process.env.ONYX_LOG)fs.appendFileSync(process.env.ONYX_LOG,JSON.stringify(r)+"\n")
     console.log(JSON.stringify(r))
     if (climbs.includes(name)) {
       if (!r.done || r.field === name.endsWith('-floor') || r.blocked || r.skips ||
@@ -105,6 +113,8 @@ main().catch(error => { console.error(error); process.exitCode=1 }).finally(asyn
 
 // Called before inspector startup by the test driver. Observe the actual Play loop.
 function attach(name){
+ window.addEventListener('error',e=>{window.testError=e.error?.stack||e.message})
+ window.addEventListener('unhandledrejection',e=>{window.testError=e.reason?.stack||String(e.reason)})
  let live
  Object.defineProperty(window,'onyxLive',{configurable:true,get(){return live},set(f){
    live=f

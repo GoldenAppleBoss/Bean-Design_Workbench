@@ -1,5 +1,7 @@
 # Onyx v27 verification
 
+The current Onyx CAD omits the external stage boxes and incomplete return reels. The [remaining bearing mounts](tidy/fit.md), [four pivot chain adjusters](tidy-chain/TAKEUP.md), [inspector drawing changes](tidy-perf/README.md) and [collision measurements](tidy-perf/refit.md) are documented separately. The previous lateral deflection targets are exceeded at 5g with the elevator extended.
+
 See the [dry mass revision](lean/README.md) for the current assembly, native checks and component weights. The [current structural checks](lean/loads.md) use the lighter parts. Earlier calculation reports and assembly counts below document their original revisions. The current [CAD inspector runs](scoring-results.json) are matched to this release by hash.
 
 See the [stationary, fully extended impact study](bumper/README.md), [mast](bumper-mast/mast.md), [locks](bumper-hold/README.md) and [assembly regeneration](bumper-step/README.md) for the ribbed mast release. Earlier impact, guide and reducer reports refer to their original CAD revisions.

@@ -2,7 +2,11 @@
 
 ## Estimated dry mass
 
-The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **109.09 lb** for the modeled parts, down from 134.93 lb on the previous revision. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 0.91 lb margin to 110 lb. Weigh the assembled robot.
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **107.66 lb** for the modeled parts, down from 109.09 lb before the rail and joint changes. The estimate excludes bumpers and battery. The unmodeled harness, main breaker and radio still count at inspection and can consume the 2.34 lb margin to 110 lb. Weigh the assembled robot.
+
+## Chain adjustment and transfer
+
+Each of the four pivot chains has its own slotted roller. Search for V29-TAKE to inspect the hardware. Set the rollers only against measured slack at the tightest point. The rollers do not increase chain capacity. The Roll 2 bearing plates attach at two intact tower lands per side. The old feed hanger and its unused bolt stacks have been removed.
 
 ## Forward vision
 
@@ -14,7 +18,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,556 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,536 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -42,7 +46,7 @@ The elevator travels with the intake stowed. Both carriers have integral capture
 
 The rigid carriage clears the stowed Citrus intake by 0.12445 in throughout the stroke. At the stationary top position, twelve pins lock both stages, the carriage and the arm. Search for HOLD in the parts list. The locks retract before the return stroke.
 
-The reinforced guide faces, positive locks and reducer attachments remain in the lighter assembly. The [current structural checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/loads.md) cover a 5g bumper input, mast flex and the machined stow stops. A full-speed side hit can exceed the 5g design case. Validate the structural bonds, lock fits, side clearance and bumper response on hardware. See the [parked impact study](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/bumper/README.md).
+The external stage boxes and unanchored spring reels have been removed. **The fully extended elevator exceeds the prior 5g sway limits.** The reinforced guide faces, positive locks and reducer attachments remain in the lighter assembly. The [current structural checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/loads.md) cover a 5g bumper input, mast flex and the machined stow stops. A full-speed side hit can exceed the 5g design case. Validate rail deflection, lock fits, side clearance and bumper response on hardware. See the [parked impact study](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/bumper/README.md).
 
 The loaded summit traversal has a separate hook clearance move. It uses the installed 16:1 tray drive to tip the intake 0.92 rad clear of the telescoping hooks, then stows it during the last hook return. The elevator stays home during this sequence.
 

@@ -1,5 +1,5 @@
 {
-  "step_sha256": "2fd45f2da838d7d692edf6bf3e626dd56bc540949bf24870ccc048992b8f6ea3",
+  "step_sha256": "913fb8b2a966a4b23d8f6353f0dbfee72874ea25f01bf0cae2aea983a2450d42",
   "test": "node src/onyx-intake/handoff.cjs",
   "clock": "First carpet contact to sustained bilateral jaw grip",
   "results": [
@@ -624,5 +624,5 @@
       "inspector_escape": false
     }
   ],
-  "inspector_sha256": "217ab01bf89a52f8417a5f80bd3a3ec526ee453087f011c7f9c519dbefe3150a"
+  "inspector_sha256": "dada7564f7298523643fa233020738ee8e004a586138d07790d2cd3a9dd7fef7"
 }

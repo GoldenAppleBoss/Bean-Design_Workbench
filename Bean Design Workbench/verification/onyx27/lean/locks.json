@@ -11,10 +11,10 @@
         "balanced_pair_per_pin_lbf": 53.530540093088156
       },
       "Mast1": {
-        "both_lbf": 130.08382410446373,
-        "balanced_row_lbf": 65.04191205223187,
-        "with_yaw_row_lbf": 302.967310702878,
-        "balanced_pair_per_pin_lbf": 151.483655351439
+        "both_lbf": 125.26792089367592,
+        "balanced_row_lbf": 62.63396044683796,
+        "with_yaw_row_lbf": 299.04674983961473,
+        "balanced_pair_per_pin_lbf": 149.52337491980737
       },
       "Mast2": {
         "both_lbf": 104.60949181210148,
@@ -30,323 +30,323 @@
     "outboard_g": {
       "Carriage": 5.0,
       "Mast2": 5.0,
-      "Mast1": 5.0,
+      "Mast1": 5.000000000000001,
       "Frame": 5.0
     }
   },
   "33ms": {
-    "arm_moment_nm": 40.60755706135372,
-    "arm_single_dog_lbf": 279.6942916559555,
-    "arm_X60_current_A": 94.2131876480909,
+    "arm_moment_nm": 40.62354283133254,
+    "arm_single_dog_lbf": 279.804397481924,
+    "arm_X60_current_A": 94.2502760733916,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 83.94724759189903,
-        "balanced_row_lbf": 41.973623795949514,
-        "with_yaw_row_lbf": 46.31556367570377,
-        "balanced_pair_per_pin_lbf": 46.31556367570377
+        "both_lbf": 84.14127198707915,
+        "balanced_row_lbf": 42.070635993539575,
+        "with_yaw_row_lbf": 46.20476259478126,
+        "balanced_pair_per_pin_lbf": 46.20476259478126
       },
       "Mast1": {
-        "both_lbf": 126.88990652723801,
-        "balanced_row_lbf": 63.444953263619006,
-        "with_yaw_row_lbf": 169.72554983504494,
-        "balanced_pair_per_pin_lbf": 84.86277491752247
+        "both_lbf": 122.27690145990181,
+        "balanced_row_lbf": 61.138450729950904,
+        "with_yaw_row_lbf": 136.40055271210093,
+        "balanced_pair_per_pin_lbf": 68.20027635605047
       },
       "Mast2": {
-        "both_lbf": 101.4473115299745,
-        "balanced_row_lbf": 50.72365576498725,
-        "with_yaw_row_lbf": 102.42408334820706,
-        "balanced_pair_per_pin_lbf": 51.21204167410353
+        "both_lbf": 101.64303585026799,
+        "balanced_row_lbf": 50.821517925133996,
+        "with_yaw_row_lbf": 85.21037179643668,
+        "balanced_pair_per_pin_lbf": 42.60518589821834
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 50.795173437401104
+      "Carriage": 50.686491169001364
     },
-    "hoist_X60_current_A": 65.11248413177111,
+    "hoist_X60_current_A": 65.2629763839264,
     "outboard_g": {
-      "Carriage": 3.808895769203154,
-      "Mast2": 5.426680626463719,
-      "Mast1": 5.532633581033737,
-      "Frame": 5.484835581085902
+      "Carriage": 3.3179430177118823,
+      "Mast2": 5.133857172179699,
+      "Mast1": 5.363822776338784,
+      "Frame": 5.4104458774162065
     }
   },
   "50ms": {
-    "arm_moment_nm": 47.86300800323091,
-    "arm_single_dog_lbf": 329.66795071569175,
-    "arm_X60_current_A": 111.04648692846396,
+    "arm_moment_nm": 44.810228445385626,
+    "arm_single_dog_lbf": 308.6411991008816,
+    "arm_X60_current_A": 103.96376356007758,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 83.94870007306395,
-        "balanced_row_lbf": 41.97435003653197,
-        "with_yaw_row_lbf": 45.51921499472509,
-        "balanced_pair_per_pin_lbf": 45.51921499472509
+        "both_lbf": 83.81907287672166,
+        "balanced_row_lbf": 41.90953643836083,
+        "with_yaw_row_lbf": 45.68909054022211,
+        "balanced_pair_per_pin_lbf": 45.68909054022211
       },
       "Mast1": {
-        "both_lbf": 126.85508505052285,
-        "balanced_row_lbf": 63.42754252526142,
-        "with_yaw_row_lbf": 237.52223836184382,
-        "balanced_pair_per_pin_lbf": 118.76111918092191
+        "both_lbf": 121.98361129386689,
+        "balanced_row_lbf": 60.99180564693344,
+        "with_yaw_row_lbf": 191.46833229402813,
+        "balanced_pair_per_pin_lbf": 95.73416614701407
       },
       "Mast2": {
-        "both_lbf": 101.43354181787741,
-        "balanced_row_lbf": 50.716770908938706,
-        "with_yaw_row_lbf": 141.9947259720809,
-        "balanced_pair_per_pin_lbf": 70.99736298604044
+        "both_lbf": 101.3313061220274,
+        "balanced_row_lbf": 50.6656530610137,
+        "with_yaw_row_lbf": 114.17665042723753,
+        "balanced_pair_per_pin_lbf": 57.088325213618766
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 50.02497597019472
+      "Carriage": 50.18441970803202
     },
-    "hoist_X60_current_A": 65.1136107280505,
+    "hoist_X60_current_A": 65.01306724381485,
     "outboard_g": {
-      "Carriage": 5.021591519284117,
-      "Mast2": 4.496849467065204,
-      "Mast1": 5.005053522463761,
-      "Frame": 5.199300823315088
+      "Carriage": 3.8325171446019617,
+      "Mast2": 4.3504911024317945,
+      "Mast1": 5.014159444031333,
+      "Frame": 5.3331796935210845
     }
   },
   "67ms": {
-    "arm_moment_nm": 56.94651562760796,
-    "arm_single_dog_lbf": 392.2327887558877,
-    "arm_X60_current_A": 132.12104226370113,
+    "arm_moment_nm": 53.570296833195734,
+    "arm_single_dog_lbf": 368.9782718010288,
+    "arm_X60_current_A": 124.28791075228372,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 84.6114278261488,
-        "balanced_row_lbf": 42.3057139130744,
-        "with_yaw_row_lbf": 44.59611603415804,
-        "balanced_pair_per_pin_lbf": 44.59611603415804
+        "both_lbf": 84.60341713314988,
+        "balanced_row_lbf": 42.30170856657494,
+        "with_yaw_row_lbf": 44.59346591079462,
+        "balanced_pair_per_pin_lbf": 44.59346591079462
       },
       "Mast1": {
-        "both_lbf": 127.438260668001,
-        "balanced_row_lbf": 63.7191303340005,
-        "with_yaw_row_lbf": 302.6040340147345,
-        "balanced_pair_per_pin_lbf": 151.30201700736725
+        "both_lbf": 122.701079812526,
+        "balanced_row_lbf": 61.350539906263,
+        "with_yaw_row_lbf": 248.53096988855307,
+        "balanced_pair_per_pin_lbf": 124.26548494427654
       },
       "Mast2": {
-        "both_lbf": 102.02879949093456,
-        "balanced_row_lbf": 51.01439974546728,
-        "with_yaw_row_lbf": 178.9470236222956,
-        "balanced_pair_per_pin_lbf": 89.4735118111478
+        "both_lbf": 102.08843969656168,
+        "balanced_row_lbf": 51.04421984828084,
+        "with_yaw_row_lbf": 147.50147308005046,
+        "balanced_pair_per_pin_lbf": 73.75073654002523
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 56.706298147091495
+      "Carriage": 52.58405378542238
     },
-    "hoist_X60_current_A": 65.62764604837692,
+    "hoist_X60_current_A": 65.62143266871601,
     "outboard_g": {
-      "Carriage": 6.175237922265116,
-      "Mast2": 5.104337198241859,
-      "Mast1": 5.014063161251009,
-      "Frame": 5.358463575522415
+      "Carriage": 4.9733048895228675,
+      "Mast2": 4.343772332421005,
+      "Mast1": 5.011537608762969,
+      "Frame": 5.352735455743274
     }
   },
   "100ms": {
-    "arm_moment_nm": 67.19404953843637,
-    "arm_single_dog_lbf": 462.8151371123536,
-    "arm_X60_current_A": 155.89624336265803,
+    "arm_moment_nm": 64.93547154725694,
+    "arm_single_dog_lbf": 447.25863932948494,
+    "arm_X60_current_A": 150.65613911853086,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 86.23585045370848,
-        "balanced_row_lbf": 43.11792522685424,
-        "with_yaw_row_lbf": 51.63436614725259,
-        "balanced_pair_per_pin_lbf": 51.63436614725259
+        "both_lbf": 85.94771306537032,
+        "balanced_row_lbf": 42.97385653268516,
+        "with_yaw_row_lbf": 45.80778422598596,
+        "balanced_pair_per_pin_lbf": 45.80778422598596
       },
       "Mast1": {
-        "both_lbf": 129.15492444275085,
-        "balanced_row_lbf": 64.57746222137543,
-        "with_yaw_row_lbf": 405.6080059405292,
-        "balanced_pair_per_pin_lbf": 202.8040029702646
+        "both_lbf": 124.05901637807705,
+        "balanced_row_lbf": 62.02950818903852,
+        "with_yaw_row_lbf": 343.62904598648805,
+        "balanced_pair_per_pin_lbf": 171.81452299324403
       },
       "Mast2": {
-        "both_lbf": 103.72717568846609,
-        "balanced_row_lbf": 51.863587844233045,
-        "with_yaw_row_lbf": 238.19630029462,
-        "balanced_pair_per_pin_lbf": 119.09815014731
+        "both_lbf": 103.43870231701129,
+        "balanced_row_lbf": 51.719351158505646,
+        "with_yaw_row_lbf": 202.8310087155711,
+        "balanced_pair_per_pin_lbf": 101.41550435778555
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 69.48157436540907
+      "Carriage": 65.01300105052634
     },
-    "hoist_X60_current_A": 66.88760626856734,
+    "hoist_X60_current_A": 66.66411661686197,
     "outboard_g": {
-      "Carriage": 8.060546702646386,
-      "Mast2": 6.751215784005845,
-      "Mast1": 5.003121241531074,
-      "Frame": 5.172601888048943
+      "Carriage": 6.96083798279314,
+      "Mast2": 5.770888388145398,
+      "Mast1": 5.008953655884817,
+      "Frame": 5.229078586782243
     }
   },
   "150ms": {
-    "arm_moment_nm": 62.627720859981274,
-    "arm_single_dog_lbf": 431.36345280494515,
-    "arm_X60_current_A": 145.30194979320862,
+    "arm_moment_nm": 65.80386463206654,
+    "arm_single_dog_lbf": 453.23990504236144,
+    "arm_X60_current_A": 152.67088924319012,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 88.10120897326252,
-        "balanced_row_lbf": 44.05060448663126,
-        "with_yaw_row_lbf": 61.810696660154896,
-        "balanced_pair_per_pin_lbf": 61.810696660154896
+        "both_lbf": 87.52874345063069,
+        "balanced_row_lbf": 43.76437172531534,
+        "with_yaw_row_lbf": 56.423110255853565,
+        "balanced_pair_per_pin_lbf": 56.423110255853565
       },
       "Mast1": {
-        "both_lbf": 131.0655936964366,
-        "balanced_row_lbf": 65.5327968482183,
-        "with_yaw_row_lbf": 489.7890772694575,
-        "balanced_pair_per_pin_lbf": 244.89453863472875
+        "both_lbf": 125.70287316721144,
+        "balanced_row_lbf": 62.85143658360572,
+        "with_yaw_row_lbf": 445.6490919761172,
+        "balanced_pair_per_pin_lbf": 222.8245459880586
       },
       "Mast2": {
-        "both_lbf": 105.6113621514971,
-        "balanced_row_lbf": 52.80568107574855,
-        "with_yaw_row_lbf": 282.22403480103264,
-        "balanced_pair_per_pin_lbf": 141.11201740051632
+        "both_lbf": 105.04889481602656,
+        "balanced_row_lbf": 52.52444740801328,
+        "with_yaw_row_lbf": 261.7600468183223,
+        "balanced_pair_per_pin_lbf": 130.88002340916114
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 73.40953537948208
+      "Carriage": 71.05566850095616
     },
-    "hoist_X60_current_A": 68.33444497369061,
+    "hoist_X60_current_A": 67.89042026379713,
     "outboard_g": {
-      "Carriage": 9.48704325915328,
-      "Mast2": 8.125070610175412,
-      "Mast1": 5.177841428461546,
-      "Frame": 5.088330454494054
+      "Carriage": 8.818355244222507,
+      "Mast2": 7.503633802445097,
+      "Mast1": 5.0115793851642,
+      "Frame": 5.17698276593675
     }
   },
   "33ms_10g": {
-    "arm_moment_nm": 69.2333483595666,
-    "arm_single_dog_lbf": 476.86129700296374,
-    "arm_X60_current_A": 160.62760019398345,
+    "arm_moment_nm": 69.26531989952427,
+    "arm_single_dog_lbf": 477.0815086549008,
+    "arm_X60_current_A": 160.70177704458493,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 157.8758206334115,
-        "balanced_row_lbf": 78.93791031670575,
-        "with_yaw_row_lbf": 87.26573621928094,
-        "balanced_pair_per_pin_lbf": 87.26573621928094
+        "both_lbf": 158.26386942377175,
+        "balanced_row_lbf": 79.13193471188588,
+        "with_yaw_row_lbf": 87.04413405743591,
+        "balanced_pair_per_pin_lbf": 87.04413405743591
       },
       "Mast1": {
-        "both_lbf": 238.81441736104216,
-        "balanced_row_lbf": 119.40720868052108,
-        "with_yaw_row_lbf": 332.2548173907804,
-        "balanced_pair_per_pin_lbf": 166.1274086953902
+        "both_lbf": 230.14244918867274,
+        "balanced_row_lbf": 115.07122459433637,
+        "with_yaw_row_lbf": 265.88184412604386,
+        "balanced_pair_per_pin_lbf": 132.94092206302193
       },
       "Mast2": {
-        "both_lbf": 190.8599027629816,
-        "balanced_row_lbf": 95.4299513814908,
-        "with_yaw_row_lbf": 198.5076971711754,
-        "balanced_pair_per_pin_lbf": 99.2538485855877
+        "both_lbf": 191.25135140356858,
+        "balanced_row_lbf": 95.62567570178429,
+        "with_yaw_row_lbf": 164.08027406763463,
+        "balanced_pair_per_pin_lbf": 82.04013703381732
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 91.74538206727051
+      "Carriage": 91.52801753047103
     },
-    "hoist_X60_current_A": 122.4541263789493,
+    "hoist_X60_current_A": 122.75511088325986,
     "outboard_g": {
-      "Carriage": 7.617791538406308,
-      "Mast2": 10.853361252927439,
-      "Mast1": 11.065267162067475,
-      "Frame": 10.969671162171805
+      "Carriage": 6.6358860354237645,
+      "Mast2": 10.267714344359398,
+      "Mast1": 10.727645552677568,
+      "Frame": 10.820891754832413
     }
   },
   "33ms_20g": {
-    "arm_moment_nm": 126.4849309559924,
-    "arm_single_dog_lbf": 871.1953076969802,
-    "arm_X60_current_A": 293.4564252857686,
+    "arm_moment_nm": 126.54887403590773,
+    "arm_single_dog_lbf": 871.6357310008543,
+    "arm_X60_current_A": 293.60477898697155,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 305.73296671643647,
-        "balanced_row_lbf": 152.86648335821823,
-        "with_yaw_row_lbf": 169.1660813064353,
-        "balanced_pair_per_pin_lbf": 169.1660813064353
+        "both_lbf": 306.50906429715695,
+        "balanced_row_lbf": 153.25453214857848,
+        "with_yaw_row_lbf": 168.72287698274525,
+        "balanced_pair_per_pin_lbf": 168.72287698274525
       },
       "Mast1": {
-        "both_lbf": 462.66343902865043,
-        "balanced_row_lbf": 231.33171951432521,
-        "with_yaw_row_lbf": 657.3133525022512,
-        "balanced_pair_per_pin_lbf": 328.6566762511256
+        "both_lbf": 445.87354464621467,
+        "balanced_row_lbf": 222.93677232310733,
+        "with_yaw_row_lbf": 524.8444269539297,
+        "balanced_pair_per_pin_lbf": 262.4222134769648
       },
       "Mast2": {
-        "both_lbf": 369.6850852289957,
-        "balanced_row_lbf": 184.84254261449786,
-        "with_yaw_row_lbf": 390.67492481711207,
-        "balanced_pair_per_pin_lbf": 195.33746240855604
+        "both_lbf": 370.4679825101697,
+        "balanced_row_lbf": 185.23399125508485,
+        "with_yaw_row_lbf": 321.8200786100305,
+        "balanced_pair_per_pin_lbf": 160.91003930501526
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 173.6457993270093
+      "Carriage": 173.21107025341036
     },
-    "hoist_X60_current_A": 237.13741087330564,
+    "hoist_X60_current_A": 237.73937988192677,
     "outboard_g": {
-      "Carriage": 15.235583076812617,
-      "Mast2": 21.706722505854877,
-      "Mast1": 22.13053432413495,
-      "Frame": 21.93934232434361
+      "Carriage": 13.271772070847529,
+      "Mast2": 20.535428688718795,
+      "Mast1": 21.455291105355137,
+      "Frame": 21.641783509664826
     }
   },
   "67ms_10g": {
-    "arm_moment_nm": 101.9112654920751,
-    "arm_single_dog_lbf": 701.9382912028282,
-    "arm_X60_current_A": 236.44330942520395,
+    "arm_moment_nm": 95.15882790325065,
+    "arm_single_dog_lbf": 655.4292572931104,
+    "arm_X60_current_A": 220.77704640236914,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 159.20418110191105,
-        "balanced_row_lbf": 79.60209055095552,
-        "with_yaw_row_lbf": 83.82684093618948,
-        "balanced_pair_per_pin_lbf": 83.82684093618948
+        "both_lbf": 159.1881597159132,
+        "balanced_row_lbf": 79.5940798579566,
+        "with_yaw_row_lbf": 83.82154068946264,
+        "balanced_pair_per_pin_lbf": 83.82154068946264
       },
       "Mast1": {
-        "both_lbf": 239.91112564256815,
-        "balanced_row_lbf": 119.95556282128408,
-        "with_yaw_row_lbf": 597.4389546153446,
-        "balanced_pair_per_pin_lbf": 298.7194773076723
+        "both_lbf": 230.99080589392113,
+        "balanced_row_lbf": 115.49540294696057,
+        "with_yaw_row_lbf": 489.5698473441333,
+        "balanced_pair_per_pin_lbf": 244.78492367206664
       },
       "Mast2": {
-        "both_lbf": 192.0228786849017,
-        "balanced_row_lbf": 96.01143934245086,
-        "with_yaw_row_lbf": 351.55357771935246,
-        "balanced_pair_per_pin_lbf": 175.77678885967623
+        "both_lbf": 192.14215909615595,
+        "balanced_row_lbf": 96.07107954807798,
+        "with_yaw_row_lbf": 288.6624766348622,
+        "balanced_pair_per_pin_lbf": 144.3312383174311
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 103.5676314866513
+      "Carriage": 95.32314276331306
     },
-    "hoist_X60_current_A": 123.4844502121609,
+    "hoist_X60_current_A": 123.47202345283907,
     "outboard_g": {
-      "Carriage": 12.350475844530232,
-      "Mast2": 10.208674396483717,
-      "Mast1": 10.028126322502018,
-      "Frame": 10.71692715104483
+      "Carriage": 9.946609779045735,
+      "Mast2": 8.68754466484201,
+      "Mast1": 10.023075217525937,
+      "Frame": 10.705470911486549
     }
   },
   "67ms_20g": {
-    "arm_moment_nm": 191.84076522100938,
-    "arm_single_dog_lbf": 1321.3492960967092,
-    "arm_X60_current_A": 445.08784374820954,
+    "arm_moment_nm": 178.33589004336048,
+    "arm_single_dog_lbf": 1228.3312282772736,
+    "arm_X60_current_A": 413.75531770253997,
     "opposed_axial": {
       "Carriage": {
-        "both_lbf": 308.38968765343554,
-        "balanced_row_lbf": 154.19484382671777,
-        "with_yaw_row_lbf": 162.28829074025236,
-        "balanced_pair_per_pin_lbf": 162.28829074025236
+        "both_lbf": 308.35764488143985,
+        "balanced_row_lbf": 154.17882244071993,
+        "with_yaw_row_lbf": 162.2776902467987,
+        "balanced_pair_per_pin_lbf": 162.2776902467987
       },
       "Mast1": {
-        "both_lbf": 464.8568555917024,
-        "balanced_row_lbf": 232.4284277958512,
-        "with_yaw_row_lbf": 1187.108795816565,
-        "balanced_pair_per_pin_lbf": 593.5543979082825
+        "both_lbf": 447.57025805671145,
+        "balanced_row_lbf": 223.78512902835573,
+        "with_yaw_row_lbf": 971.6476022552937,
+        "balanced_pair_per_pin_lbf": 485.82380112764685
       },
       "Mast2": {
-        "both_lbf": 372.01103707283596,
-        "balanced_row_lbf": 186.00551853641798,
-        "with_yaw_row_lbf": 696.7666859134663,
-        "balanced_pair_per_pin_lbf": 348.38334295673315
+        "both_lbf": 372.24959789534444,
+        "balanced_row_lbf": 186.12479894767222,
+        "with_yaw_row_lbf": 570.9844837444857,
+        "balanced_pair_per_pin_lbf": 285.49224187224286
       }
     },
     "normal_plus_axial_bound_lbf": {
-      "Carriage": 197.29029816577088
+      "Carriage": 180.8013207190944
     },
-    "hoist_X60_current_A": 239.19805853972883,
+    "hoist_X60_current_A": 239.17320502108518,
     "outboard_g": {
-      "Carriage": 24.700951689060464,
-      "Mast2": 20.417348792967434,
-      "Mast1": 20.056252645004037,
-      "Frame": 21.43385430208966
+      "Carriage": 19.89321955809147,
+      "Mast2": 17.37508932968402,
+      "Mast1": 20.046150435051874,
+      "Frame": 21.410941822973097
     }
   }
 }

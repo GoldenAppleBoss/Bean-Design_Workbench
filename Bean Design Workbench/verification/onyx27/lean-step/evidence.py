@@ -26,15 +26,17 @@ def summarize(folder):
         current=items(name)
         assert [row[0] for row in current]==plan['ids']
         unchanged=retained=0
+        assert len({r[0] for r in current})==len(current)
+        by_key={r[0]:r for r in current}
         for i,row in enumerate(old):
             key=row[0]
             if key in plan['removed']:
                 continue
             retained+=1
-            assert key==current[i][0]
+            assert key in by_key
             if key not in by_id:
                 unchanged+=1
-                assert row==current[i]
+                assert row==by_key[key]
         assert retained==len(old)-len(plan['removed'])
         assert unchanged==retained-sum(bool(e['replace']) for e in by_id.values())
     assert len(solids)==len({e['shape'] for e in plan['edits'] if 'shape' in e})
