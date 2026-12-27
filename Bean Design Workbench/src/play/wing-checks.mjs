@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import {beanRobot} from './bio-model.mjs'
 // Historical v5.4 replacement leaf envelope.
 const wing={half:.285,bottom:.046,top:.109},tipFor=s=>s<0?.749:.765
-import {liner} from './bio-channel.mjs'
+const liner={tip:.615,open:.202}
 const b={bioRevision:5.4,team:0,mouth:1,leg:0,deploy:0,roll:0,roller:0}
 const root=await beanRobot(b,async id=>gunzipSync(readFileSync('../../dist/play/'+id+'.bin')),new T.MeshStandardMaterial(),[0xff0000],true)
 const guides=[]

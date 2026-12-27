@@ -9,7 +9,6 @@ import {barnPose,climbDuration,seatedLocks} from './bio-barn.mjs'
 import {releaseSeed,stepShot,launcher} from './bio-shot.mjs'
 import {mouth,opening,rollerReach,pickTime,rail,seated,advanceSeed,seedPose,travel,moveMouth,movePitch,facing,pickupRoll,inThroat,feedRPM,advancePickup,beamState,alignedSeed,sectionFits,rearMotion} from './bio-pick.mjs'
 import {diameter,liner} from './bio-channel.mjs'
-import {wing,wingReach,entry,drum,surfaceSpeed} from './bio-wings.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
 const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
@@ -207,20 +206,15 @@ export class BeforeCore{
    const lateral=c*vy-s*vx-b.omega*forward,omega=b.omega-p.body.angvel().z
    // Sweep to the lip at any drive speed. A piece that is already
    // under a roller need not recross a single trigger plane.
-   if(abs(side)>wing.half||speed<-.10)continue
+   if(abs(side)>liner.open||speed<-.10)continue
    const gap=this.contactFace(b,p)
    if(gap<0)continue
    const backed=gap<=.156
-   // Moving Seeds can reach a cheek before the roller. At a wall
-   // require real tread overlap, since a stationary cheek cannot feed.
-   const roller=rollerReach(yaw,p.z,p.r)
-   const reach=backed||speed<.1?roller:max(roller,wingReach(yaw,side,p.r))
+   // Even against a wall the roller must first reach the actual Seed.
+   // The internal liners cannot pick up a Seed ahead of the tread.
+   const reach=rollerReach(yaw,p.z,p.r)
    const delay=forward>reach+1e-6?(forward-reach)/max(.001,speed):0
-   if(delay>dt)continue
-   const offset=abs(side+lateral*delay),angle=yaw+omega*delay
-   if(offset>entry(angle))continue
-   // A late deployment cannot swallow a piece through a solid side.
-   if(offset>opening(angle)&&(backed||forward<reach-.025))continue
+   if(delay>dt||abs(side+lateral*delay)>opening(yaw+omega*delay))continue
    if(speed<=.06&&!backed&&forward>mouth.face)continue
    if(!backed&&(forward<b.hx+.028||forward<.57&&speed<.06))continue
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
@@ -434,7 +428,7 @@ export class BeforeCore{
   // missed pass requires a new run, just as it does for a driver.
   const across=abs((target.y-b.y)*cos(a)-(target.x-b.x)*sin(a))
   if(target!==prev||distance<mouth.x-.03)b.runIn=false
-  if(b.mouth===1&&abs(turn(a-b.a))<.05&&across<.095&&distance>passiveLimits.x+.12)b.runIn=true
+  if(b.mouth===1&&abs(turn(a-b.a))<.05&&across<.065&&distance>passiveLimits.x+.12)b.runIn=true
   const gap=b.runIn?passiveLimits.x-.24:passiveLimits.x+.31
   let p=shifted(target,a,-gap)
   if(p.x*p.y>0&&abs(p.y)>2.08&&abs(p.x)>3.5&&b.x*sign(p.x)<3.76)
@@ -658,7 +652,7 @@ export class BeforeCore{
     const gap=this.contactFace(b,q)
     if(gap<0)return false
     if(atWall&&side>liner.half+.004+.07366+.05334*abs(cos(yaw)))return false
-    if(abs(roll)<=mouth.roll&&side<=(f>=liner.tip?entry(yaw):opening(yaw))){
+    if(abs(roll)<=mouth.roll&&side<=opening(yaw)){
      if(gap<=.156||c*b.vx+s*b.vy>.1||f<=rollerReach(yaw,q.z,q.r)&&cornerStop())return false
     }
    }
@@ -721,11 +715,7 @@ export class BeforeCore{
    }
    // Animate each bank from actual travel, including cancellation,
    // reverse and front-to-rear refill. The untouched bank stays put.
-   if(b.mouth){
-    b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
-    const approach=b.acquiring?.initial?.speed??(b.vx*cos(b.a)+b.vy*sin(b.a))
-    b.drumAngle=(b.drumAngle||0)+b.rpm/feedRPM*dt*surfaceSpeed(approach)/drum.radius
-   }
+   if(b.mouth)b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
    const to=b.seedCenters[j]
    if(b.indexing&&(b.indexing.door?to===rail.door:to<=rearMotion.last))b.committed=b.indexing
    if(Number.isFinite(to)&&Number.isFinite(from)&&to!==from){

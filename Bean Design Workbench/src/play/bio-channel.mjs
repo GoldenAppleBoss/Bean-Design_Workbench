@@ -6,7 +6,7 @@ export const approach=track,diameter=147.32
 export const leadRoller=lead
 // Working faces of the bolt-on liners, in robot coordinates (SI).
 // The leading edge sits behind the roller, entirely within the truss.
-export const liner=Object.freeze({half:.1535,open:.202,knee:.530,tip:.615,end:.490})
+export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,tip:.600,end:.490})
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])

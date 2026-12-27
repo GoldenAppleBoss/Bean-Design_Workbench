@@ -1,4 +1,3 @@
-import {entry,wingReach} from './bio-wings.mjs'
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
 import {mouth,opening,rollerReach,passiveLimits,pickPose,pickTime,moveMouth,movePitch,rail,slot,seedPose,seedShape} from './bio-pick.mjs'
@@ -50,9 +49,9 @@ for(const [x,gap] of [[mouth.x,129.2],[.158610248,129.186],[seedPose(rail.silo,0
 for(const sign of [-1,1])for(const yaw of [-90,-45,0,45,90])for(const delta of [-.001,.001]){
  const gate=new Match('beforecore'),r=gate.bots[1]
  r.mouth=1
- const y=sign*(entry(yaw*Math.PI/180)+delta)
+ const y=sign*(opening(yaw*Math.PI/180)+delta)
  r.vx=1
- const ball=gate.drop(r.x+Math.max(rollerReach(yaw*Math.PI/180),wingReach(-yaw*Math.PI/180,y)),r.y+y,.07366),half=yaw*Math.PI/360
+ const ball=gate.drop(r.x+rollerReach(yaw*Math.PI/180),r.y+y,.07366),half=yaw*Math.PI/360
  gate.supply[0]--
  ball.q={x:0,y:0,z:Math.sin(half),w:Math.cos(half)}
  gate.pickup(r)

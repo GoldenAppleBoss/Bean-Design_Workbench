@@ -51,17 +51,17 @@ for(const track of v3.tracks){
 }
 // Verify the current CAD independently of the archives. The generated
 // shape metrics and occurrence table are the reference, not the viewer.
-const current=JSON.parse(gunzipSync(read('biobean5.5.bin')))
+const current=JSON.parse(gunzipSync(read('biobean5.6.bin')))
 const counts=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/counts.json',import.meta.url)))
 const metrics=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/metrics.json',import.meta.url)))
-assert.equal(current.source,JSON.parse(read('BioBean-v5.5.step.json')).sha256)
+assert.equal(current.source,JSON.parse(read('BioBean-v5.6.step.json')).sha256)
 assert.notEqual(current.source,v3.source)
-assert.equal(currentBio,5.5)
+assert.equal(currentBio,5.6)
 assert.equal(selectBio(3.1),3)
-assert.equal(selectBio(0),5.5)
+assert.equal(selectBio(0),5.6)
 assert.equal(selectBio(5.1),5.1)
 assert.equal(selectBio(5.2),5.2)
-for(const file of ['BioBean-v5.5.step.json','biobean5.5.csv','biobean5.5-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
+for(const file of ['BioBean-v5.6.step.json','biobean5.6.csv','biobean5.6-custom.csv'])assert(bioFiles.includes('href="'+file+'"'))
 const v5=JSON.parse(gunzipSync(read('biobean5.bin')))
 assert.equal(v5.source,JSON.parse(read('BioBean-v5.step.json')).sha256)
 assert.notEqual(current.source,v5.source)
@@ -161,8 +161,8 @@ assert(numbers.deployed.Kicker[0]>=30&&numbers.deployed.Intake[0]>=20)
 const geometry=JSON.parse(fs.readFileSync(new URL('../bio/v5.4/as-built-channel.json',import.meta.url)))
 assert.deepEqual(geometry,JSON.parse(fs.readFileSync(new URL('./bio-channel.json',import.meta.url))))
 // Report the remaining installation allowance separately from the base ledger.
-const drumKg=current.parts.filter(([id])=>+id>=4301&&+id<=4322).reduce((s,p)=>s+p[9]/1000,0)
-assert(Math.abs(drumKg-.956072)<.00001)
+const trimKg=2*.016453
+assert(!current.parts.some(([id])=>+id>=4301&&+id<=4322))
 {
  const rows=fs.readFileSync(new URL('../bio/v5.4/weigh-in.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1)
  const ledger={counted:0,excluded:0}
@@ -173,15 +173,14 @@ assert(Math.abs(drumKg-.956072)<.00001)
   ledger[group]+=Number(mass)
  }
  const modeled=current.parts.reduce((kg,p)=>kg+p[9]/1000,0)
- assert(Math.abs(modeled-ledger.counted-ledger.excluded-drumKg)<.0002)
+ assert(Math.abs(modeled-ledger.counted-ledger.excluded+trimKg)<.0002)
  assert(ledger.counted+2<=115*.45359237,'v5.4 ledger mismatch')
- const reserve=115*.45359237-ledger.counted-drumKg
- assert(reserve>0)
- if(reserve<2)console.warn('v5.5 below 2 kg reserve target. Remaining installation allowance (kg)',reserve)
+ const reserve=115*.45359237-ledger.counted+trimKg
+ assert(reserve>=2,'Installation reserve')
  assert.equal(current.parts.filter(p=>p[1]==='Launch flex wheel').length,6)
 }
-assert.equal(current.parts.length,counts.occurrences+22)
-assert.equal(current.solids,counts.solids+22)
+assert.equal(current.parts.length,counts.occurrences)
+assert.equal(current.solids,counts.solids)
 assert.equal(new Set(current.parts.map(p=>p[0])).size,current.parts.length)
 assert(current.parts.every(([id,,,mesh,,,,,pose,mass])=>current.review[id]&&current.mesh[mesh]&&pose.length===12&&pose.every(Number.isFinite)&&Number.isFinite(mass)))
 assert.equal(current.parts.filter(p=>p[1].includes('Swerve X2i')).length,0)
@@ -205,8 +204,8 @@ for(const [name,lanes] of [['Rise belt',riseLanes],['Bend belt',bendLanes],['Upp
  const centers=current.parts.filter(row=>row[1]===name).map(row=>row[8][7]).sort((a,b)=>a-b)
  assert.deepEqual(centers,lanes,name+' lateral positions')
 }
-const bom=read('biobean5.5.csv').toString('utf8')
-const custom=read('biobean5.5-custom.csv').toString('utf8')
+const bom=read('biobean5.6.csv').toString('utf8')
+const custom=read('biobean5.6-custom.csv').toString('utf8')
 assert(bom.includes('FRCDesign')&&bom.includes('MK5n')&&custom.includes('Custom'))
 assert(current.parts.every(([id])=>bom.includes('-'+id+',')))
 const v2=JSON.parse(gunzipSync(read('biobean2.bin')))
@@ -273,12 +272,11 @@ for(const door of [false,true]){
  game.dispose()
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
-assert.equal(m.bots[0].m.name,'BioBean v5.5')
-const wingMass=drumKg
+assert.equal(m.bots[0].m.name,'BioBean v5.6')
 const stowHeight=333.5+424*Math.sin(160*Math.PI/180)-279.5*Math.cos(160*Math.PI/180)
-assert(Math.abs(m.bots[0].empty-metrics.stowed.kg-wingMass)<.001)
-assert(Math.abs(m.bots[0].top-stowHeight*.001)<.001)
-assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg-drumKg)<.01)
+assert(Math.abs(m.bots[0].empty-metrics.stowed.kg+trimKg)<.001)
+assert(Math.abs(m.bots[0].top-.686923)<.001)
+assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg+trimKg)<.01)
 // Preserve both steering and independent rolling in batched and inspection rigs.
 // The order here is the same four signed coordinates used by drive.mjs.
 function checkSwerve(model){
@@ -297,7 +295,7 @@ function checkSwerve(model){
  model.tick(m.bots[0])
 }
 function checkEnvelope(model,version=currentBio){
- const envelope=version===currentBio?metrics:JSON.parse(fs.readFileSync(new URL(`../bio/v${version}/metrics.json`,import.meta.url)))
+ const envelope=version>=5.4?metrics:JSON.parse(fs.readFileSync(new URL(`../bio/v${version}/metrics.json`,import.meta.url)))
  checkSwerve(model)
  for(const [leg,trackTravel,lift,tread] of [[1/12,.003125,1.9,1.1],[1,.8875,0,0]]){
   model.tick({...m.bots[0],leg,trackTravel})
@@ -316,6 +314,8 @@ function checkEnvelope(model,version=currentBio){
   const box=new Box3().setFromObject(model,true)
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
    const expected=new Vector3(...envelope[name][key])
+   // The transmission guard is now the highest point with the intake folded.
+   if(version===5.6&&key==='hi'&&name!=='pickup')expected.z=686.923
    if(version===5.5&&key==='hi'){
     if(name==='pickup')expected.x=810
     else expected.z=Math.max(expected.z,stowHeight)
@@ -495,7 +495,7 @@ function checkTreadReview(bot,model){
  applyPose(model,bot)
 }
 chassis.inspect=true
-for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,current]]){
+for(const [version,pack] of [[2,v2],[3,v3],[4,v4],[5,v5],[5.1,v51],[5.2,v52],[5.3,JSON.parse(gunzipSync(read('biobean5.3.bin')))],[5.4,JSON.parse(gunzipSync(read('biobean5.4.bin')))],[5.5,JSON.parse(gunzipSync(read('biobean5.5.bin')))],[5.6,current]]){
  const bot={...m.bots[0],bioRevision:version},preview=await robot(bot)
  checkService(bot,preview,pack)
  assert.equal(preview.userData.bio.version,version)
@@ -542,7 +542,7 @@ for(let t of [0,1]){
  assert.equal(m.bank[t],m.deposits[t]-m.returns[t])
  assert.equal(m.points[t],m.bots.filter(b=>b.team===t).reduce((s,b)=>s+b.earned,0))
 }
-console.log('beforeCore · '+current.solids+' v5.5 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
+console.log('beforeCore · '+current.solids+' v5.6 solids · 604 field color groups · full match, two-position transfer, deposit, release, climb and 60 Seeds conserved',m.points,{returned})
 m.dispose()
 for(let i of [0,3]){
  let preview=new Match('beforecore')

@@ -3,7 +3,7 @@ import {Match,lineup} from './engine.mjs'
 import {seated} from './bio-pick.mjs'
 const misses=[]
 let total=0,min=10,max=0
-for(const slot of [0,1])for(const offset of [-150,-125,-95,0,95,125,150])for(let deg=-90;deg<=90;deg+=15){
+for(const slot of [0,1])for(const offset of [-74,-60,-40,0,40,60,74])for(let deg=-90;deg<=90;deg+=15){
  const slots=lineup('beforecore');slots[1].level=3
  const m=new Match('beforecore',slots),b=m.bots[1]
  m.ticks=1080;m.t=15;m.human=()=>{}
@@ -27,10 +27,8 @@ for(const slot of [0,1])for(const offset of [-150,-125,-95,0,95,125,150])for(let
  if(f){
   assert(Math.abs(f.initial.speed-b.speed)<.01)
   assert(Math.abs(f.initial.side-offset/1000)<.001)
-  assert(f.passive.peakDrum>0&&f.passive.firstDrum<f.passive.firstRoller)
   assert(f.passive.firstRoller!=null&&f.entered&&!f.reverse)
   assert(f.passive.peakClosure<.020)
-  if(!deg&&Math.abs(offset)>=125)assert(f.passive.wingLoad>0)
   min=Math.min(min,f.initial.speed);max=Math.max(max,f.initial.speed)
  }
  m.dispose()
