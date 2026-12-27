@@ -171,6 +171,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===5.6?['BioBean-v5.6.step.json','Compact intake with tapered plates.']
   :id==='biobean'&&b.bioRevision===5.5?['BioBean-v5.5.step.json','Archived full-width drum.']
   :id==='biobean'&&b.bioRevision===5.4?['BioBean-v5.4.step.json','Archived v5.4 base assembly.']
   :id==='biobean'&&b.bioRevision===5.3?['BioBean-v5.3.step.json','Archived v5.3 with guarded Barn drives.']

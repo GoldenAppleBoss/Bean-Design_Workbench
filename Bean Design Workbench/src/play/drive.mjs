@@ -2,12 +2,13 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
+import upperMass from './upper-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
  sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
- biobean:[61.115455,526,1.05,6.248977,.288925,.288925,5.87,.9],
+ biobean:[61.279545,526,1.05,6.248977,.288925,.288925,5.87,.9],
  summit:[51.1,492,1.11,5.97,.272,.276,6.24,.91],
  h2:[50.5,497,1.12,5.74,.272,.276,6.48,.93],
  hopper:[47.8,473,1.07,5.48,.27,.275,6.61,.94],
@@ -44,14 +45,19 @@ const bioHeight=[[0.216908,0.218574,0.219264,0.218924,0.217582,0.215342,0.212375
 for(let i=0;i<pickupI.length;i++){
  const a=(10-i)*16*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
  const x=.329+.2562232*c+.2570337*s,z=.3335+.2562232*s-.2570337*c
- const delta=.032906*(x*x+.1871085**2)
- pickupI[i]-=delta
- bioHeight[0][i]-=(z-bioHeight[0][i])*.032906/61.115455
+ let delta=-.032906*(x*x+.1871085**2),moment=-.032906*z
+ for(const [g,X,Y,Z,ix,,iz,ixz] of upperMass){
+  const forward=329+(X-329)*c-(Z-333.5)*s
+  delta+=g*1e-9*(forward**2+Y**2+s*s*ix+c*c*iz+2*s*c*ixz)
+  moment+=g*1e-6*(333.5+(X-329)*s+(Z-333.5)*c)
+ }
+ pickupI[i]+=delta
+ bioHeight[0][i]+=(moment-bioHeight[0][i]*(.16409-.032906))/61.279545
  if(!i){
   profiles.biobean[3]=pickupI[0]
   for(let j=0;j<pitchI.length;j++){
-   pitchI[j]-=delta
-   bioHeight[1][j]-=(z-bioHeight[1][j])*.032906/61.115455
+   pitchI[j]+=delta
+   bioHeight[1][j]+=(moment-bioHeight[1][j]*(.16409-.032906))/61.279545
   }
  }
 }

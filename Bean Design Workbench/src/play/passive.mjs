@@ -1,4 +1,4 @@
-import {riseLanes,liner} from './bio-channel.mjs'
+import {riseLanes,rollerSections,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
@@ -41,6 +41,7 @@ function fault(s,why){
 // Try the straight belt or deck first. At its upstream end, maximize the
 // separating distance of the supporting plane to the circular wrap or toe.
 function face(s,p,o,e,r){
+ p.wrap=false
  let x=s.forward-o[0],z=s.z-o[1],nx,nz
  let d=0
  if(e){
@@ -52,6 +53,7 @@ function face(s,p,o,e,r){
    p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz;return
   }
  }
+ p.wrap=true
  let t=atan2(z*s.w2,x*s.b*s.b)
  for(let j=0;j<5;j++){
   nx=cos(t);nz=sin(t)
@@ -64,23 +66,29 @@ function face(s,p,o,e,r){
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
 // Approximate pressure across the compressed cap by 1 - u² for
-// |u| <= 1. Integrate its area and first moment on each 15 mm Rise
-// strip. Missing material carries no load. The force location follows
+// |u| <= 1. Integrate across the belts and the keyed sections on
+// the lead wrap only. The contact location follows
 // the geometry, with no sensor, target-angle or signed steering term.
+const beltBands=riseLanes.map(y=>[y-7.5,y+7.5,1])
+// Estimated relative stiffness of the hollow TPU rim versus backed belt.
+const leadBands=beltBands.concat(rollerSections.map(([l,r])=>[l,r,.35]))
 function riseContact(s,p,x,y){
  const a2=s.a*s.a+s.b*s.b-s.w2-y*y
  const q=clip(p.g/p.d,0,1),half=sqrt(max(0,a2*q*(2-q)))
  if(half<1e-9)return 0
  const center=y*(1-q),side=s.side+center
  let area=0,moment=0
- for(const mm of riseLanes){
-  const rel=mm*.001-side
-  if(abs(rel)>=half+.0075)continue
-  const l=max(-1,(rel-.0075)/half),r=min(1,(rel+.0075)/half)
-  area+=r-l-(r**3-l**3)/3
-  moment+=(r*r-l*l)/2-(r**4-l**4)/4
+ p.rollerShare=0
+ for(const [low,high,k] of p.wrap?leadBands:beltBands){
+  const l=max(-1,(low*.001-side)/half),r=min(1,(high*.001-side)/half)
+  if(l>=r)continue
+  const weight=k*(r-l-(r**3-l**3)/3)
+  if(k<1)p.rollerShare+=weight
+  area+=weight
+  moment+=k*((r*r-l*l)/2-(r**4-l**4)/4)
  }
  if(area<1e-10)return 0
+ p.rollerShare/=area
  const dy=half*moment/area
  p.y=center+dy
  p.x=x*(1-q)+(s.cross-x*y)*dy/a2
@@ -105,6 +113,7 @@ function apply(s,p,dir,mu,share=1){
  const vx=s.v*s.tx+s.omega*y,vz=s.v*s.tz,vy=s.vy-s.omega*x
  const vn=vx*nx+vz*nz
  const N=p.N=share*max(0,g*s.stiffness-s.damping*vn)
+ if(p===s.top&&p.rollerShare>0)s.rollerLoad=max(s.rollerLoad||0,N*p.rollerShare)
  const tx=-nz*dir,tz=nx*dir
  const drive=s.tread*s.entrain*(p===s.bottom?liftRadius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz

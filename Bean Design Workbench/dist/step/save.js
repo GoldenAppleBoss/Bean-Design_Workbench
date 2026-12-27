@@ -54,6 +54,7 @@
   button.disabled=true;button.textContent='Preparing...'
   try{
    // The generated project index lists only current models.
+   if(id==='biobean5.6')return await (await import(new URL('biobean.mjs?v=57',root).href)).download(button,5.6)
    if(id==='biobean5.5')return await (await import(new URL('biobean.mjs?v=56',root).href)).download(button,5.5)
    if(id==='biobean5.4')return await (await import(new URL('biobean.mjs?v=55',root).href)).download(button,5.4)
    if(id==='biobean5.3')return await (await import(new URL('biobean.mjs',root).href)).download(button,5.3)
@@ -65,7 +66,7 @@
    const archive=id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
     id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]
-   if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs?v=56',root).href)).download(button,5.6)
+   if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs?v=57',root).href)).download(button,5.7)
    const bio=id==='biobean'||id==='biobean2'
    let bytes
    if(id==='reference'||bio){

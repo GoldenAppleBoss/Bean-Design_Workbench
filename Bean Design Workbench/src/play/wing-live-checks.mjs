@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import {Match,lineup} from './engine.mjs'
-import {seated} from './bio-pick.mjs'
+import {seated,opening} from './bio-pick.mjs'
 const misses=[]
 let total=0,min=10,max=0
-for(const slot of [0,1])for(const offset of [-74,-60,-40,0,40,60,74])for(let deg=-90;deg<=90;deg+=15){
+for(const slot of [0,1])for(const offset of [-125,-95,-74,-60,-40,0,40,60,74,95,125])for(let deg=-90;deg<=90;deg+=15){
+ // Only a Seed whose projected width clears the 404 mm entry can pass.
+ if(Math.abs(offset)>1000*opening(deg*Math.PI/180))continue
  const slots=lineup('beforecore');slots[1].level=3
  const m=new Match('beforecore',slots),b=m.bots[1]
  m.ticks=1080;m.t=15;m.human=()=>{}
@@ -27,6 +29,7 @@ for(const slot of [0,1])for(const offset of [-74,-60,-40,0,40,60,74])for(let deg
  if(f){
   assert(Math.abs(f.initial.speed-b.speed)<.01)
   assert(Math.abs(f.initial.side-offset/1000)<.001)
+  assert(f.passive.rollerLoad>0,JSON.stringify({offset,deg,slot}))
   assert(f.passive.firstRoller!=null&&f.entered&&!f.reverse)
   assert(f.passive.peakClosure<.020)
   min=Math.min(min,f.initial.speed);max=Math.max(max,f.initial.speed)
@@ -34,4 +37,6 @@ for(const slot of [0,1])for(const offset of [-74,-60,-40,0,40,60,74])for(let deg
  m.dispose()
 }
 console.log({total,min,max,misses:misses.length},misses.slice(0,1))
+// 182 at ≤74 mm, 32 at 95 mm (45–90°), eight at 125 mm (90°).
+assert.equal(total,182+32+8)
 assert.equal(misses.length,0)

@@ -10,6 +10,10 @@ export const liner=Object.freeze({half:.1535,open:.1535+.070*48.5/85,knee:.530,t
 // Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
+// Shared Lead axle. Allow 0.6 mm running clearance beside each 15 mm
+// belt and keep both outer ends inside the original truss.
+export const rollerSections=Object.freeze(Array.from({length:riseLanes.length+1},(_,i)=>
+ Object.freeze([i?riseLanes[i-1]+8.1:-202,i<riseLanes.length?riseLanes[i]-8.1:202])))
 export const bendLanes=Object.freeze([-118,-42,-4,38,114])
 export const indexLanes=Object.freeze([-99,-23,19,95])
 const lowerLanes=[-92,0,92],meterLanes=[-95,-23,23,95]
