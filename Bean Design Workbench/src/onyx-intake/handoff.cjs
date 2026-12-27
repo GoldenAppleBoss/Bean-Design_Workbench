@@ -1,0 +1,35 @@
+// Run in the Workbench root. Reuse the released inspector's headless physics harness.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const dir=path.resolve('verification/onyx27')
+const scenarios='mine 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20'.split(' ')
+if(process.argv.length===2)process.argv.push(...scenarios)
+let count=0,errors=[]
+const log=console.log
+console.log=(tag,...args)=>{
+ if(tag==='RESULT'){
+  const [name,text]=args, [time,ground,touch,handoff,phase,done]=JSON.parse(text)
+  count++
+  if(!done||!phase.includes('ring held')||!(ground>0&&touch>=ground&&handoff>touch-ground&&Math.round(handoff*60)<96&&handoff<=time-ground))errors.push(name)
+ }
+ if(tag==='sweep'){
+  const [samples,blocked,peak,hit]=args
+  if(!samples||blocked||hit||JSON.parse(peak).skips)errors.push('mechanism')
+ }
+ log(tag,...args)
+}
+process.once('beforeExit',()=>{
+ assert.equal(count,process.argv.length-2)
+ assert.deepEqual(errors,[])
+})
+const cad=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('src/crystal/onyx-r9.bin')))
+assert.equal(cad.items.filter(a=>a[0].startsWith('DR-SKIN-')).length,2)
+assert.equal(cad.items.filter(a=>a[0].startsWith('DR-KICK-')).length,1)
+assert(!cad.items.some(a=>/^V20-(SKID|TOE|LAND|W[01]-)/.test(a[0])))
+const loops=cad.items.filter(a=>a[0].startsWith('DR-LOOP'))
+assert.equal(loops.length,8)
+for(const side of [-1,1]) {
+ assert.equal(loops.filter(a=>Math.abs(a[5][1]-side*9.095)<1e-5).length,4)
+ assert.equal(cad.items.filter(a=>a[0].startsWith('DR-PULLEY')&&Math.abs(a[5][1]-side*9.095)<1e-5).length,8)
+}
+assert(!cad.items.some(a=>/^DR-(CARRY|RUN|RETURN|NOSE)/.test(a[0])))
+require(path.join(dir,'mechanisms.cjs'))

@@ -5,7 +5,7 @@ const put=(k,b)=>fs.writeFileSync(p+'/'+k,b),zip=x=>z.gzipSync(JSON.stringify(x)
 const rows=JSON.parse(fs.readFileSync('new.json')),file='src/crystal/onyx-r9.bin',match='src/play/onyx-match.bin',step='dist/step/Onyx-27',csv='src/crystal/r9-parts.csv'
 const d=JSON.parse(z.gunzipSync(read(file))),lite=JSON.parse(z.gunzipSync(read(match))),meta=JSON.parse(read(step+'.json'))
 const raw=z.gunzipSync(read(step+'.delta.bin')),edits=[],lists=[csv,step+'.csv'].map(k=>read(k).toString().trimEnd().split(/\r?\n/))
-const angle=Math.PI/2-.08,axis=d.links.Tray.center
+const angle=Math.PI/2-.08,axis=d.links.Tray.center,ang=[0,angle,0]
 const pos=([x,y,h])=>[axis[0]-Math.cos(angle)*x+Math.sin(angle)*h,y,axis[2]+Math.sin(angle)*x+Math.cos(angle)*h]
 const quote=s=>'"'+s+'"',fmt=n=>n.toFixed(12)
 function point(v){return [fmt(-25.4*v[1]),fmt(25.4*(v[0]-2.55)),fmt(25.4*v[2])].join(',')}
@@ -14,10 +14,11 @@ function emit(s){extra+='#'+(++last)+' = '+s+';\n';return last}
 function find(s){const i=raw.lastIndexOf(s);if(i<0)throw Error(s);return i}
 function replace(i,j,s){edits.push([i,j,Buffer.from(s)])}
 const poses=JSON.parse(read('src/crystal/onyx-stowed.json')),axes=[]
-const drop=/^V20-(?:[WG][01]-\d+$|SKID|TOE|LAND|EDGE|CARRY|SLACK|TURNTOE|(?:DRUM|BUSH|AXLE|HEAD|NUT|WASH)-[RL]2)/
+const drop=/^TR-RIB|^V20-(?:WEAR|TURNBACK|SHIELD|CHEEK-[RL]|DRUM-[RL]1|INBR|DRIVEPIN|LOCKD|[WG][01]-\d+$|SKID|TOE|LAND|EDGE|CARRY|SLACK|TURNTOE|(?:DRUM|BUSH|AXLE|HEAD|NUT|WASH)-[RL]2)/
 const order=new Map(),removed=new Set(),products=new Set(),refs={}
 for(let i=0;i<d.items.length;i++){
  const [id,name,k,m,c,loc,rot]=d.items[i]
+ if(id==="S1949")refs.Elbow=[loc,rot,poses.find(a=>a[0]===i)]
  if(!drop.test(id)){order.set(i,order.size);continue}
  if(/^V20-W[01]-0$/.test(id))refs[k]=[loc,rot,poses.find(a=>a[0]===i)]
  removed.add(id);delete d.partReview[id]
@@ -34,7 +35,9 @@ for(const pd of products){
 }
 for(const model of [d,lite]){
  model.items=model.items.filter((_,i)=>order.has(i))
- model.links.RampRollR2.center=pos([15.52,0,-.41])
+ for(const [name,center] of Object.entries(JSON.parse(fs.readFileSync('axes.json')))){
+  model.links[name]={parent:'Tray',axis:[0,1,0],type:'hinge',center:pos(center)}
+ }
 }
 const stowed=poses.filter(a=>order.has(a[0])).map(([i,x,r])=>[order.get(i),x,r])
 for(const [j,list] of lists.entries())lists[j]=list.filter(s=>!removed.has(s.split('"')[1]))
@@ -45,8 +48,8 @@ for(const [key,label,material,places,mesh] of rows){
  const box=[]
  for(let k=0;k<3;k++){const a=mesh[0].filter((_,i)=>i%3===k),l=Math.min(...a),u=Math.max(...a);box[k]=(l+u)/2;box[k+3]=(u-l)/2}
  d.mesh[m]=lite.mesh[m]=mesh;d.lod22[m]=null;d.contact21[m]=box
- if(key==='RETURN'||key==='RAIL'){
-  const boxes=[],v=mesh[0],h=key==='RAIL'?80:295
+ if(['WEB','ARMOR'].includes(key)||key.startsWith('LOOP')){
+  const boxes=[],v=mesh[0],h=box[5]
   for(let x=Math.floor(box[0]-box[3]);x<box[0]+box[3];x+=90){
    const end=Math.min(x+90,box[0]+box[3]),ys=[]
    for(let j=0;j<mesh[1].length;j+=3)for(let k=0;k<3;k++){
