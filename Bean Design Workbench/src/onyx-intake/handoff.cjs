@@ -1,7 +1,7 @@
 // Run in the Workbench root. Reuse the released inspector's headless physics harness.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const dir=path.resolve('verification/onyx27')
-const scenarios='mine 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20'.split(' ')
+const scenarios='floor mine 0 5.5 -5.5 3 -3 0/0 7/20 -7/20 6.2/14 -6.2/14 4.5/10 -4.5/10 5.8/19 -5.8/19 1/5 -1/5 0/20'.split(' ')
 if(process.argv.length===2)process.argv.push(...scenarios)
 let count=0,captures=0,errors=[]
 const log=console.log
@@ -14,7 +14,10 @@ console.log=(tag,...args)=>{
  if(tag==='RESULT'){
   const [name,text]=args, [time,ground,touch,handoff,phase,done]=JSON.parse(text)
   count++
-  if(!done||!phase.includes('ring held')||!(ground>0&&touch>=ground&&handoff>touch-ground&&Math.round(handoff*60)<96&&handoff<=time-ground))errors.push(name)
+  // The default inspector starts in contact at t=0. Airborne drops must land later.
+  const resting=name==='floor'||(process.env.FLOOR&&name==='mine')
+  const groundOK=resting?ground===0:Number.isFinite(ground)&&ground>0
+  if(!done||!phase.includes('ring held')||!(groundOK&&Number.isFinite(touch)&&touch>=ground&&handoff>touch-ground&&Math.round(handoff*60)<96&&handoff<=time-ground))errors.push(name)
  }
  if(tag==='sweep'){
   const [samples,blocked,peak,hit]=args

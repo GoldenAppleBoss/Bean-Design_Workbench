@@ -10,8 +10,8 @@ s=s.slice(0,s.indexOf('function dF('))+s.slice(s.indexOf('var aQ = $e(Fh()'),s.i
 new (Object.getPrototypeOf(async()=>{}).constructor)(s+`
 await j9();let m=Dg.strata;console.log('steps',Se,1/yM)
 for(let v of process.argv.slice(2)){
- const [off,pitch]=v.split('/'),mode=isNaN(Number(off))&&off!='mine'&&off!='flat'?off:'intake'
- const f=new sS({fieldEnabled22:!process.env.FLOOR,mode,scene:{},root:{},b:{m}});f.syncVisuals=()=>{};console.time('init');f.reset();console.timeEnd('init');f.ready=true;if(!isNaN(Number(off)))f.dropOffCenter(+off,+(pitch??12))
+ const [off,pitch]=v.split('/'),mode=isNaN(Number(off))&&off!='mine'&&off!='flat'&&off!='floor'?off:'intake'
+ const f=new sS({fieldEnabled22:off!=='floor'&&!process.env.FLOOR,mode,scene:{},root:{},b:{m}});f.syncVisuals=()=>{};console.time('init');f.reset();console.timeEnd('init');f.ready=true;if(!isNaN(Number(off)))f.dropOffCenter(+off,+(pitch??12))
  console.log('CAD',f.cadPhysics.count,'kg',f.ringBody?.mass(),f.cadPhysics.byID.size)
  const watch=new Map(f.cadPhysics.parts.map(p=>[p.c,p.id]))
  let max=0,contact=new Set()

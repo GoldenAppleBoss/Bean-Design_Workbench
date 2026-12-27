@@ -30,7 +30,7 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-The stowed intake has 0.09 in of nominal front frame clearance. The inspector simulates a 1 m/s follow-through and slows the transfer before jaw entry. All 18 standard pickups reached sustained grip in 1.250–1.417 s from first carpet contact. Twelve additional offset starts stayed contained, with four taking 1.600–1.750 s. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
+The stowed intake has 0.09 in of nominal front frame clearance. The inspector simulates a 1 m/s follow-through and slows the transfer before jaw entry. All 19 standard pickups reached sustained grip in 1.250–1.467 s from first carpet contact, including the default open-floor start with the ring already on the ground. Twelve additional offset starts stayed contained, with four taking 1.600–1.750 s. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
 
 ## Six #25 chains
 

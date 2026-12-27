@@ -1,6 +1,15 @@
 """Apply after motion.py to the previous 27citrus solver. No changes to the timing gate."""
 from pathlib import Path
 import sys,gzip,base64,re
+def resting_pickup(s):
+ # Sample the initial ring state once, before the first approach command.
+ # A stationary ring on carpet needs less closing speed and no settling delay.
+ assert s.count('C.approachSpeed=crossTrack')==1
+ assert s.count('i.deploy>.949||C.xIn< -52')==1
+ return s.replace('C.approachSpeed=crossTrack',"""C.restingStart=C.hitGround&&C.zIn<=1.1&&crossTrack<1
+      C.approachSpeed=C.restingStart?1.9:crossTrack""").replace(
+     'i.deploy>.949||C.xIn< -52','i.deploy>.949||C.xIn< -52||(C.restingStart&&i.deploy>.60)')
+
 def follow_through(s):
  # Continue driving into the piece once it clears the kicker. Brake before
  # the center reaches the gripper. Only issue chassis and shaft setpoints.
@@ -88,7 +97,7 @@ def patch(s):
  # the ring has reached the lower roller pair, before losing traction.
  s=s.replace('i.deploy>.949 && (this.time<.75','(i.deploy>.949||C.xIn< -52) && (this.time<.75').replace('B = C.xIn < -2 ? 1 : 0','B = C.xIn < -24 ? 1 : 0')
  assert 'Math.tan(13.9' in s and 'Math.tan(50.5' in s and 'B = C.xIn < -24' in s
- return follow_through(adapt(s)).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
+ return resting_pickup(follow_through(adapt(s))).replace('3474 parts','3467 parts').replace('3841 parts','3467 parts')
 if __name__=='__main__':
  f=Path(sys.argv[1])/'src/crystal/Onyx-27.html'
  page=f.read_text(encoding='utf8')

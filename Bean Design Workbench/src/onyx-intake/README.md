@@ -47,15 +47,20 @@ The early model wedged at the front pair. With revised surface friction the ring
 
 | Start | Ground to confirmed handoff |
 | --- | ---: |
+| Default inspector, resting on carpet (floor) | 1.467 s |
 | Chute (mine) | 1.317 s |
 | Centered, 12° (0) | 1.300 s |
 | Centered, flat (0/0) | 1.283 s |
 
 The original controller commanded a stop just after first contact. In the +5.8 in, 19° trace, progress slowed near X = −13 in and the ring reached the jaws high. The new controller keeps the same entry and pivot motion. Once the center clears the rear roller axis by about 3 in, it requests 1 m/s forward between X = −17 and −6 in. This moves the chassis under the ring during transfer. At X = −5 in the index and feed targets drop from 85 to 60 in/s to reduce rebound. These commands use simulated ring position. Hardware needs a position estimate or equivalent sensors.
 
-All [18 standard starts](pickup-results.json) reached sustained grip in 1.250–1.417 s. All 12 additional offset starts reached grip. Eight of those beat 1.600 s, and the other four took 1.600–1.750 s. The JSON includes both commands. The strict gate rejects a 96-frame handoff at 60 Hz.
+The default CAD inspector opens without field elements. The ring already rests on carpet 42 in ahead of center. The old controller waited for 94.9% deployment and requested 2.1 m/s. That run launched the ring to a center height of 32.42 in. For an initially centered ring already on carpet, the drive now starts at 60% deployment and requests 1.9 m/s. The robot closes the gap while deploying, touching the ring at 0.550 s. The timer starts at zero for this start only. The flat drop (0/0) starts 12 in up and still uses detected landing.
 
-The harness samples the rigid body after contact at 360 Hz. It fails on outward retreat over a ring radius, center travel beyond the front roller plus the two radii, lateral center offset beyond 12 in, or a center more than one radius above the 11 in handoff plane. No such escape occurred across 30 starts. Maximum outward retreat was 0.428 in or less. This envelope permits brief free flight between contacts. Simulated roller overlap reached 15.6 mm and is a numerical diagnostic, not a measured foam compression. The ring remains a rigid assembly of contact spheres. Verify flex, contact grip, deployment stops, welds and retention before building.
+To check the browser path, open dist/play/Onyx-27.html without query parameters. Leave field elements off. Play the default pickup through completion and confirm the ring stays in the jaws. The same start runs first in the regression suite and can be isolated with `node src/onyx-intake/handoff.cjs floor`.
+
+All [19 standard starts](pickup-results.json) reached sustained grip in 1.250–1.467 s. All 12 additional offset starts reached grip. Eight of those beat 1.600 s, and the other four took 1.600–1.750 s. The JSON includes both commands. The strict gate rejects a 96-frame handoff at 60 Hz.
+
+The harness samples the rigid body after contact at 360 Hz. It fails on outward retreat over a ring radius, center travel beyond the front roller plus the two radii, lateral center offset beyond 12 in, or a center more than one radius above the 11 in handoff plane. No such escape occurred across 31 starts. Maximum outward retreat was 1.129 in or less. This envelope permits brief free flight between contacts. Simulated roller overlap reached 15.8 mm and is a numerical diagnostic, not a measured foam compression. The ring remains a rigid assembly of contact spheres. Verify flex, contact grip, deployment stops, welds and retention before building.
 
 ## Reproduction
 

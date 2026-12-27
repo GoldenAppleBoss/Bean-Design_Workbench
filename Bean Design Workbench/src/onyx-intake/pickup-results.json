@@ -4,6 +4,21 @@
   "clock": "First carpet contact to sustained bilateral jaw grip",
   "results": [
     {
+      "start": "floor",
+      "ground_s": 0,
+      "touch_s": 0.55,
+      "handoff_s": 1.4666666666666663,
+      "grip": true,
+      "under_1_6": true,
+      "max_observed_roller_overlap_mm": 15.8,
+      "peak_center_height_in": 11.424625248420895,
+      "peak_tilt_deg": 57.07465384721609,
+      "max_retreat_in": 1.128944753922653,
+      "escaped": false,
+      "sweep_samples": 177,
+      "blocked": 0
+    },
+    {
       "start": "mine",
       "ground_s": 0.4333333333333333,
       "touch_s": 0.7166666666666672,
