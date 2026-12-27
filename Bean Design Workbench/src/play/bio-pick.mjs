@@ -5,16 +5,16 @@ export {approach,passiveLimits}
 const {hypot,cos,sin,min,max,abs,atan2}=Math
 export const mouth={
  // Stroke time and the three pickup milestones in seconds.
- time:.95,over:.320,rear:.615,front:.485,
+ time:.74,over:.320,rear:.615,front:.485,
  // The carpet approach and the older curved feed have separate bounds.
  face:.680,back:.574,ceiling:.084,roll:5*Math.PI/180,
  // Lead roller center and radius.
  x:leadRoller[0]/1000,z:leadRoller[1]/1000,radius:.024199,
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
- clear:.905,wait:.960,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
+ clear:1.003,wait:1.055,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
-// Before contact, the projected width must clear the 404 mm entry.
-// The working surface of each liner narrows only behind the lead roller.
+// Clearance at the original inner throat after the flared guides.
+// The original liner continues to narrow behind the lead roller.
 export const opening=yaw=>liner.open-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
 // Compute the first roller contact in the sagittal plane by maximizing
 // the horizontal extent of the ellipsoid and tread at a common height.
@@ -37,7 +37,7 @@ export const feedRPM=Math.round(mouth.tread*30/(Math.PI*mouth.radius))
 // Coordinates along the 4° feed path. Rear hardware and its Seed rotate
 // about the last upper idler. The front pocket and Door remain fixed.
 export const pivot=[-.02374200471,0,.37384179139],stroke=33*Math.PI/180
-export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.70,transferTime:.20,feedTime:.16}
+export const rail={rear:-.105,front:.160,door:.304,silo:-.275,pitchTime:.34,transferTime:.20,feedTime:.16}
 // Broadside Seed coasts from the last contact on the meter to the first
 // flywheel. Estimate the velocity needed to cover the complete feed in
 // the nominal time, then integrate gravity during the unsupported interval.

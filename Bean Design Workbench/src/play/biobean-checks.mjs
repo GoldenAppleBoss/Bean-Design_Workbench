@@ -269,8 +269,11 @@ for(const door of [false,true]){
 }
 let m=new Match('beforecore',undefined,1833,[],'1')
 assert.equal(m.bots[0].m.name,'BioBean v5.4')
-assert(Math.abs(m.bots[0].empty-metrics.stowed.kg)<.01)
-assert(Math.abs(m.bots[0].top-metrics.stowed.hi[2]*.001)<.001)
+// PA6-CF additions from wide_liners.py
+const wingMass=(28.881+30.797)/1000
+const stowHeight=333.5+440.643*Math.sin(160*Math.PI/180)-283.5*Math.cos(160*Math.PI/180)
+assert(Math.abs(m.bots[0].empty-metrics.stowed.kg-wingMass)<.001)
+assert(Math.abs(m.bots[0].top-stowHeight*.001)<.001)
 assert(Math.abs(current.parts.reduce((v,row)=>v+row[9],0)/1000-metrics.stowed.kg)<.01)
 // Preserve both steering and independent rolling in batched and inspection rigs.
 // The order here is the same four signed coordinates used by drive.mjs.
@@ -308,7 +311,12 @@ function checkEnvelope(model,version=currentBio){
   model.tick({...m.bots[0],...pose})
   const box=new Box3().setFromObject(model,true)
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
-   const delta=corner.multiplyScalar(1000).distanceTo(new Vector3(...envelope[name][key]))
+   const expected=new Vector3(...envelope[name][key])
+   if(version===5.4&&key==='hi'){
+    if(name==='pickup')expected.x=769.643
+    else expected.z=Math.max(expected.z,stowHeight)
+   }
+   const delta=corner.multiplyScalar(1000).distanceTo(expected)
    assert(delta<.1,name+' '+key+' diverged from CAD by '+delta.toFixed(4)+' mm')
   }
  }

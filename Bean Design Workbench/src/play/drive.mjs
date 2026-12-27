@@ -7,7 +7,7 @@ import {grip} from './teams.mjs'
 const profiles={
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
  sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
- biobean:[61.148361,526,1.05,6.248977,.288925,.288925,5.87,.9],
+ biobean:[61.208039,526,1.05,6.2532,.288925,.288925,5.87,.9],
  summit:[51.1,492,1.11,5.97,.272,.276,6.24,.91],
  h2:[50.5,497,1.12,5.74,.272,.276,6.48,.93],
  hopper:[47.8,473,1.07,5.48,.27,.275,6.61,.94],
@@ -39,6 +39,19 @@ const profiles={
 const pickupI=[6.248977,6.34062,6.470127,6.631188,6.808353,6.979132,7.118397,7.203949,7.221702,7.169043,7.055408]
 const pitchI=[6.248977,6.254078,6.25799,6.260671,6.262092,6.262237,6.261106,6.258712,6.255081,6.250254,6.244285]
 const bioHeight=[[0.216908,0.218574,0.219264,0.218924,0.217582,0.215342,0.212375,0.208914,0.205225,0.201594,0.198304],[0.216908,0.217993,0.219092,0.220202,0.221318,0.222437,0.223555,0.224669,0.225775,0.22687,0.227948]]
+// Apply mass-weighted leaf centroids from wide_liners.py to the v5.4
+// curves. Approximate local second moments with uniform tapered strips.
+for(let i=0;i<pickupI.length;i++){
+ const angle=(10-i)*16*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
+ const x=.329+.36326*c+.25867*s,z=.3335+.36326*s-.25867*c
+ const delta=.059678*(x*x+.24992**2+((.142*c)**2+(.048*s)**2+.083**2+.003**2)/12)
+ pickupI[i]+=delta
+ bioHeight[0][i]+=(z-bioHeight[0][i])*.059678/61.208039
+ if(!i)for(let j=0;j<pitchI.length;j++){
+  pitchI[j]+=delta
+  bioHeight[1][j]+=(z-bioHeight[1][j])*.059678/61.208039
+ }
+}
 function yawInertia(curve,progress){
  const t=progress*(curve.length-1),i=Math.min(Math.floor(t),curve.length-2)
  return curve[i]+(curve[i+1]-curve[i])*(t-i)

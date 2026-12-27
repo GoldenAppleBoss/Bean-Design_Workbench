@@ -1,3 +1,4 @@
+import liners from './bio-liners.json' with {type:'json'}
 import {serviceFrames} from './bio-service.mjs'
 import {selectBio,currentBio} from './bio-version.mjs'
 // BioBean. mm, Z up, +X forward. Same definition as the analytical STEP.
@@ -45,7 +46,20 @@ function trackPoint(points,f){
 import {dogStroke} from './bio-barn.mjs'
 export async function beanRobot(b,bin,skin,colors,inspect=false){
  const version=inspect?selectBio(b.bioRevision):currentBio,file='biobean'+version
- if(!data.has(file))data.set(file,bin(file).then(x=>JSON.parse(new TextDecoder().decode(x))))
+ if(!data.has(file))data.set(file,bin(file).then(x=>{
+  const model=JSON.parse(new TextDecoder().decode(x))
+  if(version===5.4)for(const part of model.parts){
+   const replacement=liners[part[0]]
+   if(!replacement||part[1]!=='Internal Seed liner')continue
+   const k=part[3]
+   model.mesh[k]=replacement
+   if(model.play)model.play[k]=replacement
+   part[1]='Slapdown centering leaf'
+   part[4]='#168fa6'
+   part[9]=Number(part[0])===4131?105.968:107.884
+  }
+  return model
+ }))
  const p=await data.get(file),key=file+'-'+b.team+'-'+inspect
  if(!rigs.has(key))rigs.set(key,prep(p,colors[b.team],inspect))
  const root=new T.Group(),frames=new Map(),events=[]

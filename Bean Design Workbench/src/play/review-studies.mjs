@@ -98,7 +98,8 @@ function crystals(b){
 }
 function seeds(b){
  const archived=b.bioRevision===2||b.bioRevision===3
- const deploy=archived?.56:mouth.time,pitch=archived?.45:rail.pitchTime
+ const earlier=b.bioRevision&&b.bioRevision<5.4
+ const deploy=archived?.56:earlier?.95:mouth.time,pitch=archived?.45:earlier?.70:rail.pitchTime
  const hold=deploy+.04,returnTime=archived?.55:pitch
  const axis=(t,start,duration)=>strokeAt(t-start,duration)
  // At zero chassis velocity the CAD study and the match share the same

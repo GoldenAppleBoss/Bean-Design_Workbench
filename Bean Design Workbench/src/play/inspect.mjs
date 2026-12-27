@@ -73,8 +73,9 @@ export async function inspect(){
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
   const note=version===currentBio?'R103 estimate 114.36 lb including a 4.41 lb allowance. Check on a scale. Simulation includes battery and bumpers.':version===5.3?'Guarded Barn drive and padded keepers.':version===5.2?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
+  const linerLink=version===5.4?'<a href="BioBean-wide-liners.step" download>Slapdown leaves STEP · 4131 / 4137</a>':''
   const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
-  const links=window.BIO_LOCAL?'':bom+[...bioVersions,1].filter(n=>n!==version).map(n=>{
+  const links=window.BIO_LOCAL?'':linerLink+bom+[...bioVersions,1].filter(n=>n!==version).map(n=>{
    const q=new URLSearchParams(params);q.set('rev',n)
    return link('?'+q,n===currentBio?'Current v'+revisionLabel(n):'v'+revisionLabel(n)+' archive')
   }).join(' ')

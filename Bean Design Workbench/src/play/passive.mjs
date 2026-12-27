@@ -1,3 +1,4 @@
+import {steer} from './bio-wings.mjs'
 import {riseLanes,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
@@ -197,6 +198,7 @@ function advance(s){
  apply(s,bottom,1,s.lower,fraction)
  if(bottom.N>0){s.lastB=s.yaw;s.lastX=s.forward;s.lastTime=s.age}
  s.peakClosure=max(s.peakClosure,top.g+max(s.b-s.z,bottom.g,deck.g))
+ steer(s)
  guide(s)
  s.peak=max(s.peak,top.g,bottom.g,deck.g)
  s.peakLoad=max(s.peakLoad,top.N,bottom.N,deck.N)

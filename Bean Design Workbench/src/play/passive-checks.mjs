@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
 import {Match} from './engine.mjs'
+import {wingReach} from './bio-wings.mjs'
 import {inputs} from './input.mjs'
 import {passiveLimits as L,rollerReach,rail,mouth,seated,pickPose,facing,feedRPM} from './bio-pick.mjs'
 const {abs,cos,sin,hypot,PI,max,atan,tan}=Math,rad=PI/180
@@ -51,7 +52,7 @@ function approach(heading,yaw,mm,j,controller){
   if(!f){
    f=b.acquiring;first=i
    assert(!p.body)
-   near(f.initial.forward,rollerReach(f.initial.yaw,p.z,p.r),.00005)
+   near(f.initial.forward,max(rollerReach(f.initial.yaw,p.z,p.r),wingReach(f.initial.yaw,f.initial.side,p.r)),.00005)
    near(f.initial.side,mm*.001,.0002)
    assert(residual(f.initial.yaw-yaw*rad)<.05)
    prevYaw=f.initial.yaw;prevPos=[f.initial.forward,f.initial.side,.07366]
@@ -99,7 +100,7 @@ const fields='heading_deg,yaw_deg,offset_mm,pocket,input,outcome,capture_tick,ha
 if(process.env.PASSIVE_CSV)writeFileSync(process.env.PASSIVE_CSV,[fields,...rows.map(r=>r.join(','))].join('\n')+'\n')
 assert(rows.every(r=>r[5]==='seat'))
 // Outside the opening, raised or moving away, the Seed stays in Rapier.
-for(const [side,x,z,v] of [[0.13,L.x,.07366,1],[-0.13,L.x,.07366,1],[0,L.x,.125,1],[0,L.x,.07366,-1],[0,.39,.07366,1]]){
+for(const [side,x,z,v] of [[0.22,L.x,.07366,1],[-0.22,L.x,.07366,1],[0,L.x,.125,1],[0,L.x,.07366,-1],[0,.39,.07366,1]]){
  const {m,b}=setup(0,1)
  b.mouth=1;b.vx=v
  const p=place(m,b,90,side,x)
