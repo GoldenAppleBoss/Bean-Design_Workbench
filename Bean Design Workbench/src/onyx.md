@@ -2,13 +2,15 @@
 
 ## Forward vision
 
-Two Limelight 4 cameras mount on the inboard faces of the fixed braces. Search for VIS-L and VIS-R in the parts list. The 22 vision placements are in A05 Elevator and are included in both STEP export modes, the inspector and Playground. The right camera is rolled 180° to keep its connections accessible. Set the actual roll and calibrate both cameras independently.
+Two Limelight 4 cameras mount on the inboard faces of the fixed braces. Search for VIS-L and VIS-R in the parts list. The 24 vision placements are in A05 Elevator and are included in both STEP export modes, the inspector and Playground. The right camera is rolled 180° to keep its connections accessible. Set the actual roll and calibrate both cameras independently.
+
+Each cap wraps the brace and locates on the existing hoist screw head (B0081 left, B0053 right). Each vented aluminum guard sits 0.171 in ahead of the lens. Its four recessed screws also secure the camera. Support the camera before removing the guard.
 
 In Crystal Caverns the useful sightline depends on robot position. Acquire Cave tags on approach. Look for the higher tags from farther away and check for jaw occlusion before using a pose. The camera geometry is installed. The simulation does not synthesize sensor detections.
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,843 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,845 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The robot has 20 Krakens and four REV Smart Robot Servos V2. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Compliant intake
 
@@ -58,4 +60,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 The 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 c36feb747e2c5669d178768946b504edaa8b3e125c6aa3e6065da9a0b70dd921
+STEP SHA-256 0561f880e09274049f2516251e8e1d75fc79884608aac664cd0dc98435a53de3

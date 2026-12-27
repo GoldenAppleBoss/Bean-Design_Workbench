@@ -28,7 +28,7 @@ for await(const chunk of solidAssembly27(get,restore)){
 }
 assert.equal(state.indexOf(2),-1)
 assert.equal(bytes,meta.length)
-assert.equal(vision,22)
+assert.equal(vision,24)
 assert.equal(mounts,meta.parts+meta.subsystems)
 assert.equal(products,meta.definitions+meta.subsystems+1)
 const stepHash=hash.digest('hex')

@@ -2,10 +2,11 @@
 const fs=require('fs'),z=require('zlib'),crypto=require('crypto'),cp=require('child_process'),p=process.argv[2],base=process.argv[3]||'cbb5573'
 const read=k=>cp.execFileSync('git',['show',base+':Bean Design Workbench/'+k],{cwd:p,maxBuffer:120000000})
 const put=(k,s)=>fs.writeFileSync(p+'/'+k,s),zip=o=>z.gzipSync(JSON.stringify(o)),sha=b=>crypto.createHash('sha256').update(b).digest('hex')
-const [meshes,parts]=require('./kit.json'),keys=Object.keys(meshes)
+const [meshes,parts]=JSON.parse(fs.readFileSync('kit.json')),keys=Object.keys(meshes)
 const file='src/crystal/onyx-r9.bin',match='src/play/onyx-match.bin',step='dist/step/Onyx-27',csv='src/crystal/r9-parts.csv'
 const d=JSON.parse(z.gunzipSync(read(file))),lite=JSON.parse(z.gunzipSync(read(match)))
 const meta=JSON.parse(read(step+'.json')),start=d.mesh.length
+if(parts.length!==24||parts.some(p=>!['#30343A','#BCC5CE','#303948'].includes(p[3])))throw Error('Check hardware and natural finishes')
 if(d.items.length!==3821||meta.highestEntity!==23859885)throw Error('Unexpected base CAD')
 let last=meta.highestEntity,defs={},body='',axes=[]
 function emit(s){body+='#'+(++last)+' = '+s+';\n';return last}
@@ -37,7 +38,7 @@ for(const [id,k,pos,color,roll] of parts){
  const i=start+keys.indexOf(k),a=[roll?Math.PI:0,0,0],item=[id,k,'Frame',i,color,pos,a,k,'A05']
  d.items.push(item);lite.items.push(item)
  const url=k.startsWith('WCP')?'https://wcproducts.info/files/frc/cad/'+k+'.step':k==='Limelight 4'?'https://downloads.limelightvision.io/cad/LIMELIGHT4CAD_STEP.stp':''
- d.partReview[id]=[url?'Supplier STEP · '+k:'BEAN · 6061-T6, tap carrier holes #10-32',url,'','Frame']
+ d.partReview[id]=[url?'Supplier STEP · '+k:'BEAN · bare 6061-T6 · '+(k.startsWith('Carrier')?'tap #10-32':k.startsWith('Indexed')?'locate over hoist screw head':'vented lens guard'),url,'','Frame']
  rows+=[id,k,'A05','Frame',k,i,...pos,...a,color].map(quote).join(',')+'\n'
  catalog+=[id,k,'A05',i,url||'BEAN vision mount'].map(quote).join(',')+'\n'
  const pt=emit("CARTESIAN_POINT('',("+pos.map(x=>(25.4*x).toFixed(8)).join(',')+"))"),axis=emit("DIRECTION('',(0.,0.,"+(roll?'-':'')+"1.))")

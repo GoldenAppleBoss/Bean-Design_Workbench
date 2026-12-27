@@ -21,9 +21,17 @@ function configure(d,angles){
    const [v,t]=d.mesh[i]
    return {id,k,t,v,matrix,box:meshes[i].clone().applyMatrix4(matrix)}
  })
- const kit=d.items.filter(p=>p[0].startsWith('VIS-')&&!p[1].startsWith('Carrier')).map(([id,,k,i,,pos,r])=>meshes[i].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))).expandByScalar(.002))
+ const kit=d.items.filter(p=>p[0].startsWith('VIS-')&&!p[1].startsWith('Carrier')&&!p[1].startsWith('Indexed')).map(([id,,k,i,,pos,r])=>meshes[i].clone().applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(...r,'ZYX')).setPosition(vec(pos))).expandByScalar(.002))
  for(const s of [-1,1])for(const [x,X,y,Y,h] of [[16.37,16.62,6.97,10.46,1.66],[16.37,17.08,10.32,10.55,1],[16.88,17.08,10.55,11.82,1]]){
    kit.push(new T.Box3(vec([x,s>0?y:-Y,15.45-h]),vec([X,s>0?Y:-y,15.45+h])).expandByScalar(.002))
+ }
+ // Split the stepped cap into its front, returns and locating eye.
+ for(const sign of [1,-1]){
+   for(const [x,X,y,Y,z,Z] of [[17.84,17.94,10.41,11.82,14.45,16.45],[17.72,17.84,10.41,10.83,14.45,16.45],[17.72,17.84,11.39,11.82,14.45,16.45],[17.18,17.94,11.56,11.71,12.36,14.51]]){
+     const bb=new T.Box3(vec([x,sign>0?y:-Y,z]),vec([X,sign>0?Y:-y,Z])).expandByScalar(.002)
+     if(z===12.36)bb.locator=sign>0?'B0081':'B0053'
+     kit.push(bb)
+   }
  }
  // Reproject each surveyed approach into robot coordinates at every solver snapshot.
  const eyes=[1,-1].map(s=>new T.Vector3(16.62+32.61/25.4,s*8.65,15.45-s*8.875/25.4))
@@ -32,6 +40,15 @@ function configure(d,angles){
    const a=skew*Math.PI/180
    return [-5.25,0,5.25].flatMap(u=>[-5.25,0,5.25].map(dz=>new T.Ray(eye,vec([range-u*Math.sin(a),-u*Math.cos(a)-eye.y,center[2]+dz-eye.z]).normalize())))
  }))
+ // Intersect actual grille triangles once since cameras and guards share the frame.
+ for(const [id,name,,index,,pos,r] of d.items.filter(p=>p[1]==='Lens grille')){
+   const [v,t]=d.mesh[index],points=[],rot=new T.Euler(...r,'ZYX')
+   for(let i=0;i<v.length;i+=3)points.push(vec(v.slice(i,i+3)).multiplyScalar(.001).applyEuler(rot).add(vec(pos)))
+   const pt=new T.Vector3()
+   for(const ray of rays.flat(2))for(let i=0;i<t.length;i+=3){
+     if(ray.intersectTriangle(points[t[i]],points[t[i+1]],points[t[i+2]],false,pt))throw Error('Grille blocked '+id)
+   }
+ }
  let clear=targets.map(()=>0),both=clear.slice(),blocked=new Set()
  let count=0,issues=new Set()
  sample=pose=>{
@@ -48,7 +65,7 @@ function configure(d,angles){
    for(const {id,k,t,v,matrix,box} of checks){
      const mat=transform(k),worldBox=box.clone().applyMatrix4(mat)
      if(worldBox.max.x<16.35)continue
-     const boxes=/^S(0610|0845)$/.test(id)?[]:kit.filter(b=>b.intersectsBox(worldBox))
+     const boxes=/^S(0610|0845)$/.test(id)?[]:kit.filter(b=>b.locator!==id&&b.intersectsBox(worldBox))
      const todo=[]
      if(worldBox.max.x>17.90)rays.forEach((groups,i)=>groups.forEach((g,j)=>{
        if(ok[i][j])for(const ray of g)if(ray.intersectsBox(worldBox))todo.push([ray,i,j])
