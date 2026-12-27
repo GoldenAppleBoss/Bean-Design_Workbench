@@ -1062,7 +1062,7 @@ class Fuel{
   this.netLoad=this.armLoad=this.wallLoad=this.foldRate=this.wallRate=this.stage=this.startPress=0
   this.pending=this.nextRow=this.lastRow=this.pressSince=0;this.queue=[]
   this.unwinding=false;this.lastExit=0;this.relief=0;this.jogs=0
-  this.settled=null;this.pulses=0;this.pressStarted=false
+  this.settled=null;this.pulses=0;this.pressStarted=false;this.bulk=false
   this.pid={amplitude:0,target:0,torque:0,resistance:0,backing:false,cycles:0,elapsed:0,integral:0,phase:0,running:false,interlock:false}
   this.net=new Cover(this.options.crown,this.options.stiffness)
   this.angles={};this.shafts=speeds(this.options);this.load={}
@@ -1211,22 +1211,29 @@ class Fuel{
    return 0
   }
   c.elapsed+=dt
-  const limit=Math.min(47,c.elapsed*28)
+  const limit=this.bulk?Math.min(106,c.elapsed*90):Math.min(47,c.elapsed*28)
   {
-   const blocked=c.resistance>12||c.resistance>7&&this.foldRate<6&&c.target-this.fold>8
+   const blocked=c.resistance>(this.bulk?16.5:12)||c.resistance>(this.bulk?14:7)&&this.foldRate<6&&c.target-this.fold>8
    if(blocked&&!c.backing){
     this.stats.backoffs++;c.backing=true;c.recover=c.elapsed+.105;c.integral=0
     c.amplitude=Math.min(c.amplitude,Math.max(2,this.fold-2))
    }
    if(c.backing&&c.elapsed>c.recover&&(c.resistance<8||c.elapsed>c.recover+.13))c.backing=false
-   c.amplitude=clamp(c.amplitude+dt*(c.backing?-66:42),0,locked?Math.min(1.5,limit):limit)
+   c.amplitude=clamp(c.amplitude+dt*(c.backing?-66:this.bulk?115:42),0,locked?Math.min(1.5,limit):limit)
    // Reduce frequency as the commanded stroke grows. This bounds peak
    // sinusoidal speed without constraining the ball motion.
    const freq=Math.min(1.78,118/(Math.PI*Math.max(1,c.amplitude)))
    c.phase+=dt*freq
    if(c.phase>=1){c.phase--;this.jogs++;if(!locked&&c.amplitude>8)this.pulses++;c.cycles++}
   }
-  c.target=c.backing?0:c.amplitude*(.5-.5*Math.cos(2*Math.PI*c.phase))
+  const wave=Math.cos(2*Math.PI*c.phase)
+  // Unload the beam before the net pins a second layer against it.
+  // Command the retract through the same cam clearance and PID loop.
+  if(!this.bulk||locked)c.returning=false
+  else if(this.fold>84)c.returning=true
+  else if(this.fold<14)c.returning=false
+  c.target=c.backing?0:c.returning?10:this.bulk&&!locked?
+   c.amplitude*(.99-.01*wave):c.amplitude*(.5-.5*wave)
   return c.target
  }
  // Position commands are rate and load limited. A wall-first sweep can
@@ -1253,8 +1260,15 @@ class Fuel{
   // Start one force-limited press on the first discharge tick, even
   // with a full hopper or a pending stream. Reopen to admit later rows.
   if(!auto)this.pressStarted=false
-  const initialPress=auto&&o.hopperFirst&&!this.pressStarted
-  if(initialPress)this.pressStarted=true
+  const starting=auto&&!this.pressStarted
+  const initialPress=starting&&o.hopperFirst
+  if(!auto)this.bulk=false
+  if(starting){
+   this.swept=false
+   this.pressStarted=true
+   // Latch for one discharge, not during ground collection or indexing.
+   this.bulk=left>=40&&!this.pending&&o.jog!==false
+  }
   const pressing=auto&&o.hopperFirst&&(initialPress||this.stage===1||this.stage===2)
   const active=pressing||auto&&clear&&(this.stage||left<=20||this.time-Math.max(this.lastExit,this.pressSince||0)>1.2)
   let goal=auto?0:clamp(o.fold||0,0,108),front=auto?24.94:clamp(o.wall??minimum(goal),13.34,24.94)
@@ -1263,13 +1277,18 @@ class Fuel{
    this.stage=0;this.startPress=0
    if(!moving)this.pulses=0
   }else if(!this.stage)this.stage=o.hopperFirst?1:3
+  // Intake-first leads with a short lift. Return to the clearance
+  // stop before the first pressure stroke can pass the intake.
+  if(this.bulk&&!o.hopperFirst&&!this.swept&&this.pid.elapsed>.16){
+   this.stage=1;this.swept=true
+  }
   if(this.stage===1){
    front=13.34
    if(!this.startPress&&this.fold<=1.5)this.startPress=this.time
    // Leave room for the next incoming row during continuous pickup.
    // A loaded discharge has no pending ground queue and gets full travel.
-   const pressTime=this.pending ? .16 : 1.05
-   if(this.wall<13.36||this.startPress&&this.time-this.startPress>pressTime){
+   const pressTime=this.pending ? .16 : this.bulk ? 1.2 : 1.05
+   if(this.wall<(this.bulk?17.5:13.36)||this.startPress&&this.time-this.startPress>pressTime){
     this.stage=2;this.startPress=0;this.pulses=0
    }
   }else if(this.stage===2){
@@ -1320,7 +1339,7 @@ class Fuel{
    torque=c.torque+this.armLoad
    this.stats.maxResistance=Math.max(this.stats.maxResistance,c.resistance)
   }else torque=clamp((vel-this.foldRate)*rad*.45/DT-this.armLoad,-18,18)+this.armLoad
-  this.foldRate=clamp(this.foldRate+DT*torque/(.45*rad),-168,122)
+  this.foldRate=clamp(this.foldRate+DT*torque/(.45*rad),-168,this.bulk&&this.fold<38?75:122)
   let next=clamp(this.fold+DT*this.foldRate,0,108)
   if(next>passAngle&&this.wall+1e-7<minimum(next)){
    if(this.fold<=passAngle)next=passAngle
@@ -1347,6 +1366,13 @@ class Fuel{
   this.peakPath=Math.max(this.peakPath,this.net.path)
   s.rpm+=clamp((this.targetRPM-s.rpm)*DT/.105,-7200*DT,7200*DT)
   const goal=speeds(o),drum=-s.rpm*rpm
+  // Direct-drive setpoints only. The shaft integrator still applies torque,
+  // inertia and contact reactions; spin-up and release remain physical.
+  if(this.bulk){
+   if(goal.bank1)goal.bank1=-4500*rpm
+   if(goal.bank2)goal.bank2=-4700*rpm
+   if(goal.primer)goal.primer=-1500*rpm
+  }
   // At the throat the arm cannot reach a ball between the two idlers.
   // With the entry beam clear, back off the live match feeder after a
   // stalled shot train. The bench has no live trigger input. Use

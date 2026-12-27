@@ -119,6 +119,8 @@ function substep(b,ax,ay,angular){
  }else if(b.f3){
   // Approximate the first wall press and return with a rate-limited slide.
   // Hold the arm down during the press. Bridge brief gaps between shots.
+  if(!b.load||b.transit||!(b.wantFire||b.feeding||b.spinHold>0))h.bulk=false
+  else if(b.load>=40&&(b.wantFire||b.feeding))h.bulk=true
   if(b.load&&!b.transit&&h.hopperFirst!==false&&(b.wantFire||b.feeding)){
    h.pressHold=.25
    h.pressStage??=1
@@ -131,7 +133,7 @@ function substep(b,ax,ay,angular){
   if(h.relief>0){goal=max(0,h.angle-.24);h.relief-=dt}
   const effort=1/(1+min(14,h.pressure)*.53)
   h.angle=approach(h.angle,goal,dt*(goal<h.angle?f3.open:f3.close*effort))
-  const wallGoal=pressing&&h.angle<.027?(h.pressStage===1?f3.stow:f3.deploy):desiredWall(h.angle)
+  const wallGoal=pressing&&h.angle<.027?(h.pressStage===1?(h.bulk?17.5*.0254:f3.stow):f3.deploy):desiredWall(h.angle)
   h.front=approach(h.front,wallGoal,dt*.6858)
   if(pressing&&h.angle<.027&&h.front===wallGoal)h.pressStage++
   b.deploy=1-h.angle/top
@@ -174,8 +176,9 @@ function substep(b,ax,ay,angular){
   if(f.z<base(f.x)+.013&&(!b.f3||f.x<=.298)){
    // Two passive supports bridge the rear bank to the powered primer.
    // A ball stranded ahead of the first bank needs the moving arm/wall.
-   const speed=b.f3?(!enabled&&!loading?0:f.x<entry+.015?f3.primer*.028575*.76:
-    (f.x<.12?f3.bank2:f3.bank1)*.015875*.47):f.x<.13?belt*1.47:belt
+   const drive=h.bulk?f3.bulk:f3
+   const speed=b.f3?(!enabled&&!loading?0:f.x<entry+.015?drive.primer*.028575*.76:
+    (f.x<.12?drive.bank2:drive.bank1)*.015875*.47):f.x<.13?belt*1.47:belt
    if(b.teamFuel&&enabled&&!b.turret){
     // Roller traction follows the tangent of the inclined bed.
     f.vz+=(-speed*b.teamFuel.assembly.slope-f.vz)*.4
@@ -422,7 +425,8 @@ export function moveSystems(b,m){
  if(b.f3){
   if((b.intaking||b.cargo.some(c=>c.pick))&&b.deploy>.2)b.roller+=f3.pickup*sec
   if(b.intaking||b.feeding||b.spinHold>0&&b.spin>.55){
-   b.belt+=f3.bank1*sec;b.rearBelt+=f3.bank2*sec;b.primer+=f3.primer*sec
+   const drive=b.hopper.bulk?f3.bulk:f3
+   b.belt+=drive.bank1*sec;b.rearBelt+=drive.bank2*sec;b.primer+=drive.primer*sec
   }
  }else{
   if((b.intaking||b.acquire)&&b.deploy>.2)b.roller+=(b.chop?6.7056:b.m.id==='undertow'?4.572:2.55)*sec/(b.m.teamModel?.assembly?.radius||.044)
