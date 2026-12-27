@@ -25,7 +25,7 @@ for(let i=0;i<=4000;i++){
  else if(x>303)near(scale*diameter,diameter-Math.max(0,pinch))
 }
 // v3 uses a separate 24.199 mm hinge contact between the bend run and crown.
-assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,2,3,4,5])
+assert.deepEqual([...roofs],[0,1,2,3]);assert.deepEqual([...beds],[0,1,2,6,3,4,5])
 near(peak,19.395,.01)
 console.log('4001 sections from first contact to the fixed receiver. Peak pinch, minimum pinch aft of lead, minimum upper and lower overlap (mm)',...[peak,low,leastUpper,leastLower].map(x=>+x.toFixed(3)))
 // Check the 72 mm split separately. A nominal Seed can lose contact

@@ -1,4 +1,4 @@
-import {rollers,leadSlope,liner} from './bio-channel.mjs'
+import {transferRoller,rollers,leadSlope,liner} from './bio-channel.mjs'
 import profile from './bio-channel.json' with {type:'json'}
 // Passive yaw and feed along the nominal CAD path. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
@@ -16,6 +16,7 @@ const [A,B]=profile.rollers_mm.map(metres),[heel,K,T]=profile.ramp_mm.map(metres
 const EI=69e9*PI*(.0254**4-.022225**4)/64
 const bank=rollers.map(([point,r])=>[metres(point),r*.001])
 
+const second=metres(transferRoller[0]),secondRadius=transferRoller[1]*.001
 const leadRadius=.024199,liftRadius=.015875
 const path=profile.track.filter(([x])=>x>=400).map(([x,,z])=>[x*.001,z])
 function track(s){
@@ -26,14 +27,14 @@ function track(s){
  s.tx=-1/sqrt(1+slope*slope);s.tz=-s.tx*slope
 }
 export function startPassive({yaw=0,side=0,forward=L.x,speed=1,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
-  tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1,taper=leadSlope}={}){
+  deckFriction=.10,tread=2.25,grip=.50,carpet=.28,stiffness=2500,damping=35,scrub=.045,creep=.15,patch=1.2,lower=.25,entrain=.5,compliance=1,taper=leadSlope}={}){
  const a=length/2,b=diameter/2
- const s={yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
+ const s={deckFriction,yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
   I:mass*(a*a+b*b)/5,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
-  top:{},faces:bank.map(()=>({})),bottom:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
+  top:{},faces:bank.map(()=>({})),bottom:{},transfer:{},deck:{},ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  track(s)
- if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
-  min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
+ if(![deckFriction,yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
+  min(mass,a,b,stiffness,creep)<=0||min(deckFriction,grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
  return s
 }
 function fault(s,why){
@@ -92,12 +93,13 @@ function apply(s,p,dir,mu,share=1){
  // Once the floor drops away the powered counter-roller replaces
  // the stationary carpet. Both working surfaces now carry the Seed.
  const liftShare=clip((s.z-.09)/.020,0,1)
- const drive=s.tread*(s.entrain+(1-s.entrain)*liftShare)*(p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
+ const drive=s.tread*(s.entrain+(1-s.entrain)*liftShare)*(p===s.transfer?secondRadius/leadRadius:p===s.bottom?liftRadius/leadRadius:p===s.top?p.radius/leadRadius:1)
  const du=(p===s.ground?s.speed:p===s.deck?0:drive)-vx*tx-vz*tz
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub+(1-s.scrub)*liftShare)*vy,twist=-s.omega*rad
  const k=N*mu/max(s.creep,hypot(du,dy,twist))
  const shear=k*du,lat=k*dy+N*ny,fx=N*nx+tx*shear,fz=N*nz+tz*shear
+ p.shear=shear
  s.force+=fx*s.tx+fz*s.tz
  s.lateralForce+=lat
  p.tau=y*fx-x*lat+rad*k*twist
@@ -162,7 +164,7 @@ function guide(s){
 }
 
 function advance(s){
- const {bottom,deck,ground}=s
+ const {bottom,transfer,deck,ground}=s
  const flat=s.a*s.a-s.b*s.b,j=sin(s.yaw)
  s.w2=s.b*s.b+flat*j*j
  s.cross=flat*j*cos(s.yaw)
@@ -181,7 +183,18 @@ function advance(s){
  s.top=top
 
  face(s,bottom,B,null,liftRadius)
- if(s.forward>.477)face(s,deck,T,K,0)
+ face(s,transfer,second,null,secondRadius)
+ if(s.forward>.477){
+  face(s,deck,T,K,0)
+  // Resolve the two edges of the 38 mm window in the sloping sheet.
+  // The working tread projects through this opening.
+  const u=s.forward-deck.nx*s.w2/deck.d,v=s.z-deck.nz*s.b*s.b/deck.d
+  const offset=(u-second[0])*.618857-(v-second[1])*.7855036
+  if(abs(offset)<.019){
+   const d=.019*Math.sign(offset||1)-offset
+   face(s,deck,[u+d*.618857,v-d*.7855036],null,0)
+  }
+ }
  else face(s,deck,K,heel,0)
  ground.nx=0;ground.nz=1;ground.d=s.b;ground.g=s.b-s.z+s.mass*9.81/s.stiffness
  s.torque=s.lateralForce=0
@@ -192,15 +205,21 @@ function advance(s){
  bottom.N=deck.N=bottom.tau=deck.tau=0
  // Approximate the load share of the adjacent ramp and roller by
  // their squared positive intrusions. The flat silicone tube defines the working radius.
- const bd=max(0,bottom.g)**2,dd=max(0,deck.g)**2
- const fraction=bd/(bd+dd||1)
- apply(s,deck,1,.10,1-fraction)
- apply(s,bottom,1,s.lower,fraction)
+ const bd=max(0,bottom.g)**2,rd=max(0,transfer.g)**2,dd=max(0,deck.g)**2
+ const sum=bd+rd+dd||1
+ // The plate is stationary. Its sliding friction only dissipates energy.
+ apply(s,deck,1,s.deckFriction,dd/sum)
+ apply(s,bottom,1,s.lower,bd/sum)
+ apply(s,transfer,1,s.lower,rd/sum)
+ if(transfer.N>0){
+  s.firstTransfer??=s.ticks
+  s.transferWork=(s.transferWork||0)+h*s.v*transfer.shear*(s.tx*-transfer.nz+s.tz*transfer.nx)
+ }
  if(bottom.N>0){s.lastB=s.yaw;s.lastX=s.forward;s.lastTime=s.age}
- s.peakClosure=max(s.peakClosure,top.g+max(s.b-s.z,bottom.g,deck.g))
+ s.peakClosure=max(s.peakClosure,top.g+max(s.b-s.z,bottom.g,transfer.g,deck.g))
  guide(s)
- s.peak=max(s.peak,top.g,bottom.g,deck.g)
- s.peakLoad=max(s.peakLoad,top.N,bottom.N,deck.N)
+ s.peak=max(s.peak,top.g,bottom.g,transfer.g,deck.g)
+ s.peakLoad=max(s.peakLoad,top.N,bottom.N,transfer.N,deck.N)
  s.v+=h*s.force/s.mass
  s.vy+=h*s.lateralForce/s.mass
  s.omega+=h*s.torque/s.I

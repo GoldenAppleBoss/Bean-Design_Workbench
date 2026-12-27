@@ -171,6 +171,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&b.bioRevision===6.1?['BioBean-v6.1.step.json','Archived three-roller intake.']
   :id==='biobean'&&b.bioRevision===6?['BioBean-v6.step.json','Archived roller bank.']
   :id==='biobean'&&b.bioRevision===5.9?['BioBean-v5.9.step.json','Archived belt conveyor.']
   :id==='biobean'&&b.bioRevision===5.8?['BioBean-v5.8.step.json','Archived internal drive.']

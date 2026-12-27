@@ -29,7 +29,7 @@ for(const slot of [0,1])for(const offset of [-125,-95,-74,-60,-40,0,40,60,74,95,
  if(f){
   assert(Math.abs(f.initial.speed-b.speed)<.01)
   assert(Math.abs(f.initial.side-offset/1000)<.001)
-  assert(f.passive.rollerLoad>0&&f.passive.firstRoller<f.passive.firstRear,JSON.stringify({offset,deg,slot}))
+  assert(f.passive.rollerLoad>0&&f.passive.firstRoller<f.passive.firstTransfer&&f.passive.firstTransfer<f.passive.firstRear&&f.passive.transferWork>0,JSON.stringify({offset,deg,slot}))
   assert(f.passive.firstRoller!=null&&f.entered&&!f.reverse)
   assert(f.passive.peakClosure<.020)
   min=Math.min(min,f.initial.speed);max=Math.max(max,f.initial.speed)

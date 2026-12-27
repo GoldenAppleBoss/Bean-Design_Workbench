@@ -30,8 +30,8 @@ export async function assembly(url,button){
  if(output.size!==length||!(await output.slice(-128).text()).includes('END-ISO-10303-21;')||!(await output.slice(0,32).text()).startsWith('ISO-10303-21;'))throw Error('Incomplete BioBean assembly')
  return output
 }
-export async function download(button,revision=6.1){
- if(![3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1].includes(revision))throw Error('Unknown BioBean STEP revision')
+export async function download(button,revision=6.2){
+ if(![3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2].includes(revision))throw Error('Unknown BioBean STEP revision')
  const name='BioBean-v'+revision+'.step'
  const url=new URL('../play/'+name+'.json',import.meta.url)
  const output=await assembly(url,button)

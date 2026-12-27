@@ -36,7 +36,9 @@ const {hypot,min,max,atan2}=Math
 export const leadSlope=.2/404
 export const rollers=[[lead,24.199],[[454.37647,310.326939],22.5]]
 const upper=[...rollers.map(([o,r])=>[o,o,r]),[pivot,pivot,24.199],[...crown_mm,0]]
-const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037]]
+export const transferRoller=[[454,110.887573548],18.5]
+const [second,r2]=transferRoller
+const lower=[[lift,lift,15.875],[toe,knee,0],[knee,heel,0],[...bridge_mm,0],[lip_mm,lip_mm,17.037],[second,second,r2]]
 function nearest(x,z,surfaces,ground){
  let gap=ground?z:Infinity,face=ground?0:-1
  for(let i=0;i<surfaces.length;i++){
@@ -77,7 +79,7 @@ export function section(x,z=height(x)){
 // 36T pulleys with rubber backing. The rear axes are 103 mm from the path.
 const {base_mm:base,rear_mm:rear,floor_mm}=profile
 const railRoof=[[...crown_mm,0],[rear,rear,33.748],[pivot,pivot,24.199]]
-const railBed=[[...floor_mm,0],[base,base,33.748],[lip_mm,lip_mm,17.037]]
+const railBed=[[...floor_mm,0],[base,base,33.748],[lip_mm,lip_mm,17.037],[second,second,r2]]
 const slope=4*Math.PI/180
 export const stationAt=x=>(x+1)/Math.cos(slope)
 // Finite rear pulleys and the two 4 in launch wheels, millimetres.

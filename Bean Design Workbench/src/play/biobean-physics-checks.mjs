@@ -50,7 +50,7 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
   for(const f of [-.995,-.85,-.70,-.45,-.25,-.125,0,.125,.25,.45,.70,.85,.995]){
    const sample=startPassive({speed,forward,yaw,side:f*opening(yaw)})
    assert.equal(stepPassive(sample,1.25),'ready',[speed,angle,f,sample.fault].join(' '))
-   assert(sample.firstRoller!=null)
+   assert(sample.firstRoller!=null&&sample.transferWork>0)
    if(sample.firstGuide!=null){
     assert(sample.firstGuide<=liner.tip&&sample.firstGuide>=liner.end)
     assert(sample.guideTick>sample.firstRoller,'liner cannot be the first contact')
@@ -65,6 +65,15 @@ for(const speed of [.35,1,2.25,3.5,4.35]){
 }
 console.log(count,'roller-first entries. Peak opposed / side compression (mm), side force (N), longest time (s)',
  ...[1000*pinch,1000*sideClosure,load,worst].map(x=>+x.toFixed(3)))
+// The transfer roller must propel the Seed even on a frictionless plate.
+for(let angle=-90;angle<=90;angle+=10){
+ const yaw=angle*Math.PI/180
+ for(const f of [-.995,-.7,0,.7,.995]){
+  const sample=startPassive({yaw,side:f*opening(yaw),forward:rollerReach(yaw),speed:4.511,deckFriction:0})
+  assert.equal(stepPassive(sample,1.25),'ready')
+  assert(sample.firstTransfer<sample.firstRear&&sample.transferWork>0)
+ }
+}
 // A cylindrical, rigid control has no way to turn an exactly end-on Seed.
 for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
  const fixture={side:mm*.001,yaw:Math.PI/2}
