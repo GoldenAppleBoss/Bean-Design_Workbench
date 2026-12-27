@@ -22,6 +22,8 @@ export function vault(DB,files,read){
  const guide=read('AGENT_MAP.md')+'\n\n## Decision matrix\n\n'+
   Matrix.principles.map(s=>'- '+s).join('\n')+'\n\n'+Matrix.gates.map(x=>'### Pass '+x.pass+' · '+x.title+'\n\n'+x.doThis+'\n\n**Library**  '+x.library+'\n\n**Decision**  '+x.exit).join('\n\n')+
   '\n\n### Selection order\n\n'+Matrix.order.map((s,i)=>(i+1)+'. '+s).join('\n')+
+  '\n\n### Decision sequence\n\n'+matrix.decisions.map(d=>'- Pass '+d.pass+' · '+refs('decision/'+d.id)+' · '+d.question).join('\n')+
+  '\n\n### Archetypes\n\n'+matrix.archetypes.map(f=>'- '+refs('archetype/'+f.id)+' · '+f.when).join('\n')+
   '\n\n### Lookup rules\n\n'+Matrix.rules.map(r=>'#### '+r.when+'\n\n'+r.why+' '+r.limit+'\n\n'+r.records.map(id=>'- '+g.nodes.get(id).title+' · `'+id+'`').join('\n')+'\n\n**Test**  '+r.test).join('\n\n')+'\n';
  put('map/AGENT_MAP.md',guide);
  put('map/matrix.json',JSON.stringify(matrix,null,2));
@@ -37,6 +39,7 @@ export function vault(DB,files,read){
   }
   const lines=['# '+n.title,'`'+id+'`',n.detail];
   if(id==='home')lines.push('Open [[map/AGENT_MAP|Agent map and decision matrix]] after human priority approval. These are research leads. Confirm fit, original context and limits.');
+  for(const f of n.facets||[])lines.push('**'+f.label+'**  '+f.text);
   if(n.version)lines.push('**Version**  '+n.version);
   if(n.limit)lines.push('**Limit**  '+n.limit);
   if(n.test)lines.push('**Check**  '+n.test);

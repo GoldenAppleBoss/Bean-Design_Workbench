@@ -177,6 +177,10 @@ const Plan=(()=>{
    // needs the current run ticket, including when a question is pending.
    if(d.revise&&current.reopen?.ticket===d.ticket)d.ticket=current.ticket;
    if(d.ticket!==current.ticket)throw stale();
+   if(rec.brief.tree_contract===1&&d.choice&&!d.revise){
+    const c=Atlas.read(current.results?.[1])?.architectures?.find(x=>x.option_id===d.choice);
+    if(c&&[c.legal,c.coverage,c.capacity].includes('blocked'))throw Error('Blocked architecture. Reopen the research or choose a viable option.')
+   }
    const data=await runEngine('transition',{decision:d},rec.archive);
    const next={...rec,...data};await persist(next,rec);return activate(next)
   }finally{busy=false}
@@ -224,7 +228,7 @@ const Plan=(()=>{
   if(!WB.brief.title?.trim()){error.textContent='Name this run first.';return}
   if(busy)return;
   const auto=!local();if(auto&&!WB.health.authenticated){showSetup();return}
-  const brief=structuredClone({...WB.brief,studio_mode:'board',packaging_contract:1,evidence_contract:1,checkpoint_contract:1,captain_contract:1,route_contract:1});btn.disabled=busy=true;error.textContent='';
+  const brief=structuredClone({...WB.brief,studio_mode:'board',packaging_contract:1,evidence_contract:1,checkpoint_contract:1,captain_contract:1,route_contract:1,tree_contract:1});btn.disabled=busy=true;error.textContent='';
   const label=btn.textContent;
   try{
    btn.textContent='Reading manual…';
@@ -260,6 +264,7 @@ ${k===3?'':DB.designWorkflow.stages[k].instructions.replace('Use the stage-1 res
 ${k?'Decision matrix · '+Matrix.gates[k].library:'Keep the library closed until the independent result is saved and human priorities are confirmed. Resolve conflicting prerequisites first. In each action outcome or target name the piece, relevant size, shape, mass class, orientation, possession cap and required function when specified. Keep unknowns explicit.'}
 ${Evidence.prompt(k,b.evidence_contract===1&&b.route_contract!==1)}
 ${k===1&&b.route_contract===1?AgentRoute.prompt:k>1&&b.route_contract===1?'Start each task with map/work-N.json. Verify the recorded source observations, conditions and decision against the current geometry, loads and prior approvals. Reopen the affected choice if its reversal condition holds.':''}
+${b.tree_contract===1?ArchPlan.guide(k+1):''}
 ${b.packaging_contract===1?Packaging.prompt(k):''}
 ${b.checkpoint_contract===1?Atlas.prompt(k):''}
 ${b.captain_contract===1?Captain.prompt(k,b):''}
@@ -302,7 +307,7 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
       files['research/images.json']=txt(JSON.stringify(ids.map(id=>({id,robot:IMAGE_BY_ID[id].robot_id,path:'images/'+id+'.webp'}))))
      }
     }
-    Atlas.pack(files,j,k,rec.brief.route_contract===1);
+    Atlas.pack(files,j,k,rec.brief.route_contract===1,rec.brief.tree_contract===1);
     await packetPhotos(files,ids)
    }
    if(record!==rec)throw Error('The active run changed. Download the new task.');
@@ -335,6 +340,8 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
   const t=trace(record.result);
   t.manual_sha256=record.hash;
   if(record.result.decisions?.priorities)t.qualification_comparison=Matrix.compare(Atlas.read(record.result.results?.[1]||record.result.results?.[0])?.alliance);
+  const research=Atlas.read(record.result.results?.[1]);
+  if(research?.architectures)t.architecture_review=ArchPlan.plan(Evidence.map(record.result),5,research);
   t.task_links=record.result.decisions?.priorities?Atlas.chain(record.result):[];
   t.evidence_note='The checks cover structure and linked records. Performance and fit require independent tests.';
   downloadBlob(JSON.stringify(t,null,2),'BEAN-'+t.run+'-decisions.json','application/json')
@@ -398,14 +405,14 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
  function fork(){
   if(!confirm('Replace the current brief draft with this run’s settings and manual? Your saved runs will stay unchanged.'))return;
   const {brief,result,raw}=record;
-  const {packaging_contract,evidence_contract,checkpoint_contract,captain_contract,route_contract,...copy}=structuredClone(brief);
+  const {packaging_contract,evidence_contract,checkpoint_contract,captain_contract,route_contract,tree_contract,...copy}=structuredClone(brief);
   WB.brief={...copy,title:copy.title.slice(0,168)+' · revision'};
   WB.manual=new File([raw],result.manual_name);
   tab('create');captureBrief()
  }
  function panel(j){
   if(!j.handoff)return '';
-  const guide='Open the attached ZIP, read START-HERE.txt and complete only this pass.'+(j.stage&&record.brief.route_contract===1?' Follow map/NEXT.json, then map/work-N.json for each approved task.'+(j.stage===1?' Fill map/evidence-template.json and include those rows as evidence_checks.':''):'')+' Return a downloadable reply.json following its output contract. Use file tools to create the file.';
+  const guide='Open the attached ZIP, read START-HERE.txt and complete only this pass.'+(j.stage&&record.brief.route_contract===1?' Follow map/NEXT.json and its architecture walk, then map/work-N.json for each approved task.'+(j.stage===1?' Fill map/evidence-template.json and include those rows as evidence_checks.':''):'')+' Return a downloadable reply.json following its output contract. Use file tools to create the file.';
   return `<section class="plan-panel"><div class="plan-line"><span>${mem.has(j.id)?'Session only · Save a backup before closing':'Saved in this browser'}</span><button class="btn small" onclick="Plan.backup()">Save run</button></div>
   ${record.brief.packaging_contract===1?`<p class="notice"><b>Architecture review · pass ${Math.min(j.stage+1,5)}</b> ${esc(Packaging.gates[Math.min(j.stage,4)])}</p>`:''}<div class="pipe-drawers">${Packaging.comparison(j).length?'<details class="pipe-manual"><summary>Compare envelopes · inches</summary>'+Packaging.comparison(j).map(row=>'<p>'+esc(row)+'</p>').join('')+'</details>':''}${ledger(j)}
   <details class="pipe-manual" ontoggle="if(this.open)Plan.inspectManual()"><summary>Inspect manual · ${j.page_count} ${j.page_count===1?'page':'pages'}</summary>
@@ -484,7 +491,14 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
   }
   if(rec.brief.packaging_contract===1)Packaging.check(j,reply);
   if(rec.brief.captain_contract===1)Captain.validate(j,reply);
-  if(k===1&&rec.brief.route_contract===1)AgentRoute.validate(Evidence.map(j),reply);
+  if(k===1&&rec.brief.route_contract===1){
+   try{AgentRoute.validate(Evidence.map(j),reply)}
+   catch(error){
+    if(rec.brief.tree_contract===1)throw error;
+    try{AgentRoute.validate(Evidence.map(j,true),reply)}catch{throw error}
+   }
+  }
+  if(k&&rec.brief.tree_contract===1)ArchPlan.validate(Evidence.map(j),reply,k+1,Evidence.retained(j));
   if(rec.brief.checkpoint_contract===1)Atlas.ingest(j,reply);
   else if(reply.pass===2)Evidence.check(j,reply,rec.brief.evidence_contract===1);
   return reply

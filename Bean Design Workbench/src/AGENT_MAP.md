@@ -16,6 +16,18 @@ Apply or reject each triggered rule with its own physical reason. Explain the se
 
 For a standalone CAD request use `map/work-1.json`. For an existing design in the repository, use `node agent.mjs task "physical problem and constraints"` and inspect sources with `node agent.mjs record ID`. Complete the review object in the task JSON and check it with `node agent.mjs review task.json`. This checks traceability only. Preserve the model revision, target, missing evidence and physical verification separately.
 
+## Consult the tree at each decision
+
+For new runs, use `map/architecture.json` after priorities. Follow the current walk, the prerequisite IDs and the decision to reopen when a check fails. The full `map/matrix.json` contains the five passes, decision sequence, archetypes, rules and verification tests. Read `map/nodes.jsonl` by ID and `map/edges.jsonl` as [from, relation, to]. Reverse the direction explicitly when tracing a backlink.
+
+1. After the blind baseline, connect the priority to an independent scoring role. Check matched alliance cases. Map the real supply, possession limits and legal path before choosing mechanisms.
+2. Open the triggered decision and rule. Follow candidate functions to concrete records and their original game. Read the exact version, the whole robot lesson, the source and its limits. Compare another team. A catalog label, text cue or shared URL never independently confirms the design.
+3. Compare candidate and rival archetypes under the same manual, operating window and resource constraints. Mix families or propose an original path where needed. The family examples are partial analogies. Budget missed actions, traffic, concurrent stages, phase changes, service time and the strongest counter.
+4. In layout, revisit the disconfirming conditions and interface ownership against loaded poses. In engineering, retrieve the mechanism test and applicable parameters. In release, check its limitations, the adverse controls and the weakest margin in the delivered revision. Follow START-HERE for the required tree observations.
+5. Treat blocked options as infeasible and unknowns as open. Compare matched qualification RP and playoff margins separately. For a non-dominated tradeoff state which measurement or team decision would reverse it. Never infer season legality, independent team performance or owner approval from graph connectivity.
+
+For direct repository access run `node agent.mjs matrix 2`, `node agent.mjs tree decision/route`, `node agent.mjs tree archetype/direct-cycle`, then `node agent.mjs record ID`. Open the returned lesson with `node agent.mjs tree lesson/ROBOT_ID`. To inspect the links between two entries, run `node agent.mjs path archetype/bulk-drum 2026-2910`. The reader prefers known paired ports, then record connections, design comparisons and discovery cues. It excludes menu shortcuts and stops after eight links. A missing path leaves the connection unresolved. Source navigation and excerpts support a decision. They cannot prove a mechanism works.
+
 ## Follow one action
 
 1. In a run, follow `map/queue.jsonl` by priority and action ID. Start with its work file when present, then read the focus card and the full `research/task-N.json` named in the queue. Check the target, rule, page, dependencies, decision rules, leads, practices, tests and contrasts. Split compound actions by piece and function. If the text omits shape, size or orientation, recover it from the manual and apply the rules explicitly.

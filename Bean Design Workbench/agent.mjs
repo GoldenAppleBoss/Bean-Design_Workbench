@@ -11,6 +11,9 @@ const help=`BEAN design agent  |  Node 22+
   node agent.mjs check task.zip reply.json   Preflight pass 2 route evidence
   node agent.mjs task "design question"   Research an existing design
   node agent.mjs review task.json         Check an existing design decision
+  node agent.mjs matrix [pass]            Read the decision sequence and prerequisites
+  node agent.mjs path fromId toId         Trace the connection between two records
+  node agent.mjs tree nodeId              Read a tree node with typed relations
   node agent.mjs record sourceId          Read one mechanism and its provenance
 
 For a game brief, start with next. During pass 1 keep the library closed.
@@ -30,7 +33,7 @@ function library(){
  const DB=JSON.parse(gunzipSync(fs.readFileSync(local('dist/'+assets.database))))
  const code=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n')
  const ctx={DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder}
- return vm.runInNewContext(code+'\n;({Evidence,Atlas,AgentRoute})',ctx)
+ return vm.runInNewContext(code+'\n;({Evidence,Atlas,AgentRoute,Library,ArchPlan,Matrix})',ctx)
 }
 
 function packet(path){
@@ -73,6 +76,7 @@ function next(entry,taskId){
  requireValue([2,3,4,5].includes(pass)&&(!current.gate?.pass||current.gate.pass===pass),'Inconsistent gate in the task ZIP.')
  const queue=lines(entry('map/queue.jsonl'))
  const result={pass,ticket:meta.ticket,gate:current.gate,approved:current.approved,
+  architecture:meta.tree_contract===1?parse(entry('map/architecture.json')):undefined,
   read:meta.read,artifacts:meta.next_artifacts,queue:queue.map(q=>q.task)}
  if(!queue.length&&!taskId)return result
  const i=taskId===undefined?0:queue.findIndex(q=>q.task===taskId)
@@ -99,7 +103,9 @@ function check(entry,file){
  const routes=lines(entry('map/tasks.jsonl'))
  const must=routes.filter(r=>r.priority==='must')
  requireValue(must.length&&new Set(routes.map(r=>r.task)).size===routes.length,'Missing or duplicated task routes.')
- library().AgentRoute.validate(routes,reply)
+ const {AgentRoute,ArchPlan}=library()
+ AgentRoute.validate(routes,reply)
+ if(meta.tree_contract===1)ArchPlan.validate(routes,reply,2)
  return {preflight:'route evidence only',pass:2,must:must.map(r=>r.task),next:'Import the complete reply into Workbench for the remaining checks and human review.'}
 }
 
@@ -117,11 +123,28 @@ function run([command,...args]){
   requireValue(fs.statSync(args[0]).size<=12e6,'Task exceeds 12 MB.')
   return library().AgentRoute.review(parse(fs.readFileSync(args[0],'utf8')))
  }
+ if(command==='matrix'&&args.length<=1){
+  const pass=args.length?Number(args[0]):0
+  requireValue(!args.length||Number.isInteger(pass)&&pass>=1&&pass<=5,'Choose pass 1–5.')
+  const {ArchPlan,Matrix}=library()
+  if(pass)return {pass,walk:ArchPlan.walk(pass),instructions:ArchPlan.guide(pass)}
+  return {passes:Matrix.gates,decisions:ArchPlan.decisions,archetypes:ArchPlan.families.map(f=>({id:f.id,title:f.title}))}
+ }
+ if(command==='path'&&args.length===2){
+  const {Library}=library()
+  const graph=Library.graph(),result=Library.trace(...args,graph)
+  return {...result,steps:result.steps.map(s=>({...s,title:graph.nodes.get(s.to).title})),limit:'Trace only. Confirm original conditions and independent evidence.'}
+ }
+ if(command==='tree'&&args.length===1){
+  const g=library().Library.graph(),node=g.nodes.get(args[0])
+  requireValue(node,'Unknown tree node. Start with home or decisions.')
+  return {node,edges:g.neighbors.get(node.id).map(e=>({...e,title:g.nodes.get(e.id).title}))}
+ }
  if(command==='record'&&args.length===1){
-  const {Evidence,Atlas}=library()
+  const {Evidence,Atlas,ArchPlan}=library()
   const record=Evidence.summary(args[0])
   requireValue(record,'Unknown mechanism ID. Copy a lead ID from task or next.')
-  return {record,provenance:Atlas.origin(args[0])}
+  return {record,provenance:Atlas.origin(args[0]),trace:ArchPlan.trace(record.id)}
  }
  throw Error('Invalid command or missing argument. Run node agent.mjs --help.')
 }

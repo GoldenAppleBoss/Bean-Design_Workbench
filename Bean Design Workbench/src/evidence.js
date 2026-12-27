@@ -41,8 +41,8 @@ const Evidence=(()=>{
  ];
  function rank(a,context='',options={}){
   const text=(a.outcome+' '+(a.target||'')).toLowerCase(),model=engine();
-  const q=model.interpret(text);
-  const routes=Matrix.route(q.positive).filter(r=>!(q.focus.includes('place')&&['cargo','light','irregular'].includes(r.id)&&!q.focus.includes('launch')));
+  const q=model.interpret(text,options.legacy);
+  const routes=(options.legacy?Matrix.legacyRoute:Matrix.route)(q.positive).filter(r=>!(['bulk','expansion'].includes(r.id)&&(q.excluded.includes('hopper')||q.excluded.includes('bulk storage')))&&!(q.focus.includes('place')&&['cargo','light','irregular'].includes(r.id)&&!q.focus.includes('launch')));
   const expansion=[...new Set([...language.filter(([re])=>re.test(q.positive)).map(([,s])=>s),...q.expand])];
   const query=q.positive+' '+expansion.join(' ');
   const groups=families.filter(([,re])=>re.test(query)),Q=terms(query);
@@ -82,7 +82,7 @@ const Evidence=(()=>{
   const transfer=q.focus.includes('place')&&q.focus.includes('irregular')
    ?'Compare how the tool constrains rotation, supports the piece in transit and clears the target on release. Confirm the actual contact surfaces, allowed poses and target clearance. Cone and coral examples are partial analogies.'
    :q.focus.includes('single')?'Check continuous ownership from first contact to release. Verify the full path before removing a handoff.':'';
-  return {task:a.id,decision_rules:routes.map(r=>r.id),interpretation:q.labels,exclude:q.avoid,transfer,
+  return {task:a.id,positive:q.positive,forbidden:q.excluded,decision_rules:routes.map(r=>r.id),interpretation:q.labels,exclude:q.avoid,transfer,
    dependencies:a.dependencies,expansion,priority:a.priority,outcome:a.outcome,target:a.target,rule:a.rule_reference,page:a.manual_page,
    functions:groups.map(g=>g[0]),tests:[...routes.map(r=>r.test),...groups.map(g=>g[3])],guidance:ids,cases:matches.map(x=>x.item.id),picks}
  }
@@ -102,11 +102,11 @@ const Evidence=(()=>{
   [/\b(sprint|shuttle run|cycle time|round trip|transit)\b/,'drive route']
  ];
  const cache=new WeakMap();
- function map(j){
+ function map(j,legacy=false){
   const actions=approved(j),b=j.results?.[0]?.bottleneck_model||{};
   const context=[b.dominant_objective,b.limiting_steps,b.supply_and_route].join(' ');
-  const key=JSON.stringify([actions,context]);
-  if(cache.get(j)?.key!==key)cache.set(j,{key,rows:actions.map(a=>rank(a,context))});
+  const key=JSON.stringify([actions,context,legacy]);
+  if(cache.get(j)?.key!==key)cache.set(j,{key,rows:actions.map(a=>rank(a,context,{legacy}))});
   return cache.get(j).rows
  }
  // API
@@ -293,6 +293,7 @@ Before closing, inspect the complete path, support and torque paths, starting, a
    if(typeof Native!=='undefined')Native.augment(files,c,{job,request,target:job==='Revise an existing assembly'?target:''});
    const figures=packet(files,await Plan.prepareTree(),routes,5,[],pins);
    AgentRoute.write(files,routes,5,false);
+   files['map/architecture.json']=txt(JSON.stringify({scope:'CAD request',candidates:ArchPlan.match(routes),walk:[2,3,4,5].map(pass=>ArchPlan.walk(pass)),review:'Use the review in map/work-1.json and follow its instructions.'}));
    await packetPhotos(files,figures);
    downloadBlob(fflate.zipSync(files,{level:2}),'BEAN-Crayonana.zip','application/zip');
    status.textContent='Prepared '+figures.length+' figures and '+pins.length+' pinned sources. Review the contents before sharing.'
@@ -351,14 +352,15 @@ const Atlas=(()=>{
   for(const n of [420,240,120]){const c=make(n);if(encode(c).length<=4608)return c}
   return {overflow:true,action_index_only:true,read:'Open the matching research/task-N.json and map/tasks.jsonl record in slices.'}
  }
- function pack(out,j,k,contract=false){
+ function pack(out,j,k,contract=false,tree=false){
   const paths=chain(j),results=j.results||[],latest=results.at(-1)||{},d=j.decisions||{},nodes=paths.map((a,i)=>{
    const file='map/focus-'+(i+1)+'.json',full='research/task-'+(i+1)+'.json';
    out[file]=encode(card(a));
    return {task:a.task,priority:a.priority,file,bytes:out[file].length,full,work:'map/work-'+(i+1)+'.json'}
   });
   const packets=new Set(Object.keys(out).filter(n=>n.startsWith('agent/robot_packets/')));
-  AgentRoute.write(out,paths,k,contract);
+  AgentRoute.write(out,paths,k,contract,tree);
+  if(tree)out['map/architecture.json']=encode(ArchPlan.plan(paths,k+1,read(results[1])));
   // Resolve sibling lists only for records actually packaged in this pass.
   const included=[...all.values()].filter(r=>packets.has('agent/robot_packets/'+r.robot+'.json'));
   if(contract&&k===1)out['map/observations.jsonl']=text(included.map(({id,robot,feature,operation})=>JSON.stringify({id,robot,feature,operation})).join('\n'));
@@ -372,7 +374,7 @@ const Atlas=(()=>{
    comparison:Matrix.compare(read(results[k===1?0:1])?.alliance),
    tasks:paths.map(a=>({id:a.task,priority:a.priority,rules:a.decision_rules,next:AgentRoute.action(a,k)}))
   });
-  const index={pass:k+1,ticket:j.ticket,...(contract?{route_contract:1}:{}),gate:name[k],matrix:'map/matrix.json',read:['map/current.json','map/AGENT_MAP.md','map/matrix.json','map/decisions.json','map/pass-'+k+'.json','map/queue.jsonl',...(contract&&k===1?['map/evidence-template.json']:[])],next:nodes[0]?.work,
+  const index={pass:k+1,ticket:j.ticket,...(contract?{route_contract:1}:{}),...(tree?{tree_contract:1}:{}),gate:name[k],matrix:'map/matrix.json',read:['map/current.json','map/AGENT_MAP.md','map/matrix.json','map/decisions.json','map/pass-'+k+'.json','map/queue.jsonl',...(tree?['map/architecture.json']:[]),...(contract&&k===1?['map/evidence-template.json']:[])],next:nodes[0]?.work,
    order:'Take ONE task at a time. Check omitted dependencies against the approvals. Start at the work file for this task. Use the focus card for a summary and resolve relevant leads in its full record, robot packet and original game. Check original context, attachment, neighboring changes, an incompatible condition and a rival from a different lineage. Search links by exact ID. Return to shared tasks if a dependency changes. Preserve findings as short decision records.',
    next_artifacts:[[],['workbench/CONCEPTS.md'],['concepts.json','workbench/ENGINEERING.md'],['master.json','poses.json','workbench/ENGINEERING.md'],['master.json','analysis.json','poses.json','draft.md']][k].filter(n=>out[n]),
    lookup:'map/tasks.jsonl by task → map/links.jsonl by source id → packet, related (same robot only), adjacent (revision), docs/game_YEAR.md → research/rules.jsonl by BP id. research/START.json holds pins, guide and long leads. state.json holds full history. Evidence may be correlated. Do not treat related or shared hits as proof.',
@@ -452,7 +454,7 @@ const Atlas=(()=>{
   const rows=(j.results||[]).map(read);
   if(!rows.some(Boolean))return '';
   const paths=chain(j);
-  return '<details class="panel ev-preview"><summary>Decision trail · '+rows.filter(Boolean).length+' of 5 checkpoints</summary><p>Links and recorded values are checked locally. Review the engineering claims separately.</p>'+rows.map((p,i)=>p?'<details><summary>'+name[i]+' · '+safe(p.choice)+'</summary><p>'+safe(p.counter)+'</p><b>Reopen if</b> '+safe(p.flip)+Captain.audit(p,safe)+(Array.isArray(p.cases)?p.cases:[]).filter(x=>x).map(x=>'<p>'+safe(x.option_id)+' · '+safe(x.value)+' '+safe(x.unit)+' / '+safe(x.seconds)+' s · '+safe(x.sequence)+'<br>'+safe(x.basis)+'</p>').join('')+'</details>':'').join('')+
+  return ArchPlan.audit(rows,safe)+'<details class="panel ev-preview"><summary>Decision trail · '+rows.filter(Boolean).length+' of 5 checkpoints</summary><p>Links and recorded values are checked locally. Review the engineering claims separately.</p>'+rows.map((p,i)=>p?'<details><summary>'+name[i]+' · '+safe(p.choice)+'</summary><p>'+safe(p.counter)+'</p><b>Reopen if</b> '+safe(p.flip)+Captain.audit(p,safe)+(Array.isArray(p.cases)?p.cases:[]).filter(x=>x).map(x=>'<p>'+safe(x.option_id)+' · '+safe(x.value)+' '+safe(x.unit)+' / '+safe(x.seconds)+' s · '+safe(x.sequence)+'<br>'+safe(x.basis)+'</p>').join('')+'</details>':'').join('')+
   paths.map(a=>'<details><summary>'+safe(a.task)+' · '+safe(a.outcome)+'</summary><p>'+a.decision_rules.map(id=>'<a href="#tree/rule/'+id+'">'+safe(Matrix.rules.find(r=>r.id===id).when)+'</a>').join(' · ')+'</p><p>p. '+safe(a.page)+' · '+safe(a.rule)+' → '+safe(a.target)+'</p>'+a.chosen.map(m=>'<p>'+safe(m.robot_id)+' · '+safe(m.source_id)+'<br>'+safe(m.adaptation)+'</p>').join('')+
   AgentRoute.trail(a.evidence)+(a.evidence?'<p>'+safe(a.evidence.practice_id)+' · '+safe(a.evidence.application)+'<br>Rival · '+safe(a.evidence.rival_id||a.evidence.gap)+'<br>'+safe(a.evidence.flip_test)+'</p>':'')+
   (a.bodies.length?'<p>Parts · '+safe(a.bodies.join(', '))+'<br>Poses · '+safe(a.poses.map(p=>p.join(' / ')).join(', '))+'<br>Interfaces · '+safe(a.interfaces.join(', '))+'</p>':'')+
@@ -551,26 +553,26 @@ const AgentRoute=(()=>{
   const short=x=>clean(x).slice(0,310);
   const leads=ids.slice(0,4).map(id=>{
    const r=records.get(id),p=a.picks.find(v=>v.id===id);
-   return {id,robot:r.robot,title:r.title,version:r.version,kind:r.kind,source:r.source,feature:short(r.feature||r.operation),limit:short(r.limit),
+   return {id,robot:r.robot,lesson:'lesson/'+r.robot,title:r.title,version:r.version,kind:r.kind,source:r.source,feature:short(r.feature||r.operation),limit:short(r.limit),
     packet:'agent/robot_packets/'+r.robot+'.json',context:'docs/game_'+r.robot.slice(0,4)+'.md',
     reason:p?.why,verify:p?.unconfirmed?.length?p.unconfirmed:undefined}
   });
   return {task:a.task||'request',priority:a.priority||'must',outcome:a.outcome,target:a.target,rule:a.rule,page:a.page,dependencies:a.dependencies,
-   functions:a.functions,exclude:a.exclude,transfer:a.transfer,matrix,leads,practices:a.guidance.map(id=>practices.get(id)),tests:a.tests,
+   functions:a.functions,exclude:a.exclude,transfer:a.transfer,matrix,leads,consult:ArchPlan.consult(a),practices:a.guidance.map(id=>practices.get(id)),tests:a.tests,
    next:!matrix.length?'No automatic rule match. Explain the physical analogy and widen the search by function and piece.':
     second<0?'Search another team or document the unresolved evidence gap.':'Check the two teams against the same operating conditions. Search outside the leads.',
    retained:a.evidence,interfaces:a.interfaces,drives:a.drives,bodies:a.bodies,poses:a.poses,studies:a.studies}
  }
- function template(a){
-  return {task_id:a.task,source_id:'',source_fact:'',rival_id:'',rival_fact:'',
+ function template(a,tree=false){
+  return {task_id:a.task,source_id:'',source_fact:'',rival_id:'',rival_fact:'',...(tree?{tree:{...ArchPlan.treeTemplate}}:{}),
    matrix:a.decision_rules.map(id=>({id,decision:'',reason:''})),...(!a.decision_rules.length?{search_basis:''}:{}),
    practice_id:'',application:'',tradeoff:'',flip_test:''}
  }
  function assignment(a){
   const request={...a,task:'request',priority:'must'};
-  return {...dossier(request),scope:'Existing design research only. No run approvals.',steps,
-   review:{revision:'',target:'',evidence:template(request)},
-   instructions:'Fill review with the model revision, measurable target and decision. Use node agent.mjs record ID to check each lead. '+criteria+' Use Check completed task in the decision matrix or run node agent.mjs review on the completed JSON.'}
+  return {...dossier(request),tree_contract:1,scope:'Existing design research only. No run approvals.',steps,
+   review:{revision:'',target:'',evidence:template(request,true)},
+   instructions:'Fill review with the model revision, measurable target and decision. Use node agent.mjs record ID to check each lead. In evidence.tree select a pass 2 decision ID, repeat the source_id, give lesson/ROBOT_ID, quote 4–18 words from that lesson detail in observation, and explain the effect on this design. Find the lesson in the knowledge tree, map/nodes.jsonl or node agent.mjs tree lesson/ROBOT_ID. '+criteria+' Use Check completed task in the decision matrix or run node agent.mjs review on the completed JSON.'}
  }
  const criteria='Give source_fact and rival_fact as exact spans of 4–18 words from feature or operation. Check the full source before transferring. Use different teams across the comparison. For a rival gap, set rival_id to null, omit rival_fact and give gap describing the search, the missing condition and a test. Include screened_id for a rejected outside team when another team was suggested. For every triggered matrix ID set decision to apply or reject and give a distinct reason tied to the task constraint. For no matches use matrix:[] and explain the analogy in search_basis. Use a listed practice_id or justify an alternate BP in practice_basis. Explain each decision, application, tradeoff and observable flip_test in at least four distinct words. A shortlist is not a ranking of performance.';
  const prompt='Use map/work-N.json for each task in map/queue.jsonl. Return map/evidence-template.json filled in as the top-level evidence_checks array next to result and concepts. Include one row per must task. Omit this array for questions. Match source_id and robot_id to the mechanism choice. Look up exact source IDs in map/observations.jsonl and use only image IDs in research/images.json. Inspect sibling records. Ask a decision-changing question if no primary source fits. '+criteria;
@@ -617,7 +619,7 @@ const AgentRoute=(()=>{
   }
   if(errors.length)throw Error('Review the task evidence. '+errors.join(' '))
  }
- function review({outcome,review:entry}={}){
+ function review({outcome,review:entry,tree_contract}={}){
   if(![outcome,entry?.revision,entry?.target].every(x=>clean(x)))throw Error('Supply the physical task in outcome and fill review.revision and review.target.');
   // Search filters and editable suggestions cannot remove a triggered rule
   // or narrow the independent comparisons for an existing design.
@@ -626,6 +628,7 @@ const AgentRoute=(()=>{
   validate([route],{evidence_checks:[c],result:{mechanism_choices:[
    {task_id:'request',source_id:source?.id,robot_id:source?.robot}
   ]}});
+  if(tree_contract===1||c.tree)ArchPlan.verifyTree(c.tree,2,[c.source_id]);
   return {preflight:'existing design evidence only',outcome,review:entry,
    next:(c.rival_id===null?'Resolve the comparison gap. ':'')+steps[3]}
  }
@@ -633,16 +636,17 @@ const AgentRoute=(()=>{
   const next=k===5?steps[3]:Matrix.nextTask(a,k);
   return a.evidence?.rival_id===null?next+' Revisit the recorded comparison gap before relying on this decision.':next
  }
- function write(out,paths,k,contract){
+ function write(out,paths,k,contract,tree=false){
   const put=(n,v)=>out[n]=new TextEncoder().encode(JSON.stringify(v));
   paths.forEach((a,i)=>put('map/work-'+(i+1)+'.json',{...(k===5?assignment(a):dossier(a)),step:action(a,k)}));
-  if(k===1&&contract)put('map/evidence-template.json',paths.filter(a=>a.priority==='must').map(template))
+  if(k===1&&contract)put('map/evidence-template.json',paths.filter(a=>a.priority==='must').map(a=>template(a,tree)))
  }
  function trail(c){
   if(!Array.isArray(c?.matrix))return '';
   const link=(id,fact)=>'<a href="#tree/'+encodeURIComponent(id)+'">'+esc(records.get(id)?.robot||String(id))+'</a> · '+esc(String(fact||''));
   return '<p><b>Recorded observations</b><br>'+link(c.source_id,c.source_fact)+'<br>'+
    (c.rival_id?link(c.rival_id,c.rival_fact):'Evidence gap · '+esc(String(c.gap||'')))+'</p>'+
+   (c.tree?'<p><a href="#tree/'+encodeURIComponent(c.tree.lesson)+'">Robot lesson</a> · '+esc(String(c.tree.observation))+'<br>'+esc(String(c.tree.effect))+'</p>':'')+
    c.matrix.map(r=>'<p><b>'+esc(String(r?.id))+' · '+esc(String(r?.decision))+'</b> '+esc(String(r?.reason))+'</p>').join('')+
    (!c.matrix.length?'<p>Search basis · '+esc(String(c.search_basis))+'</p>':'')+'<p>'+esc(String(c.tradeoff))+'</p>'
  }

@@ -241,10 +241,18 @@ const quote=id=>observations.find(r=>r.id===id).feature.split(/\s+/).slice(0,7).
 const source={robot_id:rid,source_id:sid};
 const method=item('mechanism_choices',{...source,task_id:'pickup'});
 const analogy=item('analogy_checks',source);
+const guide=JSON.parse(txt(library['map/architecture.json']));
+assert.equal(guide.pass,2);
+assert.ok(guide.walk.some(x=>x.id==='buffer'));
+assert.ok(guide.candidates.some(x=>x.id==='bulk-drum'));
+const catalog=new Map(txt(library['map/nodes.jsonl']).split('\n').map(s=>{const x=JSON.parse(s);return [x.id,x]}));
+const lesson='lesson/'+rid;
+const consult=(decision,s)=>({decision,source_id:sid,lesson,observation:s.split(/\s+/).slice(0,6).join(' '),effect:'Recheck the transfer path with a full hopper'});
+const architectures=options.map((o,i)=>({option_id:o.id,family:['bulk-drum','bulk-lanes','relay-feed','original'][i],rival:i?'bulk-drum':'bulk-lanes',legal:'pass',coverage:'pass',capacity:i===3?'blocked':'pass',constraint:o.family+' must fit under the bumper plane',tradeoff:'Additional controls may delay the first cycle',reopen:'Reopen if clearance fails under load',playoff_margin:null}));
 const research={packaging:options.map((o,i)=>({option_id:o.id,route:i?'raised':'low-direct',stowed_in:12+i,working_in:16,release_in:12,storage_center_in:10,handoffs:1,packaging:'Path over frame with battery below',cost:'More moving mass and cycle time',flip:'Switch after two dropped pieces'})),result:{...result,selected_robots:[rid],source_ids:[sid],image_observations:[item('image_observations',{image_id:DB.robots.find(x=>x.id===rid).images[0].id})],
  architecture_options:options,selected_architecture:'A0',mechanism_choices:[method],analogy_checks:[analogy],premise_challenge:'Recheck the pickup',
  comparison:options.map((o,i)=>item('comparison',{option_id:o.id,nominal:10-i,adverse:8-i,direction:'higher'}))},
- checkpoint:{...cp,alliance:alliance(options)},evidence_checks:[{task_id:'pickup',source_id:sid,rival_id:rival,practice_id:work.practices[0].id,source_fact:quote(sid),rival_fact:quote(rival),
+ checkpoint:{...cp,alliance:alliance(options),architectures},evidence_checks:[{tree:consult('buffer',catalog.get(lesson).detail),task_id:'pickup',source_id:sid,rival_id:rival,practice_id:work.practices[0].id,source_fact:quote(sid),rival_fact:quote(rival),
  matrix:row.matrix.map(r=>({...r,decision:'apply',reason:r.id==='bulk'?'Avoid a single lane bottleneck at handoff':'Measure ground clearance under bumper deflection'})),
  application:'Keep the full width through handoff',tradeoff:'Independent drives add wiring and mass',flip_test:'Switch if two of ten ground pickups fail'}],
  concepts:options.map(o=>({option:o.id,name:o.family,risk:'Stall',reason:'Test',frame:[27,28,4],motors:9,dof:1,path:[[0,0,0],[1,0,0]],
@@ -256,12 +264,16 @@ for(const bad of [undefined,[],research.packaging.map(r=>({...r,route:'raised'})
 }
 const parse=(change,legacy=false)=>{
  const copy=structuredClone(research),rec=structuredClone(stored());
- if(legacy)delete rec.brief.route_contract;
+ if(legacy){delete rec.brief.route_contract;delete rec.brief.tree_contract}
  change(copy.evidence_checks[0]);
  return P.parseReply(JSON.stringify({...copy,ticket:j().ticket,pass:2}),rec)
 };
 assert.doesNotThrow(()=>parse(c=>{delete c.matrix;delete c.source_fact},true));
 for(const [change,why] of [
+ [c=>delete c.tree,/Knowledge tree/],
+ [c=>c.tree.decision='failure',/Knowledge tree/],
+ [c=>c.tree.lesson='lesson/2026-125',/Knowledge tree/],
+ [c=>c.tree.observation='Unsupported feature from a different version',/Knowledge tree/],
  [c=>delete c.matrix,/matrix rule/],
  [c=>c.matrix.reverse().pop(),/matrix rule/],
  [c=>c.matrix[0].decision='checked',/apply or reject/],
@@ -272,7 +284,12 @@ for(const [change,why] of [
  [c=>c.rival_id=null,/screened_id/]
 ]){assert.throws(()=>parse(change),why);check(1,'handoff')}
 assert.doesNotThrow(()=>parse(c=>{c.rival_id=null;c.screened_id=rival;c.gap='No comparable piece geometry found, measure slip';delete c.rival_fact}));
+for(const change of [p=>p.architectures.pop(),p=>p.architectures[0].legal='blocked',p=>p.architectures[0].rival='fake']){
+ const copy=structuredClone(research);change(copy.checkpoint);
+ assert.throws(()=>P.parseReply(JSON.stringify({...copy,ticket:j().ticket,pass:2}),stored()),/Archetype selection/);check(1,'handoff')
+}
 await submit(research);check(2,'decision');
+await assert.rejects(decide({choice:'A3'}),/Blocked architecture/);
 await decide({choice:'A0',layout:j().concepts[0]});check(2,'handoff');
 await submit({result:{questions:[queryRow]}});check(2,'needs_input');
 await decide({...j().reopen,revise:'archetype',note:'Different roller test'});
@@ -281,6 +298,7 @@ await submit(research);check(2,'decision');
 await decide({choice:'A0'});check(2,'handoff');
 const integrated=await packet(),prior=JSON.parse(txt(integrated['map/work-1.json']));
 assert.equal(prior.retained.rival_id,rival);
+assert.equal(JSON.parse(txt(integrated['map/architecture.json'])).comparison.options[3].status,'blocked');
 assert.equal(prior.retained.source_id,sid);
 assert.deepEqual(prior.retained.matrix,research.evidence_checks[0].matrix);
 assert.ok(prior.leads.every(r=>integrated[r.packet]));
@@ -298,7 +316,7 @@ const master={title:'Test model',datum:'fixture',dimension_basis:'mm',stow_note:
 const diagram='\x60\x60\x60mermaid\nflowchart TD\n A --> B\n\x60\x60\x60';
 const concept={...result,diagram_markdown:diagram,recommendation_markdown:'b6 pickup fixture only. '.repeat(26)+diagram};
 const physical={...cp,qualification:{constraint:'time',impact:'1 point',fallback:'slow'}};
-const layout={result:{...concept,integration_checks:[item('integration_checks',{})],mechanism_choices:[method],analogy_checks:[analogy]},master,checkpoint:{...physical,bodies:['b6']}};
+const layout={result:{...concept,integration_checks:[item('integration_checks',{})],mechanism_choices:[method],analogy_checks:[analogy]},master,checkpoint:{...physical,tree:consult('contact',catalog.get(lesson).limit),bodies:['b6']}};
 const impossible=structuredClone(layout);impossible.master.poses[0].checks[0].max_mm=5;
 await submit(impossible);check(3,'decision');assert.equal(j().poses.status,'FAIL');
 await assert.rejects(decide({}),/failed dimensions/);
@@ -308,14 +326,14 @@ await decide({});check(3,'handoff');
 // Synthetic roller, same motor and reduction choices under two load conditions.
 const studies=[12,24].map((drag_N,i)=>({body:'b6',kind:'intake',counts:[1],motor:'Kraken X60',reductions:[2,3],voltage:12.5,resistance_ohm:.018,other_A:i?110:55,efficiency:.8,stator_A:60,supply_A:40,min_bus_V:7.5,basis:'Synthetic roller fixture',travel_mm:300,drive_m_s:.1,target_m_s:.8,drag_N}));
 assert.equal(studies.length,2);
-const calc={result:{...result,findings:[]},studies,checkpoint:{...physical,bounds:[{body:'b6',value:1,unit:'m/s',basis:'Fixture'}]}};
+const calc={result:{...result,findings:[]},studies,checkpoint:{...physical,tree:consult('energy',catalog.get(sid).test),bounds:[{body:'b6',value:1,unit:'m/s',basis:'Fixture'}]}};
 const stall=structuredClone(calc);stall.studies[0].drag_N=9999;
 await submit(stall);check(4,'decision');assert.ok(j().analysis.every(s=>!s.pick));
 await assert.rejects(decide({checks:[]}),/No passing variant/);
 await decide({revise:'engineering',note:'Revise load'});check(3,'handoff');
 await submit(calc);check(4,'decision');assert.ok(j().analysis.every(s=>s.pick));
 await decide({checks:j().analysis.map(s=>({body:s.body,status:'local'}))});check(4,'handoff');
-const release={result:{...concept,findings:[]},checkpoint:{...physical,checks:j().analysis.map((s,i)=>({study:i+1,body:s.body,reduction:s.pick.reduction,motors:s.pick.motors,consequence:'Fixture'}))}};
+const release={result:{...concept,findings:[]},checkpoint:{...physical,tree:consult('trial',catalog.get(sid).limit),checks:j().analysis.map((s,i)=>({study:i+1,body:s.body,reduction:s.pick.reduction,motors:s.pick.motors,consequence:'Fixture'}))}};
 const issue=structuredClone(release);issue.result.findings=[item('findings',{severity:'blocking'})];
 assert.match(await submit(issue),/blocking findings/);check(4,'handoff');
 await submit(release);check(5,'complete');

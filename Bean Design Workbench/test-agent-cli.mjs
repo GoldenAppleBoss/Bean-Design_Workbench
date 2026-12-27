@@ -41,6 +41,12 @@ try{
  const rival=E.summary('study6-2026-125:construction')
  const link=invoke(['record',source.id])
  assert.equal(link.record.id,source.id)
+ const lesson=invoke(['tree','lesson/'+source.robot])
+ assert.ok(link.trace.history.some(x=>x.to===lesson.node.id))
+ assert.ok(invoke(['matrix','2']).walk.some(x=>x.id==='choice'))
+ assert.doesNotMatch(JSON.stringify(invoke(['matrix','1'])),/2026-|archetype\//)
+ invoke(['tree','bad-node'],/Unknown tree/)
+ assert.equal(invoke(['path','archetype/bulk-drum','2026-2910']).steps[0].relation,'partial analogy')
  assert.equal(link.record.feature,E.summary(source.id).feature)
  assert.match(link.provenance.packet,/2026-2910\.json$/)
  invoke(['record','missing-source'],/Unknown mechanism/)
@@ -83,6 +89,8 @@ try{
  review.revision='Dumper F3'
  review.target='Maintain 12 balls per second through a loaded primer'
  review.evidence={...good.evidence_checks[0],task_id:'request'}
+ inspect(/Knowledge tree/)
+ review.evidence.tree={decision:'buffer',source_id:source.id,lesson:lesson.node.id,observation:lesson.node.detail.split(/\s+/).slice(0,7).join(' '),effect:'Test if the same priority holds with our schedule.'}
  assert.equal(inspect().review.revision,review.revision)
  direct.matrix=[]
  review.evidence.matrix=[]

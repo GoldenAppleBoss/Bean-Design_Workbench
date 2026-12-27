@@ -11,6 +11,20 @@ node agent.mjs record study6-2026-125:construction
 
 Read the records for the chosen source and a competing team. Fill in `review` in the JSON, then choose **Check completed task** in the decision matrix or run `node agent.mjs review task.json`. These checks run locally. Save the completed JSON with the design. A CAD handoff includes the equivalent file at `map/work-1.json`. Keep working files outside version control.
 
+Open **Robot library → Knowledge tree** to follow a decision through an archetype, its physical analogies, rival designs, source limits and tests. Use the paired selectors on **Agent → Decision matrix** to compare designs side by side. The same graph is in the downloadable vault and available offline from this directory.
+
+```sh
+node agent.mjs matrix 2
+node agent.mjs tree decision/buffer
+node agent.mjs tree archetype/bulk-drum
+node agent.mjs tree lesson/2026-2910
+node agent.mjs path archetype/bulk-drum 2026-2910
+```
+
+In a tree entry, open **Trace a connection** to find a second record and inspect each step, including the direction of backlinks. Check both port records for documented handoffs. Discovery cues and team relationships require independent verification.
+
+New runs check an engineering observation from the tree on passes 2–5. Review legality, required-task coverage and capacity before scoring competing options. A blocked option cannot be selected. Unknown means further evidence is needed. Historical runs retain their original approval format.
+
 For a design run ZIP use `node agent.mjs next task.zip` to see the current pass, then add a task ID to select another action. Use `node agent.mjs check task.zip reply.json` to preflight new pass 2 evidence before import. Workbench validates the complete reply and records human approvals. The checks verify references and decision coverage. Engineering judgment and physical tests remain necessary. See the [agent workflow](../AGENTS.md) and [library map](src/AGENT_MAP.md).
 
 ## Dumper F3

@@ -92,11 +92,23 @@ function createPrecedentSearch(records,terms){
  for(const d of documents)weight(d.v);
  const byID=new Map(documents.map(d=>[d.r.id,d]));
  const order=(a,b)=>b.score-a.score||(a.d.r.id===b.d.r.id?0:a.d.r.id<b.d.r.id?-1:1);
- function interpret(text){
+ // Consume only coordinated mechanism names. A comma without a final
+ // conjunction, a new verb or a new clause ends the negative scope.
+ const mechanism=/\b(?:shoot\w*|launch\w*|throw\w*|fir(?:e|ing)|hand ?off\w*|transfer\w*|regrip\w*|regrasp\w*|elevator\w*|wrist\w*|vision|camera\w*|sensor\w*|pneumatic\w*|turret\w*|climb\w*|hopper\w*|bulk storage|spindexer\w*)\b/g;
+ const item='(?:an? |the )?'+mechanism.source;
+ const negative=/\b(?:no|not|neither|without|avoid(?:ing)?|instead of|rather than|do not|don['’]t|can['’]t|cannot|never) (?:using |needing |having to )?/;
+ const exclusions=new RegExp(negative.source+item+'(?:(?:, *'+item+')*(?:,? (?:and|or|nor) '+item+')+)?','g');
+ function interpret(text,legacy=false){
   const excluded=[];
-  const positive=clean(text).replace(/\b(?:no|not|without|avoid(?:ing)?|instead of|rather than|do not|don['’]t|can['’]t|cannot|never)\s+(?:using |needing |having to )?(?:an? |the )?(shoot\w*|launch\w*|throw\w*|fir(?:e|ing)|hand ?off\w*|transfer\w*|regrip\w*|regrasp\w*|elevator\w*|wrist\w*|vision|camera\w*|sensor\w*|pneumatic\w*|turret\w*|climb\w*)\b/g,(_,word)=>{
+  const positive=legacy?clean(text).replace(/\b(?:no|not|without|avoid(?:ing)?|instead of|rather than|do not|don['’]t|can['’]t|cannot|never)\s+(?:using |needing |having to )?(?:an? |the )?(shoot\w*|launch\w*|throw\w*|fir(?:e|ing)|hand ?off\w*|transfer\w*|regrip\w*|regrasp\w*|elevator\w*|wrist\w*|vision|camera\w*|sensor\w*|pneumatic\w*|turret\w*|climb\w*)\b/g,(_,word)=>{
    const id=/^(shoot|launch|throw|fir)/.test(word)?'launch':/^(hand|transfer|reg)/.test(word)?'pass':/^(vision|camera|sensor)/.test(word)?'sense':word.replace(/s$/,'');
    excluded.push(id);return ' '
+  }):clean(text).replace(exclusions,phrase=>{
+   for(const word of phrase.match(mechanism)){
+    const id=/^(shoot|launch|throw|fir)/.test(word)?'launch':/^(hand|transfer|reg)/.test(word)?'pass':/^(vision|camera|sensor)/.test(word)?'sense':/^climb/.test(word)?'climb':word.replace(/s$/,'');
+    excluded.push(id)
+   }
+   return ' '
   });
   const physical=positive.replace(/\bcent(?:er|re) of (?:gravity|mass)\b/g,'mass distribution').replace(/\bnon (?:spherical|round)\b/g,'irregular');
   const ids=vocabulary.filter(([,,re])=>re.test(physical)).map(x=>x[0]);
