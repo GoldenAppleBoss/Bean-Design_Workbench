@@ -50,7 +50,7 @@ preview.traverse((o) => {
   parts += o.userData.records.length;
   faces += o.geometry.index.count / 3;
 });
-assert.equal(parts, 3597);
+assert.equal(parts, 3697);
 assert(faces < 300000);
 for (let i = 0; i < 30; i++) {
   c.step();

@@ -396,7 +396,10 @@ export class Match {
         ? panel
           ? 0.49
           : 0.25
-        : Math.max(0.006, p.z - (b.f3 ? 0.004 : 0.017)),
+        : Math.max(
+            0.006,
+            p.z - (b.f3 ? 0.004 : b.m.id === "summit" ? 0 : 0.017),
+          ),
     ];
     this.field.acquire?.(b, p, pickup);
     if (b.manta) mantaIndex(b, p.caught ? { ...p, source: true } : p);

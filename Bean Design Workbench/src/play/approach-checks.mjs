@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { Match } from "./engine.mjs";
+import { intakeSpeed2910 } from "./beforecore.mjs";
 import {
   approach,
   mouth,
@@ -116,7 +117,13 @@ for (const sign of [-1, 1])
       const y = sign * (opening((yaw * Math.PI) / 180) + delta);
       r.vx = 1;
       const ball = gate.drop(
-          r.x + rollerReach((yaw * Math.PI) / 180),
+          r.x +
+            rollerReach(
+              (yaw * Math.PI) / 180,
+              0.07366,
+              0.07366,
+              r.m.id === "biobean",
+            ),
           r.y + y,
           0.07366,
         ),
@@ -148,8 +155,9 @@ for (const [x, y, turn] of [
   const angle = b.mouth;
   m.drive(b, { x, y, turn, intake: true });
   assert(!b.acquiring && b.mouthTo === 1);
-  assert.equal(b.requestX, x * b.speed);
-  assert.equal(b.requestY, y * b.speed);
+  const speed = Math.min(b.speed, intakeSpeed2910 / Math.hypot(x, y));
+  assert(Math.abs(b.requestX - x * speed) < 1e-9);
+  assert(Math.abs(b.requestY - y * speed) < 1e-9);
   assert.equal(b.requestYaw, 0);
   assert.equal(b.stickRate, turn);
   m.drive(b, { fold: true });

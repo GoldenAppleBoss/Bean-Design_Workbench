@@ -1,4 +1,8 @@
 import { clamp } from "./math.mjs";
+import {
+  startPassive as begin2910,
+  stepPassive as advance2910,
+} from "./mounted.mjs";
 import { batteryReview } from "./bio-service.mjs";
 import { launchTrack } from "./bio-motion.mjs";
 import { barnPose } from "./bio-barn.mjs";
@@ -9,7 +13,8 @@ import { channels, cargoPos } from "./mechanisms.mjs";
 import { advanceHang } from "./climbing.mjs";
 import { launcher } from "./bio-shot.mjs";
 import {
-  mouth,
+  mouth as legacyMouth,
+  advanceTransfer,
   seedPose,
   pickPose,
   seedShape,
@@ -278,7 +283,105 @@ function crystals(b) {
       "The robot and piece use the same Crystal Caverns study trajectory. Hook, wrist and lift positions are design values.",
   };
 }
+// Contact-derived trajectory only for the mounted intake. The retained
+// rear rail uses the original metered station and launch models.
+function intakeStudy() {
+  const state = begin2910({ forward: 0.87, speed: 1.4, tread: 2.15 });
+  state.mounted2910 = true;
+  const rows = [];
+  while (true) {
+    const bed = Math.max(
+      0,
+      state.ground.g || 0,
+      ...state.beds.map((p) => p.g || 0),
+    );
+    const closure = Math.max(0, (state.top.g || 0) + bed);
+    rows.push([
+      state.forward,
+      state.side,
+      state.z,
+      state.yaw,
+      1 - (0.8 * closure) / 0.14732,
+    ]);
+    if (state.status !== "feed") break;
+    advance2910(state, 1 / 1200);
+  }
+  if (state.status !== "ready")
+    throw Error("2910 capture failed " + state.fault);
+  const over = state.age,
+    mouth = {
+      over,
+      rear: over + legacyMouth.rear - legacyMouth.over,
+      front: over + legacyMouth.front - legacyMouth.over,
+      time: legacyMouth.time,
+    };
+  // Run the proximity checks and yaw relaxation in the same metered
+  // transport as the game. A sensor fault or loss of contact blocks playback.
+  const stations = [0, 1].map((j) => {
+    const f = {
+      j,
+      side: state.side,
+      spin: state.omega,
+      yaw: state.yaw,
+      passive: state,
+      size: 147.32,
+      armed: true,
+      entered: true,
+      age: legacyMouth.over,
+      crossing: [state.forward, state.side, state.z],
+      transferred: true,
+    };
+    const b = {
+      load: j + 1,
+      seedCenters: j ? [rail.rear, rail.door] : [rail.door],
+      seedSides: j ? [0, f.side] : [f.side],
+      seedYaws: j ? [0, f.yaw] : [f.yaw],
+      mouth: 1,
+      deploy: 0,
+      rpm: feedRPM,
+      acquiring: f,
+    };
+    const axis = [{ pos: f.crossing, yaw: f.yaw }];
+    for (let i = 0; i < 350; i++) {
+      const outcome = advanceTransfer(b, 0.001);
+      if (f.fault) throw Error("2910 handoff failed " + f.fault);
+      axis.push({ pos: pickPose(f), yaw: f.yaw });
+      if (outcome === "seated") return axis;
+    }
+    throw Error("2910 magazine seat not reached");
+  });
+  function pickup(age, j) {
+    if (age < over) {
+      const at = Math.max(0, age * 1200),
+        i = Math.min(rows.length - 2, Math.floor(at));
+      const [x, y, z, yaw, scale] = rows[i].map(
+        (v, k) => v + (rows[i + 1][k] - v) * (at - i),
+      );
+      return {
+        pos: [x - 1.4 * Math.min(0, age), y, z],
+        type: "seed",
+        rotation: [0, 0, -yaw],
+        scale: [1, 1, scale],
+        held: false,
+      };
+    }
+    const axis = stations[j],
+      i = Math.min(axis.length - 1, Math.round(1000 * (age - over)));
+    const { pos, yaw } = axis[i];
+    const [angle, scale] = seedShape(pos[0], 0, pos[2], true);
+    return {
+      pos,
+      type: "seed",
+      rotation: [0, angle, -yaw],
+      scale: [1, 1, scale],
+      held: i === axis.length - 1,
+    };
+  }
+  return { mouth, pickup, side: state.side, yaw: stations[0].at(-1).yaw };
+}
 function seeds(b) {
+  const transfer = b.bioRevision === 6.7 ? intakeStudy() : null,
+    mouth = transfer?.mouth || legacyMouth;
   const archived = b.bioRevision === 2 || b.bioRevision === 3;
   const earlier = b.bioRevision && b.bioRevision < 5.4;
   const deploy = archived ? 0.56 : earlier ? 0.95 : mouth.time,
@@ -306,12 +409,23 @@ function seeds(b) {
     ];
   }
   function feed(age, j) {
-    const station = feedStation({ age, j });
+    const station = feedStation({
+      age: age - mouth.over + legacyMouth.over,
+      j,
+    });
     const duration = j ? mouth.front : mouth.rear;
     b.rollerAngle +=
-      ((feedRPM * Math.PI) / 30) * duration * s(age, 0, duration);
+      (transfer ? 2.15 / 0.0262 : (feedRPM * Math.PI) / 30) *
+      duration *
+      s(age, 0, duration);
     b.roller = b.rollerAngle;
-    b.indexAngle += (rail.door - Math.max(station, -0.03)) / 0.033748;
+    // The fixed D shaft drives R from first contact through the handoff.
+    const approach = transfer
+      ? 0.59 * 2.15 * Math.max(0, Math.min(age, mouth.over))
+      : 0;
+    b.indexAngle +=
+      (approach + rail.door - Math.max(station, -0.03)) /
+      (transfer ? 0.0242 : 0.033748);
     b.meterAngle += Math.max(0, 0.042 - station) / 0.033748;
   }
   const runs = [
@@ -327,7 +441,7 @@ function seeds(b) {
         step(
           "Feed Seed",
           mouth.rear,
-          "Guide the Seed past the belts and split.",
+          "Follow the transfer into the rear pocket.",
         ),
         step(
           "Hold Seed",
@@ -372,26 +486,32 @@ function seeds(b) {
             down ** 2 / (2 * ramp) -
             Math.max(0, f - ramp));
         if (f > 0) return flight("silo", f);
-        const pos =
-          k < 0
-            ? pickPose({
-                age: Math.max(0, t - deploy),
-                j: 0,
-                side: 0,
-                forward: mouth.face,
-                z: 0.07366,
-              })
-            : seedPose(station, b.deploy);
-        // Start outside the lift sweep and approach at 1 m/s instead of
-        // opening the intake directly onto a stationary Seed.
-        if (t < deploy) pos[0] += Math.min(mouth.wait - mouth.face, deploy - t);
-        const [angle, scale] = seedShape(pos[0], b.deploy, pos[2]);
+        if (k < 0 && transfer) return [transfer.pickup(t - deploy, 0)];
+        if (k < 0) {
+          const pos = pickPose({
+            age: Math.max(0, t - deploy),
+            j: 0,
+            side: 0,
+            forward: mouth.face,
+            z: 0.07366,
+          });
+          if (t < deploy)
+            pos[0] += Math.min(mouth.wait - mouth.face, deploy - t);
+          return [egg(pos, false)];
+        }
+        const pos = seedPose(
+          station,
+          b.deploy,
+          transfer?.side || 0,
+          !!transfer,
+        );
+        const [angle, scale] = seedShape(pos[0], b.deploy, pos[2], !!transfer);
         return [
           {
             pos,
             type: "seed",
             scale: [1, 1, scale],
-            rotation: [0, angle, 0],
+            rotation: [0, angle, -(transfer?.yaw || 0)],
             held: k >= 0,
           },
         ];
@@ -428,8 +548,8 @@ function seeds(b) {
         feed(v, 1);
         return [u, v].flatMap((age, j) => {
           if (age < -0.25) return [];
-          const duration = j ? mouth.front : mouth.rear,
-            held = age >= duration;
+          if (transfer) return [transfer.pickup(age, j)];
+          const held = age >= (j ? mouth.front : mouth.rear);
           const pos = held
             ? seedPose(j ? rail.front : rail.rear, 0)
             : pickPose({
@@ -460,10 +580,11 @@ function seeds(b) {
         const next =
           rail.rear + (rail.front - rail.rear) * s(t, 1.03, rail.transferTime);
         b.indexAngle =
-          -(forward - rail.front + Math.max(0, next + 0.03)) / 0.033748;
+          -(forward - rail.front + Math.max(0, next + 0.03)) /
+          (transfer ? 0.0242 : 0.033748);
         b.meterAngle = -(Math.min(0.042, next) - rail.rear) / 0.033748;
-        const list = [egg(seedPose(next, 0), true)];
-        if (f <= 0) list.push(egg(seedPose(forward, 0), true));
+        const list = [egg(seedPose(next, 0, 0, !!transfer), true)];
+        if (f <= 0) list.push(egg(seedPose(forward, 0, 0, !!transfer), true));
         else list.push(...flight("door", f));
         return list;
       },
@@ -521,7 +642,7 @@ function seeds(b) {
   }
   if (b.bioService) runs.push(batteryReview(b, reset));
   function egg(pos, held) {
-    const [angle, scale] = seedShape(pos[0], 0, pos[2]);
+    const [angle, scale] = seedShape(pos[0], 0, pos[2], !!transfer);
     return {
       pos,
       type: "seed",

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { Match, lineup } from "./engine.mjs";
+import { intakeSpeed2910 } from "./beforecore.mjs";
 import { seated, opening } from "./bio-pick.mjs";
 const misses = [];
 let total = 0,
@@ -55,7 +56,10 @@ for (const slot of [0, 1])
           f?.initial,
         ]);
       if (f) {
-        assert(Math.abs(f.initial.speed - b.speed) < 0.01);
+        assert.equal(intakeSpeed2910, 3.3);
+        assert(
+          Math.abs(f.initial.speed - Math.min(b.speed, intakeSpeed2910)) < 0.01,
+        );
         assert(Math.abs(f.initial.side - offset / 1000) < 0.001);
         assert(
           !f.passive.freeTicks &&
@@ -70,7 +74,7 @@ for (const slot of [0, 1])
         );
         assert(f.passive.firstRoller != null && f.entered && !f.reverse);
         assert(
-          f.passive.seedCompression < 0.02 && f.passive.peakClosure < 0.025,
+          f.passive.seedCompression < 0.02 && f.passive.peakClosure < 0.02,
         );
         min = Math.min(min, f.initial.speed);
         max = Math.max(max, f.initial.speed);

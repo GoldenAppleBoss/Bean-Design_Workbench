@@ -1,0 +1,13 @@
+{
+  "version": 27,
+  "bytes": 927390910,
+  "defs": 13112972,
+  "refs": 14787182,
+  "bodies": 1908,
+  "products": 1178,
+  "mounts": 3707,
+  "cylinders": 34300,
+  "occurrences": 3697,
+  "subsystems": 10,
+  "stepHash": "d1c875eb87a6cb6ba9b7d341bf364bb902aace5c79b24ec1e87e5305e638b3af"
+}

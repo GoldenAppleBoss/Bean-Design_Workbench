@@ -100,7 +100,7 @@ for (const [route, name] of hub.projects) {
     assert.equal(
       JSON.parse(gunzipSync(fs.readFileSync("dist/assets/robots/onyx-r9.bin")))
         .items.length,
-      3597,
+      3697,
     );
     assert.match(data, /<title>Onyx v27/);
   } else

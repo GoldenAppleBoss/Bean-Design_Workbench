@@ -1,0 +1,298 @@
+ID,Previous,Current,Installed,Source
+S1209,Custom per installed record,Custom per installed record,R wrist output trunnion,"Custom · Clock both drive flats to +X. Flat at 0.354 in shaft, 0.356 in socket. Full journal radius 0.405 in, bushing 0.407 in. LOCTITE 638 on drive lands for axial retention. Mask journal. Verify bond and fits under axial shock."
+S1210,Machined or modified,Machined or modified,Wrist bridge S1210,Balanced laminate with axial cap plies. Seal edges and lap bearing seats. Verify transverse compression and fit.
+S1211,Custom per installed record,Custom per installed record,Inboard Feed axle,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+S1212,Machined or modified,Machined or modified,"Transfer core, balanced annular pockets","Turn concentric reliefs from both faces, using a qualified internal trepan tool. Leave .105 rim and .420 central web. Verify runout, balance and loaded pinch deflection."
+S1215,Custom per installed record,Custom per installed record,Foam band,Custom · Cut or form to the installed envelope. Specify attachment and finished thickness.
+S1216,Custom per installed record,Custom per installed record,Foam band,Custom · Cut or form to the installed envelope. Specify attachment and finished thickness.
+S1217,Custom per installed record,Custom per installed record,Foam band,Custom · Cut or form to the installed envelope. Specify attachment and finished thickness.
+S1218,Custom per installed record,Custom per installed record,Foam band,Custom · Cut or form to the installed envelope. Specify attachment and finished thickness.
+S1219,Custom per installed record,Custom per installed record,Foam band,Custom · Cut or form to the installed envelope. Specify attachment and finished thickness.
+S1222,Custom per installed record,Custom per installed record,Jaw pivot bracket · extended bearing foot,Custom · 6061-T6. 0.6550 in seat at 0.400 X and 0.950 in toward the outer jaw from the bracket datum. Thrust relief leaves 0.006 in nominal clearance. Supplier-finished formed bracket.
+S1223,Machined or modified,Machined or modified,32T jaw gear S1223,"Machine to existing tooth module. Preserve bore, backlash and retention, verify servo stall mesh and root fatigue."
+S1224,Custom per installed record,Custom per installed record,Pivot thrust flange,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1225,Cut stock or blank,Cut stock or blank,Upper cheek,Stock · WCP-0196 · Clear 1/4 in sheet. Machine to final thickness and profile.
+S1226,Custom per installed record,Custom per installed record,Distal sleeve bearing,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1227,Cut stock or blank,Cut stock or blank,Lower cheek,Stock · WCP-0196 · Clear 1/4 in sheet. Machine to final thickness and profile.
+S1228,Custom per installed record,Custom per installed record,Distal sleeve bearing,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1229,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1230,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1231,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1232,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1233,Custom per installed record,Custom per installed record,Cheek standoff,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1234,Machined or modified,Machined or modified,Jaw timing pulley S1234,"Keep bore and pulley profiles. Check tooth load, hub creep and backlash at stalled servo."
+S1235,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+S1236,Custom per installed record,Custom per installed record,Cheek standoff,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1237,Custom per installed record,Custom per installed record,Jaw timing pulley,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+S1238,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+S1239,Belt segment,Belt segment,Jaw belt,"Belt schedule · WCP-0623 · One half-profile of 90T × 9 mm HTD 5M, 22T pulley reference. Check tooth form and tension."
+S1240,Belt segment,Belt segment,Jaw belt,"Belt schedule · WCP-0623 · One half-profile of 90T × 9 mm HTD 5M, 22T pulley reference. Check tooth form and tension."
+S1241,Machined or modified,Machined or modified,Jaw drive sleeve S1241,"Bias-reinforced laminate around original telescoping section. Seal and wear coat the inner flats. Measure torque, fit and wear through full travel."
+S1242,Custom per installed record,Custom per installed record,Thrust collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1243,Custom per installed record,Custom per installed record,Hex slide 1,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1244,Custom per installed record,Custom per installed record,Hex liner 1,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1245,Custom per installed record,Custom per installed record,Hex slide 2,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1246,Custom per installed record,Custom per installed record,Hex liner 2,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1247,Custom per installed record,Custom per installed record,Hex slide 3,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1248,Custom per installed record,Custom per installed record,Hex liner 3,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1249,Machined or modified,Custom mandrel,Jaw slide · integral wheel mandrel,"Custom · 0.128 through, 0.370 AF stem, 0.500 AF land, integral shoulder, thread 5/16-18 and lock nut."
+S1250,Custom per installed record,Custom per installed record,Hex liner 4,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1251,Custom per installed record,Removed,,
+S1252,Custom per installed record,Supplier STEP,Flex wheel · WCP-1296 Straight Flex 30A,"Component · WCP-1296 · WCP STEP. 2 in OD × 1 in, 30A, 1/2 in hex. Check wear and squeeze."
+S1253,Custom per installed record,Removed,,
+S1254,Custom per installed record,Removed,,
+S1255,Custom per installed record,Supplier STEP,Flex wheel · WCP-1296 Straight Flex 30A,"Component · WCP-1296 · WCP STEP. 2 in OD × 1 in, 30A, 1/2 in hex. Check wear and squeeze."
+S1256,Custom per installed record,Removed,,
+S1257,Other hardware or unverified,Other hardware or unverified,5-16-18 jam nut,"Hardware specification · 5/16-18 jam nut, 0.500 in across flats and 0.188 in thick. Mates to reduced end of hex slide."
+S1258,Custom per installed record,Custom per installed record,Jaw pivot bracket · extended bearing foot,Custom · 6061-T6. 0.6550 in seat at 0.400 X and 0.950 in toward the outer jaw from the bracket datum. Thrust relief leaves 0.006 in nominal clearance. Supplier-finished formed bracket.
+S1259,Machined or modified,Machined or modified,32T jaw gear S1259,"Machine to existing tooth module. Preserve bore, backlash and retention, verify servo stall mesh and root fatigue."
+S1260,Custom per installed record,Custom per installed record,Pivot thrust flange,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1261,Cut stock or blank,Cut stock or blank,Upper cheek,Stock · WCP-0196 · Clear 1/4 in sheet. Machine to final thickness and profile.
+S1262,Custom per installed record,Custom per installed record,Distal sleeve bearing,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1263,Cut stock or blank,Cut stock or blank,Lower cheek,Stock · WCP-0196 · Clear 1/4 in sheet. Machine to final thickness and profile.
+S1264,Custom per installed record,Custom per installed record,Distal sleeve bearing,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1265,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1266,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1267,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1268,Custom per installed record,Custom per installed record,Spacer collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1269,Custom per installed record,Custom per installed record,Cheek standoff,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1270,Machined or modified,Machined or modified,Jaw timing pulley S1270,"Keep bore and pulley profiles. Check tooth load, hub creep and backlash at stalled servo."
+S1271,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+S1272,Custom per installed record,Custom per installed record,Cheek standoff,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1273,Custom per installed record,Custom per installed record,Jaw timing pulley,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+S1274,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+S1275,Belt segment,Belt segment,Jaw belt,"Belt schedule · WCP-0623 · One half-profile of 90T × 9 mm HTD 5M, 22T pulley reference. Check tooth form and tension."
+S1276,Belt segment,Belt segment,Jaw belt,"Belt schedule · WCP-0623 · One half-profile of 90T × 9 mm HTD 5M, 22T pulley reference. Check tooth form and tension."
+S1277,Machined or modified,Machined or modified,Jaw drive sleeve S1277,"Bias-reinforced laminate around original telescoping section. Seal and wear coat the inner flats. Measure torque, fit and wear through full travel."
+S1278,Custom per installed record,Custom per installed record,Thrust collar,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1279,Custom per installed record,Custom per installed record,Hex slide 1,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1280,Custom per installed record,Custom per installed record,Hex liner 1,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1281,Custom per installed record,Custom per installed record,Hex slide 2,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1282,Custom per installed record,Custom per installed record,Hex liner 2,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1283,Custom per installed record,Custom per installed record,Hex slide 3,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+S1284,Custom per installed record,Custom per installed record,Hex liner 3,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1285,Machined or modified,Custom mandrel,Jaw slide · integral wheel mandrel,"Custom · 0.128 through, 0.370 AF stem, 0.500 AF land, integral shoulder, thread 5/16-18 and lock nut."
+S1286,Custom per installed record,Custom per installed record,Hex liner 4,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+S1287,Custom per installed record,Removed,,
+S1288,Custom per installed record,Supplier STEP,Flex wheel · WCP-1296 Straight Flex 30A,"Component · WCP-1296 · WCP STEP. 2 in OD × 1 in, 30A, 1/2 in hex. Check wear and squeeze."
+S1289,Custom per installed record,Removed,,
+S1290,Custom per installed record,Removed,,
+S1291,Custom per installed record,Supplier STEP,Flex wheel · WCP-1296 Straight Flex 30A,"Component · WCP-1296 · WCP STEP. 2 in OD × 1 in, 30A, 1/2 in hex. Check wear and squeeze."
+S1292,Custom per installed record,Removed,,
+S1293,Other hardware or unverified,Other hardware or unverified,5-16-18 jam nut,"Hardware specification · 5/16-18 jam nut, 0.500 in across flats and 0.188 in thick. Mates to reduced end of hex slide."
+H0106,Custom per installed record,Custom per installed record,Feed bearing ear,"Custom · Detail the joining faces, section thickness and attachment geometry."
+H0107,Custom per installed record,Custom per installed record,Feed shaft · fitted bronze sleeve,"Custom · Bearing bronze. Specify supplier match to seat. Installed OD 0.5000, ID 0.3775 ±0.00025, width 0.207 in. Verify straightness and shaft clearance after installation."
+H0108,Custom per installed record,Custom per installed record,Feed bearing ear,"Custom · Detail the joining faces, section thickness and attachment geometry."
+H0109,Custom per installed record,Custom per installed record,Feed shaft · fitted bronze sleeve,"Custom · Bearing bronze. Specify supplier match to seat. Installed OD 0.5000, ID 0.3775 ±0.00025, width 0.207 in. Verify straightness and shaft clearance after installation."
+H0110,Custom per installed record,Custom per installed record,Jaw pivot · installed bronze bushing,"Custom · Bearing bronze. 0.6550 in seated OD, 0.5025 in installed ID on 0.5000 in tube. Locate flush minus 0.003 at each edge, ground faces."
+H0111,Custom per installed record,Custom per installed record,Pivot tube,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0112,Custom per installed record,Custom per installed record,Jaw drive spindle,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+H0113,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0114,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0115,Custom per installed record,Custom per installed record,Jaw pivot · installed bronze bushing,"Custom · Bearing bronze. 0.6550 in seated OD, 0.5025 in installed ID on 0.5000 in tube. Locate flush minus 0.003 at each edge, ground faces."
+H0116,Custom per installed record,Custom per installed record,Pivot tube,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0117,Custom per installed record,Custom per installed record,Jaw drive spindle,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+H0118,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0119,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0262,Custom per installed record,Custom per installed record,Parallel key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0263,Custom per installed record,Custom per installed record,Parallel key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0264,Custom per installed record,Custom per installed record,Parallel key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0265,Custom per installed record,Custom per installed record,Parallel key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0758,Modified servo CAD,Modified servo CAD,REV SRS V2 Right roller continuous,Onyx 26 · REV servo case and internal stock. Output core grouped with rotating 25T profile. The 6 mm engagement limit from REV applies.
+H0764,Modified servo CAD,Modified servo CAD,REV SRS V2 Right jaw position,Onyx 26 · REV servo case and internal stock. Output core grouped with rotating 25T profile. The 6 mm engagement limit from REV applies.
+H0769,Custom per installed record,Custom per installed record,Tapped wrist bridge saddle,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0773,Modified servo CAD,Modified servo CAD,REV SRS V2 Left roller continuous,Onyx 26 · REV servo case and internal stock. Output core grouped with rotating 25T profile. The 6 mm engagement limit from REV applies.
+H0779,Modified servo CAD,Modified servo CAD,REV SRS V2 Left jaw position,Onyx 26 · REV servo case and internal stock. Output core grouped with rotating 25T profile. The 6 mm engagement limit from REV applies.
+H0784,Custom per installed record,Custom per installed record,Tapped wrist bridge saddle,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0826,Machined or modified,Machined or modified,32T jaw gear H0826,"Machine to existing tooth module. Preserve bore, backlash and retention, verify servo stall mesh and root fatigue."
+H0827,Custom per installed record,Custom per installed record,Jaw reducer journal,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+H0828,Machined or modified,Machined or modified,32T jaw gear H0828,"Machine to existing tooth module. Preserve bore, backlash and retention, verify servo stall mesh and root fatigue."
+H0829,Custom per installed record,Custom per installed record,Jaw reducer journal,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+H0830,Catalog or supplier-derived component,Catalog or supplier-derived component,Kraken X44 Wrist feed,Component · WCP-0941 X44. Fixed housing split at the shaft shoulder. Output trimmed to 1.092 in from pilot face. Confirm shaft modification before fabrication.
+H0833,Other hardware or unverified,Other hardware or unverified,10-32 × 7/16 flat head socket screw,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+H0834,Other hardware or unverified,Other hardware or unverified,10-32 × 7/16 flat head socket screw,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+H0835,Custom per installed record,Custom per installed record,Feed gearbox bridge,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+H0836,Custom per installed record,Custom per installed record,Feed output pinion 32T,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+H0837,Custom per installed record,Custom per installed record,Feed output journal,"Custom · Detail the joining faces, section thickness and attachment geometry."
+H0838,Custom per installed record,Custom per installed record,Feed driven 32T,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+H0839,Catalog or supplier-derived component,Catalog or supplier-derived component,Kraken X44 shared wrist lift,Component · WCP-0941 X44. Fixed housing split at the shaft shoulder. Output trimmed to 1.180 in from pilot face. Confirm shaft modification before fabrication.
+H0844,Cut stock or blank,Cut stock or blank,Sheave support cheek,"Stock · WCP-1315 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+H0845,Cut stock or blank,Cut stock or blank,Sheave support cheek,"Stock · WCP-1315 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+H0846,Custom per installed record,Custom per installed record,Lift sheave · fitted bronze sleeve,"Custom · Bearing bronze. Specify supplier match to seat. Installed OD 0.3180, ID 0.1895 ±0.00025, width 0.196 in. Verify straightness and shaft clearance after installation."
+H0847,Custom per installed record,Custom per installed record,Right lift redirect sheave,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0848,Custom per installed record,Custom per installed record,Thrust button,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0849,Custom per installed record,Custom per installed record,Swivel stop,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0850,Rigging geometry,Rigging geometry,Lift line,"Rigging · Trace complete rope, return, terminations and preload under load."
+H0856,Cut stock or blank,Cut stock or blank,Sheave support cheek,"Stock · WCP-1315 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+H0857,Cut stock or blank,Cut stock or blank,Sheave support cheek,"Stock · WCP-1315 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+H0858,Custom per installed record,Custom per installed record,Lift sheave · fitted bronze sleeve,"Custom · Bearing bronze. Specify supplier match to seat. Installed OD 0.3180, ID 0.1895 ±0.00025, width 0.196 in. Verify straightness and shaft clearance after installation."
+H0859,Custom per installed record,Custom per installed record,Left lift redirect sheave,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0860,Custom per installed record,Custom per installed record,Thrust button,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0861,Custom per installed record,Custom per installed record,Swivel stop,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+H0862,Rigging geometry,Rigging geometry,Lift line,"Rigging · Trace complete rope, return, terminations and preload under load."
+H0863,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0864,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0865,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0866,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0867,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0868,Custom per installed record,Custom per installed record,Output key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0869,Custom per installed record,Custom per installed record,Jaw flange key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0870,Custom per installed record,Custom per installed record,Jaw flange key,Custom · Fit square key stock to both seats. Check running clearance. WCP 2 mm stock differs.
+H0871,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0872,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0874,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+H0875,Other hardware or unverified,Other hardware or unverified,8-32 x 0.375 SHCS,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+T0002,Cut stock or blank,Cut stock or blank,"REV 5 mm AF hex, cut 39.24 mm",Stock · REV-41-1347-PK4 · 5 mm hex cut from 75 mm stock. Check retention.
+T0005,Cut stock or blank,Cut stock or blank,"REV 5 mm AF hex, cut 39.24 mm",Stock · REV-41-1347-PK4 · 5 mm hex cut from 75 mm stock. Check retention.
+T0008,Cut stock or blank,Cut stock or blank,"REV 5 mm AF hex, cut 82.68 mm",Stock · REV-41-1348-PK4 · 5 mm hex cut from 90 mm stock. Check retention.
+T0011,Cut stock or blank,Cut stock or blank,"REV 5 mm AF hex, cut 82.68 mm",Stock · REV-41-1348-PK4 · 5 mm hex cut from 90 mm stock. Check retention.
+T0244,Custom per installed record,Custom per installed record,Kraken pilot plate · flat head seats,"Custom · 6061-T6, 0.753 in pilot diameter, 82 degree countersinks."
+T0245,Custom per installed record,Custom per installed record,18T wrist feed sun · 15T SplineXS input,Custom · one-piece steel gear with integral shoulder boss and recessed retainer. WCP shaft section enlarged 1.1% radially. Verify spline fit and tooth capacity.
+T0246,Custom per installed record,Custom per installed record,54T internal ring,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+T0247,Custom per installed record,Custom per installed record,Three pin carrier,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+T0248,Other hardware or unverified,Other hardware or unverified,18T planet · lined journal,"Onyx 26 · Gear OD, tooth profile and width retained. Ream installed 3/16 in OD bronze liner to 0.1400 in. Nominal 0.001 in diametral clearance on a 0.1390 in pin."
+T0249,Other hardware or unverified,Other hardware or unverified,Planet pin · ground journal,Onyx 26 · 0.1390 in pin. Two 0.004 in leads. Retain at the 0.078 in carrier plate with retaining compound and fixture before installing the gear. Validate bond and cantilever bending.
+T0250,Other hardware or unverified,Other hardware or unverified,18T planet · lined journal,"Onyx 26 · Gear OD, tooth profile and width retained. Ream installed 3/16 in OD bronze liner to 0.1400 in. Nominal 0.001 in diametral clearance on a 0.1390 in pin."
+T0251,Other hardware or unverified,Other hardware or unverified,Planet pin · ground journal,Onyx 26 · 0.1390 in pin. Two 0.004 in leads. Retain at the 0.078 in carrier plate with retaining compound and fixture before installing the gear. Validate bond and cantilever bending.
+T0252,Other hardware or unverified,Other hardware or unverified,18T planet · lined journal,"Onyx 26 · Gear OD, tooth profile and width retained. Ream installed 3/16 in OD bronze liner to 0.1400 in. Nominal 0.001 in diametral clearance on a 0.1390 in pin."
+T0253,Other hardware or unverified,Other hardware or unverified,Planet pin · ground journal,Onyx 26 · 0.1390 in pin. Two 0.004 in leads. Retain at the 0.078 in carrier plate with retaining compound and fixture before installing the gear. Validate bond and cantilever bending.
+T0254,Custom per installed record,Custom per installed record,Carrier hub,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+T0255,Custom per installed record,Custom per installed record,Case shoulder,Custom · Turn 7075 shoulder to gearbox register. Check running clearance and concentricity.
+V15HEX1,Custom per installed record,Removed,,
+V15HEX2,Custom per installed record,Removed,,
+V17K44_WMP_R1,Machined or modified,Machined or modified,R ribbed SRS V2 deck,"Deepen undercut with .090 in floors under the tower welds, .070 in elsewhere. Two outboard recesses. Mill before welding and verify flatness and servo travel."
+V17K44_SO_R1_1,Custom per installed record,Machined supplier stock,Wrist deck standoff 0.610 in · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.610 inch, ream 0.204"
+V17K44_ST_R1_B5,Other hardware or unverified,Other hardware or unverified,10-32 x 1.25 SHCS · UNF,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V17K44_SO_R1_2,Custom per installed record,Machined supplier stock,Wrist deck standoff 0.610 in · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.610 inch, ream 0.204"
+V17K44_ST_R1_B8,Other hardware or unverified,Other hardware or unverified,10-32 x 1.25 SHCS · UNF,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V17K44_WMP_L1,Machined or modified,Machined or modified,L ribbed SRS V2 deck,"Deepen undercut with .090 in floors under the tower welds, .070 in elsewhere. Two outboard recesses. Mill before welding and verify flatness and servo travel."
+V17K44_SO_L1_1,Custom per installed record,Machined supplier stock,Wrist deck standoff 0.610 in · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.610 inch, ream 0.204"
+V17K44_ST_L1_B31,Other hardware or unverified,Other hardware or unverified,10-32 x 1.25 SHCS · UNF,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V17K44_SO_L1_2,Custom per installed record,Machined supplier stock,Wrist deck standoff 0.610 in · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.610 inch, ream 0.204"
+V17K44_ST_L1_B34,Other hardware or unverified,Other hardware or unverified,10-32 x 1.25 SHCS · UNF,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V21-TIE,Custom per installed record,Custom per installed record,Wrist tower cross tie,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+T0001,Catalog or supplier-derived component,Catalog or supplier-derived component,REV 25T to 5 mm hex adapter,"Component · REV-41-1558 · 25T input, 5 mm hex output. Confirm spline engagement."
+V21-SPLINE-RG,Other hardware or unverified,Other hardware or unverified,25T output · tapped M3 core,Onyx 26 · Moving steel core with M3 × 0.5 thread and 25T flanks relieved against the adapter profile. Verify spline fit.
+V21-RETAIN-RG,Other hardware or unverified,Other hardware or unverified,M3 × 6 spline retainer · shank,"Onyx 26 · M3 × 0.5 right-hand helix, 6 mm under head. Confirm engagement and retention with the actual servo. 2.52 mm nominal engagement after adapter. Confirm tightening torque and effective thread engagement with actual servo."
+V21-SCAP-RG,Other hardware or unverified,Other hardware or unverified,M3 spline retainer · low head,Onyx 26 · 1.5 mm blind hex drive. This head and the shank share one screw and one axis. Install before inserting the 5 mm hex.
+V21-M3-RGA1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RGA1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RGA2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RGA2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RGB1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RGB1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RGB2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RGB2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+T0007,Catalog or supplier-derived component,Catalog or supplier-derived component,REV 25T to 5 mm hex adapter,"Component · REV-41-1558 · 25T input, 5 mm hex output. Confirm spline engagement."
+V21-SPLINE-RJ,Other hardware or unverified,Other hardware or unverified,25T output · tapped M3 core,Onyx 26 · Moving steel core with M3 × 0.5 thread and 25T flanks relieved against the adapter profile. Verify spline fit.
+V21-RETAIN-RJ,Other hardware or unverified,Other hardware or unverified,M3 × 6 spline retainer · shank,"Onyx 26 · M3 × 0.5 right-hand helix, 6 mm under head. Confirm engagement and retention with the actual servo. 2.52 mm nominal engagement after adapter. Confirm tightening torque and effective thread engagement with actual servo."
+V21-SCAP-RJ,Other hardware or unverified,Other hardware or unverified,M3 spline retainer · low head,Onyx 26 · 1.5 mm blind hex drive. This head and the shank share one screw and one axis. Install before inserting the 5 mm hex.
+V21-M3-RJA1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RJA1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RJA2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RJA2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RJB1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RJB1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-RJB2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-RJB2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-WRIST-BOLT-R0,Other hardware or unverified,Other hardware or unverified,M4 × 10 · wrist mount,Onyx 26 · M4 × 0.7 helix. 3 mm drive. Existing nominal mating bore.
+V21-WRIST-BOLT-R1,Other hardware or unverified,Other hardware or unverified,M4 × 10 · wrist mount,Onyx 26 · M4 × 0.7 helix. 3 mm drive. Existing nominal mating bore.
+V21-FLANGE-R,Custom per installed record,Custom per installed record,M4 tapped wrist cheek foot,"Custom · Weld to steel drive cheek. Finish flat, tap two M4 × 0.7 holes after welding."
+V21-SHIM-R,Custom per installed record,Custom per installed record,Dielectric wrist interface,Custom · Cut and deburr 0.010 inch G10 isolator for steel and aluminum wrist faces.
+T0004,Catalog or supplier-derived component,Catalog or supplier-derived component,REV 25T to 5 mm hex adapter,"Component · REV-41-1558 · 25T input, 5 mm hex output. Confirm spline engagement."
+V21-SPLINE-LG,Other hardware or unverified,Other hardware or unverified,25T output · tapped M3 core,Onyx 26 · Moving steel core with M3 × 0.5 thread and 25T flanks relieved against the adapter profile. Verify spline fit.
+V21-RETAIN-LG,Other hardware or unverified,Other hardware or unverified,M3 × 6 spline retainer · shank,"Onyx 26 · M3 × 0.5 right-hand helix, 6 mm under head. Confirm engagement and retention with the actual servo. 2.52 mm nominal engagement after adapter. Confirm tightening torque and effective thread engagement with actual servo."
+V21-SCAP-LG,Other hardware or unverified,Other hardware or unverified,M3 spline retainer · low head,Onyx 26 · 1.5 mm blind hex drive. This head and the shank share one screw and one axis. Install before inserting the 5 mm hex.
+V21-M3-LGA1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LGA1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LGA2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LGA2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LGB1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LGB1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LGB2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LGB2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+T0010,Catalog or supplier-derived component,Catalog or supplier-derived component,REV 25T to 5 mm hex adapter,"Component · REV-41-1558 · 25T input, 5 mm hex output. Confirm spline engagement."
+V21-SPLINE-LJ,Other hardware or unverified,Other hardware or unverified,25T output · tapped M3 core,Onyx 26 · Moving steel core with M3 × 0.5 thread and 25T flanks relieved against the adapter profile. Verify spline fit.
+V21-RETAIN-LJ,Other hardware or unverified,Other hardware or unverified,M3 × 6 spline retainer · shank,"Onyx 26 · M3 × 0.5 right-hand helix, 6 mm under head. Confirm engagement and retention with the actual servo. 2.52 mm nominal engagement after adapter. Confirm tightening torque and effective thread engagement with actual servo."
+V21-SCAP-LJ,Other hardware or unverified,Other hardware or unverified,M3 spline retainer · low head,Onyx 26 · 1.5 mm blind hex drive. This head and the shank share one screw and one axis. Install before inserting the 5 mm hex.
+V21-M3-LJA1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LJA1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LJA2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LJA2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LJB1,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LJB1,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-M3-LJB2,Other hardware or unverified,Other hardware or unverified,M3 × 12 · low head socket,"Retain pitch, length, thread runout, drive and head form. Confirm certified proof load, lubricated torque, thread engagement and retained preload. Recheck loaded saddle slip."
+V21-N3-LJB2,Other hardware or unverified,Other hardware or unverified,M3 × 0.5 retaining nut,Onyx 26 · Tapped to match the angular phase of the low-head M3 screw. Check installed engagement.
+V21-WRIST-BOLT-L0,Other hardware or unverified,Other hardware or unverified,M4 × 10 · wrist mount,Onyx 26 · M4 × 0.7 helix. 3 mm drive. Existing nominal mating bore.
+V21-WRIST-BOLT-L1,Other hardware or unverified,Other hardware or unverified,M4 × 10 · wrist mount,Onyx 26 · M4 × 0.7 helix. 3 mm drive. Existing nominal mating bore.
+V21-FLANGE-L,Custom per installed record,Custom per installed record,M4 tapped wrist cheek foot,"Custom · Weld to steel drive cheek. Finish flat, tap two M4 × 0.7 holes after welding."
+V21-SHIM-L,Custom per installed record,Custom per installed record,Dielectric wrist interface,Custom · Cut and deburr 0.010 inch G10 isolator for steel and aluminum wrist faces.
+V21-G72,Machined or modified,Machined or modified,"WCP-0724 72T blank, six machined openings","Machine matched 0.080 radius windows between radial spokes. Preserve original tooth form, hex and bearing boss. Confirm gear web strength at stall, fatigue and face runout."
+V21-G12,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP 12T 20DP SplineXS pinion,"Component · WCP-1010 · 12T, 20 DP, 8 mm SplineXS bore. Check retaining screw and shaft fit."
+V21-XS,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-0941 SplineXS · rotating output,"Component · WCP-0941 profile, 1.180 in shortened output split at shoulder. 9° phase, 0.300 in tap drill depth."
+V21-XS-inner,Custom per installed record,Custom per installed record,Kraken pinion inner spacer,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+V21-XS-outer,Custom per installed record,Custom per installed record,Kraken pinion outer spacer,"Custom · Confirm pitch, profile, bore and keyed torque connection. No direct stock substitution."
+V21-XS-retain,Custom per installed record,Custom per installed record,10-32 shaft retention screw,Custom · Thread core represented in the actual shaft end.
+V21-MPL,Cut stock or blank,Cut stock or blank,X44 carrier plate,"Stock · WCP-1317 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+V21-MPL-0,Other hardware or unverified,Other hardware or unverified,10-32 × 0.4375 in socket screw,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V21-MPL-1,Other hardware or unverified,Other hardware or unverified,10-32 × 0.4375 in socket screw,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V21-MPL-2,Other hardware or unverified,Other hardware or unverified,10-32 × 0.4375 in socket screw,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V21-MPL-3,Other hardware or unverified,Other hardware or unverified,10-32 × 0.4375 in socket screw,"Certified Grade 5 socket screw to the original grip, thread, head and recess. Confirm torque with compatible anti-gall lubricant and test pull-through and preload."
+V21-AXLE,Cut stock or blank,Cut stock or blank,WCP-2144 rounded hex winch cross shaft,Stock · WCP-2144 · 0.500 in rounded hex with 0.314 in bore. Cut to 11.600 in.
+V21-WALL-R,Cut stock or blank,Cut stock or blank,"Lift tower, dowel and weld to deck","Stock · WCP-1317 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+V21-BR-R,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-2057 flanged hex bearing,"Component · WCP-2057 · WCP STEP. 13.75 mm bore, 0.875 in OD and 0.281 in width."
+V21-BEAM-R,Custom per installed record,Custom per installed record,Hex shaft axial spacer,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-EXT-R,Custom per installed record,Custom per installed record,Drum inner spacer,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DR-R,Custom per installed record,Custom per installed record,Twin drum winding core,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DF-R-1,Custom per installed record,Custom per installed record,Drum rope flange,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DF-R1,Custom per installed record,Custom per installed record,Drum rope flange,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DC-R,Custom per installed record,Custom per installed record,Drum outboard thrust spacer,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+V21-DCW-R,Other hardware or unverified,Other hardware or unverified,End retainer washer,"Family only · Match bore, OD and thickness to the CAD stack. WCP washer sizes are not interchangeable by thread alone."
+V21-DCS-R,Custom per installed record,Custom per installed record,3/8-16 low head end retainer,Custom · Turn 0.554 in head diameter. 3/8-16 end engagement and 0.748 overall length. Verify tapped end depth.
+V21-WRAP-R,Rigging geometry,Rigging geometry,Lift line seven-turn reserve,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-FWD-R,Custom per installed record,Machined supplier stock,Fairlead standoff · WCP-0910,"Machined from WCP-0910 supplier STEP · face 1.0125 inch, turn OD 0.280"
+V21-EYE-R,Custom per installed record,Custom per installed record,Rounded wrist pivot guide,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-TAN-R,Rigging geometry,Rigging geometry,Lift line fixed lead,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-LEAD-R,Rigging geometry,Rigging geometry,Lift line moving lead,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-FOOT-R,Other hardware or unverified,Other hardware or unverified,Sheave tower foot · service relief,Onyx 25 · Router clearance pocket for #8 cap screw and driver. Retain sheave foot taps.
+V21-ARC-R,Rigging geometry,Rigging geometry,Lift line quarter-turn wrap,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-SHEAVE-R-1,Custom per installed record,Custom per installed record,Line keeper cheek,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-SHSP-R-1,Custom per installed record,Machined supplier stock,Sheave bearing spacer · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.100 inch, turn OD 0.300"
+V21-SHEAVE-R1,Custom per installed record,Custom per installed record,Line keeper cheek,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-SHSP-R1,Custom per installed record,Machined supplier stock,Sheave bearing spacer · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.100 inch, turn OD 0.300"
+V21-AX-R,Other hardware or unverified,Other hardware or unverified,3/16 sheave shoulder bolt,Onyx 26 · 3/16 in shoulder. 8-32 thread and relief at the shoulder. Verify runout root and retention.
+V21-RET-R-1,Other hardware or unverified,Other hardware or unverified,8-32 custom retaining nut,"Onyx 26 · Matching 8-32 helix, clocked at installed depth with edge breaks. Check installation torque."
+V21-RET-R1,Custom per installed record,Custom per installed record,Shoulder bolt head,"Custom · Machine as the shoulder bolt head, 0.285 AF × 0.110 in thick. Head and shank count once."
+V21-WALL-L,Cut stock or blank,Cut stock or blank,"Lift tower, dowel and weld to deck","Stock · WCP-1317 · Candidate 6061-T6 blank from local thickness. Confirm grain, sheet tolerance and drawing."
+V21-BR-L,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-2057 flanged hex bearing,"Component · WCP-2057 · WCP STEP. 13.75 mm bore, 0.875 in OD and 0.281 in width."
+V21-BEAM-L,Custom per installed record,Custom per installed record,Hex shaft axial spacer,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-EXT-L,Custom per installed record,Custom per installed record,Drum inner spacer,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DR-L,Custom per installed record,Custom per installed record,Twin drum winding core,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DF-L-1,Custom per installed record,Custom per installed record,Drum rope flange,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DF-L1,Custom per installed record,Custom per installed record,Drum rope flange,"Custom · Turn or machine to drawing. Verify fits, retention and torque transfer."
+V21-DC-L,Custom per installed record,Custom per installed record,Drum outboard thrust spacer,"Custom · Specify shaft and housing fits, finish, axial clearance and lubrication."
+V21-DCW-L,Other hardware or unverified,Other hardware or unverified,End retainer washer,"Family only · Match bore, OD and thickness to the CAD stack. WCP washer sizes are not interchangeable by thread alone."
+V21-DCS-L,Custom per installed record,Custom per installed record,3/8-16 low head end retainer,Custom · Turn 0.554 in head diameter. 3/8-16 end engagement and 0.748 overall length. Verify tapped end depth.
+V21-WRAP-L,Rigging geometry,Rigging geometry,Lift line seven-turn reserve,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-FWD-L,Custom per installed record,Machined supplier stock,Fairlead standoff · WCP-0910,"Machined from WCP-0910 supplier STEP · face 1.0125 inch, turn OD 0.280"
+V21-EYE-L,Custom per installed record,Custom per installed record,Rounded wrist pivot guide,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-TAN-L,Rigging geometry,Rigging geometry,Lift line fixed lead,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-LEAD-L,Rigging geometry,Rigging geometry,Lift line moving lead,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-FOOT-L,Other hardware or unverified,Other hardware or unverified,Sheave tower foot · service relief,Onyx 25 · Router clearance pocket for #8 cap screw and driver. Retain sheave foot taps.
+V21-ARC-L,Rigging geometry,Rigging geometry,Lift line quarter-turn wrap,"Rigging · Trace complete rope, return, terminations and preload under load."
+V21-SHEAVE-L-1,Custom per installed record,Custom per installed record,Line keeper cheek,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-SHSP-L-1,Custom per installed record,Machined supplier stock,Sheave bearing spacer · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.100 inch, turn OD 0.300"
+V21-SHEAVE-L1,Custom per installed record,Custom per installed record,Line keeper cheek,"Custom · Dimension the finished part, stock, interfaces and tolerances on its drawing."
+V21-SHSP-L1,Custom per installed record,Machined supplier stock,Sheave bearing spacer · WCP-0910,"Machined from WCP-0910 supplier STEP · face 0.100 inch, turn OD 0.300"
+V21-AX-L,Other hardware or unverified,Other hardware or unverified,3/16 sheave shoulder bolt,Onyx 26 · 3/16 in shoulder. 8-32 thread and relief at the shoulder. Verify runout root and retention.
+V21-RET-L-1,Other hardware or unverified,Other hardware or unverified,8-32 custom retaining nut,"Onyx 26 · Matching 8-32 helix, clocked at installed depth with edge breaks. Check installation torque."
+V21-RET-L1,Custom per installed record,Custom per installed record,Shoulder bolt head,"Custom · Machine as the shoulder bolt head, 0.285 AF × 0.110 in thick. Head and shank count once."
+V21-HORN-R,Custom per installed record,Custom per installed record,Drive cheek to wrist deck,"Custom · Clock both drive flats to +X. Flat at 0.354 in shaft, 0.356 in socket. Full journal radius 0.405 in, bushing 0.407 in. LOCTITE 638 on drive lands for axial retention. Mask journal. Verify bond and fits under axial shock."
+V21-TR-L,Custom per installed record,Custom per installed record,L wrist output trunnion,"Custom · Clock both drive flats to +X. Flat at 0.354 in shaft, 0.356 in socket. Full journal radius 0.405 in, bushing 0.407 in. LOCTITE 638 on drive lands for axial retention. Mask journal. Verify bond and fits under axial shock."
+V21-HORN-L,Custom per installed record,Custom per installed record,Drive cheek to wrist deck,"Custom · Clock both drive flats to +X. Flat at 0.354 in shaft, 0.356 in socket. Full journal radius 0.405 in, bushing 0.407 in. LOCTITE 638 on drive lands for axial retention. Mask journal. Verify bond and fits under axial shock."
+V26-END-H0830,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-0941 rear terminal insert · feed,"Component · second solid of the WCP-0941 STEP, counted with motor."
+V26-END-H0839,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-0941 rear terminal insert · lift,"Component · second solid of the WCP-0941 STEP, counted with motor."
+V26-XS-feed,Catalog or supplier-derived component,Catalog or supplier-derived component,WCP-0941 SplineXS · feed output,"Component · WCP-0941 profile, 1.092 in shortened output, .159 in tap drill to .300 in depth. Machining and thread engagement require verification."
+V26-XS-retain,Custom per installed record,Custom per installed record,Feed retention · #10-32 × 1/4 low head screw,Custom · same low head retention screw as lift. .248 in nominal engagement. Thread represented at root diameter.
+JAW-W0,New,Supplier STEP,WCP-1403 · thrust spacer,"Component · WCP-1403 supplier STEP, 1/16 in"
+JAW-W36,New,Supplier STEP,WCP-1403 · thrust spacer,"Component · WCP-1403 supplier STEP, 1/16 in"

@@ -1,51 +1,11 @@
-// The site tour names live pages and controls. Check they still exist, then
-// replay its form guard and keyboard handling against a minimal page.
+// The lessons name live pages and controls. Run the guide against a minimal
+// page, replay its form guard and keyboard handling, then check that every
+// control a lesson points at still exists in the source.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 const read = (f) => fs.readFileSync(f, "utf8").replaceAll("\r\n", "\n");
 const guide = read("src/guide.js");
-const list = (dir) =>
-  fs
-    .readdirSync(dir)
-    .filter((f) => /\.(js|mjs|html)$/.test(f) && f !== "guide.js")
-    .map((f) => read(dir + "/" + f))
-    .join("\n");
-const source =
-  list("src") + list("src/play") + guide.split(" // A nonmodal dialog")[0];
-// Compare without spacing or quote style.
-const tight = source.replaceAll('"', "'").replace(/\s+/g, "");
-const steps = Function(
-  "return " + guide.split(" const steps=")[1].split("\n let practice")[0],
-)();
-assert.equal(steps.length, 16);
-// The Live CAD tour ends on step 7, which waits for a click before "Finish".
-assert.equal(steps[6][4], "click");
-assert(guide.includes("next.textContent=i===last?'Finish'"));
-for (const [page, selector] of steps) {
-  assert(
-    tight.includes("['" + page.replace(/^cad-/, "") + "',"),
-    "Unknown tour page " + page,
-  );
-  for (const [, mark, name] of selector.matchAll(/([#.])([a-z][\w-]*)/gi))
-    if (!selector.includes('"' + mark + name))
-      assert(
-        new RegExp("\\b" + name + "\\b").test(source),
-        "Missing tour control " + mark + name,
-      );
-  for (const [, label] of selector.matchAll(
-    /(?:aria-label|title)="([^"]+)"/g,
-  )) {
-    const view = /^View (\w+)$/.exec(label);
-    assert(
-      view
-        ? tight.includes("'View'+k") &&
-            new RegExp("\\b" + view[1] + ":").test(source)
-        : source.includes(label),
-      "Missing tour control " + label,
-    );
-  }
-}
-
 const make = () => ({
   style: {},
   dataset: {},
@@ -104,7 +64,7 @@ const scope = {
   window: { addEventListener() {} },
   location: { hash: "#projects/new" },
   localStorage: { getItem: () => "1", setItem() {} },
-  Hub: { projects: [], clips: [] },
+  Hub: createRequire(import.meta.url)("./src/cad-projects.cjs"),
   Workbench: { glyph: () => "", search: () => searches++ },
   confirm: () => {
     asked++;
@@ -119,7 +79,14 @@ const scope = {
   cancelAnimationFrame() {},
 };
 form = { querySelector: () => null, querySelectorAll: () => [input] };
-Function(...Object.keys(scope), guide)(...Object.values(scope));
+const end = " welcome()\n})()";
+assert(guide.includes(end));
+let lessons, overview;
+scope.expose = (a, b) => ([lessons, overview] = [a, b]);
+Function(
+  ...Object.keys(scope),
+  guide.replace(end, " expose(lessons,overview)\n" + end),
+)(...Object.values(scope));
 await new Promise(setImmediate);
 const dlg = made[0],
   start = () =>
@@ -132,6 +99,8 @@ const press = (key, ctrlKey = false) =>
     preventDefault() {},
     stopImmediatePropagation() {},
   });
+assert.equal(dlg.open, true, "The welcome opens once per visit");
+press("Escape");
 start();
 assert.deepEqual(
   [asked, visits.length, dlg.open],
@@ -152,6 +121,54 @@ assert.equal(dlg.open, false);
 input.value = "";
 start();
 assert.equal(asked, 2, "An untouched form needs no question");
+
+const list = (dir) =>
+  fs
+    .readdirSync(dir)
+    .filter((f) => /\.(js|mjs|html)$/.test(f) && f !== "guide.js")
+    .map((f) => read(dir + "/" + f))
+    .join("\n");
+const source =
+  list("src") + list("src/play") + guide.split("const lessons=")[0];
+let steps = 0;
+// A route step names its viewer page before the selector.
+for (const step of [
+  ...overview.map((s) => s.slice(1)),
+  ...Object.values(lessons)
+    .flat()
+    .map((s) => (s.at(-1) === "route" ? s.slice(1) : s)),
+]) {
+  const selector = step[0].replace(/^@/, "");
+  steps++;
+  if (selector.startsWith("text=")) {
+    const label = selector.slice(5).replace("&", "&amp;");
+    assert(
+      source.includes(label) || source.includes(selector.slice(5)),
+      "Missing tour button " + label,
+    );
+    continue;
+  }
+  const bare = selector.replace(/"[^"]*"/g, '""');
+  for (const [, mark, name] of bare.matchAll(/([#.])([a-z][\w-]*)/gi))
+    assert(
+      new RegExp("\\b" + name + "\\b").test(source) ||
+        // Some pages build ids in a loop, such as arch-${k}.
+        source.includes(name.replace(/\w+$/, "${")),
+      "Missing tour control " + mark + name,
+    );
+  for (const [, label] of selector.matchAll(
+    /(?:aria-label|title)="([^"]+)"/g,
+  )) {
+    const view = /^View (\w+)$/.exec(label);
+    assert(
+      view
+        ? new RegExp("\\b" + view[1] + ":").test(source)
+        : source.includes(label.replace(/ \d+$/, " ")),
+      "Missing tour control " + label,
+    );
+  }
+}
+assert(steps > 200);
 console.log(
-  "Tour passed | 16 live steps, form guard, search shortcut and Escape order",
+  `Tour passed | ${steps} live steps, form guard, search shortcut and Escape order`,
 );

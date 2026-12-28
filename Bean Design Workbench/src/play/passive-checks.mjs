@@ -98,7 +98,11 @@ function approach(heading, yaw, mm, j, controller) {
       f = b.acquiring;
       first = i;
       assert(!p.body);
-      near(f.initial.forward, rollerReach(f.initial.yaw, p.z, p.r), 0.00005);
+      near(
+        f.initial.forward,
+        rollerReach(f.initial.yaw, p.z, p.r, b.m.id === "biobean"),
+        0.00005,
+      );
       near(f.initial.side, mm * 0.001, 0.0002);
       assert(residual(f.initial.yaw - yaw * rad) < 0.05);
       prevYaw = f.initial.yaw;

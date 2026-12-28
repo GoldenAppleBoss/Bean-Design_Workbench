@@ -1,3 +1,4 @@
+import { stepPassive as step2910 } from "./mounted.mjs";
 // BioBean. SI. Shared capture curve with the CAD viewer.
 import {
   approach,
@@ -17,7 +18,7 @@ export { approach, passiveLimits };
 const { hypot, cos, sin, min, max, abs, atan2 } = Math;
 export const mouth = {
   // Stroke time and the three pickup milestones in seconds.
-  time: 0.64,
+  time: 0.8,
   over: 0.272,
   rear: 0.581,
   front: 0.381,
@@ -39,16 +40,20 @@ export const mouth = {
   tread: 2.25,
   transport: 1.5,
 };
-// Before contact, the projected width must clear the 404 mm entry.
-// The working surface of each liner narrows only behind the lead roller.
+// Field acquisition window. At the rigid head the free tip opening is
+// 358 mm. The beveled tip is above the widest section of a flat Seed.
+// The mounted solver evaluates guide loads separately from this window.
 export const opening = (yaw) =>
   0.202 - Math.hypot(0.127 * Math.cos(yaw), 0.07366 * Math.sin(yaw));
 // Compute the first roller contact in the sagittal plane by maximizing
 // the horizontal extent of the ellipsoid and tread at a common height.
 // The outermost point on the tread alone overstates reach on the floor.
-export function rollerReach(yaw, z = 0.07366, r = 0.07366) {
-  const dz = mouth.z - z,
-    R = mouth.radius;
+export function rollerReach(yaw, z = 0.07366, r = 0.07366, mounted = false) {
+  const nose = mounted
+    ? { x: 0.62215647, z: 0.16133537, radius: 0.0262 }
+    : mouth;
+  const dz = nose.z - z,
+    R = nose.radius;
   let lo = max(0, dz - R),
     hi = min(dz, r);
   if (lo > hi) return 0;
@@ -60,7 +65,7 @@ export function rollerReach(yaw, z = 0.07366, r = 0.07366) {
     if ((dz - h) * r * r * half(h) > w * h * round(h)) lo = h;
     else hi = h;
   }
-  return mouth.x + w * half(hi) + round(hi);
+  return nose.x + w * half(hi) + round(hi);
 }
 export const feedRPM = Math.round(
   (mouth.tread * 30) / (Math.PI * mouth.radius),
@@ -207,12 +212,12 @@ function moveAxis(f, to, dt, duration) {
 }
 export const moveMouth = (f, to, dt) => moveAxis(f, to, dt, mouth.time);
 export const movePitch = (f, to, dt) => moveAxis(f, to, dt, rail.pitchTime);
-export function seedPose(s, deploy, side = 0) {
+export function seedPose(s, deploy, side = 0, mounted = false) {
   const a = (4 * Math.PI) / 180,
     x = -0.001 + s * cos(a),
     z = 0.269 - s * sin(a);
   if (!deploy && abs(s) < 0.006) {
-    const { rise } = railContact(s * 1000, diameter, side * 1000);
+    const { rise } = railContact(s * 1000, diameter, side * 1000, mounted);
     return [x, side, z + (rise * 0.001) / cos(a)];
   }
   if (s >= 0 || !deploy) return [x, side, z];
@@ -276,6 +281,7 @@ export function advanceSeed(b, j, dt) {
         at * 1000,
         diameter,
         b.seedSides[j] * 1000,
+        b.m?.id === "biobean",
       );
       if (above <= 0 || below <= 0 || pinch > 20) return s;
     }
@@ -310,7 +316,7 @@ function feedX(forward, u) {
 }
 // Include the variable gap between the fixed belts, through the pitch
 // split and into the 138.504 mm rear stage. The launch wheel gap is 130 mm.
-export function seedShape(x, deploy, z) {
+export function seedShape(x, deploy, z, mounted = false) {
   if (x > 0.30226) return section(x * 1000, z == null ? undefined : z * 1000);
   const theta = ((4 + 33 * deploy) * Math.PI) / 180;
   // Invert the rear pivot before measuring station along the channel.
@@ -325,7 +331,7 @@ export function seedShape(x, deploy, z) {
   }
   return [
     s >= -30 ? (4 * Math.PI) / 180 : theta,
-    1 - max(0, railContact(s).pinch) / diameter,
+    1 - max(0, railContact(s, diameter, undefined, mounted).pinch) / diameter,
   ];
 }
 export function feedStation({ j, age }) {
@@ -341,7 +347,7 @@ export function pickPose(f) {
   const { side, forward, z, age } = f,
     v = bound(age / mouth.over, 0, 1);
   if (v >= 1) {
-    const pose = seedPose(feedStation(f), 0, side);
+    const pose = seedPose(feedStation(f), 0, side, f.passive?.mounted2910);
     if (!f.crossing) return pose;
     const t = bound((age - mouth.over) / 0.02, 0, 1);
     return pose.map((value, i) => mix(f.crossing[i], value, t));
@@ -375,9 +381,9 @@ export function poweredOverlap(
 // diameters once, at 0.1 mm intervals, from the actual channel geometry.
 // A smaller section may lose contact, a larger one can exceed 20 mm
 // squeeze. Neither should be captured and moved along a nominal path.
-let envelope;
-export function sectionEnvelope() {
-  if (!envelope) {
+const envelopes = new Map();
+export function sectionEnvelope(mounted = false) {
+  if (!envelopes.has(mounted)) {
     let minimum = 0,
       maximum = Infinity;
     function include({ above, below, pinch }) {
@@ -389,21 +395,29 @@ export function sectionEnvelope() {
       // At the entry the floor is the initial opposing surface.
       include(c);
     }
-    for (let i = 3040; i >= -1050; i--) include(railContact(i / 10));
+    for (let i = 3040; i >= -1050; i--)
+      include(railContact(i / 10, diameter, undefined, mounted));
     // Resolve the staggered lanes around the transfer gap at 0.1 mm
     // station increments and 0.2 mm lateral increments.
     for (let i = -60; i <= 60; i++)
       for (let y = -142; y <= 142; y++)
-        include(railContact(i / 10, diameter, y / 5));
-    envelope = Object.freeze({ minimum, maximum });
+        include(railContact(i / 10, diameter, y / 5, mounted));
+    envelopes.set(mounted, Object.freeze({ minimum, maximum }));
   }
-  return envelope;
+  return envelopes.get(mounted);
 }
-export function sectionFits(size) {
-  const { minimum, maximum } = sectionEnvelope();
+export function sectionFits(size, mounted = false) {
+  const { minimum, maximum } = sectionEnvelope(mounted);
   return Number.isFinite(size) && size > minimum && size <= maximum;
 }
-export function channelFault(x, z, size = diameter, roll = 0, side = 0) {
+export function channelFault(
+  x,
+  z,
+  size = diameter,
+  roll = 0,
+  side = 0,
+  mounted = false,
+) {
   if (
     !Number.isFinite(size) ||
     size <= 0 ||
@@ -413,7 +427,7 @@ export function channelFault(x, z, size = diameter, roll = 0, side = 0) {
   const { above, below, pinch, bed, roof } =
     x > 0.30226
       ? contact(x * 1000, z * 1000, size)
-      : railContact(stationAt(x * 1000), size, side * 1000);
+      : railContact(stationAt(x * 1000), size, side * 1000, mounted);
   // On arrival one of the capsule end centers can sit lower than its
   // midpoint. The 53.34 mm straight half-length is the Rapier dimension.
   const floorReach = bed === 0 ? 53.34 * abs(sin(roll)) : 0;
@@ -465,7 +479,7 @@ export function advancePickup(b, dt, read = beamState) {
     return f.forward === passiveLimits.x ? "release" : "reverse";
   }
   if (b.rpm <= 0) return "hold";
-  const state = stepPassive(
+  const state = (p.mounted2910 ? step2910 : stepPassive)(
     p,
     max(0, dt - (f.delay || 0)) * min(1, b.rpm / feedRPM),
   );
@@ -525,6 +539,7 @@ export function advanceTransfer(b, dt, read = beamState) {
       f.size,
       pickupRoll({ ...f, age }),
       f.side,
+      f.passive?.mounted2910,
     );
     if (fault) break;
     if (!f.reverse && f.transferred) {

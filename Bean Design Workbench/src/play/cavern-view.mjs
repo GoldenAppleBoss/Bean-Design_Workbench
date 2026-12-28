@@ -42,8 +42,8 @@ function onyxDrive(data) {
 export async function onyxPreview(b, colors, inspect, match = false) {
   const data = await globalThis.BeanR9.load(
     match && !inspect
-      ? "onyx-match.bin?v=27slim"
-      : "/assets/robots/onyx-r9.bin?v=27slim",
+      ? "onyx-match.bin?v=27jaw"
+      : "/assets/robots/onyx-r9.bin?v=27jaw",
   );
   const root = new T.Group(),
     rig = globalThis.BeanR9.rig(T, data, {

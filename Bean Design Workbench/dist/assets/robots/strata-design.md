@@ -2,7 +2,7 @@
 
 ## Estimated dry mass
 
-The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **109.90 lb** for the modeled parts, including the new frame gussets, the ribbed side plates, aluminum backing brackets and the enclosed deployment gears. Only 0.10 lb remains in the 110 lb CAD budget. Bumpers and battery are excluded. The harness, main breaker and radio still need to be added and weighed.
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/jaw/README.md) totals **109.86 lb** for the modeled parts, including the new frame gussets, the ribbed side plates, aluminum backing brackets and the enclosed deployment gears. The WCP gripper wheels and relieved chain guides leave only 0.14 lb before the 110 lb CAD target. Bumpers and battery are excluded. The harness, main breaker and radio still need to be added and weighed.
 
 ## Intake pivot
 
@@ -24,7 +24,7 @@ In Crystal Caverns the useful sightline depends on robot position. Acquire Cave 
 
 ## Engineering preview
 
-The exact stowed STEP contains 3,597 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
+The exact stowed STEP contains 3,697 placements in ten subsystem assemblies. Use **Solid STEP** for that assembly and **Visible pose** for a faceted export of a selected frame. The STEP has no native Onshape mates. The collision solver lives in the Onyx inspector.
 
 ## Full-width intake and kicker
 
@@ -58,9 +58,9 @@ The loaded summit traversal has a separate hook clearance move. It uses the inst
 
 With field elements enabled the inspector checks the ring on the selected Cave post or inside the Classifier bin. With the field off each routine releases the ring onto the carpet. These are simulated outcomes.
 
-## Six #25 chains
+## Eight #25 chains
 
-The 734 links cover the dual low and high drives, tray and indexer. The original shoulder and fold-return loops were removed during the conversion. Legacy load estimates for those axes are not measurements of the new intake.
+Two 90-pitch WCP-0764 chains couple the shoulder and wrist through custom 21T and 22T sprockets. These two loops follow the arm kinematically. The relieved guides clear the nominal roller path by 0.10 mm. Holding a level ring requires about 85 N of strand tension difference per loop under equal load sharing. Installed preload is unknown. The other 734 links cover the dual low and high drives, tray and indexer. The original shoulder and fold-return loops were removed during the conversion. Legacy load estimates for those axes are not measurements of the new intake.
 
 ## Climber
 
@@ -78,4 +78,4 @@ The 56-tooth low ratchet works with a calibrated overload collar. The high ratch
 
 In the earlier baseline, the 22 field scenarios and seven open-floor scenarios completed 8,005 self-contact sweeps. The 30 climb cases include two induced misses. Of four extra launch cutoffs, three held and the earliest failed the 0.10 in clearance criterion. No test reported an unintended hard stop or tooth skip. The STEP scan checked its hierarchy, references and digest. Component reimports and selected static checks do not certify the complete machine for fabrication.
 
-STEP SHA-256 2fd45f2da838d7d692edf6bf3e626dd56bc540949bf24870ccc048992b8f6ea3
+STEP SHA-256 d1c875eb87a6cb6ba9b7d341bf364bb902aace5c79b24ec1e87e5305e638b3af

@@ -1,3 +1,4 @@
+import { mountedMatch } from "./intake-rig.mjs";
 import "../cad-finish.js";
 import { caveItems, hand } from "./cavern-view.mjs";
 import { shapeFuel, foamSurface } from "./dumper-foam.mjs";
@@ -323,9 +324,15 @@ export class Arena {
         try {
           const id = b.m.skinId;
           if (id && !uploads.has(id)) uploads.set(id, read(id));
+          const mounted =
+            !id &&
+            !locals.has(b.m.id) &&
+            ["biobean", "summit"].includes(b.m.id);
           let mesh = id
             ? assemble(await uploads.get(id))
-            : await robot(b, locals.get(b.m.id), sim.key === "crystal");
+            : mounted
+              ? await mountedMatch(b)
+              : await robot(b, locals.get(b.m.id), sim.key === "crystal");
           if (scene !== this.scene) return;
           let node = this.robots[b.i];
           node.body.remove(node.mesh);
@@ -613,7 +620,8 @@ export class Arena {
             : b.chop
               ? this.chopCut
               : this.cutaway));
-      paths.visible = showInside && b.type !== "panel";
+      paths.visible =
+        showInside && !node.mesh.userData.mountedIntake && b.type !== "panel";
       if (paths.visible)
         for (const line of paths.children) {
           const length = line.geometry.attributes.position.count;
@@ -663,7 +671,9 @@ export class Arena {
             ? 0.001
             : b.m.game === "rebuilt"
               ? 0.004
-              : 0.017),
+              : b.m.id === "summit"
+                ? 0
+                : 0.017),
       );
       if (b.panelReserve) {
         vec
@@ -729,13 +739,25 @@ export class Arena {
       }
       if (b.type === "seed") {
         for (let i = 0; i < b.load; i++) {
+          const mounted = b.m.id === "biobean";
           vec.fromArray(
             b.acquiring?.j === i
               ? pickPose(b.acquiring)
-              : seedPose(b.seedCenters[i], b.deploy, b.seedSides[i]),
+              : seedPose(b.seedCenters[i], b.deploy, b.seedSides[i], mounted),
           );
-          const [pitch, compression] = seedShape(vec.x, b.deploy, vec.z);
+          let [pitch, compression] = seedShape(vec.x, b.deploy, vec.z, mounted);
           const f = b.acquiring?.j === i ? b.acquiring : null;
+          const passive = f?.passive;
+          if (passive?.mounted2910 && !f.transferred) {
+            const bed = Math.max(
+              0,
+              passive.ground.g || 0,
+              ...passive.beds.map((r) => r.g || 0),
+            );
+            const closure = Math.max(0, (passive.top.g || 0) + bed);
+            pitch = 0;
+            compression = 1 - (0.8 * closure) / 0.14732;
+          }
           const yaw = b.seedYaws[i],
             roll = f ? pickupRoll(f) : 0;
           vec.applyQuaternion(body.quaternion).add(body.position);

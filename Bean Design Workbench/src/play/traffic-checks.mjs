@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { Match } from "./engine.mjs";
+import { intakeSpeed2910 } from "./beforecore.mjs";
 import { shareLanes } from "./traffic.mjs";
 const { hypot, abs } = Math;
 function put(b, x, y, a = 0) {
@@ -32,39 +33,45 @@ function setup(i) {
   put(other, 0, 0, Math.PI);
   return { m, driver, other };
 }
-for (let i = 0; i < 6; i++) {
-  // High-speed head-on encounter. Give AI an opposing request every
-  // tick, verify it moves aside and never modifies the driver's request.
-  const { m, driver: b, other: o } = setup(i);
-  b.live = true;
-  let nearest = 100,
-    sidestep = 0,
-    impacts = 0;
-  for (let n = 0; n < 97; n++) {
-    m.drive(b, { x: 1, intake: true });
-    o.requestX = -2.1;
-    o.requestY = 0;
-    shareLanes(m);
-    assert.equal(b.requestX, b.speed);
-    assert.equal(b.requestY, 0);
-    m.physics.tick(false);
-    m.t += 1 / 60;
-    nearest = Math.min(nearest, hypot(b.x - o.x, b.y - o.y));
-    sidestep = Math.max(sidestep, abs(o.y));
-    impacts += m.physics.impacts.size;
+for (const intake of [false, true])
+  for (let i = 0; i < 6; i++) {
+    // High-speed head-on encounter. Give AI an opposing request every
+    // tick, verify it moves aside and never modifies the driver's request.
+    const { m, driver: b, other: o } = setup(i);
+    b.live = true;
+    let nearest = 100,
+      sidestep = 0,
+      impacts = 0;
+    for (let n = 0; n < 97; n++) {
+      m.drive(b, { x: 1, intake });
+      const requested =
+        intake && b.m.id === "biobean"
+          ? Math.min(b.speed, intakeSpeed2910)
+          : b.speed;
+      assert.equal(b.requestX, requested);
+      o.requestX = -2.1;
+      o.requestY = 0;
+      shareLanes(m);
+      assert.equal(b.requestX, requested);
+      assert.equal(b.requestY, 0);
+      m.physics.tick(false);
+      m.t += 1 / 60;
+      nearest = Math.min(nearest, hypot(b.x - o.x, b.y - o.y));
+      sidestep = Math.max(sidestep, abs(o.y));
+      impacts += m.physics.impacts.size;
+    }
+    console.log(
+      i,
+      "closest",
+      nearest.toFixed(2),
+      "side travel",
+      sidestep.toFixed(2),
+      "impact ticks",
+      impacts,
+    );
+    assert(sidestep > 0.65 && b.x > o.x && impacts === 0);
+    m.dispose();
   }
-  console.log(
-    i,
-    "closest",
-    nearest.toFixed(2),
-    "side travel",
-    sidestep.toFixed(2),
-    "impact ticks",
-    impacts,
-  );
-  assert(sidestep > 0.65 && b.x > o.x && impacts === 0);
-  m.dispose();
-}
 for (let i = 0; i < 6; i++) {
   const { m, driver: b, other: o } = setup(i);
   const driverSeed = m.drop(-1.2, 0, 0.074),
@@ -73,7 +80,10 @@ for (let i = 0; i < 6; i++) {
   m.drive(b, { x: 1, intake: true });
   m.take(o);
   assert.equal(o.seek, otherSeed);
-  assert.equal(b.requestX, b.speed);
+  assert.equal(
+    b.requestX,
+    b.m.id === "biobean" ? Math.min(b.speed, intakeSpeed2910) : b.speed,
+  );
   b.scoreDoor = true;
   const g = m.goal(b, true, true).g;
   o.alternateDoor = g.side;

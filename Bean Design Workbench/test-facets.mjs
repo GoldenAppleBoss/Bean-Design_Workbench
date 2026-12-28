@@ -24,4 +24,4 @@ console.log(
 );
 console.log({ bytes, refs });
 
-if (refs !== 3597) throw Error("Component count");
+if (refs !== 3697) throw Error("Component count");

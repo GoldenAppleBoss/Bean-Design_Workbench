@@ -1,3 +1,4 @@
+import { mountIntake } from "./intake-rig.mjs";
 import "../cad-finish.js";
 import { prefs, remember } from "./workspace.mjs";
 import { loadSummit } from "./summit-c.mjs";
@@ -181,6 +182,16 @@ export async function inspect() {
       ? assemble(file, true)
       : await robot(b);
   chassis.inspect = false;
+  const intakeKey =
+    !file &&
+    !window.BIO_LOCAL &&
+    (summit
+      ? "lowline"
+      : bio && !archive && bioRevision === 6.7
+        ? "biobean"
+        : null);
+  const mounted = intakeKey ? await mountIntake(root, bio) : null;
+  if (mounted) root.userData.mounted = mounted;
   const pkg = light
     ? "https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Drawing-Package-comp.pdf"
     : "https://2056.ca/wp-content/uploads/2026/10/OPR26-B-2056-Drawing-Package.pdf";
@@ -273,13 +284,14 @@ export async function inspect() {
       version === 5.4
         ? '<a href="BioBean-wide-liners.step" download>Slapdown leaves STEP · 4131 / 4137</a>'
         : "";
-    const bom = bioV2
-      ? ""
-      : '<a href="biobean' +
-        version +
-        '.csv" download>Download BOM</a><a href="biobean' +
-        version +
-        '-custom.csv" download>Custom parts</a>';
+    const bom =
+      bioV2 || mounted
+        ? ""
+        : '<a href="biobean' +
+          version +
+          '.csv" download>Download BOM</a><a href="biobean' +
+          version +
+          '-custom.csv" download>Custom parts</a>';
     const links = window.BIO_LOCAL
       ? ""
       : linerLink +
@@ -297,26 +309,28 @@ export async function inspect() {
             );
           })
           .join(" ");
-    $("#sources").innerHTML +=
-      "<p>BEAN 1833 · v" +
-      revisionLabel(version) +
-      (archive ? " archive" : " design review") +
-      "<br>" +
-      count.toLocaleString("en-US") +
-      " solids · " +
-      occurrences.toLocaleString("en-US") +
-      " parts · " +
-      massKg.toFixed(2) +
-      " kg estimated" +
-      (kitGrams
-        ? " before sponsor kit (adds " +
-          (kitGrams / 1000).toFixed(2) +
-          " kg plus adhesive and graphics)"
-        : "") +
-      "<br>" +
-      note +
-      "</p>" +
-      links;
+    if (mounted) $("#sources").innerHTML += links;
+    else
+      $("#sources").innerHTML +=
+        "<p>BEAN 1833 · v" +
+        revisionLabel(version) +
+        (archive ? " archive" : " design review") +
+        "<br>" +
+        count.toLocaleString("en-US") +
+        " solids · " +
+        occurrences.toLocaleString("en-US") +
+        " parts · " +
+        massKg.toFixed(2) +
+        " kg estimated" +
+        (kitGrams
+          ? " before sponsor kit (adds " +
+            (kitGrams / 1000).toFixed(2) +
+            " kg plus adhesive and graphics)"
+          : "") +
+        "<br>" +
+        note +
+        "</p>" +
+        links;
   }
   if (light)
     $("#sources").innerHTML += link(
@@ -331,9 +345,10 @@ export async function inspect() {
       ),
     );
     $("#colour").options[2].disabled = true;
-    $("#sources").innerHTML =
-      "<p>Summit H · Select a part for its mass and supplier information.</p>" +
-      link("../assets/lowline/Lowline-review-h.md", "Engineering review");
+    if (!mounted)
+      $("#sources").innerHTML =
+        "<p>Summit H · Select a part for its mass and supplier information.</p>" +
+        link("../assets/lowline/Lowline-review-h.md", "Engineering review");
   } else if (catalog) {
     $("#colour").options[1].textContent = "Part references";
     $("#colour").options[2].disabled = true;
@@ -385,7 +400,28 @@ export async function inspect() {
       $("#sources").append(proof);
     }
   }
-  if (projectKey && !window.BIO_LOCAL)
+  if (mounted) {
+    const prefix = "2910/" + intakeKey;
+    const a = document.createElement("a");
+    a.href = prefix + ".step.gz";
+    a.download = "";
+    a.textContent = "Deployed intake STEP.gz";
+    $("#sources").insertAdjacentHTML(
+      "afterbegin",
+      "<p>2910 intake and transfer · " +
+        (bio ? "BioBean" : "Lowline") +
+        ". STEP and inventory cover the deployed subassembly. Faceted STEP exports visible geometry in its current pose.</p>" +
+        link(prefix + ".csv", "Intake inventory") +
+        link("2910/REVIEW.md", "Integration review"),
+    );
+    $("#sources").prepend(a);
+    button(
+      "#tools",
+      "Intake STEP",
+      () => a.click(),
+      "Download the deployed intake subassembly (.step.gz)",
+    );
+  } else if (projectKey && !window.BIO_LOCAL)
     button("#tools", "Export STEP", (e) =>
       BeanStep.project(
         legacySummit ? "summit-legacy" : projectKey,
@@ -821,6 +857,7 @@ export async function inspect() {
       });
       root.tick(b);
     }
+    if (mounted && summit) mounted(f, (p.drive || 0) * D, (p.drive || 0) * D);
     root.updateMatrixWorld(true);
     const line = root.children[0]?.userData.line;
     if (line)
@@ -1689,7 +1726,7 @@ export async function inspect() {
         .map((p) => p.body),
     );
   function joint(p) {
-    if (summit) return p.r.joint;
+    if (summit || (mounted && p.r.joint === "intake")) return p.r.joint;
     if (id === "biobean")
       return p.r.link === "Lift"
         ? "intake"

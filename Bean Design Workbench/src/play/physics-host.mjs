@@ -101,6 +101,7 @@ export function physicsHost(id, stage, params, stop, standardDock, attach) {
     );
     url.search = u.search;
     url.searchParams.delete("inspect");
+    if (onyx) url.searchParams.set("cad", "27seek");
     if (onyx && !params.has("field")) url.searchParams.set("field", "1");
     if (id === "dumper" && mode === "pickup" && !params.has("count"))
       url.searchParams.set("count", 24);
@@ -279,11 +280,9 @@ export function physicsHost(id, stage, params, stop, standardDock, attach) {
     function seek(n) {
       const el = slider();
       if (!el) return;
+      // Leave framing to the initial fit and explicit camera controls.
       el.value = n;
       el.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
-      // Onyx stores robot transforms in its replay tape. A seek can jump
-      // several metres away from the previous live camera target.
-      frameOnyx();
     }
     get("prev").onclick = () => seek(slider()?.min || 0);
     get("next").onclick = () => seek(slider()?.max);

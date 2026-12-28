@@ -1,6 +1,10 @@
 import { best, clamp, dist, wrap, yawQuat } from "./math.mjs";
 import * as beforecore from "./fields/beforecore.mjs";
+import { startPassive as start2910 } from "./mounted.mjs";
 import { instance } from "./registry.mjs";
+// The transfer can lose opposed contact on higher-speed arrivals. Limit
+// the requested chassis speed, never the measured piece velocity or pose.
+export const intakeSpeed2910 = 3.3;
 // 7691 beforeCore. Origins, normals and tape from the supplied Onshape AP242 field.
 // Full-size collisions, drivetrain forces and loose Seeds run in the shared Rapier world.
 // CAD exit datums feed the ballistic model. Barn ascent uses the sampled track.
@@ -36,6 +40,16 @@ import { startPassive, passiveLimits } from "./passive.mjs";
 const { abs, atan2, cos, hypot, min, max, sin, PI, sign } = Math;
 const inch = 0.0254,
   dt = 1 / 60;
+// Drive encoder feedback, in robot-forward m/s. Reduce the head setpoint
+// from 2.15 to 1.90 m/s over the last 1 m/s of approach. No Seed pose,
+// angle or velocity is available to this controller. Latch the approach
+// setting so only sensed head load triggers recovery on a fast pickup.
+export function intakeTread2910(b) {
+  const forward = b.vx * cos(b.a) + b.vy * sin(b.a);
+  return 2.15 - 0.25 * clamp(forward - 2.3, 0, 1);
+}
+const headRadius = 0.0262,
+  receiverRadius = 0.0242;
 const zero = () => [0, 0],
   pair = (f) => [f(0), f(1)],
   xy = (x, y) => ({ x, y }),
@@ -550,7 +564,7 @@ export class BeforeCore {
       if (
         p.type !== "seed" ||
         !p.body ||
-        !sectionFits(2000 * p.r) ||
+        !sectionFits(2000 * p.r, b.m.id === "biobean") ||
         p.z > mouth.ceiling ||
         p.z < 0.066 ||
         forward > passiveLimits.x + 0.18 ||
@@ -572,7 +586,8 @@ export class BeforeCore {
       const backed = gap <= 0.156;
       // Even against a wall the roller must first reach the actual Seed.
       // The internal liners cannot pick up a Seed ahead of the tread.
-      const reach = rollerReach(yaw, p.z, p.r);
+      const fresh = b.m.id === "biobean";
+      const reach = rollerReach(yaw, p.z, p.r, fresh);
       const delay =
         forward > reach + 1e-6 ? (forward - reach) / max(0.001, speed) : 0;
       if (
@@ -596,7 +611,15 @@ export class BeforeCore {
         diameter: 2 * p.r,
         mass: p.body.mass(),
       };
-      const passive = startPassive({ ...initial, z: p.z, vertical: p.vz || 0 });
+      const incoming = { ...initial, z: p.z, vertical: p.vz || 0 };
+      const passive = fresh
+        ? start2910({
+            ...incoming,
+            tread: intakeTread2910(b),
+            loadRecovery: true,
+          })
+        : startPassive(incoming);
+      if (fresh) passive.mounted2910 = true;
       if (passive.status === "fault") continue;
       this.pieces.splice(this.pieces.indexOf(p), 1);
       this.physics.remove(p);
@@ -1348,7 +1371,8 @@ export class BeforeCore {
       if (u.climb && this.left <= 20) this.align(b);
       else if (u.score && b.load) this.score(b, b.scoreDoor, true);
       else {
-        // Intake never changes the selected throttle or the requested heading.
+        // Preserve the stick direction and lower gears. The intake speed
+        // limit is applied to the translation request below, before physics.
         const intake = !!u.intake && !u.fold && !u.eject;
         const scale =
           (b.speed * (u.speed ?? 1)) / max(1, hypot(u.x || 0, u.y || 0));
@@ -1433,6 +1457,23 @@ export class BeforeCore {
           : "Index Seed";
     }
     if (b.mouthTo) b.deployTo = 0;
+    if (b.m.id === "biobean" && b.mouthTo && !b.acquiring) {
+      const v = hypot(b.requestX, b.requestY);
+      if (v > intakeSpeed2910) {
+        b.requestX *= intakeSpeed2910 / v;
+        b.requestY *= intakeSpeed2910 / v;
+      }
+    }
+    // A Seed blocking deployment must be cleared in reverse. Allow steering
+    // while the head lowers, then restore forward drive at the working stop.
+    if (!b.mouthTo || b.mouth === 1) b.wallRetry = false;
+    if (b.wallRetry) {
+      const c = cos(b.a),
+        s = sin(b.a),
+        toward = max(0, c * b.requestX + s * b.requestY);
+      b.requestX -= c * toward;
+      b.requestY -= s * toward;
+    }
     const fold = !b.deploy && (b.acquiring || seated(b)) ? b.mouthTo : 0;
     // Keep the existing protective sweep for the tread and guards. Reserve the extra
     // 127 mm half-length of an end-on Seed and clearance for the guards.
@@ -1479,6 +1520,9 @@ export class BeforeCore {
           h <= opening(yaw)
         );
       });
+    // A late deployment can drop the roller behind a wall-pinned Seed.
+    // Hold the linkage until the driver backs up past the lead axle.
+    let overrun = false;
     const blocked =
       fold &&
       b.mouth < 1 &&
@@ -1507,10 +1551,15 @@ export class BeforeCore {
           )
             return false;
           if (abs(roll) <= mouth.roll && side <= opening(yaw)) {
+            if (b.m.id === "biobean" && gap <= 0.156 && f < 0.62215647) {
+              overrun = true;
+              return true;
+            }
             if (
               gap <= 0.156 ||
               c * b.vx + s * b.vy > 0.1 ||
-              (f <= rollerReach(yaw, q.z, q.r) && cornerStop())
+              (f <= rollerReach(yaw, q.z, q.r, b.m.id === "biobean") &&
+                cornerStop())
             )
               return false;
           }
@@ -1518,7 +1567,8 @@ export class BeforeCore {
         return true;
       });
     if (blocked) {
-      b.action = "Clear intake arc";
+      if (overrun) b.wallRetry = true;
+      b.action = overrun ? "Back up to deploy" : "Clear intake arc";
       if (b.retry?.stage === "back") b.retry.blocked = true;
     } else {
       const landed = b.mouth < 1 && next === 1;
@@ -1566,6 +1616,17 @@ export class BeforeCore {
       }
       const j = b.acquiring?.j ?? b.indexing?.j ?? 0,
         from = b.seedCenters[j];
+      // b.rpm is the common feed enable and direction for advancePickup.
+      // The mounted head has its own SI speed, applied once in contact
+      // dynamics and again here for its shaft angle, never as a time scale.
+      const rigid = b.m.id === "biobean";
+      const receiving = rigid && inThroat(b.acquiring);
+      const head = receiving ? b.acquiring.passive : null;
+      const tread = rigid
+        ? (b.acquiring?.passive?.tread ?? intakeTread2910(b))
+        : 0;
+      const priorTravel = head?.driveTravel || 0,
+        priorTime = head?.age || 0;
       if (b.acquiring) {
         if (b.acquiring.reverse && !this.purgeClear(b)) {
           b.action = "Clear discharge path";
@@ -1596,7 +1657,22 @@ export class BeforeCore {
       // Animate each bank from actual travel, including cancellation,
       // reverse and front-to-rear refill. The untouched bank stays put.
       if (b.mouth) {
-        b.rollerAngle = (b.rollerAngle || 0) + (b.rpm * dt * PI) / 30;
+        // Integrate the actual ramp over substeps. The rest of this frame
+        // can include free spin before first contact or after handoff.
+        const elapsed = head ? head.age - priorTime : 0;
+        const distance =
+          (((head?.driveTravel || 0) -
+            priorTravel +
+            max(0, dt - elapsed) * tread) *
+            b.rpm) /
+          feedRPM;
+        b.rollerAngle =
+          (b.rollerAngle || 0) +
+          (rigid ? distance / headRadius : (dt * b.rpm * PI) / 30);
+        // The D:R timing drive runs before the magazine starts indexing.
+        if (receiving)
+          b.indexAngle =
+            (b.indexAngle || 0) + (0.59 * distance) / receiverRadius;
       }
       const to = b.seedCenters[j];
       if (
@@ -1606,7 +1682,9 @@ export class BeforeCore {
         b.committed = b.indexing;
       if (Number.isFinite(to) && Number.isFinite(from) && to !== from) {
         const d = (from - to) / 0.033748;
-        if (max(from, to) > -0.03) b.indexAngle = (b.indexAngle || 0) + d;
+        if (max(from, to) > -0.03)
+          b.indexAngle =
+            (b.indexAngle || 0) + (rigid ? (from - to) / receiverRadius : d);
         if (min(from, to) < 0.042)
           b.meterAngle =
             (b.meterAngle || 0) +

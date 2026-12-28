@@ -15,6 +15,7 @@ const jobs = [
   ["biobean-step-check.mjs"],
   ["autocheck.mjs"],
   ["../dumper-f3/fuel-check.cjs", "../dumper-f3/model.json.gz"],
+  ["../lowline/transport-2910.test.cjs", "--sweep"],
   // Split the full matches by game and seed so none holds up the rest.
   ...["beforecore", "crystal", "heist", "rebuilt", "reef"].flatMap((game) =>
     [1833, 1834, 1835, 1836, 1837].map((seed) => [

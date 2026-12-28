@@ -844,7 +844,7 @@ export async function robot(b, local, crystalMatch = false) {
     return onyxPreview(b, colors, chassis.inspect, crystalMatch);
   if (model === "sounder") return strata(b, skin, colors, chassis.inspect);
   if (model === "biobean")
-    return beanRobot(b, bin, skin, colors, chassis.inspect);
+    return beanRobot(b, bin, skin, colors, chassis.inspect || b.fullCAD);
   const updates = [],
     root = new T.Group(),
     tools = { chassis, shapes, shaft, weave, colors, steel, dark };

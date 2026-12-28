@@ -288,6 +288,9 @@ export function simulation(host, id) {
     if (recordView) return recordView(i);
     if (!source && i === 0 && host.querySelector(".rv-active:not([hidden])"))
       return host.querySelector("[data-act=fit]").click();
+    // Onyx moves Fit out of #views. Its motion control uses the current tape pose.
+    if (source && id === "strata" && i === 0)
+      return find("#review [data-act=fit]")?.click();
     if (!source || id === "strata") {
       const doc = source || document;
       const target = ["Fit", "Right", "Front"][i];

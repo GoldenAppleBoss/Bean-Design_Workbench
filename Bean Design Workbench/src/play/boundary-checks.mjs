@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { Match } from "./engine.mjs";
-import { bioLayout } from "./beforecore.mjs";
+import { bioLayout, intakeSpeed2910 } from "./beforecore.mjs";
 import { seated, rail, rollerReach } from "./bio-pick.mjs";
 import { moveSystems } from "./flow.mjs";
 import { sweep } from "./pickup.mjs";
@@ -67,16 +67,34 @@ function trial([tag, x, y, a], range, yaw, shift = 0, delay = 0) {
     a + PI,
   );
   const p = drop(m, px, py, b.a - yaw);
-  // A 710 mm stop is outside the nominal broadside and oblique reach.
+  // Use the installed roller. Even an end-on Seed at 710 mm sits
+  // beyond the 2910 nose, though the previous roller could touch it.
   // Prove that the wall alone cannot pull the Seed in. Approach the
   // remaining distance at low speed and require the same Seed to seat.
-  const short = range <= 0.75 && range > rollerReach(yaw) + 0.002;
+  const short =
+    range <= 0.75 &&
+    range > rollerReach(yaw, p.z, p.r, b.m.id === "biobean") + 0.002;
   const moving = range > 0.75;
   let seen,
     fail,
-    arc = 0;
+    arc = 0,
+    retry = false;
   for (let tick = 0; tick < 180; tick++) {
-    const command = moving ? 1 : short && tick >= 90 ? 0.2 : 0;
+    if (b.action === "Back up to deploy") {
+      assert(p.body && !b.acquiring && b.load === 1 && b.mouth < 1);
+      retry = true;
+    }
+    // The driver clears the blocked deployment and rolls in again.
+    // Keep the same Seed, duration and physics world throughout.
+    const command = retry
+      ? b.mouth < 1
+        ? -0.18
+        : 0.28
+      : moving
+        ? 1
+        : short && tick >= 90
+          ? 0.2
+          : 0;
     if (short && tick === 90)
       assert(
         p.body && !b.acquiring && b.load === 1,
@@ -141,15 +159,18 @@ for (const gear of [0.42, 0.74, 1])
       -PI / 2,
     );
     place(b, -4, 0, 0);
+    const minSpeed = Math.min(b.speed * gear, intakeSpeed2910);
     for (let i = 0; i < 68; i++) {
       m.step(1, { ...u, speed: gear });
-      assert(abs(b.requestX - b.speed * gear) < 1e-6 && abs(b.requestY) < 1e-6);
+      assert(abs(b.requestX - minSpeed) < 1e-6 && abs(b.requestY) < 1e-6);
     }
-    assert(b.mouth === 1 && b.vx > b.speed * gear * 0.96);
+    assert(b.mouth === 1 && b.vx > minSpeed * 0.96 && b.vx < minSpeed * 1.02);
+    m.step(1, { ...u, intake: false, speed: gear });
+    assert(abs(b.requestX - b.speed * gear) < 1e-6);
     m.dispose();
   }
 console.log(
-  "Keyboard and controller keep all three drive speeds with intake held.",
+  "Three keyboard and controller gears respect the pickup limit and recover on release.",
 );
 // Late activation with a wall already supporting the Seed. Include a
 // short run-up, both offsets and pieces lying obliquely against a rail.

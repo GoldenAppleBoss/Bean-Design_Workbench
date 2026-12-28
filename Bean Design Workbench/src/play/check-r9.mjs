@@ -36,15 +36,50 @@ for (const inspect of [false, true]) {
         );
     }
   });
-  assert.equal(count, 3597);
+  assert.equal(count, 3697);
+  // A stale bundled guard can reject both models even when the source rig passes.
+  const bundle = asset("/play/play.js").toString();
+  const guard = bundle.match(
+    /\.items\.length!==([0-9]+)\)throw Error\(["']Onyx assembly incomplete/,
+  );
+  assert.equal(
+    Number(guard?.[1]),
+    count,
+    "Rebuild the deployed Playground rig with the installed Onyx count",
+  );
   const rig = root.children[0],
     arm = rig.getObjectByName("Arm");
   checkAssembly21(rig, root, b);
   // Each assembly owns independent moving geometry. Exercise the index loop
   // through an arbitrary non-integer number of pitches and back to its datum.
   const data = await globalThis.BeanR9.load(
-    "/assets/robots/onyx-r9.bin?v=27slim",
+    "/assets/robots/onyx-r9.bin?v=27jaw",
   );
+  // Both passive wrist loops must advance relative to the arm, then return.
+  const sampleLinks = () =>
+    data.armLoop.rows.map((row) => {
+      let point;
+      rig.traverse((o) => {
+        const rec = o.userData.records?.find((x) => x.id === row[0]);
+        if (rec)
+          point = o.geometry.attributes.position.array.slice(
+            inspect ? rec.start : rec.base * 3,
+            (inspect ? rec.start : rec.base * 3) + 3,
+          );
+      });
+      assert.equal(row.length, 90);
+      assert.equal(point?.length, 3);
+      return point;
+    });
+  const startLinks = sampleLinks();
+  rig.updatePose({ ...data.home, a: data.home.a + 0.15 });
+  for (const [i, p] of sampleLinks().entries())
+    assert(Math.hypot(...p.map((v, j) => v - startLinks[i][j])) > 0.05);
+  rig.updatePose(data.home);
+  for (const [i, p] of sampleLinks().entries())
+    assert(Math.hypot(...p.map((v, j) => v - startLinks[i][j])) < 1e-5);
+  for (const x of data.items)
+    assert(data.contact21[x[3]]?.length > 0, x[0] + " missing contact shape");
   let beltMesh;
   rig.traverse((o) => {
     if (o.userData.records?.[0]?.id === "R0020") beltMesh = o;

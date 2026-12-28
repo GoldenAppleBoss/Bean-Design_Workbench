@@ -121,6 +121,7 @@ export function applyPose(root, b) {
   if (b.m.game === "beforecore" && root.userData.ramp)
     root.userData.ramp.visible = !!b.hang?.barn;
   root.tick(b);
+  root.userData.mounted?.(b.mouth || 0, b.rollerAngle || 0, b.indexAngle || 0);
   root.updateMatrixWorld(true);
 }
 export function stageParts(parts) {
@@ -418,89 +419,99 @@ export function installReview({
           "BioBean-v2.step.gz",
           "Archived v2 assembly. Witness marks show simulated shaft rotation.",
         ]
-      : id === "biobean" && b.bioRevision === 6.1
-        ? ["BioBean-v6.1.step.json", "Archived three-roller intake."]
-        : id === "biobean" && b.bioRevision === 6.2
-          ? ["BioBean-v6.2.step.json", "Archived ramp intake."]
-          : id === "biobean" && b.bioRevision === 6.3
-            ? ["BioBean-v6.3.step.json", "Archived open intake."]
-            : id === "biobean" && b.bioRevision === 6.6
-              ? [
-                  "BioBean-v6.6.step.json",
-                  "Archived three-band lift with one lower magazine belt.",
-                ]
-              : id === "biobean" && b.bioRevision === 6.5
+      : id === "biobean" && root.userData.mounted
+        ? [
+            null,
+            "The 2910-based pickup feeds a powered transfer. The intake STEP and solid inventory cover the deployed subassembly. Shaft marks show simulated rotation.",
+          ]
+        : id === "biobean" && b.bioRevision === 6.1
+          ? ["BioBean-v6.1.step.json", "Archived three-roller intake."]
+          : id === "biobean" && b.bioRevision === 6.2
+            ? ["BioBean-v6.2.step.json", "Archived ramp intake."]
+            : id === "biobean" && b.bioRevision === 6.3
+              ? ["BioBean-v6.3.step.json", "Archived open intake."]
+              : id === "biobean" && b.bioRevision === 6.6
                 ? [
-                    "BioBean-v6.5.step.json",
-                    "Archived shared drive with one central pickup band.",
+                    "BioBean-v6.6.step.json",
+                    "Archived three-band lift with one lower magazine belt.",
                   ]
-                : id === "biobean" && b.bioRevision === 6.4
+                : id === "biobean" && b.bioRevision === 6.5
                   ? [
-                      "BioBean-v6.4.step.json",
-                      "Archived intake with three lift bands, two transfer bands and a separate timing belt at the hinge.",
+                      "BioBean-v6.5.step.json",
+                      "Archived shared drive with one central pickup band.",
                     ]
-                  : id === "biobean" && b.bioRevision === 6
-                    ? ["BioBean-v6.step.json", "Archived roller bank."]
-                    : id === "biobean" && b.bioRevision === 5.9
-                      ? ["BioBean-v5.9.step.json", "Archived belt conveyor."]
-                      : id === "biobean" && b.bioRevision === 5.8
-                        ? ["BioBean-v5.8.step.json", "Archived internal drive."]
-                        : id === "biobean" && b.bioRevision === 5.7
+                  : id === "biobean" && b.bioRevision === 6.4
+                    ? [
+                        "BioBean-v6.4.step.json",
+                        "Archived intake with three lift bands, two transfer bands and a separate timing belt at the hinge.",
+                      ]
+                    : id === "biobean" && b.bioRevision === 6
+                      ? ["BioBean-v6.step.json", "Archived roller bank."]
+                      : id === "biobean" && b.bioRevision === 5.9
+                        ? ["BioBean-v5.9.step.json", "Archived belt conveyor."]
+                        : id === "biobean" && b.bioRevision === 5.8
                           ? [
-                              "BioBean-v5.7.step.json",
-                              "Archived segmented roller.",
+                              "BioBean-v5.8.step.json",
+                              "Archived internal drive.",
                             ]
-                          : id === "biobean" && b.bioRevision === 5.6
+                          : id === "biobean" && b.bioRevision === 5.7
                             ? [
-                                "BioBean-v5.6.step.json",
-                                "Compact intake with tapered plates.",
+                                "BioBean-v5.7.step.json",
+                                "Archived segmented roller.",
                               ]
-                            : id === "biobean" && b.bioRevision === 5.5
+                            : id === "biobean" && b.bioRevision === 5.6
                               ? [
-                                  "BioBean-v5.5.step.json",
-                                  "Archived full-width drum.",
+                                  "BioBean-v5.6.step.json",
+                                  "Compact intake with tapered plates.",
                                 ]
-                              : id === "biobean" && b.bioRevision === 5.4
+                              : id === "biobean" && b.bioRevision === 5.5
                                 ? [
-                                    "BioBean-v5.4.step.json",
-                                    "Archived v5.4 base assembly.",
+                                    "BioBean-v5.5.step.json",
+                                    "Archived full-width drum.",
                                   ]
-                                : id === "biobean" && b.bioRevision === 5.3
+                                : id === "biobean" && b.bioRevision === 5.4
                                   ? [
-                                      "BioBean-v5.3.step.json",
-                                      "Archived v5.3 with guarded Barn drives.",
+                                      "BioBean-v5.4.step.json",
+                                      "Archived v5.4 base assembly.",
                                     ]
-                                  : id === "biobean" && b.bioRevision === 5.2
+                                  : id === "biobean" && b.bioRevision === 5.3
                                     ? [
-                                        "BioBean-v5.2.step.json",
-                                        "Archived v5.2 with the flat bellypan and rear battery swap.",
+                                        "BioBean-v5.3.step.json",
+                                        "Archived v5.3 with guarded Barn drives.",
                                       ]
-                                    : id === "biobean" && b.bioRevision === 5.1
+                                    : id === "biobean" && b.bioRevision === 5.2
                                       ? [
-                                          "BioBean-v5.1.step.json",
-                                          "Archived v5.1 with three independent clamps on each bent pan flange.",
+                                          "BioBean-v5.2.step.json",
+                                          "Archived v5.2 with the flat bellypan and rear battery swap.",
                                         ]
-                                      : id === "biobean" && b.bioRevision === 5
+                                      : id === "biobean" &&
+                                          b.bioRevision === 5.1
                                         ? [
-                                            "BioBean-v5.step.json",
-                                            "Archived v5 with one independent deck clamp per rail.",
+                                            "BioBean-v5.1.step.json",
+                                            "Archived v5.1 with three independent clamps on each bent pan flange.",
                                           ]
                                         : id === "biobean" &&
-                                            b.bioRevision === 4
+                                            b.bioRevision === 5
                                           ? [
-                                              "BioBean-v4.step.json",
-                                              "Archived v4 with external guides and powered hold.",
+                                              "BioBean-v5.step.json",
+                                              "Archived v5 with one independent deck clamp per rail.",
                                             ]
                                           : id === "biobean" &&
-                                              b.bioRevision === 3
+                                              b.bioRevision === 4
                                             ? [
-                                                "BioBean-v3.step.json",
-                                                "Archived v3.1 assembly. Witness marks show simulated shaft rotation.",
+                                                "BioBean-v4.step.json",
+                                                "Archived v4 with external guides and powered hold.",
                                               ]
-                                            : evidence[id] || [
-                                                null,
-                                                "BEAN assembly. Roller spans and joint origins use the study coordinates.",
-                                              ];
+                                            : id === "biobean" &&
+                                                b.bioRevision === 3
+                                              ? [
+                                                  "BioBean-v3.step.json",
+                                                  "Archived v3.1 assembly. Witness marks show simulated shaft rotation.",
+                                                ]
+                                              : evidence[id] || [
+                                                  null,
+                                                  "BEAN assembly. Roller spans and joint origins use the study coordinates.",
+                                                ];
   const sourceList = [
     {
       url: detailURL,
@@ -1207,7 +1218,6 @@ export function installReview({
         break;
       case "play":
         if (time >= a.length - 0.001) frame(0);
-        if (!playing && Math.abs(time - a.capture) < 0.001) fit(a.run, data);
         limit = a.length;
         setPlay(!playing);
         break;

@@ -52,16 +52,42 @@ function test(
   let reason = "miss",
     minD = 10,
     held = 0,
-    minGap = Infinity;
+    minGap = Infinity,
+    oldGap = Infinity,
+    retry = false;
+  const reach = rollerReach(yaw * rad, p.z, p.r, b.m.id === "biobean");
   // Preserve the existing 111 frames for approach and seating after
   // accounting for the actual deployment stroke. Late starts must have
   // captured the same Seed before the original endpoint.
   const budget = 111 + Math.ceil(60 * mouth.time);
   for (let tick = 0; tick < budget; tick++) {
     if (tick === 145 && !b.acquiring) break;
+    if (b.action === "Back up to deploy") {
+      assert(p.body && !b.acquiring && b.mouth < 1);
+      retry = true;
+    }
+    // A driver must physically back out of an unsafe drop. For a stop
+    // short of contact, verify that spinning alone cannot move the Seed.
+    const short = tag === "stopped" && range > reach;
+    if (short && tick === 75) assert(p.body && !b.acquiring && b.load === 1);
+    // A wall hit can yaw the chassis. Back out along the new heading,
+    // stop once the axle clears and resume as the linkage finishes.
+    const forward = (px - b.x) * cos(b.a) + (py - b.y) * sin(b.a);
+    const drive = retry
+      ? forward < 0.63 && b.mouth < 1
+        ? -0.22
+        : b.mouth < 0.94
+          ? 0
+          : 0.32
+      : moving
+        ? 1
+        : short && tick >= 75
+          ? 0.2
+          : 0;
+    const heading = retry ? b.a : a;
     m.step(1, {
-      x: moving ? cos(a) : 0,
-      y: moving ? sin(a) : 0,
+      x: drive * cos(heading),
+      y: drive * sin(heading),
       intake: tick >= delay,
     });
     assert.equal(m.inventory(), 60);
@@ -69,9 +95,14 @@ function test(
     if (p.body) {
       minD = Math.min(minD, hypot(p.x - b.x, p.y - b.y));
       const forward = (p.x - b.x) * cos(b.a) + (p.y - b.y) * sin(b.a);
+      oldGap = Math.min(
+        oldGap,
+        forward - rollerReach(b.a - orientation, p.z, p.r),
+      );
       minGap = Math.min(
         minGap,
-        forward - rollerReach(b.a - orientation, p.z, p.r),
+        forward -
+          rollerReach(b.a - orientation, p.z, p.r, b.m.id === "biobean"),
       );
     }
     if (b.acquiring?.fault) reason = b.acquiring.fault;
@@ -80,9 +111,14 @@ function test(
       break;
     }
   }
-  if (tag === "pinned") {
+  if (tag === "pinned" || tag === "pinned offset") {
+    if (tag === "pinned")
+      assert(
+        oldGap > 0.002 && oldGap < 0.036,
+        "original pinned corner fixture changed",
+      );
     assert(
-      minGap > 0.002 && minGap < 0.036,
+      minGap > 0.002 && minGap < 0.065 && minGap > oldGap,
       "expected positive clearance to the shorter intake",
     );
     assert(p.body && b.load === 1 && !b.acquiring, "cannot pick through a gap");
@@ -147,7 +183,13 @@ for (const s of [-1, 1]) {
       for (const side of [-0.045, 0.045])
         test("side", 0, s * Y, (-s * PI) / 2, a, yaw, 1.6, 0, side);
   for (const yaw of [0, 45, 90]) {
-    for (const d of [0.58, 0.64, 0.675, rollerReach(yaw * rad) - 0.004])
+    for (const d of [
+      0.58,
+      0.64,
+      0.675,
+      rollerReach(yaw * rad) - 0.004,
+      rollerReach(yaw * rad, 0.07366, 0.07366, true) - 0.004,
+    ])
       test("stopped", 0, s * Y, (-s * PI) / 2, 0, yaw, d);
     for (const d of [0.755, 0.77, 0.79])
       test("outside", 0, s * Y, (-s * PI) / 2, 0, yaw, d);
@@ -187,10 +229,23 @@ for (const s of [-1, 1]) {
           delay,
         );
       }
-      // A shifted approach can make contact with a deeply pinned end-on Seed.
+      // The 2910 nose is 27 mm shorter end-on. Check the contact gap
+      // at both offsets and require a pickup once clear of the corner.
       if (yaw === 90)
-        for (const offset of [-0.05, 0.05])
-          test("corner offset", X, Z, a, 0, yaw, 1.45, 0, offset);
+        for (const offset of [-0.05, 0.05]) {
+          test("pinned offset", X, Z, a, 0, yaw, 1.45, 0, offset);
+          test(
+            "corner offset",
+            X + 0.06 * cos(a),
+            Z + 0.06 * sin(a),
+            a,
+            0,
+            yaw,
+            1.45,
+            0,
+            offset,
+          );
+        }
     }
 }
 for (const d of bioLayout.doors)
