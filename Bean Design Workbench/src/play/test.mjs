@@ -1,7 +1,7 @@
 // Run every playground check, several at a time. New *-checks.mjs and
 // *.test.mjs files are picked up by name. Pass text to run matching checks only.
 import { spawn } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 const cwd = import.meta.dirname,
   only = process.argv.slice(2);
@@ -23,6 +23,10 @@ const jobs = [
       "--seed=" + seed,
     ]),
   ),
+  // Results recorded before a refactor, see golden.mjs.
+  ...Object.keys(
+    JSON.parse(readFileSync(new URL("golden.json", import.meta.url), "utf8")),
+  ).map((name) => ["golden.mjs", name]),
   ...named("./"),
   ...named("../"),
 ].filter((job) => !only.length || only.some((s) => job.join(" ").includes(s)));
