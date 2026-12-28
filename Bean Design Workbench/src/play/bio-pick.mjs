@@ -14,15 +14,14 @@ export const mouth={
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
  clear:.925,wait:.980,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
-// Field acquisition window. At the rigid head the free tip opening is
-// 390 mm. The beveled tip is above the widest section of a flat Seed.
-// The mounted solver evaluates guide loads separately from this window.
+// Field admission includes compliant contact. The guide faces now start
+// in the upper transfer, after pickup by the lead roller and kicker.
 export const opening=yaw=>.202-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
 // Compute the first roller contact in the sagittal plane by maximizing
 // the horizontal extent of the ellipsoid and tread at a common height.
 // The outermost point on the tread alone overstates reach on the floor.
 export function rollerReach(yaw,z=.07366,r=.07366,mounted=false){
- const nose=mounted?{x:.62215647,z:.16133537,radius:.0262}:mouth
+ const nose=mounted?{x:.62215647,z:.16133537,radius:.02595}:mouth
  const dz=nose.z-z,R=nose.radius
  let lo=max(0,dz-R),hi=min(dz,r)
  if(lo>hi)return 0

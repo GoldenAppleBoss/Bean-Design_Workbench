@@ -24,7 +24,7 @@ export function intakeTread2910(b){
  const forward=b.vx*cos(b.a)+b.vy*sin(b.a)
  return 2.10-.15*cap((forward-1.50)/.80,0,1)
 }
-const headRadius=.0262,receiverRadius=.0242
+const headRadius=.02595,receiverRadius=.0242
 const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
 const nearest=(set,metric)=>{let best,v=Infinity;for(const o of set){let d=metric(o);if(d<v){best=o;v=d}}return best}
 const zero=()=>[0,0],pair=(f)=>[f(0),f(1)],xy=(x,y)=>({x,y}),dir=a=>xy(cos(a),sin(a))

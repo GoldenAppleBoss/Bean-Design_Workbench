@@ -9,19 +9,18 @@ const index={half:7.5,centers:[-23,19]},returnBand={half:7.5,centers:[-92,0,92]}
 const turn={half:4.5,centers:[-94,-50,0,34,80,124]}
 // The moving head terminates at E. Its last belt spans C to E.
 // R is on the fixed frame. Only the round surface contacts the Seed.
-const upper=[[N,H,26.2],[tangent(H,C,11.5,-1),C,13],[C,E,13],[R,R,15],[D,D,24.2],[[284,311.8],[53.36,326.28],0],[N,N,22],[H,H,22],[C,C,13],[E,E,13]]
+const upper=[[N,H,25.95],[tangent(H,C,11.5,-1),C,13],[C,E,13],[R,R,15],[D,D,24.2],[[284,311.8],[53.36,325.958],0],[N,N,22],[H,H,22],[C,C,13],[E,E,13]]
 const roofBands=[{half:16,centers:[-154,-116,-72,-28,58,102,146]},turn,turn,{half:149,centers:[0]},index,index,...[180,173,172,169].map(half=>({half,centers:[0]}))]
-const bedGeometry=[[L0,L0,18.1],[tangent(I,P,7.95,1),P,9.525],[T,T,7.5],[[350.1,179.5],[309.9,179.5],0],[[288.598,163.39],[288.598,163.39],17.037],[[289.88,180.38],[30.44,199.95],0],[I,I,17.4625],[P,P,9.525]]
-const leadSlope=0,liner={half:.138,open:.195,knee:.514,tip:.610,end:.490,web:.243,webHalf:.1452}
-// Clip the forward lower corner to clear the bumper through the full fold.
-const linerLow=x=>Math.max(.062,.062+(x-.560)/1.09),linerHigh=()=>.129
+const bedGeometry=[[L0,L0,17.5],[tangent(I,P,7.95,1),P,9.525],[T,T,7.5],[[350.1,179.5],[309.9,179.5],0],[[288.598,163.39],[288.598,163.39],17.037],[[289.88,180.38],[30.44,199.95],0],[I,I,17.4625],[P,P,9.525]]
+// Internal cheeks above the kicker. Dimensions in robot coordinates (m).
+const leadSlope=0,liner={half:.138,open:.152,knee:.245,tip:.510,end:.401,z:.205,web:.243,webHalf:.1452}
 // Angular speed per N-H belt surface speed. N, H, I and L share
 // 1:1 shafts. H drives the narrower corner belts, I drives P.
 // Independent metering drive D uses 0.59 of the commanded N-H speed.
 // The D:R 24:14 timing drive turns the smaller fixed roller faster.
-const driveRadius=26.2,corner=24.5/driveRadius,meter=.59
+const driveRadius=25.95,corner=24.5/driveRadius,meter=.59
 const topRate=[1,corner,corner,meter*15/24.2*24/14,meter,meter,22/driveRadius,22/driveRadius,corner,corner]
-const lowerRate=[18.1/driveRadius,17.475/driveRadius,0,0,meter,meter,17.4625/driveRadius,9.525/driveRadius*16.675/8.725]
+const lowerRate=[17.5/driveRadius,17.475/driveRadius,0,0,meter,meter,17.4625/driveRadius,9.525/driveRadius*16.675/8.725]
 // Passive yaw and feed from free X/Z translation and contact forces. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const {sqrt, abs, min, max, sin, cos, PI, hypot, atan2} = Math
@@ -136,52 +135,46 @@ function apply(s,p,dir,mu,share=1){
  }
  s.torque+=p.tau
 }
-// At the physical knee the supporting normal turns continuously between
-// the taper and parallel sides. Resolve the finite top and bottom edges
-// at the longitudinal contact point, including an oblique approach.
+// Minimize distance in ellipsoid coordinates over the finite face and
+// its four edges. A center-plane check would miss contact at the lip.
+// Return the reaction along the local surface normal in physical space.
 function guide(s){
- const {half,knee,tip,end}=liner,slope=(liner.open-half)/(tip-knee)
- const side=Math.sign(s.side)
- if(!side||abs(s.side)+sqrt(s.a*s.a+s.b*s.b-s.w2)<=half)return
- let slice=1,x,y,nx,ny
- for(let k=0;k<3;k++){
-  const c=(s.a*s.a+s.b*s.b-s.w2)*slice,width=sqrt(c)
-  if(abs(s.side)+width<=half)return
-  const w=side*s.cross*slice,u=s.w2*slice
-  x=w/width;y=side*width;nx=0;ny=-side
-  if(s.forward+x>knee){
-   const d=sqrt(c-2*w*slope+u*slope*slope)
-   x=(w-u*slope)/d
-   y=side*(c-w*slope)/d
-   if(s.forward+x<knee){
-    x=knee-s.forward
-    y=side*(w*x+s.a*s.b*slice*sqrt(max(0,u-x*x)))/u
-    nx=clip((w*side*y-c*x)/(u*y*side-w*x),0,slope)
-   }else nx=slope
-   const l=hypot(nx,ny);nx/=l;ny/=l
-  }
-  const pos=s.forward+x
-  if(pos>tip||pos<end)return
-  const low=linerLow(pos),high=linerHigh(pos)
-  const dz=s.z-clip(s.z,low,high),next=1-(dz/s.b)**2
-  if(next<=0)return
-  if(abs(next-slice)<1e-6)break
-  slice=next
+const {half,knee,tip,end,open,z}=liner
+const sign=Math.sign(s.side),a2=s.a*s.a,b2=s.b*s.b
+if(!sign||abs(s.side)+sqrt(a2+b2-s.w2)<half)return
+const xx=(a2+b2-s.w2)/(a2*b2),yy=s.w2/(a2*b2),xy=-s.cross/(a2*b2)
+let m=1,x,y,d
+function plane(lo,hi,Y,sy,endX=end,tipX=tip){
+ const dy=sign*Y-s.side,dx1=endX-s.forward,dx2=tipX-s.forward,dz=lo-s.z
+ const q=sign*sy
+ const A=xx,B=xy*q,C=yy*q*q+1/b2,D=xy*dy,E=yy*dy*q+dz/b2
+ function test(u,t){
+ if(u<dx1||u>dx2||t<0||t>hi-lo)return
+ let v=dy+q*t,w=dz+t,r=u*u*xx+2*xy*u*v+v*v*yy+w*w/b2
+ if(r<m){m=r;x=u;y=v;d=w}
  }
- const g=-(s.forward+x-knee)*nx-(s.side+y-half*side)*ny
- if(g<=0)return
- const vx=s.vx+s.omega*y,vy=s.vy-s.omega*x,vz=s.vz
- const vn=vx*nx+vy*ny,vt=vy*nx-vx*ny
- const N=max(0,g*s.stiffness-s.damping*vn)
- // Estimated sliding friction, using the same coefficient as the shoe.
- const k=.10*N/max(s.creep,hypot(vt,vz))
- const fx=N*nx+ny*k*vt,fy=N*ny-nx*k*vt
- s.fx+=fx;s.fz-=k*vz
- s.lateralForce+=fy
- s.torque+=y*fx-x*fy
- if(s.contactLog)s.contactLog.push([s.forward+x,s.z,s.side,side,g]);s.sideLoad=max(s.sideLoad,N);s.sideDeflection=max(s.sideDeflection,g)
- if(s.firstGuide==null){s.firstGuide=s.forward+x;s.guideTick=s.ticks}
+ test((B*E-C*D)/(A*C-B*B),(B*D-A*E)/(A*C-B*B))
+ for(let i of [dx1,dx2])test(i,clip(-(E+B*i)/C,0,hi-lo))
+ for(let j of [0,hi-lo])test(clip(-(D+B*j)/A,dx1,dx2),j)
 }
+plane(z,knee,open,(half-open)/(knee-z))
+plane(knee,.28,half,0)
+ // Side drive shields end at the lower rim of the transfer cheeks.
+ plane(.108,.145,.196,-1,.485,.585)
+ plane(.145,.205,.159,0,.485,.570)
+ if(m>=1)return
+const u=-xx*x-xy*y,v=-xy*x-yy*y,w=-d/b2,l=hypot(u,v,w)
+const nx=u/l,ny=v/l,nz=w/l,g=(sqrt(m)-m)/l
+const vx=s.vx+s.omega*y,vy=s.vy-s.omega*x,vz=s.vz
+const vn=vx*nx+vy*ny+vz*nz,tx=vx-vn*nx,ty=vy-vn*ny,tz=vz-vn*nz
+const N=max(0,g*s.stiffness-s.damping*vn)
+const r=.10*N/max(s.creep,hypot(tx,ty,tz))
+const fx=N*nx-r*tx,fy=N*ny-r*ty
+s.fx+=fx;s.fz+=N*nz-r*tz;s.lateralForce+=fy;s.torque+=y*fx-x*fy
+s.sideLoad=max(s.sideLoad,N);s.sideDeflection=max(s.sideDeflection,g)
+s.guideTick??=s.ticks
+}
+
 
 // Closest tangent on the straight run, or on the wrap at either end.
 function run(s,p,[a,b,r],dir){

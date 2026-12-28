@@ -1,10 +1,10 @@
 # BioBean and Lowline intake review
 
-All eight CAD Inspector studies reached their final frame. Both intake exports passed the geometry and inventory checks below. **These are simulation results. Fabrication and loaded operation still require physical validation.**
+All five BioBean CAD Inspector studies reached their final frame on the recessed intake revision. The three Lowline results are from its unchanged release. Both intake exports passed the geometry and inventory checks below. **These are simulation results. Fabrication and loaded operation still require physical validation.**
 
 | Robot | Deployed subassembly | Inventory | Host integration |
 |---|---|---|---|
-| BioBean | [STEP, gzip](biobean.step.gz) | [461 solids](biobean.csv) | Rigid pickup, guides, frame receiver and deployment drive |
+| BioBean | [STEP, gzip](biobean.step.gz) | [445 solids](biobean.csv) | Rigid pickup, guides, frame receiver and deployment drive |
 | Lowline | [STEP, gzip](lowline.step.gz) | [388 solids](lowline.csv) | Pickup, side drives, guides, divider and keepers |
 
 Decompress the STEP before opening it. In the STEP, X points left, Y rearward and Z up. Dimensions are millimeters. For motion and pickup data below, the coordinates are **forward, left, up**. The host supplies the rest of the robot, including Lowline's fold gearbox and receiver belts. The viewer adapts the mounting interfaces on the host. Use the installed assembly to check those interfaces. The downloads alone do not describe every host modification.
@@ -20,7 +20,7 @@ The local Robot Library snapshot `eb56fde7f9da` contains 9,310 nodes and 30,973 
 | 2026 Team 2910, intake assemblies 41 and 42 R2, assets 1568 and 1502, and hopper 62 R2, asset 1501 | Keep the two-sided pivot and protected counter-rollers. R2 measures 129.54 and 128.27 mm clear at the two pickup gaps. The hopper spans about 697 mm between walls. The two games require different compression and storage layouts. |
 | 2026 Team 1768, intake and spindexer, assets 2192 and 2233, and Team 7769 intake, asset 2473 | The 1768 intake uses 54 mm tubes between side plates. The 7769 sleeve measures 77.8 mm OD over 565.1 mm. Both support a long roller from its ends. The spindexer adds a rotating storage stage where BioBean only needs two indexed positions. |
 | 2022 Teams 4499 and 2046, two-item feeding and indexing | Detect entry and hold each Seed separately. Stations at −105 and +160 mm give 265 mm spacing for the 254 mm major axis. |
-| 2025 Teams 2481 and 3005, and 2023 Team 118, centering | Start steering upstream of the pinch. Use a formed guide against powered rollers. Powered flaps remain an alternative if actual foam cannot turn against the fixed guide. |
+| 2025 Teams 2481 and 3005, and 2023 Team 118, centering | Use a formed guide against powered rollers. For BioBean, delay steering until the kicker has gripped the Seed. Powered flaps remain an alternative if actual foam cannot turn against the fixed guide. |
 | 2022 Teams 179 and 254, collection, powered centering and release control, and 2026 Team 6369, transfer floor | Lowline already has a driven divider. Keep two lanes for paired shots and meter uneven loads individually. A second moving floor would compete with the climb package. |
 | 2025 Team 2056, X44 chain drive, and the arms guide on Teams 254 and 6328 | Check the effective output torque, strand load, wear adjustment and shock clearance separately. Other successful arms do not establish a working load for this chain. |
 
@@ -28,13 +28,13 @@ A 150.114 mm reference ball occupies about 1.77 L. BioBean's 170 g Seed is model
 
 ## BioBean pickup
 
-The design target is a flat Seed with its **outer edge** at either end of the existing lower tread. The tread extends from −192.10 to +193.75 mm. Its 385.85 mm width is unchanged. The previous 358 mm guide opening projected inside both ends. The new 390 mm opening clears them by 2.90 and 1.25 mm. A Seed centered on the end of the shaft would overhang the intake and is outside this test.
+The Seed arrives flat on the carpet. Its **outer edge** may align with either end of the 385.85 mm kicker tread, at −192.10 or +193.75 mm. The intake width, pivot, 101.5° stroke, fixed receiver and two magazine positions remain unchanged.
 
-The lead roller starts pickup. The beveled plates steer the Seed toward the 276 mm throat as it travels inward. The internal guide tips sit 12.16 mm behind the lead roller axis, 38.36 mm behind its forward working surface. The lower edge at each tip is 107.87 mm above the floor. The minimum manufactured margin is sensitive to sheet position, bend radius and burrs. Break the exposed edges and check with real foam.
+The original low funnel plates, their eight horizontal support posts and their screws are gone. The replacement cheeks ride above the kicker on saddles welded to the continuous 15 mm tie tube. The cheeks start at 205 mm above the floor and occupy 401–510 mm forward. The opening tapers from 304 mm to 276 mm as the Seed rises. The shortened rear edge clears the fixed receiver through stow. Check the saddle welds, tube reaction, end restraint and sheet edge finish before manufacture.
 
-- One rigid head rotates 101.5° about the pivot at 207.44 mm forward and 223.827 mm up. The scissor linkage and separate lower swing are absent. Bearing rails attach to the cheeks through spacers. The lower shafts have paired supports. The continuous H roller uses a 44 mm OD, 38.1 mm ID tube with 18 mm end inserts. The frame carries the receiver. A 24T index sheave drives a 14T receiver sheave with a nominal 55-tooth 3 mm pitch belt.
-- The working radii are 26.2 and 18.1 mm. The 128.36 mm lead gap gives 18.96 mm nominal combined compression. The tips moved 11.03 mm rearward to 610 mm forward and 16 mm outward per side. The guide faces meet their parallel sections at 514 mm forward and ±138 mm.
-- Each 2.38 mm formed 5052 guide has a 3.175 mm upper flange and four 89.82 mm posts. Machine fresh cheeks with taps at forward/height pairs (505,71), (505,83), (498,94) and (498,110). The old lower holes overlap the new pattern. Eight countersunk M5×100 screws sit 0.05 mm below the running faces. Independent STEP measurements confirmed all eight posts seat on the guides and cheeks. The bolt shanks have 0.20 mm radial clearance and the guides clear the lower tread by 5.752 mm. The closest post clears the adjacent roller chain by 3.869 mm.
+The side drive needs separate protection. Without it, an 85° end-on entry could intersect the moving belt. The integral guards extend from 485 to 585 mm forward, with the low edges outboard at ±196 mm and 108 mm up. They follow the outside of the incoming foam section before turning up inside the transmission. During intake the rollers establish a pinch before the Seed touches these faces. The clearance criterion applies to a flat incoming Seed. A loose Seed perched above the kicker at every offset is outside this test.
+
+The kicker now has a 35 mm OD tread sleeve on the existing core. The seven pickup belts use 3.95 mm tread. The 25.95 and 17.5 mm working radii produce about 18.1 mm centered compression at the nip. The drive rolls, center distances and axle supports remain in place. The frame-mounted receiver uses a 24T index sheave driving a 14T receiver sheave. Verify sleeve bonding and axial retention, belt stock, tracking and preload under load.
 
 ### Drive and clearance
 
@@ -60,11 +60,15 @@ The deployment stroke takes **0.80 s**, previously 0.64 s. A triangular velocity
 | Fixed 2.05 and 2.10 m/s tread at 1.15, 1.275 and 1.40 m/s approach | 10,956/10,956 seated without recovery |
 | Seed edge at either tread end, 37 yaw angles, three approach speeds | 222/222 reached the receiver with roller contact before guide contact |
 
-The edge test starts at 870 mm forward and uses actual mesh bounds, with the projected ellipsoid half-width subtracted at each yaw. An independent contact calculation on selected edge cases found at least 21.67 ms between first roller and guide intersection. On those cases the solver detected the guide about 1.7–2.5 ms late.
+### From kicker to shooter
 
-The two seating grids begin at roller contact. They include 900 commanded and 600 fixed-speed stress starts outside the field admission window. The 404 mm modeled window relies on the bevel and compliance. Playground rejects starts outside it. Collection limits translation to 3.30 m/s. Deploy before arrival. If the display says **Back up to deploy**, reverse until there is room to extend.
+The retention test starts 870 mm ahead of the origin. It uses nine lateral positions across the tread, 37 yaw angles and three approach speeds. A finite-face contact calculation resolves contact against the inclined guard, the parallel section and both guide faces, including their ends. In 999 trials the first side contact followed the initial pinch by at least 14.16 ms when contact occurred. All 999 reached the rear pocket. The largest lateral offset at receiver entry was 12.55 mm.
 
-The model integrates contact to the receiver near 302 mm forward, then follows a constrained metered path with beam and clearance checks. The guide reaction approximates the finite-height contact. Peak simulated closure reached 19.948 mm against the 20 mm screen. Check grip and compression under load. The upper and lower grip inputs are 0.60 and 0.30. A previous revision stalled with 10% lower modeled grip. Wear tolerance remains open on the new geometry. Verify grip on worn foam, edge snagging, real compression, guide stiffness and jam recovery on a bench. Arbitrary pitch and rolling arrivals remain unvalidated.
+From the receiver onward, the simulation uses a constrained magazine path. The separate check samples 193,197 station and offset combinations, extending to ±18 mm from center at 0.1 mm increments along the path. It checks for opposed support and excessive compression up to the last contact on the actual meter lanes. A nominal center-plane calculation alone overestimates how long the meter holds the foam.
+
+There is a short free-flight transition to the shooter. The release check integrates gravity along and across the 37° launch path at 24,000 Hz. It tests 37 offsets, 80%, 100% and 120% of the modeled 0.834 m/s feed, and vertical disturbances of −0.05, 0 and +0.05 m/s. All 333 reached a tire. The longest coast was 16.71 ms and the greatest normal displacement was 1.25 mm. A 0.10 m/s negative control rolled back. A Seed starting at +18 mm with 0.10 m/s outward velocity reached the side web. Tire contact ends this screen. Launcher acceleration and flight use the existing estimated shot model.
+
+The extended grids begin at roller contact. They include 900 commanded and 600 fixed-speed stress starts beyond the field admission window. Playground still rejects starts outside it and limits collection to 3.30 m/s. Test grip, real foam compression, belt tracking and the meter-to-wheel transition before relying on these results. The simulations do not establish containment for arbitrary roll, damaged foam, impact, power loss or tire slip.
 
 ## Lowline transport
 
@@ -76,14 +80,14 @@ All 284 single-ball approaches scored at each of 1,800, 3,600, 7,200 and 14,400 
 
 ## Export and Inspector checks
 
-BioBean's motor detail 188 previously lost 0.367 mm³ on export. The STEP now retains the original vendor surfaces at the installed transform. The reopened volume is 2,516.120839 mm³ and the area is 3,713.170595 mm². All 461 solids reopened within the original volume tolerance. All 461 appear on the 2,187-body host at deployment, mid-stroke and stow. The 204-position sweep found only intended moving contacts. The finer host sweep found no unintended contact.
+BioBean's motor detail 188 previously lost 0.367 mm³ on export. The STEP now retains the original vendor surfaces at the installed transform. The reopened volume is 2,516.120839 mm³ and the area is 3,713.170595 mm². All 445 solids reopened within the original volume tolerance. All 445 appear on the 2,171-body host at deployment, mid-stroke and stow. The 204-position sweep found only intended moving contacts. The finer host sweep found no unintended contact.
 
 Lowline's 388 STEP occurrences include four keeper parts supplied by the host and 384 in the intake pack. H bearings 217 and 237 measure 10 × 22 × 6 mm. The inventory and viewer now identify the 6900 size. The underlying STEP geometry is unchanged.
 
 | CAD Inspector study | Final result | Duration |
 |---|---|---:|
-| BioBean · Seed to Silo | Released | 3.583 s |
-| BioBean · Two Seed pickup | Both held | 3.536 s |
+| BioBean · Seed to Silo | Released | 3.584 s |
+| BioBean · Two Seed pickup | Both held | 3.538 s |
 | BioBean · Barn Door | One retained | 1.820 s |
 | BioBean · Barn ascent | Complete | 6.250 s |
 | BioBean · Battery exchange | Complete | 12.000 s |
@@ -91,4 +95,4 @@ Lowline's 388 STEP occurrences include four keeper parts supplied by the host an
 | Lowline · High climb | Held | 10.865 s |
 | Lowline · Medium climb | Held | 10.254 s |
 
-Run `npm run test:2910` from `src/play` for inventory binding, the nine pickup regressions, magazine control, climb and fault checks. Run `node bio-rigid-sweep.mjs` there for the extended seating grid. In CAD Inspector, run the five BioBean and three Lowline studies to Replay. In Lowline pickup, repeat automatic release for each queue size from one to six.
+Run `npm run test:2910` from `src/play` for inventory binding, the nine pickup regressions, magazine control, climb and fault checks. Run `node bio-rigid-sweep.mjs` there for the extended seating grid and `node bio-retention.mjs` for the pickup, magazine and launch entry tests. In CAD Inspector, run the five BioBean and three Lowline studies to Replay. In Lowline pickup, repeat automatic release for each queue size from one to six.

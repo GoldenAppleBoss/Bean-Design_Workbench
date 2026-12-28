@@ -164,7 +164,7 @@ function seeds(b){
  function feed(age,j){
   const station=feedStation({age:age-mouth.over+legacyMouth.over,j})
   const duration=j?mouth.front:mouth.rear
-  b.rollerAngle+=(transfer?2.10/.0262:feedRPM*Math.PI/30)*duration*s(age,0,duration)
+  b.rollerAngle+=(transfer?2.10/.02595:feedRPM*Math.PI/30)*duration*s(age,0,duration)
   b.roller=b.rollerAngle
   // The fixed D shaft drives R from first contact through the handoff.
   const approach=transfer?.59*2.10*Math.max(0,Math.min(age,mouth.over)):0

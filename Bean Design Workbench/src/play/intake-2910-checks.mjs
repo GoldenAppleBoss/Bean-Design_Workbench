@@ -36,9 +36,9 @@ function assembly(name,count){
  assert.deepEqual(pack.parts.map(p=>key(p.label,p.group)).sort(),labels.sort())
  return pack
 }
-const installed=assembly('biobean',461)
+const installed=assembly('biobean',445)
 assert.equal(assembly('lowline',388).parts.length,384)
-assert.equal(installed.parts.length,461)
+assert.equal(installed.parts.length,445)
 assert.deepEqual(new Set(installed.parts.map(p=>p.group)),new Set(['fixed','input']))
 assert.equal(new Set(installed.parts.map(p=>p.key)).size,installed.parts.length)
 assert(!('poses' in installed)&&!('K' in installed))
@@ -55,26 +55,15 @@ assert.equal(matching(/fixed lower M5x85/).length,4)
 assert.equal(matching(/Tower welded doubler/).length,1)
 assert.equal(matching(/upper rail [01] 24 mm distance tube/).length,4)
 assert.equal(matching(/upper rail [01] M5x45/).length,4)
-const guides=matching(/Short formed Seed guide/)
+const guides=matching(/Internal transfer cheek/)
 assert.equal(guides.length,2)
-assert.equal(matching(/guide top flange/).length,2)
-assert.equal(matching(/guide post (71|83|94|110)/).length,8)
-assert.equal(matching(/Guide button head/i).length,0)
-const screws=matching(/guide flat M5x100/)
-assert.equal(screws.length,8)
-for(const p of screws){
- const v=Buffer.from(p.v,'base64')
- let face=Infinity
- for(let i=0;i<v.length;i+=12)face=Math.min(face,Math.abs(v.readFloatLE(i+4)))
- assert(Math.abs(face-.13805)<.00001,'Fastener must sit below the guide face')
-}
+assert.equal(matching(/Internal tube saddle/).length,2)
+assert.equal(matching(/guide post|guide flat|Short formed|guide top flange/i).length,0)
 assert.equal(matching(/H interference hub/).length,2)
-for(const p of guides){
- const v=Buffer.from(p.v,'base64')
- let edge=Infinity
- for(let i=0;i<v.length;i+=12)if(v.readFloatLE(i)>.60999)edge=Math.min(edge,Math.abs(v.readFloatLE(i+4)))
- assert(Math.abs(edge-.195)<.00001)
-}
+// Clearance over a broadside Seed resting on the upper tangent of L.
+// The saddle is behind the tangent. The incoming Seed crosses the nip
+// under power, so this clearance alone cannot establish pickup.
+const crest=.0381481+.0175+.14732
 for(const p of installed.parts){
  if(p.spin)assert(installed.axes[p.spin]?.length===3)
  const v=Buffer.from(p.v,'base64')
@@ -83,9 +72,13 @@ for(const p of installed.parts){
   let x=v.readFloatLE(i),y=v.readFloatLE(i+4),z=v.readFloatLE(i+8)
   assert(Number.isFinite(x+y+z)&&z>.015)
   if(guides.includes(p)){
-   assert(x>=.48999&&x<=.61001&&Math.abs(y)<=.1971&&Math.abs(y)>=.13799)
-   assert(z>=.06199&&z<=.12901)
-   assert(x<=.56001+(z-.062)*1.09,'Guide outside the swept roller profile')
+   assert(x>=.40099&&x<=.58501&&Math.abs(y)<=.20167&&Math.abs(y)>=.13799)
+   if(z>=.20499){
+    assert(z<=.28001&&z>crest+.002)
+   }else{
+    assert(x>=.48499&&z>=.10799)
+    assert(Math.abs(y)>=Math.max(.159,.304-z)-.00001)
+   }
   }
   const rad=installed.stroke*Math.PI/180
   const [jx,jz]=installed.J.map(a=>a*.001)
@@ -157,6 +150,13 @@ for(let i=0;i<verts.length;i+=12){
  right=Math.min(right,y)
 }
 assert(Math.abs(left-.19375)<1e-5&&Math.abs(right+.19210)<1e-5)
+// Check the complete cross-section of a flat incoming Seed at the two
+// tread limits. The end-on ellipse has the least clearance at a given z.
+for(let mm=108;mm<=147.32;mm+=.01){
+ const z=mm*.001, radius=.07366
+ const edge=Math.max(left,-right)-radius+Math.sqrt(Math.max(0,radius**2-(z-radius)**2))
+ assert(Math.max(.159,.304-z)>edge,'Guard intrudes into the pickup opening')
+}
 for(let degrees=-90;degrees<=90;degrees+=5){
  const yaw=degrees*Math.PI/180
  const reach=Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
@@ -165,7 +165,7 @@ for(let degrees=-90;degrees<=90;degrees+=5){
   const result=stepPassive(p,1.21)
   const report=JSON.stringify({speed,degrees,side,result,fault:p.fault,first:p.firstRoller,guide:p.guideTick})
   assert.equal(result,'ready',report)
-  assert(p.firstRoller<p.guideTick,report)
+  assert(p.firstRoller<=p.firstPinch&&p.firstPinch<p.guideTick,report)
   assert(!p.freeTicks&&!p.unopposed&&p.peakClosure<=.020&&p.sideDeflection<=.020,report)
  }
 }
