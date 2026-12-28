@@ -4,6 +4,7 @@ import { loadCargo } from "./mechanisms.mjs";
 import { syncPayload, brakeGrip } from "./drive.mjs";
 import { cadPaths } from "./paths.mjs";
 import { f3 } from "./dumper-f3.mjs";
+import { physicsHz } from "./physics.mjs";
 function rig(ids) {
   const slots = lineup("rebuilt");
   ids.forEach((id, i) => (slots[i * 3].id = id));
@@ -34,15 +35,15 @@ function place(b, x, y, load = 0) {
     loadCargo(b, true);
     b.load++;
   }
+  // Compare loads with the arm in the same pose.
+  if (b.f3) {
+    Object.assign(b.hopper, { angle: 0, front: f3.deploy });
+    b.deploy = 1;
+  }
   // The standard preload helper only knows eight seats. Repeating its
   // last row 28 times injected coincident balls into the impact test.
   if (b.f3 && load === f3.reviewLoad) {
-    Object.assign(b.hopper, {
-      angle: 0,
-      front: f3.deploy,
-      crown: f3.rim + f3.stroke,
-    });
-    b.deploy = 1;
+    b.hopper.crown = f3.rim + f3.stroke;
     for (const [i, [x, y, z]] of cadPaths.fuel.entries())
       Object.assign(b.cargo[i].ball, { x, y, z });
     assert.equal(
@@ -54,19 +55,10 @@ function place(b, x, y, load = 0) {
   b.body.setTranslation({ x, y, z: 0.134 }, true);
   b.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
 }
-function hit(
-  id,
-  n,
-  v,
-  offset = 0,
-  hold = false,
-  target = "dumper",
-  targetLoad = 0,
-  cross = false,
-) {
+function strike(shift, id, n, v, offset, hold, target, targetLoad, cross) {
   const m = rig([id, target]),
     [a, b] = m.bots;
-  const end = cross ? 6.95 : 0.05,
+  const end = (cross ? 6.95 : 0.05) + shift,
     y = cross ? 1.68 : 0;
   place(a, cross ? -5.95 : -2.61, y + offset, n);
   place(b, end, y, targetLoad);
@@ -122,6 +114,35 @@ function hit(
         [stop - phase, stop + phase + recovery],
     );
   }
+  m.dispose();
+  return [approach, peak, dist];
+}
+// The gap left when contact starts changes how the solver splits a hit.
+// Average starts spread over the distance covered in one physics step.
+function hit(
+  id,
+  n,
+  v,
+  offset = 0,
+  hold = false,
+  target = "dumper",
+  targetLoad = 0,
+  cross = false,
+) {
+  const count = 12,
+    mean = [0, 0, 0];
+  for (let k = 0; k < count; k++)
+    strike(
+      ((k / count) * v) / physicsHz,
+      id,
+      n,
+      v,
+      offset,
+      hold,
+      target,
+      targetLoad,
+      cross,
+    ).forEach((x, i) => (mean[i] += x / count));
   console.log(
     cross ? "Across both bumps" : "Level",
     id,
@@ -131,10 +152,9 @@ function hit(
     hold,
     target,
     targetLoad,
-    ...[approach, peak, dist].map((x) => x.toFixed(3)),
+    ...mean.map((x) => x.toFixed(3)),
   );
-  m.dispose();
-  return dist;
+  return { peak: mean[1], dist: mean[2] };
 }
 const { speed, reviewLoad: capacity } = f3;
 const slow = hit("dumper", capacity, 1),
@@ -144,16 +164,23 @@ const empty = hit("dumper", 0, speed),
 const side = hit("dumper", capacity, speed, 0.72),
   heavy = hit("dumper", capacity, speed, 0, false, "dumper", capacity);
 const sustained = hit("dumper", capacity, speed, 0, true);
-assert(slow < 0.03 && moderate < 0.13 && full > empty + 0.02);
-assert(side < full && heavy < full && sustained > full && sustained < 0.69);
-assert(hit("reblitz", 55, 4.8) < 0.4);
-assert(hit("kit26", 0, 3.35) < 0.14);
-assert(hit("ripcurrent", 100, 4.76) < 0.42);
+assert(
+  slow.dist < 0.03 && moderate.dist < 0.13 && full.dist > empty.dist + 0.02,
+);
+// An offset striker keeps more speed and shoves for longer, so the distance
+// can match a central hit. The speed it passes on must be lower.
+assert(side.peak < 0.8 * full.peak && side.dist < 1.1 * full.dist);
+assert(
+  heavy.dist < full.dist && sustained.dist > full.dist && sustained.dist < 0.69,
+);
+assert(hit("reblitz", 55, 4.8).dist < 0.4);
+assert(hit("kit26", 0, 3.35).dist < 0.14);
+assert(hit("ripcurrent", 100, 4.76).dist < 0.42);
 
 // Start in the far alliance zone and leave space to recover speed after
 // landing from the second bump. Measure the target's displacement.
 const run = (n, hold = false) =>
-  hit("dumper", n, speed, 0, hold, "dumper", 0, true);
+  hit("dumper", n, speed, 0, hold, "dumper", 0, true).dist;
 const lightRun = run(0),
   loadedRun = run(capacity),
   keepDriving = run(capacity, true);
