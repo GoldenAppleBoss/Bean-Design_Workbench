@@ -1,3 +1,4 @@
+import {mountedMatch} from './intake-rig.mjs'
 import '../cad-finish.js'
 import {caveItems,hand} from './cavern-view.mjs'
 import {shapeFuel,foamSurface} from './dumper-foam.mjs'
@@ -129,7 +130,8 @@ export class Arena{
     try{
      const id=b.m.skinId
      if(id&&!uploads.has(id))uploads.set(id,read(id))
-     let mesh=id?assemble(await uploads.get(id)):await robot(b,locals.get(b.m.id),sim.key==='crystal')
+     const mounted=!id&&!locals.has(b.m.id)&&['biobean','summit'].includes(b.m.id)
+     let mesh=id?assemble(await uploads.get(id)):mounted?await mountedMatch(b):await robot(b,locals.get(b.m.id),sim.key==='crystal')
      if(scene!==this.scene)return
      let node=this.robots[b.i]
      node.body.remove(node.mesh);dispose(node.mesh)
@@ -240,7 +242,7 @@ export class Arena{
    if(b.m.upload&&b.type==='panel')b.panelZ=(b.returning?returnPose(b):b.load?panelPose(b,b.load-1):[0,0,stow(0)])[2]
    node.mesh.tick?.(b)
    const showInside=inspect&&!b.engaged&&(!node.cut||(b.type==='crystal'?this.caveCut:b.chop?this.chopCut:this.cutaway))
-   paths.visible=showInside&&b.type!=='panel'
+   paths.visible=showInside&&!node.mesh.userData.mountedIntake&&b.type!=='panel'
    if(paths.visible)for(const line of paths.children){
     const length=line.geometry.attributes.position.count
     // Stowed intakes have no active ground path. Only show the fixed guide.
@@ -263,7 +265,7 @@ export class Arena{
    const [bx,by,up]=climbOrigin(b)
    const pose=attitude(b),z=up+pose.lift
    body.rotation.set(pose.roll+(b.hang?.roll||0),pose.pitch+(b.hang?.pitch||0),b.a+(b.hang?.yaw||0),'ZYX')
-   body.position.set(bx,by,z+(['beforecore','crystal'].includes(b.m.game)?.001:b.m.game==='rebuilt'?.004:.017))
+   body.position.set(bx,by,z+(['beforecore','crystal'].includes(b.m.game)?.001:b.m.game==='rebuilt'?.004:b.m.id==='summit'?0:.017))
    if(b.panelReserve){
     vec.set(.15,0,1.06).applyQuaternion(body.quaternion).add(body.position)
     this.item('panel',b.team,vec.x,vec.y,vec.z,1,b.a,0,0)
@@ -301,9 +303,16 @@ export class Arena{
    }
    if(b.type==='seed'){
     for(let i=0;i<b.load;i++){
-     vec.fromArray(b.acquiring?.j===i?pickPose(b.acquiring):seedPose(b.seedCenters[i],b.deploy,b.seedSides[i]))
-     const [pitch,compression]=seedShape(vec.x,b.deploy,vec.z)
+     const mounted=b.m.id==='biobean'
+     vec.fromArray(b.acquiring?.j===i?pickPose(b.acquiring):seedPose(b.seedCenters[i],b.deploy,b.seedSides[i],mounted))
+     let [pitch,compression]=seedShape(vec.x,b.deploy,vec.z,mounted)
      const f=b.acquiring?.j===i?b.acquiring:null
+     const passive=f?.passive
+     if(passive?.mounted2910&&!f.transferred){
+      const bed=Math.max(0,passive.ground.g||0,...passive.beds.map(r=>r.g||0))
+      const closure=Math.max(0,(passive.top.g||0)+bed)
+      pitch=0;compression=1-.80*closure/.14732
+     }
      const yaw=b.seedYaws[i],roll=f?pickupRoll(f):0
      vec.applyQuaternion(body.quaternion).add(body.position)
      this.item('seed',b.team,vec.x,vec.y,vec.z,1,b.a-yaw,roll,pitch+pose.pitch,null,compression)

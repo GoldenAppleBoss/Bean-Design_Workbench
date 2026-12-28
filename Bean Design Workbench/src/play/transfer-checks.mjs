@@ -115,7 +115,7 @@ const corrupt={
 }
 for(const [fault,read] of Object.entries(corrupt)){
  const {m,b,seed}=fixture(true)
- const {side}=b.acquiring
+ const entry=b.acquiring
  let jam=false,reversed=false
  for(let tick=0;tick<120&&b.acquiring;tick++){
   m.drive(b,tick%2?{score:true}:{fold:true})
@@ -131,7 +131,11 @@ for(const [fault,read] of Object.entries(corrupt)){
  }
  assert(jam&&reversed&&seated(b)&&b.load===1,fault)
  assert.equal(m.pieces.length,1)
- const q=m.pieces[0];near(q.x,b.x+passiveLimits.x);near(q.y,b.y+side,.001);near(q.z,seed.z)
+ // The offset shoes steer even a centered Seed. A purge must leave at
+ // the last guided lateral position, without snapping back to the entry.
+ const q=m.pieces[0]
+ assert(Math.abs(entry.side)<=passiveLimits.feedY)
+ near(q.x,b.x+passiveLimits.x);near(q.y,b.y+entry.side,.001);near(q.z,seed.z)
  assert(q.body&&q.vx>0)
  console.log(fault,'→',m.events[1].text,'→',m.events[0].text)
  m.dispose()

@@ -1,4 +1,8 @@
+import {startPassive as start2910} from './mounted.mjs'
 import {instance} from './registry.mjs'
+// The transfer can lose opposed contact on higher-speed arrivals. Limit
+// the requested chassis speed, never the measured piece velocity or pose.
+export const intakeSpeed2910=3.30
 // 7691 beforeCore. Origins, normals and tape from the supplied Onshape AP242 field.
 // Full-size collisions, drivetrain forces and loose Seeds run in the shared Rapier world.
 // CAD exit datums feed the ballistic model. Barn ascent uses the sampled track.
@@ -198,7 +202,7 @@ export class BeforeCore{
    const x=p.x-b.x,y=p.y-b.y,forward=c*x+s*y,side=-s*x+c*y
    // A real overlap with the deployed intake is required. Pass the
    // loose Seed’s current pose and velocity to the local contact model.
-   if(p.type!=='seed'||!p.body||!sectionFits(2000*p.r)||p.z>mouth.ceiling||p.z<.066||forward>passiveLimits.x+.18||
+   if(p.type!=='seed'||!p.body||!sectionFits(2000*p.r,b.m.id==='biobean')||p.z>mouth.ceiling||p.z<.066||forward>passiveLimits.x+.18||
       forward<b.hx-.032)continue
    const {skew,yaw,roll}=facing(p,b.a)
    if(abs(roll)>mouth.roll)continue
@@ -212,14 +216,17 @@ export class BeforeCore{
    const backed=gap<=.156
    // Even against a wall the roller must first reach the actual Seed.
    // The internal liners cannot pick up a Seed ahead of the tread.
-   const reach=rollerReach(yaw,p.z,p.r)
+   const fresh=b.m.id==="biobean"
+   const reach=rollerReach(yaw,p.z,p.r,fresh)
    const delay=forward>reach+1e-6?(forward-reach)/max(.001,speed):0
    if(delay>dt||abs(side+lateral*delay)>opening(yaw+omega*delay))continue
    if(speed<=.06&&!backed&&forward>mouth.face)continue
    if(!backed&&(forward<b.hx+.028||forward<.57&&speed<.06))continue
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
     yaw:yaw+omega*delay,speed:max(0,speed),lateral,omega,diameter:2*p.r,mass:p.body.mass()}
-   const passive=startPassive({...initial,z:p.z,vertical:p.vz||0})
+   const incoming={...initial,z:p.z,vertical:p.vz||0}
+   const passive=fresh?start2910({...incoming,tread:2.15}):startPassive(incoming)
+   if(fresh)passive.mounted2910=true
    if(passive.status==='fault')continue
    this.pieces.splice(this.pieces.indexOf(p),1);this.physics.remove(p)
    const j=b.load
@@ -574,7 +581,8 @@ export class BeforeCore{
    if(u.climb&&this.left<=20)this.align(b)
    else if(u.score&&b.load)this.score(b,b.scoreDoor,true)
    else{
-    // Intake never changes the selected throttle or the requested heading.
+    // Preserve the stick direction and lower gears. The intake speed
+    // limit is applied to the translation request below, before physics.
     const intake=!!u.intake&&!u.fold&&!u.eject
     const scale=b.speed*(u.speed??1)/max(1,hypot(u.x||0,u.y||0))
     b.requestX=(u.x||0)*scale;b.requestY=(u.y||0)*scale;b.stickRate=u.turn||0
@@ -616,6 +624,12 @@ export class BeforeCore{
    b.action=f.reverse?'Reverse Seed':inThroat(f)?'Roll Seed in':'Index Seed'
   }
   if(b.mouthTo)b.deployTo=0
+  if(b.m.id==='biobean'&&b.mouthTo&&!b.acquiring){
+   const v=hypot(b.requestX,b.requestY)
+   if(v>intakeSpeed2910){
+    b.requestX*=intakeSpeed2910/v;b.requestY*=intakeSpeed2910/v
+   }
+  }
   const fold=!b.deploy&&(b.acquiring||seated(b))?b.mouthTo:0
   // Keep the existing protective sweep for the tread and guards. Reserve the extra
   // 127 mm half-length of an end-on Seed and clearance for the guards.
@@ -636,6 +650,9 @@ export class BeforeCore{
    const gap=this.contactFace(b,q),{roll,yaw}=facing(q,b.a)
    return gap>=0&&gap<=.156&&abs(roll)<=mouth.roll&&h<=opening(yaw)
   })
+  // A late deployment can drop the roller behind a wall-pinned Seed.
+  // Hold the linkage until the driver backs up past the lead axle.
+  let overrun=false
   const blocked=fold&&b.mouth<1&&next>=mouth.guard&&this.pieces.some(q=>{
    const x=q.x-b.x,y=q.y-b.y,f=c*x+s*y
    const side=abs(-s*x+c*y)
@@ -648,13 +665,14 @@ export class BeforeCore{
     if(gap<0)return false
     if(atWall&&side>liner.half+.0016+.07366+.05334*abs(cos(yaw)))return false
     if(abs(roll)<=mouth.roll&&side<=opening(yaw)){
-     if(gap<=.156||c*b.vx+s*b.vy>.1||f<=rollerReach(yaw,q.z,q.r)&&cornerStop())return false
+     if(b.m.id==='biobean'&&gap<=.156&&f<.62215647){overrun=true;return true}
+     if(gap<=.156||c*b.vx+s*b.vy>.1||f<=rollerReach(yaw,q.z,q.r,b.m.id==="biobean")&&cornerStop())return false
     }
    }
    return true
   })
   if(blocked){
-   b.action='Clear intake arc'
+   b.action=overrun?'Back up to deploy':'Clear intake arc'
    if(b.retry?.stage==='back')b.retry.blocked=true
   }
   else{
@@ -711,7 +729,7 @@ export class BeforeCore{
    // Animate each bank from actual travel, including cancellation,
    // reverse and front-to-rear refill. The untouched bank stays put.
    if(b.mouth){
-    b.rollerAngle=(b.rollerAngle||0)+b.rpm*dt*PI/30
+    b.rollerAngle=(b.rollerAngle||0)+dt*(b.m.id==="biobean"?b.rpm/feedRPM*2.15/.0245:b.rpm*PI/30)
    }
    const to=b.seedCenters[j]
    if(b.indexing&&(b.indexing.door?to===rail.door:to<=rearMotion.last))b.committed=b.indexing

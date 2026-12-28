@@ -388,6 +388,14 @@ function checkEnvelope(model,version=currentBio){
   const box=new Box3().setFromObject(model,true)
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
    const expected=new Vector3(...envelope[name][key])
+   // The base STEP omits the removable v6.7 sponsor kit. With the Barn
+   // arms out, the outboard skin on each cassette sets the lateral extent.
+   if(version===6.7&&name==='barn'){
+    const side=key==='lo'?-1:1
+    const panel=globalThis.BeanBioPanels.find(p=>p.side===side)
+    const travel=218*Math.sin(Math.acos(1-258/218))
+    expected.y=side*(Math.max(Math.abs(panel.from),Math.abs(panel.to))+travel)
+   }
    // The transmission guard is now the highest point with the intake folded.
    if(version>=5.6&&key==='hi'&&name!=='pickup')expected.z=version>=6.4?693.577:version>=6.1?698.703:version>=6?725.427:686.923
    if(version===5.8&&key==='hi'&&name==='pickup')expected.x=679.301985+22.5

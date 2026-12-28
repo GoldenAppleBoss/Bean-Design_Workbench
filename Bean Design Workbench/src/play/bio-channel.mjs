@@ -108,6 +108,13 @@ export function section(x,z=height(x)){
 // 36T pulleys with rubber backing. The rear axes are 103 mm from the path.
 const {base_mm:base,rear_mm:rear,floor_mm}=profile
 const railRoof=[[...crown_mm,0],[rear,rear,33.748],[pivot,pivot,24.199]]
+// The new receiver has a different idler and backing thickness. Keep the
+// original tangent for archived robots and their dimensional checks.
+const mountedIdler=[284,336]
+const dx=mountedIdler[0]-rear[0],dz=mountedIdler[1]-rear[1],dist=Math.hypot(dx,dz)
+const phi=Math.atan2(dz,dx)-Math.acos((33.7-24.2)/dist)
+const point=([x,z],r)=>[x+r*Math.cos(phi),z+r*Math.sin(phi)]
+const mountedRoof=[[point(rear,33.7),point(mountedIdler,24.2),0],[rear,rear,33.7],[mountedIdler,mountedIdler,24.2]]
 const railBed=[[...floor_mm,0],[base,base,33.748],[lip_mm,lip_mm,17.037],[second,second,r2]]
 const slope=4*Math.PI/180
 export const stationAt=x=>(x+1)/Math.cos(slope)
@@ -119,10 +126,10 @@ export function rearSpan(size=diameter){
  const leave=meterEnd-reach(33.748,103),enter=wheelCenter+reach(50.8,115.8)
  return {leave,enter,gap:max(0,leave-enter)}
 }
-export function railContact(s,size=diameter,side){
+export function railContact(s,size=diameter,side,mounted=false){
  const x=-1+s*Math.cos(slope),z=269-s*Math.sin(slope)
  const stage=min(hypot(max(0,s+30,meterEnd-s),103)-33.748,hypot(s-wheelCenter,115.8)-50.8)
- const top=nearest(x,z,railRoof,false)[0],bed=nearest(x,z,railBed,false)[0]
+ const top=nearest(x,z,mounted?mountedRoof:railRoof,false)[0],bed=nearest(x,z,railBed,false)[0]
  if(side!=null){
   // Keep the two faces separate. An outboard lower lane supports a
   // misplaced Seed under gravity without implying an upper drive contact.

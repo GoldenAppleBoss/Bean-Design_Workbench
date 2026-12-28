@@ -5,6 +5,30 @@ import {runInNewContext} from 'node:vm'
 import {gunzipSync} from 'node:zlib'
 import {buildOnyxInspector} from './inspector.mjs'
 
+test('manual Onyx seeks keep the world camera still and resume tracking from that pose',()=>{
+ const html=buildOnyxInspector(readFileSync(new URL('./Onyx-27.html',import.meta.url),'utf8'))
+ const js=gunzipSync(Buffer.from(html.match(/id="asset-play">([^<]+)/)[1],'base64')).toString()
+ const playback=js.slice(js.indexOf('function drawFrame23()'),js.indexOf('function step23('))
+ const live={x:15,follow20:15,syncVisuals(){}}
+ const tape23={frames:[{x:2},{x:4},{x:15}],index:2}
+ const context={f:live,tape23,M:true,aC:false,pg:false,g85:null,F:null,G(){},B(){},kA(){},camera:30}
+ // The follow controller applies the difference between successive targets.
+ runInNewContext(playback+`
+ function NA(){
+  if(f.follow20!=null)camera+=f.x-f.follow20
+  f.follow20=f.x
+ }`,context)
+ context.seek23(0)
+ assert.equal(context.camera,30)
+ assert.equal(live.follow20,2)
+ tape23.index=1
+ context.drawFrame23()
+ assert.equal(context.camera,32)
+ context.seek23(2)
+ assert.equal(context.camera,32)
+ assert.equal(live.follow20,15)
+})
+
 test('Onyx starts in Inspect and honors each Workbench simulation link',()=>{
  const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
  const html=buildOnyxInspector(read('./Onyx-27.html'))

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {Match,lineup} from './engine.mjs'
+import {intakeSpeed2910} from './beforecore.mjs'
 import {seated,opening} from './bio-pick.mjs'
 const misses=[]
 let total=0,min=10,max=0
@@ -27,11 +28,12 @@ for(const slot of [0,1])for(const offset of [-125,-95,-74,-60,-40,0,40,60,74,95,
  total++
  if(!f||!seated(b)||b.load!==slot+1||f.fault)misses.push([offset,deg,f?.fault||b.action,p.x,b.x,b.speed,f?.initial])
  if(f){
-  assert(Math.abs(f.initial.speed-b.speed)<.01)
+  assert.equal(intakeSpeed2910,3.30)
+  assert(Math.abs(f.initial.speed-Math.min(b.speed,intakeSpeed2910))<.01)
   assert(Math.abs(f.initial.side-offset/1000)<.001)
   assert(!f.passive.freeTicks&&!f.passive.unopposed&&f.passive.rollerLoad>0&&f.passive.firstRoller<f.passive.firstTransfer&&f.passive.firstTransfer<f.passive.firstRear&&f.passive.lowerLoad>0&&f.passive.minimum>0&&f.passive.indexContact,JSON.stringify({offset,deg,slot}))
   assert(f.passive.firstRoller!=null&&f.entered&&!f.reverse)
-  assert(f.passive.seedCompression<.020&&f.passive.peakClosure<.025)
+  assert(f.passive.seedCompression<.020&&f.passive.peakClosure<.020)
   min=Math.min(min,f.initial.speed);max=Math.max(max,f.initial.speed)
  }
  m.dispose()

@@ -1,3 +1,4 @@
+import {mountIntake} from './intake-rig.mjs'
 import '../cad-finish.js'
 import {prefs,remember} from './workspace.mjs'
 import {loadSummit} from './summit-c.mjs'
@@ -66,6 +67,9 @@ export async function inspect(){
  chassis.inspect=true
  const root=summit?await loadSummit():file?assemble(file,true):await robot(b)
  chassis.inspect=false
+ const intakeKey=!file&&!window.BIO_LOCAL&&(summit?'lowline':bio&&!archive&&bioRevision===6.7?'biobean':null)
+ const mounted=intakeKey?await mountIntake(root,bio):null
+ if(mounted)root.userData.mounted=mounted
  const pkg=light?'https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Drawing-Package-comp.pdf':'https://2056.ca/wp-content/uploads/2026/10/OPR26-B-2056-Drawing-Package.pdf'
  const db=op?JSON.parse(new TextDecoder().decode(gunzipSync(new Uint8Array(await (await fetch(id+'.bin')).arrayBuffer())))):{sheets:[],bom:[]}
  const sheets=db.sheets.map(([page,code,title,mat,lb])=>({page,code,title,mat,lb,group:family(year,code)}))
@@ -80,19 +84,20 @@ export async function inspect(){
   root.traverse(o=>{if(o.userData.accessory)kitGrams+=o.userData.records[0].g||0})
   const note=version===currentBio?'Three 62 mm lift bands support the Seed across the intake. Two transfer bands move it over the idlers. The pickup and transfer rollers share a drive. Three lower magazine belts and four lower meter belts support an off-center Seed up to the launcher. The model includes the battery and bumpers.':version===6.6?'Three lift bands span the intake. A single lower magazine belt and two lower meter belts leave the sides open.':version===6.5?'The single center band leaves wide openings at the sides. The two transfer bands also drive the elbow shaft.':version===6.4?'Four powered shafts, five wide traction bands and two free idlers carry the Seed to the index belts. Timing belts run beside the solid side plates. Simulation includes battery and bumpers.':version===5.3?'Guarded Barn drive and padded keepers.':version===5.2?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
   const linerLink=version===5.4?'<a href="BioBean-wide-liners.step" download>Slapdown leaves STEP · 4131 / 4137</a>':''
-  const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
+  const bom=bioV2||mounted?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
   const links=window.BIO_LOCAL?'':linerLink+bom+[...bioVersions,1].filter(n=>n!==version).map(n=>{
    const q=new URLSearchParams(params);q.set('rev',n)
    return link('?'+q,n===currentBio?'Current v'+revisionLabel(n):'v'+revisionLabel(n)+' archive')
   }).join(' ')
-  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(kitGrams?' before sponsor kit (adds '+(kitGrams/1000).toFixed(2)+' kg plus adhesive and graphics)':'')+'<br>'+note+'</p>'+links
+  if(mounted)$('#sources').innerHTML+=links
+  else $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(kitGrams?' before sponsor kit (adds '+(kitGrams/1000).toFixed(2)+' kg plus adhesive and graphics)':'')+'<br>'+note+'</p>'+links
  }
  if(light)$('#sources').innerHTML+=link('lightning/index.html','Lightning drawing viewer')
  if(summit){
   $('#find').placeholder='Find a part, SKU or material'
   $('#filter').replaceChildren(...['All model parts','Supplier CAD','Custom parts'].map(t=>new Option(t)))
   $('#colour').options[2].disabled=true
-  $('#sources').innerHTML='<p>Summit H · Select a part for its mass and supplier information.</p>'+link('../assets/lowline/Lowline-review-h.md','Engineering review')
+  if(!mounted)$('#sources').innerHTML='<p>Summit H · Select a part for its mass and supplier information.</p>'+link('../assets/lowline/Lowline-review-h.md','Engineering review')
  }else if(catalog){
   $('#colour').options[1].textContent='Part references'
   $('#colour').options[2].disabled=true
@@ -113,7 +118,15 @@ export async function inspect(){
    $('#sources').append(proof)
   }
  }
- if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
+ if(mounted){
+  const prefix='2910/'+intakeKey
+  const a=document.createElement('a')
+  a.href=prefix+'.step.gz';a.download='';a.textContent='Deployed intake STEP.gz'
+  $('#sources').insertAdjacentHTML('afterbegin','<p>2910 intake and transfer · '+(bio?'BioBean':'Lowline')+'. STEP and inventory cover the deployed subassembly. Faceted STEP exports visible geometry in its current pose.</p>'+link(prefix+'.csv','Intake inventory')+link('2910/REVIEW.md','Integration review'))
+  $('#sources').prepend(a)
+  button('#tools','Intake STEP',()=>a.click(),'Download the deployed intake subassembly (.step.gz)')
+ }
+ else if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
   root.updateWorldMatrix(true,true)
@@ -267,6 +280,7 @@ export async function inspect(){
    Object.assign(b,{rollerDown:f,roll:p.drive*D,flyAngle:p.drive*D,leg:(p.leg||0)/100,sequence:p.sequence||0,traverse:p.traverse||0,deploy:f,roller:p.drive*D,rotor:p.drive*D,belt:p.drive*D,mouth:f,rollerAngle:p.drive*D,elevator:.49+(p.elevator||0)*inches,wristAngle:-(p.arm||0)*D,turretYaw:(p.turret||0)*D,hoodAngle:(90-(p.hood||55))*D})
    root.tick(b)
   }
+  if(mounted&&summit)mounted(f,(p.drive||0)*D,(p.drive||0)*D)
   root.updateMatrixWorld(true)
   const line=root.children[0]?.userData.line
   if(line)$('#line').textContent='Line span '+fmt(line[0])+' · moment arm '+fmt(line[1])+' (estimated)'
@@ -603,7 +617,7 @@ export async function inspect(){
   return rays.intersectObjects(parts.filter(p=>p.body.visible&&!state.ghost.includes(p.i)).map(p=>p.body),false).find(h=>!state.cut||plane.distanceToPoint(h.point)>=0)
  }
  function joint(p){
-  if(summit)return p.r.joint
+  if(summit||mounted&&p.r.joint==='intake')return p.r.joint
   if(id==='biobean')return p.r.link==='Lift'?'intake':p.r.link==='Pitch'?'pitch':/^(Truck|Link|LiftDog|LiftSpring|TreadDog|TreadSpring)/.test(p.r.link)?'leg':p.r.spin?'drive':undefined
   if(file)return file.joints[p.r.upload?.joint-1]?.channel
   const s=p.series+' '+p.group

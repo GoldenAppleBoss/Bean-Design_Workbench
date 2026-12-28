@@ -1,3 +1,4 @@
+import intakePaths from './summit-entry.json' with {type:'json'}
 import {isSummit,chooseRow,useDrum} from './summit-fire.mjs'
 // Coordinates are in the robot's working frame. +X is the intake, +Z is up.
 // Guided pieces move by distance along a track. The final tangent defines the bore.
@@ -24,7 +25,7 @@ export function robotVector(b,[x,y,z]){
 }
 export function worldPoint(b,point){
  let [x,y,z]=robotVector(b,point)
- return [b.x+x,b.y+y,z+(b.m.game==='rebuilt'?.004:floorOffset)+attitude(b).lift]
+ return [b.x+x,b.y+y,z+(b.m.game==='rebuilt'?.004:b.m.id==='summit'?0:floorOffset)+attitude(b).lift]
 }
 function track(points,stage,exit=points.length-1){
  let s=[0]
@@ -81,7 +82,13 @@ function chopTrack(b){
  const a=b.turretYaw,h=b.hoodAngle,p=(d,z)=>[-.116-d*cos(a),-d*sin(a),z]
  return track([[.681,0,.105],[.574,0,.141],[.483,0,.229],[.362,0,.318],[.224,0,.306],[.011,0,.275],[-.116,0,.37],[-.116,0,.579],p(0,.768),p(.18*sin(h),.768+.18*cos(h))],7)
 }
-export const channels=b=>b.f3&&b.hoodAngle?[f3Bore(b,0)]:b.chop?[chopTrack(b)]:b.teamFuel?[teamBore(b,0)]:b.turret?[practiceTurret(b)]:b.m.game==='reef'&&!b.manta&&b.type==='algae'?[teamThrow(b)]:b.remy?[track(remyPath(b.hoodAngle,0),12)]:b.darwin?[darwinBore(b,0)]:b.manta&&b.type==='algae'?[track(mantaThrow(b),0)]:tracks[b.m.mechanism||b.m.id]||(b.type==='bubble'?genericHH:b.type==='fuel'?genericFuel:algae)
+// 120 Hz two-ball retention run, meters, nose to first magazine contact.
+const path2910=intakePaths.map((rows,lane)=>{
+ const guide=track(rows.concat(cadPaths.summit[lane].slice(11)),rows.length+2,rows.length+4)
+ guide.mountedSamples=rows.length
+ return guide
+})
+export const channels=b=>b.m.id==='summit'?path2910:b.f3&&b.hoodAngle?[f3Bore(b,0)]:b.chop?[chopTrack(b)]:b.teamFuel?[teamBore(b,0)]:b.turret?[practiceTurret(b)]:b.m.game==='reef'&&!b.manta&&b.type==='algae'?[teamThrow(b)]:b.remy?[track(remyPath(b.hoodAngle,0),12)]:b.darwin?[darwinBore(b,0)]:b.manta&&b.type==='algae'?[track(mantaThrow(b),0)]:tracks[b.m.mechanism||b.m.id]||(b.type==='bubble'?genericHH:b.type==='fuel'?genericFuel:algae)
 function f3Bore(b,y){
  // The first contact stays fixed. Extend the rolling arc around the
  // drum, then follow its tangent through the shell to the field.
@@ -227,7 +234,15 @@ export function advanceCargo(b,dt){
    c.s=t.stage*c.blend
   }else{
    let stop=arr.length===2?staged(t,row):t.stage
-   c.s=Math.min(stop,c.s+dt*1.83)
+   if(t.mountedSamples&&c.s<t.s[t.mountedSamples-1]){
+    // Interpolate the 120 Hz entry trace until the original three-pocket
+    // magazine guide takes over. A blocked lane cannot advance past stop.
+    const next=t.s.findIndex(v=>v>c.s)
+    const frame=next-1+(c.s-t.s[next-1])/(t.s[next]-t.s[next-1])+120*dt
+    const j=Math.min(t.mountedSamples-1,Math.floor(frame))
+    const target=j===t.mountedSamples-1?t.s[j]+1.83*(frame-j)/120:t.s[j]+(t.s[j+1]-t.s[j])*(frame-j)
+    c.s=Math.min(stop,target)
+   }else c.s=Math.min(stop,c.s+dt*1.83)
   }
  }
 }

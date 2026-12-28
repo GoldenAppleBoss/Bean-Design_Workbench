@@ -44,6 +44,11 @@ export function buildOnyxInspector(html,customize=cadView){
  const asset='id="asset-play">',start=html.indexOf(asset)+asset.length,end=html.indexOf('<',start)
  if(start<asset.length||end<start)throw Error('Missing Onyx playback bundle')
  let js=gunzipSync(Buffer.from(html.slice(start,end),'base64')).toString('utf8')
+ // During a manual seek the robot can jump several metres in one frame.
+ // Let the renderer acquire the new follow anchor without moving the camera.
+ // Normal playback, including automatic loops, keeps following the robot.
+ const seek='tape23.active=tape23.index<last'
+ js=once(js,seek,seek+'\n   if(!play)f.follow20=null')
  // Use precisely the same validated run for both the tab and the physics engine.
  const lookup='i.runs.find((pA) => pA.id === l.get("run"))'
  js=once(js,'zA = '+lookup,'zA = requestedOnyxRun')

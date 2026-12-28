@@ -353,7 +353,7 @@ import {chopshop} from './chopshop.mjs'
 export async function robot(b,local,crystalMatch=false){
  if(!local&&b.m.id==='strata')return onyxPreview(b,colors,chassis.inspect,crystalMatch)
  if(!local&&b.m.id==='sounder')return strata(b,skin,colors,chassis.inspect)
- if(!local&&b.m.id==='biobean')return beanRobot(b,bin,skin,colors,chassis.inspect)
+ if(!local&&b.m.id==='biobean')return beanRobot(b,bin,skin,colors,chassis.inspect||b.fullCAD)
  const updates=[],root=new T.Group()
  if(!local&&!chassis.inspect&&b.m.id==='op25'){
   root.add(await lightning(b,updates,bin,skin,colors))

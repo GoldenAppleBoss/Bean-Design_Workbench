@@ -2,6 +2,18 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {settings,remember,prefs} from './workspace.mjs'
 import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+
+test('scrubbing the physics timeline dispatches the requested frame without fitting the view',()=>{
+ const host=readFileSync(new URL('./physics-host.mjs',import.meta.url),'utf8')
+ const seek=host.match(/function seek\(n\)\{[\s\S]+?\n  \}/)[0]
+ const range=new EventTarget(),frames=[]
+ range.addEventListener('input',()=>frames.push(range.value))
+ const context={slider:()=>range,doc:{defaultView:{Event}},frameOnyx:()=>assert.fail('unexpected camera reset')}
+ runInNewContext(seek,context)
+ for(const frame of [0,12,13,12,42,0])context.seek(frame)
+ assert.deepEqual(frames,[0,12,13,12,42,0])
+})
 
 test('only common controls persist across model changes',()=>{
  const saved={edges:false,ortho:false,colour:3,speed:.25,sensitivity:.55,loop:true,auto:false,fit:false,tree:false,readouts:false}

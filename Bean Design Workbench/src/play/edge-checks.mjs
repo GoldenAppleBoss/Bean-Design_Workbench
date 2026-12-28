@@ -25,26 +25,42 @@ function test(tag,x,y,normal,bearing,yaw,range,delay=0,side=0,neighbor=0){
  if(neighbor)add(px+neighbor*sin(normal),py-neighbor*cos(normal))
  const p=add(px,py)
  const moving=range>1
- let reason='miss',minD=10,held=0,minGap=Infinity
+ let reason='miss',minD=10,held=0,minGap=Infinity,oldGap=Infinity,retry=false
+ const reach=rollerReach(yaw*rad,p.z,p.r,b.m.id==='biobean')
  // Preserve the existing 111 frames for approach and seating after
  // accounting for the actual deployment stroke. Late starts must have
  // captured the same Seed before the original endpoint.
  const budget=111+Math.ceil(60*mouth.time)
  for(let tick=0;tick<budget;tick++){
   if(tick===145&&!b.acquiring)break
-  m.step(1,{x:moving?cos(a):0,y:moving?sin(a):0,intake:tick>=delay})
+  if(b.action==='Back up to deploy'){
+   assert(p.body&&!b.acquiring&&b.mouth<1)
+   retry=true
+  }
+  // A driver must physically back out of an unsafe drop. For a stop
+  // short of contact, verify that spinning alone cannot move the Seed.
+  const short=tag==='stopped'&&range>reach
+  if(short&&tick===75)assert(p.body&&!b.acquiring&&b.load===1)
+  // A wall hit can yaw the chassis. Back out along the new heading,
+  // stop once the axle clears and resume as the linkage finishes.
+  const forward=(px-b.x)*cos(b.a)+(py-b.y)*sin(b.a)
+  const drive=retry?(forward<.63&&b.mouth<1?-.22:b.mouth<.94?0:.32):moving?1:short&&tick>=75?.2:0
+  const heading=retry?b.a:a
+  m.step(1,{x:drive*cos(heading),y:drive*sin(heading),intake:tick>=delay})
   assert.equal(m.inventory(),60)
   if(b.action==='Clear intake arc')held++
   if(p.body){
    minD=Math.min(minD,hypot(p.x-b.x,p.y-b.y))
    const forward=(p.x-b.x)*cos(b.a)+(p.y-b.y)*sin(b.a)
-   minGap=Math.min(minGap,forward-rollerReach(b.a-orientation,p.z,p.r))
+   oldGap=Math.min(oldGap,forward-rollerReach(b.a-orientation,p.z,p.r))
+   minGap=Math.min(minGap,forward-rollerReach(b.a-orientation,p.z,p.r,b.m.id==='biobean'))
   }
   if(b.acquiring?.fault)reason=b.acquiring.fault
   if(b.load===2&&seated(b)){reason=p.body?'wrong':'ok';break}
  }
- if(tag==='pinned'){
-  assert(minGap>.002&&minGap<.036,'expected positive clearance to the shorter intake')
+ if(tag==='pinned'||tag==='pinned offset'){
+  if(tag==='pinned')assert(oldGap>.002&&oldGap<.036,'original pinned corner fixture changed')
+  assert(minGap>.002&&minGap<.065&&minGap>oldGap,'expected positive clearance to the shorter intake')
   assert(p.body&&b.load===1&&!b.acquiring,'cannot pick through a gap')
   reason='ok'
  }
@@ -72,7 +88,7 @@ for(const s of [-1,1]){
  for(const a of [-30,0,30])for(const yaw of [-60,0,90])for(const side of [-.045,.045])
   test('side',0,s*Y,-s*PI/2,a,yaw,1.6,0,side)
  for(const yaw of [0,45,90]){
-  for(const d of [.58,.64,.675,rollerReach(yaw*rad)-.004])test('stopped',0,s*Y,-s*PI/2,0,yaw,d)
+  for(const d of [.58,.64,.675,rollerReach(yaw*rad)-.004,rollerReach(yaw*rad,.07366,.07366,true)-.004])test('stopped',0,s*Y,-s*PI/2,0,yaw,d)
   for(const d of [.755,.77,.79])test('outside',0,s*Y,-s*PI/2,0,yaw,d)
  }
  for(const step of [-.38,-.30,.30,.38])for(const yaw of [0,90])test('cluster',0,s*Y,-s*PI/2,0,yaw,.65,0,0,step)
@@ -92,8 +108,12 @@ for(const s of [-1,1]){
    // Approach a loose Seed 60 mm farther out on the same bisector.
    test('near corner',X+.060*cos(a),Z+.060*sin(a),a,0,yaw,1.45,delay)
   }
-  // A shifted approach can make contact with a deeply pinned end-on Seed.
-  if(yaw===90)for(const offset of [-.05,.05])test('corner offset',X,Z,a,0,yaw,1.45,0,offset)
+  // The 2910 nose is 27 mm shorter end-on. Check the contact gap
+  // at both offsets and require a pickup once clear of the corner.
+  if(yaw===90)for(const offset of [-.05,.05]){
+   test('pinned offset',X,Z,a,0,yaw,1.45,0,offset)
+   test('corner offset',X+.060*cos(a),Z+.060*sin(a),a,0,yaw,1.45,0,offset)
+  }
  }
 }
 for(const d of bioLayout.doors)for(const a of [-22,22])for(const yaw of [0,45,90])for(const delay of [0,55])

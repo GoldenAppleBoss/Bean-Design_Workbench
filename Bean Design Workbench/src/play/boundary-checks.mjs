@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
-import {bioLayout} from './beforecore.mjs'
+import {bioLayout,intakeSpeed2910} from './beforecore.mjs'
 import {seated,rail,rollerReach} from './bio-pick.mjs'
 import {moveSystems} from './flow.mjs'
 import {sweep} from './pickup.mjs'
@@ -38,14 +38,21 @@ function trial([tag,x,y,a],range,yaw,shift=0,delay=0){
  const px=x+r*cos(a),py=y+r*sin(a)
  place(b,px+range*cos(a)-shift*sin(a),py+range*sin(a)+shift*cos(a),a+PI)
  const p=drop(m,px,py,b.a-yaw)
- // A 710 mm stop is outside the nominal broadside and oblique reach.
+ // Use the installed roller. Even an end-on Seed at 710 mm sits
+ // beyond the 2910 nose, though the previous roller could touch it.
  // Prove that the wall alone cannot pull the Seed in. Approach the
  // remaining distance at low speed and require the same Seed to seat.
- const short=range<=.75&&range>rollerReach(yaw)+.002
+ const short=range<=.75&&range>rollerReach(yaw,p.z,p.r,b.m.id==='biobean')+.002
  const moving=range>.75
- let seen,fail,arc=0
+ let seen,fail,arc=0,retry=false
  for(let tick=0;tick<180;tick++){
-  const command=moving?1:short&&tick>=90?.2:0
+  if(b.action==='Back up to deploy'){
+   assert(p.body&&!b.acquiring&&b.load===1&&b.mouth<1)
+   retry=true
+  }
+  // The driver clears the blocked deployment and rolls in again.
+  // Keep the same Seed, duration and physics world throughout.
+  const command=retry?(b.mouth<1?-.18:.28):moving?1:short&&tick>=90?.2:0
   if(short&&tick===90)assert(p.body&&!b.acquiring&&b.load===1,'stationary pickup beyond the roller')
   m.step(1,{x:-cos(a)*command,y:-sin(a)*command,intake:tick>=delay})
   assert.equal(m.inventory(),60)
@@ -64,14 +71,17 @@ for(const gear of [.42,.74,1])for(const controller of [false,true]){
  const {m,b}=isolated()
  const u=inputs('beforecore',new Set(controller?[]:['KeyW','KeyF']),controller?{axes:[0,-1,0,0],buttons:Array.from({length:17},(_,i)=>({value:+(i===6)}))}:null,-PI/2)
  place(b,-4,0,0)
+ const minSpeed=Math.min(b.speed*gear,intakeSpeed2910)
  for(let i=0;i<68;i++){
   m.step(1,{...u,speed:gear})
-  assert(abs(b.requestX-b.speed*gear)<1e-6&&abs(b.requestY)<1e-6)
+  assert(abs(b.requestX-minSpeed)<1e-6&&abs(b.requestY)<1e-6)
  }
- assert(b.mouth===1&&b.vx>b.speed*gear*.96)
+ assert(b.mouth===1&&b.vx>minSpeed*.96&&b.vx<minSpeed*1.02)
+ m.step(1,{...u,intake:false,speed:gear})
+ assert(abs(b.requestX-b.speed*gear)<1e-6)
  m.dispose()
 }
-console.log('Keyboard and controller keep all three drive speeds with intake held.')
+console.log('Three keyboard and controller gears respect the pickup limit and recover on release.')
 // Late activation with a wall already supporting the Seed. Include a
 // short run-up, both offsets and pieces lying obliquely against a rail.
 for(const side of [-.035,0,.035])for(let yaw=-90;yaw<=90;yaw+=15){

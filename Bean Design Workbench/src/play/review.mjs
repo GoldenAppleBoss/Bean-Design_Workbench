@@ -59,6 +59,7 @@ export function applyPose(root,b){
  root.rotation.set(b.hang?.roll||0,b.hang?.pitch||0,b.hang?.yaw||0,'ZYX')
  if(b.m.game==='beforecore'&&root.userData.ramp)root.userData.ramp.visible=!!b.hang?.barn
  root.tick(b)
+ root.userData.mounted?.(b.mouth||0,b.rollerAngle||0,b.indexAngle||0)
  root.updateMatrixWorld(true)
 }
 export function stageParts(parts){
@@ -174,6 +175,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const controls=b.m.game==='crystal'?[['roller','Intake']]:b.m.game==='beforecore'?[['roller','Intake'],['index','Magazine'],['meter','Rear meter'],['rotor','Shooter']]:id==='captain'?[]:[['roller','Intake'],['belt',b.chop?'Upfeed':'Transfer'],['rotor',reef?'Tool rollers':'Shooter'],...(b.chop?[['wrist','Panel rollers']]:[])]
  const [detailURL,detailNote]=id==='biobean'&&b.bioRevision===2
   ?['BioBean-v2.step.gz','Archived v2 assembly. Witness marks show simulated shaft rotation.']
+  :id==='biobean'&&root.userData.mounted?[null,'The 2910-based pickup feeds a powered transfer. The intake STEP and solid inventory cover the deployed subassembly. Shaft marks show simulated rotation.']
   :id==='biobean'&&b.bioRevision===6.1?['BioBean-v6.1.step.json','Archived three-roller intake.']
   :id==='biobean'&&b.bioRevision===6.2?['BioBean-v6.2.step.json','Archived ramp intake.']
   :id==='biobean'&&b.bioRevision===6.3?['BioBean-v6.3.step.json','Archived open intake.']
@@ -510,7 +512,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   switch(d.act){
    case 'prev':pauseAt(0);break
    case 'next':pauseAt(a.length);break
-   case 'play':if(time>=a.length-.001)frame(0);if(!playing&&Math.abs(time-a.capture)<.001)fit(a.run,data);limit=a.length;setPlay(!playing);break
+   case 'play':if(time>=a.length-.001)frame(0);limit=a.length;setPlay(!playing);break
    case 'loop':loops=!loops;remember({loop:loops});btn.setAttribute('aria-pressed',loops);break
    case 'ghost':ghost=!ghost;btn.setAttribute('aria-pressed',ghost);tint();frame(time);break
    case 'take':takePiece();break

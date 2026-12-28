@@ -1,4 +1,4 @@
-(()=>{
+(async()=>{
 'use strict'
 const T=THREE,$=id=>document.getElementById(id), V=T.Vector3,pi=Math.PI,r=pi/180,model=JSON.parse($('data').textContent),stage=$('stage')
 const gl=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})
@@ -61,7 +61,6 @@ number(0,-16.26,4.15,0);number(0,16.26,4.15,pi);number(16.26,0,4.15,pi/2);number
 const quat=(dir,a)=>new T.Quaternion().setFromAxisAngle(dir,a)
 const entries=[],byId=new Map(),roles=[...new Set(model.parts.map(b=>b.role))]
 const stock=b=>LowVendor.spec[b.vendor]
-const mcount=model.parts.filter(b=>b.vendor).length
 for(let name of roles)$('filter').add(new Option(name[0].toUpperCase()+name.slice(1),name))
 // Local tessellations share the exact drilled, pocketed and bored solids
 // used for STEP. The only visual overlay is the stitched bumper cover.
@@ -96,6 +95,48 @@ for(let b of model.parts){
  let x={b,o,u,pos:unit(b.center),base:u.quaternion.clone(),wheel:u.getObjectByName('wheelSpin')}
  entries.push(x);byId.set(b.id,x)
 }
+// The viewer's original entries use inches. The replacement intake uses
+// metres. The transforms cancel for the untouched chassis and climber.
+const mountRoot=new T.Group(),inchEntries=new T.Group()
+mountRoot.scale.setScalar(1/.0254);inchEntries.scale.setScalar(.0254)
+group.add(mountRoot);mountRoot.add(inchEntries)
+mountRoot.userData.summit=model
+for(const {o,b,pos} of entries){
+ inchEntries.add(o);o.position.copy(pos)
+ o.traverse(m=>{if(m.isMesh)m.userData.records=[{studyId:b.id,label:b.label,assembly:b.role}]})
+}
+const {set:drivePose,mass:mountedMass}=await globalThis.BeanIntake.mount(T,mountRoot,false,'../../play/2910/lowline.bin')
+// Replace removed mass and shift the retained centers. Keep the original
+// mass for trimmed parts as a conservative estimate for the lift solver.
+const discarded=new Set(mountedMass.removed)
+const loaded=model.parts.filter(p=>!discarded.has(p.id)).map(p=>{
+ const dx=mountedMass.shifted.find(q=>q.id===p.id)?.shift
+ if(!dx)return p
+ const [x,y,z]=p.work_center||p.center
+ return {...p,work_center:[x+dx,y,z]}
+}).concat(mountedMass.added)
+if(loaded.length!==mountedMass.retainedCount+mountedMass.added.length)throw Error('Stale climb mass')
+
+// Use the same installed assemblies for picking, filtering, and the CSV.
+const installed=new Map(loaded.map(p=>[p.id,p]))
+const retained=entries.filter(({o})=>{
+ let visible=false
+ o.traverse(m=>{if(m.isMesh)visible=true})
+ return visible
+})
+entries.length=0;byId.clear()
+for(const e of retained){entries.push(e);byId.set(e.b.id,e)}
+for(const o of mountRoot.children){
+ if(!o.isMesh)continue
+ const rec=o.userData.records[0],id=rec.studyId
+ const prev=installed.get(id)
+ if(!prev)throw Error('Unregistered part '+id)
+ const size=new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).getSize(new V()).multiplyScalar(1000).toArray()
+ const b={...prev,label:rec.label,role:prev.role||'intake',size,material:prev.material||'Modified plate'}
+ const e={o,b,pos:unit(prev.center),mounted:true}
+ entries.push(e);byId.set(id,e)
+}
+
 // Finish rigid parts once. The field, decals and deformable pieces stay separate.
 const guards=globalThis.BeanLowlinePanels.map(panel=>{
  const mount=new T.Group();group.add(mount)
@@ -160,6 +201,7 @@ function deform(m,s,radius){
 }
 function apply(){
  let f=clip?.frames[frame]||{arm:+($('arm')?.value||0)/100},a=f.arm||0,h=f.up||0,ext=f.extension||0
+ drivePose(a,f.q?.[0]||0,f.q?.[7]||0,f.guidePhi)
  const filter=$('filter').value
  const spin={grip:0,meter:1,right:2,left:3,upper:4,lower:5,kick:6}
  for(const {mount,side} of guards)mount.visible=(!cut||side>0)&&filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
@@ -167,6 +209,7 @@ function apply(){
   let {o,b,pos,u,base,wheel}=e
   o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
   if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
+  if(e.mounted)continue
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
   if(b.foldRate)u.quaternion.copy(base).premultiply(quat(axis,b.foldRate*model.deployment.th*a))
   const pivot=b.pivot||b.hinge
@@ -254,13 +297,13 @@ function toggle(){
  playing=true;start=0;$('play').textContent='Pause';requestAnimationFrame(tick)
 }
 const choose=(label,id,list)=>'<label>'+label+'<select id="'+id+'">'+list.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>'
-const options=()=>climb()?{level:mode,parts:model.parts.concat(guardParts),fault:$('fault').value,ratio:+$('ratio').value,voltage:+$('voltage').value}:
+const options=()=>climb()?{level:mode,parts:loaded.concat(guardParts),fault:$('fault').value,ratio:+$('ratio').value,voltage:+$('voltage').value}:
  {stowAt:$('stow').value==='request'?3:undefined,count:+$('count').value,drive:+$('drive').value,diameter:+$('diameter').value,mode:$('plan').value,offset:+$('offset').value,fault:$('fault').value,mu:+$('grip').value,rpm:+$('rpm').value}
 function csv(id,rows){
  let q=$(id)
  if(q.href.startsWith('blob:'))URL.revokeObjectURL(q.href)
  q.href=URL.createObjectURL(new Blob([rows.map(a=>a.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
- q.download='Lowline-C-'+(id==='bom'?'BOM':mode)+'.csv'
+ q.download='Lowline-2910-'+(id==='bom'?'BOM':mode)+'.csv'
 }
 function result(c){
  clip=c;frame=0;let s=c.metrics
@@ -271,10 +314,10 @@ function result(c){
  row('Lowest bus',fmt(s.minV,2)+' V')+'<p><small>'+(climb()?'Coupled lift model · Assumed 13 in pad, 15% mass margin. Backstop capacity requires a bench test.':'Contact model · 7 in nominal bubble. Friction and stiffness require bench measurements. Fixed 30° banks, 12 ft test station.')+'</small></p>'
  $('solve').disabled=false;$('transport').hidden=false;$('trace').hidden=false
  csv('trace',climb()?[['seconds','phase','lift_in','extension_in','rpm','current_A','bus_V','line_N','normal_N','brake_Nm'],...c.frames.map(f=>[f.t,f.phase,f.up,f.extension,f.rpm,f.amps,f.volts,f.tensionN,f.normalN,f.brakeNm])]:
- [['seconds','phase','id','x_in','y_in','z_in','speed_m_s','captured','released','hits','upper_rpm','lower_rpm','bus_V','supply_A','arm_fraction','intake_A','stow_inhibited','gate_pair_A','left_flap_rad','right_flap_rad','contacts'],...c.frames.flatMap(f=>f.balls.map(b=>[f.t,f.phase,b.id,b.x,b.y,b.z,b.v,b.held,b.shot,f.hits,f.speed[4],f.speed[5],f.volts,f.amps,f.arm,f.armAmps,f.stowLocked,f.servoA,...f.flap,JSON.stringify(b.contacts)]))])
+ [['seconds','phase','id','x_in','y_in','z_in','speed_m_s','captured','released','hits','upper_rpm','lower_rpm','bus_V','supply_A','arm_fraction','intake_A','stow_inhibited','servo_total_A','right_guide_rad','left_guide_rad','right_guide_A','left_guide_A','right_guide_Nm','left_guide_Nm','contacts'],...c.frames.flatMap(f=>f.balls.map(b=>[f.t,f.phase,b.id,b.x,b.y,b.z,b.v,b.held,b.shot,f.hits,f.speed[4],f.speed[5],f.volts,f.amps,f.arm,f.armAmps,f.stowLocked,f.servoA,...f.guidePhi,...f.guideA,...f.guideNm,JSON.stringify(b.contacts)]))])
  apply()
 }
-const url=URL.createObjectURL(new Blob([$('engine').textContent,'\nself.onmessage=({data:{mode,opts}})=>self.postMessage((mode==="feed"?LowFeed:LowClimb).run(opts));'],{type:'text/javascript'}))
+const url=URL.createObjectURL(new Blob([$('engine').textContent,'\nself.onmessage=({data:{mode,opts}})=>{if(mode!=="feed")opts.deployment=LowFeed.mounted(opts.deployment);self.postMessage((mode==="feed"?LowFeed:LowClimb).run(opts))};'],{type:'text/javascript'}))
 function solve(){
  pause();if(pending)pending.terminate();clip=null;frame=0;$('transport').hidden=true;$('trace').hidden=true
  $('readout').innerHTML='<p>Integrating forces…</p>';$('solve').disabled=true;apply()
@@ -290,7 +333,7 @@ function open(next){
  for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('on',b.dataset.mode===mode)
  $('transport').hidden=$('trace').hidden=true
  $('setup').innerHTML='<div class="row"><div class="meta">'+(mode==='cad'?'Assembly':climb()?'Lift study':'Transport study')+'</div><button class="mobile" id="hide">Hide</button></div>'+
- (mode==='cad'?'<h2>Inspect the build</h2><label>Detail<select id="detail"><option value="">Whole robot</option><option value="slap">Full intake</option><option value="kicker">Kicker bearing</option><option value="hingeL">Left hinge</option><option value="hingeR">Right hinge</option><option value="upper">Upper motor</option><option value="lower">Lower motor</option></select></label><label>Intake<input type="range" id="arm" min="0" max="100" value="0"></label><input id="find" placeholder="Part name, ID or SKU" aria-label="Part search"><select id="pick" aria-label="Matching parts"></select>':
+ (mode==='cad'?'<h2>Inspect the build</h2><label>Detail<select id="detail"><option value="">Whole robot</option><option value="slap">Full intake</option><option value="kicker">Toe roller</option><option value="hingeL">Left hinge</option><option value="hingeR">Right hinge</option><option value="upper">Upper motor</option><option value="lower">Lower motor</option></select></label><label>Intake<input type="range" id="arm" min="0" max="100" value="0"></label><input id="find" placeholder="Part name, ID or SKU" aria-label="Part search"><select id="pick" aria-label="Matching parts"></select>':
  (climb()?choose('Reduction','ratio',[[16,'16:1'],[12,'12:1'],[8,'8:1 original']])+choose('Battery','voltage',[[12.4,'12.4 V'],[11.4,'11.4 V']])+choose('Condition','fault',[['none','Nominal'],['miss','Off center'],['slip','Low friction'],['power','Power cut'],['brake','Brake failure']]):
  choose('Release','plan',[['auto','Auto · beam timing'],['pair','Paired'],['single','Alternating'],['stagger','Offset pickup'],['retain','Brake & hold']])+
  choose('Intake return','stow',[['out','Stay deployed'],['request','Request stow at 3 s']])+
@@ -309,7 +352,7 @@ function open(next){
    for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
   };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
   $('arm').oninput=apply
-  // Inspect the installed model. The intake presets deploy the single rigid arm.
+  // Inspect the working linkage and its two hinge supports.
   $('detail').onchange=()=>{
    const view=$('detail').value
    $('filter').value='all';cut=false;$('cut').classList.remove('on')
@@ -317,7 +360,7 @@ function open(next){
    if(!view){fit();apply();return}
    if(view==='slap'||view==='kicker'){
     $('arm').value=100
-    const [x,y,z]=byId.get('kick-B1').b.work_center.map(n=>n/25.4)
+    const [x,y,z]=[475.7843,260,35.2232].map(n=>n/25.4)
     const wide=view==='slap'
     if(wide)center.set(14.8,0,9.8)
     else center.set(x+1,y,z+1.2)
@@ -327,7 +370,7 @@ function open(next){
     apply();paint();return
    }
    const hinge=view.startsWith('hinge'),s=view==='hingeL'||view==='upper'?1:-1
-   const datum=byId.get(hinge?(s>0?'i188':'i163'):(s>0?'Uppermotor':'Lowermotor')).b
+   const datum=hinge?{center:[273.6228,s*265,216.9142]}:byId.get(s>0?'Uppermotor':'Lowermotor').b
    if(hinge)$('arm').value=100
    const [x,y,z]=datum.center.map(n=>n/25.4)
    center.set(x+(hinge?1.6:0),y,z+(hinge ? .6:0))
@@ -335,8 +378,8 @@ function open(next){
    span=(hinge?14:12)*Math.max(1,canvas.clientHeight/Math.max(1,canvas.clientWidth))
    apply();paint()
   }
-  const mb=model.massBudget,dry=mb.dryLb+kitKg/.45359237
-  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length+guardParts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(dry,2)+' lb')+row('Below 100 lb',fmt(100-dry,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Dry includes both sponsor guards and the hardware and wiring reserve. The base BOM excludes the guard kit. Operating adds bumpers and battery. The X60 drives two 4:1 PlanetaryX cartridges, then 20-to-60 and 20-to-40 spur pairs. Open drivetrains hides the near plates for inspection.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
+  const dry=mountedMass.dryEstimateLb+kitKg/.45359237
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',entries.length+guardParts.length)+row('Dry with reserve',fmt(dry,2)+' lb')+row('Operating estimate',fmt((mountedMass.installedKg+model.massBudget.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Includes both sponsor guards and the base wiring and hardware allowance. The operating estimate adds bumpers and battery. Confirm the measured weight and loaded take-up before fabrication.</p>'
  }else{
   $('solve').onclick=solve
   if($('flight'))$('flight').onclick=()=>fit('flight')
@@ -394,7 +437,7 @@ document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))re
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
 new ResizeObserver(()=>{gl.setSize(stage.clientWidth,stage.clientHeight,false);paint();if(clip)graph()}).observe(stage)
-csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...model.parts.map(b=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
+csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
 const modeArg=new URLSearchParams(location.search).get('run')
 open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
-})()
+})().catch(error=>{document.getElementById('phase').textContent='Cannot load Lowline · '+error.message})

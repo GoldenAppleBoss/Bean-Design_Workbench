@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {Match} from './engine.mjs'
+import {intakeSpeed2910} from './beforecore.mjs'
 import {approach,mouth,opening,rollerReach,passiveLimits,pickPose,pickTime,moveMouth,movePitch,rail,slot,seedPose,seedShape} from './bio-pick.mjs'
 // Both directions must match the CAD acceleration profile. Reversal and
 // disabled holding must keep the same physical angle.
@@ -62,7 +63,7 @@ for(const sign of [-1,1])for(const yaw of [-90,-45,0,45,90])for(const delta of [
  r.mouth=1
  const y=sign*(opening(yaw*Math.PI/180)+delta)
  r.vx=1
- const ball=gate.drop(r.x+rollerReach(yaw*Math.PI/180),r.y+y,.07366),half=yaw*Math.PI/360
+ const ball=gate.drop(r.x+rollerReach(yaw*Math.PI/180,.07366,.07366,r.m.id==='biobean'),r.y+y,.07366),half=yaw*Math.PI/360
  gate.supply[0]--
  ball.q={x:0,y:0,z:Math.sin(half),w:Math.cos(half)}
  gate.pickup(r)
@@ -82,8 +83,9 @@ for(const [x,y,turn] of [[-1,0,0],[0,1,0],[1,0,.55],[.8,-.5,-.5],[0,0,0]]){
  const angle=b.mouth
  m.drive(b,{x,y,turn,intake:true})
  assert(!b.acquiring&&b.mouthTo===1)
- assert.equal(b.requestX,x*b.speed)
- assert.equal(b.requestY,y*b.speed)
+ const speed=Math.min(b.speed,intakeSpeed2910/Math.hypot(x,y))
+ assert(Math.abs(b.requestX-x*speed)<1e-9)
+ assert(Math.abs(b.requestY-y*speed)<1e-9)
  assert.equal(b.requestYaw,0)
  assert.equal(b.stickRate,turn)
  m.drive(b,{fold:true})

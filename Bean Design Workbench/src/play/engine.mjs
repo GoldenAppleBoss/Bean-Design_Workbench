@@ -101,7 +101,7 @@ export class Match{
     for(let j=0;j<6;j++){
      let a=j*PI/3
      for(let p of [-1,1])this.goals.push({x:x+.81*cos(a)-p*.163*sin(a),y:.81*sin(a)+p*.163*cos(a),a,p,team:t,slots:[0,0,0,0,0],face:j})
-     
+
     }
     for(let [u,y,z,type] of reefStart)if(u*s>0){
      const p=this.drop(u,y,type,t,0,0,z)
@@ -280,7 +280,7 @@ export class Match{
   if(!b.load)b.cycles++
   b.type=p.type;b.load++
   syncPayload(b);transfer(b,p,true)
-  let pickup=[front,side,p.source?(panel?.49:.25):Math.max(.006,p.z-(b.f3?.004:.017))]
+  let pickup=[front,side,p.source?(panel?.49:.25):Math.max(.006,p.z-(b.f3?.004:b.m.id==="summit"?0:.017))]
   if(this.key==='reef'&&!b.manta)b.acquire={age:0,point:pickup,source:!!(p.source||p.caught)}
   if(b.manta)mantaIndex(b,p.caught?{...p,source:true}:p)
   if(panel)b.pickup={age:0,start:[...pickup,0]}

@@ -1,3 +1,4 @@
+import {startPassive as begin2910,stepPassive as advance2910} from './mounted.mjs'
 import {batteryReview} from './bio-service.mjs'
 import {launchTrack} from './bio-motion.mjs'
 import {barnPose} from './bio-barn.mjs'
@@ -7,7 +8,7 @@ import {summitReview} from './summit-review.mjs'
 import {channels,cargoPos} from './mechanisms.mjs'
 import {advanceHang} from './climbing.mjs'
 import {launcher} from './bio-shot.mjs'
-import {mouth,seedPose,pickPose,seedShape,rail,rearMotion,doorStation,feedRPM,feedStation,strokeAt} from './bio-pick.mjs'
+import {mouth as legacyMouth,advanceTransfer,seedPose,pickPose,seedShape,rail,rearMotion,doorStation,feedRPM,feedStation,strokeAt} from './bio-pick.mjs'
 import onyx from '../crystal/motion.js'
 import sounder from '../crystal/sounder/motion.js'
 const clamp=x=>Math.max(0,Math.min(1,x)),s=(x,t,d)=>clamp((x-t)/d)
@@ -96,7 +97,52 @@ function crystals(b){
  }
  return {runs,summary:'The robot and piece use the same Crystal Caverns study trajectory. Hook, wrist and lift positions are design values.'}
 }
+// Contact-derived trajectory only for the mounted intake. The retained
+// rear rail uses the original metered station and launch models.
+function intakeStudy(){
+ const state=begin2910({forward:.87,speed:1.4,tread:2.15})
+ state.mounted2910=true
+ const rows=[]
+ while(true){
+  const bed=Math.max(0,state.ground.g||0,...state.beds.map(p=>p.g||0))
+  const closure=Math.max(0,(state.top.g||0)+bed)
+  rows.push([state.forward,state.side,state.z,state.yaw,1-.80*closure/.14732])
+  if(state.status!=='feed')break
+  advance2910(state,1/1200)
+ }
+ if(state.status!=='ready')throw Error('2910 capture failed '+state.fault)
+ const over=state.age, mouth={over,rear:over+legacyMouth.rear-legacyMouth.over,front:over+legacyMouth.front-legacyMouth.over,time:.64}
+ // Run the proximity checks and yaw relaxation in the same metered
+ // transport as the game. A sensor fault or loss of contact blocks playback.
+ const stations=[0,1].map(j=>{
+  const f={j,side:state.side,spin:state.omega,yaw:state.yaw,passive:state,size:147.32,
+   armed:true,entered:true,age:legacyMouth.over,crossing:[state.forward,state.side,state.z],transferred:true}
+  const b={load:j+1,seedCenters:j?[rail.rear,rail.door]:[rail.door],seedSides:j?[0,f.side]:[f.side],
+   seedYaws:j?[0,f.yaw]:[f.yaw],mouth:1,deploy:0,rpm:feedRPM,acquiring:f}
+  const axis=[{pos:f.crossing,yaw:f.yaw}]
+  for(let i=0;i<350;i++){
+   const outcome=advanceTransfer(b,.001)
+   if(f.fault)throw Error('2910 handoff failed '+f.fault)
+   axis.push({pos:pickPose(f),yaw:f.yaw})
+   if(outcome==='seated')return axis
+  }
+  throw Error('2910 magazine seat not reached')
+ })
+ function pickup(age,j){
+  if(age<over){
+   const at=Math.max(0,age*1200),i=Math.min(rows.length-2,Math.floor(at))
+   const [x,y,z,yaw,scale]=rows[i].map((v,k)=>v+(rows[i+1][k]-v)*(at-i))
+   return {pos:[x-1.4*Math.min(0,age),y,z],type:'seed',rotation:[0,0,-yaw],scale:[1,1,scale],held:false}
+  }
+  const axis=stations[j],i=Math.min(axis.length-1,Math.round(1000*(age-over)))
+  const {pos,yaw}=axis[i]
+  const [angle,scale]=seedShape(pos[0],0,pos[2],true)
+  return {pos,type:'seed',rotation:[0,angle,-yaw],scale:[1,1,scale],held:i===axis.length-1}
+ }
+ return {mouth,pickup,side:state.side,yaw:stations[0].at(-1).yaw}
+}
 function seeds(b){
+ const transfer=b.bioRevision===6.7?intakeStudy():null,mouth=transfer?.mouth||legacyMouth
  const archived=b.bioRevision===2||b.bioRevision===3
  const earlier=b.bioRevision&&b.bioRevision<5.4
  const deploy=archived?.56:earlier?.95:mouth.time,pitch=archived?.45:earlier?.70:rail.pitchTime
@@ -116,9 +162,9 @@ function seeds(b){
   return [{pos,type:'seed',scale:[1,1,1],rotation:[0,0,0],held:false}]
  }
  function feed(age,j){
-  const station=feedStation({age,j})
+  const station=feedStation({age:age-mouth.over+legacyMouth.over,j})
   const duration=j?mouth.front:mouth.rear
-  b.rollerAngle+=feedRPM*Math.PI/30*duration*s(age,0,duration)
+  b.rollerAngle+=(transfer?2.15/.0245:feedRPM*Math.PI/30)*duration*s(age,0,duration)
   b.roller=b.rollerAngle
   b.indexAngle+=(rail.door-Math.max(station,-.030))/.033748
   b.meterAngle+=Math.max(0,.042-station)/.033748
@@ -141,12 +187,15 @@ function seeds(b){
    b.rpm=launcher.silo.rpm*(s(spin,0,ramp)-down/ramp)
    b.flyAngle=b.rotor=launcher.silo.rpm*Math.PI/30*(Math.min(spin,ramp)**2/(2*ramp)+Math.max(0,spin-ramp)-down**2/(2*ramp)-Math.max(0,f-ramp))
    if(f>0)return flight('silo',f)
-   const pos=k<0?pickPose({age:Math.max(0,t-deploy),j:0,side:0,forward:mouth.face,z:.07366}):seedPose(station,b.deploy)
-   // Start outside the lift sweep and approach at 1 m/s instead of
-   // opening the intake directly onto a stationary Seed.
-   if(t<deploy)pos[0]+=Math.min(mouth.wait-mouth.face,deploy-t)
-   const [angle,scale]=seedShape(pos[0],b.deploy,pos[2])
-   return [{pos,type:'seed',scale:[1,1,scale],rotation:[0,angle,0],held:k>=0}]
+   if(k<0&&transfer)return [transfer.pickup(t-deploy,0)]
+   if(k<0){
+    const pos=pickPose({age:Math.max(0,t-deploy),j:0,side:0,forward:mouth.face,z:.07366})
+    if(t<deploy)pos[0]+=Math.min(mouth.wait-mouth.face,deploy-t)
+    return [egg(pos,false)]
+   }
+   const pos=seedPose(station,b.deploy,transfer?.side||0,!!transfer)
+   const [angle,scale]=seedShape(pos[0],b.deploy,pos[2],!!transfer)
+   return [{pos,type:'seed',scale:[1,1,scale],rotation:[0,angle,-(transfer?.yaw||0)],held:k>=0}]
   }},{id:'pair',title:'Two Seed pickup',steps:[
     step('Deploy',deploy,'Lower the light cartridge clear of the frame.'),
     step('Rear pocket',mouth.rear,'Drive both intervals to the rear beam.'),
@@ -160,7 +209,8 @@ function seeds(b){
     feed(u,0);feed(v,1)
     return [u,v].flatMap((age,j)=>{
      if(age<-.25)return []
-     const duration=j?mouth.front:mouth.rear,held=age>=duration
+     if(transfer)return [transfer.pickup(age,j)]
+     const held=age>=(j?mouth.front:mouth.rear)
      const pos=held?seedPose(j?rail.front:rail.rear,0):pickPose({age:Math.max(0,age),j,side:0,forward:mouth.face,z:.07366})
      if(age<0)pos[0]-=age
      return [egg(pos,held)]
@@ -172,8 +222,8 @@ function seeds(b){
     const next=rail.rear+(rail.front-rail.rear)*s(t,1.03,rail.transferTime)
     b.indexAngle=-(forward-rail.front+Math.max(0,next+.030))/.033748
     b.meterAngle=-(Math.min(.042,next)-rail.rear)/.033748
-    const list=[egg(seedPose(next,0),true)]
-    if(f<=0)list.push(egg(seedPose(forward,0),true))
+    const list=[egg(seedPose(next,0,0,!!transfer),true)]
+    if(f<=0)list.push(egg(seedPose(forward,0,0,!!transfer),true))
     else list.push(...flight('door',f))
     return list
   }},{id:'climb',title:'Barn ascent',steps:[step('Deploy',(b.bioRevision??5)>=5?1.45:1.24,'Set both parallel arms and take up chassis weight.'),step('Approach',(b.bioRevision??5)>=5?.60:.66,'Creep toward the ramp toe.'),step('Bridge',2.7,'Transfer from the floor onto the slope.'),step('Ascend',1.0,'Advance all four tracks on the incline.'),step('Hold',.50,(b.bioRevision??5)>=5?'Advance to the next tooth. Both lift and tread dogs seat under spring preload.':'Inspect the final pitch and brake position.')],
@@ -194,7 +244,7 @@ function seeds(b){
  }
  if(b.bioService)runs.push(batteryReview(b,reset))
  function egg(pos,held){
-  const [angle,scale]=seedShape(pos[0],0,pos[2])
+  const [angle,scale]=seedShape(pos[0],0,pos[2],!!transfer)
   return {pos,type:'seed',scale:[1,1,scale],rotation:[0,angle,0],held}
  }
  return {runs,summary:'Two independently metered seats. Review the assumed 147.32 mm Seed, the 4° to 37° pitch stroke and the nominal '+((b.bioRevision??5)>=5?'6.25':'6.10')+' s Barn route. All timings are simulated.'}

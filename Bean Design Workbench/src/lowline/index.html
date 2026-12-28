@@ -20,13 +20,14 @@ footer{flex-direction:column;background:white;border-top:1px solid var(--line);p
 <div class="tools"><button id="home">Fit</button><button id="sideView">Side</button><button id="front">Front</button><select id="filter" aria-label="Subsystem"><option value="all">All systems</option><option value="flow">Ball path</option><option value="stock">Supplier CAD</option></select><button id="guards" aria-pressed="false">Open drivetrains</button><button id="cut">Cutaway</button><button id="field">Field</button><button id="settings">Controls</button></div>
 <div id="notice"><b id="phase">Loading CAD…</b><small id="tip">Drag to orbit · Right-drag to pan · Scroll to zoom · Click a part</small></div></div>
 <aside id="side" class="collapse"><section id="setup"></section><section id="readout"></section><section id="focus"></section>
-<section><div class="meta">Review files</div><p>Prototype only. Check motor casing clearance and oversized ball pickup before fabrication.</p><p><a id="bom" download="Lowline-H-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="Lowline-review-h.md" download>Engineering review</a> &nbsp; <a id="step" href="Lowline-Summit-H.step.gz" download>STEP.gz</a></p></section></aside></main>
+<section><div class="meta">Review files</div><p>Prototype. The STEP download includes only the deployed intake subassembly.</p><p><a id="bom" download="Lowline-H-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="../../play/2910/REVIEW.md" download>Integration review</a> &nbsp; <a id="step" href="../../play/2910/lowline.step.gz" download>Intake STEP.gz</a></p></section></aside></main>
 <footer id="transport"><canvas id="graph"></canvas><input type="range" id="track" value="0" min="0" max="1" step="1" aria-label="Frame">
 <div class="line"><button id="first" title="Restart">Reset</button><button id="prev" aria-label="Previous frame">−1f</button><button id="play" class="primary">Play</button><button id="next" aria-label="Next frame">+1f</button>
 <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="loop">Loop</button><span class="grow"></span><span id="measure"></span><span id="clock"></span></div></footer>
 <script src="../robots/three-a396e8a64a3c.js"></script>
 <script src="low-fabricated-h.js"></script>
 <script src="low-vendor-h.js"></script>
+<script id="intake-data" type="text/plain"></script>
 <script id="data" type="application/json">/*MODEL*/</script>
 <script id="engine" type="text/plain">/*ENGINE*/</script>
 <script>/*VIEW*/</script>

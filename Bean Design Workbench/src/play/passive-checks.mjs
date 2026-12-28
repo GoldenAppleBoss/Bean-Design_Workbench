@@ -51,7 +51,7 @@ function approach(heading,yaw,mm,j,controller){
   if(!f){
    f=b.acquiring;first=i
    assert(!p.body)
-   near(f.initial.forward,rollerReach(f.initial.yaw,p.z,p.r),.00005)
+   near(f.initial.forward,rollerReach(f.initial.yaw,p.z,p.r,b.m.id==='biobean'),.00005)
    near(f.initial.side,mm*.001,.0002)
    assert(residual(f.initial.yaw-yaw*rad)<.05)
    prevYaw=f.initial.yaw;prevPos=[f.initial.forward,f.initial.side,.07366]

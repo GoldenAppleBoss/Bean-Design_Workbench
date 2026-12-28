@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
+    "test:2910": "node intake-2910-checks.mjs && node ../lowline/transport-2910.test.cjs --sweep",
     "test:beforecore": "node biobean-physics-checks.mjs && node bio-lock-checks.mjs && node approach-checks.mjs && node transfer-checks.mjs && node passive-checks.mjs && node wing-live-checks.mjs && node continuous-checks.mjs && node side-checks.mjs && node rollers-checks.mjs && node triangle-checks.mjs && node four-checks.mjs && node relay-checks.mjs && node pinch-checks.mjs && node upper-checks.mjs && node compact-checks.mjs && node drum-checks.mjs && node boundary-checks.mjs && node edge-checks.mjs && node traffic-checks.mjs && node biobean-checks.mjs && node biobean-step-check.mjs",
     "test:dumper": "node dumper-f3-checks.mjs && node dumper-rig-checks.mjs && node ../dumper-f3/fuel-check.cjs ../dumper-f3/model.json.gz",
     "pack:crystal": "node pack-crystal.cjs",
