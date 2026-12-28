@@ -34,14 +34,31 @@ export function touchDrive(field,keys,pressed){
   stick.style.transform=`translate(${30*x/s}px,${30*y/s}px)`
  }
  joy.onpointermove=move;joy.onlostpointercapture=neutral
+ const actionBox=box.querySelector('.caveKeys')
+ const original=actionBox.innerHTML
+ let lastGame
+ function bindButtons(){
  for(const b of box.querySelectorAll('button')){
   const code=b.dataset.code
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(code);pressed.add(code);b.classList.add('held')}
   b.onlostpointercapture=()=>{keys.delete(code);b.classList.remove('held')}
   b.oncontextmenu=e=>e.preventDefault()
  }
- return {show(active){
+ }
+ const clearTouch=()=>{neutral();for(const b of box.querySelectorAll('.held')){pressed.delete(b.dataset.code);b.onlostpointercapture()}}
+ window.addEventListener('blur',clearTouch)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouch()})
+ return {show(active,game='crystal'){
+  if(active&&navigator.maxTouchPoints&&game!==lastGame){
+   clearTouch()
+   const actions=game==='reef'?[['U','L1'],['I','L2'],['O','L3'],['P','L4'],['Q','Left'],['E','Right'],['Z','Special'],['X','Fold'],['C','Climb']]:
+    [['Q','Eject'],['E','Fold'],['Z','Aim'],['X','Special'],['G','Climb'],['T','Low']]
+   actions.push(['F','Intake'],['Space',game==='rebuilt'?'Shoot':'Score'])
+   actionBox.innerHTML=game==='crystal'?original:actions.map(([key,label])=>'<button data-code="'+(key==='Space'?key:'Key'+key)+'">'+label+'</button>').join('')
+   lastGame=game
+   bindButtons()
+  }
   box.hidden=!(active&&navigator.maxTouchPoints)
-  if(box.hidden){neutral();for(const b of box.querySelectorAll('.held'))b.onlostpointercapture()}
+  if(box.hidden)clearTouch()
  },input(pad){return !box.hidden&&(axes[0]||axes[1])?{axes,buttons:[]}:pad}}
 }

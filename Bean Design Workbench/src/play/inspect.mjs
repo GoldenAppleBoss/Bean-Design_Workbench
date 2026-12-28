@@ -142,7 +142,7 @@ export async function inspect(){
  else if(params.has('exportStep'))exportMesh.click()
  const halfView=(light?14:19)*D
  const stage=$('main'),render=makeRender(),canvas=render.domElement
- render.setPixelRatio(Math.min(2.5,Math.max(1.5,devicePixelRatio)));stage.append(canvas)
+ render.setPixelRatio(matchMedia('(pointer:coarse)').matches ? Math.min(1.5,devicePixelRatio) : Math.min(2.5,Math.max(1.5,devicePixelRatio)));stage.append(canvas)
  stage.style.background='linear-gradient(#fff,#f5f7fa)'
  const scene=new T.Scene(),sky=new T.HemisphereLight(0xffffff,0xbdcfe5,light?1.23:1.88)
  sky.position.set(0,0,1);scene.add(root,sky)
@@ -362,6 +362,19 @@ export async function inspect(){
   cam.updateProjectionMatrix();orbit.update();draw()
  }
  camera();new ResizeObserver(resize).observe(stage)
+ // Reframe a phone after rotation, without resetting pinch zoom on toolbar resizes.
+ const orientationQuery=matchMedia('(orientation:landscape)')
+ orientationQuery.addEventListener('change',()=>{
+  if(navigator.maxTouchPoints)requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();fit()}))
+ })
+ if(navigator.maxTouchPoints){
+  const tip=document.createElement('div')
+  tip.className='touchHint'
+  tip.textContent='Drag to orbit · Pinch to zoom · Two fingers to pan'
+  stage.append(tip)
+  canvas.addEventListener('pointerdown',()=>tip.remove(),{once:true})
+  setTimeout(()=>tip.remove(),6000)
+ }
  for(const [k,d] of Object.entries({Front:[1,0,0],Rear:[-1,0,0],Left:[0,1,0],Right:[0,-1,0],Top:[.00001,0,1],Bottom:[.00001,0,-1],Corner:iso,Fit:null}))button('#views',k,()=>fit(d),'View '+k)
 
  const panels=parts.filter(p=>p.body.userData.accessory&&p.body.children.some(c=>c.userData.decal))

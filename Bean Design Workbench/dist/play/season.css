@@ -46,3 +46,4 @@ progress{accent-color:var(--accent)}
  #weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  nav{gap:0 12px}
 }
+@media(max-width:900px){html{-webkit-text-size-adjust:100%}input,select{font-size:16px!important;min-height:40px}button{min-height:40px;touch-action:manipulation}nav{overflow-x:auto;scrollbar-width:none}nav button{flex-shrink:0}main,section{min-width:0}dialog{max-width:94vw;max-height:92dvh;overflow:auto}}

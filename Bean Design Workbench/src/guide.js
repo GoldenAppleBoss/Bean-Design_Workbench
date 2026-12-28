@@ -52,6 +52,16 @@
  ['edit','Edit project details','Check the name, game and year of the project.','Save only if you intended to change the record.','Where should a new assembly go?','Use Add version to preserve older geometry.'],
  ['add','Add a version','Choose a clear label and describe what changed.','Check the file type and performance profile before saving.','Does the file determine performance?','Verify the profile separately. It drives the match behavior.'])
  const pages=sections.flatMap(s=>s[1]), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ // A phone needs the whole viewport for the live stage. Scroll the frame
+ // below the sticky bar once on entry, never as the user manipulates the model.
+ const phone=matchMedia('(max-width:600px),(pointer:coarse) and (max-width:1000px)')
+ function revealStage(){
+  const frame=q('#view .hub-player iframe')
+  if(frame&&phone.matches)requestAnimationFrame(()=>{
+   if(frame.isConnected&&!document.querySelector('dialog[open]'))frame.scrollIntoView({block:'start',behavior:'instant'})
+  })
+ }
+ new MutationObserver(revealStage).observe(q('#view'),{childList:true})
  const dlg=document.createElement('dialog')
  dlg.id='bean-learn';dlg.setAttribute('aria-labelledby','learn-title')
  document.body.append(dlg)
@@ -59,7 +69,7 @@
  launch.id='learn-open';launch.title='Help and tutorials (?)';launch.setAttribute('aria-label','Help and tutorials');launch.innerHTML=Workbench.glyph('help')
  q('#wb-theme').before(launch)
  const open=()=>{if(!dlg.open){tour?dlg.show():dlg.showModal()} }
- const hide=()=>{clean();clean=()=>{};dlg.close();tour=false;launch.focus({preventScroll:true})}
+ const hide=()=>{const intro=dlg.classList.contains('learn-welcome');clean();clean=()=>{};dlg.close();tour=false;launch.focus({preventScroll:true});if(intro)revealStage()}
  const current=()=>{
   const [,area]=location.hash.slice(1).split('/')
   if(document.body.dataset.page!=='projects'||!area)return document.body.dataset.page
@@ -271,7 +281,8 @@
      ring.hidden=false
      Object.assign(ring.style,{left:l-3+'px',top:t-3+'px',width:r-l+6+'px',height:bottom-t+6+'px'})
      const left=l-cw-18,right=r+18
-     if(right+cw<=w-10){x=right;y=(t+bottom-ch)/2}
+     if(w>h&&h<510&&r-l>w*.6){x=l+cw<r?8:w-cw-8;y=(h-ch)/2}
+     else if(right+cw<=w-10){x=right;y=(t+bottom-ch)/2}
      else if(left>=10){x=left;y=(t+bottom-ch)/2}
      else y=t>h-bottom?10:h-ch-10
     }
@@ -294,6 +305,14 @@
    doc=currentDoc
    const root=inside?doc:q('#view'),sel=inside?selector.slice(1):selector
    const visible=b=>b.getBoundingClientRect().width&&!b.disabled
+   // A tutorial can move directly to a control inside a closed phone drawer.
+   if(inside&&doc&&frame.clientWidth<=1000&&!sel.startsWith('text=')){
+    const target=doc.querySelector(sel)
+    for(const [id,toggle] of [['tree','left'],['panel','right']]){
+     const pane=doc.getElementById(id),key=doc.getElementById(toggle)
+     if(target&&pane?.contains(target)&&!pane.offsetWidth&&key?.offsetWidth)key.click()
+    }
+   }
    const el=root&&[...root.querySelectorAll(sel.startsWith('text=')?'button,summary':sel)].find(b=>visible(b)&&(!sel.startsWith('text=')||b.textContent.trim()===sel.slice(5)))
    if(!el||scenePending(el)){
     if(!done)note.textContent=performance.now()-start<10000?'Finding the control…':'This control is unavailable in the current view. Try the full layout or skip this step.'
@@ -302,7 +321,7 @@
    node=el
    if(!done)note.textContent=({change:'Choose a different option',summit:'Select Lowline Summit H',input:'Edit the highlighted value',read:'Click or focus the highlighted item',orbit:'Drag in the viewer',zoom:'Scroll or pinch in the viewer'}[action]||'Use the highlighted control')
    const scene=node.tagName==='CANVAS'
-   if(inside)frame.scrollIntoView({block:'nearest',behavior:'instant'})
+   if(inside)frame.scrollIntoView({block:'start',behavior:'instant'})
    if(!scene&&node!==launch)node.scrollIntoView({block:'center',inline:'center',behavior:reduce?'instant':'smooth'})
    if(!reduce&&!scene&&node.offsetWidth<innerWidth*.84){
     const scale=node.offsetWidth<145?1.16:1.05

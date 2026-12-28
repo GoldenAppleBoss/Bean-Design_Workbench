@@ -139,3 +139,41 @@ html body #bean-learn.learn-welcome footer{border-top:1px solid var(--line);gap:
  #bean-learn .welcome-work{padding:8px 12px}
 }
 @media(prefers-reduced-motion:reduce){html body #bean-learn.learn-welcome[open]{animation:none}}
+/* Compact navigation and full-width work surfaces for touch devices. */
+@media(max-width:600px),(pointer:coarse) and (max-width:1000px){
+ html{ -webkit-text-size-adjust:100% }
+ body .bean-topbar{padding-inline:5px;gap:3px;min-width:0}
+ body #mini-nav{min-width:0;overflow:auto;scrollbar-width:none;justify-content:safe center}
+ body #mini-nav button{min-width:40px;min-height:44px;flex-shrink:0}
+ body #mini-nav button span{display:none!important}
+ body #mini-nav button svg{display:block!important;width:18px;height:18px}
+ body .hub-player iframe{scroll-margin-top:55px}
+ body :is(#rail-toggle,#wb-search,#wb-theme,#learn-open){width:40px;min-height:44px}
+ body :is(#view,#rail,dialog) :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea),html body #bean-learn input{font-size:16px!important}
+ body .hub-navigation .hub-tabs,body .hub-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;max-width:100%}
+ body .hub-tabs>*{white-space:nowrap;flex-shrink:0;min-height:40px}
+ body .hub-player iframe{width:100%;height:calc(100dvh - 66px);min-height:300px}
+ body .bean-playground{height:calc(100dvh - 56px)!important;min-height:0!important}
+ body #view .hub-player :is(.hub-action,button),html body #bean-learn button{min-height:40px}
+ body #view :is(.hub,.hub-player,.hub-switch,.hub-feature,.workspace-heading,.rg-grid){min-width:0;max-width:100%}
+ body #view :is(table,pre){max-width:100%}
+ body #view pre{overflow:auto}
+ body #view :is(button,a,summary),#bean-learn button{touch-action:manipulation}
+ html body #bean-learn.learn-tour section{width:min(370px,95vw);max-height:48dvh;overscroll-behavior:contain}
+ html body #bean-learn.learn-tour :is(header,footer){padding:2px 0;z-index:3}
+ html body #bean-learn.learn-tour footer{gap:3px}
+ html body #bean-learn.learn-tour footer button{font-size:12px;padding-inline:6px}
+ html body #bean-learn .learn-note{padding:5px 7px}
+ html body #bean-learn .learn-library{min-height:0}
+ html body #bean-learn.learn-library .learn-grid{grid-template-rows:30% 1fr}
+ html body #bean-learn.learn-library nav button{min-height:43px}
+ html body #bean-learn.learn-library .learn-actions{overflow-x:auto;flex-wrap:nowrap;flex-shrink:0}
+ html body #bean-learn.learn-library .learn-actions button{white-space:nowrap}
+ html body #bean-learn.learn-welcome footer{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:510px) and (orientation:landscape){
+ html body #bean-learn.learn-tour section{width:min(300px,43vw);max-height:93dvh}
+ body .hub-player iframe,body .bean-playground{height:calc(100dvh - 46px)!important;min-height:250px!important}
+ body .bean-topbar{height:46px;min-height:46px}
+ html body #bean-learn.learn-library .learn-grid{grid-template-columns:35% 1fr;grid-template-rows:1fr}
+}
