@@ -55,6 +55,7 @@ Run node test-motion.mjs after changing the reference or flow code. It checks th
 | A robot: size, drive, intake, hopper, climb, rates | `src/play/robots/<game>.mjs` | `robots/index.mjs` explains every value and sets the menu order. A robot that lacks a value it needs stops the load. |
 | Match physics | `src/play/physics.mjs`, `flow.mjs` | One Rapier world for every game. The Dumper fuel, Lowline transport and Seed feed solvers use other units and time steps and stay separate. |
 | CAD projects, clips and STEP downloads | `src/cad-projects.js`, `src/step/` | The hub, the build and the checks share this list. `src/play/inspect.mjs` is the CAD inspector. |
+| CAD viewing: camera, zoom, fit, picking, sections, measuring | `src/play/viewer.mjs` | Used by the inspector and the joint editor. The standalone Lowline, Dumper F3 and Onyx 27 pages bundle it through `src/viewer-bundle.cjs`, so rebuild them after a change: `node build.mjs` for Lowline and Onyx, `node src/dumper-f3/bundle.cjs --viewer-only` for Dumper. Older pages are frozen. |
 
 Run `node src/play/golden.mjs` after a refactor. It replays 51 recorded matches and exports and fails if any result changes. Add `--quick` for the first 40 s of each match. Record new results only after an intended change, with `--record`.
 
