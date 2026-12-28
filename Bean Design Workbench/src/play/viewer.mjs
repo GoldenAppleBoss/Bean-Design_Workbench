@@ -14,6 +14,7 @@ export function viewer({
   ortho = false,
   metre = 1, // scene units in a metre
   near = 0.001 * metre,
+  far = 250 * metre,
   reach = 0, // fixed distance of the parallel camera, or 0 to follow the scale
   marks = null, // scene group for the measuring marks
   readout = () => {},
@@ -94,13 +95,8 @@ export function viewer({
     orbit?.dispose();
     ortho = parallel;
     cam = ortho
-      ? new T.OrthographicCamera(-1, 1, 1, -1, near, 250 * metre)
-      : new T.PerspectiveCamera(
-          (360 * halfView) / Math.PI,
-          1,
-          near,
-          250 * metre,
-        );
+      ? new T.OrthographicCamera(-1, 1, 1, -1, near, far)
+      : new T.PerspectiveCamera((360 * halfView) / Math.PI, 1, near, far);
     cam.up.set(0, 0, 1);
     orbit = new OrbitControls(cam, canvas);
     orbit.zoomToCursor = true;
