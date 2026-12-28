@@ -41,7 +41,7 @@ With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained On
 
 # Team BEAN Design Workbench
 
-This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.
+This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. A fresh clone needs `npm ci` in `src/play` first. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.
 
 The asset index in src/assets.json points to content-addressed assets. The library is gzip-compressed UTF-8 JSON. It includes the active and legacy reference assemblies, a map of WebP assets and gzip-compressed drawing URLs. The research packet, Python and PDF engines and original STEP bundle are separate archives. After changing assets update their hashed filenames and references and rebuild. Preserve the Studio board migration logic and browser storage keys on updates. Automatic Codex CLI mode is specific to the separate desktop build.
 
@@ -87,7 +87,7 @@ The application shell, hash routing, keyboard palette and theme switch are in `s
 
 ## Reproducing the worked studies
 
-Use Node 22 or newer and Python 3.10 or newer. Run `node verify.mjs` from this directory. It builds once and checks every test module. It exits unsuccessfully if any suite fails. The manual tests supply synthetic replies to the shipped Python kernel. The CAD tests exercise local packages and simulated builder returns. Neither test proves live model output or physical feasibility.
+Use Node 22 or newer and Python 3.10 or newer. After cloning, run `npm ci` in `src/play` to install the pinned build and physics packages. Then run `node verify.mjs` from this directory. It builds once, checks every test module and `verify-onyx.mjs`, then runs the Playground checks in parallel. It exits unsuccessfully if any suite fails. The manual tests supply synthetic replies to the shipped Python kernel. The CAD tests exercise local packages and simulated builder returns. Neither test proves live model output or physical feasibility.
 
 - Dumper F compares five compression plans under nominal feed, uneven feed and higher load. The extended study uses the same 20 seeds for every case, 300 trials total. The score is the smallest condition mean for successful hub entries by the selected time. The slider counts arrivals at intervals of 0.1 seconds. Compare nominal exit BPS and unfed pieces before choosing hardware.
 - The pivot study evaluates 55 poses at three allowances. Its extension peak occurs partway through deployment. The Studio sweep also checks potential contact pairs. Bounds use inches and exclude bumpers. Clearance between stations, flexible materials and real assembled tolerances need physical or detailed CAD inspection.
@@ -134,7 +134,7 @@ The Workbench routes are #biobean, #cad-biobean, #bio-intake, #bio-score, #bio-d
 
 The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. src/bio/pack.py repacks the robot mesh via CadQuery, checking the STEP digest before applying joint identities. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
 
-Rebuild Playground from src/play with npm run build, run npm test, then run node verify.mjs from the Site root. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
+Rebuild Playground from src/play with npm run build, then run node verify.mjs from the Site root. `npm test` runs every Playground check, and `node test.mjs bio` runs those with bio in the name. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
 
 ### BioBean v1 Rev G
 

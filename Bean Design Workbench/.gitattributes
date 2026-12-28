@@ -1,3 +1,5 @@
+# The build copies source bytes into dist, so every checkout must match.
+* text=auto eol=lf
 dist/assets/relay/** -text
 dist/assets/*.js text eol=lf
 dist/assets/*.txt text eol=lf
