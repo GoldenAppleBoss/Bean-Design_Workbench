@@ -1,5 +1,5 @@
-'''BioBean 6.5. Rebuild the working rollers and remove redundant belt paths.
-Run with Python 3.12 and cadquery-ocp 7.8.1.1. The input is the released 6.4
+'''BioBean 6.5 and 6.6. Rebuild the working rollers and remove redundant belt paths.
+Pass --coverage to build 6.6. Run with Python 3.12 and cadquery-ocp 7.8.1.1. The input is the released 6.4
 assembly. No manufacturing model is reconstructed from a triangle mesh.
 '''
 from pathlib import Path
@@ -24,7 +24,15 @@ from OCP.TopLoc import TopLoc_Location
 root=Path(__file__).resolve().parents[2]
 dist=root/'dist/play'
 dist.mkdir(exist_ok=True,parents=True)
-base=Path(sys.argv[1]) if len(sys.argv)>1 else dist
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('base',nargs='?',type=Path,default=dist)
+parser.add_argument('--coverage',action='store_true',help='Restore outer lift bands and matching roller seats')
+args=parser.parse_args()
+base=args.base
+coverage=args.coverage
+version='6.6' if coverage else '6.5'
+prefix='coverage' if coverage else 'slim'
 def load(p):return json.loads(p.read_bytes())
 def encode(a):return json.dumps(a,separators=(',',':'),allow_nan=False).encode()+b'\n'
 doc=json.loads(gzip.decompress((base/'biobean6.4.bin').read_bytes()))
@@ -33,7 +41,7 @@ mass=load(root/'src/play/pinch-mass.json')
 by_id={int(p[0]):p for p in doc['parts']}
 index=load(base/'BioBean-v6.4.step.json')
 assert index['sha256']==doc['source']==delta['source']
-retire={4609,4610,4611,4624,4626}
+retire={4609,4610,4611} if coverage else {4609,4610,4611,4624,4626}
 meter={6003,6004,6005,6012,6013,6014,6036,6037,6038,6045,6046,6047}
 outboard={*range(5004,5008),*range(5016,5023),5026,5027,5028}|meter
 old=io.BytesIO()
@@ -153,7 +161,8 @@ def rebuild(i):
     if i==4602:
         x,_,z=doc['axes']['Lead'][0]
         part=tube(-202,202,22.199,15,x,z)
-        for lo,hi in [(-202,-31.5),(31.5,202)]:
+        lands=[(-202,-146.5),(-83.5,-31.5),(31.5,83.5),(146.5,202)] if coverage else [(-202,-31.5),(31.5,202)]
+        for lo,hi in lands:
             axis=gp_Ax2(gp_Pnt(x,lo,z),gp_Dir(0,1,0))
             cone=BRepPrimAPI_MakeCone(axis,24.199+.2*lo/404,24.199+.2*hi/404,hi-lo).Shape()
             part=fuse(part,cut(cone,tube(lo-1,hi+1,21,0,x,z)))
@@ -161,7 +170,11 @@ def rebuild(i):
     if i==4606:
         x,_,z=doc['axes']['Elbow'][0]
         # Bond the drive sleeve to the existing keyed CF barrel.
-        return land(x,z,-200,187,15,[(-82,-80.5),(-33.5,-31.5),(31.5,33.5),(80.5,82)])
+        rims=[(-82,-80.5),(-33.5,-31.5),(31.5,33.5),(80.5,82)]
+        if coverage:
+            # Shared shoulders separate each outer web from the bend run.
+            rims=[(-148,-146.5),(-83.5,-80.5),*rims[1:3],(80.5,83.5),(146.5,148)]
+        return land(x,z,-200,187,15,rims)
     if i in (4628,4630):
         y=-57 if i==4628 else 57
         x,z=329,333.5
@@ -220,6 +233,10 @@ for j,(i,body,_) in enumerate(items,1):
         4628:'Shouldered hex drive drum, 47 mm clear seat. Check matched belt tension.',
         4630:'Shouldered hex drive drum, 47 mm clear seat. Check matched belt tension.'
     }.get(i)
+    if coverage:
+        if i==4602:note='Three 63 mm grooves at -115, 0 and 115 mm. Bond lands to the CFRP barrel.'
+        if i==4606:note='Five-lane elbow with shared shoulders. Confirm tracking at both edges.'
+        if i in (4624,4625,4626):note='Matched 62 x 2 mm lift web. Installed pitch length 565.77 mm. Measure stretch and tracking.'
     if note:doc['review'][str(i)]=[note,p[5],'','']
 # Keep the 6.4 fixed and moving inertia corrections, replacing only its
 # intake solids. Subtract the outboard fixed magazine parts at their actual
@@ -249,7 +266,7 @@ def change(w,a,b,s=b''):
     o=chunks[w][0]
     assert a>=0 and b>a
     edits.append((o+a,o+b,s))
-for m in re.finditer(b'BioBean v6.4',header):change(0,*m.span(),b'BioBean v6.5')
+for m in re.finditer(b'BioBean v6.4',header):change(0,*m.span(),f'BioBean v{version}'.encode())
 def drop_placement(w,key,stop):
     m=re.search(rb',\s*#'+str(key).encode()+rb'(?=\D)',windows[w][:stop])
     assert m,key
@@ -342,8 +359,8 @@ with gzip.GzipFile(fileobj=old) as f:
 doc['source']=digest.hexdigest()
 doc['parts']=[p for p in doc['parts'] if int(p[0]) not in retire|outboard]
 for i in retire|outboard:doc['review'].pop(str(i),None)
-assert len(doc['parts'])==1817
-assert len(doc['mesh'])==359
+assert len(doc['parts'])==1817+2*coverage
+assert len(doc['mesh'])==359+2*coverage
 with (base/'biobean6.4.csv').open(encoding='utf-8-sig') as f:
     bom=list(csv.reader(f))
 assert sum(int(row[12]) for row in bom[1:])==2227
@@ -356,7 +373,7 @@ for row in bom[1:]:
         row[7]=p[9]
         row[11]=doc['review'][key][0]
 doc['solids']=sum(int(row[12]) for row in bom[1:])
-assert doc['solids']==2168
+assert doc['solids']==2168+2*coverage
 assert len(bom)==len(doc['parts'])+1
 delta.update(source=doc['source'],solids=doc['solids'],mesh=doc['mesh'][326:],parts=doc['parts'][1784:])
 delta['remove']=sorted(delta['remove']+list(map(str,outboard)))
@@ -365,17 +382,17 @@ from collections import Counter
 totals=Counter((row[2],row[8],row[1],row[4]) for row in bom[1:] if row[8]=='Custom')
 custom=[next(csv.reader((base/"biobean6.4-custom.csv").read_text().splitlines()))]+[[*k,v] for k,v in sorted(totals.items())]
 for suffix,table in [('',bom),('-custom',custom)]:
-    with (dist/('biobean6.5'+suffix+'.csv')).open('w',newline='',encoding='utf8') as f:
+    with (dist/(f'biobean{version}'+suffix+'.csv')).open('w',newline='',encoding='utf8') as f:
         csv.writer(f,lineterminator='\n').writerows(table)
-name='biobean6.5-step/000.bin'
+name=f'biobean{version}-step/000.bin'
 block=gzip.compress(patch,5,mtime=0)
 (dist/name).parent.mkdir(exist_ok=True)
 (dist/name).write_bytes(block)
 manifest=dict(files=[[name,len(block)]],parent='BioBean-v6.4.step.json',baseSha256=index['sha256'],
               splices=splices,length=length,sha256=doc['source'])
-(dist/'BioBean-v6.5.step.json').write_bytes(encode(manifest))
-(root/'src/play/slim-delta.json').write_bytes(encode(delta))
-(root/'src/play/slim-mass.json').write_bytes(encode(mm))
-(dist/'biobean6.5.bin').write_bytes(gzip.compress(encode(doc),5,mtime=0))
+(dist/f'BioBean-v{version}.step.json').write_bytes(encode(manifest))
+(root/f'src/play/{prefix}-delta.json').write_bytes(encode(delta))
+(root/f'src/play/{prefix}-mass.json').write_bytes(encode(mm))
+(dist/f'biobean{version}.bin').write_bytes(gzip.compress(encode(doc),5,mtime=0))
 print('STEP',length,doc['source'],'placements',len(bom)-1,'solids',doc['solids'],'custom rows',len(custom))
 print('grams',sum(float(row[7]) for row in bom[1:]),'change',sum(p[0] for p in mm)-sum(p[0] for p in mass))

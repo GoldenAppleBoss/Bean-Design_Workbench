@@ -35,7 +35,7 @@ export const bendLanes=Object.freeze([-118,-42,-4,38,114])
 // Half widths and centers of the installed strips in mm. The static
 // channel check and the moving contact solver read this same layout.
 function band(half,centers){return Object.freeze({half,centers:Object.freeze(centers)})}
-const pickup=band(31,[0]),turn=band(23,[-57,57]),index=band(7.5,[-23,19])
+const pickup=band(31,[-115,0,115]),turn=band(23,[-57,57]),index=band(7.5,[-23,19])
 export const roofBands=Object.freeze([pickup,turn,index,index])
 export const indexLanes=index.centers
 export const returnBand=band(7.5,[0])

@@ -23,13 +23,13 @@ assert(startPassive({belts:{friction:.18}}).bandLimit<14)
 assert.throws(()=>sharedTorque({share:.2}),RangeError)
 
 assert.deepEqual(roofBands.map(b=>[b.half,...b.centers]),[
- [31,0],[23,-57,57],[7.5,-23,19],[7.5,-23,19]
+ [31,-115,0,115],[23,-57,57],[7.5,-23,19],[7.5,-23,19]
 ])
 assert.deepEqual(returnBand,{half:7.5,centers:[0]})
 for(const sign of [-1,1]){
- // Former lift strips at ±115 and upper outer strips at -99/+95 must
- // no longer carry a Seed with only a shallow central engagement.
- assert(beltOverlap(0,1,sign*115)<0)
+ // The two outer lift strips engage directly. The old outboard index
+ // strips remain absent, including at shallow and offset contact.
+ assert.equal(beltOverlap(0,1,sign*115),1)
  assert(beltOverlap(3,1,sign*95)<0)
  assert.equal(beltOverlap(0,1,sign*31),1)
  assert.equal(beltOverlap(1,1,sign*57),1)

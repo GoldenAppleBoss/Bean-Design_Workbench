@@ -59,7 +59,7 @@
    // The project index only lists current models. Route archived assemblies first.
    const version=/^biobean(\d+(?:\.\d+)?)?$/.exec(id)
    if(version&&!archive){
-    const {download}=await import(new URL('biobean.mjs?v=65',root).href)
+    const {download}=await import(new URL('biobean.mjs?v=66',root).href)
     return await download(button,version[1]?Number(version[1]):undefined)
    }
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]

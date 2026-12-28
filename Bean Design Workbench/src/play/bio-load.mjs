@@ -1,3 +1,4 @@
+import coverage from './coverage-delta.json' with {type:'json'}
 import slim from './slim-delta.json' with {type:'json'}
 import pinch from './pinch-delta.json' with {type:'json'}
 import relay from './relay-delta.json' with {type:'json'}
@@ -8,15 +9,19 @@ import side from './side-delta.json' with {type:'json'}
 import delta from './continuous-delta.json' with {type:'json'}
 
 const recovery=new Map([
- ['biobean6.5',slim],['biobean6.4',pinch],['biobean6.3',relay],['biobean6.2',four],
+ ['biobean6.6',coverage],['biobean6.5',slim],['biobean6.4',pinch],['biobean6.3',relay],['biobean6.2',four],
  ['biobean6.1',triangle],['biobean6',rollers],['biobean5.9',side],['biobean5.8',delta]
 ])
-// v6.5 retains the v5.6 mesh slots, including empty slots for retired parts.
-function verifySlim(model){
- if(model.source!==slim.source||model.solids!==2168||
-    model.parts.length!==1817||model.mesh.length!==359||
+// Both releases retain the v5.6 slots, including empty slots for retired parts.
+function verifyIntake(model,file){
+ const check=file==='biobean6.6'?[coverage.source,2170,1819,361]:
+             file==='biobean6.5'?[slim.source,2168,1817,359]:null
+ if(!check)return
+ const [source,solids,parts,slots]=check
+ if(model.source!==source||model.solids!==solids||
+    model.parts.length!==parts||model.mesh.length!==slots||
     model.parts.some(([id,,,index])=>!model.mesh[index]||!model.review[id]))
-  throw Error('Unexpected BioBean v6.5 model')
+  throw Error('Unexpected BioBean v'+file.slice(7)+' model')
 }
 
 // v5.8 retains every v5.6 part and appends the continuous drum assembly.
@@ -29,7 +34,7 @@ export async function loadBio(file,bin){
  }
  try{
   const model=await read(file)
-  if(file==='biobean6.5')verifySlim(model)
+  verifyIntake(model,file)
   if(file==='biobean5.8'&&(model.source!==delta.source||model.parts.length!==1890||model.mesh.length!==340))throw Error('Unexpected BioBean v5.8 model')
   if(file==='biobean6.4'&&(model.source!==pinch.source||model.parts.length!==1848||model.mesh.length!==364))throw Error('Unexpected BioBean v6.4 model')
   if(file==='biobean6.3'&&(model.source!==relay.source||model.parts.length!==1833||model.mesh.length!==349))throw Error('Unexpected BioBean v6.3 model')
@@ -61,7 +66,7 @@ export async function loadBio(file,bin){
    Object.assign(model.review,revision.review)
    model.solids=revision.solids
    model.source=revision.source
-   if(revision===slim)verifySlim(model)
+   verifyIntake(model,file)
    return model
   }catch(secondary){
    throw Error('BioBean v'+file.slice(7)+' download failed ('+String(primary)+'). Recovery failed ('+String(secondary)+'). Refresh to retry.')

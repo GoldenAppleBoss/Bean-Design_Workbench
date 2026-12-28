@@ -82,12 +82,26 @@ for(let angle=-90;angle<=90;angle+=10){
   assert(sample.firstTransfer<sample.firstRear&&sample.lowerLoad>0&&sample.minimum>0&&sample.indexContact)
  }
 }
-// A cylindrical, rigid control has no way to turn an exactly end-on Seed.
-for(const mm of [-99,-80,-61,-42,-23,-4,36,76,95]){
+// With no taper or compliance a symmetric contact cannot turn an end-on
+// Seed. At offsets that load a neighboring band the line of action shifts.
+// Require a measurable off-center reaction and opposite yaw for mirror poses.
+const kicks=new Map()
+for(const mm of [-99,-95,-80,-61,-42,-23,-4,0,23,36,76,95,99]){
  const fixture={side:mm*.001,yaw:Math.PI/2}
  const rigid=startPassive({...fixture,compliance:0,taper:0})
- assert.equal(stepPassive(rigid,1.25),'fault')
- assert.equal(rigid.fault,'Feed timeout')
+ if([23,95,99].includes(abs(mm))){
+  while(rigid.status==='feed'&&abs(rigid.omega)<1e-6)stepPassive(rigid,1/1200)
+  assert.equal(rigid.top.index,0)
+  assert(abs(rigid.top.stripY)>1e-4&&rigid.top.shear>0)
+  assert(rigid.torque*rigid.top.stripY<0)
+  kicks.set(mm,rigid.torque)
+  if(mm>0)near(rigid.torque,-kicks.get(-mm))
+  assert.equal(stepPassive(rigid,1.25),'ready')
+ }else{
+  assert.equal(stepPassive(rigid,1.25),'fault')
+  assert.equal(rigid.fault,'Feed timeout')
+  assert(rigid.peakOmega<1e-6)
+ }
  for(const compliance of [.1,1,10])assert.equal(stepPassive(startPassive({...fixture,compliance}),1.25),'ready')
 }
 assert.equal(rollers.length,2)

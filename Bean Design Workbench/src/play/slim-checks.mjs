@@ -5,7 +5,7 @@ import * as T from 'three'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {beanRobot} from './bio-model.mjs'
-const b={bioRevision:6.5,team:0,mouth:1,leg:0,deploy:0,roll:0,rollerAngle:0}
+const b={bioRevision:6.6,team:0,mouth:1,leg:0,deploy:0,roll:0,rollerAngle:0}
 const root=await beanRobot(b,async id=>gunzipSync(readFileSync('../../dist/play/'+id+'.bin')),new T.MeshStandardMaterial(),[0xff0000],true)
 root.tick(b);root.updateMatrixWorld(true)
 const added=[],base=[]
@@ -15,7 +15,7 @@ root.traverse(o=>{
  o.geometry.computeBoundingBox()
  ;(id>=4601&&id<=4687?added:base).push(o)
 })
-assert.equal(added.length,33)
+assert.equal(added.length,35)
 assert(![...added,...base].some(o=>/^(Rise|Bend) (belt|•)|Corner skate/.test(o.name)))
 const working=[...added,...base].filter(o=>o.name.endsWith('full-width tread')||o.name==='Lift roller silicone'||o.name==='Lower transfer tread')
 assert.equal(working.length,4)
@@ -27,22 +27,22 @@ assert(Math.abs(center.x-.454)<.0001&&Math.abs(center.z-.110887574)<.0001)
 assert(Math.abs(Math.hypot(center.x-.499933134,center.z-.046)*2000+24*3-231)<.1)
 assert.equal(added.filter(o=>o.name==='Lower 24T 3M pulley').length,2)
 assert(added.some(o=>o.name==='Lower 231-3M-06 belt'))
-for(const [id,travel] of [[4623,72],[4625,-2*Math.PI*23.199],[4627,-2*Math.PI*23.199],[4629,-2*Math.PI*23.199]]){
+for(const [id,travel] of [[4623,72],...[4624,4625,4626].map(id=>[id,-2*Math.PI*23.199]),[4627,-2*Math.PI*23.199],[4629,-2*Math.PI*23.199]]){
  const rec=added.find(o=>+o.userData.records[0].studyId===id).userData.records[0]
  assert.equal(rec.bioDrive,'rollerAngle')
  assert(Math.abs(rec.advance*2000*Math.PI-travel)<1e-6)
 }
 const baseData=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean5.6.bin')))
-const data=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean6.5.bin')))
-const recovered=await loadBio('biobean6.5',async id=>{
- if(id==='biobean6.5')throw 'invalid gzip data'
+const data=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean6.6.bin')))
+const recovered=await loadBio('biobean6.6',async id=>{
+ if(id==='biobean6.6')throw 'invalid gzip data'
  assert.equal(id,'biobean5.6')
  return gunzipSync(readFileSync('../../dist/play/'+id+'.bin'))
 })
 assert.deepEqual(recovered,data)
 assert.equal(data.axes['Lower transfer'][3],data.axes['Sleeve lift'][3])
 assert(!data.parts.some(p=>p[0]==='4107'))
-await assert.rejects(loadBio('biobean6.5',async()=>new TextEncoder().encode('<html>')),/Recovery failed/)
+await assert.rejects(loadBio('biobean6.6',async()=>new TextEncoder().encode('<html>')),/Recovery failed/)
 const byId=id=>base.find(o=>o.userData.records[0].studyId===id)
 const bounds=o=>new T.Box3().setFromObject(o,true)
 const near=(a,b)=>assert(Math.abs(a-b)<.000012,`${a} does not match ${b}`)
