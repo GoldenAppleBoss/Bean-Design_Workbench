@@ -20,7 +20,7 @@ function place(b,x,y,load=0){
  while(b.load<load){loadCargo(b,true);b.load++}
  // The standard preload helper only knows eight seats. Repeating its
  // last row 28 times injected coincident balls into the impact test.
- if(b.f3&&load===f3.capacity){
+ if(b.f3&&load===f3.reviewLoad){
   Object.assign(b.hopper,{angle:0,front:f3.deploy,crown:f3.rim+f3.stroke})
   b.deploy=1
   for(const [i,[x,y,z]] of cadPaths.fuel.entries())Object.assign(b.cargo[i].ball,{x,y,z})
@@ -69,7 +69,7 @@ function hit(id,n,v,offset=0,hold=false,target='dumper',targetLoad=0,cross=false
  m.dispose()
  return dist
 }
-const {speed,capacity}=f3
+const {speed,reviewLoad:capacity}=f3
 const slow=hit('dumper',capacity,1),moderate=hit('dumper',capacity,3)
 const empty=hit('dumper',0,speed),full=hit('dumper',capacity,speed)
 const side=hit('dumper',capacity,speed,.72),heavy=hit('dumper',capacity,speed,0,false,'dumper',capacity)

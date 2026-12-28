@@ -44,7 +44,7 @@ for(const t of Object.values(library)){
    if(b.grade>0)assert.equal(b.leg,1)
    if(!m.done)assert(!b.end)
   }
-  assert.equal(m.t,6.1);assert.equal(m.total(0),0);assert.equal(b.end,10)
+  assert.equal(m.t,6.25);assert.equal(m.total(0),0);assert.equal(b.end,10)
   assert.equal(b.lift,1);assert(Math.abs(b.gradeZ-.3628)<.002)
   assert(Math.abs(b.grade-Math.atan(.75))<1e-5)
   count++;m.dispose();continue

@@ -29,7 +29,7 @@ for(const [i,e] of s.events.slice(0,5).entries()){
  }
 }
 const m=library.dumper
-assert.equal(m.cap,36);assert.equal(m.rate,13.73)
+assert.equal(m.cap,52);assert.equal(m.rate,13.73)
 for(const x of [{...m,rate:4},{...m,cap:18}]){
  assert(fuelRun(m,.75,2,()=>.5).fuel>fuelRun(x,.75,2,()=>.5).fuel)
 }

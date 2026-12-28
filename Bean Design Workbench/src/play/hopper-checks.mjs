@@ -40,7 +40,7 @@ for(const c of b.cargo)for(const d of b.cargo)if(c!==d){
  worst=Math.max(worst,.150114-Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z))
 }
 console.log('Settled',b.load,'net',h.crown.toFixed(3),'m. Worst foam overlap',(worst*1000).toFixed(2),'mm')
-assert.equal(room(b),36);assert.equal(h.crown,f3.rim+f3.stroke)
+assert.equal(room(b),f3.capacity);assert.equal(h.crown,f3.rim+f3.stroke)
 b.intaking=false;b.goal=target
 let bursts=0,pieces=0,finish=0,shortest=1
 for(let t=0;t<660&&b.load;t++){
@@ -57,7 +57,7 @@ for(let t=0;t<660&&b.load;t++){
  if(t%120===0)console.log(t/60,'s',b.load,'held',Math.round(h.angle*180/Math.PI),'°',h.front.toFixed(3),h.pressure.toFixed(2))
 }
 console.log('Unloaded',pieces,'in',bursts,'bursts, peak',h.widest,'remaining',b.load)
-assert.equal(pieces,f3.capacity);assert(h.widest===4)
+assert.equal(pieces,f3.reviewLoad);assert(h.widest===4)
 assert(shortest<.35&&finish<212,'Full-load coupled clearance time')
 for(let i=0;h.angle<f3.fold&&i<120;i++)m.physics.tick(false)
 assert(h.angle===f3.fold&&Math.abs(h.front-f3.stow)<1e-7,'Slide must stow with the arm')

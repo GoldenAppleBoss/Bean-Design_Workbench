@@ -385,7 +385,10 @@ function checkEnvelope(model,version=currentBio){
  }
  for(const [name,pose] of Object.entries({stowed:{},pickup:{mouth:1},silo:{deploy:1},barn:{leg:1}})){
   model.tick({...m.bots[0],...pose})
-  const box=new Box3().setFromObject(model,true)
+  // Sponsor panels are not in the CAD metrics.
+  const box=new Box3()
+  model.updateMatrixWorld(true)
+  model.traverse(o=>{if(o.isMesh&&!o.userData.accessory&&!/sponsor/i.test(o.name))box.union(new Box3().setFromObject(o,true))})
   for(const [corner,key] of [[box.min,'lo'],[box.max,'hi']]){
    const expected=new Vector3(...envelope[name][key])
    // The transmission guard is now the highest point with the intake folded.

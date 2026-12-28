@@ -9,8 +9,8 @@ import {moveSystems,desiredWall} from './flow.mjs'
 import {hasSpace} from './pickup.mjs'
 import {cadPaths} from './paths.mjs'
 const close=(a,b,tol=1e-7)=>assert(Math.abs(a-b)<tol,a+' vs '+b)
-assert.equal(library.dumper.cap,36)
-assert.equal(cadPaths.fuel.length,36)
+assert.equal(library.dumper.cap,f3.capacity)
+assert.equal(cadPaths.fuel.length,f3.reviewLoad)
 close(library.dumper.speed,4.572)
 close(desiredWall(0),f3.deploy)
 close(desiredWall(24*Math.PI/180),f3.deploy)

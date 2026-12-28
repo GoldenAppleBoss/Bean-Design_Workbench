@@ -6,12 +6,12 @@ import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {beanRobot} from './bio-model.mjs'
 const b={bioRevision:6.7,team:0,mouth:1,leg:0,deploy:0,roll:0,rollerAngle:0}
-const root=await beanRobot(b,async id=>gunzipSync(readFileSync('../../dist/play/'+id+'.bin')),new T.MeshStandardMaterial(),[0xff0000],true)
+const root=await beanRobot(b,async id=>gunzipSync(readFileSync(new URL('../../dist/play/'+id+'.bin',import.meta.url))),new T.MeshStandardMaterial(),[0xff0000],true)
 root.tick(b);root.updateMatrixWorld(true)
 const added=[],base=[]
 root.traverse(o=>{
  if(!o.isMesh)return
- const id=Number(o.userData.records[0].studyId)
+ const id=Number(o.userData.records?.[0].studyId)
  o.geometry.computeBoundingBox()
  ;(id>=4601&&id<=4687?added:base).push(o)
 })
@@ -28,7 +28,7 @@ assert(Math.abs(Math.hypot(center.x-.499933134,center.z-.046)*2000+24*3-231)<.1)
 assert.equal(added.filter(o=>o.name==='Lower 24T 3M pulley').length,2)
 assert(added.some(o=>o.name==='Lower 231-3M-06 belt'))
 for(const [id,travel] of [[4623,72],...[4624,4625,4626].map(id=>[id,-2*Math.PI*23.199]),[4627,-2*Math.PI*23.199],[4629,-2*Math.PI*23.199]]){
- const rec=added.find(o=>+o.userData.records[0].studyId===id).userData.records[0]
+ const rec=added.find(o=>+o.userData.records?.[0].studyId===id).userData.records?.[0]
  assert.equal(rec.bioDrive,'rollerAngle')
  assert(Math.abs(rec.advance*2000*Math.PI-travel)<1e-6)
 }
@@ -37,13 +37,13 @@ const data=JSON.parse(gunzipSync(readFileSync('../../dist/play/biobean6.7.bin'))
 const recovered=await loadBio('biobean6.7',async id=>{
  if(id==='biobean6.7')throw 'invalid gzip data'
  assert.equal(id,'biobean5.6')
- return gunzipSync(readFileSync('../../dist/play/'+id+'.bin'))
+ return gunzipSync(readFileSync(new URL('../../dist/play/'+id+'.bin',import.meta.url)))
 })
 assert.deepEqual(recovered,data)
 assert.equal(data.axes['Lower transfer'][3],data.axes['Sleeve lift'][3])
 assert(!data.parts.some(p=>p[0]==='4107'))
 await assert.rejects(loadBio('biobean6.7',async()=>new TextEncoder().encode('<html>')),/Recovery failed/)
-const byId=id=>base.find(o=>o.userData.records[0].studyId===id)
+const byId=id=>base.find(o=>o.userData.records?.[0].studyId===id)
 const bounds=o=>new T.Box3().setFromObject(o,true)
 const near=(a,b)=>assert(Math.abs(a-b)<.000012,`${a} does not match ${b}`)
 const receiverGuides=['4131','4137']
@@ -125,16 +125,16 @@ for(let i=0;i<=100;i++){
  b.mouth=Math.max(0,1-i/80);b.deploy=Math.max(0,(i-80)/20)
  root.tick(b);root.updateMatrixWorld(true)
  if(i===80){
-  const rail=base.find(o=>o.userData.records[0].studyId==='1004')
+  const rail=base.find(o=>o.userData.records?.[0].studyId==='1004')
   const edge=new T.Box3().setFromObject(rail,true).max.x
   assert(Math.abs(edge-.3556)<1e-5)
   for(const o of [...base,...added]){
-   if(o.userData.records[0].link!=='Lift')continue
+   if(o.userData.records?.[0].link!=='Lift')continue
    const {min,max}=new T.Box3().setFromObject(o,true)
    assert(Math.max(max.x,-min.x,max.y,-min.y)<=edge-.002,o.name+' exceeds stow envelope')
   }
  }
- for(const o of [...added,...base.filter(q=>[...receiverGuides,'4064','4100','4160','4141','4142','4143','4159','4058','4002','4056','4102','4066'].includes(q.userData.records[0].studyId))]){
+ for(const o of [...added,...base.filter(q=>[...receiverGuides,'4064','4100','4160','4141','4142','4143','4159','4058','4002','4056','4102','4066'].includes(q.userData.records?.[0].studyId))]){
   const a=o.geometry.boundingBox.clone().expandByScalar(-.000002)
   const inv=o.matrixWorld.clone().invert()
   for(const q of base){
@@ -142,7 +142,7 @@ for(let i=0;i<=100;i++){
    // Ignore only the intended mechanical interfaces (fasteners, race
    // seats, hex fits, belt pitch surfaces and mating guard skins).
    if(i===0){
-    const id=Number(o.userData.records[0].studyId),other=Number(q.userData.records[0].studyId)
+    const id=Number(o.userData.records?.[0].studyId),other=Number(q.userData.records?.[0].studyId)
     if((id===4131||id===4137)&&other>id&&other<=id+3&&q.name==='Liner 10-32 insert')continue
     if([4064,4100].includes(id)&&/Flanged bearing|Fold drive spacer|SHCS|insert|washer/.test(q.name))continue
     if([4141,4142,4143,4159,4160].includes(id)&&(/Guard cover SHCS/.test(q.name)||[4141,4142,4143,4159,4160].includes(other)))continue
@@ -151,11 +151,11 @@ for(let i=0;i<=100;i++){
     if(id===4058&&[4056,4057].includes(other)||id===4056&&other===4058)continue
    }
 
-   if(i&&q.userData.records[0].link==='Lift')continue
+   if(i&&q.userData.records?.[0].link==='Lift')continue
    mat.multiplyMatrices(inv,q.matrixWorld)
    if(!bb.copy(q.geometry.boundingBox).applyMatrix4(mat).intersectsBox(a))continue
    if(triangles(q,mat,a,t=>triangles(o,identity,bb.setFromPoints([t.a,t.b,t.c]),u=>pierce(t,u)||pierce(u,t))))
-    hit.set(o.userData.records[0].studyId+' '+o.name+' / '+q.userData.records[0].studyId+' '+q.name,i)
+    hit.set(o.userData.records?.[0].studyId+' '+o.name+' / '+q.userData.records?.[0].studyId+' '+q.name,i)
   }
  }
 }
