@@ -2,7 +2,7 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
-import continuousMass from './coverage-mass.json' with {type:'json'}
+import continuousMass from './floor-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={

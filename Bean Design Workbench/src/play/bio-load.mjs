@@ -1,3 +1,4 @@
+import floor from './floor-delta.json' with {type:'json'}
 import coverage from './coverage-delta.json' with {type:'json'}
 import slim from './slim-delta.json' with {type:'json'}
 import pinch from './pinch-delta.json' with {type:'json'}
@@ -9,12 +10,13 @@ import side from './side-delta.json' with {type:'json'}
 import delta from './continuous-delta.json' with {type:'json'}
 
 const recovery=new Map([
- ['biobean6.6',coverage],['biobean6.5',slim],['biobean6.4',pinch],['biobean6.3',relay],['biobean6.2',four],
+ ['biobean6.7',floor],['biobean6.6',coverage],['biobean6.5',slim],['biobean6.4',pinch],['biobean6.3',relay],['biobean6.2',four],
  ['biobean6.1',triangle],['biobean6',rollers],['biobean5.9',side],['biobean5.8',delta]
 ])
-// Both releases retain the v5.6 slots, including empty slots for retired parts.
+// These releases retain the v5.6 slots, including empty slots for retired parts.
 function verifyIntake(model,file){
- const check=file==='biobean6.6'?[coverage.source,2170,1819,361]:
+ const check=file==='biobean6.7'?[floor.source,2198,1831,361]:
+             file==='biobean6.6'?[coverage.source,2170,1819,361]:
              file==='biobean6.5'?[slim.source,2168,1817,359]:null
  if(!check)return
  const [source,solids,parts,slots]=check

@@ -2,12 +2,12 @@
 // A nominal Seed must make it into both pockets using only the remaining
 // strips. Launching from the center of the mouth alone misses edge faults.
 import assert from 'node:assert/strict'
-import {meterLanes,diameter,roofBands,returnBand,beltOverlap,railContact,upper,lower} from './bio-channel.mjs'
+import {meterFloor,meterLanes,diameter,roofBands,returnBand,beltOverlap,railContact,upper,lower} from './bio-channel.mjs'
 import {opening,rollerReach,rail,advancePickup,feedRPM,alignedSeed,sectionFits} from './bio-pick.mjs'
 import {startPassive,sharedTorque} from './passive.mjs'
 
 assert.deepEqual(meterLanes,[-23,23])
-// Nearest retired strip starts at 87.5 mm. Compare the 4.408 mm
+// Nearest restored strip starts at 87.5 mm. Compare the 4.408 mm
 // center closure to the reduction in Seed half-height there.
 const drop=y=>diameter/2*(1-Math.sqrt(1-(y/127)**2))
 const reach=diameter/2+33.748-103
@@ -25,10 +25,18 @@ assert.throws(()=>sharedTorque({share:.2}),RangeError)
 assert.deepEqual(roofBands.map(b=>[b.half,...b.centers]),[
  [31,-115,0,115],[23,-57,57],[7.5,-23,19],[7.5,-23,19]
 ])
-assert.deepEqual(returnBand,{half:7.5,centers:[0]})
+assert.deepEqual(returnBand,{half:7.5,centers:[-92,0,92]})
+assert.deepEqual(meterFloor,{half:7.5,centers:[-95,-23,23,95]})
 for(const sign of [-1,1]){
  // The two outer lift strips engage directly. The old outboard index
  // strips remain absent, including at shallow and offset contact.
+ // Off-axis load on the belt. Test both stages even past the rear
+ // pocket. The restored lanes cannot provide a phantom upper reaction.
+ assert(railContact(160,diameter,sign*92).below>6)
+ for(const [s,y] of [[20,92],[0,92],[-85,95],[-155,95]]){
+  const {above,below}=railContact(s,diameter,sign*y)
+  assert(below>0&&above<0,'Expected lower-only support at '+[s,sign*y])
+ }
  assert.equal(beltOverlap(0,1,sign*115),1)
  assert(beltOverlap(3,1,sign*95)<0)
  assert.equal(beltOverlap(0,1,sign*31),1)

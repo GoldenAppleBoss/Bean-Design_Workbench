@@ -25,7 +25,7 @@ export async function assembly(url,button,expected){
  // Reuse the unchanged 6.4 supplier solids. All ranges refer to the
  // uncompressed original. A fresh release never mutates an older STEP.
  if(parent){
-  if(parent!=='BioBean-v6.4.step.json'||!['6.5','6.6'].some(v=>url.pathname.endsWith('/BioBean-v'+v+'.step.json')))throw Error('Unknown BioBean STEP base')
+  if(parent!=='BioBean-v6.4.step.json'||!['6.5','6.6','6.7'].some(v=>url.pathname.endsWith('/BioBean-v'+v+'.step.json')))throw Error('Unknown BioBean STEP base')
   const original=await assembly(new URL(parent,url),button,baseSha256)
   const parts=[]
   let pos=0,used=0
@@ -52,8 +52,8 @@ export async function assembly(url,button,expected){
  if(output.size!==length||!(await output.slice(-128).text()).includes('END-ISO-10303-21;')||!(await output.slice(0,32).text()).startsWith('ISO-10303-21;'))throw Error('Incomplete BioBean assembly')
  return output
 }
-export async function download(button,revision=6.6){
- if(![3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6].includes(revision))throw Error('Unknown BioBean STEP revision')
+export async function download(button,revision=6.7){
+ if(![3,4,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7].includes(revision))throw Error('Unknown BioBean STEP revision')
  const name='BioBean-v'+revision+'.step'
  const url=new URL('../play/'+name+'.json',import.meta.url)
  const output=await assembly(url,button)

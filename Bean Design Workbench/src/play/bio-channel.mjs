@@ -38,8 +38,10 @@ function band(half,centers){return Object.freeze({half,centers:Object.freeze(cen
 const pickup=band(31,[-115,0,115]),turn=band(23,[-57,57]),index=band(7.5,[-23,19])
 export const roofBands=Object.freeze([pickup,turn,index,index])
 export const indexLanes=index.centers
-export const returnBand=band(7.5,[0])
+export const returnBand=band(7.5,[-92,0,92])
 export const meterLanes=Object.freeze([-23,23])
+export const meterFloor=band(7.5,[-95,-23,23,95])
+const launchTires=band(12.77,[-59,0,59])
 export function beltOverlap(roof,above,side=0,size=diameter){
  const {centers,half}=roofBands[roof]
  return acrossStrip(centers,half,above,side,size)
@@ -121,14 +123,19 @@ export function railContact(s,size=diameter,side){
  const x=-1+s*Math.cos(slope),z=269-s*Math.sin(slope)
  const stage=min(hypot(max(0,s+30,meterEnd-s),103)-33.748,hypot(s-wheelCenter,115.8)-50.8)
  const top=nearest(x,z,railRoof,false)[0],bed=nearest(x,z,railBed,false)[0]
- if(side!=null&&s>=-105){
-  // At the split the nearest fore and aft strips need not be at the
-  // same lateral coordinate. Equalize their two elastic reactions
-  // locally and taper back to the CAD centerline away from the split.
-  const rear=acrossStrip(meterLanes,7.5,size/2-stage,side,size)
-  const upper=max(rear,acrossStrip(indexLanes,index.half,size/2-top,side,size))
-  const lower=max(rear,acrossStrip(returnBand.centers,returnBand.half,size/2-bed,side,size))
-  const rise=(lower-upper)*.5*min(1,max(0,(6-Math.abs(s))/2))
+ if(side!=null){
+  // Keep the two faces separate. An outboard lower lane supports a
+  // misplaced Seed under gravity without implying an upper drive contact.
+  const tire=acrossStrip(launchTires.centers,launchTires.half,
+   size/2+50.8-hypot(s-wheelCenter,115.8),side,size)
+  const meter=size/2+33.748-hypot(max(0,s+30,meterEnd-s),103)
+  const upper=max(tire,acrossStrip(meterLanes,7.5,meter,side,size),
+   acrossStrip(indexLanes,index.half,size/2-top,side,size))
+  const lower=max(tire,acrossStrip(meterFloor.centers,meterFloor.half,meter,side,size),
+   acrossStrip(returnBand.centers,returnBand.half,size/2-bed,side,size))
+  // Equalize only when there is enough compression for two opposed
+  // reactions. Never lift a misplaced Seed clear of its sole support.
+  const rise=upper+lower>0?(lower-upper)*.5*min(1,max(0,(6-Math.abs(s))/2)):0
   return {above:upper+rise,below:lower-rise,pinch:upper+lower,rise}
  }
  const above=size/2-min(stage,top),below=size/2-min(stage,bed)

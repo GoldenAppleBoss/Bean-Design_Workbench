@@ -1,5 +1,5 @@
-'''BioBean 6.5 and 6.6. Rebuild the working rollers and remove redundant belt paths.
-Pass --coverage to build 6.6. Run with Python 3.12 and cadquery-ocp 7.8.1.1. The input is the released 6.4
+'''BioBean 6.5, 6.6 and 6.7. Rebuild the working rollers and remove redundant belt paths.
+Pass --coverage for 6.6 or --floor for 6.7. Run with Python 3.12 and cadquery-ocp 7.8.1.1. The input is the released 6.4
 assembly. No manufacturing model is reconstructed from a triangle mesh.
 '''
 from pathlib import Path
@@ -28,11 +28,13 @@ import argparse
 parser=argparse.ArgumentParser()
 parser.add_argument('base',nargs='?',type=Path,default=dist)
 parser.add_argument('--coverage',action='store_true',help='Restore outer lift bands and matching roller seats')
+parser.add_argument('--floor',action='store_true',help='Restore full lower index and rear meter support')
 args=parser.parse_args()
 base=args.base
-coverage=args.coverage
-version='6.6' if coverage else '6.5'
-prefix='coverage' if coverage else 'slim'
+floor=args.floor
+coverage=args.coverage or floor
+version='6.7' if floor else '6.6' if coverage else '6.5'
+prefix='floor' if floor else 'coverage' if coverage else 'slim'
 def load(p):return json.loads(p.read_bytes())
 def encode(a):return json.dumps(a,separators=(',',':'),allow_nan=False).encode()+b'\n'
 doc=json.loads(gzip.decompress((base/'biobean6.4.bin').read_bytes()))
@@ -43,7 +45,11 @@ index=load(base/'BioBean-v6.4.step.json')
 assert index['sha256']==doc['source']==delta['source']
 retire={4609,4610,4611} if coverage else {4609,4610,4611,4624,4626}
 meter={6003,6004,6005,6012,6013,6014,6036,6037,6038,6045,6046,6047}
-outboard={*range(5004,5008),*range(5016,5023),5026,5027,5028}|meter
+# Each restored lower belt includes its driving and return pulleys.
+# Keep the original AP214 definitions, shaft positions and BOM identities.
+if floor:meter.difference_update({6036,6037,6038,6045,6046,6047})
+outboard={*range(5004,5008),*range(5016,5020)}|meter
+if not floor:outboard.update({5020,5021,5022,5026,5027,5028})
 old=io.BytesIO()
 for path,size in index['files']:
     data=(base/path).read_bytes()
@@ -286,6 +292,7 @@ for i in sorted(outboard-meter):
     change(1,marker(k-4),m.end()+1)
 # Give every shared definition the identity of an installed instance.
 for old_id,survivor in ((5004,5008),(5005,5009),(5006,5010),(5007,5011),(5021,5024),(5022,5025)):
+    if old_id not in outboard:continue
     token=f'1833-26o-{old_id}'.encode()
     matches=list(re.finditer(token,mag))
     assert len(matches)==3,(old_id,len(matches))
@@ -302,6 +309,7 @@ for i in sorted(meter):
     assert cassette.count(b',#5145169,#'+m[2]+b',$);')>2
     change(2,at(k-4),m.end()+1)
 for i in (6005,6038):
+    if i not in meter:continue
     matches=list(re.finditer(f'1833-26o-{i}'.encode(),cassette))
     assert len(matches)==3
     for m in matches[:2]:change(2,*m.span(),f'1833-26o-{i+3}'.encode())
@@ -359,7 +367,7 @@ with gzip.GzipFile(fileobj=old) as f:
 doc['source']=digest.hexdigest()
 doc['parts']=[p for p in doc['parts'] if int(p[0]) not in retire|outboard]
 for i in retire|outboard:doc['review'].pop(str(i),None)
-assert len(doc['parts'])==1817+2*coverage
+assert len(doc['parts'])==1817+2*coverage+12*floor
 assert len(doc['mesh'])==359+2*coverage
 with (base/'biobean6.4.csv').open(encoding='utf-8-sig') as f:
     bom=list(csv.reader(f))
@@ -373,9 +381,9 @@ for row in bom[1:]:
         row[7]=p[9]
         row[11]=doc['review'][key][0]
 doc['solids']=sum(int(row[12]) for row in bom[1:])
-assert doc['solids']==2168+2*coverage
+assert doc['solids']==2168+2*coverage+28*floor
 assert len(bom)==len(doc['parts'])+1
-delta.update(source=doc['source'],solids=doc['solids'],mesh=doc['mesh'][326:],parts=doc['parts'][1784:])
+delta.update(source=doc['source'],solids=doc['solids'],mesh=doc['mesh'][326:],parts=doc['parts'][1784+12*floor:])
 delta['remove']=sorted(delta['remove']+list(map(str,outboard)))
 delta['review']={k:doc['review'][k] for k in delta['review'] if k in doc['review']}
 from collections import Counter
