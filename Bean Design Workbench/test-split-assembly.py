@@ -1,4 +1,5 @@
 """Dependency-free STEP graph regression tests. Run with python test-split-assembly.py."""
+
 from hashlib import sha256
 import gzip
 import json
@@ -16,12 +17,23 @@ split = runpy.run_path(str(Path(__file__).with_name("split-assembly.py")))
 # definition and the left arm uses it twice, with distinct placements.
 HEADER = b"ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\n"
 END = b"ENDSEC;\nEND-ISO-10303-21;\n"
-GRAPH = HEADER + b"".join(
-    (f"#{i} = PRODUCT_DEFINITION('','',#{i+1},#1);\n"
-     f"#{i+1}=PRODUCT_DEFINITION_FORMATION('','',#{i+2});\n"
-     f"#{i+2}=PRODUCT('{name}','{name}','',());\n").encode()
-    for i, name in [(10, 'Robot'), (20, '0'), (30, '0'), (40, 'Drive'), (50, 'Bolt')]
-) + b"""
+GRAPH = (
+    HEADER
+    + b"".join(
+        (
+            f"#{i} = PRODUCT_DEFINITION('','',#{i+1},#1);\n"
+            f"#{i+1}=PRODUCT_DEFINITION_FORMATION('','',#{i+2});\n"
+            f"#{i+2}=PRODUCT('{name}','{name}','',());\n"
+        ).encode()
+        for i, name in [
+            (10, "Robot"),
+            (20, "0"),
+            (30, "0"),
+            (40, "Drive"),
+            (50, "Bolt"),
+        ]
+    )
+    + b"""
 #1=APPLICATION_CONTEXT('');
 #101=NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','Left <1>','',#10,#20,$);
 #102=NEXT_ASSEMBLY_USAGE_OCCURRENCE('2','Right <1>','',#10,#30,$);
@@ -50,7 +62,9 @@ GRAPH = HEADER + b"".join(
 #306=MANIFOLD_SOLID_BREP('different part',#1);
 #307=STYLED_ITEM('',(#1),#306);
 #308=MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(#305,#307),#1);
-""" + END
+"""
+    + END
+)
 
 
 class SplitTests(unittest.TestCase):
@@ -76,12 +90,20 @@ class SplitTests(unittest.TestCase):
             self.assertEqual(records[i], self.model.records[i])
         self.assertTrue({10, 30, 306, 307}.isdisjoint(records))
         self.assertEqual(split["refs"](records[308]), [305, 1])
-        self.assertTrue(all(set(split["refs"](value)) <= records.keys() for value in records.values()))
+        self.assertTrue(
+            all(
+                set(split["refs"](value)) <= records.keys()
+                for value in records.values()
+            )
+        )
 
     def test_reject_truncated_duplicate_cycle_missing(self):
-        for data in (GRAPH[:-12], GRAPH.replace(END, b"#1=FOO();\n" + END),
-                     GRAPH.replace(b"#40,#50,$", b"#40,#20,$"),
-                     GRAPH.replace(b"#40,#50,$", b"#40,#999,$")):
+        for data in (
+            GRAPH[:-12],
+            GRAPH.replace(END, b"#1=FOO();\n" + END),
+            GRAPH.replace(b"#40,#50,$", b"#40,#20,$"),
+            GRAPH.replace(b"#40,#50,$", b"#40,#999,$"),
+        ):
             with self.assertRaises(ValueError):
                 self.path.write_bytes(data)
                 split["Assembly"](self.path).extract(20)
@@ -89,7 +111,9 @@ class SplitTests(unittest.TestCase):
     def test_manifest_and_top_only(self):
         for flag in ([], ["--top-only"]):
             target = self.path.parent / ("top" if flag else "all")
-            with patch.object(sys, "argv", ["split", str(self.path), str(target), *flag]):
+            with patch.object(
+                sys, "argv", ["split", str(self.path), str(target), *flag]
+            ):
                 split["main"]()
             result = json.loads((target / "manifest.json").read_bytes())
             self.assertEqual(result["source"]["sha256"], sha256(GRAPH).hexdigest())
@@ -107,9 +131,14 @@ class SplitTests(unittest.TestCase):
         self.path.write_bytes(GRAPH.replace(b"#209", b"#9000000000"))
         targets = [self.path.parent / label for label in ("normal", "compact")]
         for target, args in zip(targets, [[], ["--compact"]]):
-            with patch.object(sys, "argv", ["split", str(self.path), str(target), *args]):
+            with patch.object(
+                sys, "argv", ["split", str(self.path), str(target), *args]
+            ):
                 split["main"]()
-        files = [{p.name: p.read_bytes() for p in directory.iterdir()} for directory in targets]
+        files = [
+            {p.name: p.read_bytes() for p in directory.iterdir()}
+            for directory in targets
+        ]
         self.assertEqual(files[0], files[1])
 
     def test_gzip_stage_limits_and_raw_digests(self):
