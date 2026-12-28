@@ -1,3 +1,4 @@
+import '../cad-finish.js'
 import {caveItems,hand} from './cavern-view.mjs'
 import {shapeFuel,foamSurface} from './dumper-foam.mjs'
 import {contactPlanes} from './dumper-live.mjs'
@@ -101,9 +102,10 @@ export class Arena{
 
    let tag=document.createElement('div');tag.className='tag t'+b.team;tags.append(tag)
    const mesh=add(body,filler(b))
+   globalThis.BeanFinish.apply(mesh)
    let lift=null
    if(!b.chop&&!b.m.upload&&(b.m.type==='panel'||b.m.extra==='hybrid')){
-    lift=panelLift(b.team);body.add(lift.root)
+    lift=panelLift(b.team);body.add(lift.root);globalThis.BeanFinish.apply(lift.root)
    }
    const paths=new T.Group()
    if(b.m.game!=='crystal'&&b.m.game!=='beforecore'&&b.m.game!=='reef'&&b.m.type!=='panel')for(let t of (b.dumper?[0,1,2,3].map(i=>drum(i,b)):channels(b))){
@@ -132,6 +134,7 @@ export class Arena{
      let node=this.robots[b.i]
      node.body.remove(node.mesh);dispose(node.mesh)
      node.mesh=add(node.body,mesh)
+     globalThis.BeanFinish.apply(mesh,{limit:9000})
      mesh.traverse(o=>{if(o.isMesh)o.castShadow=true})
      if(!id&&(b.chop||b.m.group.startsWith('BEAN')||['reef','rebuilt'].includes(b.m.game))){
       node.sections=[]
@@ -352,6 +355,6 @@ export class Arena{
    }
   }
   for(let m of Object.values(this.pool))m.instanceMatrix.needsUpdate=true
-  this.r.render(this.scene,this.camera)
+  globalThis.BeanFinish.draw(T,this.r,this.scene,this.camera,true,this.robots)
  }
 }

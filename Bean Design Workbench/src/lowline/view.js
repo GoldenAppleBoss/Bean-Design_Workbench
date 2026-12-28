@@ -2,14 +2,15 @@
 'use strict'
 const T=THREE,$=id=>document.getElementById(id), V=T.Vector3,pi=Math.PI,r=pi/180,model=JSON.parse($('data').textContent),stage=$('stage')
 const gl=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})
-gl.setPixelRatio(Math.min(1.8,devicePixelRatio));stage.prepend(gl.domElement)
+gl.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)));stage.prepend(gl.domElement)
 const canvas=gl.domElement,scene=new T.Scene(),camera=new T.OrthographicCamera(-30,30,30,-30,.1,1100)
-camera.up.set(0,0,1);scene.background=new T.Color('#e9eef4')
+camera.up.set(0,0,1);scene.background=new T.Color('#fafbfd')
 scene.add(new T.HemisphereLight(0xffffff,0xbfc8d5,1.64))
 for(const [x,y,z,p] of [[25,-35,55,2.08],[-45,28,26,1.2]]){
  const light=new T.DirectionalLight(0xfffdfa,p);light.position.set(x,y,z);scene.add(light)
 }
 const grid=new T.GridHelper(490,98,0xc2cdd9,0xd7dfe8);grid.rotation.x=pi/2;grid.position.z=-.14;scene.add(grid)
+grid.material.transparent=true;grid.material.depthWrite=false
 const shadowMap=document.createElement('canvas');shadowMap.width=shadowMap.height=256
 const ctx=shadowMap.getContext('2d')
 ctx.filter='blur(14px)';ctx.fillStyle='#233553';ctx.fillRect(36,36,184,184)
@@ -85,10 +86,6 @@ function primitive(b){
   }
  }
  body.add(new T.Mesh(g,mat(b.color,b.material==='Polycarbonate'?.38:1)))
- if(b.shape==='box'&&x*y*z>1&&b.material!=='Fabric and foam'){
-  const edges=new T.LineSegments(new T.EdgesGeometry(g,24),new T.LineBasicMaterial({color:0x46566a,transparent:true,opacity:.43}))
-  body.add(edges)
- }
  return body
 }
 for(let b of model.parts){
@@ -99,6 +96,8 @@ for(let b of model.parts){
  let x={b,o,u,pos:unit(b.center),base:u.quaternion.clone(),wheel:u.getObjectByName('wheelSpin')}
  entries.push(x);byId.set(b.id,x)
 }
+// Finish rigid parts once. The field, decals and deformable pieces stay separate.
+globalThis.BeanFinish.apply(group,{edges:true,THREE:T})
 const balls=[]
 for(let i=0;i<6;i++){
  let m=new T.Mesh(new T.SphereGeometry(1,36,24),mat(0xffa52a))
@@ -119,7 +118,7 @@ function orbit(){
 function draw(){
  raf=null;orbit()
  if(highlight.visible)highlight.update()
- gl.render(scene,camera)
+ globalThis.BeanFinish.draw(T,gl,scene,camera,true)
 }
 const paint=()=>{if(raf===null)raf=requestAnimationFrame(draw)}
 function fit(view='iso'){
@@ -190,7 +189,8 @@ function apply(){
  shadow.visible=field&&!cut&&filter==='all'
  shadow.material.opacity=.27/(1+h*.12);shadow.position.x=group.position.x;shadow.scale.setScalar(1+h*.009)
  scaleMarker.position.z=h
- grid.visible=field;pad.visible=climb()&&field;gate.visible=mode==='feed'&&field
+ grid.visible=field;grid.material.opacity=mode==='cad'?.16:.72
+ pad.visible=climb()&&field;gate.visible=mode==='feed'&&field
  for(let [i,b] of balls.entries()){
   let s=f.balls?.[i];b.visible=!!s&&!s.done&&(!cut||s.y>=0)
   if(b.visible){b.position.set(s.x,s.y,s.z);b.rotation.y=s.angle;b.scale.setScalar((clip.options?.diameter||7)/2);deform(b,s,b.scale.x)}

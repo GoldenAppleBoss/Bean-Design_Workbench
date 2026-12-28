@@ -4,7 +4,7 @@ const read=file=>fs.readFileSync(p.join(__dirname,file),'utf8'),out='../../dist/
 const write=(file,text)=>fs.writeFileSync(p.join(__dirname,file),text)
 const inline=(s,k,v)=>s.replace(k,()=>v.replaceAll('</script','<\\/script'))
 let html=read('index.html')
-html=inline(html,'/*VIEW*/',read('view.js'))
+html=inline(html,'/*VIEW*/',read('../cad-finish.js')+'\n;\n'+read('view.js'))
 html=inline(html,'/*ENGINE*/',read('transport.js')+'\n'+read('climb.js'))
 html=inline(html,'/*MODEL*/',read(out+'summit-h.json'))
 write(out+'summit-h.html',html)

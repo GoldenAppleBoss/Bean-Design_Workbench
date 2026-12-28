@@ -1,6 +1,7 @@
 // node src/render-covers.cjs [project IDs]
 // Generate the cover set from checked-in CAD. Run before build.mjs, which
 // copies src/covers. No network, display server or graphics driver required.
+require('./cad-finish.js')
 const fs = require('node:fs')
 const path = require('node:path')
 const z = require('node:zlib')
@@ -21,39 +22,44 @@ const transform = (p,a,scale=1,order='ZYX') => new T.Matrix4()
   .makeRotationFromEuler(new T.Euler(...a,order))
   .scale(vector(scale,scale,scale)).setPosition(...p)
 
-// panelArt23 in the inspector is a canvas decal, absent from the solid
-// geometry. Project the same 2048 × 1296 lockup using the bundled typeface.
-function onyxDecal(add,vertices,matrix) {
-  const font = typography()
-  const bounds = new T.Box3().setFromArray(vertices), size = bounds.getSize(vector())
-  // The machined v27 overlaminate is already in the chassis XZ plane.
-  // Place the lettering on the strip below the two camera openings.
-  const panel = size.y<size.z
-    ? matrix.clone().multiply(new T.Matrix4()
-      .makeTranslation(bounds.min.x,bounds.min.y-1,bounds.min.z+920)
-      .multiply(new T.Matrix4().makeRotationX(Math.PI/2))
-      .scale(vector(size.x/2048,size.z/1540,1)))
-      .multiply(new T.Matrix4().makeTranslation(0,-284,0))
-    : matrix.clone().multiply(new T.Matrix4()
-      .makeTranslation(bounds.min.x,bounds.min.y,bounds.max.z+1)
-      .scale(vector(size.x/2048,size.y/1296,1)))
-  function decal(geo,color) {
-    add(geo.attributes.position.array,geo.index.array,panel.clone(),color,1,true)
+// Bake the same vector stickers onto the outside of each Onyx polycarb
+// guard as the inspector. Containment depth implements the canvas even-odd
+// rule, including isolated islands inside the counters of a letter.
+require('./crystal/stickers.js')
+function onyxDecal(add,vertices,matrix,side) {
+  const bounds = new T.Box3().setFromArray(vertices)
+  const y = (side<0?bounds.min.y:bounds.max.y) + side*.0001
+  const verts=[],triangles=[]
+  function inside(p,ring) {
+    let hit=false
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const a=ring[j],b=ring[i]
+      if((a.y>p.y)!==(b.y>p.y) && p.x < a.x+(p.y-a.y)*(b.x-a.x)/(b.y-a.y))hit=!hit
+    }
+    return hit
   }
-  function text(str,x,y,w,h,color,slant=0) {
-    const geo = new T.ShapeGeometry(font.generateShapes(str,100),5)
-    geo.computeBoundingBox()
-    const sz=geo.boundingBox.getSize(vector())
-    geo.translate(-geo.boundingBox.min.x,-geo.boundingBox.min.y,0).scale(w/sz.x,h/sz.y,1)
-    geo.applyMatrix4(new T.Matrix4().makeShear(0,0,slant,0,0,0)).translate(x,1296-y,0)
-    decal(geo,color)
+  for(const {paths,x,z,w,h} of globalThis.BeanStickers.onyx(side)){
+    const rings=paths.map(path=>path.map(([u,v])=>new T.Vector2(x+w*u,z+h*v)))
+    const contours=rings.map(points=>({points,area:Math.abs(T.ShapeUtils.area(points)),depth:0,holes:[]}))
+      .sort((a,b)=>b.area-a.area)
+    for(let i=0;i<contours.length;i++){
+      const c=contours[i]
+      for(let j=i-1;j>=0;j--){
+        const parent=contours[j]
+        if(!inside(c.points[0],parent.points))continue
+        c.depth=parent.depth+1
+        if(c.depth%2)parent.holes.push(c.points)
+        break
+      }
+    }
+    for(const {points,holes,depth} of contours)if(!(depth%2)){
+      const base=verts.length/3
+      const faces=T.ShapeUtils.triangulateShape(points,holes)
+      for(const ring of [points,...holes])for(const p of ring)verts.push(p.x,y,p.y)
+      for(const [a,b,c] of faces)triangles.push(base+a,base+b,base+c)
+    }
   }
-  text('BEAN',260,917,700,176,'#f7fbff',.145)
-  text('1833  /  ONYX',1093,781,576,63,'#7bddff')
-  text('CRYSTAL CAVERNS',1093,911,661,47,'#ebf6ff')
-  for (const [x,y,w,h,color] of [[306,681,699,17,'#51ccff'],[1018,685,5,240,'#5982a7'],[264,1000,1508,12,'#3ac0fa']]) {
-    decal(new T.PlaneGeometry(w,h).translate(x+w/2,1296-y-h/2,0),color)
-  }
+  add(verts,triangles,matrix,'#ffffff',1,true)
 }
 
 function assembly(id, add) {
@@ -69,13 +75,15 @@ function assembly(id, add) {
       if(!o.isMesh)return
       const records=o.userData.records,xyz=o.geometry.attributes.position.array,idx=o.geometry.index.array
       for(const [i,{id,start,base,count}] of records.entries()){
-        const [,label,,mesh,color,p,a,material]=rows.get(id)
-        const clear = !/^Sponsor face/.test(label) && /polycarbonate|shield040/i.test(material)
-        const front=/^Sponsor face/.test(label)?p[1]<0:/^Sponsor graphic/.test(label)&&model.mesh[mesh][0][1]<0
-        if(front)onyxDecal(add,model.mesh[mesh][0],transform(p,a,.001))
+        const [,label,,,color,,,material]=rows.get(id)
+        const graphic=/^Sponsor graphic/.test(label)
+        const guard=graphic||/^(?:K-?1s[01]|T0121|T0130)$/.test(id)
+        const clear=!guard&&/polycarbonate|shield040/i.test(material)
+        const vertices=xyz.subarray(3*base,3*(base+count))
+        if(graphic)onyxDecal(add,vertices,o.matrixWorld.clone(),Math.sign(vertices[1]))
         const end=records[i+1]?.start/3||idx.length
         const triangles=idx.subarray(start/3,end).map(n=>n-base)
-        add(xyz.subarray(3*base,3*(base+count)),triangles,o.matrixWorld.clone(),color,clear ? .36 : 1)
+        add(vertices,triangles,o.matrixWorld.clone(),guard?'#121519':color,clear ? .36 : 1)
       }
     })
   } else if(id==='summit'){
@@ -154,7 +162,7 @@ function assembly(id, add) {
       const [x,y,z] = part.size
       const d = part.shape==='wheel'?y:x
       const length = part.shape==='wheel'?x:part.shape==='post'?z:y
-      const geo = part.shape==='box' ? new T.BoxGeometry(x,y,z) : new T.CylinderGeometry(d/2,d/2,length,44)
+      const geo = part.shape==='box' ? new T.BoxGeometry(x,y,z) : new T.CylinderGeometry(d/2,d/2,length,96)
       if (part.shape==='wheel') geo.rotateZ(Math.PI/2)
       if (part.shape==='post') geo.rotateX(Math.PI/2)
       add(geo.attributes.position.array,geo.index.array,mat,part.color)
@@ -177,6 +185,12 @@ function render(id) {
   let occurrences=0
   assembly(id,(vertices,triangles,matrix,color,alpha=1,decal=false,colors)=>{
     if (!decal) occurrences++
+    // Refine round stock before projection. Keep hand-drawn lettering and
+    // dense supplier meshes in their original topology.
+    if (!decal && !colors) {
+      const patch=globalThis.BeanFinish.arcs(vertices,triangles,6000)
+      if(patch){vertices=patch.positions;triangles=patch.indices}
+    }
     if (!vertices.length || !triangles.length || !/^#[a-f0-9]{6}$/i.test(color)) throw Error('Invalid CAD mesh for '+id)
     const coords = new Float32Array(vertices.length), p = vector()
     matrix.premultiply(camera)
@@ -184,17 +198,22 @@ function render(id) {
       p.fromArray(vertices,j).applyMatrix4(matrix).toArray(coords,j)
       bounds.expandByPoint(p)
     }
-    items.push({coords,triangles,colors,color:parseInt(color.slice(1),16),alpha})
+    items.push({coords,triangles,colors,color:parseInt(color.slice(1),16),alpha,decal})
   })
-  const samples=2, width=(projects.includes(id)?1280:1024)*samples, height=width*3/4
+  const samples=3, width=(projects.includes(id)?1280:1024)*samples, height=width*3/4
   const size = bounds.getSize(vector()), center = bounds.getCenter(vector())
   const scale = .929*Math.min(width/size.x,height/size.y)
   if (!(scale>0 && isFinite(scale))) throw Error('Invalid projection for '+id)
   const depth = new Float32Array(width*height).fill(-Infinity)
   const rgb = new Uint32Array(depth.length), coverage = new Uint8Array(depth.length)
-  const group = new Uint16Array(depth.length)
+  // The camera-space normal and part ID distinguish a cutting edge or an
+  // occlusion from an ordinary tessellation seam. Keep glass independent so
+  // the outlines of the hardware behind a clear sheet remain visible.
+  const normal = new Uint32Array(depth.length)
+  const group = new Uint16Array(depth.length), glass = new Uint16Array(depth.length)
+  const sticker=65535
   items.sort((a,b)=>b.alpha-a.alpha)
-  items.forEach(({coords:p,triangles:t,color:baseColor,colors,alpha},index)=>{
+  items.forEach(({coords:p,triangles:t,color:baseColor,colors,alpha,decal},index)=>{
     for (let j=0;j<p.length;j+=3) {
       p[j]=(p[j]-center.x)*scale+width/2
       p[j+1]=(p[j+1]-center.y)*scale+height/2
@@ -206,36 +225,70 @@ function render(id) {
       const a=p[B]-x,b=p[B+1]-y,c=p[B+2]-z,d=p[C]-x,e=p[C+1]-y,g=p[C+2]-z
       const det=a*e-b*d
       if (Math.abs(det)<.0001 || (alpha<1 && det>0)) continue
+      const x0=Math.ceil(x+Math.min(0,a,d)),x1=Math.floor(x+Math.max(0,a,d))
+      const y0=Math.ceil(y+Math.min(0,b,e)),y1=Math.floor(y+Math.max(0,b,e))
+      if(x0>x1||y0>y1) continue
       const nx=(b*g-c*e)/det,ny=(c*d-a*g)/det,len=Math.hypot(1,nx,ny)
+      const N=((127+127*nx/len)<<16)|((127+127*ny/len)<<8)|(127/len|0)
       const sun=Math.max(0,(-.48*nx-.72*ny+.5)/len)
       const rim=Math.max(0,(.85*nx-.49*ny+.18)/len)
       const color=colors?colors[t[j]]:baseColor
       const sky=Math.max(0,(.45-.89*ny)/len)
-      const light=.56+.45*sun+.29*rim+.21*sky
-      const glint=44*rim**15+30*sun**20+19*(1-1/len)**4+9*sky**8+2
-      const r=Math.min(255,(color>>16)*light+glint)
+      // Broad overhead softbox, opposed strip light and a grazing highlight.
+      const light=decal?1:.46+.45*sun+.22*rim+.19*sky
+      const glint=decal?0:51*rim**18+33*sun**24+17*(1-1/len)**4+13*sky**10+2
+      const r=Math.min(255,(color>>16)*light+.93*glint)
       const green=Math.min(255,((color>>8)&255)*light+glint)
-      const blue=Math.min(255,(color&255)*light+glint)
+      const blue=Math.min(255,(color&255)*light+1.08*glint)
       const shade=(r<<16)|(green<<8)|blue
-      const x0=Math.ceil(x+Math.min(0,a,d)),x1=Math.floor(x+Math.max(0,a,d))
-      const y0=Math.ceil(y+Math.min(0,b,e)),y1=Math.floor(y+Math.max(0,b,e))
-      for(let Y=y0;Y<=y1;Y++) for(let X=x0;X<=x1;X++) {
-        const u=((X-x)*e-(Y-y)*d)/det,v=((Y-y)*a-(X-x)*b)/det
-        if(u<0||v<0||u+v>1) continue
-        const h=z+c*u+g*v,i=Y*width+X
-        if(h<=depth[i]) continue
-        if (alpha<1) {
-          const behind=(1-alpha)*coverage[i]/255, opacity=alpha+behind, w=alpha/opacity,q=1-w
-          rgb[i]=((w*r+q*(rgb[i]>>16))<<16)|((w*green+q*((rgb[i]>>8)&255))<<8)|(w*blue+q*(rgb[i]&255))
-          coverage[i]=Math.round(opacity*255)
-        } else {
-          depth[i]=h; group[i]=index+1; rgb[i]=shade; coverage[i]=255
+      // Clip each scanline to the triangle. Long angled shaft facets can
+      // otherwise shade hundreds of thousands of empty samples apiece.
+      const du=e/det,dv=-b/det,dw=-du-dv
+      for(let Y=y0;Y<=y1;Y++) {
+        const u=-(Y-y)*d/det,v=(Y-y)*a/det,w=1-u-v
+        if(du===0&&u<0||dv===0&&v<0||dw===0&&w<0) continue
+        const lo=Math.max(du>0?-u/du:-Infinity,dv>0?-v/dv:-Infinity,dw>0?-w/dw:-Infinity)
+        const hi=Math.min(du<0?-u/du:Infinity,dv<0?-v/dv:Infinity,dw<0?-w/dw:Infinity)
+        const start=Math.max(x0,Math.ceil(x+lo-1e-7)),end=Math.min(x1,Math.floor(x+hi+1e-7))
+        for(let X=start;X<=end;X++) {
+          const h=z-nx*(X-x)-ny*(Y-y),i=Y*width+X
+          if(h<=depth[i]) continue
+          if (alpha<1) {
+            glass[i]=index+1
+            const behind=(1-alpha)*coverage[i]/255, opacity=alpha+behind, w=alpha/opacity,q=1-w
+            rgb[i]=((w*r+q*(rgb[i]>>16))<<16)|((w*green+q*((rgb[i]>>8)&255))<<8)|(w*blue+q*(rgb[i]&255))
+            coverage[i]=Math.round(opacity*255)
+          } else {
+            depth[i]=h; group[i]=decal?sticker:index+1; normal[i]=N; rgb[i]=shade; coverage[i]=255
+          }
         }
       }
     }
   })
-  // Local contact shading and a fine edge at assembly boundaries, followed
-  // by premultiplied downsampling to avoid dark edges on light backgrounds.
+  // Trace visible silhouettes, part boundaries, depth jumps and creases
+  // steeper than ~34°. Never ink a triangle edge on a smooth surface.
+  const offsets=[-2,2,-2*width,2*width,-width-1,-width+1,width-1,width+1]
+  function edgeAt(i) {
+    const a=group[i], pane=glass[i], n=normal[i]
+    if(a===sticker) return 0
+    let ink=0
+    for (const offset of offsets) {
+      const j=i+offset,b=group[j]
+      if(!coverage[j]) return .97
+      if(pane!==glass[j]) ink=.82
+      if(b===sticker) continue
+      if(a!==b) ink=Math.max(ink,pane?.42:.86)
+      else if(a) {
+        const m=normal[j]
+        const diff=((m>>16)-(n>>16))**2+(((m>>8)&255)-((n>>8)&255))**2+((m&255)-(n&255))**2
+        // At a grazing angle the depth change across one plane is large.
+        // Compare the actual step with the local slope of that plane.
+        const dz=(depth[j]-depth[i])*(n&255)/127
+        if(diff>5500||Math.abs(dz)>5) ink=Math.max(ink,pane?.39:.76)
+      }
+    }
+    return ink
+  }
   const taps = Array.from({length:24},(_,i)=>{
     const angle=2.4*i,r=2+width*.019*(i/24)**1.6
     return [Math.round(r*Math.cos(angle))+width*Math.round(r*Math.sin(angle)),r]
@@ -250,13 +303,15 @@ function render(id) {
         const i=(y+k)*width+x+j,h=depth[i],opacity=coverage[i]
         if(!opacity) continue
         let occ=0
-        if(group[i]) for(let n=0;n<taps.length;n++) {
+        if(group[i] && group[i]!==sticker) for(let n=0;n<taps.length;n++) {
           const tap=taps[n],dz=depth[i+tap[0]]-h
           if(dz>.65*tap[1] && dz<width*.1) occ+=Math.min(1,dz/tap[1]-.65)
         }
-        const edge=group[i]!==group[i-1]||group[i]!==group[i-width]
-        const f=(1-.022*occ)*(edge?.81:1)*opacity
-        R+=f*(rgb[i]>>16);G+=f*((rgb[i]>>8)&255);B+=f*(rgb[i]&255);A+=opacity
+        const ink=edgeAt(i), f=(1-.022*occ)*(1-ink)*opacity
+        R+=f*(rgb[i]>>16)+ink*opacity*5
+        G+=f*((rgb[i]>>8)&255)+ink*opacity*8
+        B+=f*(rgb[i]&255)+ink*opacity*13
+        A+=opacity
       }
       if(A) {
         if(!x||!y||x===width-samples||y===height-samples) throw Error('Clipped '+id)
@@ -279,6 +334,8 @@ function encode(w,h,pixels) {
     const block=Buffer.concat([Buffer.from(name),bytes])
     return Buffer.concat([u32(bytes.length),block,u32(z.crc32(block))])
   }
+  // PNG filter 0 compresses the repeated CAD palette and empty background
+  // better than adaptive Sub/Up/Paeth on both test assemblies.
   const header=Buffer.concat([u32(w),u32(h),Buffer.from([8,6,0,0,0])])
   return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),
     chunk('IDAT',z.deflateSync(pixels,{level:9})),chunk('IEND',Buffer.alloc(0))])

@@ -3,54 +3,54 @@
   "id": "bio-F",
   "label": "BioBean v1 · Rev F",
   "history": "F",
-  "src": "assets/robots/bio-F.webp",
+  "src": "assets/robots/covers/bio-F.png",
   "count": 1239,
   "description": "Split pickup to turn a horizontal Seed, guided transfer over the bumper, two seats, pivot shot and Barn tracks.",
-  "sha256": "0c4f9bc99b72a7dd0eefd439f0283488b1c9c444cae4e7d1959523aaf82f9df3"
+  "sha256": "b39195575b62da9f682968f81640ba41834f6c90d7a8e46e17c8a618984b68a7"
  },
  {
   "id": "bio-E",
   "label": "BioBean v1 · Rev E",
   "history": "E",
-  "src": "assets/robots/bio-E.webp",
+  "src": "assets/robots/covers/bio-E.png",
   "count": 1181,
   "description": "Captured belt transfer over a full bumper, two seats, rear pivot shot and driven Barn tracks.",
-  "sha256": "4a6b6214faf1d0db4a4dad19634d4578afee727de7b5c547aac54a1d84b710a1"
+  "sha256": "1b3cd78e61cae953caa178af2f5d2c81c80140d4819afa64e4f443ed4f31aa88"
  },
  {
   "id": "bio-D",
   "label": "BioBean v1 · Rev D",
   "history": "D",
-  "src": "assets/robots/bio-D.webp",
+  "src": "assets/robots/covers/bio-D.png",
   "count": 1150,
   "description": "Front-folding twin rollers, paired magazine, rear pivot shot and powered Barn crawler.",
-  "sha256": "13acca20d227a6ee2e4edc42ead4a9d751116268ed6830ecb15259ca68205447"
+  "sha256": "4e72fc45597910eccc91e7b50c33478d0ef6765bc1e524c8fc443eb98bc18623"
  },
  {
   "id": "bio-C",
   "label": "BioBean v1 · Rev C",
   "history": "C",
-  "src": "assets/robots/bio-C.webp",
+  "src": "assets/robots/covers/bio-C.png",
   "count": 1154,
   "description": "Fixed front queue and upper-idler pivot. Rear opposed launch drums, single-axis slapdown and 4-track Barn lift.",
-  "sha256": "3a485474041b2e656fde70cecb74005231a70bc324c3f0dd428c7e37b85b0480"
+  "sha256": "cb313ceb61a1f825318283278824bf1a8f96657a3cbb1bd13d568cdb84c4f1d4"
  },
  {
   "id": "bio-B",
   "label": "BioBean v1 · Rev B",
   "history": "B",
-  "src": "assets/robots/bio-B.webp",
+  "src": "assets/robots/covers/bio-B.png",
   "count": 1126,
   "description": "Wide over-bumper pickup, two-position transfer, rear shot and powered climbing belts.",
-  "sha256": "26e53b680c2f658471c2873ee2162cc536481ad50fde3277d4ec0bb390876367"
+  "sha256": "afd0f5c8fcf0e3bcd347da320feb5c2774b8cc0c8975d4678e61fff84288d937"
  },
  {
   "id": "bio-A",
   "label": "BioBean v1 · Rev A",
   "history": "A",
-  "src": "assets/robots/bio-A.webp",
+  "src": "assets/robots/covers/bio-A.png",
   "count": 989,
   "description": "Original beforeCore concept.",
-  "sha256": "cc838e469ffda364b82fe35238d608124c311e181418dd3bd9d127bda71fa94b"
+  "sha256": "bf5fbab2a2a5a62d957c2b043d8cdc1e805b020543b6e21d96a0619d7b382005"
  }
 ]

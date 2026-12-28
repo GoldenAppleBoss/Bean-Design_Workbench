@@ -24,7 +24,7 @@ import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 export const colors=[0xff394d,0x328aff],steel=0xaabcd0,dark=0x142430,amber=0xff9c37
 export const V=T.Vector3,pi=Math.PI
 export const skin=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,metalness:.13,roughness:.68})
-const cubes=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.5,.5,1,14).rotateX(pi/2),sphere=new T.SphereGeometry(.5,14,10)
+const cubes=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.5,.5,1,48).rotateX(pi/2),sphere=new T.SphereGeometry(.5,32,20)
 export const chassis=(fn)=>{
  const records=chassis.inspect?[]:null
  const pos=[],colors=[],v=new V(),color=new T.Color(),e=new T.Euler(),q=new T.Quaternion(),m=new T.Matrix4()
@@ -649,7 +649,7 @@ function panelGeometry(team){
  }
  const web=new T.ExtrudeGeometry(rim,{curveSegments:36,depth:panelHalf*2-.004,bevelSegments:3,bevelThickness:.002,bevelSize:.002})
  web.translate(0,0,-panelHalf+.002)
- const knob=new T.CylinderGeometry(.5,.5,1,36).rotateX(pi/2)
+ const knob=new T.CylinderGeometry(.5,.5,1,64).rotateX(pi/2)
  return chassis(put=>{
   put(0,0,0,1,1,1,colors[team],0,web)
   for(let [z,d,h,c] of [[.009,.068,.006,0x161a1f],[.029,.052,.037,0x292f36],[.047,.083,.009,0x171b22],[.055,.101,.012,0x1b2029],[.062,.092,.005,0x3e434a],[.065,.043,.003,0x11161e],[.067,.038,.003,0xc5c9ca]])put(0,0,z,d,d,h,c,0,knob)

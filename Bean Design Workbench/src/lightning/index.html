@@ -42,7 +42,7 @@ aside{min-width:0;background:var(--panel);min-height:0;display:flex;flex-directi
 .mk.ok{color:var(--ok)}.mk.issue{color:var(--bad)}
 .eye{border:0;background:none;padding:2px 4px;color:var(--mute);font-size:12px}
 #view{position:relative;min-width:0;min-height:0;display:flex}
-#stage{position:relative;flex:1;min-width:0;min-height:0;background:linear-gradient(#dfe4e8,#c3cad1)}
+#stage{position:relative;flex:1;min-width:0;min-height:0;background:#fafbfd}
 #stage canvas{position:absolute;inset:0;display:block;touch-action:none}
 #sheet{display:none;flex:1;min-width:0;flex-direction:column;border-left:1px solid var(--line);background:#fff}
 #sheet.on{display:flex}
@@ -104,10 +104,10 @@ kbd{font:12px Consolas,monospace;border:1px solid var(--line);border-radius:3px;
   <nav><a href="../../#projects/models" class="home">BEAN <span>/</span> Workbench</a><h1>2056 &nbsp; Lightning <small>2025</small></h1><a href="../inspect.html?inspect=op25&amp;lite=1">BOM &amp; lightweight view</a></nav>
   <div class="set" id="views"></div>
   <div class="set">
-    <select id="quality" aria-label="CAD detail" title="Use motion detail for faster playback. Full detail restores fine surfaces and edge lines."><option value="auto">Auto detail</option><option value="fast">Motion detail</option><option value="full">Full detail</option></select>
+    <select id="quality" aria-label="CAD detail" title="Use motion detail for faster playback. Full detail restores fine surfaces and edge lines."><option value="auto">Auto detail</option><option value="fast">Motion detail</option><option value="full" selected>Full detail</option></select>
     <button onclick="window.open('../inspect.html?inspect=op25&lite=1&exportStep=1','_blank','noopener')" title="Open the lightweight model and export its faceted STEP">Lite STEP</button>
     <button id="bEdges" aria-pressed="true" title="E">Edges</button>
-    <button id="bOrtho" aria-pressed="false" title="O">Parallel view</button>
+    <button id="bOrtho" aria-pressed="true" title="O">Parallel view</button>
     <button id="bGrab" aria-pressed="true" title="V">Grab to move</button>
     <button id="bMeasure" aria-pressed="false" title="M">Measure</button>
     <button id="bUndo" title="Ctrl+Z" disabled>Undo</button>

@@ -11,7 +11,7 @@ stage.add(new T.HemisphereLight(0xe6f4ff,0x9ba4ba,1.64));
 for(const [x,y,z,power,color] of [[40,-70,110,2.18,0xfff6e4],[-80,50,55,1.62,0xc0edff],[12,53,30,.6,0xe9f3ff]]){
  const light=new T.DirectionalLight(color,power);light.position.set(x,y,z);stage.add(light)
 }
-const stock=new Map(),box=new T.BoxGeometry(1,1,1),cyl=new T.CylinderGeometry(.5,.5,1,24).rotateX(Math.PI/2);
+const stock=new Map(),box=new T.BoxGeometry(1,1,1),cyl=new T.CylinderGeometry(.5,.5,1,72).rotateX(Math.PI/2);
 function paint(color){
  if(!stock.has(color))stock.set(color,new T.MeshStandardMaterial({color,roughness:.53,metalness:color==='#b4c6d5'?.52:.23}));
  return stock.get(color)
@@ -22,6 +22,7 @@ const meshes=parts.map(p=>{
 });
 const labels=new T.Group();root.add(labels);
 model.decorate(T,labels)
+globalThis.BeanFinish.apply(root)
 const floor=new T.GridHelper(470,94,0x608595,0x6d8c9f);
 floor.rotation.x=Math.PI/2;floor.material.transparent=true;floor.material.opacity=.16;stage.add(floor);
 const sh=document.createElement('canvas');sh.width=sh.height=128;
@@ -124,7 +125,7 @@ function render(){
  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
  const d=radius*distance/Math.tan(camera.fov*Math.PI/360)*Math.max(1,1.15/aspect);
  camera.aspect=aspect;camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(d).add(center);camera.lookAt(center);camera.updateProjectionMatrix();
- renderer.render(stage,camera);
+ globalThis.BeanFinish.draw(T,renderer,stage,camera);
  renderText('phase',practice&&!attempt?(aligning?'Approaching the target':ready()?'Aligned · run the mechanism':'Drive to the target or select Align'):isolate?$('group').value:p.status);
  renderText('readout',cl?'Crown '+p.hook.toFixed(2)+' in  ·  Wheels +'+p.lift.toFixed(2)+' in':'Reach '+p.x.toFixed(1)+' in   ·   Grip Z '+p.z.toFixed(1)+' in  ·  Linked pitch '+Math.round(p.pitch/model.D)+'°')
  renderText('badge',mode==='cad'?count+' bodies':mode==='intake'||mode==='handoff'?'Slapdown '+Math.round(100*p.deploy)+'%':'Roller gap '+(p.gap*2).toFixed(1)+' in')

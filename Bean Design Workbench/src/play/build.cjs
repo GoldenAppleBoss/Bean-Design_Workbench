@@ -52,6 +52,7 @@ if(prep){
  for(let id of ['reef','rebuilt','manta-rig','darwin-rig','remy-rig','note-rig','citrus25-rig','baja25-rig','windup26-rig','citrus26-rig','kit25','kit26'])fs.copyFileSync(id+'.bin',dst+id+'.bin')
 }
 if(!prep){
+ require('../archived-finish.mjs')
  require('../dumper-f3/bundle.cjs')
  require("./study-profiles.cjs")
 }

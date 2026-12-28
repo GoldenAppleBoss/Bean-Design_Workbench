@@ -12,7 +12,7 @@ nav{border-bottom:1px solid var(--line);padding:8px 12px;overflow:auto;flex-shri
 main{flex:1;display:flex;min-height:0;position:relative}aside{width:234px;min-width:0;display:flex;flex-direction:column;background:white;border-right:1px solid var(--line);z-index:3}#right{width:291px;border-left:1px solid var(--line);border-right:none;overflow:auto;display:block}
 aside>section,.panel{padding:14px;border-bottom:1px solid var(--line)}h2,h3,p{margin:0}h2{font-size:15px}h3{font-size:13px}p{line-height:1.52}section>*+*,.panel>*+*{margin-top:9px}#search,.wide{width:100%}
 #tree{overflow:auto;flex:1;padding:6px 7px 20px}.node{display:flex;align-items:center;gap:1px;margin:1px 0}.node button{border:0;background:transparent;text-align:left;padding:7px 5px;font-size:12px}.node:hover,.node.current{border-radius:5px;background:#edf6f5}.node .open{width:20px;text-align:center;font-size:15px}.node .name{flex:1;overflow:hidden;text-overflow:ellipsis}.node .qty{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px}.node .eye{color:#55717d;padding:5px 7px}.sub button.name{font-weight:400;margin-left:8px}.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;box-shadow:inset 0 0 0 1px #0001}.sub{margin-left:9px;border-left:1px solid var(--line)}
-#stage{position:relative;flex:1;min-width:0;background:linear-gradient(#f8fafb,#e4edf1);overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}.hud{position:absolute;left:15px;top:14px;pointer-events:none;background:#ffffffed;border-radius:7px;padding:9px 12px;box-shadow:0 1px 6px #18344918}#pressure{font-size:12px;color:#006d61;margin-top:5px;font-variant-numeric:tabular-nums}#title{font-size:17px;font-weight:680;letter-spacing:-.4px}#status{font-size:12px;color:#405e70;margin-top:2px;max-width:42ch}.label{padding:5px 9px;background:#fffE;border:1px solid #d5e1e7;border-radius:6px}
+#stage{position:relative;flex:1;min-width:0;background:#fafbfd;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}.hud{position:absolute;left:15px;top:14px;pointer-events:none;background:#ffffffed;border-radius:7px;padding:9px 12px;box-shadow:0 1px 6px #18344918}#pressure{font-size:12px;color:#006d61;margin-top:5px;font-variant-numeric:tabular-nums}#title{font-size:17px;font-weight:680;letter-spacing:-.4px}#status{font-size:12px;color:#405e70;margin-top:2px;max-width:42ch}.label{padding:5px 9px;background:#fffE;border:1px solid #d5e1e7;border-radius:6px}
 #read{position:absolute;bottom:14px;left:14px;max-width:88%;font-size:12px;pointer-events:none;color:#335366}#note{position:absolute;top:27%;left:50%;transform:translate(-50%,-50%);color:white;background:#203745;padding:8px 13px;border-radius:7px;white-space:nowrap}
 .tabs{padding:0 12px;gap:14px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:transparent;padding:12px 2px;border-bottom:3px solid transparent;border-radius:0;font-size:13px}.tabs button.on{border-color:var(--cool);color:var(--cool)}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{background:#f3f7f9;border-radius:6px;padding:8px}.tile b{display:block;font-size:17px;letter-spacing:-.5px}output,.num{font-variant-numeric:tabular-nums;color:#006c63;font-weight:650}label{display:block}.bar{display:flex;justify-content:space-between;align-items:center;font-size:12px}#part{word-break:break-word}#part strong{display:block;font-size:15px}.note{background:#f0f7f6;border-left:3px solid #0c9482;padding:9px 11px;font-size:12px;color:#315652}
 summary{font-weight:600}details p{margin-top:7px;color:var(--muted);font-size:12px}footer{display:flex;gap:17px;padding:6px 15px;background:#fff;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:auto}
@@ -1565,21 +1565,285 @@ root.FuelTimeline=FuelTimeline
 })(globalThis)
 
 ;
+// Shared by standalone inspectors, Playground and both offline image generators.
+// Display-only refinement. Never change the positions or triangle IDs that drive
+// picking, engineering measurements, deformation, collision or file exchange.
+;(()=>{
+ const budgets=new WeakMap(),surfaces=new WeakMap(),installed=new WeakMap(),passes=new WeakMap()
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+ const norm=a=>Math.sqrt(dot(a,a))
+ // Recover circular strips from three consecutive rectangular facets. Match
+ // both rails, require equal chord length and equal, signed turning angle.
+ // Split the end caps and diagonal at the same station to keep seams closed.
+ function arcs(p,t,limit=30000){
+  const n=p.length/3,m=t?t.length:n
+  if(m<24||m>limit||m%3)return
+  const key=(a,b)=>a<b?a*n+b:b*n+a
+  const points=[],ids=[],lookup=new Map(),diagonals=new Map(),rails=new Map()
+  for(let i=0;i<n;i++){
+   const x=p[i*3],y=p[i*3+1],z=p[i*3+2]
+   const hash=(x||0).toFixed(7)+','+(y||0).toFixed(7)+','+(z||0).toFixed(7)
+   if(!lookup.has(hash))lookup.set(hash,points.push([x,y,z])-1)
+   ids.push(lookup.get(hash))
+  }
+  const at=i=>ids[t?t[i]:i]
+  function link(a,b,c,d,diag){
+   const k=key(a,b)
+   let arr=rails.get(k)
+   if(!arr)rails.set(k,arr=[])
+   arr.push({a,b,c,d,diag})
+  }
+  for(let i=0;i<m;i+=3){
+   let a=at(i),b=at(i+1),c=at(i+2)
+   for(let k=0;k<3;k++){
+    const u=sub(points[a],points[b]),v=sub(points[c],points[b])
+    if(Math.abs(dot(u,v))<=.0006*norm(u)*norm(v)&&a!==c&&a!==b&&b!==c){
+     const diag=key(a,c),d=diagonals.get(diag)
+     if(d==null)diagonals.set(diag,b)
+     else if(d!==b&&norm(sub(u,sub(points[d],points[c])))<.001*Math.min(norm(u),norm(v))){
+      link(a,b,d,c,diag);link(b,c,a,d,diag);link(c,d,b,a,diag);link(d,a,c,b,diag)
+     }
+     break
+    }
+    const last=a;a=b;b=c;c=last
+   }
+  }
+  const split=new Map()
+  function across(a,b,diag){
+   const pair=rails.get(key(a,b))
+   if(pair?.length!==2)return
+   const side=pair[0].diag===diag?pair[1]:pair[0]
+   return side.a===a?side.c:side.d
+  }
+  for(const adj of rails.values())for(const {a,b,c,d,diag} of adj){
+   if(split.has(diag))continue
+   const prev=across(a,b,diag),next=across(c,d,diag)
+   if(prev==null||next==null)continue
+   const l=sub(points[a],points[prev]),v=sub(points[c],points[a]),r=sub(points[next],points[c])
+   const v2=dot(v,v),cos=dot(l,v)/v2
+   if(!(cos>.855&&cos<.9975)||Math.abs(dot(r,v)/v2-cos)>.004||
+      Math.abs(dot(l,l)/v2-1)>.012||Math.abs(dot(r,r)/v2-1)>.012)continue
+   const delta=sub(l,r)
+   if(Math.abs(dot(delta,delta)/v2-4*(1-cos*cos))>.008)continue
+   const half=Math.sqrt((1+cos)*.5)
+   const offset=delta.map(x=>x/(8*half*(1+half)))
+   for(const k of [key(a,c),key(b,d),diag])split.set(k,offset)
+  }
+  if(!split.size)return
+  const positions=Array.from(p),indices=[],parents=[],midpoints=new Map()
+  function midpoint(a,b){
+   const k=key(ids[a],ids[b]),o=split.get(k)
+   if(!o)return -1
+   const raw=key(a,b)
+   if(midpoints.has(raw))return midpoints.get(raw)
+   const j=positions.length/3
+   for(let l=0;l<3;l++)positions.push((p[3*a+l]+p[3*b+l])*.5+o[l])
+   midpoints.set(raw,j);parents.push(a,b);return j
+  }
+  for(let i=0;i<m;i+=3){
+   const a=t?t[i]:i,b=t?t[i+1]:i+1,c=t?t[i+2]:i+2
+   const x=midpoint(a,b),y=midpoint(b,c),z=midpoint(c,a)
+   function two(a,b,c,x,y){indices.push(a,x,c,x,y,c,x,b,y)}
+   if(x>=0&&y>=0&&z>=0)indices.push(a,x,z,b,y,x,c,z,y,x,y,z)
+   else if(x>=0&&y>=0)two(a,b,c,x,y)
+   else if(y>=0&&z>=0)two(b,c,a,y,z)
+   else if(z>=0&&x>=0)two(c,a,b,z,x)
+   else if(x>=0)indices.push(a,x,c,x,b,c)
+   else if(y>=0)indices.push(b,y,a,y,c,a)
+   else if(z>=0)indices.push(c,z,b,z,a,b)
+   else indices.push(a,b,c)
+  }
+  return {positions:new Float32Array(positions),indices,parents}
+ }
+ function polished(g,limit){
+  const attr=g.attributes.position
+  if(!attr||attr.version||g.index?.version||attr.isInterleavedBufferAttribute||
+     g.drawRange.start||g.drawRange.count!==Infinity||g.isInstancedBufferGeometry||
+     Object.keys(g.morphAttributes||{}).length)return g
+  if(surfaces.has(g))return surfaces.get(g)
+  const patch=arcs(attr.array,g.index?.array,limit)
+  if(!patch){surfaces.set(g,g);return g}
+  const {positions,indices,parents}=patch
+  // Cloning a parametric CylinderGeometry regenerates its old side groups.
+  const display=g.clone()
+  display.clearGroups()
+  display.setAttribute('position',new attr.constructor(positions,3))
+  display.setIndex(indices)
+  for(const [name,source] of Object.entries(g.attributes)){
+   if(name==='position'||name==='normal')continue
+   if(source.isInterleavedBufferAttribute||source.count!==attr.count)return g
+   const w=source.itemSize,buf=new source.array.constructor(w*positions.length/3)
+   buf.set(source.array)
+   for(let i=0;i<parents.length;i+=2)for(let j=0;j<w;j++)
+    buf[(attr.count+i/2)*w+j]=(source.array[parents[i]*w+j]+source.array[parents[i+1]*w+j])*.5
+   display.setAttribute(name,new source.constructor(buf,w,source.normalized))
+  }
+  display.deleteAttribute('normal');display.computeVertexNormals()
+  // Smooth only coincident normals within the same curved face. The end
+  // caps, cutouts and machined corners retain their own face normals.
+  const normals=display.attributes.normal.array,near=new Map()
+  for(let i=0;i<normals.length;i+=3){
+   const k=positions[i]+','+positions[i+1]+','+positions[i+2]
+   let groups=near.get(k)
+   if(!groups)near.set(k,groups=[])
+   const v=normals.subarray(i,i+3)
+   let group=groups.find(t=>dot(t.first,v)>.94)
+   if(!group)groups.push(group={first:v,at:[],sum:[0,0,0]})
+   group.at.push(i)
+   for(let j=0;j<3;j++)group.sum[j]+=v[j]
+  }
+  for(const groups of near.values())for(const {at,sum} of groups){
+   const len=norm(sum)
+   if(!len||at.length<2)continue
+   for(const i of at)for(let j=0;j<3;j++)normals[i+j]=sum[j]/len
+  }
+  display.boundingBox=null;display.boundingSphere=null
+  surfaces.set(g,display)
+  g.addEventListener('dispose',()=>{display.dispose();surfaces.delete(g)})
+  return display
+ }
+ function finish(mat,edges){
+  if(!mat||!mat.isMeshStandardMaterial&&!mat.isMeshPhongMaterial&&!mat.isMeshLambertMaterial)return
+  if(installed.has(mat)){installed.get(mat).value=+edges;return}
+  // Use the interpolated normal only when it agrees with the local
+  // triangle normal. Unrefined flat stock and moving belts can have no
+  // normal attribute at all and must retain derivative shading.
+  const line={value:+edges},prior=mat.onBeforeCompile,cache=mat.customProgramCacheKey()
+  installed.set(mat,line)
+  mat.customProgramCacheKey=()=>cache+'/bean-cad-1'
+  mat.onBeforeCompile=function(shader,...args){
+   prior.call(this,shader,...args)
+   shader.uniforms.beanInk=line
+   shader.vertexShader='varying vec3 beanNormal;\n'+shader.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\nbeanNormal=transformedNormal;')
+   shader.fragmentShader='varying vec3 beanNormal;\n'+shader.fragmentShader
+   shader.fragmentShader='uniform float beanInk;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',[
+    'vec3 nCAD = normalize(normal);',
+    'if(dot(beanNormal,beanNormal)>.000001){ vec3 smoothCAD=normalize(beanNormal)*(gl_FrontFacing?1.:-1.); if(dot(smoothCAD,nCAD)>.967)nCAD=smoothCAD; }',
+    'float keyCAD = max(0.,dot(nCAD,normalize(vec3(-.46,.74,.58))));',
+    'float fillCAD = max(0.,dot(nCAD,normalize(vec3(.78,.34,.41))));',
+    'float specCAD = .109*pow(max(0.,dot(nCAD,normalize(vec3(-.32,.52,.84)))),32.) + .055*pow(fillCAD,16.);',
+    'vec3 stockCAD = diffuseColor.rgb*(.265 + .64*keyCAD + .36*fillCAD + .09*abs(nCAD.z)) + vec3(specCAD);',
+    'float contourCAD = smoothstep(.02,.19,abs(nCAD.z));',
+    'outgoingLight = mix(outgoingLight,stockCAD,.72)*mix(1.,.24+.76*contourCAD,beanInk);',
+    '#include <opaque_fragment>'
+   ].join('\n'))
+  }
+  mat.needsUpdate=true
+ }
+ function apply(root,{edges=true,limit=18000}={}){
+  root.traverse(o=>{
+   if(!o.isMesh)return
+   budgets.set(o,limit)
+   for(const mat of [].concat(o.material))finish(mat,edges)
+  })
+ }
+ function edges(root,on){
+  root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(installed.has(m))installed.get(m).value=+on})
+ }
+ // Reconstruct outlines from depth changes. A planar ramp has equal and
+ // opposite depth gradients. A silhouette or fold does not. No triangle grid.
+ function pass(T,renderer){
+  const target=new T.WebGLRenderTarget(1,1,{samples:Math.min(4,renderer.capabilities.maxSamples),depthBuffer:true})
+  target.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType)
+  target.texture.colorSpace=T.SRGBColorSpace
+  const size=new T.Vector2(),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,1)
+  const shader=new T.ShaderMaterial({
+   depthWrite:false,depthTest:false,toneMapped:false,blending:T.NoBlending,
+   uniforms:{paint:{value:target.texture},distances:{value:target.depthTexture},pixel:{value:new T.Vector2()},
+    arena:{value:false},unproject:{value:new T.Matrix4()},centers:{value:Array.from({length:6},()=>new T.Vector3())},
+    clipRange:{value:new T.Vector2()},parallel:{value:0},worldPixel:{value:0}},
+   vertexShader:'varying vec2 v; void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:[
+    'varying vec2 v; uniform sampler2D paint, distances; uniform vec2 pixel,clipRange; uniform float parallel,worldPixel;',
+    'uniform bool arena; uniform mat4 unproject; uniform vec3 centers[6];',
+    'float Z(vec2 p){ float t=texture2D(distances,p).x; float n=clipRange.x,f=clipRange.y;',
+    ' return parallel>0.5 ? mix(n,f,t) : n*f/(f-t*(f-n)); }',
+    'float crease(vec2 d,float z,float unit){float a=Z(v+d)-z,b=Z(v-d)-z;',
+    ' return smoothstep(.48,1.9,abs(a+b)/(unit+.35*min(abs(a),abs(b))));}',
+    'void main(){ vec4 ink=texture2D(paint,v);float z=Z(v);',
+    ' float unit=worldPixel*(parallel>.5?1.:z);',
+    ' float line=z>=clipRange.y*.999?0.:max(crease(vec2(pixel.x,0.),z,unit),crease(vec2(0.,pixel.y),z,unit));',
+    // A match uses the physical chassis positions to fade ink outside
+    // the robots. Keep the carpet, loose fuel and field markings clean.
+    ' if(arena && line>0.){',
+    '  vec4 p=unproject*vec4(v*2.-1.,texture2D(distances,v).x*2.-1.,1.);',
+    '  vec3 world=p.xyz/p.w; float fade=0.;',
+    '  for(int j=0;j<6;j++){vec3 delta=world-centers[j];',
+    '   float side=1.-smoothstep(.68,1.04,length(delta.xy));',
+    '   fade=max(fade,side*smoothstep(-.04,.07,delta.z));}',
+    '  line*=fade*.84;',
+    ' }',
+    ' ink.rgb=mix(ink.rgb,vec3(.002,.003,.005)*ink.a,line*.90);gl_FragColor=ink;',
+    '#include <colorspace_fragment>',
+    '}'
+   ].join('\n')
+  })
+  const quad=new T.Mesh(new T.PlaneGeometry(2,2),shader);quad.frustumCulled=false;scene.add(quad)
+  renderer.addEventListener?.('dispose',()=>{target.dispose();shader.dispose();quad.geometry.dispose()})
+  return (world,camera,robots)=>{
+   renderer.getDrawingBufferSize(size)
+   if(!size.x||!size.y)return
+   target.setSize(size.x,size.y)
+   const u=shader.uniforms
+   u.pixel.value.set(1/size.x,1/size.y)
+   u.parallel.value=+!!camera.isOrthographicCamera
+   u.clipRange.value.set(camera.near,camera.far)
+   u.worldPixel.value=2/(camera.projectionMatrix.elements[5]*size.y)
+   const old=renderer.getRenderTarget()
+   try{renderer.setRenderTarget(target);renderer.render(world,camera)}
+   finally{renderer.setRenderTarget(old)}
+   u.arena.value=!!robots
+   if(robots){
+    u.unproject.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse)
+    u.centers.value.forEach((p,i)=>{
+     const root=robots[i]?.body
+     if(root?.visible)p.setFromMatrixPosition(root.matrixWorld)
+     else p.set(1000,1000,1000)
+    })
+   }
+   renderer.render(scene,cam)
+  }
+ }
+ function swap(root,run){
+  const saved=[]
+  try{
+   root.traverseVisible(o=>{
+    if(!o.isMesh||!budgets.get(o)||Array.isArray(o.material))return
+    const orig=o.geometry,display=polished(orig,budgets.get(o))
+    if(orig!==display){saved.push([o,orig]);o.geometry=display}
+   })
+   return run()
+  }finally{for(const [o,g] of saved)o.geometry=g}
+ }
+ function draw(T,renderer,scene,camera,ink=true,robots=null){
+  swap(scene,()=>{
+   if(!ink||!renderer.isWebGLRenderer||!renderer.capabilities.isWebGL2||!T.DepthTexture)return renderer.render(scene,camera)
+   if(!passes.has(renderer))passes.set(renderer,pass(T,renderer))
+   passes.get(renderer)(scene,camera,robots)
+  })
+ }
+ globalThis.BeanFinish={arcs,apply,edges,swap,draw}
+})()
+
+;
 ;(function(){
 'use strict'
 const T=THREE,M=DATA,$=s=>document.getElementById(s),V=T.Vector3,pi=Math.PI,can=$('cad'),stage=$('stage')
 const params=new URLSearchParams(location.search)
 document.body.classList.toggle('embed',self!==top)
 const sc=new T.Scene(),r=new T.WebGLRenderer({canvas:can,alpha:true,antialias:true,preserveDrawingBuffer:true})
-r.setPixelRatio(Math.min(1.7,devicePixelRatio));r.localClippingEnabled=true
+r.setPixelRatio(Math.min(2,devicePixelRatio));r.localClippingEnabled=true
 sc.add(new T.HemisphereLight(0xffffff,0xb3c5d6,1.85))
 for(const [x,y,z,i] of [[8,-6,12,1.83],[-10,7,9,1.48],[5,9,2,.44]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);sc.add(l)}
 const floor=new T.GridHelper(400,100,0x7e9aaa,0xb0c2cc)
 floor.rotation.x=pi/2;floor.position.z=-.028;floor.material.transparent=true;floor.material.opacity=.33;sc.add(floor)
+floor.visible=false
 const tex=document.createElement('canvas');tex.width=tex.height=256
 const ctx=tex.getContext('2d'),grad=ctx.createRadialGradient(128,128,20,128,128,126)
 grad.addColorStop(0,'#18263883');grad.addColorStop(.62,'#18263847');grad.addColorStop(1,'#18263800');ctx.fillStyle=grad;ctx.fillRect(0,0,256,256)
 const contact=new T.Mesh(new T.PlaneGeometry(55,55),new T.MeshBasicMaterial({map:new T.CanvasTexture(tex),transparent:true,depthWrite:false}));contact.position.z=-.01;sc.add(contact)
+contact.material.opacity=.33
 const P=M.parts,normal=new T.MeshStandardMaterial({roughness:.6,metalness:.21,side:T.DoubleSide}),glass=normal.clone()
 const isMotor=p=>p.motor||p.material==='Motor assembly'||/^(Drive|Azimuth) motor$/.test(p.label)
 $('motorCount').textContent=P.filter(isMotor).length
@@ -1595,13 +1859,15 @@ const geos=M.mesh.map(([v,t])=>{
 })
 const groups={},pools={},batches=[],pal=['#475b65','#cc204b','#155d83','#8264ad','#008d87','#f1932d','#577f9b','#3ca893','#4062af','#ca5735','#13a6ad','#d09b2b']
 P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+p.alpha]??=[]).push(i)})
+const assembly=new T.Group();sc.add(assembly)
 for(let list of Object.values(pools)){
  const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?clearStock(p.alpha):normal,list.length)
- b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);sc.add(b)
+ b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);assembly.add(b)
 }
+globalThis.BeanFinish.apply(assembly,{edges:true,THREE:T})
 const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
 const temp=new T.Object3D(),busy=[],slow=[],sim=new Fuel(M)
-let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=false,edge=false,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
+let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=true,edge=true,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
 const mark=(id,v)=>$(id).classList.toggle('on',!!v)
 let clip=null,autoCamera=null
 function notify(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('note').hidden=true,2300)}
@@ -1655,27 +1921,16 @@ function update(recolor=false){
   $('status').textContent='Collector '+q.fold.toFixed(1)+'°   ·   Hood '+q.pitch.toFixed(1)+'°'
  }
  if(selected>=0&&$('coords'))$('coords').textContent=poses[selected].pos.map(x=>x.toFixed(2)).join('  /  ')+' in'
- if(edge)drawEdges()
  dirty=true
 }
-const edges=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x172a35,transparent:true,opacity:.33})),em={}
-sc.add(edges)
-function drawEdges(){
- let v=[],pt=new V()
- for(let i=0;i<P.length;i++)if(!hidden.has(i)){
-  let j=P[i].mesh
-  const e=em[j]??=new T.EdgesGeometry(geos[j],29).attributes.position
-  for(let k=0;k<e.count;k++){pt.fromBufferAttribute(e,k).applyMatrix4(matrices[i]);v.push(pt.x,pt.y,pt.z)}
- }
- edges.geometry.dispose();edges.geometry=new T.BufferGeometry();edges.geometry.setAttribute('position',new T.Float32BufferAttribute(v,3))
-}
-$('edges').onclick=()=>{edge=!edge;mark('edges',edge);edges.visible=edge;if(edge)drawEdges();dirty=true}
+mark('edges',edge)
+$('edges').onclick=()=>{edge=!edge;mark('edges',edge);globalThis.BeanFinish.edges(assembly,edge);dirty=true}
 function cut(){
  let a=$('cut').selectedIndex;$('plane').hidden=!a
  let normalV=new V()
  if(a)normalV.setComponent(a-1,a===2?1:-1)
  section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
- for(let m of [normal,...glassByOpacity.values(),edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ for(const m of new Set(batches.map(b=>b.material))){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
  for(const b of fuelMeshes)if(b.visible)sectionBall(b)
  dirty=true
 }
@@ -1723,6 +1978,7 @@ function fit(){
  bb.getCenter(focus);span=Math.max(.8,bb.getSize(new V()).length()*1.04*Math.max(1,stage.clientHeight/stage.clientWidth));dirty=true
 }
 $('fit').onclick=fit;$('view').onchange=()=>view($('view').value)
+mark('ortho',ortho)
 $('ortho').onclick=()=>{ortho=!ortho;mark('ortho',ortho);dirty=true}
 const pc=new T.PerspectiveCamera(31,1,.026,2200),oc=new T.OrthographicCamera(-1,1,1,-1,.02,2200)
 function cameraUpdate(){
@@ -2193,6 +2449,7 @@ function tabs(t){
  pause();setMode('')
  if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;delete q.wall;delete q.net;history.clear();clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
  tab=t
+ floor.visible=t==='test'
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
  if(t==='test'){
@@ -2478,7 +2735,13 @@ function tick(now){
   if(cycle){phase+=dt*1.67;q.fold=54*(1-Math.cos(phase))}
   update()
  }
- if(dirty){dirty=false;const detail=(cycle||playing||rolling||gesture||clip?.moving)?Math.min(1,devicePixelRatio):Math.min(1.7,devicePixelRatio);if(detail!==r.getPixelRatio())r.setPixelRatio(detail);cameraUpdate();r.render(sc,camera)}
+ if(dirty){
+  dirty=false
+  const detail=Math.min(cycle||playing||rolling||clip?.moving?1.5:2,Math.max(1.5,devicePixelRatio))
+  if(detail!==r.getPixelRatio())r.setPixelRatio(detail)
+  cameraUpdate()
+  globalThis.BeanFinish.draw(T,r,sc,camera,edge)
+ }
  requestAnimationFrame(tick)
 }
 $('undo').disabled=$('redo').disabled=true

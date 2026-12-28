@@ -44,7 +44,10 @@ export function makeRender(){
         if(attr){const at=t[j];r=Math.sqrt(attr.getX(at));gc=Math.sqrt(attr.getY(at));b=Math.sqrt(attr.getZ(at))}
         const scale=depthScale;
         const ax=(dy*ez-ey*dz)*scale/area,ay=(ex*dz-dx*ez)*scale/area;
-        const l=ghost?188:125+148*Math.max(0,(.32*ax+.62*ay+.75)/Math.sqrt(ax*ax+ay*ay+1));
+        const length=Math.sqrt(ax*ax+ay*ay+1)
+        const key=Math.max(0,(.48*ax+.72*ay+.5)/length)
+        const rim=Math.max(0,(-.85*ax+.49*ay+.18)/length)
+        const l=ghost?188:114+116*key+56*rim+48*Math.max(0,(.89*ay+.45)/length)
         const color=glass?(Math.round(255*material.opacity)<<24)|(Math.round(226*b)<<16)|(Math.round(226*gc)<<8)|Math.round(226*r):ghost?0x426c5846:0xff000000|(Math.min(255,l*b)<<16)|(Math.min(255,l*gc)<<8)|Math.min(255,l*r);
         for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
           const i=Y*W+X,u=((X-x)*ey-(Y-y)*ex)/area,w=((Y-y)*dx-(X-x)*dy)/area;
@@ -87,7 +90,7 @@ export function makeRender(){
       })
       for(const [o,m] of sheets)draw(o.geometry,o.matrixWorld,o.id,m,false,true)
       if(edges)for(let i=W;i<ids.length;i++){
-        if(ids[i]>=0&&(ids[i]!==ids[i-1]||ids[i]!==ids[i-W]))pixels[i]=0xff000000|((pixels[i]>>>1)&0x7f7f7f)
+        if(ids[i]>=0&&(ids[i]!==ids[i-1]||ids[i]!==ids[i-W]))pixels[i]=0xff0e0a06
       }
       ctx.putImageData(img,0,0)
     }

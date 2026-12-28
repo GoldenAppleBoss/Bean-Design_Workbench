@@ -1,5 +1,5 @@
 import * as T from 'three'
-const round=new T.CylinderGeometry(.5,.5,1,32)
+const round=new T.CylinderGeometry(.5,.5,1,72)
 const shapes={roller:round,wheel:round.clone().rotateZ(Math.PI/2),post:round.clone().rotateX(Math.PI/2)}
 export function solid(kind,sz,tri,fallback){
  if(!tri)return shapes[kind]||fallback

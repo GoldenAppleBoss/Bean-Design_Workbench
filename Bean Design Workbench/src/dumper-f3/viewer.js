@@ -4,15 +4,17 @@ const T=THREE,M=DATA,$=s=>document.getElementById(s),V=T.Vector3,pi=Math.PI,can=
 const params=new URLSearchParams(location.search)
 document.body.classList.toggle('embed',self!==top)
 const sc=new T.Scene(),r=new T.WebGLRenderer({canvas:can,alpha:true,antialias:true,preserveDrawingBuffer:true})
-r.setPixelRatio(Math.min(1.7,devicePixelRatio));r.localClippingEnabled=true
+r.setPixelRatio(Math.min(2,devicePixelRatio));r.localClippingEnabled=true
 sc.add(new T.HemisphereLight(0xffffff,0xb3c5d6,1.85))
 for(const [x,y,z,i] of [[8,-6,12,1.83],[-10,7,9,1.48],[5,9,2,.44]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);sc.add(l)}
 const floor=new T.GridHelper(400,100,0x7e9aaa,0xb0c2cc)
 floor.rotation.x=pi/2;floor.position.z=-.028;floor.material.transparent=true;floor.material.opacity=.33;sc.add(floor)
+floor.visible=false
 const tex=document.createElement('canvas');tex.width=tex.height=256
 const ctx=tex.getContext('2d'),grad=ctx.createRadialGradient(128,128,20,128,128,126)
 grad.addColorStop(0,'#18263883');grad.addColorStop(.62,'#18263847');grad.addColorStop(1,'#18263800');ctx.fillStyle=grad;ctx.fillRect(0,0,256,256)
 const contact=new T.Mesh(new T.PlaneGeometry(55,55),new T.MeshBasicMaterial({map:new T.CanvasTexture(tex),transparent:true,depthWrite:false}));contact.position.z=-.01;sc.add(contact)
+contact.material.opacity=.33
 const P=M.parts,normal=new T.MeshStandardMaterial({roughness:.6,metalness:.21,side:T.DoubleSide}),glass=normal.clone()
 const isMotor=p=>p.motor||p.material==='Motor assembly'||/^(Drive|Azimuth) motor$/.test(p.label)
 $('motorCount').textContent=P.filter(isMotor).length
@@ -28,13 +30,15 @@ const geos=M.mesh.map(([v,t])=>{
 })
 const groups={},pools={},batches=[],pal=['#475b65','#cc204b','#155d83','#8264ad','#008d87','#f1932d','#577f9b','#3ca893','#4062af','#ca5735','#13a6ad','#d09b2b']
 P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+p.alpha]??=[]).push(i)})
+const assembly=new T.Group();sc.add(assembly)
 for(let list of Object.values(pools)){
  const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?clearStock(p.alpha):normal,list.length)
- b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);sc.add(b)
+ b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);assembly.add(b)
 }
+globalThis.BeanFinish.apply(assembly,{edges:true,THREE:T})
 const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
 const temp=new T.Object3D(),busy=[],slow=[],sim=new Fuel(M)
-let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=false,edge=false,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
+let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=true,edge=true,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
 const mark=(id,v)=>$(id).classList.toggle('on',!!v)
 let clip=null,autoCamera=null
 function notify(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('note').hidden=true,2300)}
@@ -88,27 +92,16 @@ function update(recolor=false){
   $('status').textContent='Collector '+q.fold.toFixed(1)+'°   ·   Hood '+q.pitch.toFixed(1)+'°'
  }
  if(selected>=0&&$('coords'))$('coords').textContent=poses[selected].pos.map(x=>x.toFixed(2)).join('  /  ')+' in'
- if(edge)drawEdges()
  dirty=true
 }
-const edges=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x172a35,transparent:true,opacity:.33})),em={}
-sc.add(edges)
-function drawEdges(){
- let v=[],pt=new V()
- for(let i=0;i<P.length;i++)if(!hidden.has(i)){
-  let j=P[i].mesh
-  const e=em[j]??=new T.EdgesGeometry(geos[j],29).attributes.position
-  for(let k=0;k<e.count;k++){pt.fromBufferAttribute(e,k).applyMatrix4(matrices[i]);v.push(pt.x,pt.y,pt.z)}
- }
- edges.geometry.dispose();edges.geometry=new T.BufferGeometry();edges.geometry.setAttribute('position',new T.Float32BufferAttribute(v,3))
-}
-$('edges').onclick=()=>{edge=!edge;mark('edges',edge);edges.visible=edge;if(edge)drawEdges();dirty=true}
+mark('edges',edge)
+$('edges').onclick=()=>{edge=!edge;mark('edges',edge);globalThis.BeanFinish.edges(assembly,edge);dirty=true}
 function cut(){
  let a=$('cut').selectedIndex;$('plane').hidden=!a
  let normalV=new V()
  if(a)normalV.setComponent(a-1,a===2?1:-1)
  section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
- for(let m of [normal,...glassByOpacity.values(),edges.material]){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ for(const m of new Set(batches.map(b=>b.material))){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
  for(const b of fuelMeshes)if(b.visible)sectionBall(b)
  dirty=true
 }
@@ -156,6 +149,7 @@ function fit(){
  bb.getCenter(focus);span=Math.max(.8,bb.getSize(new V()).length()*1.04*Math.max(1,stage.clientHeight/stage.clientWidth));dirty=true
 }
 $('fit').onclick=fit;$('view').onchange=()=>view($('view').value)
+mark('ortho',ortho)
 $('ortho').onclick=()=>{ortho=!ortho;mark('ortho',ortho);dirty=true}
 const pc=new T.PerspectiveCamera(31,1,.026,2200),oc=new T.OrthographicCamera(-1,1,1,-1,.02,2200)
 function cameraUpdate(){
@@ -626,6 +620,7 @@ function tabs(t){
  pause();setMode('')
  if(tab==='test'&&t!=='test'){$('pressure').hidden=true;delete q.angles;delete q.wall;delete q.net;history.clear();clearTrail();field.visible=false;follow=false;$('pose').value='open';$('pose').onchange();view('Isometric')}
  tab=t
+ floor.visible=t==='test'
  for(let b of document.querySelectorAll('[data-tab]')){let yes=b.dataset.tab===t;b.classList.toggle('on',yes);$(b.dataset.tab).hidden=!yes}
  select(-1)
  if(t==='test'){
@@ -911,7 +906,13 @@ function tick(now){
   if(cycle){phase+=dt*1.67;q.fold=54*(1-Math.cos(phase))}
   update()
  }
- if(dirty){dirty=false;const detail=(cycle||playing||rolling||gesture||clip?.moving)?Math.min(1,devicePixelRatio):Math.min(1.7,devicePixelRatio);if(detail!==r.getPixelRatio())r.setPixelRatio(detail);cameraUpdate();r.render(sc,camera)}
+ if(dirty){
+  dirty=false
+  const detail=Math.min(cycle||playing||rolling||clip?.moving?1.5:2,Math.max(1.5,devicePixelRatio))
+  if(detail!==r.getPixelRatio())r.setPixelRatio(detail)
+  cameraUpdate()
+  globalThis.BeanFinish.draw(T,r,sc,camera,edge)
+ }
  requestAnimationFrame(tick)
 }
 $('undo').disabled=$('redo').disabled=true

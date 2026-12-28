@@ -3,8 +3,10 @@ import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {Script} from 'node:vm'
 import {createRequire} from 'node:module'
+import {buildOnyxInspector} from './inspector.mjs'
 const read=f=>fs.readFileSync('src/crystal/'+f,'utf8').replaceAll('\r\n','\n')
 const out='dist/assets/robots/'
+fs.copyFileSync('src/cad-finish.js',out+'cad-finish.js')
 const model=createRequire(import.meta.url)('./model.js')
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const guide=fs.readFileSync('src/onyx.md','utf8').replaceAll('\r\n','\n')
@@ -16,7 +18,7 @@ fs.copyFileSync('src/onyx-v2.md',out+'onyx-v2.md')
 fs.copyFileSync('src/onyx-v1.md',out+'onyx-v1.md')
 const {transformSync}=createRequire(import.meta.url)('../play/node_modules/esbuild')
 for(const [rev,name] of [['onyx-v2','onyx-v2'],['onyx-v1','onyx-v1'],['rev-d','strata-d'],['keystone','keystone'],['sounder','sounder']]){
-let archive=read(rev+'/view.html')
+let archive=read(rev+'/view.html').replace('<script src="strata-model.js">','<script src="cad-finish.js"></script><script src="strata-model.js">')
 for(const n of ['model','motion','step','view']){
  const f=rev+'-'+n+'.js'
  archive=archive.replace('strata-'+n+'.js',f)
@@ -57,8 +59,8 @@ export const record=guide.split(/^## /m).slice(1).map((section,i)=>{
  return '<details'+(i===0?' open':'')+'><summary>'+inline(heading)+'</summary>'+content+'</details>'
 }).join('')
 
-// Current Onyx inspector is the exact self-contained standalone build.
-fs.copyFileSync('src/crystal/Onyx-27.html','dist/play/Onyx-27.html')
+// Keep the distributed inspector self-contained, including the offline physics engine.
+fs.writeFileSync('dist/play/Onyx-27.html',buildOnyxInspector(read('Onyx-27.html')))
 fs.copyFileSync('src/crystal/strata.jpg',out+'strata.jpg')
 
 fs.copyFileSync('src/crystal/onyx-stowed.json','dist/step/onyx-stowed.json')

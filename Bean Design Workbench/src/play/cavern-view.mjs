@@ -1,4 +1,5 @@
 import * as T from 'three'
+import '../crystal/stickers.js'
 import '../crystal/r9.js'
 function onyxDrive(data){
  const modules=Array.from({length:4},(_,i)=>{
@@ -68,7 +69,7 @@ function pose(b){
 function reviewRig(bot,colors){
  const {model,parts,motion,rest}=choose(bot)
  const root=new T.Group(),groups=new Map(),moving=[]
- const round=new T.CylinderGeometry(.5,.5,1,28).rotateX(Math.PI/2),box=new T.BoxGeometry()
+ const round=new T.CylinderGeometry(.5,.5,1,64).rotateX(Math.PI/2),box=new T.BoxGeometry()
  const material=new Map()
  for(const p of parts){
   if(!groups.has(p.group)){
@@ -132,7 +133,7 @@ export function strata(b,skin,colors,inspect=false){
   const parent=new T.Group();root.add(parent)
   for(const round of [false,true]){
    const list=shaft.filter(p=>(p.type==='round')===round)
-   const geo=round?new T.CylinderGeometry(.5,.5,1,16).rotateX(Math.PI/2):new T.BoxGeometry()
+   const geo=round?new T.CylinderGeometry(.5,.5,1,64).rotateX(Math.PI/2):new T.BoxGeometry()
    geo.setAttribute('color',new T.BufferAttribute(new Float32Array(geo.attributes.position.count*3).fill(1),3))
    const mesh=new T.InstancedMesh(geo,skin,list.length)
    list.forEach((p,i)=>{
@@ -151,7 +152,7 @@ export function strata(b,skin,colors,inspect=false){
  }
  for(const round of [false,true])for(const fixed of [true,false]){
   const group=parts.filter(p=>!(grouped&&p.joint.startsWith('roller'))&&!p.outline&&(p.type==='round')===round&&(p.joint==='base')===fixed)
-  const geo=round?new T.CylinderGeometry(.5,.5,1,14).rotateX(Math.PI/2):new T.BoxGeometry()
+  const geo=round?new T.CylinderGeometry(.5,.5,1,64).rotateX(Math.PI/2):new T.BoxGeometry()
   geo.setAttribute('color',new T.BufferAttribute(new Float32Array(geo.attributes.position.count*3).fill(1),3))
   const mesh=new T.InstancedMesh(geo,skin,group.length)
   mesh.frustumCulled=false;root.add(mesh)

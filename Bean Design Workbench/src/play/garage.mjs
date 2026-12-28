@@ -213,7 +213,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
   host.innerHTML=destinations(data.biobean)+head(v.label)+
    `<div class="rg-actions">${Object.entries(clips).map(([key,name])=>link('archive/'+v.history+'/'+key,name,key===pick?'primary':'')).join('')}</div>
    <div id="snapshot"><p>Opening archived assembly…</p></div>`
-  const res=await fetch(origin+v.id+'.gz')
+  const res=await fetch(origin+v.id+'.gz?v='+v.sha256.slice(0,12))
   if(!res.ok)throw Error('The archived viewer could not be loaded.')
   const bytes=new Uint8Array(await res.arrayBuffer())
   const html=bytes[0]===31?gunzipSync(bytes):bytes

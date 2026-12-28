@@ -13779,9 +13779,14 @@ void main(){ cut(); vec3 c=vC.rgb; bool A=vId==selA.x&&vF==selA.y, B=vId==selB.x
 if(!gl_FrontFacing && dot(clip.xyz,clip.xyz)>.5){ float h=step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)/9.)); o=vec4(mix(c*.42,c*.78+.05,h),1.); return; }
 if(A) c=vec3(1.,.52,.12); else if(B) c=vec3(.25,.60,1.); else if(vId==selItem) c=mix(c,vec3(1.,.66,.36),.55);
 vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 e=orthoV>.5?vec3(0.,0.,1.):normalize(-vV);
-float k=max(dot(n,normalize(vec3(.35,.65,.68))),0.), f=max(dot(n,normalize(vec3(-.75,.1,.5))),0.), t=.5+.5*n.y, s=pow(max(dot(n,normalize(normalize(vec3(.35,.65,.68))+e)),0.),42.);
-float fr=pow(1.-max(dot(n,e),0.),3.);
-vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./1.12)),1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86+.14*k)+vec3(.12)*(1.-fr); }`, ghost: fl + "void main(){ cut(); vec3 n=normalize(vN); float r=1.-abs(n.z); o=vec4(.32,.38,.45,.035+.16*r*r); }", edge: fl + "uniform float edgeA; void main(){ cut(); o=vec4(.05,.06,.08,edgeA); }", pick: fl + "void main(){ cut(); o=vec4(vId+1.,vF,-vV.z,1.); }" }, pl = (i, t = {}) => new Ue({ glslVersion: ji, uniforms: We, vertexShader: wx(i).replace("precision highp float; precision highp int;", ""), fragmentShader: Tx[i].replace("precision highp float; precision highp int;", ""), side: dn, ...t });
+// Keep the exported CAD face normals, edge index and instance transform texture.
+float k=max(dot(n,normalize(vec3(-.48,.72,.50))),0.);
+float rim=max(dot(n,normalize(vec3(.85,.49,.18))),0.);
+float sky=max(dot(n,normalize(vec3(0.,.89,.45))),0.);
+float fr=pow(1.-clamp(dot(n,e),0.,1.),4.);
+float light=.46+.45*k+.22*rim+.19*sky;
+float glint=.20*pow(rim,18.)+.13*pow(k,24.)+.067*fr+.05*pow(sky,10.)+.008;
+o=vec4(c*light+vec3(.93,1.,1.08)*glint,1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86+.14*k)+vec3(.12)*(1.-fr); }`, ghost: fl + "void main(){ cut(); vec3 n=normalize(vN); float r=1.-abs(n.z); o=vec4(.32,.38,.45,.035+.16*r*r); }", edge: fl + "uniform float edgeA; void main(){ cut(); o=vec4(.02,.03,.05,edgeA); }", pick: fl + "void main(){ cut(); o=vec4(vId+1.,vF,-vV.z,1.); }" }, pl = (i, t = {}) => new Ue({ glslVersion: ji, uniforms: We, vertexShader: wx(i).replace("precision highp float; precision highp int;", ""), fragmentShader: Tx[i].replace("precision highp float; precision highp int;", ""), side: dn, ...t });
   // CPU rendering when WebGL2 is unavailable. Use the same pose, instance
   // matrices, material table and dynamic belt and game-piece buffers.
   function softwareRenderer(){
@@ -13793,6 +13798,7 @@ vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./
       if(stamp.length<n){projected=new Float32Array(n*4);stamp=new Uint32Array(n)}
       generation++;
       const M=model.multiplyMatrices(view,transform).elements,A=transform.elements;
+      const scale=ae===Me?(Me.far-Me.near)*H*Me.zoom/(2*(Me.top-Me.bottom)):Math.min(W,H)*12;
       const v=projected;
       for(let j=0;j<t.length;j+=3){
         for(let k=j;k<j+3;k++){
@@ -13814,9 +13820,10 @@ vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./
         const y0=Math.max(0,Math.ceil(Math.min(y,v[d+1],v[e+1]))),y1=Math.min(H-1,Math.max(y,v[d+1],v[e+1]));
         if(x1<x0||y1<y0)continue;
         const dz=v[d+2]-z,ez=v[e+2]-z;
-        const scale=ae===Me?H*4:Math.min(W,H)*12;
         const ax=(dy*ez-ey*dz)*scale/area,ay=(ex*dz-dx*ez)*scale/area;
-        const l=ghost?188:125+148*Math.max(0,(.32*ax+.62*ay+.75)/Math.sqrt(ax*ax+ay*ay+1));
+        const inv=1/Math.sqrt(ax*ax+ay*ay+1);
+        const k=Math.max(0,(.48*ax+.72*ay+.5)*inv),rim=Math.max(0,(-.85*ax+.49*ay+.18)*inv);
+        const l=ghost?188:117+115*k+56*rim+48*Math.max(0,(.45+.89*ay)*inv);
         const color=ghost?0x41735b46:0xff000000|(Math.min(255,l*b)<<16)|(Math.min(255,l*gc)<<8)|Math.min(255,l*r);
         for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
           const i=Y*W+X,u=((X-x)*ey-(Y-y)*ex)/area,w=((Y-y)*dx-(X-x)*dy)/area;
@@ -13846,7 +13853,7 @@ vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./
         if(item?.visible)draw(item.geometry,item.matrix,item.geometry.index,-2,...c,false)
       }
       if(ml)for(let i=W;i<pixels.length;i++){
-        if(ids[i]!==-1&&(ids[i]!==ids[i-1]||ids[i]!==ids[i-W]))pixels[i]=(pixels[i]&0xff000000)|((pixels[i]>>1)&0x7f7f7f)
+        if(ids[i]!==-1&&(ids[i]!==ids[i-1]||ids[i]!==ids[i-W]))pixels[i]=(pixels[i]&0xff000000)|((pixels[i]>>2)&0x3f3f3f)
       }
       ctx.putImageData(img,0,0)
     }
@@ -13929,7 +13936,7 @@ vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./
       return new U((r[0] + r[3]) / 2, (r[1] + r[4]) / 2, (r[2] + r[5]) / 2).applyMatrix4(Js[s]);
     }), Sn = new Je(32, 1, 0.1, 1e3), Me = new Zi(-1, 1, 1, -1, -500, 1e3);
     for (let n of [Sn, Me]) n.up.set(0, 0, 1);
-    ae = Sn, Le = new hl(ae, Ie.domElement), Le.zoomToCursor = true, Le.zoomSpeed = 1.6, Le.enableDamping = false, Le.minDistance = 0.2, Le.addEventListener("change", cn), new ResizeObserver(lh).observe(Ve);
+    ae = Me, We.orthoV.value = 1, Le = new hl(ae, Ie.domElement), Le.zoomToCursor = true, Le.zoomSpeed = 1.6, Le.enableDamping = false, Le.minDistance = 0.2, Le.addEventListener("change", cn), new ResizeObserver(lh).observe(Ve);
   }
   var mn = (i) => {
     let t = new je(), e = new U();
@@ -13963,7 +13970,7 @@ vec3 l=c*(.30+.16*t+.60*k+.20*f)+vec3(.16)*s+vec3(.10)*fr; o=vec4(pow(l,vec3(1./
       group.edge.visible=!fast && ml && group.solid.visible && group.edge.geometry.index.count>0;
     }
     let i = ae.position.distanceTo(Le.target);
-    ae === Sn && (ae.near = Math.max(0.02, i * 0.02, ae.position.distanceTo(oh.getCenter(new U())) - 75), ae.far = Math.max(200, i * 4 + 200), ae.updateProjectionMatrix()), En && (En.L.U.ortho.value = We.orthoV.value, En.L.U.px.value = Ie.getPixelRatio() * (ae === Sn ? Ve.clientHeight / 2 / Math.tan(ae.fov * Math.PI / 360) : 1 / ia())), We.edgeA.value = zs.clamp(0.95 - ia() * 6, 0.28, 0.9), Ie.render(gl, ae), nf();
+    ae === Sn && (ae.near = Math.max(0.02, i * 0.02, ae.position.distanceTo(oh.getCenter(new U())) - 75), ae.far = Math.max(200, i * 4 + 200), ae.updateProjectionMatrix()), En && (En.L.U.ortho.value = We.orthoV.value, En.L.U.px.value = Ie.getPixelRatio() * (ae === Sn ? Ve.clientHeight / 2 / Math.tan(ae.fov * Math.PI / 360) : 1 / ia())), We.edgeA.value = zs.clamp(0.97 - ia() * 2, 0.74, 0.96), Ie.render(gl, ae), nf();
   }
   var ia = () => ae === Sn ? 2 * Math.tan(ae.fov * Math.PI / 360) * ae.position.distanceTo(Le.target) / Ve.clientHeight : (Me.top - Me.bottom) / Me.zoom / Ve.clientHeight;
   function lh() {

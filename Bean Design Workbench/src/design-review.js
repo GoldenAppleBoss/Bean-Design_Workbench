@@ -594,7 +594,7 @@ function mountCAD(master,studio=null){
    ({yaw,pitch,panX,panY,hood,stroke,deployed}=studio.view());
    pick=null;
   }
-  const w=canvas.clientWidth||800,h=canvas.clientHeight||450,dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=canvas.clientWidth||800,h=canvas.clientHeight||450,dpr=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
   canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
   const polys=[],xx=[],yy=[],cords=[],balls=[];
   if(master.hood_sweep){$('#hood-d').value=hood;$('#hood-read').textContent=hood+'° · '+(60-hood)+'° exit'}
@@ -617,7 +617,7 @@ function mountCAD(master,studio=null){
     if(!$('#show-net').checked&&!fuel)continue;
     cords.push(pos);
    }
-   const axis={post:2,roller:1,wheel:0}[b.shape]??2,n=b.shape==='box'?4:32,rings=[];
+   const axis={post:2,roller:1,wheel:0}[b.shape]??2,n=b.shape==='box'?4:80,rings=[];
    const layer=$('#cad-layer').value;
    const feeder=/^(primer|flex_|floor_|[rl]_(primer|feed_|backer_|bank_|floor_|drive_[0-7]|rail|pull|return)|riser|throat|feed_|Tower_0)/.test(b.id);
    if((fuel&&Math.abs(pos[1])>b.size[1]/2)||(layer==='primer-only'?!feeder:layer&&b.role!==layer&&!(layer==='score'&&/motor_plate|upright/.test(b.id)))||($('#cut-view').checked&&pos[1]<0))continue;
@@ -647,8 +647,12 @@ function mountCAD(master,studio=null){
     const [o,p,q]=vs;
     if((p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0])>=0)continue;
     const [i,j,k]=p.map((s,h)=>s-o[h]),[l,m,t]=q.map((s,h)=>s-o[h]),N=[j*t-k*m,k*l-i*t,i*m-j*l];
-    const shade=.83+.24*(N[0]*.32+N[1]*.7-N[2]*.5)/Math.hypot(...N);
-    const color=((studio?.highlight(b)?'#ffac30':b.color)||palette[b.role]||'#809897').slice(1).match(/../g).map(a=>Math.round(parseInt(a,16)*shade));
+    const len=Math.hypot(...N)||1;
+    const key=Math.max(0,(N[0]*.48+N[1]*.72-N[2]*.5)/len);
+    const rim=Math.max(0,(-N[0]*.85+N[1]*.49-N[2]*.18)/len);
+    const shade=.46+.45*key+.22*rim+.19*Math.max(0,(.89*N[1]-.45*N[2])/len);
+    const glint=51*rim**18+33*key**24+17*(1+N[2]/len)**4+2;
+    const color=((studio?.highlight(b)?'#ffac30':b.color)||palette[b.role]||'#809897').slice(1).match(/../g).map(a=>Math.round(parseInt(a,16)*shade+glint));
     polys.push({vs,color,part:b.id,depth:vs.reduce((sum,v)=>sum+v[2],0)/vs.length,fill:'rgb('+color.join(',')+')',edge:!b.tri&&(n===4||vs.length>4)});
    }
   }
@@ -691,7 +695,9 @@ function mountCAD(master,studio=null){
   if(!xx.length)return;
   if(studio)studio.extent(xx,yy);
   if(fuel){xx.push(31*25.4,-17.5*25.4);yy.push(0,-28*25.4)}
-  const xl=Math.min(...xx),xh=Math.max(...xx),yl=Math.min(...yy),yh=Math.max(...yy);
+  let xl=Infinity,xh=-Infinity,yl=Infinity,yh=-Infinity;
+  for(const x of xx){xl=Math.min(xl,x);xh=Math.max(xh,x)}
+  for(const y of yy){yl=Math.min(yl,y);yh=Math.max(yh,y)}
   const scale=Math.max(.01,Math.min((w-38)/(xh-xl),(h-48)/(yh-yl)))*Number($('#cad-zoom').value)/100;
   const X=x=>w/2+panX+(x-(xh+xl)/2)*scale,Y=y=>h/2+panY+(y-(yh+yl)/2)*scale;
   if(ctx.createImageData){
@@ -741,7 +747,7 @@ function mountCAD(master,studio=null){
      }
     }
    }
-   for(let k=0;k<pixels.length;k++)if(ids[k]&&(ids[k]!==ids[k+1]||ids[k]!==ids[k+W]))pixels[k]=0xff47321b;
+   for(let k=0;k<pixels.length;k++)if(ids[k]&&(ids[k]!==ids[k+1]||ids[k]!==ids[k+W]))pixels[k]=0xff100c08;
    if(glass&&parts.has('hopper_panel')){
     const part=parts.get('hopper_panel');
     for(let k=0;k<pixels.length;k++)if(glass.z[k]>depth[k]){

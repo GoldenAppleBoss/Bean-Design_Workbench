@@ -1,3 +1,4 @@
+import '../cad-finish.js'
 import {loadSummit,summitControls} from './summit-c.mjs'
 import {selectBio,bioVersions,currentBio} from './bio-version.mjs'
 import {profile,installReview,manualPose,applyPose} from './review.mjs'
@@ -36,7 +37,7 @@ export async function inspect(){
   const run=({pair:'intake',seed:'score',door:'door',climb:'climb'})[params.get('run')]||'cad'
   location.replace('../assets/robots/cad-biobean.html#'+run);return
  }
- if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27slim');location.replace('Onyx-27.html?'+q+location.hash);return}
+ if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27inspect');location.replace('Onyx-27.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
@@ -128,8 +129,8 @@ export async function inspect(){
  else if(params.has('exportStep'))exportMesh.click()
  const halfView=(light?14:19)*D
  const stage=$('main'),render=makeRender(),canvas=render.domElement
- render.setPixelRatio(Math.min(devicePixelRatio,1.7));stage.append(canvas)
- if(light)stage.style.background='linear-gradient(#e1e6ea,#c6cdd4)'
+ render.setPixelRatio(Math.min(2.5,Math.max(1.5,devicePixelRatio)));stage.append(canvas)
+ stage.style.background='linear-gradient(#fff,#f5f7fa)'
  const scene=new T.Scene(),sky=new T.HemisphereLight(0xffffff,0xbdcfe5,light?1.23:1.88)
  sky.position.set(0,0,1);scene.add(root,sky)
  for(const v of [[3,-4,6,2.15],[-4,2,3,1.15]]){
@@ -230,14 +231,13 @@ export async function inspect(){
  if(program&&b.chop)Object.assign(defaults,{extension:33.3,climb:0,elevator:27.5,arm:65,intake:100,hood:58})
  if(program&&b.m.game==='rebuilt'&&!b.turret&&(b.teamFuel||b.remy||b.darwin))defaults.hood=b.remy?74:80
  defaults.explode=0
- // The detailed F3 motor housings are expensive to outline. Keep the same
- // Edges toggle but defer building those lines until the viewer requests it.
- let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:!dumper&&!summit&&!window.BIO_LOCAL,ortho:dumper,grab:false,measure:false}
+ // The WebGL edge pass has constant cost per pixel regardless of the part count.
+ let state={pose:{...defaults},hide:[],ghost:[],cut:0,flip:false,plane:.5,colour:0,edges:true,ortho:true,grab:false,measure:false}
  let sel=[],focus=null,point=null,first=null,second=null,cam,orbit,bounds,queued=false
  const undo=[],redo=[],keys={},inputs={},buttons=[],rays=new T.Raycaster(),mouse=new T.Vector2(),plane=new T.Plane()
  const visible=()=>parts.filter(p=>p.body.visible)
  let updatePoseLabel
- function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;updatePoseLabel?.();render.render(scene,cam)})}}
+ function draw(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;updatePoseLabel?.();globalThis.BeanFinish.draw(T,render,scene,cam,state.edges)})}}
  function snapshot(){return JSON.stringify(state)}
  function save(old=snapshot()){if(undo.at(-1)!==old)undo.push(old);if(undo.length>70)undo.shift();redo.length=0}
  function change(fn){save();fn();refresh()}
@@ -429,8 +429,10 @@ export async function inspect(){
   requestAnimationFrame(()=>{resize();fit()})
  }
  const sourceLegend=summit?'Teal · supplier CAD    Sand · custom part':catalog?'Blue · FRCDesign    Teal · supplier only    Sand · no link':'Blue · linked sheet    Teal · bought    Sand · inferred'
+ globalThis.BeanFinish.apply(root,{edges:true})
  const edgeMat=new T.LineBasicMaterial({color:0x132439,transparent:true,opacity:light?.76:.57})
  function paint(){
+  globalThis.BeanFinish.edges(root,state.edges)
   const hidden=new Set(state.hide),ghosts=new Set(state.ghost),chosen=new Set(sel)
   for(const p of parts){
    const {body,orig,mat}=p,ghost=ghosts.has(p.i),picked=chosen.has(p.i)
@@ -442,7 +444,7 @@ export async function inspect(){
    if(mat.color)mat.color.set(tone??orig.color)
    mat.transparent=ghost||(!picked&&orig.transparent);mat.opacity=ghost?.105:picked?1:orig.opacity
    mat.depthWrite=!ghost&&(picked||orig.depthWrite)
-   if(state.edges&&!p.edge&&p.size.length()>.025&&body.geometry.attributes.position.count<100000&&!/net|retainer/i.test(p.name)){
+   if(!render.isWebGLRenderer&&state.edges&&!p.edge&&p.size.length()>.025&&body.geometry.attributes.position.count<100000&&!/net|retainer/i.test(p.name)){
     p.edge=new T.LineSegments(new T.EdgesGeometry(body.geometry,29),edgeMat);p.edge.raycast=()=>{};body.add(p.edge)
    }
    if(p.edge)p.edge.visible=state.edges&&!ghost

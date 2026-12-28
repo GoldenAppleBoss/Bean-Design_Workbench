@@ -45,7 +45,7 @@ export function splitCages(field){
   }
   shapes.set(key,geometries)
  }
- const ring=new T.TorusGeometry(.028,.005,6,20),steel=new T.MeshStandardMaterial({color:0xb3b7b9,metalness:.4,roughness:.63})
+ const ring=new T.TorusGeometry(.028,.005,16,48),steel=new T.MeshStandardMaterial({color:0xb3b7b9,metalness:.4,roughness:.63})
  const cells=new Map()
  field.tick=sim=>{
   for(const b of sim.bots){

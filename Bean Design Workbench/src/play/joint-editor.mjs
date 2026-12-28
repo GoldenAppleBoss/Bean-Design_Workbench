@@ -1,3 +1,4 @@
+import '../cad-finish.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {assemble,channels,presets,center,preview,cycle,fit} from './articulate.mjs'
@@ -31,7 +32,7 @@ export function editor(el,model){
  const arrow=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(.45,0,.006),.26,0xe85e2c,.055,.041)
  const axis=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),.35,0x16bc9d,.052,.03)
  scene.add(arrow,axis)
- const draw=()=>renderer.render(scene,camera)
+ const draw=()=>globalThis.BeanFinish.draw(T,renderer,scene,camera)
  function resize(){
   const w=box.clientWidth,h=box.clientHeight
   if(!w||!h)return
@@ -49,7 +50,7 @@ export function editor(el,model){
  function dispose(obj){obj.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}
  function rebuild(){
   if(root){scene.remove(root);dispose(root)}
-  mat=fit(model);root=assemble(model,true,mat);scene.add(root)
+  mat=fit(model);root=assemble(model,true,mat);globalThis.BeanFinish.apply(root);scene.add(root)
   const d=new T.Box3().setFromObject(root,true).getSize(new T.Vector3())
   $('#dimensions').textContent=d.toArray().map(n=>Math.round(n*1000)).join(' × ')+' mm'
   if(!camera.position.length())home()

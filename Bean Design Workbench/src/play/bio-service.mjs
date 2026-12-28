@@ -31,7 +31,7 @@ function servicePin(pin){
  }
  for(const segment of pin.segments){
   const [from,to,r]=segment
-  add(new T.CylinderGeometry(.001*r,.001*r,.001*Math.abs(to-from),32),
+  add(new T.CylinderGeometry(.001*r,.001*r,.001*Math.abs(to-from),64),
       (from+to)/2,segment===pin.segments.at(-1)?0xff881e:0xb9bec6)
  }
  // Painted reference stripe on the outward face of the orange handwheel.
