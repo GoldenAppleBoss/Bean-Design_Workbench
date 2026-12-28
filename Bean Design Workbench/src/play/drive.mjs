@@ -2,7 +2,7 @@
 // current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
 // half track, maximum yaw rate and usable fraction of pure turning torque.
 // Published configuration values are distinguished in the model library.
-import continuousMass from './pinch-mass.json' with {type:'json'}
+import continuousMass from './slim-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 const profiles={
@@ -54,7 +54,7 @@ for(let i=0;i<pickupI.length;i++){
  const x=.329+.2562232*c+.2570337*s,z=.3335+.2562232*s-.2570337*c
  let delta=-.032906*(x*x+.1871085**2),moment=-.032906*z
  for(const [g,X,Y,Z,ix,,iz,ixz,link] of continuousMass){
-  if(link==='Base'){
+  if(link==='Base'||link==='Pitch'){
    delta+=g*1e-9*(X*X+Y*Y+iz)
    moment+=g*1e-6*Z
    continue
@@ -68,8 +68,18 @@ for(let i=0;i<pickupI.length;i++){
  if(!i){
   profiles.biobean[3]=pickupI[0]
   for(let j=0;j<pitchI.length;j++){
-   pitchI[j]+=delta
-   bioHeight[1][j]+=(moment-bioHeight[1][j]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
+   // Removed outer meter hardware follows the launcher, never the intake.
+   const t=j*3.3*Math.PI/180
+   let pitchDelta=delta,pitchMoment=moment
+   for(const [g,X,,Z,,,,,link] of continuousMass){
+    if(link!=='Pitch')continue
+    const dx=X+23.74200471,dz=Z-373.84179139
+    const u=dx*Math.cos(t)+dz*Math.sin(t)-23.74200471
+    pitchDelta+=g*1e-9*(u*u-X*X)
+    pitchMoment+=g*1e-6*(-dx*Math.sin(t)+dz*(Math.cos(t)-1))
+   }
+   pitchI[j]+=pitchDelta
+   bioHeight[1][j]+=(pitchMoment-bioHeight[1][j]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
   }
  }
 }

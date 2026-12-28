@@ -1,3 +1,4 @@
+import slim from './slim-delta.json' with {type:'json'}
 import pinch from './pinch-delta.json' with {type:'json'}
 import relay from './relay-delta.json' with {type:'json'}
 import four from './four-delta.json' with {type:'json'}
@@ -5,6 +6,18 @@ import triangle from './triangle-delta.json' with {type:'json'}
 import rollers from './rollers-delta.json' with {type:'json'}
 import side from './side-delta.json' with {type:'json'}
 import delta from './continuous-delta.json' with {type:'json'}
+
+const recovery=new Map([
+ ['biobean6.5',slim],['biobean6.4',pinch],['biobean6.3',relay],['biobean6.2',four],
+ ['biobean6.1',triangle],['biobean6',rollers],['biobean5.9',side],['biobean5.8',delta]
+])
+// v6.5 retains the v5.6 mesh slots, including empty slots for retired parts.
+function verifySlim(model){
+ if(model.source!==slim.source||model.solids!==2168||
+    model.parts.length!==1817||model.mesh.length!==359||
+    model.parts.some(([id,,,index])=>!model.mesh[index]||!model.review[id]))
+  throw Error('Unexpected BioBean v6.5 model')
+}
 
 // v5.8 retains every v5.6 part and appends the continuous drum assembly.
 // Parse a private copy so loading the archive still shows the original model.
@@ -16,6 +29,7 @@ export async function loadBio(file,bin){
  }
  try{
   const model=await read(file)
+  if(file==='biobean6.5')verifySlim(model)
   if(file==='biobean5.8'&&(model.source!==delta.source||model.parts.length!==1890||model.mesh.length!==340))throw Error('Unexpected BioBean v5.8 model')
   if(file==='biobean6.4'&&(model.source!==pinch.source||model.parts.length!==1848||model.mesh.length!==364))throw Error('Unexpected BioBean v6.4 model')
   if(file==='biobean6.3'&&(model.source!==relay.source||model.parts.length!==1833||model.mesh.length!==349))throw Error('Unexpected BioBean v6.3 model')
@@ -25,8 +39,8 @@ export async function loadBio(file,bin){
   if(file==='biobean5.9'&&(model.source!==side.source||model.parts.length!==1892||model.mesh.length!==343))throw Error('Unexpected BioBean v5.9 model')
   return model
  }catch(primary){
-  if(file!=='biobean5.8'&&file!=='biobean5.9'&&file!=='biobean6'&&file!=='biobean6.1'&&file!=='biobean6.2'&&file!=='biobean6.3'&&file!=='biobean6.4')throw primary
-  const revision=file==='biobean6.4'?pinch:file==='biobean6.3'?relay:file==='biobean6.2'?four:file==='biobean6.1'?triangle:file==='biobean6'?rollers:file==='biobean5.9'?side:delta
+  const revision=recovery.get(file)
+  if(!revision)throw primary
   try{
    const model=await read('biobean5.6')
    if(model.source!==revision.base||model.parts.length!==1876||model.mesh.length!==326)throw Error('Unexpected BioBean v5.6 base')
@@ -47,6 +61,7 @@ export async function loadBio(file,bin){
    Object.assign(model.review,revision.review)
    model.solids=revision.solids
    model.source=revision.source
+   if(revision===slim)verifySlim(model)
    return model
   }catch(secondary){
    throw Error('BioBean v'+file.slice(7)+' download failed ('+String(primary)+'). Recovery failed ('+String(secondary)+'). Refresh to retry.')

@@ -1,4 +1,4 @@
-// v6.4 roller centers and tangent runs in millimeters.
+// v6.5 keeps the v6.4 roller centers and tangent runs in millimeters.
 import profile from './bio-channel.json' with {type:'json'}
 const {track,rollers_mm:[lead,lift,elbow,pivot],bridge_mm,crown_mm,lip_mm}=profile
 export const diameter=147.32
@@ -21,7 +21,7 @@ function heightAt(points,x){
 }
 export const linerLow=x=>heightAt(guide.floor,x)
 export const linerHigh=x=>heightAt(guide.roof,x)
-// Centers in millimetres, +Y robot left. The +15 mm Rise lane breaks
+// Archived lanes in millimetres, +Y robot left. The +15 mm Rise lane breaks
 // symmetry on an end-on pickup. The matching Bend lane is at −4 mm.
 export const riseLanes=Object.freeze([-175,-137,-99,-61,-23,15,57,95,133,171])
 // Archived v6 lead-driven upper drum, metres in the deployed intake frame.
@@ -32,12 +32,17 @@ export const drumSpeed=(tread=2.25)=>tread*24/15*drum.radius/.024199
 export const rollerSections=Object.freeze(Array.from({length:riseLanes.length+1},(_,i)=>
  Object.freeze([i?riseLanes[i-1]+8.1:-202,i<riseLanes.length?riseLanes[i]-8.1:202])))
 export const bendLanes=Object.freeze([-118,-42,-4,38,114])
-export const indexLanes=Object.freeze([-99,-23,19,95])
-const lowerLanes=[-92,0,92],meterLanes=[-95,-23,23,95]
+// Half widths and centers of the installed strips in mm. The static
+// channel check and the moving contact solver read this same layout.
+function band(half,centers){return Object.freeze({half,centers:Object.freeze(centers)})}
+const pickup=band(31,[0]),turn=band(23,[-57,57]),index=band(7.5,[-23,19])
+export const roofBands=Object.freeze([pickup,turn,index,index])
+export const indexLanes=index.centers
+export const returnBand=band(7.5,[0])
+export const meterLanes=Object.freeze([-23,23])
 export function beltOverlap(roof,above,side=0,size=diameter){
- if(roof===0)return acrossStrip([-115,0,115],31,above,side,size)
- if(roof===1)return acrossStrip([-57,57],23,above,side,size)
- return acrossStrip(indexLanes,7.5,above,side,size)
+ const {centers,half}=roofBands[roof]
+ return acrossStrip(centers,half,above,side,size)
 }
 function acrossStrip(lanes,r,above,side,size){
  let offset=Infinity
@@ -121,8 +126,8 @@ export function railContact(s,size=diameter,side){
   // same lateral coordinate. Equalize their two elastic reactions
   // locally and taper back to the CAD centerline away from the split.
   const rear=acrossStrip(meterLanes,7.5,size/2-stage,side,size)
-  const upper=max(rear,acrossStrip(indexLanes,7.5,size/2-top,side,size))
-  const lower=max(rear,acrossStrip(lowerLanes,7.5,size/2-bed,side,size))
+  const upper=max(rear,acrossStrip(indexLanes,index.half,size/2-top,side,size))
+  const lower=max(rear,acrossStrip(returnBand.centers,returnBand.half,size/2-bed,side,size))
   const rise=(lower-upper)*.5*min(1,max(0,(6-Math.abs(s))/2))
   return {above:upper+rise,below:lower-rise,pinch:upper+lower,rise}
  }

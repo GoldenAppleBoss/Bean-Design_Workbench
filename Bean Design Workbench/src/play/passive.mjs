@@ -1,9 +1,17 @@
-import {upper,lower as bedGeometry,leadSlope,liner,linerLow,linerHigh} from './bio-channel.mjs'
+import {upper,lower as bedGeometry,leadSlope,liner,linerLow,linerHigh,roofBands,returnBand} from './bio-channel.mjs'
 // Passive yaw and feed from free X/Z translation and contact forces. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const {sqrt, abs, min, max, sin, cos, PI, hypot, atan2} = Math
 const rad=PI/180, clip=(v,lo,hi)=>max(lo,min(hi,v))
 const h=1/1200
+// Matched hinge-to-elbow bands, equal lands and 180 degrees of wrap.
+// Ttight + Tslack = 2*T0. Solve the capstan inequality at the more
+// heavily loaded band. These are design inputs pending a loaded test.
+export function sharedTorque({pretension=22,friction=.45,share=.60}={}){
+ if(![pretension,friction,share].every(Number.isFinite)||pretension<0||friction<0||share<.5||share>1)
+  throw RangeError('Invalid BioBean belt conditions')
+ return .022199*2*pretension*Math.tanh(PI*friction/2)/share
+}
 export const passiveLimits=Object.freeze({x:.730,dx:.02,dy:.025,feedX:.30226,feedY:.0284,feedYaw:3*rad,entryDepth:.170,timeout:1.2})
 const L=passiveLimits
 // Read the same as-built geometry as the pickup and compression studies.
@@ -15,15 +23,20 @@ const metres=pair=>pair.map(v=>v*.001)
 const EI=69e9*PI*(.0254**4-.022225**4)/64
 const convert=([a,b,r])=>[metres(a),metres(b),r*.001]
 const bank=upper.map(convert),beds=bedGeometry.map(convert)
+const toSI=({centers,half})=>({centers:metres(centers),half:half*.001})
+const topStrips=roofBands.map(toSI),returnStrip=toSI(returnBand)
 const [A,,leadRadius]=bank[0]
 export function startPassive({yaw=0,side=0,forward=L.x,speed=1,z=.07366,vertical=0,lateral=0,omega=0,mass=.170,length=.254,diameter=.14732,
-  tread=2.25,limit=14,grip=.60,carpet=.28,stiffness=2500,damping=2*sqrt(mass*stiffness),scrub=.045,creep=.15,patch=1.2,lower=.30,entrain=.5,compliance=1,taper=leadSlope}={}){
+  tread=2.25,limit=14,grip=.60,carpet=.28,stiffness=2500,damping=2*sqrt(mass*stiffness),scrub=.045,creep=.15,patch=1.2,lower=.30,entrain=.5,compliance=1,taper=leadSlope,belts}={}){
  const a=length/2,b=diameter/2
  const s={limit,yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance,taper,
   I:mass*(a*a+b*b)/5,z,vz:vertical,v:speed,vx:-speed,vy:lateral,age:0,ticks:0,fraction:0,status:'feed',fault:'',
   top:{},faces:bank.map(()=>({})),beds:beds.map(()=>({})),ground:{},torque:0,peak:0,peakClosure:0,sideLoad:0,sideDeflection:0,peakLoad:0,peakOmega:0}
  if(![yaw,side,forward,speed,lateral,omega,mass,a,b,tread,grip,carpet,stiffness,damping,scrub,creep,patch,lower,entrain,compliance].every(Number.isFinite)||
   min(mass,a,b,stiffness,creep)<=0||min(grip,carpet,damping,scrub,patch,lower,entrain,compliance)<0)fault(s,'Invalid dimensions or state')
+ // Reserve a third of the grip for spin-up and losses. Split the rest
+ // between opposing surfaces at their largest working radii, 1:1 rpm.
+ s.bandLimit=sharedTorque(belts)/(1.5*(bank[0][2]+beds[1][2]))
  return s
 }
 function fault(s,why){
@@ -63,6 +76,9 @@ function apply(s,p,dir,mu,share=1){
   const q=clip(g/d,0,1)
   x*=1-q;y*=1-q
  }
+ // Resolve traction on the material actually present, including the
+ // yaw moment at an edge when the ellipse overhangs a narrow band.
+ if(p.stripY!=null)y=p.stripY
  const vx=s.vx+s.omega*y,vz=s.vz,vy=s.vy-s.omega*x
  const vn=vx*nx+vz*nz+vy*ny
  // Unloading foam relaxes toward zero without a tensile reaction.
@@ -78,7 +94,8 @@ function apply(s,p,dir,mu,share=1){
  const rad=s.patch*sqrt(g*s.b)
  const dy=-(p===s.ground?1:s.scrub+(1-s.scrub)*liftShare)*vy,twist=-s.omega*rad
  // Estimated traction limit per driven surface in newtons.
- const k=min(p===s.ground?Infinity:s.limit,N*mu)/max(s.creep,hypot(du,dy,twist))
+ const motorLimit=p.index<2?min(s.limit,s.bandLimit):s.limit
+ const k=min(p===s.ground?Infinity:motorLimit,N*mu)/max(s.creep,hypot(du,dy,twist))
  const shear=k*du,lat=k*dy+N*ny,fx=N*nx+tx*shear,fz=N*nz+tz*shear
  p.shear=shear
  s.fx+=fx;s.fz+=fz
@@ -153,6 +170,21 @@ function run(s,p,[a,b,r],dir){
  if(t<0||t>length)return face(s,p,t<0?a:b,r)
  p.nx=nx;p.nz=nz;p.d=d;p.g=r+d-x*nx-z*nz
 }
+// Project the curved transverse Seed section onto each finite-width
+// strip. Estimate the resultant force line by weighting positive local
+// deflections. Use one force budget for a pair sharing the same drive.
+function strips(s,p,{centers,half}){
+ const y=s.side-s.cross*p.nx/p.d,scale=p.d/(s.a*s.b)
+ let deepest=-Infinity,moment=0,weight=0
+ for(const center of centers){
+  const edge=clip(y,center-half,center+half)
+  const g=p.g-p.d*(1-sqrt(max(0,1-((edge-y)*scale)**2)))
+  deepest=max(deepest,g)
+  if(g>0){moment+=(edge-s.side)*g;weight+=g}
+ }
+ p.g=deepest
+ if(weight)p.stripY=moment/weight
+}
 function advance(s){
  const {ground}=s
  const flat=s.a*s.a-s.b*s.b,j=sin(s.yaw)
@@ -164,20 +196,16 @@ function advance(s){
   for(let i=0;i<list.length;i++){
    const p=list[i]
    run(s,p,profiles[i],dir)
-   p.index=i
+   p.index=i;p.stripY=null
    if(dir<0){
-    // Account for the curved transverse section between the actual belt lanes.
-    const y=s.side-s.cross*p.nx/p.d
-    const offset=i===0?min(abs(y),abs(abs(y)-.115))-.031:i===1?abs(abs(y)-.057)-.023:min(...[-.099,-.023,.019,.095].map(l=>abs(y-l)))-.0075
-    const loss=p.d*(1-sqrt(max(0,1-(max(0,offset)*p.d/(s.a*s.b))**2)))
+    strips(s,p,topStrips[i])
     if(i===0){
-     // The unbelted portions of the front sleeve are flush with the bands.
+     // The full-width lead roller still carries off-center arrivals.
      const nose={}
      face(s,nose,A,leadRadius)
-     p.g-=loss
-     if(nose.g>p.g)Object.assign(p,nose)
-    }else p.g-=loss
-   }
+     if(nose.g>p.g){Object.assign(p,nose);p.stripY=null}
+    }
+   }else if(i>=5)strips(s,p,returnStrip)
    if(dir<0&&!i)p.g+=s.taper*clip(s.side-s.cross*p.nx/p.d,-.187,.187)
    p.rate=dir<0?(i>=2?.59:1):i<2?profiles[i][2]/leadRadius:i===4?0:i>=5?.59:0
    if(p.g>best.g)best=p

@@ -54,7 +54,7 @@ const scenes=hub.clips.filter(c=>c[4]==='reference')
 assert.deepEqual(Array.from(scenes,c=>c[5].url),['pickup&count=24&lanes=3','burst','full','pass','close','drop','deploy','return','load'].map(k=>'play/Dumper-F3.html?run='+k))
 hub.screens.biobean()
 const [bioTitle,bioStep]=JSON.parse(fs.readFileSync('dist/step/projects.json')).biobean
-const bioRev=bioTitle.match(/^BioBean v(\d+(?:\.\d+)?)$/)[1]
+const bioRev=bioTitle.match(/^BioBean v(\d+(?:\.\d+)?)(?: · .+)?$/)[1]
 assert.equal(bioTitle,hub.projects.find(p=>p[0]==='biobean')[1])
 assert.equal(bioStep,'play/BioBean-v'+bioRev+'.step.json')
 assert(fs.existsSync('dist/'+bioStep))

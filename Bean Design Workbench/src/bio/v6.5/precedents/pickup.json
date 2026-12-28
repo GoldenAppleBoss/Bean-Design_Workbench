@@ -1,0 +1,279 @@
+{
+  "task": "request",
+  "priority": "must",
+  "outcome": "Ground intake, lift and transfer an elongated foam Seed over the bumper into a two piece indexer at 4.511 m/s approach. Reduce belts but maintain opposing loaded contacts through handoff for different orientations.",
+  "functions": [
+    "Pickup",
+    "Transfer",
+    "Placement",
+    "Reach",
+    "Pivot",
+    "Mobility"
+  ],
+  "exclude": [],
+  "transfer": "",
+  "matrix": [
+    {
+      "id": "ground",
+      "when": "Capture from the floor",
+      "why": "Compare a protected collector with a compliant bumper entrance.",
+      "limit": "Recheck current bumper rules, leading edge geometry and compliance.",
+      "test": "Sweep lateral offsets and braking at approach speed. Inspect rebound and damage risk.",
+      "records": [
+        "physical-2026-1678-intake:construction",
+        "study6-2024-2075:construction"
+      ]
+    },
+    {
+      "id": "handoff",
+      "when": "Transfer ownership without free travel",
+      "why": "Compare a collector delivering into revised arm geometry with a roller handoff using proximity sensing.",
+      "limit": "Receiving motion and entry error change the overlap between driven contacts.",
+      "test": "Plot last donor and first receiver contact across tolerances. Stall either stage and test reverse recovery.",
+      "records": [
+        "study6-2023-1577:construction",
+        "tech-6054858ce2266dbdc2-39:construction"
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "id": "review:2025-111:mechanism:1",
+      "robot": "2025-111",
+      "lesson": "lesson/2025-111",
+      "title": "Direct-handoff floor intake",
+      "version": "Check event and version in dossier",
+      "kind": "reviewed_subsystem",
+      "source": "https://www.chiefdelphi.com/t/wildstang-robotics-program-team-111-and-112-build-blog-2025/477716/331",
+      "feature": "Asymmetric compliant polycarbonate flaps, bottom roller, and spring-loaded floating leading roller pivoting about the middle shaft. Separate drive groups support L1.",
+      "limit": "Final roller preload and stage-specific collection rates.",
+      "packet": "agent/robot_packets/2025-111.json",
+      "context": "docs/game_2025.md",
+      "reason": "Test how compliance affects alignment and retention"
+    },
+    {
+      "id": "study6-2025-4414:construction",
+      "robot": "2025-4414",
+      "lesson": "lesson/2025-4414",
+      "title": "The rebuild’s full-width intake changes the robot’s supply model",
+      "version": "Focused source snapshot; read original version distinctions",
+      "kind": "retained_source_synopsis_plus_focused_technical_recheck",
+      "source": "https://youtu.be/AK34whcAeC0",
+      "feature": "The interview explicitly identifies this as the second robot and says the original lacked the rebuild’s full-width ground collector. Hollow rollers, compliant star wheels and a floating front feed a polycarbonate funnel and sensor-guided handoff. A continuous internally belted elevator and carbon-tube arm car",
+      "limit": "Focused technical passages and the retained dossier are the evidence scope. Exact event installation, complete CAD tolerances and all intermediate revisions are not certified.",
+      "packet": "agent/robot_packets/2025-4414.json",
+      "context": "docs/game_2025.md",
+      "reason": "Test how compliance affects alignment and retention"
+    },
+    {
+      "id": "review:2023-1577:mechanism:1",
+      "robot": "2023-1577",
+      "lesson": "lesson/2023-1577",
+      "title": "Compliant floor collector",
+      "version": "Check event and version in dossier",
+      "kind": "reviewed_subsystem",
+      "source": "https://www.chiefdelphi.com/t/behind-the-bumpers-1577-steampunk/436114",
+      "feature": "Team describes opposed bearing shoulders around flexible plates with the inner ring free. The plate is retained between shoulders and the shaft is tapped for end screws.",
+      "limit": "Full roller layout, plate deflection under load and final handoff dimensions.",
+      "packet": "agent/robot_packets/2023-1577.json",
+      "context": "docs/game_2023.md",
+      "reason": "Test how compliance affects alignment and retention",
+      "verify": [
+        "storage and metering",
+        "reach and height"
+      ]
+    },
+    {
+      "id": "review:2018-2910:mechanism:2",
+      "robot": "2018-2910",
+      "lesson": "lesson/2018-2910",
+      "title": "Cube collector and carriage claw",
+      "version": "Check event and version in dossier",
+      "kind": "reviewed_subsystem",
+      "source": "https://www.chiefdelphi.com/t/pic-2910-cad-release-2018/167095",
+      "feature": "Through-bumper floor rollers and a separate belt-and-wheel roller claw visible at the lowered mast, described in the handbook.",
+      "limit": "Wheel revision chronology, retention force, home sensing and recovery behavior.",
+      "packet": "agent/robot_packets/2018-2910.json",
+      "context": "docs/game_2018.md",
+      "reason": "Check which contact sets the entry pose",
+      "verify": [
+        "storage and metering",
+        "compliant contact"
+      ]
+    }
+  ],
+  "consult": {
+    "focus": [
+      "decision/route",
+      "decision/acquire",
+      "decision/buffer",
+      "decision/contact"
+    ],
+    "archetypes": [
+      {
+        "id": "direct-cycle",
+        "via": [
+          {
+            "task": "request",
+            "priority": "must",
+            "rules": [
+              "ground",
+              "handoff"
+            ],
+            "cue": "handoff"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "reversible-path",
+        "via": [
+          {
+            "task": "request",
+            "priority": "must",
+            "rules": [],
+            "cue": "handoff"
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "split-path",
+        "via": [
+          {
+            "task": "request",
+            "priority": "must",
+            "rules": [
+              "ground"
+            ]
+          }
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "autonomous-cycle",
+        "via": [
+          {
+            "task": "request",
+            "priority": "must",
+            "rules": [
+              "ground"
+            ]
+          }
+        ],
+        "conflicts": []
+      }
+    ],
+    "challenge": [
+      "guided-place",
+      "pivot-arm",
+      "lean-cycle"
+    ],
+    "practice": [
+      "practice/BP-122",
+      "practice/BP-120",
+      "practice/BP-311",
+      "practice/BP-253",
+      "practice/BP-151",
+      "practice/BP-60"
+    ],
+    "comparisons": [
+      "compare/low-versus-raised",
+      "compare/possession-handoff",
+      "compare/orientation-in-the-layout"
+    ]
+  },
+  "practices": [
+    {
+      "id": "BP-122",
+      "text": "Pick over or under the bumper by expected contact. 254 went over the bumper in 2022 and 2025, but under it in 2024 for midline collisions (254 2024 binder). Game-specific (2024 midline auto race). Principle: choose the architecture that survives the contact you expect.",
+      "section": "Intakes"
+    },
+    {
+      "id": "BP-120",
+      "text": "Write touch it, own it as numbers. 2910 (champion 2025) required pickup in any orientation, against a wall, and at 50% drive speed. Parts outside the bumper had to be replaceable within 8 minutes (2910 2025 binder).",
+      "section": "Intakes"
+    },
+    {
+      "id": "BP-311",
+      "text": "Write the job down first. Game-specific (2022 color sorting; 2026 hoppers of 85+ balls). Principle: list what the indexer must store, orient, meter or sort before designing it.",
+      "section": "Indexers and game-piece handling"
+    },
+    {
+      "id": "BP-253",
+      "text": "Align passively. 254's 2025 Flying V wedge guides the effector onto the scoring pipe. Its AlphaBot dropped coral without such compliance (254 2025 binder).",
+      "section": "End effectors, wrists and grippers"
+    },
+    {
+      "id": "BP-151",
+      "text": "Brace in straight lines. Avoid torsion and bending load paths. His stiffness target, 13.23–20.56 Hz, mirrors team numbers 1323 and 2056 and may be partly a joke (slides).",
+      "section": "Elevators"
+    },
+    {
+      "id": "BP-60",
+      "text": "Check tipping in every pose. 604's 2023 \"Tippy G\" sheet computed CG and wheelbase for each configuration. It required tipping to need more than 1.2 g of acceleration or more than 360°/s of turning. It ruled out four-plus concepts, and the robot never tipped fully extended (slide 21).",
+      "section": "Universal design rules"
+    }
+  ],
+  "tests": [
+    "Sweep lateral offsets and braking at approach speed. Inspect rebound and damage risk.",
+    "Plot last donor and first receiver contact across tolerances. Stall either stage and test reverse recovery.",
+    "Can the leading edge capture an off-axis piece at driving speed and survive a hit?",
+    "What starves first under asymmetric loading? Compare the full cycle and last few pieces.",
+    "Can the acquiring tool retain the piece through release? Price every handoff against capture width and reach.",
+    "Plot pickup, transit and full reach. Where does loaded CG or cable travel set the limit?",
+    "Check loaded torque, stops and the full swept volume. Can a fixed axis eliminate this motion?",
+    "What route is lost under load? Measure round-trip time and clearance with the packed robot."
+  ],
+  "next": "Check the two teams against the same operating conditions. Search outside the leads.",
+  "tree_contract": 1,
+  "scope": "Existing design research only. No run approvals.",
+  "steps": [
+    "Use the approved requirement, rule, target and dependencies. Identify the stage that limits the complete cycle.",
+    "Check every matrix match against the manual. Read the original packet, game and revision for each comparison. Separate observations from inferences.",
+    "Compare a low, direct path against an alternative on equal inputs. Account for handoffs, ownership, sweep, power and recovery. Give a measurable reason to switch.",
+    "Before detailing, trace the chosen path to actual bodies and poses. Test interference and loaded motion. Keep simulation and bench results distinct."
+  ],
+  "review": {
+    "revision": "BEAN 1833 BioBean v6.4, source 6c134a0fe4f1cd21cb7426d8c583d0528276c53aa63a60e0655f0ad4cae864c5. Belt reduction study against deployed pickup and two-pocket transfer.",
+    "target": "Reduce the five intake contact loops to three. At 4.511 m/s approach, keep loaded opposing contacts from the first pinch through index engagement. Check center, both 74 mm offsets, yaw and end-on entries.",
+    "evidence": {
+      "task_id": "request",
+      "source_id": "review:2022-1577:mechanism:1",
+      "source_fact": "Flat belt and polycord make a broad contacting surface.",
+      "rival_id": "review:2022-4499:mechanism:2",
+      "rival_fact": "Two belt-driven aluminum rollers on a pneumatic nonparallel four-bar",
+      "tree": {
+        "decision": "route",
+        "source_id": "review:2022-1577:mechanism:1",
+        "lesson": "lesson/2022-1577",
+        "observation": "a decision point that still needed positive contact",
+        "effect": "Keep longitudinal support through the turn at the elbow. Verify that an offset Seed reaches the central band before it leaves the full-width nose."
+      },
+      "matrix": [
+        {
+          "id": "ground",
+          "decision": "apply",
+          "reason": "Keep the full entry width at the leading drum. Test angled arrivals, braking and wall-side contact because the 62 mm strip only covers the center of the climb."
+        },
+        {
+          "id": "handoff",
+          "decision": "apply",
+          "reason": "Check lateral strip overlap as well as normal loads. Trace the last donor and first receiver through the elbow and onto the indexer while either downstream stage is stopped."
+        }
+      ],
+      "practice_id": "BP-120",
+      "application": "Use a single broad central front strip with a flush 404 mm entry roller and tapered guides. Hand off to paired rear transfer strips and preserve the powered lower contact. Keep the roller-only Highlanders approach as a lower-parts alternative if closer roller spacing is feasible.",
+      "tradeoff": "The center strip spans the long front gap. Removing the two outer strips reduces edge grip. Without a spanning strip the 210 mm front centers exceed even the 195.718 mm combined nominal reach of two 24.199 mm contacts against a broadside Seed.",
+      "flip_test": "Repeat both pocket entries at full speed and sweep yaw from minus 90 to plus 90 degrees. Reopen the strip width or restore an edge lane if the Seed loses opposing load, drifts past the guide, stalls or misses either pocket."
+    }
+  },
+  "instructions": "Fill review with the model revision, measurable target and decision. Use node agent.mjs record ID to check each lead. In evidence.tree select a pass 2 decision ID, repeat the source_id, give lesson/ROBOT_ID, quote 4–18 words from that lesson detail in observation, and explain the effect on this design. Find the lesson in the knowledge tree, map/nodes.jsonl or node agent.mjs tree lesson/ROBOT_ID. Give source_fact and rival_fact as exact spans of 4–18 words from feature or operation. Check the full source before transferring. Use different teams across the comparison. For a rival gap, set rival_id to null, omit rival_fact and give gap describing the search, the missing condition and a test. Include screened_id for a rejected outside team when another team was suggested. For every triggered matrix ID set decision to apply or reject and give a distinct reason tied to the task constraint. For no matches use matrix:[] and explain the analogy in search_basis. Use a listed practice_id or justify an alternate BP in practice_basis. Explain each decision, application, tradeoff and observable flip_test in at least four distinct words. A shortlist is not a ranking of performance. Use Check completed task in the decision matrix or run node agent.mjs review on the completed JSON.",
+  "supporting_records": [
+    "review:2022-111:mechanism:1",
+    "physical-2026-2910-rebuild-slapdown:construction",
+    "study6-2026-5687:construction",
+    "tech-9edf90221b2e646336-10:construction"
+  ],
+  "qualification": "The local Workbench library returned no verified comparison STEP assets. Team hardware descriptions come from the indexed records. All BioBean dimensions come from the local design. The decision needs loaded validation."
+}

@@ -32,11 +32,12 @@ for(const scope of ['mine','models']){
  assert.equal(listingVersion(pinned,scope,'nonexistent',library),undefined)
 }
 assert.equal(pinned.current.id,'h2')
-assert.equal(data.biobean.all.length,25)
+assert.equal(data.biobean.all.length,26)
 assert.equal(data.biobean.current.id,'biobean')
-assert.equal(data.biobean.current.label,'BioBean v6.4')
+assert.equal(data.biobean.current.label,'BioBean v6.5 · Shared drive')
 assert.equal(library.biobean.name,data.biobean.current.label)
-assert.deepEqual(data.biobean.all.slice(1,18).map(v=>[v.id,v.label,v.count]),[
+assert.deepEqual(data.biobean.all.slice(1,19).map(v=>[v.id,v.label,v.count]),[
+ ['biobean6.4','BioBean v6.4',2228],
  ['biobean6.3','BioBean v6.3',2213],
  ['biobean6.2','BioBean v6.2',2231],
  ['biobean6.1','BioBean v6.1',2220],
@@ -55,14 +56,14 @@ assert.deepEqual(data.biobean.all.slice(1,18).map(v=>[v.id,v.label,v.count]),[
  ['biobean3','BioBean v3.1',1683],
  ['biobean2','BioBean v2',2862]
 ])
-assert.equal(data.biobean.all[18].id,'bio-G')
+assert.equal(data.biobean.all[19].id,'bio-G')
 const versions=Object.values(data).flatMap(f=>f.all)
 for(const id of Object.keys(library)){
  const row=versions.find(v=>v.id===id)
  assert(row?.src?.match(/\?v=[0-9a-f]+$/),'Missing or stale roster cover for '+id)
 }
 const projectCovers=versions.filter(v=>v.src?.startsWith('assets/robots/covers/'))
-assert.equal(projectCovers.length,42)
+assert.equal(projectCovers.length,43)
 assert.equal(new Set(projectCovers.map(v=>v.src)).size,projectCovers.length)
 const pngHashes=new Set()
 for(const v of projectCovers){
@@ -101,7 +102,7 @@ for(const v of versions.filter(v=>v.history)){
  for(const match of text.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(match[1])
  for(const clip of ['intake','score','climb','door'])assert(text.includes(clip+":'"))
 }
-console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v6.4 checked.')
+console.log('All 11 project CAD entries,',clips.length,'current animations, archived Dumper F and BioBean history through v6.5 checked.')
 const group=new T.Group()
 for(const x of [0,40,80]){
  const mesh=new T.Mesh(new T.BoxGeometry(24,12,32));mesh.position.x=x;group.add(mesh)

@@ -122,7 +122,7 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
    // The 5.3 common belt is enclosed. Its pulleys turn inside the
    // physical covers. Only the working treads get motion witnesses.
    const enclosed=version>=5.3&&link.startsWith('Truck')&&!traction
-   if(!enclosed&&(traction||['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label))){
+   if(!enclosed&&(traction||['Rise','Bend','Rear meter','Index belt'].includes(rec.label)||/ belt$/.test(rec.label)||version>=6.5&&/ band$/.test(rec.label))){
     // The outside loop is the convex hull of the extruded band in side view.
     const v=geo.attributes.position,pts=[]
     for(let j=0;j<v.count;j++)pts.push(new T.Vector2(v.getX(j)*1000,v.getZ(j)*1000))
@@ -138,7 +138,10 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
     const pick=link==='Lift',upper=mid.z>.25
     const fly=rec.label==='Lower flywheel belt',remote=rec.label==='Remote meter belt'||rec.label==='Upper companion belt'
     const crawler=link.startsWith('Truck')
-    const speed=crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):(rec.label==='162-3M-06 nose belt'||rec.label==='204-3M-09 side belt')?-36/(1000*Math.PI):rec.label.endsWith('5M-09 side belt')?-50/(1000*Math.PI):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648
+    // Closed-loop travel is defined at the pitch line. The lower sleeve
+    // and its transfer shaft run opposite the Lead, on 24T 3M pulleys.
+    const feed=rec.label.endsWith(' band')?-.023199:rec.studyId==='4623'?36/(1000*Math.PI):null
+    const speed=feed??(crawler ? 24/30 : fly ? .011937 : remote?(rec.label.startsWith('Upper')?-.011937:.011937):(rec.label==='162-3M-06 nose belt'||rec.label==='204-3M-09 side belt')?-36/(1000*Math.PI):rec.label.endsWith('5M-09 side belt')?-50/(1000*Math.PI):pick?-.019099:(/^(Upper|Lower) index/.test(rec.label)?(rec.label.startsWith('Upper')?-1:1):upper?-1:1)*.028648)
     // The side-view hull runs from -X to +X along its bottom.
     // During a rear-first climb the lower working face travels toward +X.
     if(traction&&version>=5.3)rec.barnTrace=true

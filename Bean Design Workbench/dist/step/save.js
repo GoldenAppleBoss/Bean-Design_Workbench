@@ -53,28 +53,16 @@
   const label=button.textContent
   button.disabled=true;button.textContent='Preparing...'
   try{
-   // The generated project index lists only current models.
-   if(id==='biobean5.7')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,5.7)
-   if(id==='biobean5.6')return await (await import(new URL('biobean.mjs?v=57',root).href)).download(button,5.6)
-   if(id==='biobean5.5')return await (await import(new URL('biobean.mjs?v=56',root).href)).download(button,5.5)
-   if(id==='biobean5.4')return await (await import(new URL('biobean.mjs?v=55',root).href)).download(button,5.4)
-   if(id==='biobean5.3')return await (await import(new URL('biobean.mjs',root).href)).download(button,5.3)
-   if(id==='biobean5.2')return await (await import(new URL('biobean.mjs',root).href)).download(button,5.2)
-   if(id==='biobean5.1')return await (await import(new URL('biobean.mjs',root).href)).download(button,5.1)
-   if(id==='biobean5')return await (await import(new URL('biobean.mjs',root).href)).download(button,5)
-   if(id==='biobean4')return await (await import(new URL('biobean.mjs',root).href)).download(button,4)
-   if(id==='biobean3')return await (await import(new URL('biobean.mjs',root).href)).download(button,3)
    const archive=id==='summit-legacy'?['Lowline Summit Archive','assets/robots/summit-Stowed.step.gz']:
     id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
     id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null
+   // The project index only lists current models. Route archived assemblies first.
+   const version=/^biobean(\d+(?:\.\d+)?)?$/.exec(id)
+   if(version&&!archive){
+    const {download}=await import(new URL('biobean.mjs?v=65',root).href)
+    return await download(button,version[1]?Number(version[1]):undefined)
+   }
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]
-   if(id==='biobean5.8')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,5.8)
-   if(id==='biobean5.9')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,5.9)
-   if(id==='biobean6')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6)
-   if(id==='biobean6.1')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.1)
-   if(id==='biobean6.2')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.2)
-   if(id==='biobean6.3')return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.3)
-   if(id==='biobean'&&!archive)return await (await import(new URL('biobean.mjs?v=64',root).href)).download(button,6.4)
    // Summit G is a full, standalone gzip archive, outside the legacy
    // delta catalog. Stream it into a blob without building a second 491 MB array.
    if(id==='summit'){
