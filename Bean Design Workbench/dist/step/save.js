@@ -11,13 +11,6 @@
      output=await handle.createWritable()
     }catch(e){if(e.name==='AbortError')return;if(e.name!=='SecurityError'&&e.name!=='NotAllowedError')throw e}
    }
-   if(!output&&!model&&kind!=='legacy'&&kind!=='onyx27'&&location.hostname==='127.0.0.1'){
-    const service=await fetch('/offline/status').then(r=>r.ok?r.json():null).catch(()=>null)
-    if(service?.offline){
-     const a=document.createElement('a')
-     a.download=name;a.href='/offline/'+kind+'.step';document.body.append(a);a.click();a.remove();return
-    }
-   }
    const w=new Worker(new URL('worker.mjs?v=27',root),{type:'module'})
    const chunks=[]
    try{
