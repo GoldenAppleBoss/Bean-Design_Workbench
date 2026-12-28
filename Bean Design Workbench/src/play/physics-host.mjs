@@ -47,6 +47,7 @@ export function physicsHost(id,stage,params,stop,standardDock,attach){
   const url=new URL(recording?"../"+recording[mode]:file,location.href)
   url.search=u.search
   url.searchParams.delete('inspect')
+  if(onyx)url.searchParams.set('cad','27wrist')
   if(onyx&&!params.has('field'))url.searchParams.set('field','1')
   if(id==='dumper'&&mode==='pickup'&&!params.has('count'))url.searchParams.set('count',24)
   for(const b of runs.children)b.setAttribute('aria-pressed',b.dataset.mode===mode)

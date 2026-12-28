@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3597)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3705)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -149,6 +149,35 @@ function BeanChains26(){
  }
  function layout(T,d,parts){
   const records=new Map(d.items.map(i=>[i[0],i])),left={},right={},matrix=new T.Matrix4()
+  // Two passive roller chains run clockwise in the arm's local X/Z plane.
+  // A stationary 21T register turns backwards relative to the rotating arm.
+  const wrist=d.armLoop
+  const runners=wrist?.rows.map(ids=>ids.map(id=>{
+   const a=records.get(id),inv=new T.Matrix4().makeRotationFromEuler(new T.Euler(...a[6],'ZYX')).setPosition(...a[5]).invert()
+   return {part:parts.get(id),inv,y:a[5][1]}
+  }))
+  let lastArm
+  function driveArm(angle,apply){
+   if(!wrist||angle===lastArm)return
+   lastArm=angle
+   const phase=-angle*21/(2*Math.PI),A=.16021326359249233,c=Math.cos(A),s=Math.sin(A)
+   const pts=wrist.pins.map((_,i)=>{
+    const u=(i+phase%90+90)%90,j=Math.floor(u),f=u-j
+    const [x,y]=wrist.pins[j],[X,Y]=wrist.pins[(j+1)%90]
+    // Roll around each pitch circle. Straight spans interpolate between seats.
+    if(j>=81||j>=36&&j<45){
+     const a=-f*2*Math.PI/(j>=81?21:22),t=j>=81?0:8.4
+     return [t+(x-t)*Math.cos(a)-y*Math.sin(a),(x-t)*Math.sin(a)+y*Math.cos(a)]
+    }
+    return [x+(X-x)*f,y+(Y-y)*f]
+   })
+   for(const row of runners)row.forEach((node,i)=>{
+    if(!node.part)return
+    const [x,y]=pts[i],[X,Y]=pts[(i+1)%90]
+    matrix.makeRotationFromEuler(new T.Euler(Math.PI/2,A-Math.atan2(Y-y,X-x),0,'ZYX')).setPosition(-8.29244895+x*c+y*s,node.y,15.68999111-x*s+y*c)
+    apply(node,matrix)
+   })
+  }
   const rows=d.chain25.map(spec=>{
    const root=records.get(spec.id),frame=new T.Matrix4().makeRotationFromEuler(new T.Euler(...root[6],'ZYX'))
    frame.setPosition(...root[5]);const R=.125/Math.sin(Math.PI/spec.n)
@@ -161,6 +190,7 @@ function BeanChains26(){
    return {frame,nodes,spec}
   })
   return function(q,a,apply){
+   driveArm(a.Arm||0,apply)
    const phases=pose(q,a)
    for(const row of rows){
     const [angle,state]=phases[row.spec.id]
@@ -186,7 +216,7 @@ function prepare(T,data,lite){
   const [vs,fs]=data.mesh[index],side23=/^Sponsor graphic/.test(label)?Math.sign(vs[1]):0
   const skin=/^(?:K-?1s[01]|T0121|T0130)$/.test(id)
   const glass=!skin&&!side23&&/polycarbonate|shield040/i.test(mat),bumper=sys==='A01'&&['#1052c3','#073d9d'].includes(color.toLowerCase())
-  const strand=/#25 (single|duplex) (Inner|Outer) link/.test(label)?id.slice(0,5):''
+  const strand=label.startsWith('WCP-0764 #25 ')?'armDrive':/#25 (single|duplex) (Inner|Outer) link/.test(label)?id.slice(0,5):''
   const key=[k,sys,glass,bumper,side23,strand].join('/')
   if(!batches.has(key))batches.set(key,{k,sys,glass,bumper,side23,strand,pts:[],rgb:[],faces:[],records:[]})
   const b=batches.get(key),base=b.pts.length/3,c=new T.Color(bumper?0xffffff:skin||side23?0x121519:color)

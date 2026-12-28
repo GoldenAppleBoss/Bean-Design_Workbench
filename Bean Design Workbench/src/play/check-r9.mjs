@@ -24,12 +24,29 @@ for(const inspect of [false,true]){
  const b={team:0,m:{id:'strata'},rollerDown:0,roll:0}
  const root=await onyxPreview(b,[0xf13f45,0x2345af],inspect)
  let count=0;root.traverse(o=>{if(o.isMesh){count+=o.userData.records.length;assert(o.geometry.attributes.position.count>0);if(inspect)assert(o.userData.records.at(-1).start<o.geometry.attributes.position.array.length)}})
- assert.equal(count,3597)
+ assert.equal(count,3705)
  const rig=root.children[0],arm=rig.getObjectByName('Arm')
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27slim')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27wrist')
+ // Both passive wrist loops must advance relative to the arm, then return.
+ const sampleLinks=()=>data.armLoop.rows.map(row=>{
+  let point
+  rig.traverse(o=>{
+   const rec=o.userData.records?.find(x=>x.id===row[0])
+   if(rec)point=o.geometry.attributes.position.array.slice(inspect?rec.start:rec.base*3,(inspect?rec.start:rec.base*3)+3)
+  })
+  assert.equal(row.length,90)
+  assert.equal(point?.length,3)
+  return point
+ })
+ const startLinks=sampleLinks()
+ rig.updatePose({...data.home,a:data.home.a+.15})
+ for(const [i,p] of sampleLinks().entries())assert(Math.hypot(...p.map((v,j)=>v-startLinks[i][j]))>.05)
+ rig.updatePose(data.home)
+ for(const [i,p] of sampleLinks().entries())assert(Math.hypot(...p.map((v,j)=>v-startLinks[i][j]))<1e-5)
+ for(const x of data.items)assert(data.contact21[x[3]]?.length>0,x[0]+' missing contact shape')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)
