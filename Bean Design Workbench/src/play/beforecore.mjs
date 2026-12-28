@@ -1,4 +1,5 @@
-import { clamp, dist, wrap, yawQuat } from "./math.mjs";
+import { best, clamp, dist, wrap, yawQuat } from "./math.mjs";
+import * as beforecore from "./fields/beforecore.mjs";
 import { instance } from "./registry.mjs";
 // 7691 beforeCore. Origins, normals and tape from the supplied Onshape AP242 field.
 // Full-size collisions, drivetrain forces and loose Seeds run in the shared Rapier world.
@@ -35,18 +36,6 @@ import { startPassive, passiveLimits } from "./passive.mjs";
 const { abs, atan2, cos, hypot, min, max, sin, PI, sign } = Math;
 const inch = 0.0254,
   dt = 1 / 60;
-const nearest = (set, metric) => {
-  let best,
-    v = Infinity;
-  for (const o of set) {
-    let d = metric(o);
-    if (d < v) {
-      best = o;
-      v = d;
-    }
-  }
-  return best;
-};
 const zero = () => [0, 0],
   pair = (f) => [f(0), f(1)],
   xy = (x, y) => ({ x, y }),
@@ -143,6 +132,7 @@ export class BeforeCore {
   constructor(g, slots, library, seed, custom, selection) {
     Object.assign(this, {
       g,
+      field: beforecore,
       key: "beforecore",
       seed,
       t: 0,
@@ -644,7 +634,7 @@ export class BeforeCore {
       const d =
         !manual && b.alternateDoor
           ? list.find((p) => p.side === b.alternateDoor)
-          : nearest(
+          : best(
               list,
               (g) =>
                 dist(g, b) + (manual ? 0 : g.side !== (b.lane || -b.s) ? 4 : 0),
@@ -655,7 +645,7 @@ export class BeforeCore {
     }
     const list = this.goals.filter((p) => p.team === b.team);
     let g = manual
-      ? nearest(list, (p) => dist(b, p))
+      ? best(list, (p) => dist(b, p))
       : list.find((p) => p.side === b.s);
     // Two distinct shooting lanes feed one pocket without queuing on the same pose.
     const spread = b.lane === 0 ? -0.165 : b.lane === b.s ? 0.455 : -0.78;
@@ -979,7 +969,7 @@ export class BeforeCore {
     let prev = b.seek;
     if (prev && !this.pieces.includes(prev)) prev = null;
     const partners = this.bots.filter((o) => o !== b && o.team === b.team);
-    const target = nearest(this.pieces, (p) => {
+    const target = best(this.pieces, (p) => {
       if (
         p.x * p.y > 0 &&
         abs(p.x) < 3.18 &&
@@ -1192,7 +1182,7 @@ export class BeforeCore {
       return;
     }
     // Rotate to the front intake if a loose Seed is trapped between bumper and ramp.
-    const obstruction = nearest(this.pieces, (q) =>
+    const obstruction = best(this.pieces, (q) =>
       b.s * q.x > 6.84 && b.s * q.x < toe(b.s) && abs(q.y - p.y) < 0.58
         ? dist(q, p)
         : Infinity,
@@ -1348,7 +1338,7 @@ export class BeforeCore {
       if (u.special) b.scoreDoor = !b.scoreDoor;
       if (u.hood && !b.returnHeld)
         this.feed(
-          nearest(
+          best(
             doors.filter((d) => d.team === b.team),
             (d) => dist(d, b),
           ),

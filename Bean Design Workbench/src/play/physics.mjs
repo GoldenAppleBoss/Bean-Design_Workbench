@@ -1,9 +1,9 @@
 import { clamp, wrap, yawQuat } from "./math.mjs";
 import { isSummit, exitSpeed, summitLead } from "./summit-fire.mjs";
-import { mineFace, mineGap, mineY, mineX, containMine } from "./mine.mjs";
+import { containMine } from "./mine.mjs";
 // Simulation coordinates are SI, +Z up. Both the renderer and series worker run this world.
-import { pipeR, pipeHalf, ballR, receive, judgeTroughs } from "./reef-play.mjs";
-import { sampleContacts, judgeRelease, judgeEjection } from "./referee.mjs";
+import { pipeR, pipeHalf, ballR } from "./reef-play.mjs";
+import { sampleContacts, judgeRelease } from "./referee.mjs";
 import {
   pieceKg,
   ratings,
@@ -11,11 +11,9 @@ import {
   driveForces,
   transfer,
 } from "./drive.mjs";
-import crystal from "./crystal-layout.json" with { type: "json" };
 import R from "@dimforge/rapier3d-compat";
 import { climbOrigin } from "./climbing.mjs";
 import { moveSystems } from "./flow.mjs";
-import { hubHalf, processHubs } from "./hub.mjs";
 import { f3, afterRow } from "./dumper-f3.mjs";
 import { fieldShell } from "./dumper-shell.mjs";
 import { liveF3 } from "./dumper-live.mjs";
@@ -47,9 +45,9 @@ const G = 9.81,
   step = 1 / 60,
   { sin, cos, abs, hypot, PI, sqrt } = Math;
 const vec = (x, y, z = 0) => ({ x, y, z });
+export const ballGroup = 0x0004000f;
 const botGroup = 0x00010007,
   solidGroup = 0x00020005,
-  ballGroup = 0x0004000f,
   ballOnly = 0x00080004;
 const { RigidBodyDesc: Body, ColliderDesc: C, RigidBodyType: Kind } = R;
 const materials = {
@@ -123,15 +121,15 @@ export class Physics {
   constructor(match, custom) {
     this.m = match;
     const w = (this.world = new R.World(vec(0, 0, -G)));
-    this.mines = match.key === "crystal" && !custom.length;
+    this.mines = !!match.field.mines && !custom.length;
     this.steps = 0;
     this.pairs = new Map();
     this.impacts = new Map();
     // Keep drive and swept scoring at 120 Hz. Bound work on dense fuel piles.
-    const rebuilt = match.key === "rebuilt";
+    const [solver, ccd] = match.field.solver || [5, 4];
     w.timestep = sub;
-    w.numSolverIterations = rebuilt ? 3 : 5;
-    w.maxCcdSubsteps = rebuilt ? 2 : 4;
+    w.numSolverIterations = solver;
+    w.maxCcdSubsteps = ccd;
     this.queue = new R.EventQueue(true);
     this.vehicles = new Map();
     this.ballBodies = new Map();
@@ -149,7 +147,7 @@ export class Physics {
     this.ballBodies.clear();
   }
   fixed(c, x, y, z, q = yawQuat(0), piecesOnly = false, rebound = 0.32) {
-    const wall = !piecesOnly && this.m.key === "rebuilt";
+    const wall = !piecesOnly && this.m.field.slickWalls;
     if (wall) c.setFrictionCombineRule(R.CoefficientCombineRule.Min);
     return this.world.createCollider(
       c
@@ -169,184 +167,9 @@ export class Physics {
     for (let s of [-1, 1]) {
       box(s * (X + 0.055), 0, 1.04, 0.11, 2 * Y + 0.24, 2.08, 0, false, 0.38);
       box(0, s * (Y + 0.055), 0.267, 2 * X + 0.22, 0.11, 0.534, 0, false, 0.45);
-      if (m.key === "crystal") {
-        // Project only STEP solids intersecting the bumper layer. Overhead bars stay passable.
-        if (this.mines) {
-          // Retain the original robot footprint and give rings the complete
-          // 924 mm station panel with its thickness on the spectator side.
-          const x = s * 7.35,
-            y = (mineFace - 7.35 * mineX) / mineY;
-          box(
-            x + s * 0.09 * mineX,
-            y + 0.09 * mineY,
-            0.462,
-            2.6,
-            0.18,
-            0.924,
-            (s * Math.PI) / 6,
-            true,
-            0.12,
-          );
-        }
-        if (s === 1 && this.mines)
-          for (const { id, polygon } of crystal.walls) {
-            const coords = polygon.flatMap(([x, y]) => [
-              x / 1000,
-              y / 1000,
-              0,
-              x / 1000,
-              y / 1000,
-              0.26,
-            ]);
-            const wall = C.convexHull(Float32Array.from(coords));
-            if (!wall) continue;
-            const boundary = this.fixed(wall, 0, 0, 0);
-            if (id === 235 || id === 364)
-              boundary.setCollisionGroups(0x00020001);
-          }
-      } else if (m.key === "beforecore") {
-        m.fieldWalls(s, box);
-      } else if (m.key === "reef") {
-        // Chamfered station walls and the six reef flats.
-        for (let k of [-1, 1])
-          box(s * 7.92, k * 3.39, 1, 0.15, 3, 2, s * k * 0.91);
-        const v = [];
-        for (let z of [0, 1.16])
-          for (let i = 0; i < 6; i++)
-            v.push(
-              0.97 * cos(((i + 0.5) * PI) / 3),
-              0.97 * sin(((i + 0.5) * PI) / 3),
-              z,
-            );
-        // The former solid reef hull blocked the entire L1 pocket. Keep the
-        // bumper hull for robots, then build each open trough from its CAD edges.
-        this.fixed(
-          C.convexHull(Float32Array.from(v)),
-          s * 4.28,
-          0,
-          0,
-        ).setCollisionGroups(0x00020001);
-        for (let i = 0; i < 6; i++) {
-          const a = (i * PI) / 3;
-          for (const [d, z, w, length, h] of [
-            [0.568, 0.624, 0.045, 0.684, 1.248],
-            [0.708, 0.329, 0.261, 0.84, 0.037],
-            [0.822, 0.391, 0.021, 0.96, 0.132],
-          ]) {
-            const rail = box(
-              s * 4.28 + d * cos(a),
-              d * sin(a),
-              z,
-              w,
-              length,
-              h,
-              a,
-              true,
-              0.12,
-            );
-            this.troughs.set(rail.handle, s < 0 ? 0 : 1);
-          }
-        }
-        box(0, s * 3.92, 1.1, 0.31, 0.27, 2.2);
-        // Piece-only pocket below the barge chords.
-        box(
-          0,
-          s * 2.145,
-          1.907,
-          1.1,
-          3.06,
-          0.046,
-          0,
-          true,
-          0.015,
-        ).setRestitutionCombineRule(R.CoefficientCombineRule.Min);
-        for (let k of [-1, 1]) {
-          box(k * 0.535, s * 2.145, 2.08, 0.055, 3.06, 0.366, 0, true, 0.19);
-          box(0, s * 2.145 + k * 1.51, 2.08, 1.11, 0.04, 0.366, 0, true, 0.19);
-        }
-      } else if (m.key === "rebuilt") {
-        const x = 3.645 * s;
-        // Preserve the bumper envelope. The ball shell follows the CAD base
-        // (47 in square) so an emerging ball clears the neutral-side face.
-        box(x, 0, 0.675, 1.43, 1.43, 1.35).setCollisionGroups(0x00020001);
-        box(x, 0, 0.675, 2 * hubHalf, 2 * hubHalf, 1.35, 0, true);
-        this.fixed(
-          C.cylinder(0.16, 0.492),
-          x,
-          0,
-          1.43,
-          { x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 },
-          true,
-        );
-        // A descending crossing of this rim admits fuel to the counter.
-        for (let i = 0; i < 16; i++) {
-          let a = (2 * PI * i) / 16;
-          box(
-            x + 0.554 * cos(a),
-            0.554 * sin(a),
-            1.715,
-            0.066,
-            0.226,
-            0.234,
-            a,
-            true,
-            0.54,
-          );
-        }
-        for (let k of [-1, 1]) {
-          box(x, 2.69 * k, 0.369, 0.19, 0.2, 0.74);
-          box(x, 3.389 * k, 0.612, 0.18, 1.29, 0.094, 0, true);
-          this.world.createCollider(
-            C.cuboid(0.09, 0.645, 0.047)
-              .setTranslation(x, 3.389 * k, 0.612)
-              .setCollisionGroups(0x00200010),
-          );
-          for (let side of [-1, 1]) {
-            let a = (side * PI) / 12;
-            this.fixed(
-              C.cuboid(0.292, 0.927, 0.008),
-              x + 0.282 * side,
-              k * 1.693,
-              0.082,
-              { x: 0, y: sin(a / 2), z: 0, w: cos(a / 2) },
-              true,
-            );
-          }
-        }
-        // The crossbar is above the bumpers. Keep the two uprights solid.
-        for (let k of [-1, 1])
-          box(s * 7.23, s * 0.289 + k * 0.617, 0.84, 0.077, 0.073, 1.68);
-        for (let h of [0.686, 1.143, 1.6])
-          box(s * 7.208, s * 0.289, h, 0.043, 1.19, 0.043, 0, true);
-      } else {
-        box(s * 4.14, 0, 1.82, 0.303, 2 * Y, 0.288, 0, true);
-      }
+      m.field.colliders(this, s, box);
     }
-    if (m.key === "heist")
-      for (let g of m.goals) {
-        const part = (x, y, z, w, d, h, only = false) =>
-          box(
-            g.x + x * cos(g.a) - y * sin(g.a),
-            g.y + x * sin(g.a) + y * cos(g.a),
-            z,
-            w,
-            d,
-            h,
-            g.a,
-            only,
-          );
-        const base = g.upper ? 0.95 : 0,
-          ht = g.z - 0.35 - base;
-        part(0, 0, base + ht / 2, 0.664, 0.842, ht);
-        if (mailbox(g).top) part(-0.421, 0, g.z - 0.42, 0.142, 0.68, 0.41);
-        else part(-0.347, 0, ht / 2, 0.029, 0.814, ht);
-        for (let s of [-1, 1]) {
-          // Make a deep throat. A ball can rattle on the rim without resting in the sensor plane.
-          part(0.298 * s, 0, g.z - 0.165, 0.088, 0.739, 0.37, true);
-          part(0, 0.316 * s, g.z - 0.165, 0.69, 0.124, 0.37, true);
-        }
-        part(0.348, 0, g.z + 0.133, 0.055, 0.83, 0.316, true);
-      }
+    m.field.collidersAfter?.(this, box);
     for (let o of custom)
       this.fixed(C.cylinder(0.25, o.r), o.x, o.y, 0.25, {
         x: Math.SQRT1_2,
@@ -687,7 +510,7 @@ export class Physics {
       b.tickOmega = b.omega;
       b.tickTravel = b.meters;
     }
-    if (this.m.key === "rebuilt" && b.col.collisionGroups() !== 0) {
+    if (this.m.field.ramps && b.col.collisionGroups() !== 0) {
       const r = b.engaged ? null : ride(b, sub, disabled);
       if (b.engaged) b.ride = null;
       // Move the collision shell with the wheels. Keep the planar yaw
@@ -760,7 +583,7 @@ export class Physics {
     // only the tangential component, leaving contact impulses to Rapier.
     const x = b.requestX,
       y = b.requestY;
-    if (b.m.game === "rebuilt")
+    if (this.m.field.slickWalls)
       for (const n of b.wallNormals || []) {
         const dot = b.requestX * n.x + b.requestY * n.y;
         if (dot > 0) {
@@ -1061,9 +884,10 @@ export class Physics {
   }
   crossed(f, z0, x0, y0) {
     if ((f.feed && f.type !== "fuel") || f.z >= z0) return null;
+    const field = this.m.field;
     let goals = f.p.net ? [f.p] : this.m.goals;
     for (let g of goals) {
-      const plane = g.net ? 2.28 : g.z - (this.m.key === "heist" ? 0.095 : 0);
+      const plane = g.net ? 2.28 : g.z - (field.sensorDrop || 0);
       if (
         z0 < plane ||
         f.z >= plane ||
@@ -1073,12 +897,8 @@ export class Physics {
       let t = (z0 - plane) / (z0 - f.z),
         x = x0 + t * (f.x - x0) - g.x,
         y = y0 + t * (f.y - y0) - (g.net ? -f.b.s * 2.145 : g.y);
-      if (this.m.key === "heist") {
-        if (
-          abs(x * cos(g.a) + y * sin(g.a)) <= 0.254 - f.r + 0.011 &&
-          abs(y * cos(g.a) - x * sin(g.a)) <= 0.254 - f.r + 0.011
-        )
-          return g;
+      if (field.inside) {
+        if (field.inside(f, g, x, y)) return g;
       } else if (
         g.net
           ? abs(x) < 0.52 - f.r && abs(y) < 1.48 - f.r
@@ -1219,7 +1039,7 @@ export class Physics {
       ]) {
         // Let the impulse solver transfer momentum. During a hard hit only,
         // the receiving tires take a few control frames to regain full braking.
-        if (m.key === "rebuilt" && !disabled && !car.locked && !car.recovery) {
+        if (m.field.hardHits && !disabled && !car.locked && !car.recovery) {
           const dx = car.x - other.x,
             dy = car.y - other.y,
             sep = hypot(dx, dy) || 1;
@@ -1291,95 +1111,15 @@ export class Physics {
         }
       }
     });
-    if (m.key === "crystal") {
-      // A sleeping ring can be embedded by a reset or a pin against the rails.
-      // Recover the same body on the nearest open bumper face. Never credit
-      // a pickup or create a second game piece during contact recovery.
-      for (const p of m.pieces) {
-        if (p.z > 0.247 || !p.body) continue;
-        for (const b of m.bots) {
-          const c = cos(b.a),
-            s = sin(b.a),
-            dx = p.x - b.x,
-            dy = p.y - b.y;
-          const x = c * dx + s * dy,
-            y = c * dy - s * dx;
-          if (
-            abs(x) > b.hx + 0.08 ||
-            abs(y) > b.hy + 0.08 ||
-            hypot(Math.max(0, abs(x) - b.hx), Math.max(0, abs(y) - b.hy)) >
-              p.r * 0.52
-          )
-            continue;
-          const a = b.hx + p.r + 0.012,
-            h = b.hy + p.r + 0.012;
-          const faces = [
-            [a, y],
-            [-a, y],
-            [x, h],
-            [x, -h],
-          ].sort(([u, v], [U, V]) => hypot(x - u, y - v) - hypot(x - U, y - V));
-          for (const [u, v] of faces) {
-            const X = b.x + u * c - v * s,
-              Y = b.y + u * s + v * c;
-            if (
-              abs(X) > m.g.x - p.r ||
-              abs(Y) > m.g.y - p.r ||
-              (this.mines && mineGap(X, Y) < p.r + 0.005)
-            )
-              continue;
-            if (
-              m.bots.some(
-                (w) => w !== b && hypot(X - w.x, Y - w.y) < w.hx * 1.415 + p.r,
-              )
-            )
-              continue;
-            if (
-              m.pieces.some(
-                (w) => w !== p && hypot(X - w.x, Y - w.y) < p.r + w.r,
-              )
-            )
-              continue;
-            const pos = vec(X, Y, 0.026);
-            if (
-              w.intersectionWithShape(
-                pos,
-                yawQuat(0),
-                new R.Ball(p.r),
-                undefined,
-                ballGroup,
-                undefined,
-                p.body,
-                (k) => !k.parent() && k.translation().z > 0,
-              )
-            )
-              continue;
-            p.body.setTranslation(pos, true);
-            this.read(p);
-            break;
-          }
-        }
-      }
-    }
-    if (m.hubQueue?.length) processHubs(m);
-    if (m.key === "reef") {
-      receive(m);
-      judgeTroughs(this);
-    }
+    m.field.settlePieces?.(this);
     for (let p of outside) {
       const index = m.pieces.indexOf(p);
       if (index >= 0) m.pieces.splice(index, 1);
       this.remove(p);
-      if (p.type === "seed") m.recover(p);
-      if (p.type === "crystal") m.mine[p.source ?? +(p.x > 0)][p.color]++;
-      if (p.type === "fuel") {
-        judgeEjection(m, p);
-        m.supply[p.x < 0 ? 0 : 1]++;
-      }
-      if (m.key === "heist" && p.team >= 0) m.stockpile[p.team][p.type]++;
+      m.field.retired?.(m, p);
     }
-    if (m.key === "beforecore") {
-      m.updateSeeds(this.impacts, disabled);
+    if (m.field.takeOver) {
+      m.field.takeOver(this, disabled);
       return;
     }
     for (let i = m.flights.length - 1; i >= 0; i--) {
@@ -1439,7 +1179,7 @@ export class Physics {
         continue;
       }
     }
-    if (m.key === "crystal") return;
+    if (m.field.ownMechanisms) return;
     if (!disabled)
       for (const b of m.bots) {
         syncPayload(b);

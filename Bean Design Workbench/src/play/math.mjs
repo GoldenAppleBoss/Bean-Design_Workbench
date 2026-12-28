@@ -6,3 +6,16 @@ export const dist = (a, b) => hypot(a.x - b.x, a.y - b.y);
 // Wrap an angle to ±π.
 export const wrap = (a) => atan2(sin(a), cos(a));
 export const yawQuat = (a) => ({ x: 0, y: 0, z: sin(a / 2), w: cos(a / 2) });
+// The lowest-scoring item. The first wins a tie and Infinity never wins.
+export const best = (list, score) => {
+  let low = Infinity,
+    pick;
+  for (const item of list) {
+    const n = score(item);
+    if (n < low) {
+      pick = item;
+      low = n;
+    }
+  }
+  return pick;
+};
