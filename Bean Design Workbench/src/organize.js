@@ -23,13 +23,13 @@ const Hub=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
-  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27inspect'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
-  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27inspect'},'Live',"Inspect the lift, pitch and release at the lower level."],
-  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27inspect'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
-  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27inspect'},'Live',"Check the transfer into the Classifier."],
-  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27inspect'},'Live',"Follow the gripper at the top of the Cave."],
-  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27inspect'},'Live',"Inspect the hooks and lift at the low bar."],
-  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27inspect'},'Live',"Follow the climb between bars."],
+  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27panels'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
+  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27panels'},'Live',"Inspect the lift, pitch and release at the lower level."],
+  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27panels'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
+  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27panels'},'Live',"Check the transfer into the Classifier."],
+  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27panels'},'Live',"Follow the gripper at the top of the Cave."],
+  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27panels'},'Live',"Inspect the hooks and lift at the low bar."],
+  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27panels'},'Live',"Follow the climb between bars."],
   ['bio-intake','BioBean v6.7','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=pair&auto=1'},'3.53 s','Fill the rear pocket, stop the meter and bring a second Seed over the bumper.'],
   ['bio-score','BioBean v6.7','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=seed&auto=1'},'4.42 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
   ['bio-door','BioBean v6.7','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
@@ -132,7 +132,7 @@ const Hub=(()=>{
  const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
-  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html?v=27inspect" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,597 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
+  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html?v=27panels" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,597 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
  async function exportStep(button,id){
@@ -164,7 +164,7 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-h.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html?v=27inspect':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-h.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html?v=27panels':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
   const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
