@@ -98,41 +98,19 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v5.4 · beforeCore
+## BioBean · beforeCore
 
-[Inspection estimate](src/bio/v5.4/weight.txt) is 114.36 lb with a 4.41 lb allowance. Weigh the completed build before competition. [Previous guarded assembly](src/bio/v5.3/README.md).
+Open `play/inspect.html?inspect=biobean` for the current v6.7 assembly. Its [notes](src/bio/v6.7/README.md) cover the build, checks and limits. Add `&rev=5.4`, or any earlier version back to `&rev=2`, for an archived one. Add `&run=battery` for the battery swap. The orange thumb wheel there marks a temporary service pin that is not on the parts list. Animation timing is illustrative. Weigh the completed build before competition.
 
-Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.4/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, flat 1/16-inch 6061 aluminum bellypan, padded battery contacts, magazine ties, guarded Barn drives and mechanical climb locks. See the [parts list](dist/play/biobean5.3.csv) and [custom parts](src/bio/v5.4/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.3-step/`. From `src/play` run `npm run test:beforecore` after building.
+Older versions are finished files. Keep each STEP manifest in `dist/play` beside its folder of volumes. Their CAD scripts, notes and test records were removed from the working tree. Read them from the Git tag `before-unify`, for example `git show "before-unify:./src/bio/v5.4/README.md"`. The same tag holds the older Onyx viewers and `src/legacy`.
 
-Select **Simulation → Battery swap** or open `play/inspect.html?inspect=biobean&rev=5.4&run=battery` to review the rear exit path. The orange thumb wheel identifies the temporary launcher support pin. The pin appears only during service and is excluded from the robot parts list. Choose **Barn ascent** to review the guards through the full crawler stroke. The motion panel reports travel at the tread, common drive and relay belts. Scrub **Barn tread travel** under the joint controls to inspect the pulleys and ratchets independently. Animation timing is illustrative.
-
-## BioBean v5.2 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5.2&run=battery` for the original rear exchange on the flat bellypan. [CAD notes](src/bio/v5.2/README.md) · [Parts list](dist/play/biobean5.2.csv) · [Assembly manifest](dist/play/BioBean-v5.2.step.json)
-
-## BioBean v5.1 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5.1` for the formed pan with twelve independent clamps. [CAD notes](src/bio/v5.1/README.md) · [Parts list](dist/play/biobean5.1.csv) · [Assembly manifest](dist/play/BioBean-v5.1.step.json)
-
-## BioBean v5 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5` for the previous four-clamp pan. Its [original notes](src/bio/v5/README.md), [parts list](dist/play/biobean5.csv) and [assembly manifest](dist/play/BioBean-v5.step.json) remain available.
-
-## BioBean v4 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=4` for the previous MK5n assembly. The [build and verification notes](src/bio/v4/README.md) include the [product register](src/bio/v4/product-index.csv), [custom parts](src/bio/v4/exceptions.csv), test limits, setup and release checks. Use the Garage for the STEP file, parts and mechanism studies. Keep the manifest and all volumes under `dist/play/biobean4-step/` together. Run `npm run test:beforecore` from `src/play` after building.
-
-## BioBean v3.1 archive · beforeCore
-
-The archived v3.1 assembly uses supplier geometry and drilled or trimmed WCP stock. See [the CAD build notes](src/bio/v3/README.md) for specific geometry treatments, the 44-product index, remaining envelopes and test limits. Inspect the archive at `play/inspect.html?inspect=biobean&rev=3`. The v2 archive uses `&rev=2`. The garage retains the older revisions.
-
-Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the full AP214 transfer. The download uses a manifest and 32 volumes. Retain all of dist/play/biobean3-step when deploying.
+Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the STEP transfers.
 
 ## BioBean v1 · beforeCore
 
 The Workbench routes are #biobean, #cad-biobean, #bio-intake, #bio-score, #bio-door, #bio-climb and #beforecore. All four clips use the same assembly with individually selectable solids. The project archive includes the original uploaded AP242 field and the stowed assembly in dist/play. Neither download is rescaled.
 
-The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. src/bio/pack.py repacks the robot mesh via CadQuery, checking the STEP digest before applying joint identities. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
+The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. At the `before-unify` tag, src/bio/pack.py repacks the robot mesh via CadQuery. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
 
 Rebuild Playground from src/play with npm run build, then run node verify.mjs from the Site root. `npm test` runs every Playground check, and `node test.mjs bio` runs those with bio in the name. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
 
@@ -142,7 +120,7 @@ Hold F or LT in beforeCore to run the intake at the selected driving speed. The 
 
 The front guides raise stowed height to 28.78 in. The 1,183-solid STEP and viewer share one mechanism model. Use #bio-intake for two pickups, #bio-score and #bio-door for the two releases and #bio-climb for driven tracks. In the standalone viewer #orient opens the passive contact study and #transfer follows the guided handoff. Foam grip, flex, centering and turn behavior require physical testing.
 
-The source archives in src/bio/archive retain revisions B through F. The robot page publishes Rev G.
+The robot page publishes Rev G. Source archives for revisions B through F are at the `before-unify` tag.
 
 ### Playground referee
 
@@ -158,7 +136,7 @@ Open #projects to browse by family. Built-in CAD and animation routes keep their
 
 The robot manager stores original uploads, part geometry, joint data, metadata and visibility choices in the browser's IndexedDB on the Workbench origin. Save separate copies of the original files before clearing site storage. A new version is independent. Editing a saved version updates its settings in place. Separate parts must share a datum. Identify the chassis, assign moving solids, set an axis and pivot or slide, and preview motion. Match behavior comes from the selected simulation profile. These settings do not infer the actual robot's inertia or validate clearances.
 
-From src/play run npm run build before running node build.mjs from the root. Test the manager with node garage-checks.mjs and the complete STEP round trip with npm run test:step. The main viewer uses the current model. The six historical BioBean viewers are self-contained archival HTML, compressed with gzip, checked against the original release hashes and opened in sandboxed frames. The original releases and catalog metadata can be recovered using src/bio/history.py in a full checkout with ImageMagick and the historical commits. Replaced research and database bundles are preserved in src/legacy. The live versions remain defined by src/assets.json.
+From src/play run npm run build before running node build.mjs from the root. Test the manager with node garage-checks.mjs and the complete STEP round trip with npm run test:step. The main viewer uses the current model. The six historical BioBean viewers are self-contained archival HTML, compressed with gzip, checked against the original release hashes and opened in sandboxed frames. The original releases, catalog metadata and replaced research bundles are at the `before-unify` tag. The live versions remain defined by src/assets.json.
 
 ### Roster measurements and motion
 

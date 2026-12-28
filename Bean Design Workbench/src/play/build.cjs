@@ -188,7 +188,6 @@ if (prep) {
     fs.copyFileSync(id + ".bin", dst + id + ".bin");
 }
 if (!prep) {
-  require("../archived-finish.mjs");
   require("../dumper-f3/bundle.cjs");
   require("./study-profiles.cjs");
 }

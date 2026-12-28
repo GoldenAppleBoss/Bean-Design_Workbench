@@ -18,7 +18,6 @@ const { pose } = require("./dumper-f3/motion.js");
 const rad = Math.PI / 180;
 const inputs = (file) => fs.readFileSync(path.join(__dirname, file));
 const gzipJson = (file) => JSON.parse(z.gunzipSync(inputs(file)));
-const archives = ["onyx-v1", "onyx-v2", "sounder", "keystone", "strata-d"];
 const projects = [
   "strata",
   "biobean",
@@ -37,7 +36,6 @@ const variants = [
   "archive-f",
   ...bioVersions.slice(1).map((v) => "biobean-v" + v),
   ..."ABCDEFG".split("").map((x) => "bio-" + x),
-  ...archives,
 ];
 const models = [...projects, ...variants];
 const vector = (...args) => new T.Vector3(...args);
@@ -239,30 +237,6 @@ function assembly(id, add) {
         material === "Polycarbonate" ? 0.4 : 1,
       );
     }
-  } else if (archives.includes(id)) {
-    const dir = "./crystal/" + (id === "strata-d" ? "rev-d" : id);
-    const model = require(dir + "/model.js");
-    const { surface } = require(dir + "/step.js");
-    const home = model.base();
-    for (const part of model.make()) {
-      const { verts, faces } = surface(
-        {
-          ...part,
-          size: model.size(part, home),
-          angle: model.orient(part, home),
-        },
-        model.transform(part, home),
-      );
-      const triangles = [];
-      for (const f of faces)
-        for (let j = 2; j < f.length; j++) triangles.push(f[0], f[j - 1], f[j]);
-      // The archived Onyx viewers display the blue bumper setting.
-      const color = id.startsWith("onyx")
-        ? { "#d72d49": "#1643a2", "#b32038": "#132e74" }[part.color] ||
-          part.color
-        : part.color;
-      add(verts.flat(), triangles, new T.Matrix4(), color);
-    }
   } else {
     // Original standalone CAD documents are the source for the older studies.
     const files = "../dist/assets/robots/";
@@ -331,19 +305,18 @@ function assembly(id, add) {
 // Transparent cutouts fit both light library cards and dark full-size reels.
 // Orthographic framing uses all projected vertices instead of model extents.
 function render(id) {
-  const [azimuth, elevation] =
-    {
-      strata: [-122, 23],
-      biobean: [-65, 18],
-      reference: [-57, 25],
-      relay: [-54, 29],
-      climb: [-38, 26],
-      park: [-52, 31],
-      summit: [-67, 18],
-      capture: [-43, 28],
-      h2: [-53, 26],
-      hopper: [-40, 28],
-    }[id] || (archives.includes(id) ? [-48, 21] : [-46, 25]);
+  const [azimuth, elevation] = {
+    strata: [-122, 23],
+    biobean: [-65, 18],
+    reference: [-57, 25],
+    relay: [-54, 29],
+    climb: [-38, 26],
+    park: [-52, 31],
+    summit: [-67, 18],
+    capture: [-43, 28],
+    h2: [-53, 26],
+    hopper: [-40, 28],
+  }[id] || [-46, 25];
   const az = azimuth * rad,
     el = elevation * rad;
   const eye = vector(

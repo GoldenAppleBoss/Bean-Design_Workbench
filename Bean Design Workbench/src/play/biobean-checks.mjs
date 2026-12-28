@@ -114,10 +114,14 @@ assert.equal(v65.source, JSON.parse(read("BioBean-v6.5.step.json")).sha256);
 assert.notEqual(current.source, v65.source);
 assert.equal(selectBio(6.5), 6.5);
 const counts = JSON.parse(
-  fs.readFileSync(new URL("../bio/v5.4/counts.json", import.meta.url)),
+  fs.readFileSync(
+    new URL("../bio/check-data/v5.4-counts.json", import.meta.url),
+  ),
 );
 const metrics = JSON.parse(
-  fs.readFileSync(new URL("../bio/v5.4/metrics.json", import.meta.url)),
+  fs.readFileSync(
+    new URL("../bio/check-data/v5.4-metrics.json", import.meta.url),
+  ),
 );
 assert.equal(v64.source, JSON.parse(read("BioBean-v6.4.step.json")).sha256);
 assert.equal(current.source, JSON.parse(read("BioBean-v6.7.step.json")).sha256);
@@ -291,12 +295,14 @@ assert.equal(named("Guard threaded standoff").length, 6);
 const [liner] = named("Internal Seed liner");
 assert.equal(liner[6], "Lift");
 const numbers = JSON.parse(
-  fs.readFileSync(new URL("../bio/v5.4/ground.json", import.meta.url)),
+  fs.readFileSync(
+    new URL("../bio/check-data/v5.4-ground.json", import.meta.url),
+  ),
 );
 assert(numbers.deployed.Kicker[0] >= 30 && numbers.deployed.Intake[0] >= 20);
 const geometry = JSON.parse(
   fs.readFileSync(
-    new URL("../bio/v5.4/as-built-channel.json", import.meta.url),
+    new URL("../bio/check-data/v5.4-as-built-channel.json", import.meta.url),
   ),
 );
 assert.deepEqual(
@@ -332,7 +338,10 @@ const trimKg =
 assert(!current.parts.some(([id]) => +id >= 4301 && +id <= 4322));
 {
   const rows = fs
-    .readFileSync(new URL("../bio/v5.4/weigh-in.csv", import.meta.url), "utf8")
+    .readFileSync(
+      new URL("../bio/check-data/v5.4-weigh-in.csv", import.meta.url),
+      "utf8",
+    )
     .trim()
     .split(/\r?\n/)
     .slice(1);
@@ -710,7 +719,10 @@ function checkEnvelope(model, version = currentBio) {
       ? metrics
       : JSON.parse(
           fs.readFileSync(
-            new URL(`../bio/v${version}/metrics.json`, import.meta.url),
+            new URL(
+              `../bio/check-data/v${version}-metrics.json`,
+              import.meta.url,
+            ),
           ),
         );
   checkSwerve(model);

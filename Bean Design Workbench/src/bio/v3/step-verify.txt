@@ -1,3 +1,0 @@
-STEP 1000 placements 308 unique solid definitions 992 part IDs 1683 instanced solids
-Differences []
-SHA256 23e5dc594dc40c3749d62add95c275dacd2ee2517c13e8551440a9442695c955

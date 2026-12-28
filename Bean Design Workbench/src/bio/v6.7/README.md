@@ -21,4 +21,4 @@ The restored magazine loops 5022 and 5028 run at ±92 mm on the existing lower d
 
 This is a geometric retention check plus simulated feed trials. It does not establish loaded belt sag, grip, or resistance to a dynamic sideways ejection. Side support does not guarantee a badly skewed Seed will feed. Check tension and lateral tracking on hardware. The earlier size and low-grip limits still apply.
 
-Rebuild with `python src/bio/slim.py --floor` from the Workbench directory using the v6.4 source assets. Run `node src/play/floor-checks.mjs` and `node src/play/biobean-step-check.mjs 6.7`. Run the remaining [intake and match checks](../v6.6/README.md) from `src/play`.
+Rebuild with `python src/bio/slim.py --floor` from the Workbench directory using the v6.4 source assets. Run `node src/play/floor-checks.mjs` and `node src/play/biobean-step-check.mjs 6.7`. Run the remaining intake and match checks from `src/play` with `node test.mjs bio slim compact`.

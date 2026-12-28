@@ -1,2 +1,0 @@
-DXF in mm, 58 unique diameter 5.10 circular bores at Z=0. 40 perimeter and 18 interior.
-Flat 6061 pan STEP round trip: 1 solid, 1.5875 mm thick, 1169.27 g.

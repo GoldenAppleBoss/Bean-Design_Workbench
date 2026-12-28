@@ -10,7 +10,9 @@ import {
 import { barnTrack } from "./bio-motion.mjs";
 
 const route = JSON.parse(
-  fs.readFileSync(new URL("../bio/v5.4/route.json", import.meta.url)),
+  fs.readFileSync(
+    new URL("../bio/check-data/v5.4-route.json", import.meta.url),
+  ),
 ).run.path;
 assert.deepEqual(barnTrack, route);
 assert.equal(climbDuration, 6.25);

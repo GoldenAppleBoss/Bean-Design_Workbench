@@ -1,4 +1,3 @@
-import "./src/archived-finish.mjs";
 import { coverRevisions, bioSolids } from "./src/cover-index.mjs";
 import { record } from "./src/crystal/build.mjs";
 import { vault } from "./vault.mjs";

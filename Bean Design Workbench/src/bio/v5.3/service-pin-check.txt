@@ -1,5 +1,0 @@
-Empty launcher estimate 17.29 Nm, 43.40 mm pin radius, 398.3 N static tangential reaction.
-Receiver clears all Pitch parts at 67 samples, 0 to 33 degrees.
-Intake 0 pitch 33 deg, 381 axial positions clear, including 36 mm OD driver envelope.
-Intake 1 pitch 33 deg, 381 axial positions clear, including 36 mm OD driver envelope.
-Nominal fit only. Verify thread engagement, structure, access and load on a supported fixture.
