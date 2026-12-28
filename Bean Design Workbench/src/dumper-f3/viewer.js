@@ -29,12 +29,19 @@ const geos=M.mesh.map(([v,t])=>{
  const f=g.toNonIndexed();f.computeVertexNormals();g.dispose();return f
 })
 const groups={},pools={},batches=[],pal=['#475b65','#cc204b','#155d83','#8264ad','#008d87','#f1932d','#577f9b','#3ca893','#4062af','#ca5735','#13a6ad','#d09b2b']
+globalThis.BeanPanels.blacken(P)
 P.forEach((p,i)=>{(groups[p.group]??=[]).push(i);(pools[p.mesh+':'+p.alpha]??=[]).push(i)})
 const assembly=new T.Group();sc.add(assembly)
 for(let list of Object.values(pools)){
  const p=P[list[0]],b=new T.InstancedMesh(geos[p.mesh],p.alpha?clearStock(p.alpha):normal,list.length)
  b.frustumCulled=false;b.userData.list=list;b.userData.map=[];batches.push(b);assembly.add(b)
 }
+const sponsorPrints=globalThis.BeanDumperPanels.map(p=>{
+ const i=P.findIndex(o=>o.id===p.mountId),face=globalThis.BeanPanels.mark(T,p,1)
+ if(i<0)throw Error('Missing hopper leaf '+p.mountId)
+ assembly.add(face)
+ return {i,face}
+})
 globalThis.BeanFinish.apply(assembly,{edges:true,THREE:T})
 const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
 const temp=new T.Object3D(),busy=[],slow=[],sim=new Fuel(M)
@@ -66,6 +73,14 @@ const partNames=new Map(P.map(p=>[p.id,p.label]))
 const write=(el,value)=>{if(el.textContent!==String(value))el.textContent=value}
 function update(recolor=false){
  poses=DF.pose(M,q)
+ for(const {i,face} of sponsorPrints){
+  face.position.x=poses[i].pos[0]-P[i].pos[0]
+  face.visible=!hidden.has(i)
+  if(face.userData.section!==section){
+   face.material.clippingPlanes=section?[section]:[]
+   face.material.needsUpdate=true;face.userData.section=section
+  }
+ }
  if($('view').value==='Kicker cutaway')focusOnIntake()
  for(let b of batches){
   let n=0
@@ -101,7 +116,7 @@ function cut(){
  let normalV=new V()
  if(a)normalV.setComponent(a-1,a===2?1:-1)
  section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
- for(const m of new Set(batches.map(b=>b.material))){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
+ for(const m of new Set([...batches,...sponsorPrints.map(p=>p.face)].map(b=>b.material))){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
  for(const b of fuelMeshes)if(b.visible)sectionBall(b)
  dirty=true
 }

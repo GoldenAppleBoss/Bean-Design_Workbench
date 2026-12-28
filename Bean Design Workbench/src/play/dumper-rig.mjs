@@ -1,3 +1,6 @@
+import '../crystal/stickers.js'
+import '../sponsor-panels.js'
+import '../sponsor-dumper.js'
 import * as T from 'three'
 import {f3} from './dumper-f3.mjs'
 import DF from '../dumper-f3/motion.js'
@@ -65,6 +68,8 @@ function wheelLink(p){
 function batches(data,inspect,colors){
  if(!inspect&&cache.has(data))return cache.get(data)
  const assembly=JSON.parse(new TextDecoder().decode(data)),{parts,mesh,replay}=assembly,links=new Map(),axes=[]
+ globalThis.BeanPanels.blacken(parts)
+ const leaves=new Set(globalThis.BeanDumperPanels.map(p=>p.mountId))
  // The match rig is visual only. Engineering checks opt into CAD contacts explicitly.
  for(const p of parts){
   const [module,joint]=wheelLink(p)
@@ -76,7 +81,7 @@ function batches(data,inspect,colors){
   const tint=!inspect&&p.group==='Bumpers'&&['#d62942','#a61934'].includes(p.color)
   const vertical=p.spin==='drive'||p.spin==='steer'
   const edge=p.edge&&!inspect?p.mesh+':'+p.color:p.edge
-  const key=[p.motion,p.shoe,p.fourbar,edge,p.pitchIndex,p.slide,p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
+  const key=[leaves.has(p.id)?p.id:null,p.motion,p.shoe,p.fourbar,edge,p.pitchIndex,p.slide,p.spin,p.spin&&p.pos[0],p.spin&&p.pos[2],vertical&&p.pos[1],vertical&&p.angle,module,joint,p.alpha,frame,tint].join(':')
   if(!links.has(key))links.set(key,{rows:[],module,joint,frame,tint})
   links.get(key).rows.push(p)
  }
@@ -197,6 +202,8 @@ export function dumperRig(data,bot,updates,{skin,colors,inspect}){
    const [x,,z]=p.pos
    parent=pivot(parent,[p.spin,x,z].join(' '),[x,0,z],(link,b)=>link.rotation.y=(b.contactAngles?.[DF.shaft(p)]??rotation[p.spin](b))+(p.shoe&&p.spin==='kicker'?DF.linkage(b.hopper.angle).toe:0))
   }
+  const leaf=globalThis.BeanDumperPanels.find(panel=>panel.mountId===p.id)
+  if(leaf)body.add(globalThis.BeanPanels.mark(T,leaf,inch))
   parent.add(body)
  }
  return root

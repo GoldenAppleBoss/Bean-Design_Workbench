@@ -101,7 +101,7 @@ for(let [v,n] of Object.entries({all:'Complete assembly',hopper:'Hopper & roof',
 for(let b of master.parts){
  const [x,y,z]=b.size.map(n=>n/25.4);let g
  if(b.shape==='box')g=new T.BoxGeometry(x,y,z)
- else{let d=b.shape==='wheel'?y:x,l=b.shape==='post'?z:b.shape==='wheel'?x:y;g=new T.CylinderGeometry(d/2,d/2,l,96);if(b.shape==='post')g.rotateX(Math.PI/2);if(b.shape==='wheel')g.rotateZ(Math.PI/2)}
+ else{let d=b.shape==='wheel'?y:x,l=b.shape==='post'?z:b.shape==='wheel'?x:y;g=new T.CylinderGeometry(d/2,d/2,l,160);if(b.shape==='post')g.rotateX(Math.PI/2);if(b.shape==='wheel')g.rotateZ(Math.PI/2)}
  const obj=new T.Mesh(g,new T.MeshStandardMaterial({color:b.color,roughness:.64,metalness:.16}))
  obj.add(new T.LineSegments(new T.EdgesGeometry(g,25),edge))
  obj.castShadow=obj.receiveShadow=true;obj.userData=b;items.push(obj);scene.add(obj)

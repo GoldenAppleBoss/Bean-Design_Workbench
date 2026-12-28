@@ -17,12 +17,13 @@ for(const [id,m] of Object.entries(library)){
  chassis.inspect=true
  const root=await robot(b),program=profile(b)
  let n=0
- root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.position.count)n+=o.userData.records?.length||1})
+ root.traverse(o=>{if(o.isMesh&&!o.userData.decal&&!o.userData.accessory&&o.geometry.attributes.position.count)n+=o.userData.records?.length||1})
  if(id!=='dumper'&&master[id])assert.equal(n,master[id].length,id+' body count')
  const home={intake:100,compression:0,drive:0,pitch:0,leg:0,sequence:0,traverse:0}
  manualPose(b,home);applyPose(root,b)
  if(id==='dumper'){
   const {parts}=JSON.parse(gunzipSync(file('dumper-f3.bin')))
+  globalThis.BeanPanels.blacken(parts)
   const by=new Map(parts.map(p=>[p.id,p]))
   assert.equal(n,parts.length,'Dumper F3 body count')
   root.traverse(o=>{

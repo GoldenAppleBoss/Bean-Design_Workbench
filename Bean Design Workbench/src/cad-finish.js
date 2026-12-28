@@ -16,7 +16,7 @@
   const points=[],ids=[],lookup=new Map(),diagonals=new Map(),rails=new Map()
   for(let i=0;i<n;i++){
    const x=p[i*3],y=p[i*3+1],z=p[i*3+2]
-   const hash=(x||0).toFixed(7)+','+(y||0).toFixed(7)+','+(z||0).toFixed(7)
+   const hash=Math.round(x*1e7)+','+Math.round(y*1e7)+','+Math.round(z*1e7)
    if(!lookup.has(hash))lookup.set(hash,points.push([x,y,z])-1)
    ids.push(lookup.get(hash))
   }
@@ -55,43 +55,66 @@
    if(prev==null||next==null)continue
    const l=sub(points[a],points[prev]),v=sub(points[c],points[a]),r=sub(points[next],points[c])
    const v2=dot(v,v),cos=dot(l,v)/v2
-   if(!(cos>.855&&cos<.9975)||Math.abs(dot(r,v)/v2-cos)>.004||
+   if(!(cos>.806&&cos<.9991)||Math.abs(dot(r,v)/v2-cos)>.004||
       Math.abs(dot(l,l)/v2-1)>.012||Math.abs(dot(r,r)/v2-1)>.012)continue
    const delta=sub(l,r)
    if(Math.abs(dot(delta,delta)/v2-4*(1-cos*cos))>.008)continue
    const half=Math.sqrt((1+cos)*.5)
    const offset=delta.map(x=>x/(8*half*(1+half)))
-   for(const k of [key(a,c),key(b,d),diag])split.set(k,offset)
+   // At each quarter-chord use the circle sagitta, not a linear
+   // subdivision. Reuse on both rails, the shared diagonal and end caps.
+   const quarter=.75*(1+half)/(Math.sqrt(.75+.25*half*half)+half)
+   const arc={offset,quarter}
+   for(const k of [key(a,c),key(b,d),diag])split.set(k,arc)
   }
   if(!split.size)return
-  const positions=Array.from(p),indices=[],parents=[],midpoints=new Map()
-  function midpoint(a,b){
-   const k=key(ids[a],ids[b]),o=split.get(k)
-   if(!o)return -1
+  const positions=Array.from(p),indices=[],parents=[],samples=new Map()
+  function edge(a,b){
+   const arc=split.get(key(ids[a],ids[b]))
+   if(!arc)return
    const raw=key(a,b)
-   if(midpoints.has(raw))return midpoints.get(raw)
-   const j=positions.length/3
-   for(let l=0;l<3;l++)positions.push((p[3*a+l]+p[3*b+l])*.5+o[l])
-   midpoints.set(raw,j);parents.push(a,b);return j
+   let first=samples.get(raw)
+   if(first==null){
+    const u=Math.min(a,b),v=Math.max(a,b)
+    first=positions.length/3;samples.set(raw,first)
+    for(let j=1;j<=3;j++){
+     const f=j*.25,sag=j===2?1:arc.quarter
+     for(let l=0;l<3;l++)positions.push(p[3*u+l]*(1-f)+p[3*v+l]*f+arc.offset[l]*sag)
+     parents.push(u,v,f)
+    }
+   }
+   return a<b?[first,first+1,first+2]:[first+2,first+1,first]
   }
+  // Stitch adjacent chord stations. Never span the old flat diagonal.
+  function strip(a,b,c,x,y){
+   let u=x[2],v=y[0]
+   indices.push(b,v,u)
+   for(let k=1;k<4;k++){
+    const f=k===3?a:x[2-k],g=k===3?c:y[k]
+    indices.push(u,v,g,u,g,f);u=f;v=g
+   }
+  }
+  function fan(a,b,c,x){indices.push(a,x[0],c,x[0],x[1],c,x[1],x[2],c,x[2],b,c)}
+  function corner(a,x,y){indices.push(a,x[0],y[2],x[0],x[1],y[1],x[0],y[1],y[2])}
   for(let i=0;i<m;i+=3){
    const a=t?t[i]:i,b=t?t[i+1]:i+1,c=t?t[i+2]:i+2
-   const x=midpoint(a,b),y=midpoint(b,c),z=midpoint(c,a)
-   function two(a,b,c,x,y){indices.push(a,x,c,x,y,c,x,b,y)}
-   if(x>=0&&y>=0&&z>=0)indices.push(a,x,z,b,y,x,c,z,y,x,y,z)
-   else if(x>=0&&y>=0)two(a,b,c,x,y)
-   else if(y>=0&&z>=0)two(b,c,a,y,z)
-   else if(z>=0&&x>=0)two(c,a,b,z,x)
-   else if(x>=0)indices.push(a,x,c,x,b,c)
-   else if(y>=0)indices.push(b,y,a,y,c,a)
-   else if(z>=0)indices.push(c,z,b,z,a,b)
+   const x=edge(a,b),y=edge(b,c),z=edge(c,a)
+   if(x&&y&&z){
+    corner(a,x,z);corner(b,y,x);corner(c,z,y)
+    indices.push(x[1],y[1],z[1])
+   }else if(x&&y)strip(a,b,c,x,y)
+   else if(y&&z)strip(b,c,a,y,z)
+   else if(z&&x)strip(c,a,b,z,x)
+   else if(x)fan(a,b,c,x)
+   else if(y)fan(b,c,a,y)
+   else if(z)fan(c,a,b,z)
    else indices.push(a,b,c)
   }
   return {positions:new Float32Array(positions),indices,parents}
  }
  function polished(g,limit){
   const attr=g.attributes.position
-  if(!attr||attr.version||g.index?.version||attr.isInterleavedBufferAttribute||
+  if(!attr||attr.isInterleavedBufferAttribute||
      g.drawRange.start||g.drawRange.count!==Infinity||g.isInstancedBufferGeometry||
      Object.keys(g.morphAttributes||{}).length)return g
   if(surfaces.has(g))return surfaces.get(g)
@@ -108,8 +131,8 @@
    if(source.isInterleavedBufferAttribute||source.count!==attr.count)return g
    const w=source.itemSize,buf=new source.array.constructor(w*positions.length/3)
    buf.set(source.array)
-   for(let i=0;i<parents.length;i+=2)for(let j=0;j<w;j++)
-    buf[(attr.count+i/2)*w+j]=(source.array[parents[i]*w+j]+source.array[parents[i+1]*w+j])*.5
+   for(let i=0;i<parents.length;i+=3)for(let j=0;j<w;j++)
+    buf[(attr.count+i/3)*w+j]=source.array[parents[i]*w+j]*(1-parents[i+2])+source.array[parents[i+1]*w+j]*parents[i+2]
    display.setAttribute(name,new source.constructor(buf,w,source.normalized))
   }
   display.deleteAttribute('normal');display.computeVertexNormals()
@@ -144,7 +167,7 @@
   // normal attribute at all and must retain derivative shading.
   const line={value:+edges},prior=mat.onBeforeCompile,cache=mat.customProgramCacheKey()
   installed.set(mat,line)
-  mat.customProgramCacheKey=()=>cache+'/bean-cad-1'
+  mat.customProgramCacheKey=()=>cache+'/bean-cad-2'
   mat.onBeforeCompile=function(shader,...args){
    prior.call(this,shader,...args)
    shader.uniforms.beanInk=line
@@ -155,19 +178,24 @@
     'if(dot(beanNormal,beanNormal)>.000001){ vec3 smoothCAD=normalize(beanNormal)*(gl_FrontFacing?1.:-1.); if(dot(smoothCAD,nCAD)>.967)nCAD=smoothCAD; }',
     'float keyCAD = max(0.,dot(nCAD,normalize(vec3(-.46,.74,.58))));',
     'float fillCAD = max(0.,dot(nCAD,normalize(vec3(.78,.34,.41))));',
-    'float specCAD = .109*pow(max(0.,dot(nCAD,normalize(vec3(-.32,.52,.84)))),32.) + .055*pow(fillCAD,16.);',
-    'vec3 stockCAD = diffuseColor.rgb*(.265 + .64*keyCAD + .36*fillCAD + .09*abs(nCAD.z)) + vec3(specCAD);',
+    'float specCAD = .164*pow(max(0.,dot(nCAD,normalize(vec3(-.32,.52,.84)))),40.) + .077*pow(fillCAD,20.);',
+    'float rimCAD=pow(1.-clamp(abs(nCAD.z),0.,1.),3.);',
+    'float stripCAD=pow(max(0.,dot(nCAD,normalize(vec3(.62,.21,.76)))),72.);',
+    'vec3 stockCAD = diffuseColor.rgb*(.19 + .78*keyCAD + .36*fillCAD + .105*abs(nCAD.z)) + vec3(specCAD) + vec3(.81,.9,1.)*(.082*rimCAD+.084*stripCAD);',
     'float contourCAD = smoothstep(.02,.19,abs(nCAD.z));',
-    'outgoingLight = mix(outgoingLight,stockCAD,.72)*mix(1.,.24+.76*contourCAD,beanInk);',
+    'outgoingLight = mix(outgoingLight,stockCAD,.81)*mix(1.,.18+.82*contourCAD,beanInk);',
     '#include <opaque_fragment>'
    ].join('\n'))
   }
   mat.needsUpdate=true
  }
- function apply(root,{edges=true,limit=18000}={}){
+ function apply(root,{edges=true,limit=27000}={}){
   root.traverse(o=>{
    if(!o.isMesh)return
-   budgets.set(o,limit)
+   // A static part may have a non-zero version after conversion to SI.
+   // Record the installed state once. Never reuse it after a deformation.
+   const g=o.geometry
+   if(!budgets.has(o)&&limit&&!o.userData.decal)budgets.set(o,{limit,g,pos:g.attributes.position,idx:g.index,version:g.attributes.position?.version,indexVersion:g.index?.version})
    for(const mat of [].concat(o.material))finish(mat,edges)
   })
  }
@@ -193,10 +221,13 @@
     'float Z(vec2 p){ float t=texture2D(distances,p).x; float n=clipRange.x,f=clipRange.y;',
     ' return parallel>0.5 ? mix(n,f,t) : n*f/(f-t*(f-n)); }',
     'float crease(vec2 d,float z,float unit){float a=Z(v+d)-z,b=Z(v-d)-z;',
-    ' return smoothstep(.48,1.9,abs(a+b)/(unit+.35*min(abs(a),abs(b))));}',
+    ' return smoothstep(.4,1.7,abs(a+b)/(unit+.35*min(abs(a),abs(b))));}',
     'void main(){ vec4 ink=texture2D(paint,v);float z=Z(v);',
     ' float unit=worldPixel*(parallel>.5?1.:z);',
     ' float line=z>=clipRange.y*.999?0.:max(crease(vec2(pixel.x,0.),z,unit),crease(vec2(0.,pixel.y),z,unit));',
+    ' if(z<clipRange.y*.999){',
+    '  line=max(line,.84*max(crease(pixel,z,unit*1.414),crease(vec2(pixel.x,-pixel.y),z,unit*1.414)));',
+    ' }',
     // A match uses the physical chassis positions to fade ink outside
     // the robots. Keep the carpet, loose fuel and field markings clean.
     ' if(arena && line>0.){',
@@ -207,7 +238,7 @@
     '   fade=max(fade,side*smoothstep(-.04,.07,delta.z));}',
     '  line*=fade*.84;',
     ' }',
-    ' ink.rgb=mix(ink.rgb,vec3(.002,.003,.005)*ink.a,line*.90);gl_FragColor=ink;',
+    ' ink.rgb=mix(ink.rgb,vec3(.002,.003,.005)*ink.a,line*.94);gl_FragColor=ink;',
     '#include <colorspace_fragment>',
     '}'
    ].join('\n')
@@ -242,8 +273,12 @@
   const saved=[]
   try{
    root.traverseVisible(o=>{
-    if(!o.isMesh||!budgets.get(o)||Array.isArray(o.material))return
-    const orig=o.geometry,display=polished(orig,budgets.get(o))
+    const budget=budgets.get(o)
+    if(!budget||Array.isArray(o.material))return
+    const orig=o.geometry
+    if(orig!==budget.g||orig.attributes.position!==budget.pos||orig.index!==budget.idx||
+       budget.pos?.version!==budget.version||orig.index?.version!==budget.indexVersion)return
+    const display=polished(orig,budget.limit)
     if(orig!==display){saved.push([o,orig]);o.geometry=display}
    })
    return run()

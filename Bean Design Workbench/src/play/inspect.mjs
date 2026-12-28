@@ -37,7 +37,7 @@ export async function inspect(){
   const run=({pair:'intake',seed:'score',door:'door',climb:'climb'})[params.get('run')]||'cad'
   location.replace('../assets/robots/cad-biobean.html#'+run);return
  }
- if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27panels');location.replace('Onyx-27.html?'+q+location.hash);return}
+ if(id==='strata'){const q=new URLSearchParams(location.search);if(q.has('run')&&!q.has('field'))q.set('field','1');q.set('v','27finish2');location.replace('Onyx-27.html?'+q+location.hash);return}
  if(id==='op25'&&!params.has('lite')){location.replace('lightning/index.html'+location.search+location.hash);return}
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
@@ -84,7 +84,7 @@ export async function inspect(){
    const q=new URLSearchParams(params);q.set('rev',n)
    return link('?'+q,n===currentBio?'Current v'+revisionLabel(n):'v'+revisionLabel(n)+' archive')
   }).join(' ')
-  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated<br>'+note+'</p>'+links
+  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(version===6.7?' before sponsor kit (adds about 0.21 kg)':'')+'<br>'+note+'</p>'+links
  }
  if(dumper)$('#sources').innerHTML+=link('Dumper-F3.html','Full Dumper F3 CAD')+link('Dumper-F3.html?export=step','Export STEP')
  if(summit){
@@ -100,6 +100,12 @@ export async function inspect(){
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
  const projectKey=({biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
  if(legacySummit)$('#sources').innerHTML='<p>Archived 716-body match model.</p>'+link('?inspect=summit','Open Summit H')
+ if(!window.BIO_LOCAL&&(summit||bio&&root.userData.bio.version===6.7)){
+  const accessory='../assets/robots/'+id+'-sponsors.step'
+  $('#sources').innerHTML+='<p>Base CAD and BOM exclude the removable sponsor kit. Insert its STEP at the assembly origin.</p>'
+  const a=document.createElement('a')
+  a.href=accessory;a.download='';a.textContent='Sponsor kit STEP';$('#sources').append(a)
+ }
  if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}
@@ -107,7 +113,7 @@ export async function inspect(){
   const p=new V(),mat=new T.Matrix4()
   root.traverseVisible(o=>{
    const g=o.geometry,a=g?.attributes.position
-   if(!o.isMesh||o.userData.serviceTool||!a||a.count<3||o.material?.visible===false)return
+   if(!o.isMesh||o.userData.serviceTool||o.userData.decal||!a||a.count<3||o.material?.visible===false)return
    for(let i=0;i<(o.isInstancedMesh?o.count:1);i++){
     if(o.isInstancedMesh){o.getMatrixAt(i,mat);mat.premultiply(o.matrixWorld)}
     else mat.copy(o.matrixWorld)
@@ -138,7 +144,7 @@ export async function inspect(){
  }
  const parts=[],batch=[],groups=new Map(),fold=new Set(),marks=new T.Group()
  scene.add(marks)
- root.traverse(obj=>{if(obj.isMesh)batch.push(obj)})
+ root.traverse(obj=>{if(obj.isMesh&&!obj.userData.decal)batch.push(obj)})
  for(const obj of batch){
   let geo=obj.geometry
   const upload=obj.userData.ranges
@@ -437,6 +443,7 @@ export async function inspect(){
   for(const p of parts){
    const {body,orig,mat}=p,ghost=ghosts.has(p.i),picked=chosen.has(p.i)
    body.visible=!hidden.has(p.i)
+   for(const child of body.children)if(child.userData.decal)child.visible=!ghost&&!picked&&!state.colour
    const source=(catalog?p.native:p.sheet)?0x137cb3:(catalog?p.supplier:p.bought)?0x06a586:0xb49869
    const tone=picked?0xff911e:[null,source,p.error==null?0xadb9c8:Math.abs(p.error)>3?0xd24834:0x07996b,palettes[groups.get(p.group)%palettes.length]][state.colour]
    const colors=tone==null&&orig.vertexColors
@@ -510,7 +517,7 @@ export async function inspect(){
   else html+='<p>'+(focus?'No separate body linked. See drawing for this item.':'Pick a face or search the assembly. Shift-click to add parts.')+'</p>'
   if(p?.r.review){
    const [msg,ref,url]=p.r.review
-   html+='<p>'+esc(p.r.mat)+' · '+Number(p.r.g).toFixed(1)+' g estimated<br>'+esc(p.r.link)+(p.r.spin?' / '+esc(p.r.spin):'')+'</p><p>'+esc(msg)+'</p>'
+   html+='<p>'+esc(p.r.mat)+' · '+(p.r.g==null?'accessory':Number(p.r.g).toFixed(1)+' g estimated')+'<br>'+esc(p.r.link)+(p.r.spin?' / '+esc(p.r.spin):'')+'</p><p>'+esc(msg)+'</p>'
    if(ref)html+='<p>'+esc(ref)+'</p>'
    if(!catalog&&!summit&&/^https?:\/\//i.test(url))html+=link(url,'Family reference')
    if(p.supplier)html+=link(p.supplier,'Supplier')

@@ -13784,8 +13784,8 @@ float k=max(dot(n,normalize(vec3(-.48,.72,.50))),0.);
 float rim=max(dot(n,normalize(vec3(.85,.49,.18))),0.);
 float sky=max(dot(n,normalize(vec3(0.,.89,.45))),0.);
 float fr=pow(1.-clamp(dot(n,e),0.,1.),4.);
-float light=.46+.45*k+.22*rim+.19*sky;
-float glint=.20*pow(rim,18.)+.13*pow(k,24.)+.067*fr+.05*pow(sky,10.)+.008;
+float light=.39+.52*k+.235*rim+.205*sky;
+float glint=.25*pow(rim,20.)+.172*pow(k,28.)+.086*fr+.071*pow(sky,10.)+.008;
 o=vec4(c*light+vec3(.93,1.,1.08)*glint,1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86+.14*k)+vec3(.12)*(1.-fr); }`, ghost: fl + "void main(){ cut(); vec3 n=normalize(vN); float r=1.-abs(n.z); o=vec4(.32,.38,.45,.035+.16*r*r); }", edge: fl + "uniform float edgeA; void main(){ cut(); o=vec4(.02,.03,.05,edgeA); }", pick: fl + "void main(){ cut(); o=vec4(vId+1.,vF,-vV.z,1.); }" }, pl = (i, t = {}) => new Ue({ glslVersion: ji, uniforms: We, vertexShader: wx(i).replace("precision highp float; precision highp int;", ""), fragmentShader: Tx[i].replace("precision highp float; precision highp int;", ""), side: dn, ...t });
   // CPU rendering when WebGL2 is unavailable. Use the same pose, instance
   // matrices, material table and dynamic belt and game-piece buffers.
@@ -13846,7 +13846,7 @@ o=vec4(c*light+vec3(.93,1.,1.08)*glint,1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86
         for(const id of g.ids){
           if(!qe[id])continue;
           const a=id*16+12,selected=We.selItem.value===id;
-          draw(geo,Bi[id],g.coarse||g.full,id,selected?1:na[a],selected?.54:na[a+1],selected?.12:na[a+2],qe[id]===2)
+          draw(geo,Bi[id],xt("quality").value==="fast"&&g.coarse||g.full,id,selected?1:na[a],selected?.54:na[a+1],selected?.12:na[a+2],qe[id]===2)
         }
       }
       for(const [item,c] of [[En?.P.coral,[.96,.96,.94]],[En?.P.algae,[.08,.71,.62]]]){
@@ -13915,6 +13915,25 @@ o=vec4(c*light+vec3(.93,1.,1.08)*glint,1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86
         }
         o.tint = new _e(d, 4, true);
       } else o.tint = new Yi(new Uint8Array(r * 4).fill(255), 4, true);
+      // Preserve the STEP face IDs, edge table and dynamic belt buffers.
+      // The original vertex prefix remains valid for explicit motion LOD.
+      const patch=!a&&globalThis.BeanFinish?.arcs(o.position.array,l.array,15000)
+      if(patch){
+        const {positions,indices,parents}=patch
+        o.position=new _e(positions,3)
+        l=new _e(new Uint32Array(indices),1)
+        for(const name of ['nrm','face','tint']){
+          const attr=o[name]
+          if(attr.isInstancedBufferAttribute)continue
+          const v=attr.array,w=attr.itemSize,out=new v.constructor(positions.length/3*w)
+          out.set(v)
+          for(let j=0;j<parents.length;j+=3){
+            const [u,b,f]=[parents[j],parents[j+1],parents[j+2]]
+            for(let q=0;q<w;q++)out[v.length+j/3*w+q]=name==='nrm'?v[u*w+q]*(1-f)+v[b*w+q]*f:v[(f<.5?u:b)*w+q]
+          }
+          o[name]=new _e(out,w,attr.normalized)
+        }
+      }
       let c = (g) => {
         let d = new Is();
         for (let x in o) d.setAttribute(x, o[x]);
@@ -13962,7 +13981,7 @@ o=vec4(c*light+vec3(.93,1.,1.08)*glint,1.); if(vL.r+vL.g+vL.b>.01) o.rgb=vL*(.86
     nh = false;
     const mode=xt("quality").value;
     const state=En?.S;
-    const fast=mode==="fast" || (mode==="auto" && (ir || oi || state?.run || state?.power || state?.play || state?.shot || Object.values(state?.hand||{}).some(Boolean)));
+    const fast=mode==="fast" || (mode==="auto" && (state?.run || state?.power || state?.play || state?.shot || Object.values(state?.hand||{}).some(Boolean)));
     for(const group of Xd){
       const idx=fast && group.coarse || group.full;
       group.solid.geometry.setIndex(idx);

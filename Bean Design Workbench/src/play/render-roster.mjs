@@ -145,8 +145,8 @@ function render(model,id,park){
    const sun=Math.max(0,-.48*nx-.72*ny+.5*nz)
    const rim=Math.max(0,.85*nx-.49*ny+.18*nz)
    const sky=Math.max(0,.45*nz-.89*ny)
-   const light=.46+.45*sun+.22*rim+.19*sky
-   const glint=51*rim**18+33*sun**24+17*(1-nz)**4+13*sky**10+2
+   const light=.39+.52*sun+.235*rim+.205*sky
+   const glint=64*rim**20+44*sun**28+22*(1-nz)**4+18*sky**10+2
    const col=[Math.min(255,(color>>16)*light+.93*glint),Math.min(255,((color>>8)&255)*light+glint),Math.min(255,(color&255)*light+1.08*glint)]
    const x0=Math.ceil(Math.min(a.x,b.x,d.x)),x1=Math.floor(Math.max(a.x,b.x,d.x)),y0=Math.ceil(Math.min(a.y,b.y,d.y)),y1=Math.floor(Math.max(a.y,b.y,d.y))
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){

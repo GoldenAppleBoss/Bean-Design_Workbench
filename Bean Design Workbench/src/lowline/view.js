@@ -97,6 +97,16 @@ for(let b of model.parts){
  entries.push(x);byId.set(b.id,x)
 }
 // Finish rigid parts once. The field, decals and deformable pieces stay separate.
+const guards=globalThis.BeanLowlinePanels.map(panel=>{
+ const mount=new T.Group();group.add(mount)
+ globalThis.BeanPanels.install(T,mount,panel,1/25.4)
+ return {mount,side:panel.side}
+})
+const guardParts=guards.flatMap(({mount})=>mount.children.map(o=>{
+ const rec=o.userData.records[0]
+ return {id:rec.studyId,center:rec.centerMM,kg:rec.g/1000}
+}))
+const kitKg=guardParts.reduce((total,part)=>total+part.kg,0)
 globalThis.BeanFinish.apply(group,{edges:true,THREE:T})
 const balls=[]
 for(let i=0;i<6;i++){
@@ -152,6 +162,7 @@ function apply(){
  let f=clip?.frames[frame]||{arm:+($('arm')?.value||0)/100},a=f.arm||0,h=f.up||0,ext=f.extension||0
  const filter=$('filter').value
  const spin={grip:0,meter:1,right:2,left:3,upper:4,lower:5,kick:6}
+ for(const {mount,side} of guards)mount.visible=(!cut||side>0)&&filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
   o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
@@ -243,7 +254,7 @@ function toggle(){
  playing=true;start=0;$('play').textContent='Pause';requestAnimationFrame(tick)
 }
 const choose=(label,id,list)=>'<label>'+label+'<select id="'+id+'">'+list.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>'
-const options=()=>climb()?{level:mode,parts:model.parts,fault:$('fault').value,ratio:+$('ratio').value,voltage:+$('voltage').value}:
+const options=()=>climb()?{level:mode,parts:model.parts.concat(guardParts),fault:$('fault').value,ratio:+$('ratio').value,voltage:+$('voltage').value}:
  {stowAt:$('stow').value==='request'?3:undefined,count:+$('count').value,drive:+$('drive').value,diameter:+$('diameter').value,mode:$('plan').value,offset:+$('offset').value,fault:$('fault').value,mu:+$('grip').value,rpm:+$('rpm').value}
 function csv(id,rows){
  let q=$(id)
@@ -324,8 +335,8 @@ function open(next){
    span=(hinge?14:12)*Math.max(1,canvas.clientHeight/Math.max(1,canvas.clientWidth))
    apply();paint()
   }
-  const mb=model.massBudget
-  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The X60 drives two 4:1 PlanetaryX cartridges, then 20-to-60 and 20-to-40 spur pairs. Open drivetrains hides the near plates for inspection.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
+  const mb=model.massBudget,dry=mb.dryLb+kitKg/.45359237
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length+guardParts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(dry,2)+' lb')+row('Below 100 lb',fmt(100-dry,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Dry includes both sponsor guards and the hardware and wiring reserve. The base BOM excludes the guard kit. Operating adds bumpers and battery. The X60 drives two 4:1 PlanetaryX cartridges, then 20-to-60 and 20-to-40 spur pairs. Open drivetrains hides the near plates for inspection.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
  }else{
   $('solve').onclick=solve
   if($('flight'))$('flight').onclick=()=>fit('flight')

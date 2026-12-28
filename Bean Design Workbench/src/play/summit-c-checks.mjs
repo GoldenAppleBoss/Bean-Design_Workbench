@@ -8,7 +8,12 @@ import '../../dist/assets/lowline/low-fabricated-h.js'
 const dist=path=>readFileSync(new URL('../../dist/'+path,import.meta.url),'utf8')
 const model=JSON.parse(dist('assets/lowline/summit-h.json'))
 const root=buildSummit(model,globalThis.LowFabricated,globalThis.LowVendor)
-const records=root.children.map(body=>body.userData.records[0])
+const records=root.children.filter(o=>!o.userData.accessory).map(body=>body.userData.records[0])
+const additions=root.children.filter(o=>o.userData.accessory)
+assert.equal(additions.length,34)
+assert.equal(new Set(additions.map(o=>o.userData.records[0].studyId)).size,34)
+assert.equal(additions.filter(o=>o.children.some(c=>c.userData.decal)).length,2)
+assert.ok(Math.abs(additions.reduce((s,o)=>s+o.userData.records[0].g,0)-680.17)<.04)
 assert.equal(records.length,1053)
 assert.equal(new Set(records.map(r=>r.studyId)).size,1053)
 assert.equal(records.filter(r=>r.review[2]).length,175)
@@ -20,6 +25,10 @@ for(const fraction of [50,100,0,100]){
  root.pose({intake:fraction})
  for(const [i,body] of root.children.entries()){
   if(fraction===0)assert.ok(body.position.equals(stowed[i]))
+  if(body.userData.accessory){
+   assert.ok(body.position.equals(stowed[i]))
+   continue
+  }
   const p=model.parts[i]
   if(fraction===100&&['Guard-tube','kick-tread','nose-tread','bridge-tread','crest-tread','bend-tread'].includes(p.id))
    assert.ok(body.position.distanceTo(new Vector3(...p.work_center).multiplyScalar(.001))<1e-6,p.id)

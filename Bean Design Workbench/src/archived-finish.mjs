@@ -46,7 +46,7 @@ function patchViewer(source,bio) {
   } else {
     // Cylinders here are parametric. Generate the finer wall and end caps
     // directly. Preserve item ordering, motion parents and child slots.
-    replace('CylinderGeometry(d/2,d/2,l,44)','CylinderGeometry(d/2,d/2,l,96)')
+    replace('CylinderGeometry(d/2,d/2,l,44)','CylinderGeometry(d/2,d/2,l,160)')
     replace('const balls=new T.Group()',`edge.visible=!ren.capabilities.isWebGL2
 for(const solid of items)globalThis.BeanFinish.apply(solid,{edges:true,limit:0})
 const balls=new T.Group()`)
@@ -67,6 +67,7 @@ function finishPage(name,html,inline,bio) {
   if(view<0||end<start||marker>view)throw Error('Unexpected archive structure in '+name)
   let code=html.slice(start,end)
   if(marker<0)code=patchViewer(code,bio)
+  if(!bio)code=code.replace('CylinderGeometry(d/2,d/2,l,96)','CylinderGeometry(d/2,d/2,l,160)')
   if(!code.includes('globalThis.BeanFinish.draw('))throw Error('Missing CAD render pass in '+name)
   new Script(code,{filename:name})
   return html.slice(0,marker<0?view:marker)+tag+'<script>'+code+html.slice(end)
@@ -93,13 +94,13 @@ fs.writeFileSync(historyFile,JSON.stringify(history,null,1)+'\n')
 // Downloadable studies are immutable, content-addressed offline documents.
 // A revised helper produces a new URL and byte count. Preserve old URLs for
 // saved links and keep each manifest's non-viewer entries byte-identical.
-for(const registry of ['climb','secure','relay-assets']) {
+for(const registry of ['climb','secure','relay-assets','lowline']) {
   const manifest=new URL(registry+'.json',import.meta.url)
   const original=fs.readFileSync(manifest,'utf8')
   let json=original
   for(const {url,size} of Object.values(JSON.parse(original).files)) {
     if(!url?.endsWith('.html'))continue
-    if(!/^assets\/(climb|secure|relay)\/\w+-[a-f0-9]{12}\.html$/.test(url))throw Error('Bad CAD path '+url)
+    if(!/^assets\/(climb|secure|relay|lowline)\/\w+-[a-f0-9]{12}\.html$/.test(url))throw Error('Bad CAD path '+url)
     const resolve=file=>new URL('../dist/'+file,import.meta.url)
     const html=finishPage(url,fs.readFileSync(resolve(url),'utf8'),true,false).replace(/[ \t]+$/gm,'')
     const digest=createHash('sha256').update(html).digest('hex').slice(0,12)

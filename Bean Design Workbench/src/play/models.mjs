@@ -1,3 +1,6 @@
+import '../crystal/stickers.js'
+import '../sponsor-panels.js'
+import '../sponsor-lowline.js'
 import {gateParts} from './summit-fire.mjs'
 import {otherDetail} from './other-detail.mjs'
 import {reefDetail} from './reef-detail.mjs'
@@ -252,6 +255,7 @@ function studyMesh(b,parts,steps,profiles={}){
   body.userData.records?.forEach((r,i)=>Object.assign(r,{assembly:rows[i].assembly,studyId:rows[i].id,beltPath:rows[i].beltPath}))
   return body
  }
+ if(b.m.id==='summit'&&!chassis.inspect)for(const p of globalThis.BeanLowlineMatchPanels||[])globalThis.BeanPanels.install(T,root,p,.001)
  const chassisFrame=make(frame)
  chassisFrame.userData.frame=true
  root.add(make(bases),chassisFrame)

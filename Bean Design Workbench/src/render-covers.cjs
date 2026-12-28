@@ -26,40 +26,27 @@ const transform = (p,a,scale=1,order='ZYX') => new T.Matrix4()
 // guard as the inspector. Containment depth implements the canvas even-odd
 // rule, including isolated islands inside the counters of a letter.
 require('./crystal/stickers.js')
+require('./sponsor-biobean.js')
+require('./sponsor-lowline.js')
+require('./sponsor-dumper.js')
+require('./sponsor-panels.js')
 function onyxDecal(add,vertices,matrix,side) {
-  const bounds = new T.Box3().setFromArray(vertices)
-  const y = (side<0?bounds.min.y:bounds.max.y) + side*.0001
-  const verts=[],triangles=[]
-  function inside(p,ring) {
-    let hit=false
-    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-      const a=ring[j],b=ring[i]
-      if((a.y>p.y)!==(b.y>p.y) && p.x < a.x+(p.y-a.y)*(b.x-a.x)/(b.y-a.y))hit=!hit
-    }
-    return hit
-  }
-  for(const {paths,x,z,w,h} of globalThis.BeanStickers.onyx(side)){
-    const rings=paths.map(path=>path.map(([u,v])=>new T.Vector2(x+w*u,z+h*v)))
-    const contours=rings.map(points=>({points,area:Math.abs(T.ShapeUtils.area(points)),depth:0,holes:[]}))
-      .sort((a,b)=>b.area-a.area)
-    for(let i=0;i<contours.length;i++){
-      const c=contours[i]
-      for(let j=i-1;j>=0;j--){
-        const parent=contours[j]
-        if(!inside(c.points[0],parent.points))continue
-        c.depth=parent.depth+1
-        if(c.depth%2)parent.holes.push(c.points)
-        break
-      }
-    }
-    for(const {points,holes,depth} of contours)if(!(depth%2)){
-      const base=verts.length/3
-      const faces=T.ShapeUtils.triangulateShape(points,holes)
-      for(const ring of [points,...holes])for(const p of ring)verts.push(p.x,y,p.y)
-      for(const [a,b,c] of faces)triangles.push(base+a,base+b,base+c)
-    }
-  }
-  add(verts,triangles,matrix,'#ffffff',1,true)
+  const bounds=new T.Box3().setFromArray(vertices)
+  const y=(side<0?bounds.min.y:bounds.max.y)+side*.0001
+  const g=globalThis.BeanPanels.graphics(T,globalThis.BeanStickers.onyx(side),y)
+  add(g.attributes.position.array,g.index.array,matrix,'#ffffff',1,true)
+}
+function accessories(root,add) {
+  root.updateMatrixWorld(true)
+  root.traverse(o=>{
+    if(!o.userData.accessory&&!o.userData.decal)return
+    const g=o.geometry,a=g.attributes.position
+    const index=g.index?.array??Uint32Array.from({length:a.count},(_,i)=>i)
+    const mat=o.matrixWorld.clone()
+    // Software depth buffer equivalent to the interactive polygon offset.
+    if(o.userData.decal)mat.elements[13]+=Math.sign(a.getY(0))*Math.min(.003,Math.abs(a.getY(0))*.00008)
+    add(a.array,index,mat,'#'+o.material.color.getHexString(),1,!!o.userData.decal)
+  })
 }
 
 function assembly(id, add) {
@@ -93,7 +80,9 @@ function assembly(id, add) {
     require('../dist/assets/lowline/low-vendor-h.js')
     const robot=buildSummit(JSON.parse(inputs('../dist/assets/lowline/summit-h.json')),globalThis.LowFabricated,globalThis.LowVendor)
     robot.updateMatrixWorld(true)
+    accessories(robot,add)
     for(const o of robot.children){
+      if(o.userData.accessory)continue
       const g=o.geometry,attr=g.attributes
       const idx=g.index?.array??Uint32Array.from({length:attr.position.count},(_,i)=>i)
       const colors=attr.color&&new Uint32Array(attr.color.count)
@@ -114,12 +103,25 @@ function assembly(id, add) {
     }
   } else if (id==='reference') {
     const model = gzipJson('dumper-f3/model.json.gz')
+    globalThis.BeanPanels.blacken(model.parts)
     const mounted = pose(model,{fold:0})
+    const group=new T.Group()
+    for(const p of globalThis.BeanDumperPanels){
+      const i=model.parts.findIndex(q=>q.id===p.mountId),face=globalThis.BeanPanels.mark(T,p,1)
+      face.position.x=mounted[i].pos[0]-model.parts[i].pos[0]
+      group.add(face)
+    }
+    accessories(group,add)
     model.parts.forEach(({mesh,color,alpha},i)=>{
       const {pos,angle} = mounted[i]
       add(...model.mesh[mesh],transform(pos,angle,.001,'XYZ'),color,alpha)
     })
   } else if (id.startsWith('biobean')) {
+    if(id==='biobean'&&currentBio===6.7){
+      const group=new T.Group()
+      for(const p of globalThis.BeanBioPanels)globalThis.BeanPanels.install(T,group,p,1)
+      accessories(group,add)
+    }
     // Use the full occurrence meshes, including bearings and hardware. The
     // optional play LOD is for six-robot matches only.
     const model = gzipJson('../dist/play/biobean'+(id==='biobean'?currentBio:id.slice('biobean-v'.length))+'.bin')
@@ -162,7 +164,7 @@ function assembly(id, add) {
       const [x,y,z] = part.size
       const d = part.shape==='wheel'?y:x
       const length = part.shape==='wheel'?x:part.shape==='post'?z:y
-      const geo = part.shape==='box' ? new T.BoxGeometry(x,y,z) : new T.CylinderGeometry(d/2,d/2,length,96)
+      const geo = part.shape==='box' ? new T.BoxGeometry(x,y,z) : new T.CylinderGeometry(d/2,d/2,length,160)
       if (part.shape==='wheel') geo.rotateZ(Math.PI/2)
       if (part.shape==='post') geo.rotateX(Math.PI/2)
       add(geo.attributes.position.array,geo.index.array,mat,part.color)
@@ -174,8 +176,8 @@ function assembly(id, add) {
 // Orthographic framing uses all projected vertices instead of model extents.
 function render(id) {
   const [azimuth,elevation] = {
-    strata:[-122,23],reference:[-47,28],relay:[-54,29],climb:[-38,26],
-    park:[-52,31],summit:[-43,24],capture:[-43,28],h2:[-53,26],hopper:[-40,28]
+    strata:[-122,23],biobean:[-59,21],reference:[-57,25],relay:[-54,29],climb:[-38,26],
+    park:[-52,31],summit:[-58,22],capture:[-43,28],h2:[-53,26],hopper:[-40,28]
   }[id] || (archives.includes(id)?[-48,21]:[-46,25])
   const az = azimuth*rad, el = elevation*rad
   const eye = vector(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el))
@@ -188,7 +190,7 @@ function render(id) {
     // Refine round stock before projection. Keep hand-drawn lettering and
     // dense supplier meshes in their original topology.
     if (!decal && !colors) {
-      const patch=globalThis.BeanFinish.arcs(vertices,triangles,6000)
+      const patch=globalThis.BeanFinish.arcs(vertices,triangles,13000)
       if(patch){vertices=patch.positions;triangles=patch.indices}
     }
     if (!vertices.length || !triangles.length || !/^#[a-f0-9]{6}$/i.test(color)) throw Error('Invalid CAD mesh for '+id)
@@ -235,8 +237,8 @@ function render(id) {
       const color=colors?colors[t[j]]:baseColor
       const sky=Math.max(0,(.45-.89*ny)/len)
       // Broad overhead softbox, opposed strip light and a grazing highlight.
-      const light=decal?1:.46+.45*sun+.22*rim+.19*sky
-      const glint=decal?0:51*rim**18+33*sun**24+17*(1-1/len)**4+13*sky**10+2
+      const light=decal?1:.39+.52*sun+.235*rim+.205*sky
+      const glint=decal?0:64*rim**20+44*sun**28+22*(1-1/len)**4+18*sky**10+2
       const r=Math.min(255,(color>>16)*light+.93*glint)
       const green=Math.min(255,((color>>8)&255)*light+glint)
       const blue=Math.min(255,(color&255)*light+1.08*glint)
@@ -307,7 +309,7 @@ function render(id) {
           const tap=taps[n],dz=depth[i+tap[0]]-h
           if(dz>.65*tap[1] && dz<width*.1) occ+=Math.min(1,dz/tap[1]-.65)
         }
-        const ink=edgeAt(i), f=(1-.022*occ)*(1-ink)*opacity
+        const ink=edgeAt(i), f=(1-.028*occ)*(1-ink)*opacity
         R+=f*(rgb[i]>>16)+ink*opacity*5
         G+=f*((rgb[i]>>8)&255)+ink*opacity*8
         B+=f*(rgb[i]&255)+ink*opacity*13

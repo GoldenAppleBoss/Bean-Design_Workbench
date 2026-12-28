@@ -26,6 +26,11 @@ root.traverse(obj=>{
  for(const record of obj.userData.records||[])parts.set(record.studyId,{obj,start:record.start/3,record})
 })
 assert.equal(parts.size,master.parts.length)
+for(const p of globalThis.BeanDumperPanels){
+ const {obj}=parts.get(p.mountId)
+ assert.equal(obj.material.opacity,1)
+ assert.ok(obj.children.some(o=>o.userData.decal),p.mountId)
+}
 const inch=.0254,home={intake:100,drive:0,hood:60}
 function compare(label,ref,poses=ref.parts,include=()=>true){
  applyPose(root,b)
@@ -175,7 +180,11 @@ for(const run of runs){
    const {departed,remaining,spilled,frames}=trial
    assert.equal(trial.hopperFirst,hopperFirst)
    assert.equal(lastFrame(length),frames.length-1)
-   const source=master.fixtures[f3.capacity]
+   // The portable timeline carries the review fixture. Full capacity is
+   // exercised separately by src/dumper-f3/discharge-check.cjs.
+   assert.equal(f3.capacity,52)
+   assert.equal(master.fixtures[f3.capacity].balls.length,52)
+   const source=master.fixtures[f3.reviewLoad]
    assert(source.data.contacts>0,'Settled trial starts with fuel touching the net')
    assert.equal(trial.initial.contacts,source.data.contacts)
    assert.deepEqual(frames[0][5],source.net.heights.map(z=>Math.round(z*1000)))
@@ -194,14 +203,14 @@ for(const run of runs){
     assert.deepEqual(b.hopper.pid,frames[i][6],'Reversible frame '+i)
     assert.equal(b.hopper.angle,frames[i][0][0])
    }
-   assert.equal(run.sample(0,options).length,f3.capacity)
-   assert.equal(run.sample(capture,options).filter(p=>p.held).length,f3.capacity)
+   assert.equal(run.sample(0,options).length,f3.reviewLoad)
+   assert.equal(run.sample(capture,options).filter(p=>p.held).length,f3.reviewLoad)
    const settled=b.hopper.net
    assert.equal(settled.length,81)
    assert(settled.every((z,i)=>i%9===0||i%9===8||i<9||i>=72?z===0:Number.isFinite(z)))
    assert(new Set(settled).size>3,'Net must deform locally under the load')
-   assert.equal(departed+remaining+spilled,f3.capacity)
-   assert.equal(departed,f3.capacity,'The full-hopper replay must clear the whole load in both orders')
+   assert.equal(departed+remaining+spilled,f3.reviewLoad)
+   assert.equal(departed,f3.reviewLoad,'The review replay must clear the whole load in both orders')
    if(!remaining)assert.equal(run.sample(release,options).filter(p=>p.held).length,0)
    else assert.equal(release,null)
    assert.equal(run.sample(length,options).filter(p=>p.held).length,remaining)
@@ -245,7 +254,7 @@ for(const team of [0,1]){
  const field=await robot({...b,team}),alliance=new T.Color(colors[team]),c=new T.Color()
  let triangles=0,tinted=false
  field.traverse(o=>{
-  if(!o.isMesh)return
+  if(!o.isMesh||o.userData.decal)return
   triangles+=o.geometry.index.count/3*(o.isInstancedMesh?o.count:1)
   c.fromBufferAttribute(o.geometry.attributes.color,0)
   if(c.getHex()===alliance.getHex())tinted=true

@@ -1,5 +1,8 @@
 // The match rig in studies.bin is a separate, lightweight representation.
 // The inspector reads the same occurrences and solid meshes as the design study.
+import '../crystal/stickers.js'
+import '../sponsor-panels.js'
+import '../sponsor-lowline.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
@@ -93,6 +96,7 @@ export function buildSummit(model,custom,vendor){
    if(explode)body.position.addScaledVector(body.position.clone().sub(V(0,0,.27)),explode)
   }
  }
+ for(const panel of globalThis.BeanLowlinePanels)globalThis.BeanPanels.install(T,root,panel,.001)
  root.pose({})
  return root
 }
@@ -101,9 +105,9 @@ export function buildSummit(model,custom,vendor){
 // returning from the solver. Closing the dialog unloads its WebGL context.
 export function summitControls(root,run){
  const holder=document.querySelector('#review'),model=root.userData.summit
- const budget=model.massBudget
+ const budget=model.massBudget,kitKg=root.children.reduce((kg,o)=>kg+(o.userData.accessory?o.userData.records[0].g/1000:0),0)
  holder.hidden=false
- holder.innerHTML='<h2>Summit H</h2><p>'+model.parts.length.toLocaleString('en-US')+' components · '+model.drives.reduce((n,d)=>n+d.count,0)+' motors<br>'+budget.dryLb.toFixed(2)+' lb dry with reserve<br>'+((budget.installed+budget.reserve)/.45359237).toFixed(2)+' lb with battery and bumpers</p><div class="rv-runs summit-runs"></div>'
+ holder.innerHTML='<h2>Summit H</h2><p>'+model.parts.length.toLocaleString('en-US')+' base components · '+model.drives.reduce((n,d)=>n+d.count,0)+' motors<br>'+budget.dryLb.toFixed(2)+' lb dry with reserve before panel kit<br>'+ (budget.dryLb+kitKg/.45359237).toFixed(2)+' lb including panel kit (estimated)<br>'+((budget.installed+budget.reserve+kitKg)/.45359237).toFixed(2)+' lb with battery and bumpers</p><div class="rv-runs summit-runs"></div>'
  const mobile=document.querySelector('#mobileReview')
  mobile.hidden=false;mobile.textContent='Simulation';mobile.onclick=()=>open('feed')
  const dialog=document.createElement('dialog')

@@ -36,7 +36,7 @@ export function makeRender(){
         const a=t[j]*4,d=t[j+1]*4,e=t[j+2]*4;
         const x=v[a],y=v[a+1],z=v[a+2],dx=v[d]-x,dy=v[d+1]-y,ex=v[e]-x,ey=v[e+1]-y;
         const area=dx*ey-dy*ex;
-        if(Math.abs(area)<.05||z>1||z< -1)continue;
+        if(Math.abs(area)<.05||z>1||z< -1||material.polygonOffset&&area>=0)continue;
         const x0=Math.max(0,Math.ceil(Math.min(x,v[d],v[e]))),x1=Math.min(W-1,Math.max(x,v[d],v[e]));
         const y0=Math.max(0,Math.ceil(Math.min(y,v[d+1],v[e+1]))),y1=Math.min(H-1,Math.max(y,v[d+1],v[e+1]));
         if(x1<x0||y1<y0)continue;
@@ -47,13 +47,14 @@ export function makeRender(){
         const length=Math.sqrt(ax*ax+ay*ay+1)
         const key=Math.max(0,(.48*ax+.72*ay+.5)/length)
         const rim=Math.max(0,(-.85*ax+.49*ay+.18)/length)
-        const l=ghost?188:114+116*key+56*rim+48*Math.max(0,(.89*ay+.45)/length)
-        const color=glass?(Math.round(255*material.opacity)<<24)|(Math.round(226*b)<<16)|(Math.round(226*gc)<<8)|Math.round(226*r):ghost?0x426c5846:0xff000000|(Math.min(255,l*b)<<16)|(Math.min(255,l*gc)<<8)|Math.min(255,l*r);
+        const l=material.polygonOffset?255:ghost?188:100+133*key+60*rim+52*Math.max(0,(.89*ay+.45)/length)
+        const shine=material.polygonOffset?0:48*rim**20+36*key**28+19*(1-1/length)**4
+        const color=glass?(Math.round(255*material.opacity)<<24)|(Math.round(226*b)<<16)|(Math.round(226*gc)<<8)|Math.round(226*r):ghost?0x426c5846:0xff000000|(Math.min(255,l*b+shine*1.08)<<16)|(Math.min(255,l*gc+shine)<<8)|Math.min(255,l*r+shine*.93);
         for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
           const i=Y*W+X,u=((X-x)*ey-(Y-y)*ex)/area,w=((Y-y)*dx-(X-x)*dy)/area;
           if(u<0||w<0||u+w>1||ghost&&ids[i]>=0)continue;
           if(zn&&v[a+3]*(1-u-w)+v[d+3]*u+v[e+3]*w>0)continue;
-          const D=z+u*dz+w*ez;
+          const D=z+u*dz+w*ez-(material.polygonOffset?1e-6:0);
           if(glass){
             if(D>=depth[i]||ids[i]===id)continue
             if(ids[i]!==-1){
@@ -86,7 +87,7 @@ export function makeRender(){
         if(!o.isMesh||!o.geometry.attributes.position?.count)return
         const m=Array.isArray(o.material)?o.material[0]:o.material
         if(m?.color&&m.transparent&&m.opacity>=.18&&m.opacity<1)sheets.push([o,m])
-        else if(m?.color&&m.opacity>0)draw(o.geometry,o.matrixWorld,o.id,m,m.opacity<.5)
+        else if(m?.color&&m.opacity>0)draw(o.geometry,o.matrixWorld,o.userData.decal?o.parent.id:o.id,m,m.opacity<.5)
       })
       for(const [o,m] of sheets)draw(o.geometry,o.matrixWorld,o.id,m,false,true)
       if(edges)for(let i=W;i<ids.length;i++){

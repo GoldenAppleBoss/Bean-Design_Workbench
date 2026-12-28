@@ -1,3 +1,6 @@
+import '../crystal/stickers.js'
+import '../sponsor-panels.js'
+import '../sponsor-biobean.js'
 import {loadBio} from './bio-load.mjs'
 import liners from './bio-liners.json' with {type:'json'}
 import {serviceFrames} from './bio-service.mjs'
@@ -149,6 +152,11 @@ export async function beanRobot(b,bin,skin,colors,inspect=false){
    }
   }
   parent.add(obj)
+ }
+ if(version===6.7)for(const panel of globalThis.BeanBioPanels){
+  const mount=service?.get(panel.mountId)||frames.get(panel.link)
+  if(!mount)throw Error('BioBean sponsor carrier missing '+panel.link)
+  globalThis.BeanPanels.install(T,mount,panel,.001)
  }
  root.tick=o=>{for(const f of events)f(o)}
  root.tick(b);return root
