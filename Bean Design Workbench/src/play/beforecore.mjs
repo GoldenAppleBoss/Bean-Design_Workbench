@@ -17,12 +17,12 @@ import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
 const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
 // Drive encoder feedback, in robot-forward m/s. Reduce the head setpoint
-// from 2.15 to 1.90 m/s over the last 1 m/s of approach. No Seed pose,
+// from 2.10 to 1.95 m/s between 1.5 and 2.3 m/s approach. No Seed pose,
 // angle or velocity is available to this controller. Latch the approach
 // setting so only sensed head load triggers recovery on a fast pickup.
 export function intakeTread2910(b){
  const forward=b.vx*cos(b.a)+b.vy*sin(b.a)
- return 2.15-.25*cap(forward-2.30,0,1)
+ return 2.10-.15*cap((forward-1.50)/.80,0,1)
 }
 const headRadius=.0262,receiverRadius=.0242
 const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)

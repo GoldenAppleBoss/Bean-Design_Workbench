@@ -58,7 +58,7 @@ assert.equal(matching(/upper rail [01] M5x45/).length,4)
 const guides=matching(/Short formed Seed guide/)
 assert.equal(guides.length,2)
 assert.equal(matching(/guide top flange/).length,2)
-assert.equal(matching(/guide post (69|81|94|110)/).length,8)
+assert.equal(matching(/guide post (71|83|94|110)/).length,8)
 assert.equal(matching(/Guide button head/i).length,0)
 const screws=matching(/guide flat M5x100/)
 assert.equal(screws.length,8)
@@ -72,8 +72,8 @@ assert.equal(matching(/H interference hub/).length,2)
 for(const p of guides){
  const v=Buffer.from(p.v,'base64')
  let edge=Infinity
- for(let i=0;i<v.length;i+=12)if(v.readFloatLE(i)>.62102)edge=Math.min(edge,Math.abs(v.readFloatLE(i+4)))
- assert(Math.abs(edge-.179)<.00001)
+ for(let i=0;i<v.length;i+=12)if(v.readFloatLE(i)>.60999)edge=Math.min(edge,Math.abs(v.readFloatLE(i+4)))
+ assert(Math.abs(edge-.195)<.00001)
 }
 for(const p of installed.parts){
  if(p.spin)assert(installed.axes[p.spin]?.length===3)
@@ -83,9 +83,9 @@ for(const p of installed.parts){
   let x=v.readFloatLE(i),y=v.readFloatLE(i+4),z=v.readFloatLE(i+8)
   assert(Number.isFinite(x+y+z)&&z>.015)
   if(guides.includes(p)){
-   assert(x>=.48999&&x<=.62104&&Math.abs(y)<=.1816&&Math.abs(y)>=.13799)
+   assert(x>=.48999&&x<=.61001&&Math.abs(y)<=.1971&&Math.abs(y)>=.13799)
    assert(z>=.06199&&z<=.12901)
-   assert(x<=.54801+(z-.062)*1.09,'Guide outside the swept roller profile')
+   assert(x<=.56001+(z-.062)*1.09,'Guide outside the swept roller profile')
   }
   const rad=installed.stroke*Math.PI/180
   const [jx,jz]=installed.J.map(a=>a*.001)
@@ -144,6 +144,30 @@ for(const [side,speed,tread,forward] of [
  assert.equal(passive.tread,tread)
  assert(!passive.freeTicks&&!passive.unopposed)
  assert(passive.peakClosure<=.020&&passive.sideDeflection<=.020)
+}
+
+// Bound the piece by the ends of the actual lower tread, allowing for
+// its small lateral offset. The lead roller must engage before steering.
+const [tread]=matching(/^L tread sleeve$/)
+const verts=Buffer.from(tread.v,'base64')
+let left=-Infinity,right=Infinity
+for(let i=0;i<verts.length;i+=12){
+ const y=verts.readFloatLE(i+4)
+ left=Math.max(left,y)
+ right=Math.min(right,y)
+}
+assert(Math.abs(left-.19375)<1e-5&&Math.abs(right+.19210)<1e-5)
+for(let degrees=-90;degrees<=90;degrees+=5){
+ const yaw=degrees*Math.PI/180
+ const reach=Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
+ for(const side of [right+reach,left-reach])for(const speed of [1.15,2.3,3.3]){
+  const p=startPassive({yaw,side,forward:.87,speed,tread:intakeTread2910({vx:speed,vy:0,a:0}),loadRecovery:true})
+  const result=stepPassive(p,1.21)
+  const report=JSON.stringify({speed,degrees,side,result,fault:p.fault,first:p.firstRoller,guide:p.guideTick})
+  assert.equal(result,'ready',report)
+  assert(p.firstRoller<p.guideTick,report)
+  assert(!p.freeTicks&&!p.unopposed&&p.peakClosure<=.020&&p.sideDeflection<=.020,report)
+ }
 }
 
 const stopped=startPassive({forward:.635,speed:0,grip:0,lower:0})

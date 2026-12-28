@@ -28,13 +28,17 @@ A 150.114 mm reference ball occupies about 1.77 L. BioBean's 170 g Seed is model
 
 ## BioBean pickup
 
-The former guide admitted a skewed Seed too far into the throat before steering it. At 27.5° yaw, +52.5 mm offset, 1.15 m/s approach and 2.05 m/s tread, the Seed stopped at 582.52 mm forward and 73.41 mm up. The upper band, lower sleeve and carpet nearly balanced longitudinal force. The receiver had no contact. With the new guide the same input reached the receiver in 0.469 s. The largest outward rebound fell from 2.25 to 0.39 mm.
+The design target is a flat Seed with its **outer edge** at either end of the existing lower tread. The tread extends from −192.10 to +193.75 mm. Its 385.85 mm width is unchanged. The previous 358 mm guide opening projected inside both ends. The new 390 mm opening clears them by 2.90 and 1.25 mm. A Seed centered on the end of the shaft would overhang the intake and is outside this test.
+
+The lead roller starts pickup. The beveled plates steer the Seed toward the 276 mm throat as it travels inward. The internal guide tips sit 12.16 mm behind the lead roller axis, 38.36 mm behind its forward working surface. The lower edge at each tip is 107.87 mm above the floor. The minimum manufactured margin is sensitive to sheet position, bend radius and burrs. Break the exposed edges and check with real foam.
 
 - One rigid head rotates 101.5° about the pivot at 207.44 mm forward and 223.827 mm up. The scissor linkage and separate lower swing are absent. Bearing rails attach to the cheeks through spacers. The lower shafts have paired supports. The continuous H roller uses a 44 mm OD, 38.1 mm ID tube with 18 mm end inserts. The frame carries the receiver. A 24T index sheave drives a 14T receiver sheave with a nominal 55-tooth 3 mm pitch belt.
-- The working radii are 26.2 and 18.1 mm. The 128.36 mm lead gap gives 18.96 mm nominal combined compression. At 621.03 mm forward the guide faces moved from ±191.015 to ±179 mm. The knee remains at 515 mm forward and ±138 mm. The 358 mm tip opening and beveled guide allow the Seed to turn before the three-way stall.
-- Each 2.38 mm formed 5052 guide has a 3.175 mm upper flange and four 89.82 mm posts. Machine fresh cheeks with taps at forward/height pairs (507,69), (507,81), (498,94) and (498,110). The old lower holes overlap the new pattern. The former button heads grazed 27 of 222 boundary entries by up to 0.655 mm. Eight countersunk M5×100 screws now sit 0.05 mm below the running faces. Post chamfers leave 0.20 mm radial clearance. Thread engagement is 7.80–7.85 mm. The nearest lower post clears the side chain by 4.16 mm.
+- The working radii are 26.2 and 18.1 mm. The 128.36 mm lead gap gives 18.96 mm nominal combined compression. The tips moved 11.03 mm rearward to 610 mm forward and 16 mm outward per side. The guide faces meet their parallel sections at 514 mm forward and ±138 mm.
+- Each 2.38 mm formed 5052 guide has a 3.175 mm upper flange and four 89.82 mm posts. Machine fresh cheeks with taps at forward/height pairs (505,71), (505,83), (498,94) and (498,110). The old lower holes overlap the new pattern. Eight countersunk M5×100 screws sit 0.05 mm below the running faces. Independent STEP measurements confirmed all eight posts seat on the guides and cheeks. The bolt shanks have 0.20 mm radial clearance and the guides clear the lower tread by 5.752 mm. The closest post clears the adjacent roller chain by 3.869 mm.
 
 ### Drive and clearance
+
+The controller uses forward drive speed. It commands 2.10 m/s tread through 1.50 m/s approach and ramps down to 1.95 m/s tread at 2.30 m/s approach. The existing head-load recovery remains active for fast entries. This addresses a stall at 32.5° yaw and 52.5 mm lateral offset without reading the Seed pose.
 
 The 15T to 45T drive retains its 142-link, 6.35 mm pitch chain. The right cheek now has a reinforced relief along the tangent. The pedestal has an annular relief behind the 45T wheel. Four 5.30 × 8.30 mm slots follow the 354.303 mm centerline. Move the reducer and plate together to set tension. The ±1.5 mm travel is an assembly adjustment.
 
@@ -54,12 +58,13 @@ The deployment stroke takes **0.80 s**, previously 0.64 s. A triangular velocity
 | Original nine stalled starts, each with both pocket states | 18/18 seated with original fixed tread commands and recovery disabled |
 | Commanded tread at nine approach speeds | 16,434/16,434 seated |
 | Fixed 2.05 and 2.10 m/s tread at 1.15, 1.275 and 1.40 m/s approach | 10,956/10,956 seated without recovery |
-| Free starts from 870 mm forward | 13,695/13,695 reached the receiver |
-| Outer admission boundaries at 37 yaw angles and three speeds | 222/222 reached the receiver |
+| Seed edge at either tread end, 37 yaw angles, three approach speeds | 222/222 reached the receiver with roller contact before guide contact |
+
+The edge test starts at 870 mm forward and uses actual mesh bounds, with the projected ellipsoid half-width subtracted at each yaw. An independent contact calculation on selected edge cases found at least 21.67 ms between first roller and guide intersection. On those cases the solver detected the guide about 1.7–2.5 ms late.
 
 The two seating grids begin at roller contact. They include 900 commanded and 600 fixed-speed stress starts outside the field admission window. The 404 mm modeled window relies on the bevel and compliance. Playground rejects starts outside it. Collection limits translation to 3.30 m/s. Deploy before arrival. If the display says **Back up to deploy**, reverse until there is room to extend.
 
-The model integrates contact to the receiver near 302 mm forward, then follows a constrained metered path with beam and clearance checks. The guide reaction approximates the finite-height contact. Peak combined closure in the grid was 19.851 mm. Selected end-on tests at 19,200 Hz reached 19.979 mm against a 20 mm screen. This leaves very little tolerance. The upper and lower grip inputs are 0.60 and 0.30. In a separate 18-case sensitivity test, reducing upper grip alone by 10% caused 18 timeouts. Reducing lower grip alone by 10% caused 15. Verify grip on worn foam, edge snagging, real compression, guide stiffness and jam recovery on a bench. Arbitrary pitch and rolling arrivals remain unvalidated.
+The model integrates contact to the receiver near 302 mm forward, then follows a constrained metered path with beam and clearance checks. The guide reaction approximates the finite-height contact. Peak simulated closure reached 19.948 mm against the 20 mm screen. Check grip and compression under load. The upper and lower grip inputs are 0.60 and 0.30. A previous revision stalled with 10% lower modeled grip. Wear tolerance remains open on the new geometry. Verify grip on worn foam, edge snagging, real compression, guide stiffness and jam recovery on a bench. Arbitrary pitch and rolling arrivals remain unvalidated.
 
 ## Lowline transport
 
@@ -77,8 +82,8 @@ Lowline's 388 STEP occurrences include four keeper parts supplied by the host an
 
 | CAD Inspector study | Final result | Duration |
 |---|---|---:|
-| BioBean · Seed to Silo | Released | 3.577 s |
-| BioBean · Two Seed pickup | Both held | 3.523 s |
+| BioBean · Seed to Silo | Released | 3.583 s |
+| BioBean · Two Seed pickup | Both held | 3.536 s |
 | BioBean · Barn Door | One retained | 1.820 s |
 | BioBean · Barn ascent | Complete | 6.250 s |
 | BioBean · Battery exchange | Complete | 12.000 s |

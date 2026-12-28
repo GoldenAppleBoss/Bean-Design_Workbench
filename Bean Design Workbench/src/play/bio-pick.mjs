@@ -15,7 +15,7 @@ export const mouth={
  clear:.925,wait:.980,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
 // Field acquisition window. At the rigid head the free tip opening is
-// 358 mm. The beveled tip is above the widest section of a flat Seed.
+// 390 mm. The beveled tip is above the widest section of a flat Seed.
 // The mounted solver evaluates guide loads separately from this window.
 export const opening=yaw=>.202-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
 // Compute the first roller contact in the sagittal plane by maximizing

@@ -12,9 +12,9 @@ const turn={half:4.5,centers:[-94,-50,0,34,80,124]}
 const upper=[[N,H,26.2],[tangent(H,C,11.5,-1),C,13],[C,E,13],[R,R,15],[D,D,24.2],[[284,311.8],[53.36,326.28],0],[N,N,22],[H,H,22],[C,C,13],[E,E,13]]
 const roofBands=[{half:16,centers:[-154,-116,-72,-28,58,102,146]},turn,turn,{half:149,centers:[0]},index,index,...[180,173,172,169].map(half=>({half,centers:[0]}))]
 const bedGeometry=[[L0,L0,18.1],[tangent(I,P,7.95,1),P,9.525],[T,T,7.5],[[350.1,179.5],[309.9,179.5],0],[[288.598,163.39],[288.598,163.39],17.037],[[289.88,180.38],[30.44,199.95],0],[I,I,17.4625],[P,P,9.525]]
-const leadSlope=0,liner={half:.138,open:.179,knee:.515,tip:.62103,end:.490,web:.243,webHalf:.1452}
+const leadSlope=0,liner={half:.138,open:.195,knee:.514,tip:.610,end:.490,web:.243,webHalf:.1452}
 // Clip the forward lower corner to clear the bumper through the full fold.
-const linerLow=x=>Math.max(.062,.062+(x-.548)/1.09),linerHigh=()=>.129
+const linerLow=x=>Math.max(.062,.062+(x-.560)/1.09),linerHigh=()=>.129
 // Angular speed per N-H belt surface speed. N, H, I and L share
 // 1:1 shafts. H drives the narrower corner belts, I drives P.
 // Independent metering drive D uses 0.59 of the commanded N-H speed.

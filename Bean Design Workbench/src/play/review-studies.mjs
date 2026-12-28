@@ -100,7 +100,7 @@ function crystals(b){
 // Contact-derived trajectory only for the mounted intake. The retained
 // rear rail uses the original metered station and launch models.
 function intakeStudy(){
- const state=begin2910({forward:.87,speed:1.4,tread:2.15})
+ const state=begin2910({forward:.87,speed:1.4,tread:2.10})
  state.mounted2910=true
  const rows=[]
  while(true){
@@ -164,10 +164,10 @@ function seeds(b){
  function feed(age,j){
   const station=feedStation({age:age-mouth.over+legacyMouth.over,j})
   const duration=j?mouth.front:mouth.rear
-  b.rollerAngle+=(transfer?2.15/.0262:feedRPM*Math.PI/30)*duration*s(age,0,duration)
+  b.rollerAngle+=(transfer?2.10/.0262:feedRPM*Math.PI/30)*duration*s(age,0,duration)
   b.roller=b.rollerAngle
   // The fixed D shaft drives R from first contact through the handoff.
-  const approach=transfer?.59*2.15*Math.max(0,Math.min(age,mouth.over)):0
+  const approach=transfer?.59*2.10*Math.max(0,Math.min(age,mouth.over)):0
   b.indexAngle+=(approach+rail.door-Math.max(station,-.030))/(transfer?.0242:.033748)
   b.meterAngle+=Math.max(0,.042-station)/.033748
  }
