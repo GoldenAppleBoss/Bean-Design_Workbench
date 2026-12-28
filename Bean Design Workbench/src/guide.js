@@ -2,7 +2,7 @@
 ;(async function(){
  await window.__beanAppReady
  if(!document.body.dataset.page)return
- const q=s=>document.querySelector(s), key='bean.guide.started.v1'
+ const q=s=>document.querySelector(s)
  const sections=[
  ['Workspace',[
  ['projects','Robots & projects','Filter robots by game, then open a row for its design history and assembly.','Use New concept to start an editable design. My concepts returns to your saved work.','Why is a robot missing?','Clear the game filter. Look in My concepts for designs you made yourself.'],
@@ -58,8 +58,8 @@
  const launch=document.createElement('button')
  launch.id='learn-open';launch.title='Help and tutorials (?)';launch.setAttribute('aria-label','Help and tutorials');launch.innerHTML=Workbench.glyph('help')
  q('#wb-theme').before(launch)
- const open=()=>{if(!dlg.open){if(document.querySelector('dialog[open]'))return;tour?dlg.show():dlg.showModal()} }
- const hide=()=>{clean();clean=()=>{};remember();dlg.close();tour=false;launch.focus({preventScroll:true})}
+ const open=()=>{if(!dlg.open){tour?dlg.show():dlg.showModal()} }
+ const hide=()=>{clean();clean=()=>{};dlg.close();tour=false;launch.focus({preventScroll:true})}
  const current=()=>{
   const [,area]=location.hash.slice(1).split('/')
   if(document.body.dataset.page!=='projects'||!area)return document.body.dataset.page
@@ -76,7 +76,7 @@
  }
  function help(id=current()){
   if(tour&&dlg.open)hide();selected=find(id)
-  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','CAD workshop')+button('here','This page')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
+  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','CAD workshop')+button('here','This page')+button('overview','Welcome')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
   const input=dlg.querySelector('input')
   input.oninput=()=>list(input.value)
   list('');article()
@@ -218,7 +218,6 @@
   input:'M4 16L16 4l4 4L8 20H4zM13 7l4 4',
   check:'M4 12l5 5L20 6'}
  const art=k=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+(symbols[k]||symbols.click)+'"/></svg>'
- const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
  function routeTo(page){
   if(['models','project-info','edit','add'].includes(page)){
    if(current()!==page){
@@ -376,8 +375,11 @@
   const k=e.target.closest('button')?.dataset.do
   if(!k)return
   if(k==='close')return hide()
+  if(k==='welcome-start'){topic='';steps=overview;show(1);return}
+  if(k==='help')return help()
   if(k==='start')return begin()
   if(k==='lesson')return begin(selected[0])
+  if(k==='overview')return welcome()
   if(k==='here')return help()
   if(k==='camera')return begin('cad-summit')
   if(k==='back')return show(step-1)
@@ -399,6 +401,21 @@
  Workbench.help=launch.onclick=()=>{if(document.body.classList.contains('menu-open'))Workbench.menu();help()}
  q('#wb-help').innerHTML=Workbench.glyph('help')+'<span>Help & tutorials</span>'
  q('#wb-help').setAttribute('aria-label','Help and tutorials')
- let seen=false;try{seen=!!localStorage.getItem(key)}catch{}
- if(!seen&&(!location.hash||location.hash==='#projects')&&!document.querySelector('dialog[open]'))begin()
+ // Open once per document, without changing the requested page or saved work.
+ function welcome(){
+  mount('<header><small><i></i> TEAM 1833 &nbsp; / &nbsp; FIELD GUIDE</small>'+close+'</header>'+
+   '<div class="welcome-copy" tabindex="0" aria-label="Workbench overview">'+
+   '<h2 id="learn-title" tabindex="-1">Welcome to the Bean Design Workbench</h2>'+
+   '<p class="welcome-lead">A design workspace for FIRST Robotics Competition students, mentors and strategy leads. Go from a game manual to a robot concept your team can inspect, test and review.</p>'+
+   '<div class="welcome-features">'+
+   '<div>'+art('orbit')+'<h3>Inspect real robots</h3><p>Open a CAD assembly, isolate parts and check how mechanisms fit together.</p></div>'+
+   '<div>'+art('intro')+'<h3>Test an idea</h3><p>Follow a game piece in motion, try a match in Playground or compare alliance lineups.</p></div>'+
+   '<div>'+art('read')+'<h3>Compare designs</h3><p>Explore team references, branch a concept in Studio and record evidence for your decisions.</p></div></div>'+
+   '<div class="welcome-work"><h3>The agentic workflow</h3>'+
+   '<p>In <b>Agent</b>, start a brief with the official manual and your team’s constraints. Download the task ZIP, attach it in ChatGPT and import the reply into the same run. Review priorities before asking the agent to refine geometry and select vendor parts.</p>'+
+   '<p>Using Codex? The <a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad skill on GitHub ↗</a> guides CAD iterations, measurements, simulation checks and independent review. Install it separately for agent-assisted CAD work.</p></div>'+
+   '<p class="welcome-tip">The guided tour starts with Lowline Summit H. You can skip any step or open Help for a tour of the current page.</p></div>'+
+   '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour →','learn-hot')+'</footer>','welcome')
+ }
+ welcome()
 })()
