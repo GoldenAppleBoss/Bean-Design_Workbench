@@ -1,5 +1,6 @@
 // Local mechanism coordinates for 254's Gadgeteer. Each sample reconstructs
 // its state at absolute time, so reverse scrubbing never integrates twice.
+import { coast } from "./math.mjs";
 import {
   bore,
   cargoPos,
@@ -166,7 +167,7 @@ function bubble(b, t) {
   const exit = bore({ ...b, turretYaw: yaw, hoodAngle: hood });
   const age = t - dt,
     drag = 0.138,
-    integral = -Math.expm1(-drag * age) / drag;
+    integral = coast(drag, age);
   const d = speed * cos(exit.pitch) * integral;
   return piece([
     exit.exit[0] + d * cos(exit.offset),

@@ -33,6 +33,7 @@ export const fullAt = 0.81,
   fireWithin = 1.41,
   sourceReach = 1.05,
   relock = true,
+  channels = true,
   sensorDrop = 0.095;
 export function begin(m) {
   for (let a of [-1, 1]) {

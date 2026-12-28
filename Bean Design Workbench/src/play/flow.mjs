@@ -701,7 +701,8 @@ export function moveSystems(b, m) {
       sec / (b.m.teamModel?.assembly?.travel || 0.4065),
     );
   }
-  if (b.m.game === "reef" && !b.manta) {
+  const { wristRate } = robotSpec(b.m);
+  if (wristRate) {
     const op = b.m.id === "op25",
       cradle = (82 * Math.PI) / 180;
     let angle = b.placing
@@ -752,7 +753,7 @@ export function moveSystems(b, m) {
     b.wristAngle = approach(
       b.wristAngle ?? (op ? cradle : -0.15),
       angle,
-      sec * robotSpec(b.m).wristRate,
+      sec * wristRate,
     );
   }
   if (b.chop) {

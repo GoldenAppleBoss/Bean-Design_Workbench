@@ -19,3 +19,5 @@ export const best = (list, score) => {
   }
   return pick;
 };
+// Seconds of undamped travel that equal T seconds under linear drag.
+export const coast = (drag, T) => -Math.expm1(-drag * T) / drag;

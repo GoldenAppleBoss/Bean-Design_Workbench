@@ -1,4 +1,4 @@
-import { dist } from "./math.mjs";
+import { coast, dist } from "./math.mjs";
 import { bore } from "./mechanisms.mjs";
 const { sin, cos, abs, hypot, tan, PI } = Math;
 // Intersect a candidate arc with the overhead truss. Check both edges,
@@ -7,7 +7,7 @@ function clearTruss(shot, p) {
   const { x, z, pitch, speed, T } = shot;
   if (abs(p.x) < 4) return true;
   const decay = 0.138,
-    ratio = -Math.expm1(-decay * T) / decay;
+    ratio = coast(decay, T);
   let low = Infinity,
     high = -Infinity;
   for (let x1 of [3.895, 4.14, 4.385]) {

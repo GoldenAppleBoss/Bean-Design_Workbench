@@ -1,5 +1,5 @@
 import { robotSpec } from "./robots/index.mjs";
-import { clamp, wrap, yawQuat } from "./math.mjs";
+import { clamp, coast, wrap, yawQuat } from "./math.mjs";
 import { isSummit, exitSpeed, summitLead } from "./summit-fire.mjs";
 import { containMine } from "./mine.mjs";
 // Simulation coordinates are SI, +Z up. Both the renderer and series worker run this world.
@@ -202,7 +202,7 @@ export class Physics {
         body,
       );
     }
-    const channels = b.m.game === "heist" && b.m.type !== "panel";
+    const channels = this.m.field.channels && b.m.type !== "panel";
     if (channels)
       for (let s of [-1, 1]) {
         this.world.createCollider(
@@ -601,7 +601,7 @@ export class Physics {
     let T = Math.sqrt((2 * Math.max(0.2, d * Math.tan(t.pitch) - h)) / G);
     const drag = materials.algae[4];
     for (let i = 0; i < 4; i++) {
-      const I = -Math.expm1(-drag * T) / drag;
+      const I = coast(drag, T);
       T -= ((G * (T - I)) / drag - d * Math.tan(t.pitch) + h) / (G * I);
     }
     return (d * drag) / (-Math.expm1(-drag * T) * cos(t.pitch));
@@ -611,7 +611,7 @@ export class Physics {
       // The barrel already carries turret yaw. Return only residual aim error
       // in the chassis frame, using the same drag and pivot velocity as launch.
       const s = this.solution(b, p),
-        I = -Math.expm1(-materials.fuel[4] * s.T) / materials.fuel[4];
+        I = coast(materials.fuel[4], s.T);
       const aim = Math.atan2(p.y - s.y - s.uy * I, p.x - s.x - s.ux * I);
       return aim - s.offset;
     }
@@ -701,7 +701,7 @@ export class Physics {
       D;
     for (let i = 0; i < 18; i++) {
       T = (lo + hi) / 2;
-      I = -Math.expm1(-drag * T) / drag;
+      I = coast(drag, T);
       D = hypot(dx - ux * I, dy - uy * I);
       if (D * slope + uz * I - (G * (T - I)) / drag - G * step * T * 0.12 > h)
         lo = T;
