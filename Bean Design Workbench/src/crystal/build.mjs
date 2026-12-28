@@ -1,28 +1,17 @@
 import fs from 'node:fs'
 import {gzipSync} from 'node:zlib'
-import {createHash} from 'node:crypto'
-import {Script} from 'node:vm'
 import {createRequire} from 'node:module'
 import {buildOnyxInspector} from './inspector.mjs'
 const read=f=>fs.readFileSync('src/crystal/'+f,'utf8').replaceAll('\r\n','\n')
 const out='dist/assets/robots/'
-// Older Onyx viewers and their cad-finish.js are frozen in dist. Tag before-unify has their source.
+// Older Onyx viewers, cad-strata.html and their scripts are frozen in dist. Tag before-unify has their source.
 const model=createRequire(import.meta.url)('./model.js')
-const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const guide=fs.readFileSync('src/onyx.md','utf8').replaceAll('\r\n','\n')
 fs.writeFileSync(out+'strata-design.md',guide)
-const {transformSync}=createRequire(import.meta.url)('../play/node_modules/esbuild')
 fs.copyFileSync('src/strata-c.md',out+'strata-c.md')
 fs.copyFileSync('src/crystal/elements.gz',out+'strata-field.gz')
 fs.writeFileSync(out+'strata-parts.json.gz',gzipSync(JSON.stringify(model.make())))
 for(const f of ['onyx-r9.bin','r9-parts.csv','r9-power.csv','r9.js'])fs.copyFileSync('src/crystal/'+f,out+f)
-let html=read('view.html')
-for(const n of ['model','motion','step','view']){
- const f='strata-'+n+'.js',src=transformSync(read(n+'.js'),{minify:true,target:'es2020'}).code
- new Script(src)
- fs.writeFileSync(out+f,src);html=html.replace(f+'"',f+'?v='+hash(src)+'"')
-}
-fs.writeFileSync(out+'cad-strata.html',html)
 // Playground's stock packed CAD format. SI positions, signed millimetre triangle records and sRGB.
 const cad=createRequire(import.meta.url)('./step.js'),pose=model.base(),records=[]
 for(const part of model.make()){
