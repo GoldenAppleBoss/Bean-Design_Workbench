@@ -1,14 +1,13 @@
 // Resolve teammate conflicts after all six drivers have submitted their
 // commands. This only changes AI translation. Keep real contact in Rapier.
+import { dist } from "./math.mjs";
 const { abs, min, max, hypot, cos, sin, sign } = Math;
 const clamp = (x, lo, hi) => min(hi, max(lo, x));
-const distance = (b, o) => hypot(o.x - b.x, o.y - b.y);
 function priority(b) {
   if (b.live) return 100;
   if (b.engaged || b.placing || b.feeding || b.pickup) return 90;
-  if (b.indexing || (b.shotSpot && distance(b, b.shotSpot) < 0.28)) return 70;
-  if (b.acquiring || (b.runIn && b.seek && distance(b, b.seek) < 1.25))
-    return 55;
+  if (b.indexing || (b.shotSpot && dist(b, b.shotSpot) < 0.28)) return 70;
+  if (b.acquiring || (b.runIn && b.seek && dist(b, b.seek) < 1.25)) return 55;
   if (b.goal && b.load) return 40;
   return b.seek ? 20 : 10;
 }

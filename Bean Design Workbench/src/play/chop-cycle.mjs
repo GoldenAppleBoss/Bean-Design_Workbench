@@ -1,7 +1,8 @@
 // Mechanism inspection skips the drive between stations. All transfers use
 // Match.takePiece/fire, the live cargo controller and the ordinary physics step.
+import { yawQuat } from "./math.mjs";
 import { syncPayload } from "./drive.mjs";
-const { sin, cos, PI } = Math;
+const { PI } = Math;
 function station(b, { x, y, a }) {
   Object.assign(b, {
     x,
@@ -22,7 +23,7 @@ function station(b, { x, y, a }) {
   });
   b.panelCount = -1;
   b.body.setTranslation({ x, y, z: 0.134 }, true);
-  b.body.setRotation({ x: 0, y: 0, z: sin(a / 2), w: cos(a / 2) }, true);
+  b.body.setRotation(yawQuat(a), true);
   b.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
   b.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
 }

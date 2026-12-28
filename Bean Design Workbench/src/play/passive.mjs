@@ -1,3 +1,4 @@
+import { clamp } from "./math.mjs";
 import {
   upper,
   lower as bedGeometry,
@@ -11,8 +12,7 @@ import {
 // Passive yaw and feed from free X/Z translation and contact forces. SI throughout.
 // +X is out, positive yaw takes the long axis from +Y toward +X.
 const { sqrt, abs, min, max, sin, cos, PI, hypot, atan2 } = Math;
-const rad = PI / 180,
-  clip = (v, lo, hi) => max(lo, min(hi, v));
+const rad = PI / 180;
 const h = 1 / 1200;
 // Matched hinge-to-elbow bands, equal lands and 180 degrees of wrap.
 // Ttight + Tslack = 2*T0. Solve the capstan inequality at the more
@@ -187,7 +187,7 @@ function face(s, p, o, r) {
       (z * nx - x * nz + ((s.w2 - s.b * s.b) * nx * nz) / d) /
       max(0.01, gap + (s.w2 * s.b * s.b) / (d * d * d));
     if (abs(step) < 1e-7) break;
-    t += clip(step, -0.45, 0.45);
+    t += clamp(step, -0.45, 0.45);
   }
   p.nx = nx;
   p.nz = nz;
@@ -211,7 +211,7 @@ function apply(s, p, dir, mu, share = 1) {
     x = -(s.w2 * nx + s.cross * ny) / support;
   if (p === s.top) {
     if (abs(s.side + y) > 0.202) return;
-    const q = clip(g / d, 0, 1);
+    const q = clamp(g / d, 0, 1);
     x *= 1 - q;
     y *= 1 - q;
   }
@@ -233,7 +233,7 @@ function apply(s, p, dir, mu, share = 1) {
     tz = nx * dir;
   // Once the floor drops away the powered counter-roller replaces
   // the stationary carpet. Both working surfaces now carry the Seed.
-  const liftShare = clip((s.z - 0.09) / 0.02, 0, 1);
+  const liftShare = clamp((s.z - 0.09) / 0.02, 0, 1);
   const drive = p.rate * s.tread * (s.entrain + (1 - s.entrain) * liftShare);
   const du = (p === s.ground ? s.speed : drive) - vx * tx - vz * tz;
   const rad = s.patch * sqrt(g * s.b);
@@ -254,7 +254,7 @@ function apply(s, p, dir, mu, share = 1) {
   s.lateralForce += lat;
   p.tau = y * fx - x * lat + rad * k * twist;
   if (p === s.bottom) {
-    const y0 = clip(s.side + y, -0.209, 0.209),
+    const y0 = clamp(s.side + y, -0.209, 0.209),
       left = 0.209 + y0,
       right = 0.209 - y0;
     // First-order normal correction at the point of application of a
@@ -297,7 +297,7 @@ function guide(s) {
       if (s.forward + x < knee) {
         x = knee - s.forward;
         y = (side * (w * x + s.a * s.b * slice * sqrt(max(0, u - x * x)))) / u;
-        nx = clip((w * side * y - c * x) / (u * y * side - w * x), 0, slope);
+        nx = clamp((w * side * y - c * x) / (u * y * side - w * x), 0, slope);
       } else nx = slope;
       const l = hypot(nx, ny);
       nx /= l;
@@ -307,7 +307,7 @@ function guide(s) {
     if (pos > tip || pos < end) return;
     const low = linerLow(pos),
       high = linerHigh(pos);
-    const dz = s.z - clip(s.z, low, high),
+    const dz = s.z - clamp(s.z, low, high),
       next = 1 - (dz / s.b) ** 2;
     if (next <= 0) return;
     if (abs(next - slice) < 1e-6) break;
@@ -366,7 +366,7 @@ function strips(s, p, { centers, half }) {
     moment = 0,
     weight = 0;
   for (const center of centers) {
-    const edge = clip(y, center - half, center + half);
+    const edge = clamp(y, center - half, center + half);
     const g = p.g - p.d * (1 - sqrt(max(0, 1 - ((edge - y) * scale) ** 2)));
     deepest = max(deepest, g);
     if (g > 0) {
@@ -405,7 +405,7 @@ function advance(s) {
         }
       } else if (i >= 5) strips(s, p, returnStrip);
       if (dir < 0 && !i)
-        p.g += s.taper * clip(s.side - (s.cross * p.nx) / p.d, -0.187, 0.187);
+        p.g += s.taper * clamp(s.side - (s.cross * p.nx) / p.d, -0.187, 0.187);
       p.rate =
         dir < 0
           ? i >= 2
@@ -433,7 +433,7 @@ function advance(s) {
     s,
     top,
     -1,
-    s.grip * (1 + 0.25 * clip((s.forward - 0.61) / 0.04, 0, 1)),
+    s.grip * (1 + 0.25 * clamp((s.forward - 0.61) / 0.04, 0, 1)),
   );
   apply(
     s,

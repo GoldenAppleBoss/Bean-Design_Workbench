@@ -1,3 +1,4 @@
+import { wrap } from "./math.mjs";
 import * as T from "three";
 import "../crystal/stickers.js";
 import "../crystal/r9.js";
@@ -19,7 +20,7 @@ function onyxDrive(data) {
     if (![x, y, a].every(Number.isFinite)) return out;
     const dx = last ? x - last.x : 0,
       dy = last ? y - last.y : 0,
-      da = last ? Math.atan2(Math.sin(a - last.a), Math.cos(a - last.a)) : 0;
+      da = last ? wrap(a - last.a) : 0;
     const c = Math.cos(a - da / 2),
       s = Math.sin(a - da / 2);
     last = { x, y, a };
@@ -29,7 +30,7 @@ function onyxDrive(data) {
       const travel = Math.hypot(u, v);
       if (!bot.hanging && travel > 1e-6 && travel < 0.8) {
         const delta = Math.atan2(v, u) - m.angle;
-        m.angle += Math.atan2(Math.sin(delta * 2), Math.cos(delta * 2)) / 2;
+        m.angle += wrap(delta * 2) / 2;
         m.roll += (u * Math.cos(m.angle) + v * Math.sin(m.angle)) / m.r;
       }
       out["steer" + i] = m.angle;

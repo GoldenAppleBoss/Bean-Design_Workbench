@@ -41,7 +41,8 @@ import {
   attitude,
   returnPose,
 } from "./mechanisms.mjs";
-import { clamp, short } from "./engine.mjs";
+import { short } from "./engine.mjs";
+import { clamp } from "./math.mjs";
 const $ = (s) => document.querySelector(s),
   vec = new V(),
   sph = new T.Object3D();

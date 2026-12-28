@@ -1,3 +1,4 @@
+import { clamp, wrap, yawQuat } from "./math.mjs";
 import { isSummit, exitSpeed, summitLead } from "./summit-fire.mjs";
 import { mineFace, mineGap, mineY, mineX, containMine } from "./mine.mjs";
 // Simulation coordinates are SI, +Z up. Both the renderer and series worker run this world.
@@ -45,9 +46,7 @@ const G = 9.81,
   sub = 1 / physicsHz,
   step = 1 / 60,
   { sin, cos, abs, hypot, PI, sqrt } = Math;
-const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
-const vec = (x, y, z = 0) => ({ x, y, z }),
-  yaw = (a) => ({ x: 0, y: 0, z: sin(a / 2), w: cos(a / 2) });
+const vec = (x, y, z = 0) => ({ x, y, z });
 const botGroup = 0x00010007,
   solidGroup = 0x00020005,
   ballGroup = 0x0004000f,
@@ -149,7 +148,7 @@ export class Physics {
     this.vehicles.clear();
     this.ballBodies.clear();
   }
-  fixed(c, x, y, z, q = yaw(0), piecesOnly = false, rebound = 0.32) {
+  fixed(c, x, y, z, q = yawQuat(0), piecesOnly = false, rebound = 0.32) {
     const wall = !piecesOnly && this.m.key === "rebuilt";
     if (wall) c.setFrictionCombineRule(R.CoefficientCombineRule.Min);
     return this.world.createCollider(
@@ -165,7 +164,7 @@ export class Physics {
     const m = this.m,
       { x: X, y: Y } = m.g;
     const box = (x, y, z, w, d, h, a = 0, only = false, r = 0.32) =>
-      this.fixed(C.cuboid(w / 2, d / 2, h / 2), x, y, z, yaw(a), only, r);
+      this.fixed(C.cuboid(w / 2, d / 2, h / 2), x, y, z, yawQuat(a), only, r);
     box(0, 0, -0.06, 2 * X + 0.3, 2 * Y + 0.3, 0.12, 0, true, 0.39);
     for (let s of [-1, 1]) {
       box(s * (X + 0.055), 0, 1.04, 0.11, 2 * Y + 0.24, 2.08, 0, false, 0.38);
@@ -373,7 +372,7 @@ export class Physics {
     const body = (b.body = this.world.createRigidBody(
       Body.dynamic()
         .setTranslation(b.x, b.y, 0.134)
-        .setRotation(yaw(b.a))
+        .setRotation(yawQuat(b.a))
         .enabledTranslations(true, true, false)
         .enabledRotations(false, false, true)
         .setGravityScale(0)
@@ -488,14 +487,14 @@ export class Physics {
       const a = (i * PI) / 9;
       add(
         C.cuboid(0.015, 0.051, panelHalf)
-          .setRotation(yaw(a))
+          .setRotation(yawQuat(a))
           .setTranslation(0.289 * cos(a), 0.289 * sin(a), 0),
         0.75 / 18,
       );
       if (i % 6 === 0)
         add(
           C.cuboid(0.132, 0.016, panelHalf)
-            .setRotation(yaw(a))
+            .setRotation(yawQuat(a))
             .setTranslation(0.157 * cos(a), 0.157 * sin(a), 0),
           0.08,
         );
@@ -588,7 +587,7 @@ export class Physics {
           this.world.createCollider(
             C.capsule(halfChord, 0.0254)
               .setTranslation(d * cos(angle), d * sin(angle), 0)
-              .setRotation(yaw(angle))
+              .setRotation(yawQuat(angle))
               .setMass(mass / count)
               .setFriction(mu)
               .setRestitution(e)
@@ -769,12 +768,7 @@ export class Physics {
           b.requestY -= n.y * dot;
         }
       }
-    driveForces(
-      b,
-      !!b.ride?.ramp,
-      sub,
-      b.requestYaw - Math.atan2(sin(turn), cos(turn)),
-    );
+    driveForces(b, !!b.ride?.ramp, sub, b.requestYaw - wrap(turn));
     b.requestX = x;
     b.requestY = y;
   }
@@ -1350,7 +1344,7 @@ export class Physics {
             if (
               w.intersectionWithShape(
                 pos,
-                yaw(0),
+                yawQuat(0),
                 new R.Ball(p.r),
                 undefined,
                 ballGroup,
@@ -1440,8 +1434,7 @@ export class Physics {
         m.flights.splice(i, 1);
         f.hit =
           hypot(f.b.x - f.startX, f.b.y - f.startY) < 0.21 &&
-          abs(Math.atan2(sin(f.b.a - f.bearing), cos(f.b.a - f.bearing))) <
-            0.24;
+          abs(wrap(f.b.a - f.bearing)) < 0.24;
         m.land(f);
         continue;
       }

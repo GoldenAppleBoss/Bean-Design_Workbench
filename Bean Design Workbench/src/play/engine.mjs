@@ -1,3 +1,4 @@
+import { clamp, dist, wrap, yawQuat } from "./math.mjs";
 import { bioName } from "./bio-version.mjs";
 import { isSummit, recovered, requiredRPM } from "./summit-fire.mjs";
 import { f3 } from "./dumper-f3.mjs";
@@ -196,12 +197,10 @@ export const lineup = (key) =>
     level: [3, 2, 1, 2, 1, 3][i],
     role: i % 3 === 2 ? "Flex" : "Cycle",
   }));
-export const clamp = (n, l, h) => Math.max(l, Math.min(h, n));
 const PI = Math.PI,
   cos = Math.cos,
   sin = Math.sin,
-  hyp = Math.hypot,
-  dist = (a, b) => hyp(a.x - b.x, a.y - b.y);
+  hyp = Math.hypot;
 const best = (a, f) => {
   let v = Infinity,
     r;
@@ -216,7 +215,6 @@ const best = (a, f) => {
 };
 const sign = (t) => (t ? -1 : 1);
 export const dt = 1 / 60;
-export const delta = (r) => Math.atan2(sin(r), cos(r));
 export class Match {
   constructor(
     key,
@@ -586,7 +584,7 @@ export class Match {
             a += 8;
         }
         return manual
-          ? a + Math.abs(delta(this.aim(b, p) - b.a)) * 0.65
+          ? a + Math.abs(wrap(this.aim(b, p) - b.a)) * 0.65
           : a +
               (panel
                 ? score === 4
@@ -917,7 +915,7 @@ export class Match {
       return;
     }
     const a = b.turret && !panel ? this.physics.heading(b, p) : this.aim(b, p),
-      error = Math.abs(delta(a - b.a));
+      error = Math.abs(wrap(a - b.a));
     if (
       !b.hood &&
       (error >
@@ -1411,7 +1409,7 @@ export class Match {
         dx = x - b.x,
         dy = y - b.y,
         d = hyp(dx, dy);
-      const turn = Math.abs(delta(Math.atan2(dy, dx) - b.a));
+      const turn = Math.abs(wrap(Math.atan2(dy, dx) - b.a));
       const price =
         d + 1.12 * turn - 0.46 * Math.min(12, cell.n) + (d < 0.47 ? 2 : 0);
       if (price < cost) {
@@ -1592,7 +1590,7 @@ export class Match {
         a = dock.a;
         if (
           dist(dock, b) < 0.098 &&
-          Math.abs(delta(a - b.a)) < 0.13 &&
+          Math.abs(wrap(a - b.a)) < 0.13 &&
           hyp(b.vx, b.vy) < 0.36
         ) {
           this.takePiece(b, dock.p);
@@ -1630,11 +1628,11 @@ export class Match {
       const p = branchFor(this, b);
       b.goal = p;
       dest = this.approach(b, p);
-      a = delta(p.a + PI);
+      a = wrap(p.a + PI);
       const ready =
         dist(b, dest) < 0.046 &&
         hyp(b.vx, b.vy) < 0.17 &&
-        Math.abs(delta(a - b.a)) < 0.08;
+        Math.abs(wrap(a - b.a)) < 0.08;
       const full = b.set > 1 && p.slots[b.set];
       b.action =
         (b.set === 1 ? "Trough" : p.p < 0 ? "Left" : "Right") +
@@ -1807,7 +1805,7 @@ export class Match {
     }
     if (b.feeding) {
       b.action = "Through shooter";
-      if (!b.hood) b.requestYaw = delta(this.aim(b, b.feeding.p) - b.a);
+      if (!b.hood) b.requestYaw = wrap(this.aim(b, b.feeding.p) - b.a);
       if (u && (this.key === "rebuilt" || b.feeding.p.net)) {
         const x = u.x || 0,
           y = u.y || 0,
@@ -1833,7 +1831,7 @@ export class Match {
       if (!u && b.y < -2.13 && this.left > 11) {
         b.action = "Clear station";
         b.requestY = Math.min(2.7, (-1.93 - b.y) * 4);
-        b.requestYaw = delta(-PI / 2 - b.a);
+        b.requestYaw = wrap(-PI / 2 - b.a);
         b.backOut = true;
         return;
       }
@@ -1848,12 +1846,12 @@ export class Match {
     }
     if (b.placing?.type === "panel") {
       b.action = b.placing.age < 0.74 ? "Lift to mailbox" : "Insert panel";
-      b.requestYaw = delta(b.placing.p.a - b.a);
+      b.requestYaw = wrap(b.placing.p.a - b.a);
       return;
     }
     if (!u && b.placing) {
       b.action = "Place";
-      b.requestYaw = delta(b.placing.bearing - b.a);
+      b.requestYaw = wrap(b.placing.bearing - b.a);
       return;
     }
     if (!u && this.ticks <= this.g.auto * 60) {
@@ -1875,7 +1873,7 @@ export class Match {
         const [sx, sy] = this.steer(b, mark);
         b.requestX = sx * b.speed * 0.73;
         b.requestY = sy * b.speed * 0.73;
-        b.requestYaw = delta(Math.atan2(mark.y - b.y, mark.x - b.x) - b.a);
+        b.requestYaw = wrap(Math.atan2(mark.y - b.y, mark.x - b.x) - b.a);
         b.seek = b.goal = null;
         b.think = 0;
         return;
@@ -1931,7 +1929,7 @@ export class Match {
         p !== b.dock &&
         this.key === "rebuilt"
       ) {
-        const forward = Math.max(0.1, Math.cos(delta(a - b.a)));
+        const forward = Math.max(0.1, Math.cos(wrap(a - b.a)));
         const scale = forward / Math.max(0.32, hyp(x, y));
         x *= scale;
         y *= scale;
@@ -1995,7 +1993,7 @@ export class Match {
           (p.source && d < (this.key === "heist" ? 1.05 : 0.8)) ||
           (p.body &&
             d < (b.mode === "panel" ? 0.94 : 0.8) &&
-            Math.abs(delta(a - b.a)) > 0.51)
+            Math.abs(wrap(a - b.a)) > 0.51)
         )
           x = y = 0;
         if (this.key === "heist" && p.source) {
@@ -2055,7 +2053,7 @@ export class Match {
         Math.max(1, h);
     b.requestX = x * v;
     b.requestY = y * v;
-    b.requestYaw = delta(a - b.a);
+    b.requestYaw = wrap(a - b.a);
     if (!u && this.key === "heist" && b.y < -1.93 && b.s * b.x < -2.26) {
       // Brake for the edge of the end mailbox before opposing traffic can
       // channel a scoring robot into the other collector. Exit upfield first.
@@ -2105,7 +2103,7 @@ export class Match {
       car.cargo = [];
       if (car.chop) car.panelReserve = false;
       car.body.setTranslation({ x, y, z: 0.134 }, true);
-      car.body.setRotation({ x: 0, y: 0, z: sin(a / 2), w: cos(a / 2) }, true);
+      car.body.setRotation(yawQuat(a), true);
       if (car !== b) car.body.setEnabled(false);
     }
   }

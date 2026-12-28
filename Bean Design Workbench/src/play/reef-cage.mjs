@@ -2,11 +2,11 @@
 // +Y runs along that bumper. The pose is shared by Rapier, the field,
 // the mechanism inspector and both human and AI drivers. See reef-cage.md.
 import {rad,mechanism} from './advantage.mjs'
+import { clamp } from "./math.mjs";
 const {sin,cos,asin,atan2,hypot,abs,PI,min,max}=Math
 export const cageLanes=[1.0525,2.143,3.2335]
 export const deepEye=.747,shallowEye=1.433,pipe=.077,carpet=.017
 const faces={front:0,left:PI/2,rear:PI,right:-PI/2}
-const clamp=u=>min(1,max(0,u))
 const ease=x=>{const u=clamp(x);return u*u*(3-2*u)}
 // Each row specifies the capture face, tangent offset, pivot, grip in the
 // deployed position, cage rotation, loaded chassis tilt, rise and phase times.

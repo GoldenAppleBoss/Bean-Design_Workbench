@@ -12,8 +12,8 @@ import {
   station,
   short,
   dt,
-  clamp,
 } from "./engine.mjs";
+import { clamp } from "./math.mjs";
 import { clock, scoreboard } from "./scoreboard.mjs";
 import { shiftGrace } from "./hub.mjs";
 import { autoMenu } from "./routes.mjs";

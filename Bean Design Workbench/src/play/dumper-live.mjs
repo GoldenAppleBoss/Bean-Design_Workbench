@@ -1,5 +1,6 @@
 // Match / CAD boundary. World quantities are SI. The engineering solver
 // works in inches in the co-rotating, intake-forward chassis frame.
+import { clamp } from "./math.mjs";
 import "../dumper-f3/motion.js";
 import "../dumper-f3/contact.js";
 import "../dumper-f3/fuel.js";
@@ -10,7 +11,6 @@ const inch = 0.0254,
   rad = Math.PI / 180,
   dt = 1 / 60;
 const { cos, sin, min, max, abs } = Math;
-const clip = (a, l, h) => max(l, min(h, a));
 const states = new WeakMap();
 let assembly;
 export const liveModel = () => assembly;
@@ -41,7 +41,7 @@ export const contactState = (b) => states.get(b.hopper);
 // Nominal range controller. A stationary 118 in, eight-piece fixture
 // brackets a working command at 1700–1800 rpm with the contact solver.
 // This compensates roller losses in the command only, never at launch.
-export const f3Setpoint = (v) => clip(v / 0.00393, 1640, 2900);
+export const f3Setpoint = (v) => clamp(v / 0.00393, 1640, 2900);
 
 export function inboundF3(b, c, p, spin) {
   const cs = cos(b.a),

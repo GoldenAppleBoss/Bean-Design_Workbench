@@ -1,3 +1,4 @@
+import { clamp } from "./math.mjs";
 import { batteryReview } from "./bio-service.mjs";
 import { launchTrack } from "./bio-motion.mjs";
 import { barnPose } from "./bio-barn.mjs";
@@ -21,8 +22,7 @@ import {
 } from "./bio-pick.mjs";
 import onyx from "../crystal/motion.js";
 import sounder from "../crystal/sounder/motion.js";
-const clamp = (x) => Math.max(0, Math.min(1, x)),
-  s = (x, t, d) => clamp((x - t) / d);
+const s = (x, t, d) => clamp((x - t) / d);
 const smooth = (x) => x * x * (3 - 2 * x),
   ease = (x, t, d) => smooth(s(x, t, d));
 const step = (title, duration, note) => ({ title, duration, note });

@@ -1,3 +1,4 @@
+import { clamp } from "./math.mjs";
 import { simulation } from "./simulation.mjs";
 import {
   workspace,
@@ -34,8 +35,7 @@ import { shapeFuel, foamSurface } from "./dumper-foam.mjs";
 import { interviews } from "./interviews.mjs";
 import { referenceStrip } from "./comparisons.mjs";
 
-const rad = Math.PI / 180,
-  clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rad = Math.PI / 180;
 // F3 recordings contain a sample every 16 DEM steps. Keep the scrubber
 // on integer frames even at 0.1× while the playback clock runs continuously.
 export const reviewHz = 60;

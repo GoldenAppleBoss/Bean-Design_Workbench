@@ -1,3 +1,4 @@
+import { dist, wrap, yawQuat } from "./math.mjs";
 import Motion from "../crystal/motion.js";
 import { mineGap } from "./mine.mjs";
 // SI coordinates measured from parts 0–30, 148–201, 322–345, 644–696 and 1025–1035.
@@ -25,8 +26,6 @@ export const openings = [
 ];
 export const paths = ["South bank", "Inside south", "North"];
 const { cos, sin, hypot, atan2, abs, min, max, PI } = Math;
-const d = (a, b) => hypot(a.x - b.x, a.y - b.y),
-  delta = (x) => atan2(sin(x), cos(x));
 const near = (a, f) => a.reduce((p, q) => (!p || f(q) < f(p) ? q : p), null);
 const clamp = (v, l, h) => min(h, max(v, l));
 const mine = [-2.772, -1.168, 0.436, 2.04],
@@ -234,7 +233,7 @@ export function initCavern(m, selection, custom) {
         );
         const second = near(
           candidates,
-          (g) => d(g.dock, list.at(-1)) + (g.level === 1 ? 0.7 : 0),
+          (g) => dist(g.dock, list.at(-1)) + (g.level === 1 ? 0.7 : 0),
         );
         if (!local) add(2.1, lane === 1 ? -1.82 : 1.84);
         if (lane === 0) add(5.47, -2.1);
@@ -245,11 +244,11 @@ export function initCavern(m, selection, custom) {
             ? second
             : near(
                 poles.filter((g) => sameSide(g) && g.level === 2),
-                (g) => d(g.dock, list.at(-1)),
+                (g) => dist(g.dock, list.at(-1)),
               ),
         );
       }
-      if (custom.some((p) => d(b, p) < p.r + b.routeRadius))
+      if (custom.some((p) => dist(b, p) < p.r + b.routeRadius))
         report.errors.push("Obstacle blocks station " + (b.i + 1));
       for (let i = 1; i < list.length; i++)
         if (
@@ -268,7 +267,7 @@ export function initCavern(m, selection, custom) {
       if (w.i > b.i)
         report.margin = min(
           report.margin,
-          d(b, w) - b.routeRadius - w.routeRadius,
+          dist(b, w) - b.routeRadius - w.routeRadius,
         );
 }
 function segment(p, a, b) {
@@ -285,7 +284,7 @@ function steer(b, p, speed, angle = p.a) {
   b.stickRate = null;
   b.requestX = x * v;
   b.requestY = y * v;
-  b.requestYaw = angle == null ? 0 : delta(angle - b.a);
+  b.requestYaw = angle == null ? 0 : wrap(angle - b.a);
   return r;
 }
 const fast = (b) => hypot(b.vx, b.vy);
@@ -369,8 +368,8 @@ function progress(m, b) {
     );
     if (
       miss > (k === "gem" ? 0.023 : 0.045) ||
-      d(b, g) > 0.048 ||
-      abs(delta(g.a - b.a)) > 0.032
+      dist(b, g) > 0.048 ||
+      abs(wrap(g.a - b.a)) > 0.032
     )
       j.retreat = true;
   }
@@ -544,7 +543,7 @@ function progress(m, b) {
         b.load &&
         g.stack.length < 4 &&
         error < 0.05715 &&
-        d(b, cave(b.s)) < 1.8
+        dist(b, cave(b.s)) < 1.8
       ) {
         const points = 1 + g.level + (g.color === b.color) + (m.ticks <= 900);
         g.stack.push({ color: b.color, time: m.t });
@@ -561,7 +560,7 @@ function progress(m, b) {
       } else m.log(b, "Placement missed · retained");
     } else if (k === "slot" && b.load) {
       b.tries++;
-      if (d(b, g.dock) < 0.14 && abs(delta(g.dock.a - b.a)) < 0.14) {
+      if (dist(b, g.dock) < 0.14 && abs(wrap(g.dock.a - b.a)) < 0.14) {
         b.hits++;
         b.load = 0;
         m.classified[g.team]++;
@@ -585,8 +584,8 @@ function progress(m, b) {
       if (!b.legalPickup) m.log(b, "Practice cone · no points");
     } else if (
       k === "jewel" &&
-      d(b, g) < 0.05 &&
-      abs(delta(g.a - b.a)) < 0.035
+      dist(b, g) < 0.05 &&
+      abs(wrap(g.a - b.a)) < 0.035
     ) {
       b.gem = false;
       const legal =
@@ -631,8 +630,8 @@ function dock(m, b, g, mode, auto) {
   // a square bumper at its final dock can wedge the corners into the Cave.
   if (
     (g.level || mode === "gem") &&
-    abs(delta(p.a - b.a)) > 0.15 &&
-    d(b, p) < 0.78
+    abs(wrap(p.a - b.a)) > 0.15 &&
+    dist(b, p) < 0.78
   ) {
     steer(
       b,
@@ -693,8 +692,8 @@ function runAuto(m, b) {
     }
     b.action = "Intake";
     const p = near(
-      m.pieces.filter((p) => d(q.p, p) < 0.46),
-      (p) => d(p, q.p),
+      m.pieces.filter((p) => dist(q.p, p) < 0.46),
+      (p) => dist(p, q.p),
     );
     if (!p) {
       b.stage++;
@@ -739,15 +738,15 @@ for (const s of [-1, 1]) {
 }
 function clear(a, b) {
   return !blocks.some(
-    (c) => segment(c, a, b) < min(c.r, d(c, a) - 0.006, d(c, b) - 0.006),
+    (c) => segment(c, a, b) < min(c.r, dist(c, a) - 0.006, dist(c, b) - 0.006),
   );
 }
 const edges = nodes.map((a) =>
-  nodes.map((b) => (clear(a, b) ? d(a, b) : Infinity)),
+  nodes.map((b) => (clear(a, b) ? dist(a, b) : Infinity)),
 );
 function via(b, to) {
   if (clear(b, to)) return to;
-  const cost = nodes.map((n) => (clear(n, to) ? d(n, to) : Infinity)),
+  const cost = nodes.map((n) => (clear(n, to) ? dist(n, to) : Infinity)),
     closed = new Set();
   for (let i = 0; i < nodes.length; i++) {
     let j = -1;
@@ -759,18 +758,23 @@ function via(b, to) {
       cost[k] = min(cost[k], cost[j] + edges[j][k]);
   }
   let best,
-    dist = Infinity;
+    closest = Infinity;
   nodes.forEach((n, i) => {
-    const l = d(n, b) + cost[i];
-    if (l < dist && clear(b, n) && d(n, b) > 0.11) {
+    const l = dist(n, b) + cost[i];
+    if (l < closest && clear(b, n) && dist(n, b) > 0.11) {
       best = n;
-      dist = l;
+      closest = l;
     }
   });
   return best || to;
 }
 function travel(m, b, to) {
-  if (!b.via || b.think <= 0 || d(b, b.via) < 0.18 || d(to, b.lastTo) > 0.23) {
+  if (
+    !b.via ||
+    b.think <= 0 ||
+    dist(b, b.via) < 0.18 ||
+    dist(to, b.lastTo) > 0.23
+  ) {
     b.via = via(b, to);
     b.lastTo = { ...to };
     b.think = 0.22;
@@ -782,7 +786,7 @@ function avoid(m, b) {
   if (speed < 0.05) return;
   for (const w of m.bots) {
     if (w === b || (w.team !== b.team && b.guard === w.i)) continue;
-    const r = d(b, w);
+    const r = dist(b, w);
     if (r > 1.68 || !r) continue;
     const x = (w.x - b.x) / r,
       y = (w.y - b.y) / r,
@@ -817,7 +821,7 @@ function selectPole(m, b, manual) {
   return near(
     list,
     (g) =>
-      d(b, g.dock) +
+      dist(b, g.dock) +
       (g.color !== b.color ? (manual ? 1.6 : 4.5) : 0) +
       (clear(b, g.dock) ? 0 : 1.65) -
       g.level * 0.68 -
@@ -906,7 +910,7 @@ function gemDock(m, b) {
       a: atan2(-sin(a), -b.s * cos(a)),
     });
   }
-  return near(faces, (g) => d(b, g));
+  return near(faces, (g) => dist(b, g));
 }
 // A triple finish starts with a traversal. Keep the trailing robot
 // outside the center corridor until the other chassis has swung clear.
@@ -922,7 +926,9 @@ export function planExit(m, lead, side) {
       !b.end &&
       !b.engaged,
   );
-  const next = near(others, (w) => d(w, exitDock(lead.s, 1 - side, w, true)));
+  const next = near(others, (w) =>
+    dist(w, exitDock(lead.s, 1 - side, w, true)),
+  );
   const last = others.find((b) => b !== next);
   const roles = [lead, next, last].filter(Boolean);
   const plan = roles.map((b, n) => ({
@@ -944,18 +950,18 @@ function coordinatedExit(m, b, u) {
     const auto =
       !u &&
       group.length === 3 &&
-      group.every((w) => !w.live && d(w, { x: w.s * 5.01, y: 3.58 }) < 2.2);
+      group.every((w) => !w.live && dist(w, { x: w.s * 5.01, y: 3.58 }) < 2.2);
     if (!u?.summit && !auto) return false;
     const lead = auto
       ? near(group, (w) =>
-          min(...[0, 1].map((i) => d(w, exitDock(w.s, i, w, "summit")))),
+          min(...[0, 1].map((i) => dist(w, exitDock(w.s, i, w, "summit")))),
         )
       : b;
     const g = near(
       [0, 1].map((i) => exitDock(lead.s, i, lead, "summit")),
-      (p) => d(lead, p),
+      (p) => dist(lead, p),
     );
-    if (d(lead, g) > 1.85) return false;
+    if (dist(lead, g) > 1.85) return false;
     plan = planExit(m, lead, g.rung);
   }
   if (!plan) return false;
@@ -998,7 +1004,7 @@ function coordinatedExit(m, b, u) {
       x: g.x + (wide ? 0.6 * cos(plan[0].dock.a) : 0),
       y: g.y - (wide ? 1.3 : 0.96),
     };
-    if (!u && d(b, wait) > 1.7) travel(m, b, wait);
+    if (!u && dist(b, wait) > 1.7) travel(m, b, wait);
     else steer(b, wait, 1.65);
     b.action = wide
       ? "Wait for Traversal"
@@ -1043,7 +1049,7 @@ export function startExitTrial(m, lead, side) {
       tickAngle: a,
     });
     b.body.setTranslation({ x, y, z: 0.134 }, true);
-    b.body.setRotation({ x: 0, y: 0, z: sin(a / 2), w: cos(a / 2) }, true);
+    b.body.setRotation(yawQuat(a), true);
   }
   return true;
 }
@@ -1077,7 +1083,7 @@ function manageEnd(m, b, u) {
       return true;
     }
     const dest = gemDock(m, b);
-    if (d(b, dest) > 1.75) {
+    if (dist(b, dest) > 1.75) {
       b.action = top ? "Approach Cave" : "Approach center";
       return true;
     }
@@ -1101,7 +1107,7 @@ function manageEnd(m, b, u) {
     const dest = gemDock(m, b);
     if (dest) {
       if (!u && !clear(b, dest)) travel(m, b, dest);
-      else if (!u || d(b, dest) < 1.4)
+      else if (!u || dist(b, dest) < 1.4)
         dock(m, b, dest, b.gem ? "jewel" : "gem", false);
       else return false;
       return true;
@@ -1113,9 +1119,9 @@ function manageEnd(m, b, u) {
   if (u?.traverse && onyx(b) && !m.climbs[b.team].length) {
     const first = near(
       [0, 1].map((i) => exitDock(b.s, i, b, true)),
-      (g) => d(b, g),
+      (g) => dist(b, g),
     );
-    if (d(b, first) <= 1.85) {
+    if (dist(b, first) <= 1.85) {
       b.highUntil = m.t + 0.1;
       b.highSide = first.rung;
     }
@@ -1137,7 +1143,7 @@ function manageEnd(m, b, u) {
       b,
     );
     if (
-      d(b, next) < 1.86 &&
+      dist(b, next) < 1.86 &&
       (u ||
         !m.bots.some(
           (w) =>
@@ -1145,7 +1151,7 @@ function manageEnd(m, b, u) {
             w.team === b.team &&
             w !== lead &&
             !w.engaged &&
-            d(w, next) < d(b, next),
+            dist(w, next) < dist(b, next),
         ))
     ) {
       steer(b, { ...next, y: next.y - 1.04 }, 1.39);
@@ -1164,7 +1170,7 @@ function manageEnd(m, b, u) {
     );
     const winner =
       mates.find((w) => w.exit) ||
-      near(mates, (w) => d(w, { x: 5 * b.s, y: 3.4 }));
+      near(mates, (w) => dist(w, { x: 5 * b.s, y: 3.4 }));
     if (winner !== b) return false;
   }
   const spots = [0, 1]
@@ -1182,8 +1188,9 @@ function manageEnd(m, b, u) {
         ),
     );
   const g =
-    spots.find((g) => g.rung === b.exit?.rung) || near(spots, (g) => d(g, b));
-  if (!g || (u && d(b, g) > 1.85)) return false;
+    spots.find((g) => g.rung === b.exit?.rung) ||
+    near(spots, (g) => dist(g, b));
+  if (!g || (u && dist(b, g) > 1.85)) return false;
   b.exit = g;
   if (!u && (abs(b.x) < 4.04 || abs(b.x) > 5.94 || b.y < 1.8)) {
     const stage = { x: g.x, y: 2.08, a: g.a };
@@ -1226,7 +1233,7 @@ function driveHuman(m, b, u) {
     b.action = "Slapdown";
     const ring = near(
       m.pieces.filter((p) => atMouth(b, p)),
-      (p) => d(p, b),
+      (p) => dist(p, b),
     );
     if (ring) {
       grab(m, b, ring, false);
@@ -1237,17 +1244,17 @@ function driveHuman(m, b, u) {
     const called =
       b.feedTarget &&
       m.pieces.includes(b.feedTarget) &&
-      d(b, b.feedTarget) < 1.85;
+      dist(b, b.feedTarget) < 1.85;
     const p = called
       ? b.feedTarget
       : near(
           m.pieces.filter((p) => p.z < 0.095),
-          (p) => d(p, b),
+          (p) => dist(p, b),
         );
     if (
       p &&
       p.z < 0.095 &&
-      d(p, b) < (called ? 1.85 : 1.45) &&
+      dist(p, b) < (called ? 1.85 : 1.45) &&
       !u.turn &&
       !u.x &&
       !u.y
@@ -1255,7 +1262,7 @@ function driveHuman(m, b, u) {
       const a = atan2(b.y - p.y, b.x - p.x),
         reach = onyx(b) ? 0.703 : 0.798;
       // Leave room to swing the bumper around at the slanted station wall.
-      if (abs(delta(a - b.a)) > 0.48 && abs(b.x) > 6.2 && b.y < -2.35) {
+      if (abs(wrap(a - b.a)) > 0.48 && abs(b.x) > 6.2 && b.y < -2.35) {
         steer(b, { x: Math.sign(b.x) * 6.46, y: -2.23, a }, 1.12);
       } else
         steer(b, { x: p.x + reach * cos(a), y: p.y + reach * sin(a), a }, 1.13);
@@ -1267,7 +1274,7 @@ function driveHuman(m, b, u) {
       return;
     }
     b.goal = g;
-    if (d(b, g.dock) > 1.55) {
+    if (dist(b, g.dock) > 1.55) {
       b.action = u.special ? "Approach Classifier" : "Approach L" + b.set;
       return;
     }
@@ -1287,7 +1294,7 @@ function bot(m, b) {
   ) {
     const w = near(
       m.bots.filter((w) => w.team !== b.team && !w.engaged),
-      (w) => d(w, b) - (w.load ? 3 : 0),
+      (w) => dist(w, b) - (w.load ? 3 : 0),
     );
     if (w) {
       b.guard = w.i;
@@ -1319,7 +1326,7 @@ function bot(m, b) {
     }
     const g = b.dest;
     b.goal = g;
-    if (clear(b, g.dock) && d(b, g.dock) < 1.65)
+    if (clear(b, g.dock) && dist(b, g.dock) < 1.65)
       dock(
         m,
         b,
@@ -1346,7 +1353,7 @@ function bot(m, b) {
           (b.skip !== p || m.t > b.skipUntil) &&
           !m.bots.some((w) => w !== b && w.seek === p),
       ),
-      (p) => d(p, b) + 0.62 * d(p, cave(b.s)) + (clear(b, p) ? 0 : 2),
+      (p) => dist(p, b) + 0.62 * dist(p, cave(b.s)) + (clear(b, p) ? 0 : 2),
     );
     b.seekTime = m.t;
     b.via = null;
@@ -1359,17 +1366,17 @@ function bot(m, b) {
         !w.load &&
         (w.seek?.source === b.team ||
           (!w.seek &&
-            d(w, { x: -6.48 * b.s, y: -2.5 }) <
-              d(b, { x: -6.48 * b.s, y: -2.5 }))),
+            dist(w, { x: -6.48 * b.s, y: -2.5 }) <
+              dist(b, { x: -6.48 * b.s, y: -2.5 }))),
     );
-    if (waiting && d(b, { x: -6.48 * b.s, y: -2.5 }) < 2.3) {
+    if (waiting && dist(b, { x: -6.48 * b.s, y: -2.5 }) < 2.3) {
       b.action = "Yield Mine";
       travel(m, b, { x: -5.01 * b.s, y: -2.42 });
       return;
     }
     const p = { x: -6.42 * b.s, y: -2.42, a: atan2(0.56, 0.61 * b.s) };
     b.action = "Mine feed";
-    if (d(b, p) < 0.9) {
+    if (dist(b, p) < 0.9) {
       b.seek = feed(m, b);
       b.seekTime = m.t;
     }
@@ -1388,7 +1395,7 @@ function bot(m, b) {
     a,
   };
   b.action = "Intake";
-  b.deploy = d(b, p) < 1.65 ? 1 : 0;
+  b.deploy = dist(b, p) < 1.65 ? 1 : 0;
   travel(m, b, target);
 }
 export function cavernDrive(m, b, u) {
@@ -1506,7 +1513,7 @@ export function caveDemo(m) {
     b.y = p.y;
     b.a = p.a;
     b.body.setTranslation({ x: b.x, y: b.y, z: 0.134 }, true);
-    b.body.setRotation({ x: 0, y: 0, z: sin(b.a / 2), w: cos(b.a / 2) }, true);
+    b.body.setRotation(yawQuat(b.a), true);
     if (m.cycle) m.cycle.stage = mode;
     if (pick) {
       const reach = onyx(b) ? 31.5 : 33;

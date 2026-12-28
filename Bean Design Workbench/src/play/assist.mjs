@@ -1,6 +1,6 @@
+import { dist } from "./math.mjs";
 import { bore } from "./mechanisms.mjs";
 const { sin, cos, abs, hypot, tan, PI } = Math;
-const distance = (b, p) => hypot(b.x - p.x, b.y - p.y);
 // Intersect a candidate arc with the overhead truss. Check both edges,
 // including clearance for the ball instead of treating it as a point.
 function clearTruss(shot, p) {
@@ -51,17 +51,14 @@ export function shotPose(m, b, p) {
       if (abs(x) > 7.38 || abs(y) > (abs(x) < 3.95 ? 2.76 : 3.29)) continue;
       pose.x = x;
       pose.y = y;
-      if (
-        !m.zone(pose) ||
-        m.obstacles.some((o) => distance(pose, o) < o.r + 0.72)
-      )
+      if (!m.zone(pose) || m.obstacles.some((o) => dist(pose, o) < o.r + 0.72))
         continue;
       const costHere =
         (abs(p.x) > 5 && abs(x) < 4 && !p.upper ? 3 : 0) +
-        distance(b, pose) * 0.56 +
+        dist(b, pose) * 0.56 +
         abs(offset) * 0.74 +
         abs(angle - p.a) * 1.47 +
-        (m.bots.some((w) => w !== b && distance(w, pose) < 1.17) ? 6 : 0);
+        (m.bots.some((w) => w !== b && dist(w, pose) < 1.17) ? 6 : 0);
       if (costHere >= cost) continue;
       pose.a = m.physics.heading(pose, p);
       const arc = m.physics.solution(pose, p);
@@ -83,7 +80,7 @@ export function branchFor(m, b) {
     d = Infinity;
   for (const p of m.goals) {
     if (p.team !== b.team || (b.pole && b.pole !== p.p)) continue;
-    const cost = 1 - cos(angle - p.a) + 0.002 * distance(b, p);
+    const cost = 1 - cos(angle - p.a) + 0.002 * dist(b, p);
     if (cost < d) {
       d = cost;
       best = p;

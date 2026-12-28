@@ -1,3 +1,4 @@
+import { dist, wrap } from "./math.mjs";
 import { openings } from "./cavern.mjs";
 import { midfield, splitPlan, rankLeads, trenchRoles } from "./midfield.mjs";
 // Reserve the swept paths in metres. The two shared reef crossings also
@@ -65,7 +66,6 @@ export const autos = {
     ...midfield,
   ],
 };
-export const distance = (a, b) => hypot(a.x - b.x, a.y - b.y);
 const cross = (a, b, c) =>
   (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 function pointSegment(p, a, b) {
@@ -611,7 +611,7 @@ export function plans(m, selection = "random", custom = []) {
           (abs(b.x) - b.hx < 4.223 || abs(b.x) - b.hx > 4.25))
       )
         report.errors.push("Outside start tape at station " + (b.i + 1));
-      if (custom.some((o) => distance(b, o) < o.r + b.routeRadius))
+      if (custom.some((o) => dist(b, o) < o.r + b.routeRadius))
         report.errors.push("Imported obstacle blocks station " + (b.i + 1));
     }
   }
@@ -734,7 +734,7 @@ export function autonomous(m, b, dt) {
     b.action = "Yield outside bank";
     return;
   }
-  if (node?.cmd === "gate" && distance(node, b) < 0.12) {
+  if (node?.cmd === "gate" && dist(node, b) < 0.12) {
     const leader = m.bots.find(
       (w) => w.team === b.team && w.autoLane === b.followLane,
     );
@@ -801,7 +801,7 @@ export function autonomous(m, b, dt) {
       (g) => !g.upper && abs(g.y) > 3.7 && g.own * b.s < 4 && m.canScore(b, g),
     );
     const cost = (g) =>
-      distance(node, g) +
+      dist(node, g) +
       2 *
         m.bots.filter((w) => w !== b && w.team === b.team && w.goal === g)
           .length;
@@ -842,7 +842,7 @@ export function autonomous(m, b, dt) {
       outside.plan[outside.stage]?.exiting
     ) {
       b.action = "Yield outside lane";
-      b.requestYaw = Math.atan2(sin(node.a - b.a), cos(node.a - b.a));
+      b.requestYaw = wrap(node.a - b.a);
       return;
     }
   }
@@ -852,7 +852,7 @@ export function autonomous(m, b, dt) {
     b.set = node.set || b.set;
     desired = m.aim(b, p);
   }
-  b.requestYaw = Math.atan2(sin(desired - b.a), cos(desired - b.a));
+  b.requestYaw = wrap(desired - b.a);
   // Follow the speed envelope through rounded transit points. Advance at
   // the tangent without a frame of zero velocity between adjacent samples.
   if (followSegment(b, node, r, dx, dy)) {
@@ -887,7 +887,7 @@ export function autonomous(m, b, dt) {
           { ...b, x: end.x, y: end.y, vx: 0, vy: 0, omega: 0 },
           b.goal,
         ) - b.a;
-      b.requestYaw = Math.atan2(sin(a), cos(a));
+      b.requestYaw = wrap(a);
     }
   }
   if (m.key === "reef" && b.load && cmd === "drive") {
@@ -896,7 +896,7 @@ export function autonomous(m, b, dt) {
       b.goal = next.p;
       b.set = next.set;
       const a = m.aim(b, next.p) - b.a;
-      b.requestYaw = Math.atan2(sin(a), cos(a));
+      b.requestYaw = wrap(a);
     }
   }
   b.action =
@@ -921,8 +921,8 @@ export function autonomous(m, b, dt) {
   }
   if (cmd === "collect" && !b.inlet) {
     const pieces = m.pieces
-      .filter((q) => m.eligible(q, b) && distance(q, b) < 0.85)
-      .sort((a, c) => distance(a, b) - distance(c, b));
+      .filter((q) => m.eligible(q, b) && dist(q, b) < 0.85)
+      .sort((a, c) => dist(a, b) - dist(c, b));
     for (let q of pieces) {
       if (b.take > 0) break;
       m.takePiece(b, q);

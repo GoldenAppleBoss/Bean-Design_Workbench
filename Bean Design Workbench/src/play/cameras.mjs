@@ -1,12 +1,12 @@
 // Camera geometry in field coordinates. FOV is vertical in degrees, all
 // offsets are in metres. Framing is independent of render and replay rates.
+import { wrap } from "./math.mjs";
 import { Vector3 } from "three";
 import { attitude, panelPose } from "./mechanisms.mjs";
 import { climbOrigin } from "./climbing.mjs";
 import { follow } from "./chase.mjs";
 const { sin, cos, tan, atan2, abs, min, max, exp, hypot, PI } = Math;
 const clamp = (n, a, b) => min(b, max(a, n));
-const wrap = (a) => atan2(sin(a), cos(a));
 const target = new Vector3();
 export const preset = {
   Broadcast: { angle: 0.8, fov: 32 },

@@ -1,21 +1,20 @@
 // Live end-of-route planner. The period clock is the sole timeout. Recheck
 // the reachable pieces each frame because rebounds can reopen a scoring cycle.
+import { clamp, dist, wrap } from "./math.mjs";
 const { abs, cos, sin, hypot, atan2, PI, sign } = Math;
-const range = (a, b) => hypot(a.x - b.x, a.y - b.y);
-const clamp = (x, l, h) => Math.max(l, Math.min(h, x));
 function seek(b, p, a) {
-  const d = range(b, p),
+  const d = dist(b, p),
     v = Math.min(b.speed, Math.sqrt(8 * d), 5.1 * d);
   b.requestX = ((p.x - b.x) * v) / (d || 1);
   b.requestY = ((p.y - b.y) * v) / (d || 1);
-  b.requestYaw = atan2(sin(a - b.a), cos(a - b.a));
+  b.requestYaw = wrap(a - b.a);
   return d;
 }
 function nearest(m, b, filter) {
   let q,
     best = Infinity;
   for (let p of m.pieces) {
-    const d = range(b, p);
+    const d = dist(b, p);
     if (d < best && filter(p)) {
       q = p;
       best = d;
@@ -95,7 +94,7 @@ export function continueAuto(m, b, dt) {
           : clamp(q.y - 0.58 * sin(a), -0.035, 0.035),
       };
       seek(b, dock, a);
-      if (abs(b.requestYaw) > 0.72 && range(q, b) < 0.85)
+      if (abs(b.requestYaw) > 0.72 && dist(q, b) < 0.85)
         b.requestX = b.requestY = 0;
       m.takePiece(b, q);
       b.rescan = (b.rescan || 0) + dt;
@@ -109,7 +108,7 @@ export function continueAuto(m, b, dt) {
       // Clear the back of the reserved lane, checking for long rebounds.
       // On the next pass the side roller follows the other edge of the grid.
       const side = l || 1;
-      if (!b.sweepDest || range(b, b.sweepDest) < 0.17) {
+      if (!b.sweepDest || dist(b, b.sweepDest) < 0.17) {
         b.sweepDest =
           b.x * s < 2.08
             ? { x: s * 3.16, y: y + side * 0.28 }
@@ -119,7 +118,7 @@ export function continueAuto(m, b, dt) {
       if (l === 0) b.sweepDest.y = 0;
       seek(b, b.sweepDest, a);
       for (const q of m.pieces)
-        if (own(q) && range(q, b) < 0.82) m.takePiece(b, q);
+        if (own(q) && dist(q, b) < 0.82) m.takePiece(b, q);
     }
     return;
   }

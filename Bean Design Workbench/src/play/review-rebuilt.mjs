@@ -1,6 +1,7 @@
 // Match-frame subsystem reviews. The mechanics consume the same shaft angles,
 // hopper travel, shot paths, turret bearings and rung controller as Playground.
 // No frame-to-frame integration here. Seeking backwards evaluates the same pose.
+import { clamp } from "./math.mjs";
 import { channels, drum } from "./mechanisms.mjs";
 import { advanceHang } from "./climbing.mjs";
 import { interviews } from "./interviews.mjs";
@@ -11,8 +12,7 @@ import { desiredWall, laneY } from "./flow.mjs";
 import { f3 } from "./dumper-f3.mjs";
 const { sin, cos, PI, max, min, hypot } = Math;
 const tau = 2 * PI,
-  clip = (x) => min(1, max(0, x)),
-  ramp = (t, a, d) => clip((t - a) / d);
+  ramp = (t, a, d) => clamp((t - a) / d);
 function ease(t, a, d) {
   const u = ramp(t, a, d);
   return u * u * (3 - 2 * u);
@@ -24,7 +24,7 @@ function pathAt(points, u) {
   const s = [0];
   for (let i = 1; i < points.length; i++)
     s.push(s[i - 1] + hypot(...points[i].map((n, k) => n - points[i - 1][k])));
-  const d = s.at(-1) * clip(u);
+  const d = s.at(-1) * clamp(u);
   let k = 1;
   while (k < points.length - 1 && s[k] < d) k++;
   return mix(
@@ -114,7 +114,7 @@ const coverHeight = {
   dumper: f3.rim,
 };
 export function rebuiltManual(b, deploy) {
-  const u = (b.deploy = clip(deploy)),
+  const u = (b.deploy = clamp(deploy)),
     h = b.hopper;
   if (!h) return;
   if (b.remy) {
@@ -761,7 +761,7 @@ export function rebuiltReview(b) {
                 pos = [-0.014 + 0.211 * cos(a), 0.211 * sin(a), 0.298];
             }
           } else if (fly < 0) {
-            const u = clip((t - depart) / push);
+            const u = clamp((t - depart) / push);
             pos = pathAt(
               after,
               bean ? 0.19 * u + 0.81 * u * u : 0.34 * u + 0.66 * u * u,

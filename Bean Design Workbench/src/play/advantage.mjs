@@ -2,11 +2,12 @@
 // Travel limits and target poses per Team 6328 RobotCode2025Public and
 // RobotCode2026Public. Only the end stops and measured geometry are fixed.
 // Contact speeds, grip, settling and shot scatter are model parameters.
+import { clamp, wrap } from "./math.mjs";
 export const rad = Math.PI / 180;
-const { sin, cos, hypot, PI, abs, max, min } = Math;
-const clip = (x, l = 0, h = 1) => max(l, min(h, x));
-const toward = (x, target, rate) => x + clip(target - x, -rate / 60, rate / 60);
-const ease = (x) => ((x = clip(x)), x * x * (3 - 2 * x));
+const { sin, cos, hypot, PI, abs, min } = Math;
+const toward = (x, target, rate) =>
+  x + clamp(target - x, -rate / 60, rate / 60);
+const ease = (x) => ((x = clamp(x)), x * x * (3 - 2 * x));
 const mix = (x, y, u) => x.map((v, i) => v + (y[i] - v) * u);
 const local = (b, p) => [
   (p.x - b.x) * cos(b.a) + (p.y - b.y) * sin(b.a),
@@ -57,16 +58,16 @@ export function hoodTarget(b, p) {
   for (let i = 1; i < table.length; i++) {
     const [x, a] = table[i - 1],
       [y, v] = table[i];
-    if (d <= y) return rad * (a + (v - a) * clip((d - x) / (y - x)));
+    if (d <= y) return rad * (a + (v - a) * clamp((d - x) / (y - x)));
   }
   return 38 * rad;
 }
 export function rotateHood(b, p) {
   b.hoodTarget = hoodTarget(b, p);
   const id = b.teamFuel?.id;
-  if (id === "op26") b.hoodTarget = clip(b.hoodTarget, 16.5 * rad, 50.5 * rad);
-  if (id === "windup26") b.hoodTarget = clip(b.hoodTarget, 12 * rad, 36 * rad);
-  if (id === "poofs26") b.hoodTarget = clip(b.hoodTarget, 0, 48.5 * rad);
+  if (id === "op26") b.hoodTarget = clamp(b.hoodTarget, 16.5 * rad, 50.5 * rad);
+  if (id === "windup26") b.hoodTarget = clamp(b.hoodTarget, 12 * rad, 36 * rad);
+  if (id === "poofs26") b.hoodTarget = clamp(b.hoodTarget, 0, 48.5 * rad);
   if ((id === "downpour" || id === "bear26") && p) {
     // Send a steep reverse shot across the wheel at short range when facing the hub.
     const dx = p.x - b.x,
@@ -111,7 +112,7 @@ export const mantaZ = [0, 0.49, 0.81, 1.21, 1.81];
 const pitch = [0, 0, -20, -20, -48].map((d) => d * rad);
 export const stageX = (h) => 0.0825 + (0.23495 + h) * cos(82 * rad);
 export const stageZ = (h) => 0.029 + (0.23495 + h) * sin(82 * rad);
-const travelFor = (z) => clip((z - 0.029) / sin(82 * rad) - 0.23495, 0, 1.584);
+const travelFor = (z) => clamp((z - 0.029) / sin(82 * rad) - 0.23495, 0, 1.584);
 function coralGoal(level) {
   let a = pitch[level];
   return [
@@ -230,7 +231,7 @@ export function handleManta(b) {
     q.tunnel += f && f.t > f.duration - 0.115 ? -0.29 : 0.73;
   if (b.mode === "algae" && (b.intaking || b.load || b.feeding))
     q.algae += b.feeding ? 1.35 : 0.57;
-  b.deploy = clip((100 - q.ground / rad) / 95);
+  b.deploy = clamp((100 - q.ground / rad) / 95);
   b.elevator = stageZ(q.travel);
 }
 export function wristPoint(q, x, z = 0) {
@@ -246,7 +247,7 @@ export function mantaPiece(b) {
   const algae = b.type === "algae";
   const held = algae ? wristPoint(q, 0.1798, 0.3114) : wristPoint(q, 0.09144);
   if (!f) return [...held, q.wrist];
-  const t = clip(f.t / f.duration);
+  const t = clamp(f.t / f.duration);
   if (algae) return [...mix(f.from, held, ease(t)), 0];
   const line = f.station
     ? [f.from, [-0.29, 0, 0.745], [-0.185, 0, 0.462], [-0.116, 0, 0.287]]
@@ -281,14 +282,13 @@ export function mantaThrow(b) {
   ];
 }
 export function guidedPose(f) {
-  const u = clip(f.age / f.length),
+  const u = clamp(f.age / f.length),
     dist = u * (0.55 + 0.45 * u);
   return [
     f.x0 + (f.x - f.x0) * dist,
     f.y0 + (f.y - f.y0) * dist,
     f.z0 + (f.z - f.z0) * dist + f.arc * dist * (1 - dist),
-    f.startA +
-      Math.atan2(sin(f.bearing - f.startA), cos(f.bearing - f.startA)) * dist,
+    f.startA + wrap(f.bearing - f.startA) * dist,
     f.wrist + (f.finishAngle - f.wrist) * ease((u - 0.5) * 2),
   ];
 }

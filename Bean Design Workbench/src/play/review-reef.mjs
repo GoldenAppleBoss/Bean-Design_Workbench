@@ -1,5 +1,6 @@
 // Local CAD coordinates, metres and seconds. Motion interpolates the same joints
 // and piece contact centres as Playground. No state is integrated between samples.
+import { clamp } from "./math.mjs";
 import { grip, carried, reefHeight } from "./teams.mjs";
 import { rad, handleManta, mantaPiece, stageZ } from "./advantage.mjs";
 import { advanceHang } from "./climbing.mjs";
@@ -8,7 +9,6 @@ import { interviews } from "./interviews.mjs";
 import { pipeR, ballR } from "./reef-play.mjs";
 
 const { PI, sin, cos, min, max } = Math;
-const clamp = (u) => min(1, max(0, u));
 const ease = (x) => {
   const u = clamp(x);
   return u * u * (3 - 2 * u);

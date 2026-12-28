@@ -1,3 +1,4 @@
+import { clamp, dist, wrap, yawQuat } from "./math.mjs";
 import { instance } from "./registry.mjs";
 // 7691 beforeCore. Origins, normals and tape from the supplied Onshape AP242 field.
 // Full-size collisions, drivetrain forces and loose Seeds run in the shared Rapier world.
@@ -33,10 +34,7 @@ import { diameter, liner } from "./bio-channel.mjs";
 import { startPassive, passiveLimits } from "./passive.mjs";
 const { abs, atan2, cos, hypot, min, max, sin, PI, sign } = Math;
 const inch = 0.0254,
-  dt = 1 / 60,
-  cap = (v, l, h) => max(l, min(h, v)),
-  turn = (a) => atan2(sin(a), cos(a));
-const dist = (a, b) => hypot(a.x - b.x, a.y - b.y);
+  dt = 1 / 60;
 const nearest = (set, metric) => {
   let best,
     v = Infinity;
@@ -100,7 +98,7 @@ export const bioLayout = { ports, doors, startX, toe };
 // does not enter this calculation. Only the autonomous driver uses it.
 function approachAngle(b, p) {
   const bearing = atan2(p.y - b.y, p.x - b.x);
-  const direct = abs(turn(bearing - b.a)) < 0.004 ? b.a : bearing;
+  const direct = abs(wrap(bearing - b.a)) < 0.004 ? b.a : bearing;
   for (const angle of [
     direct,
     bearing,
@@ -137,7 +135,7 @@ const crest = (b) => b.s * (toe(b.s) - barnPose(climbDuration).offset);
 const aligned = (b) =>
   abs(b.y - b.dock.y) < 0.01 &&
   abs(b.x - b.dock.x) < 0.025 &&
-  abs(turn(b.a - b.dock.a)) < 0.0174 &&
+  abs(wrap(b.a - b.dock.a)) < 0.0174 &&
   hypot(b.vx, b.vy) < 0.13;
 const onBarn = (b) =>
   b.s * b.x >= toe(b.s) - 0.452 && abs(b.y - offset(b.s)) < 2;
@@ -373,8 +371,8 @@ export class BeforeCore {
   }
   recover(p) {
     this.drop(
-      cap(p.x, -6.65, 6.65),
-      cap(p.y, -1.96, 1.96),
+      clamp(p.x, -6.65, 6.65),
+      clamp(p.y, -1.96, 1.96),
       0.16,
       0,
       0,
@@ -484,7 +482,7 @@ export class BeforeCore {
         dy = b.y - p.y,
         u = o.x - p.x,
         v = o.y - p.y;
-      const t = cap((u * dx + v * dy) / (dx * dx + dy * dy || 1), 0, 1);
+      const t = clamp((u * dx + v * dy) / (dx * dx + dy * dy || 1), 0, 1);
       if (hypot(u - t * dx, v - t * dy) < o.r) return -1;
       gap = min(gap, hypot(u, v) - o.r);
     }
@@ -695,7 +693,7 @@ export class BeforeCore {
       return;
     }
     const goal = p;
-    if (door && abs(turn(aim - b.a)) > 0.073 && dist(b, p) < 1.28)
+    if (door && abs(wrap(aim - b.a)) > 0.073 && dist(b, p) < 1.28)
       p = shifted(g, g.normal, 1.17);
     if (door && b.s * b.x < 5.84 && abs(b.y) > 1.88)
       p = { x: 5.93 * b.s, y: g.side * 1.7 };
@@ -761,7 +759,7 @@ export class BeforeCore {
       b.cool > 0 ||
       b.wait > 0 ||
       dist(b, p) > (door ? 0.048 : 0.065) ||
-      abs(turn(aim - b.a)) > (door ? 0.057 : 0.045) ||
+      abs(wrap(aim - b.a)) > (door ? 0.057 : 0.045) ||
       hypot(b.vx, b.vy) > 0.18 ||
       abs(b.omega) > 0.3
     )
@@ -910,7 +908,7 @@ export class BeforeCore {
         b.misses++;
         this.log(b, "Miss · in play");
         const q = this.drop(f.x, f.y, f.z, f.vx, f.vy, f.vz, b.team);
-        q.q = { x: 0, y: 0, z: sin(f.rotation / 2), w: cos(f.rotation / 2) };
+        q.q = yawQuat(f.rotation);
         q.body.setRotation(q.q, true);
         q.body.enableCcd(true);
         continue;
@@ -956,7 +954,7 @@ export class BeforeCore {
       gain = min(4.6, min(slow * b.speed, Math.sqrt(9.4 * d)) / max(0.001, d));
     b.requestX = gain * x;
     b.requestY = gain * y;
-    b.requestYaw = turn(a - b.a);
+    b.requestYaw = wrap(a - b.a);
     for (const o of this.bots) {
       if (
         o === b ||
@@ -1041,7 +1039,7 @@ export class BeforeCore {
     if (target !== prev || distance < mouth.x - 0.03) b.runIn = false;
     if (
       b.mouth === 1 &&
-      abs(turn(a - b.a)) < 0.05 &&
+      abs(wrap(a - b.a)) < 0.05 &&
       across < 0.065 &&
       distance > passiveLimits.x + 0.12
     )
@@ -1121,17 +1119,17 @@ export class BeforeCore {
       return;
     const seconds = (this.ticks - b.climbAt) / 60;
     const sample = barnPose(seconds),
-      mix = cap(seconds / 0.56, 0, 1);
+      mix = clamp(seconds / 0.56, 0, 1);
     const { step } = sample;
     b.x = b.entryX * (1 - mix) + b.s * (toe(b.s) - sample.offset) * mix;
     b.y = b.entryY;
-    b.a = b.entryA + turn(b.dock.a - b.entryA) * mix;
+    b.a = b.entryA + wrap(b.dock.a - b.entryA) * mix;
     b.gradeZ = sample.rise + max(0, barn(b.s).toeCenter[2] * 0.001) * mix;
     b.grade = sample.pitch;
     b.leg = sample.leg;
     b.trackTravel = sample.tread;
     b.body.setTranslation({ x: b.x, y: b.y, z: 0.134 + b.gradeZ }, true);
-    b.body.setRotation({ x: 0, y: 0, z: sin(b.a / 2), w: cos(b.a / 2) }, true);
+    b.body.setRotation(yawQuat(b.a), true);
     b.action =
       {
         Lower: "Lower belts",
@@ -1227,7 +1225,7 @@ export class BeforeCore {
           !b.acquiring &&
           b.cool <= 0 &&
           b.s * b.x < 6.72 &&
-          abs(turn(b.a - p.a)) < 0.24
+          abs(wrap(b.a - p.a)) < 0.24
         ) {
           this.eject(b);
         }
@@ -1250,7 +1248,7 @@ export class BeforeCore {
           b.mouthTo = 1;
           this.go(
             b,
-            abs(turn(a - b.a)) > 0.22
+            abs(wrap(a - b.a)) > 0.22
               ? retreat
               : shifted(
                   q,
@@ -1273,7 +1271,7 @@ export class BeforeCore {
         }
       } else {
         this.go(b, retreat, p.a, 0.68);
-        if (dist(b, retreat) < 0.2 && abs(turn(b.a - p.a)) < 0.24)
+        if (dist(b, retreat) < 0.2 && abs(wrap(b.a - p.a)) < 0.24)
           b.retry = null;
       }
       if (this.t >= job.end || this.left < 8.5) b.retry = null;
@@ -1281,7 +1279,7 @@ export class BeforeCore {
     }
     // Rotate before entering the last bumper length. The diagonal of the
     // bumper square cannot turn freely once the rear corner is at the toe.
-    if (abs(turn(b.a - p.a)) > 0.12 && b.s * b.x > 5.96) {
+    if (abs(wrap(b.a - p.a)) > 0.12 && b.s * b.x > 5.96) {
       b.action = "Square to ramp";
       this.go(b, { x: b.s * (toe(b.s) - 1.08), y: p.y }, p.a, 0.64);
       return;
@@ -1390,7 +1388,7 @@ export class BeforeCore {
       b.guard = q.i;
       this.go(
         b,
-        { x: cap(q.x, -3.6, 3.6), y: cap(q.y, -1.8, 1.8) },
+        { x: clamp(q.x, -3.6, 3.6), y: clamp(q.y, -1.8, 1.8) },
         atan2(q.y - b.y, q.x - b.x),
       );
       b.action = "Defend";
@@ -1655,7 +1653,7 @@ export class BeforeCore {
         this.ticks - b.lockTick >= 180 &&
         abs(b.x - crest(b)) < 0.01 &&
         abs(b.y - b.dock.y) < 0.01 &&
-        abs(turn(b.a - b.dock.a)) < 0.0174 &&
+        abs(wrap(b.a - b.dock.a)) < 0.0174 &&
         !b.mouth &&
         !b.deploy &&
         seated(b);

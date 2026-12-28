@@ -1,3 +1,4 @@
+import { clamp, wrap } from "./math.mjs";
 import { isSummit, chooseRow, useDrum } from "./summit-fire.mjs";
 // Coordinates are in the robot's working frame. +X is the intake, +Z is up.
 // Guided pieces move by distance along a track. The final tangent defines the bore.
@@ -8,8 +9,7 @@ import { darwinPoints, mantaPiece, mantaThrow } from "./advantage.mjs";
 import { newFuel, fuelPos, laneY } from "./flow.mjs";
 import { cadPaths } from "./paths.mjs";
 const { cos, sin, hypot, PI, abs, atan2 } = Math;
-const bound = (x) => Math.min(1, Math.max(0, x));
-const smooth = (x) => ((x = bound(x)), x * x * (3 - 2 * x));
+const smooth = (x) => ((x = clamp(x)), x * x * (3 - 2 * x));
 const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
 export const floorOffset = 0.017;
 export function attitude(b) {
@@ -57,7 +57,7 @@ function sample(t, s) {
   return mix(
     t.points[i - 1],
     t.points[i],
-    bound((s - t.s[i - 1]) / (t.s[i] - t.s[i - 1])),
+    clamp((s - t.s[i - 1]) / (t.s[i] - t.s[i - 1])),
   );
 }
 const tracks = {};
@@ -412,7 +412,7 @@ export function advanceCargo(b, dt) {
     const f = b.feeding;
     if (!f) return;
     f.age += dt;
-    const u = bound(f.age / f.duration);
+    const u = clamp(f.age / f.duration);
     for (let shot of f.batch) {
       const c = shot.piece,
         t = drum(c.lane, b);
@@ -424,7 +424,7 @@ export function advanceCargo(b, dt) {
   const feed = b.feeding;
   if (feed?.summitRow) {
     feed.age += dt;
-    const u = bound(feed.age / feed.duration);
+    const u = clamp(feed.age / feed.duration);
     for (const piece of feed.summitRow) {
       const t = channels(b)[piece.lane];
       piece.s = t.stage + (t.length - t.stage) * (0.22 * u + 0.78 * u * u);
@@ -442,11 +442,11 @@ export function advanceCargo(b, dt) {
       f.age += dt;
       // Accelerate through the opposed wheels, reaching exit speed at handoff.
       let t0 = c.park ? 0.095 : 0,
-        u = bound((f.age - t0) / f.duration);
+        u = clamp((f.age - t0) / f.duration);
       c.s = t.stage + (t.length - t.stage) * (0.22 * u + 0.78 * u * u);
       if (u >= 1) return f;
     } else if (c.park) {
-      c.blend = bound(c.blend + dt / 0.37);
+      c.blend = clamp(c.blend + dt / 0.37);
       c.s = t.stage * c.blend;
     } else {
       let stop = arr.length === 2 ? staged(t, row) : t.stage;
@@ -481,7 +481,7 @@ export function dockError(b, p) {
   const { stand } = mailbox(p),
     dx = p.x - b.x,
     dy = p.y - b.y;
-  const da = atan2(sin(b.a - p.a), cos(b.a - p.a));
+  const da = wrap(b.a - p.a);
   const lateral = dx * sin(p.a) - dy * cos(p.a);
   return {
     long: dx * cos(p.a) + dy * sin(p.a) - stand,

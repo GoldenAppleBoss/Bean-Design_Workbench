@@ -1,5 +1,6 @@
 // REEFSCAPE studies, measured in metres. Locations approximate the published
 // figures, constrained by the simulator's contact point and loaded-piece frame.
+import { clamp } from "./math.mjs";
 import * as T from "three";
 import { grip } from "./teams.mjs";
 const silver = 0xc7cbcb,
@@ -13,7 +14,6 @@ const silver = 0xc7cbcb,
   black = 0x090b0e,
   both = [-1, 1],
   pi = Math.PI;
-const clamp = (t) => Math.min(1, Math.max(0, t));
 const panel = (points) => {
   const f = new T.Shape();
   points.forEach(([x, z], i) => (i ? f.lineTo(x, z) : f.moveTo(x, z)));

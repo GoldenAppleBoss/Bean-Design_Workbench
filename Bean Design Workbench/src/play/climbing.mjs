@@ -1,12 +1,12 @@
 // Endgame kinematics shared by chassis physics, mechanism rendering and scoring.
 // The lift is constrained by a closed grip at the assigned field contact.
+import { wrap } from "./math.mjs";
 import { rad, mechanism } from "./advantage.mjs";
 import { cageDock, cageMotion } from "./reef-cage.mjs";
-const { sin, cos, hypot, abs, atan2, PI } = Math,
+const { sin, cos, hypot, abs, PI } = Math,
   inch = 0.0254;
 export const studyLift = (b) =>
   ["summit", "climb", "secure", "h2"].includes(mechanism(b));
-const wrap = (a) => atan2(sin(a), cos(a));
 function ramp(t, d, T, a) {
   const v = d / (T - a);
   return t <= 0

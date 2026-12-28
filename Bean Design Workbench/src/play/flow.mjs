@@ -1,3 +1,4 @@
+import { clamp, wrap } from "./math.mjs";
 import { isSummit, requiredRPM } from "./summit-fire.mjs";
 // Live SI version of the 120 Hz hopperRun contact model in the compacting study.
 // Positions are in the moving chassis frame. Gravity, inertial loads, powered
@@ -25,8 +26,7 @@ const [px, , pz] = pivot,
   D = 0.150114,
   R = D / 2,
   dt = 1 / 120;
-const clip = (x, l, h) => max(l, min(h, x)),
-  approach = (a, b, d) => a + clip(b - a, -d, d);
+const approach = (a, b, d) => a + clamp(b - a, -d, d);
 const wheel = parts.primer,
   lip = parts.feed_lip;
 const lx = lip.at[0],
@@ -48,7 +48,7 @@ export const isDumper = (b) => (b.m.mechanism || b.m.id) === "dumper";
 export const isTrench = (x, y) => abs(abs(x) - 3.645) < 0.66 && abs(y) > 2.735;
 export const laneY = (i) => (i - 1.5) * 0.153162;
 export const desiredWall = (angle) => {
-  const k = clip((angle * 90) / PI, 0, 54),
+  const k = clamp((angle * 90) / PI, 0, 54),
     j = min(53, Math.floor(k));
   return wall[j] + (wall[j + 1] - wall[j]) * (k - j);
 };
@@ -126,7 +126,7 @@ export function newFuel(b, c, preload, from) {
   const [x, y, z] = xyz;
   c.ball = { x, y, z, vx: 0, vy: 0, vz: 0 };
   if (b.hopper.dye && preload && n < 8) ringLoad(b, c, n);
-  if (!preload) c.pick = { start: xyz, t: 0, y: clip(side, -0.264, 0.264) };
+  if (!preload) c.pick = { start: xyz, t: 0, y: clamp(side, -0.264, 0.264) };
 }
 export function fuelPos(c) {
   const { x, y, z } = c.ball;
@@ -174,7 +174,7 @@ function constraints(alpha) {
 }
 // Beyond the first driven roller the ball rests on the moving apron.
 const floor = (x) =>
-  x > 0.298 ? 0.275 : 0.29972 + 0.168 * (clip(x, -0.0254, 0.254) - 0.11684);
+  x > 0.298 ? 0.275 : 0.29972 + 0.168 * (clamp(x, -0.0254, 0.254) - 0.11684);
 const inbound = darwinPoints(0, 0),
   rackPath = remyPath(0, 0);
 function advancePick(c, b) {
@@ -212,9 +212,9 @@ function substep(b, ax, ay, angular) {
     base = b.teamFuel
       ? (x) => bedHeight(b.teamFuel.assembly, x)
       : b.remy
-        ? (x) => 0.25 + 0.151 * clip(x + 0.106, 0, 0.421)
+        ? (x) => 0.25 + 0.151 * clamp(x + 0.106, 0, 0.421)
         : ma
-          ? (x) => 0.273 + 0.115 * clip(x + 0.111, 0, 0.413)
+          ? (x) => 0.273 + 0.115 * clamp(x + 0.111, 0, 0.413)
           : floor;
   const h = b.hopper,
     loading = b.intaking && !b.fold,
@@ -240,7 +240,7 @@ function substep(b, ax, ay, angular) {
     const ext =
       loading || occupied
         ? 0.3
-        : max(stow, clip((b.load - 13) / 17, 0, 1) * 0.3);
+        : max(stow, clamp((b.load - 13) / 17, 0, 1) * 0.3);
     h.angle = approach(h.angle, ext, (ext > h.angle ? 0.84 : 0.54) * dt);
     b.deploy = h.angle / 0.3;
     h.front = 0.33 + h.angle * cos(rackTilt);
@@ -271,7 +271,7 @@ function substep(b, ax, ay, angular) {
     let goal =
       pressing || loading || occupied
         ? 0
-        : top * (1 - clip((b.load - 12) / (f3.capacity - 12), 0, 1));
+        : top * (1 - clamp((b.load - 12) / (f3.capacity - 12), 0, 1));
     if (h.relief > 0) {
       goal = max(0, h.angle - 0.24);
       h.relief -= dt;
@@ -297,12 +297,12 @@ function substep(b, ax, ay, angular) {
     const old = h.angle,
       oldFront = h.front;
     let effort = 1 / (1 + min(14, h.pressure) * 0.53);
-    const goal = clip(
+    const goal = clamp(
       loading || occupied
         ? low
         : top -
             (top - low) *
-              clip(
+              clamp(
                 b.teamFuel?.id === "reblitz"
                   ? (b.load - 10) / 24
                   : (b.load - 13) / 32,
@@ -331,7 +331,7 @@ function substep(b, ax, ay, angular) {
       h.angle = old + ((h.angle - old) * 0.56 * dt) / (oldFront - h.front);
       h.front = wallX(h.angle);
     }
-    b.deploy = clip((top - h.angle) / (top - low), 0, 1);
+    b.deploy = clamp((top - h.angle) / (top - low), 0, 1);
   }
   const obs = ma ? [] : constraints(h.angle),
     hem = h.front - 0.0023 - R;
@@ -341,7 +341,7 @@ function substep(b, ax, ay, angular) {
   if (rigid) {
     const requested = b.transit
       ? 0.55
-      : 0.55 + 0.182 * clip((b.load - 16) / 47, 0, 1);
+      : 0.55 + 0.182 * clamp((b.load - 16) / 47, 0, 1);
     h.crown = approach(
       h.crown,
       requested,
@@ -373,7 +373,7 @@ function substep(b, ax, ay, angular) {
       windup26: 0.086,
       downpour: 0.092,
     }[key] ?? (b.remy ? 0.006 : b.darwin ? 0.077 : f3.stroke);
-  const fill = clip((b.load - 13) / max(1, b.m.cap - 13), 0, 1);
+  const fill = clamp((b.load - 13) / max(1, b.m.cap - 13), 0, 1);
   const cover = b.transit
     ? b.f3
       ? rim
@@ -411,7 +411,7 @@ function substep(b, ax, ay, angular) {
       f.vx += (-speed - f.vx) * (f.x < 0.338 ? 0.4 : 0.17);
       f.vy *= 0.87;
       if (b.turret && enabled && f.x < 0.163)
-        f.vy += clip((corner - f.y) * 4, -0.41, 0.41);
+        f.vy += clamp((corner - f.y) * 4, -0.41, 0.41);
     }
     f.vx +=
       dt * (-ax + angular * f.y + b.omega * b.omega * f.x + 2 * b.omega * f.vy);
@@ -464,8 +464,8 @@ function substep(b, ax, ay, angular) {
           let x = a.x - o.x,
             z = a.z - o.z;
           if (o.w) {
-            const u = clip(x * o.c + z * o.s, -o.w, o.w),
-              v = clip(z * o.c - x * o.s, -o.h, o.h);
+            const u = clamp(x * o.c + z * o.s, -o.w, o.w),
+              v = clamp(z * o.c - x * o.s, -o.h, o.h);
             x -= u * o.c - v * o.s;
             z -= u * o.s + v * o.c;
           }
@@ -510,7 +510,7 @@ function substep(b, ax, ay, angular) {
         if (a.z > 0.423)
           a.x = max(
             a.x,
-            0.023 + R - (high ? clip((a.z - 0.496) * 1.5, 0, 0.271) : 0),
+            0.023 + R - (high ? clamp((a.z - 0.496) * 1.5, 0, 0.271) : 0),
           );
         const dx = a.x + 0.079,
           dz = a.z - (b.remy ? 0.343 : 0.357),
@@ -552,7 +552,7 @@ function substep(b, ax, ay, angular) {
           : ma
             ? 0.228
             : (a.x < 0.23368 ? 13.7975 : 13.96625) * 0.0254 - R;
-      a.x = clip(
+      a.x = clamp(
         a.x,
         h.dye
           ? -0.296
@@ -565,14 +565,14 @@ function substep(b, ax, ay, angular) {
                 : entry,
         hem,
       );
-      a.y = clip(a.y, -half, half);
+      a.y = clamp(a.y, -half, half);
       // Constrain the crown near its tied edges and under the sloped nose.
       const end = key === "reblitz" ? 0.424 : key === "omega26" ? 0.468 : rim;
       const bevel = max(0, 1 - (h.front - a.x) / 0.12);
       // At full crown the cross cords turn down by 1.9 in at the side
       // seams. Resolve the sphere against the sloped surface, not a flat lid.
       const sideSlope =
-        (1.9 / 1.506614) * clip((limit - rim) / f3.stroke, 0, 1);
+        (1.9 / 1.506614) * clamp((limit - rim) / f3.stroke, 0, 1);
       const binding = b.f3
         ? max(
             0,
@@ -583,20 +583,20 @@ function substep(b, ax, ay, angular) {
           ? 0
           : max(0, limit - rim) * max(0, (abs(a.y) - 0.196) * 7);
       const roof = rigid
-        ? limit - max(0, limit - 0.54) * clip((a.x - 0.241) / 0.174, 0, 1)
+        ? limit - max(0, limit - 0.54) * clamp((a.x - 0.241) / 0.174, 0, 1)
         : limit - binding - (rim - end) * bevel;
-      a.z = clip(a.z, base(a.x), roof - R);
+      a.z = clamp(a.z, base(a.x), roof - R);
     }
   }
   let candidates = ma ? [] : [null, null, null, null];
   for (const c of free) {
     const a = c.ball;
     const airborne = b.f3 && a.z > base(a.x) + 0.013;
-    a.vx = clip(((a.x - a.ox) / dt) * (airborne ? 0.998 : 0.895), -2.53, 1.41);
-    a.vy = clip(((a.y - a.oy) / dt) * 0.855, -1.75, 1.75);
-    a.vz = clip(((a.z - a.oz) / dt) * (airborne ? 0.998 : 0.932), -3.8, 1.61);
+    a.vx = clamp(((a.x - a.ox) / dt) * (airborne ? 0.998 : 0.895), -2.53, 1.41);
+    a.vy = clamp(((a.y - a.oy) / dt) * 0.855, -1.75, 1.75);
+    a.vz = clamp(((a.z - a.oz) / dt) * (airborne ? 0.998 : 0.932), -3.8, 1.61);
 
-    const j = clip(Math.round(a.y / 0.153162 + 1.5), 0, 3);
+    const j = clamp(Math.round(a.y / 0.153162 + 1.5), 0, 3);
     if (ma) {
       if (a.x < -0.089 && a.z < (b.remy ? 0.28 : 0.299)) candidates.push(c);
     } else if (
@@ -706,9 +706,9 @@ export function moveSystems(b, m) {
       near < 1.36 && abs(b.y) > 2.77 && b.load <= (b.teamFuel?.trench || 20);
     const dx = (b.vx - h.lastVx) * 60,
       dy = (b.vy - h.lastVy) * 60;
-    const ax = clip(dx * cos(b.a) + dy * sin(b.a), -12, 12),
-      ay = clip(dy * cos(b.a) - dx * sin(b.a), -12, 12);
-    const alpha = clip((b.omega - h.lastW) * 60, -32, 32);
+    const ax = clamp(dx * cos(b.a) + dy * sin(b.a), -12, 12),
+      ay = clamp(dy * cos(b.a) - dx * sin(b.a), -12, 12);
+    const alpha = clamp((b.omega - h.lastW) * 60, -32, 32);
     if (liveF3(b)) frame = [ax, ay, alpha];
     else for (let j = 0; j < 2; j++) substep(b, ax, ay, alpha);
     h.lastVx = b.vx;
@@ -809,7 +809,11 @@ export function moveSystems(b, m) {
     const fire = target?.z != null && b.type !== "panel";
     if (b.chop) {
       b.hoodTarget = fire
-        ? clip(0.37 + 0.067 * hypot(target.x - b.x, target.y - b.y), 0.47, 0.91)
+        ? clamp(
+            0.37 + 0.067 * hypot(target.x - b.x, target.y - b.y),
+            0.47,
+            0.91,
+          )
         : 0.56;
       b.hoodAngle = approach(b.hoodAngle, b.hoodTarget, 2.22 * sec);
     }
@@ -821,7 +825,7 @@ export function moveSystems(b, m) {
         : b.teamFuel?.id === "cyclone"
           ? PI
           : Infinity;
-    let goal = fire ? b.turretYaw + Math.atan2(sin(diff), cos(diff)) : 0;
+    let goal = fire ? b.turretYaw + wrap(diff) : 0;
     if (goal > limit) goal -= 2 * PI;
     if (goal < -limit) goal += 2 * PI;
     const before = b.turretYaw;
@@ -831,7 +835,7 @@ export function moveSystems(b, m) {
   if (b.remy) rackAngle(b, target);
   if (b.m.game === "reef") {
     b.bargeLift =
-      b.type === "algae" ? clip(((b.elevator ?? 0.49) - 0.5) / 1.2, 0, 1) : 0;
+      b.type === "algae" ? clamp(((b.elevator ?? 0.49) - 0.5) / 1.2, 0, 1) : 0;
     b.launchReady = !!(
       b.load &&
       target?.net &&
@@ -859,7 +863,7 @@ export function moveSystems(b, m) {
         ? { speed: m.physics.bargeSpeed(b) }
         : m.physics.solution(b, target);
     if (isSummit(b)) b.summitArmed = plan.armed || [];
-    const v = clip(plan.speed, 2.4, 14);
+    const v = clamp(plan.speed, 2.4, 14);
     b.goalRpm = b.f3
       ? v / f3.metresPerRpm
       : isSummit(b)

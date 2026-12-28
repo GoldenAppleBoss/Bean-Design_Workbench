@@ -1,9 +1,9 @@
+import { clamp } from "./math.mjs";
 import { fuelRun } from "./design-season.mjs";
 import { Match, library } from "./engine.mjs";
 import history from "./pch.json" with { type: "json" };
 const { min, max, round, floor } = Math;
 export const mean = (a) => a.reduce((s, v) => s + v, 0) / (a.length || 1);
-const clamp = (v, l = 0, h = 1) => max(l, min(v, h));
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const sum = (a, fn) => a.reduce((v, t) => v + fn(t), 0);
 function stream(seed) {
