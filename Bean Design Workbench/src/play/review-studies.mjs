@@ -111,7 +111,7 @@ function intakeStudy(){
   advance2910(state,1/1200)
  }
  if(state.status!=='ready')throw Error('2910 capture failed '+state.fault)
- const over=state.age, mouth={over,rear:over+legacyMouth.rear-legacyMouth.over,front:over+legacyMouth.front-legacyMouth.over,time:.64}
+ const over=state.age, mouth={over,rear:over+legacyMouth.rear-legacyMouth.over,front:over+legacyMouth.front-legacyMouth.over,time:legacyMouth.time}
  // Run the proximity checks and yaw relaxation in the same metered
  // transport as the game. A sensor fault or loss of contact blocks playback.
  const stations=[0,1].map(j=>{
@@ -164,14 +164,16 @@ function seeds(b){
  function feed(age,j){
   const station=feedStation({age:age-mouth.over+legacyMouth.over,j})
   const duration=j?mouth.front:mouth.rear
-  b.rollerAngle+=(transfer?2.15/.0245:feedRPM*Math.PI/30)*duration*s(age,0,duration)
+  b.rollerAngle+=(transfer?2.15/.0262:feedRPM*Math.PI/30)*duration*s(age,0,duration)
   b.roller=b.rollerAngle
-  b.indexAngle+=(rail.door-Math.max(station,-.030))/.033748
+  // The fixed D shaft drives R from first contact through the handoff.
+  const approach=transfer?.59*2.15*Math.max(0,Math.min(age,mouth.over)):0
+  b.indexAngle+=(approach+rail.door-Math.max(station,-.030))/(transfer?.0242:.033748)
   b.meterAngle+=Math.max(0,.042-station)/.033748
  }
  const runs=[{id:'seed',title:'Seed to Silo',steps:[
   step('Lower intake',deploy,'Watch the pickup pivot clear the front rail.'),
-  step('Feed Seed',mouth.rear,'Guide the Seed past the belts and split.'),
+  step('Feed Seed',mouth.rear,'Follow the transfer into the rear pocket.'),
   step('Hold Seed',hold,'Retract the intake with the Seed in the rear pocket.'),
   step('Pitch up',pitch,'Rotate the rear stage about the shared idler.'),
   step('Fire',rail.feedTime,'Check the gap as the Seed leaves the rear wheels.'),
@@ -220,7 +222,7 @@ function seeds(b){
     reset(b)
     const forward=doorStation(t-.32),f=t-.32-rail.feedTime
     const next=rail.rear+(rail.front-rail.rear)*s(t,1.03,rail.transferTime)
-    b.indexAngle=-(forward-rail.front+Math.max(0,next+.030))/.033748
+    b.indexAngle=-(forward-rail.front+Math.max(0,next+.030))/(transfer?.0242:.033748)
     b.meterAngle=-(Math.min(.042,next)-rail.rear)/.033748
     const list=[egg(seedPose(next,0,0,!!transfer),true)]
     if(f<=0)list.push(egg(seedPose(forward,0,0,!!transfer),true))

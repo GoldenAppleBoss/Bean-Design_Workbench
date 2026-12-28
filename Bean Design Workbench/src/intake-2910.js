@@ -1,7 +1,6 @@
 // Shared presentation of the two 2910-derived intakes. Positions in the
-// mesh buffers are metres. Linkage coordinates are mm at 201 fold samples.
-// Each gzip pack contains the poses, indexed Float32 / Uint32 triangle
-// buffers and, for Lowline, the corresponding stowed and working mass data.
+// mesh buffers are metres. BioBean uses one rigid head with its deployed
+// datums in mm. Lowline carries a separate table of sampled joint positions.
 ;(()=>{
 'use strict'
 const packs=new Map()
@@ -61,6 +60,50 @@ async function mount(T,root,bio,url){
   ]
   return new T.ExtrudeGeometry(stock,{depth:rail?2.794:3.175,bevelEnabled:false,curveSegments:32}).translate(0,0,rail?413.258:447.802).scale(.001,.001,.001)
  }
+ // BioBean entry ToF. The existing sightline stays at X214 Z248. The two
+ // post centres lie in solid material of 5085 after the forward web trim.
+ const sensorPosts=[[236.8,245],[216,276]]
+ const entrySensor=(id,g)=>{
+   const n=+id
+   if(n===5077)return g.translate(0,.0001,0)
+   if(n===5078){
+     const plate=new T.Shape()
+     plate.moveTo(199,230.75);plate.lineTo(241,230.75);plate.quadraticCurveTo(244,230.75,244,233.75)
+     plate.lineTo(244,249);plate.quadraticCurveTo(244,252,241,252);plate.lineTo(236,252)
+     plate.quadraticCurveTo(233,252,233,255);plate.lineTo(233,280);plate.quadraticCurveTo(233,283,230,283)
+     plate.lineTo(199,283);plate.quadraticCurveTo(196,283,196,280);plate.lineTo(196,233.75)
+     plate.quadraticCurveTo(196,230.75,199,230.75)
+     for(const [x,z,r=4.83] of [...sensorPosts,[201.3,248,1.03],[226.7,248,1.03]]){
+       const bore=new T.Path();bore.absarc(x,z,r,0,2*Math.PI,true);plate.holes.push(bore)
+     }
+     // Flush 82 degree heads tuck under the full belt sweep. Continue the
+     // cone through the 0.8 mm countersunk shim behind each 2 mm plate.
+     const platePart=new T.ExtrudeGeometry(plate,{depth:2,bevelEnabled:false,curveSegments:24})
+     const v=platePart.attributes.position
+     for(let k=0;k<v.count;k++)if(v.getZ(k)>1)for(const [x,z] of sensorPosts){
+       const u=v.getX(k)-x,w=v.getY(k)-z
+       if(Math.abs(Math.hypot(u,w)-4.83)<.001){
+         const s=(4.83-2*Math.tan(41*Math.PI/180))/4.83
+         v.setXY(k,x+s*u,z+s*w)
+       }
+     }
+     platePart.computeVertexNormals()
+     return platePart.rotateX(Math.PI/2).translate(0,171.7215,0).scale(.001,.001,.001)
+   }
+   const [x,z]=sensorPosts[+(n>=5082)]
+   if(n===5081||n===5084){
+     const cap=spec.parts.find(p=>p.label==='L J flat 10-32 screw 0').geometry
+     cap.computeBoundingBox()
+     const b=cap.boundingBox,c=b.getCenter(new T.Vector3())
+     return cap.clone().translate(-c.x,-b.min.y,-c.z).rotateX(Math.PI).translate(x*.001,.1717015,z*.001)
+   }
+   // Through-tapped #10-32 post, minor diameter matching the supplied
+   // 3.99 mm root shank. Two 3/8 in screws leave 4.38 mm between tips.
+   const profile=(n===5079||n===5082)
+     ?[[2.005,151.59],[5,151.59],[5,168.9215],[2.005,168.9215],[2.005,151.59]]
+     :[[2.6,168.9215],[5,168.9215],[5,169.7215],[4.83-2*Math.tan(41*Math.PI/180),169.7215],[2.6,169.156],[2.6,168.9215]]
+   return new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),96).translate(x,0,z).scale(.001,.001,.001)
+ }
  const fixed=(o,offset=0,limits=null)=>{
   let g=o.geometry.clone().applyMatrix4(local.clone().multiply(o.matrixWorld))
   const id=o.userData.records[0].studyId
@@ -77,11 +120,11 @@ async function mount(T,root,bio,url){
     return result
    }
    const web=bio&&['5029','5085'].includes(String(o.userData.records[0].studyId))
-   const isTower=bio&&(o.userData.records[0].studyId)==='5049'
-   const drill=isTower?[[.014,.353],[.014,.380],[.042,.353],[.042,.380]]:web?[[.201,.348],[.216,.362],[.232,.348]]:[]
-   const rims=drill.map(([x,z])=>Array.from({length:32},(_,k)=>{
+   const drill=web?[[.201,.348],[.216,.362],[.232,.348]]:[]
+   if(bio&&String(id)==='5085')drill.push(...sensorPosts.map(([x,z])=>[x*.001,z*.001,true]))
+   const rims=drill.map(([x,z,sink])=>Object.assign(Array.from({length:32},(_,k)=>{
      const a=k*Math.PI/16;return [x+.0026*Math.cos(a),z+.0026*Math.sin(a)]
-   }))
+   }),{sink,x,z}))
    const emit=poly=>{for(let j=2;j<poly.length;j++)for(const v of [poly[0],poly[j-1],poly[j]])verts.push(v.x,v.y,v.z)}
    for(let t=0;t<(ix?ix.count:p.count);t+=3){
     const tri=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(p,ix?ix.getX(t+j):t+j))
@@ -93,7 +136,8 @@ async function mount(T,root,bio,url){
        for(let face of fragments){
          for(let k=0;k<32&&face.length>=3;k++){
            const [x,z]=loop[k],[X,Z]=loop[(k+1)%32]
-           const inside=v=>(X-x)*(v.z-z)-(Z-z)*(v.x-x)
+           const edge=loop.sink?Math.hypot(X-x,Z-z)*Math.cos(Math.PI/32):0
+           const inside=loop.sink?v=>(X-x)*(v.z-z)-(Z-z)*(v.x-x)+edge*Math.max(0,.00223-(v.y-.14841)*Math.tan(41*Math.PI/180)):v=>(X-x)*(v.z-z)-(Z-z)*(v.x-x)
            const cut=clip(face,v=>-inside(v))
            if(cut.length>=3)remainder.push(cut)
            face=clip(face,inside)
@@ -107,17 +151,27 @@ async function mount(T,root,bio,url){
    const sign=String(o.userData.records[0].studyId)==='5029'?-1:1
    for(const loop of rims)for(let i=0;i<32;i++){
      const [x,z]=loop[i],[X,Z]=loop[(i+1)%32]
-     const l=isTower?-.2434125:sign*.1484125,h=isTower?-.2465875:sign*.1515875
-     verts.push(x,l,z,X,l,Z,X,h,Z,x,l,z,X,h,Z,x,h,z)
+     const l=sign*.1484125,h=sign*.1515875
+     if(loop.sink){
+       const low=.14841,mid=low+.00223/Math.tan(41*Math.PI/180)
+       const at=(a,o)=>o+(a-o)*(.00483/.0026)
+       const a=at(x,loop.x),b=at(z,loop.z),A=at(X,loop.x),B=at(Z,loop.z)
+       verts.push(a,low,b,A,low,B,X,mid,Z,a,low,b,X,mid,Z,x,mid,z,x,mid,z,X,mid,Z,X,.15159,Z,x,mid,z,X,.15159,Z,x,.15159,z)
+     }else verts.push(x,l,z,X,l,Z,X,h,Z,x,l,z,X,h,Z,x,h,z)
    }
    if(!verts.length){old.push(o);return}
    g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.computeVertexNormals()
   }
   g.translate(offset*.001,0,0)
+  if(bio&&+id>=5077&&+id<=5084)g=entrySensor(id,g)
   const a=o.userData.records[0]
   const item=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,color:0xbfc6ce}))
   item.userData.records=[{...a,label:'Revised · '+a.label}]
   item.name=o.name
+  if(bio&&+id>=5079&&+id<=5084){
+    item.name=[5079,5082].includes(+id)?'Entry post 10-32 tapped':[5080,5083].includes(+id)?'Entry countersunk shim':'Entry 10-32 flat head'
+    item.userData.records[0].label=item.name
+  }
   replaced.push(item);old.push(o)
  }
  root.traverse(o=>{
@@ -125,15 +179,13 @@ async function mount(T,root,bio,url){
   if(!a||old.includes(o)||!o.isMesh)return
   const id=String(a.studyId)
   if(bio){
-   if(id==='5049'){fixed(o,0,[[]]);return}
    if(id==='5010'||id==='5014'){old.push(o);return}
    if(['5029','5085'].includes(id))fixed(o,0,[[v=>.186-v.z],[v=>v.z-.186,v=>.243-v.x]])
    if(['5036','5096'].includes(id))fixed(o,0,[[v=>.243-v.x]])
    if(+id>=5077&&+id<=5084)fixed(o,-86)
    if(['5009','5013','5011','5015'].includes(id)){
     if(['5009','5013'].includes(id)){
-      fixed(o,-45)
-      replaced.at(-1).geometry.translate(0,0,.0025)
+      old.push(o)
     }else{
       old.push(o)
       const y=id==='5011'?-.023:.019
@@ -175,85 +227,67 @@ async function mount(T,root,bio,url){
    if(/^H-(cross2|2[LR])/.test(id))fixed(o,-43)
   }
  })
+ // 5085 has an uninterrupted opening at the ToF beam centre. Clamp each
+ // tapped 17.33 mm post from the inside using the existing 3/8 in FHCS.
  if(bio){
-  const foldX=-15,links=160,pitch=6.35
-  const span=(links-30)*pitch,c=(span+Math.sqrt(span**2-8*(30*pitch/(2*Math.PI))**2))/4
-  const foldZ=spec.J[1]+Math.sqrt(c*c-(spec.J[0]-foldX)**2),drive=[foldX,foldZ]
-  const putFold=(g,name)=>{
-   const o=new T.Mesh(g,new T.MeshStandardMaterial({color:/chain/i.test(name)?0x29292a:0xbcc3c7,side:T.DoubleSide}))
-   o.name=name;o.userData.fold=true
-   o.userData.records=[{start:0,studyId:'fold-'+name,label:name,assembly:'Actuator',link:'fixed',mat:'Deployment drive'}]
-   root.add(o);moving.push({o,group:'fixed'})
-  }
-  for(const o of old){
-   const id=+o.userData.records?.[0]?.studyId
-   if(id<4199||id>4205||!Number.isFinite(id)||!o.isMesh)continue
-   const g=o.geometry.clone().applyMatrix4(local.clone().multiply(o.matrixWorld))
-   g.translate(-.329,.2228,-.3335).rotateX(Math.PI).translate(.001*foldX,-.228,.001*foldZ)
-   putFold(g,'Fold '+id)
-  }
-
+   const put=(g,label,number)=>{
+     const item=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,color:0xbcc3c7}))
+     item.name=label
+     item.userData.records=[{start:0,studyId:'ToF-'+number,label,assembly:'Entry ToF',link:'fixed'}]
+     replaced.push(item)
+   }
+   const flat=spec.parts.find(p=>p.label==='L J flat 10-32 screw 0').geometry
+   flat.computeBoundingBox()
+   const b=flat.boundingBox,c=b.getCenter(new T.Vector3())
+   sensorPosts.forEach(([x,z],i)=>put(flat.clone().translate(x*.001-c.x,.14843-b.min.y,z*.001-c.z),'Entry post 10-32 flat head '+i,'post'+i))
+   // M2.5 x 18 SHCS envelope, trim to 17 mm and tap both plate holes.
+   // The existing head pockets in 5077 face the web. Preassemble first.
+   for(const x of [201.3,226.7]){
+     const screw=new T.LatheGeometry([[0,152.361],[2.25,152.361],[2.25,154.861],[1.02,154.861],[1.02,171.861],[0,171.861]].map(([r,y])=>new T.Vector2(r,y)),48)
+     put(screw.translate(x,0,248).scale(.001,.001,.001),'Entry ToF M2.5 x 17 trimmed SHCS envelope '+x,'screw'+x)
+   }
  }
  old.forEach(o=>o.removeFromParent());replaced.forEach(o=>root.add(o))
 
  const weights=new Map(spec.mass?.added.map(p=>[p.id,p]))
- for(const {geometry,label,group,key,custom} of spec.parts){
+ for(const {geometry,label,group,key,custom,spin} of spec.parts){
   const color=!custom?(/belt|sleeve/.test(label)?0x27292b:0xbcc3c7):
-   (bio?/belt|tread|sleeve|offset/i:/belt/i).test(label)?(bio?0x29292a:0x24272c):
+   (bio?/belt|tread|sleeve|pitch envelope/i:/belt/i).test(label)?(bio?0x29292a:0x24272c):
    /bearing|axle|collar|head/i.test(label)?0x777f89:0xbcc3c7
   const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color,side:custom?T.DoubleSide:T.FrontSide}))
   const p=weights.get(key)
   o.name=label;o.userData.mount=!!custom
   o.userData.records=[{start:0,studyId:key,label,assembly:custom?'Transfer and drives':'Intake linkage',
    link:group,joint:group==='fixed'?null:'intake',mat:p?.material,g:p?.kg!=null?p.kg*1000:undefined}]
-  root.add(o);moving.push({o,group})
+  root.add(o);moving.push({o,group,spin})
  }
- const a=spec.poses[0],angle=([x,z],[u,w])=>Math.atan2(w-z,u-x)
+ const a=spec.poses?.[0],angle=([x,z],[u,w])=>Math.atan2(w-z,u-x)
  const set=bio?seedDrive():bubbleDrive()
  set(0)
  return {set,mass:spec.mass}
  function seedDrive(){
-  const I=[457.31,92.31],L=[I[0]+69.7*Math.cos(.89),I[1]-69.7*Math.sin(.89)],P=[455,166],H=[600,332],R=[310,365],E=[440,333]
+  const axis=([x,z])=>new T.Vector3(.001*x,0,.001*z)
+  const hinge=axis(spec.J),temp=new T.Vector3(),before=new T.Vector3()
   const spins=[]
-  for(const {o} of moving){
-   const id=Number(o.name.match(/^2910 +[^ ]+ +([0-9]+)$/)?.[1])
-   const data=/^N (tread|tube|offset|journal)/.test(o.name)?[a[0],1]:
-     /^(Transfer H$|H (tapped|M4))/.test(o.name)?[H,1]:
-     /^(Return idler W$|W (tapped|M4))/.test(o.name)?[[694.21000613,225],23.25/11.75]:
-     /^(Knuckle E$|E (tapped|M4))/.test(o.name)?[E,23.25/11.75]:
-     /^(Corner C$|C (tapped|M4))/.test(o.name)?[[539,294.5],23.25/11.75]:
-     /^(Receiver R$|R (tapped|M4))/.test(o.name)?[R,23.25/11.75*7.35/11.75]:
-     /^I sleeve/.test(o.name)||id===178?[I,-1]:
-     id===187||id===194?[L,-1]:
-     /^Lower P( |$)/.test(o.name)?[P,-16.675/8.725]:
-     /^A hex/.test(o.name)?[[450.340988,206.24353],-1]:
-     /^J (axial|splined)/.test(o.name)?[spec.J,o.name.endsWith('-1')?-1:22.8/20.8]:
-     /^D bushing/.test(o.name)?[[284,336],0]:null
-   if(data)spins.push([o,new T.Vector3(.001*data[0][0],0,.001*data[0][1]),data[1]])
+  for(const {o,group,spin} of moving){
+   if(group!=='input'&&group!=='fixed')throw Error('Unknown rigid intake body '+o.name)
+   if(spin){
+    const a=spec.axes[spin]
+    spins.push({o,pivot:axis(a),rate:a[2],receiver:spin==='D'||spin==='R'})
+   }
   }
-  function set(f,headRad=0,indexRad=0){
-   for(const [o] of spins){o.quaternion.identity();o.position.set(0,0,0)}
-   const k=Math.max(0,Math.min(200,Math.round(200*(1-f)))),b=spec.poses[k]
+  return function set(f,headRad=0,indexRad=0){
+   const pitch=-spec.stroke*Math.PI/180*(1-Math.max(0,Math.min(1,f)))
    for(const {o,group} of moving){
-    if(typeof group==='number'){o.position.set(.001*b[group][0],0,.001*b[group][1]);continue}if(group==='fixed')continue
-    const pair=({HE:[5,6],RE:[8,6],IP:[2,7]})[group]
-    if(pair){
-     const [l,r]=pair
-     o.rotation.y=angle(a[l],a[r])-angle(b[l],b[r])
-     o.position.set(-a[l][0],0,-a[l][1]).applyQuaternion(o.quaternion).add(new T.Vector3(b[l][0],0,b[l][1])).multiplyScalar(.001)
-     continue
-    }
-    const [x,y,u,v]=group==='head'?[a[0],a[1],b[0],b[1]]:group==='input'?[spec.J,a[0],spec.J,b[0]]:[spec.K,a[1],spec.K,b[1]]
-    o.rotation.y=angle(x,y)-angle(u,v)
-    o.position.set(-x[0],0,-x[1]).applyQuaternion(o.quaternion).add(new T.Vector3(u[0],0,u[1])).multiplyScalar(.001)
+    o.rotation.set(0,group==='input'?pitch:0,0)
+    o.position.copy(hinge).sub(temp.copy(hinge).applyQuaternion(o.quaternion))
    }
-   for(const [o,p,rate] of spins){
-    const before=p.clone().applyQuaternion(o.quaternion)
-    o.rotateY(rate===0?indexRad:headRad*rate)
-    o.position.add(before.sub(p.clone().applyQuaternion(o.quaternion)))
+   for(const {o,pivot,rate,receiver} of spins){
+    before.copy(pivot).applyQuaternion(o.quaternion)
+    o.rotateY(rate*(receiver?indexRad:headRad))
+    o.position.add(before.sub(temp.copy(pivot).applyQuaternion(o.quaternion)))
    }
   }
-  return set
  }
  function bubbleDrive(){
   function set(f,headRadians=0,splitterRadians=0,guidePhi){

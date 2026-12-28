@@ -215,7 +215,7 @@ step_order,component,family,motion_group,volume_mm3,step_sha256
 214,Keeper Rear sheet,receiver keeper,fixed,65194.96663,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 215,Keeper Front sheet,receiver keeper,fixed,27742.39297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 216,L Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-217,L H 6000 bearing envelope,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
+217,L H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 218,L H shaft spacer,carrier and drive hardware,input,54.19247,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 219,L X60 face screw 0,carrier and drive hardware,fixed,141.49733,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 220,L X60 face washer 0,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
@@ -235,7 +235,7 @@ step_order,component,family,motion_group,volume_mm3,step_sha256
 234,L Low brace,carrier and drive hardware,fixed,21850.00000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 235,L Low weld pad,carrier and drive hardware,fixed,609.45000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 236,R Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-237,R H 6000 bearing envelope,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
+237,R H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 238,R H shaft spacer,carrier and drive hardware,input,54.19247,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 239,R X60 face screw 0,carrier and drive hardware,fixed,141.52875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
 240,R X60 face washer 0,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447

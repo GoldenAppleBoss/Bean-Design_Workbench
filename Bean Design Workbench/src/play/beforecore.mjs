@@ -16,6 +16,15 @@ import {diameter,liner} from './bio-channel.mjs'
 import {startPassive,passiveLimits} from './passive.mjs'
 const {abs,atan2,cos,hypot,min,max,sin,PI,sign}=Math
 const inch=.0254,dt=1/60,cap=(v,l,h)=>max(l,min(h,v)),turn=a=>atan2(sin(a),cos(a))
+// Drive encoder feedback, in robot-forward m/s. Reduce the head setpoint
+// from 2.15 to 1.90 m/s over the last 1 m/s of approach. No Seed pose,
+// angle or velocity is available to this controller. Latch the approach
+// setting so only sensed head load triggers recovery on a fast pickup.
+export function intakeTread2910(b){
+ const forward=b.vx*cos(b.a)+b.vy*sin(b.a)
+ return 2.15-.25*cap(forward-2.30,0,1)
+}
+const headRadius=.0262,receiverRadius=.0242
 const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y)
 const nearest=(set,metric)=>{let best,v=Infinity;for(const o of set){let d=metric(o);if(d<v){best=o;v=d}}return best}
 const zero=()=>[0,0],pair=(f)=>[f(0),f(1)],xy=(x,y)=>({x,y}),dir=a=>xy(cos(a),sin(a))
@@ -225,7 +234,7 @@ export class BeforeCore{
    const initial={forward:forward-speed*delay,side:side+lateral*delay,
     yaw:yaw+omega*delay,speed:max(0,speed),lateral,omega,diameter:2*p.r,mass:p.body.mass()}
    const incoming={...initial,z:p.z,vertical:p.vz||0}
-   const passive=fresh?start2910({...incoming,tread:2.15}):startPassive(incoming)
+   const passive=fresh?start2910({...incoming,tread:intakeTread2910(b),loadRecovery:true}):startPassive(incoming)
    if(fresh)passive.mounted2910=true
    if(passive.status==='fault')continue
    this.pieces.splice(this.pieces.indexOf(p),1);this.physics.remove(p)
@@ -630,6 +639,13 @@ export class BeforeCore{
     b.requestX*=intakeSpeed2910/v;b.requestY*=intakeSpeed2910/v
    }
   }
+  // A Seed blocking deployment must be cleared in reverse. Allow steering
+  // while the head lowers, then restore forward drive at the working stop.
+  if(!b.mouthTo||b.mouth===1)b.wallRetry=false
+  if(b.wallRetry){
+   const c=cos(b.a),s=sin(b.a),toward=max(0,c*b.requestX+s*b.requestY)
+   b.requestX-=c*toward;b.requestY-=s*toward
+  }
   const fold=!b.deploy&&(b.acquiring||seated(b))?b.mouthTo:0
   // Keep the existing protective sweep for the tread and guards. Reserve the extra
   // 127 mm half-length of an end-on Seed and clearance for the guards.
@@ -672,6 +688,7 @@ export class BeforeCore{
    return true
   })
   if(blocked){
+   if(overrun)b.wallRetry=true
    b.action=overrun?'Back up to deploy':'Clear intake arc'
    if(b.retry?.stage==='back')b.retry.blocked=true
   }
@@ -707,6 +724,14 @@ export class BeforeCore{
     continue
    }
    const j=b.acquiring?.j??b.indexing?.j??0,from=b.seedCenters[j]
+   // b.rpm is the common feed enable and direction for advancePickup.
+   // The mounted head has its own SI speed, applied once in contact
+   // dynamics and again here for its shaft angle, never as a time scale.
+   const rigid=b.m.id==='biobean'
+   const receiving=rigid&&inThroat(b.acquiring)
+   const head=receiving?b.acquiring.passive:null
+   const tread=rigid?(b.acquiring?.passive?.tread??intakeTread2910(b)):0
+   const priorTravel=head?.driveTravel||0,priorTime=head?.age||0
    if(b.acquiring){
     if(b.acquiring.reverse&&!this.purgeClear(b)){
      b.action='Clear discharge path';b.rpm=0;continue
@@ -729,13 +754,19 @@ export class BeforeCore{
    // Animate each bank from actual travel, including cancellation,
    // reverse and front-to-rear refill. The untouched bank stays put.
    if(b.mouth){
-    b.rollerAngle=(b.rollerAngle||0)+dt*(b.m.id==="biobean"?b.rpm/feedRPM*2.15/.0245:b.rpm*PI/30)
+    // Integrate the actual ramp over substeps. The rest of this frame
+    // can include free spin before first contact or after handoff.
+    const elapsed=head?head.age-priorTime:0
+    const distance=((head?.driveTravel||0)-priorTravel+max(0,dt-elapsed)*tread)*b.rpm/feedRPM
+    b.rollerAngle=(b.rollerAngle||0)+(rigid?distance/headRadius:dt*b.rpm*PI/30)
+    // The D:R timing drive runs before the magazine starts indexing.
+    if(receiving)b.indexAngle=(b.indexAngle||0)+.59*distance/receiverRadius
    }
    const to=b.seedCenters[j]
    if(b.indexing&&(b.indexing.door?to===rail.door:to<=rearMotion.last))b.committed=b.indexing
    if(Number.isFinite(to)&&Number.isFinite(from)&&to!==from){
     const d=(from-to)/.033748
-    if(max(from,to)>-.030)b.indexAngle=(b.indexAngle||0)+d
+    if(max(from,to)>-.030)b.indexAngle=(b.indexAngle||0)+(rigid?(from-to)/receiverRadius:d)
     if(min(from,to)<.042)b.meterAngle=(b.meterAngle||0)+(max(from,rearMotion.last)-max(to,rearMotion.last))/.033748
    }
   }

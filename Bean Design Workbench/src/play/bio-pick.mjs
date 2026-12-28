@@ -6,7 +6,7 @@ export {approach,passiveLimits}
 const {hypot,cos,sin,min,max,abs,atan2}=Math
 export const mouth={
  // Stroke time and the three pickup milestones in seconds.
- time:.64,over:.272,rear:.581,front:.381,
+ time:.80,over:.272,rear:.581,front:.381,
  // The carpet approach and the older curved feed have separate bounds.
  face:.680,back:.574,ceiling:.084,roll:5*Math.PI/180,
  // Lead roller center and radius.
@@ -14,14 +14,15 @@ export const mouth={
  // Sweep clearance, approach setpoint, lateral guard, stroke, approach and tread speeds.
  clear:.925,wait:.980,span:.427,guard:.72,speed:1,tread:2.25,transport:1.50,
 }
-// Before contact, the projected width must clear the 404 mm entry.
-// The working surface of each liner narrows only behind the lead roller.
+// Field acquisition window. At the rigid head the free tip opening is
+// 358 mm. The beveled tip is above the widest section of a flat Seed.
+// The mounted solver evaluates guide loads separately from this window.
 export const opening=yaw=>.202-Math.hypot(.127*Math.cos(yaw),.07366*Math.sin(yaw))
 // Compute the first roller contact in the sagittal plane by maximizing
 // the horizontal extent of the ellipsoid and tread at a common height.
 // The outermost point on the tread alone overstates reach on the floor.
 export function rollerReach(yaw,z=.07366,r=.07366,mounted=false){
- const nose=mounted?{x:.62215647,z:.16133537,radius:.0245}:mouth
+ const nose=mounted?{x:.62215647,z:.16133537,radius:.0262}:mouth
  const dz=nose.z-z,R=nose.radius
  let lo=max(0,dz-R),hi=min(dz,r)
  if(lo>hi)return 0

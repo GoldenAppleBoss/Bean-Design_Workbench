@@ -1,6 +1,6 @@
 // Offline simulator bundle. This step never needs a vendor account or external CDN.
 const fs=require('node:fs'),p=require('node:path')
-const read=file=>fs.readFileSync(p.join(__dirname,file),'utf8'),out='../../dist/assets/lowline/'
+const read=file=>fs.readFileSync(p.join(__dirname,file),'utf8').replaceAll('\r\n','\n'),out='../../dist/assets/lowline/'
 const write=(file,text)=>fs.writeFileSync(p.join(__dirname,file),text)
 const inline=(s,k,v)=>s.replace(k,()=>v.replaceAll('</script','<\\/script'))
 let html=read('index.html')

@@ -37,7 +37,9 @@ function run(opts={}){
  // measured from a plane 26 in ahead of the robot center. Coasting past
  // that plane for 170 ms after the last pair precedes commanded braking.
  const o={count:6,drive:2.1,approachLead:.90,spacing:.62,diameter:7,mass:.142,mu:.92,drag:.43,mode:'auto',fault:'none',offset:0,creep:1.1,feed:1.45,pack:12.5,packR:.017,other:34,
-  dt:1/1800,fps:60,end:8,bridge:true,powerRamp:true,kicker:arch.kicker,launchK:11800,ratio:1,aim:0,ports:false, ...opts}
+  // Four integration steps per former step resolve the small divider and
+  // keeper contacts more closely. The worker still emits 60 Hz by default.
+  dt:1/7200,fps:60,end:8,bridge:true,powerRamp:true,kicker:arch.kicker,launchK:11800,ratio:1,aim:0,ports:false, ...opts}
  if(!Number.isInteger(o.count)||o.count<1||o.count>6||!(o.dt>=1/20000&&o.dt<=1/900)||!(o.end>0&&o.end<=30)||!(o.fps>0&&o.fps<=240)||![o.mass,o.diameter,o.drive,o.pack,o.approachLead].every(v=>Number.isFinite(v)&&v>0))throw RangeError('Check ball count, physical parameters and integration limits')
  const dt=o.dt, M=o.mass, R=o.diameter/2, inertia=.46*M*R*R, k=1/(M*inch),
   f=o.fault,cap=o.drive/inch,feed=o.feed/inch,stopAt=o.approachLead+.17+Math.ceil(o.count/2)*o.spacing, horizon=o.end
@@ -294,7 +296,10 @@ function run(opts={}){
  // Only an aligned pair should command paired wheel speed. Once an asymmetric
  // arrival is seen, use the independent gates for the rest of this load.
  const arrival=[[],[]]
- const singles=()=>stats.alternate||o.mode==='single'||(o.count%2===1&&o.count-stats.exits<=3)
+ // Classify the captured queue before spinning up. With an odd queue the
+ // leading pair was leaving high at the paired setpoint before the switch
+ // to single releases. Keep the same regulated single speed from shot one.
+ const singles=()=>stats.alternate||o.mode==='single'||stats.taken%2===1
  const targetRpm=()=>o.rpm||(singles()?2330:2750)
  const sample=()=>frames.push({t:now,arm,travel,gate,folding,stowLocked,armAmps,flap:[...flap],servoA,guidePhi:guides.map(u=>u.phi),guideA:guides.map(u=>u.A),guideNm:guides.map(u=>u.Nm),open:[...open],phase:stage,volts:bus,amps:supply,drive:cap-stop,ready,trip,
     speed:Object.values(parts).map(p=>p.w/rpm),q:Object.values(parts).map(p=>p.q),current:Object.values(parts).map(p=>p.A),

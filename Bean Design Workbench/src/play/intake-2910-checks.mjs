@@ -1,17 +1,101 @@
 // node src/play/intake-2910-checks.mjs
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 import {readFileSync} from 'node:fs'
 import {advancePickup,feedRPM,rail,rollerReach,alignedSeed,sectionEnvelope,sectionFits} from './bio-pick.mjs'
+import {intakeTread2910} from './beforecore.mjs'
 import {railContact} from './bio-channel.mjs'
 import {startPassive,stepPassive} from './mounted.mjs'
 import {loadCargo,advanceCargo,cargoPos,channels} from './mechanisms.mjs'
 
-const installed=JSON.parse(gunzipSync(readFileSync(new URL('../../dist/play/2910/biobean.bin',import.meta.url))))
-assert.equal(installed.parts.length,420)
-assert.equal(installed.poses.length,201)
-assert(Math.abs(installed.poses[0][0][0]-622.15647)<.001)
-assert(Math.abs(installed.poses[0][0][1]-161.33537)<.001)
+// Bind the native export, inventory and the two viewer packs. A mesh may be
+// supplied by the host only for the four existing Lowline receiver keepers.
+function assembly(name,count){
+ const get=ext=>readFileSync(new URL('../../dist/play/2910/'+name+'.'+ext,import.meta.url))
+ const digest=createHash('sha256').update(gunzipSync(get('step.gz'))).digest('hex')
+ const pack=JSON.parse(gunzipSync(get('bin')))
+ const lines=get('csv').toString('utf8').trimEnd().split(/\r?\n/).slice(1)
+ assert.equal(lines.length,count)
+ const key=(label,group)=>group+' / '+label.replace(/^2910 solid /,'2910 · ')
+ const labels=[],keepers=[]
+ for(const [i,line] of lines.entries()){
+  // Only the family field may contain quoted commas in these inventories.
+  const fields=line.split(',')
+  assert.equal(+fields[0],i+1)
+  assert.equal(fields.at(-1),digest,name+' STEP mismatch at row '+(i+1))
+  assert(+fields.at(-2)>0)
+  if(name==='biobean'&&i===187){
+   assert.equal(fields[1],'4205 part 1')
+   assert(Math.abs(+fields.at(-2)-2516.120839)<.00001,'Vendor motor volume changed')
+  }
+  if(name==='lowline'&&fields[2]==='receiver keeper')keepers.push(fields[1])
+  else labels.push(key(fields[1],fields.at(-3)))
+ }
+ if(name==='lowline')assert.deepEqual(keepers,['Keeper R rail','Keeper L rail','Keeper Rear sheet','Keeper Front sheet'])
+ assert.deepEqual(pack.parts.map(p=>key(p.label,p.group)).sort(),labels.sort())
+ return pack
+}
+const installed=assembly('biobean',461)
+assert.equal(assembly('lowline',388).parts.length,384)
+assert.equal(installed.parts.length,461)
+assert.deepEqual(new Set(installed.parts.map(p=>p.group)),new Set(['fixed','input']))
+assert.equal(new Set(installed.parts.map(p=>p.key)).size,installed.parts.length)
+assert(!('poses' in installed)&&!('K' in installed))
+assert.deepEqual(installed.J,[207.44,223.82675102667])
+assert.equal(installed.stroke,101.5)
+const matching=re=>installed.parts.filter(p=>re.test(p.label))
+assert.equal(matching(/swing cheek|H E C carrier|R E rocker|Orbit reverse|Flared entry|Tie inner shoe/i).length,0)
+assert.equal(matching(/Rigid upper bearing rail/).length,2)
+assert.equal(matching(/Rigid fixed lower bearing plate/).length,2)
+assert.equal(matching(/Continuous transfer tie tube/).length,1)
+assert.equal(matching(/Receiver bulkhead/).length,2)
+assert.equal(matching(/Pickup belt/).length,7)
+assert.equal(matching(/fixed lower M5x85/).length,4)
+assert.equal(matching(/Tower welded doubler/).length,1)
+assert.equal(matching(/upper rail [01] 24 mm distance tube/).length,4)
+assert.equal(matching(/upper rail [01] M5x45/).length,4)
+const guides=matching(/Short formed Seed guide/)
+assert.equal(guides.length,2)
+assert.equal(matching(/guide top flange/).length,2)
+assert.equal(matching(/guide post (69|81|94|110)/).length,8)
+assert.equal(matching(/Guide button head/i).length,0)
+const screws=matching(/guide flat M5x100/)
+assert.equal(screws.length,8)
+for(const p of screws){
+ const v=Buffer.from(p.v,'base64')
+ let face=Infinity
+ for(let i=0;i<v.length;i+=12)face=Math.min(face,Math.abs(v.readFloatLE(i+4)))
+ assert(Math.abs(face-.13805)<.00001,'Fastener must sit below the guide face')
+}
+assert.equal(matching(/H interference hub/).length,2)
+for(const p of guides){
+ const v=Buffer.from(p.v,'base64')
+ let edge=Infinity
+ for(let i=0;i<v.length;i+=12)if(v.readFloatLE(i)>.62102)edge=Math.min(edge,Math.abs(v.readFloatLE(i+4)))
+ assert(Math.abs(edge-.179)<.00001)
+}
+for(const p of installed.parts){
+ if(p.spin)assert(installed.axes[p.spin]?.length===3)
+ const v=Buffer.from(p.v,'base64')
+ let maxX=-Infinity
+ for(let i=0;i<v.length;i+=12){
+  let x=v.readFloatLE(i),y=v.readFloatLE(i+4),z=v.readFloatLE(i+8)
+  assert(Number.isFinite(x+y+z)&&z>.015)
+  if(guides.includes(p)){
+   assert(x>=.48999&&x<=.62104&&Math.abs(y)<=.1816&&Math.abs(y)>=.13799)
+   assert(z>=.06199&&z<=.12901)
+   assert(x<=.54801+(z-.062)*1.09,'Guide outside the swept roller profile')
+  }
+  const rad=installed.stroke*Math.PI/180
+  const [jx,jz]=installed.J.map(a=>a*.001)
+  maxX=Math.max(maxX,jx+(x-jx)*Math.cos(rad)-(z-jz)*Math.sin(rad))
+ }
+ if(p.group==='input')assert(maxX<.3556, 'Stow protrusion '+p.label+' '+maxX)
+}
+assert(Math.abs(installed.axes.N[0]-622.15647)<.001)
+assert(Math.abs(installed.axes.N[1]-161.33537)<.001)
+assert.deepEqual(installed.axes.R,[336.44,324,24/14])
 const limits=sectionEnvelope(true)
 assert(Math.abs(limits.minimum-147.15649)<.001)
 assert(Math.abs(limits.maximum-147.73642)<.001)
@@ -21,6 +105,47 @@ for(let i=-1050;i<=3040;i++){
  const {above,below,pinch}=railContact(i/10,147.32,undefined,true)
  assert(above>0&&below>0&&pinch<20)
 }
+// The earlier square guide snagged these oblique approaches. Model the
+// same loaded speed response as the field controller from both start planes.
+for(const [speed,deg,mm] of [[2.5,32.5,52.5],[2.7,32.5,52.5],[2.9,35,45],[2.9,32.5,67.5],
+ [3.1,30,60],[3.1,32.5,67.5],[3.3,27.5,52.5],[3.3,90,-45],[3.3,-90,75]]){
+ const yaw=deg*Math.PI/180
+ for(const forward of [.87,rollerReach(yaw,.07366,.07366,true)]){
+  const tread=intakeTread2910({a:0,vx:speed,vy:0})
+  const s=startPassive({speed,tread,forward,side:mm/1000,yaw,loadRecovery:true})
+  assert.equal(stepPassive(s,1.21),'ready',JSON.stringify({speed,deg,mm,forward,fault:s.fault}))
+  assert(s.peakClosure<=.020&&s.sideDeflection<=.020)
+  assert(!s.freeTicks&&!s.unopposed)
+  if(speed===3.3)assert(s.loadTick!=null&&s.driveTravel>tread*s.age)
+ }
+}
+// All nine pre-repair jams. Fix the actual tread speed, bypass load recovery,
+// and verify the entry beam and selected seat with and without a rear Seed.
+const underpoweredYaw=27.5*Math.PI/180
+const atRoller=rollerReach(underpoweredYaw,.07366,.07366,true)
+for(const [side,speed,tread,forward] of [
+ ...[1.15,1.275,1.40].flatMap(v=>[atRoller,.87].map(x=>[.0525,v,2.05,x])),
+ [.0675,1.15,2.05,atRoller],[.0675,1.15,2.05,.87],[.0675,1.15,2.10,.87]
+])for(const j of [0,1]){
+ const yaw=underpoweredYaw,z=.07366
+ const passive=startPassive({forward,z,speed,tread,yaw,side,loadRecovery:false})
+ passive.mounted2910=true
+ const f={j,forward,side,z,age:0,yaw,roll:0,size:147.32,entered:false,reverse:false,passive}
+ const b={m:{id:'biobean'},acquiring:f,load:j+1,seedCenters:j?[rail.rear,rail.door]:[rail.door],
+  seedSides:j?[0,side]:[side],seedYaws:j?[0,yaw]:[yaw],mouth:1,deploy:0,rpm:feedRPM}
+ let result
+ for(let frame=0;frame<120;frame++){
+  result=advancePickup(b,1/60)
+  if(['seated','timeout','release','hold'].includes(result))break
+ }
+ assert.equal(result,'seated',JSON.stringify({side,speed,tread,forward,j,result,fault:f.fault}))
+ assert(alignedSeed(b,j))
+ if(j)assert.equal(b.seedCenters[0],rail.rear)
+ assert.equal(passive.tread,tread)
+ assert(!passive.freeTicks&&!passive.unopposed)
+ assert(passive.peakClosure<=.020&&passive.sideDeflection<=.020)
+}
+
 const stopped=startPassive({forward:.635,speed:0,grip:0,lower:0})
 assert.equal(stepPassive(stopped,1.3),'fault')
 for(const j of [0,1])for(const degrees of [0,30,60,90,-30,-60,-90])for(const side of [-.06,0,.06]){
