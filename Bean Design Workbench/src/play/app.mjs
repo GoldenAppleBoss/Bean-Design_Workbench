@@ -231,7 +231,7 @@ function hud(){
  const {time,phase}=scoreboard(sim,playing)
  $('#clock').textContent=time;$('#phase').textContent=phase
  const driving=playing&&player>=0&&mode!=='Mechanism'
- touch.show(playing&&player>=0&&mode!=='Mechanism'&&sim.t>=sim.g.auto&&!sim.disabled&&!sim.done&&!pad,key)
+ touch.show(key==='crystal'&&playing&&player>=0&&sim.t>=sim.g.auto&&!sim.disabled&&!sim.done&&!pad)
  document.body.classList.toggle('driving',driving)
  document.body.classList.toggle('running',playing&&!sim.demo)
  $('#progress').style.width=Math.min(sim.t/sim.g.time*100,100)+'%'

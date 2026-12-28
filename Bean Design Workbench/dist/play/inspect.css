@@ -169,36 +169,3 @@ body.simulation>section{grid-template-columns:minmax(0,1fr) clamp(282px,22vw,330
  #studyMode{max-width:52vw}
 }
 @media(max-height:540px){#simPhase{display:none}}
-.touchHint{position:absolute;inset:8px 6px auto;margin:auto;width:fit-content;background:#10242bec;color:white;pointer-events:none;border-radius:9px;padding:6px 10px;font:12px system-ui;z-index:2;text-align:center}
-@media(max-width:600px),(pointer:coarse) and (max-width:1000px){
- body{-webkit-text-size-adjust:100%;overflow:hidden}
- header{display:flex;gap:4px;padding:5px;max-height:39dvh;overflow:auto;overscroll-behavior:contain;flex-shrink:0}
- header #robot{font-size:16px;width:calc(100% - 86px);max-width:none;flex:1 1 65%}
- header #views,header #tools,body>nav{display:flex;flex-wrap:nowrap;overflow:auto;width:100%;min-width:0;scrollbar-width:none;scroll-padding:4px;overscroll-behavior-x:contain}
- header #views,header #tools{flex:0 0 100%;order:5}
- header #colour{max-width:38%;min-width:90px}
- header #views button[title="View Fit"]{order:-1}
- body>header{scrollbar-width:none}
- header #views button,header #tools button{padding-inline:9px}
- header #modes{margin:0 auto 0 0}
- header #views button,header #tools button,button,nav button{flex-shrink:0;min-height:37px;padding:6px 9px;font-size:13px;touch-action:manipulation}
- input:not([type=range]),select,#robot,header select{font-size:16px!important;min-height:37px}
- body>section{min-width:0;min-height:0;overflow:hidden}
- body>nav{padding:4px 6px;gap:6px;flex-shrink:0}
- #tree,#panel{width:min(340px,92%);max-height:100%;overscroll-behavior:contain}
- #tree button,.actions button,#poses button{min-height:40px}
- main canvas{touch-action:none}
- #motions input,#plane{min-height:32px}
- #badge,#readout{pointer-events:none;max-width:90%;overflow-wrap:anywhere}
- #reviewDock{max-width:100%;overflow:auto}
- #simCamera{max-width:100%;overflow-x:auto}
-}
-@media(max-height:500px) and (max-width:1000px){
- body>header{flex-flow:row nowrap;overflow:auto;min-height:46px;max-height:58px}
- body>header #robot,body>header #views,body>header #tools,body>header #modes,body>header #colour{flex:0 0 auto;width:auto;white-space:nowrap}
- body>header #robot{width:140px}
- body>header #views{order:1}
- body>header #tools,body>header #colour{order:2}
- body>header #views,body>header #tools{max-width:none}
- #tree,#panel{height:100%;overflow:auto}
-}
