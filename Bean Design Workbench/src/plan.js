@@ -618,27 +618,8 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
  async function sample(stepOnly=false){
   if(!stepOnly)toast('Preparing the original STEP files…');
   const [raw,scriptBytes]=await Promise.all([get('assembly'),get('fflate')]);
-  const script=bin([utf(scriptBytes),
-   `onmessage=({data})=>{
-    const files=fflate.unzipSync(data,${stepOnly?"{filter:f=>/^stowed[.]step[.](template|refs)$/.test(f.name)}":"{}"});
-    for(const filename of Object.keys(files).filter(f=>f.endsWith('.step.template'))){
-     const n=filename.slice(0,-9),x=files[filename],r=files[n+'.refs'],delta=new DataView(r.buffer,r.byteOffset,r.byteLength);
-     let id=0,j=0,p=0;
-     const b=new Uint8Array(x.length+r.length*3);
-     for(let i=0;i<x.length;i++){
-      b[p++]=x[i];
-      if(x[i]===35){
-       id+=delta.getInt32(j,true);j+=4;
-       const value=String(id);
-       for(let k=0;k<value.length;k++)b[p++]=value.charCodeAt(k);
-      }
-     }
-     files[n]=b.slice(0,p);
-     delete files[filename];delete files[n+'.refs']
-    }
-
-    const result=${stepOnly?"files['stowed.step']":"fflate.zipSync(files,{level:2})"};postMessage(result,[result.buffer])
-   }`].join('\n'));
+  const script=bin([utf(scriptBytes),unpackDumper,
+   `onmessage=({data})=>{const result=unpackDumper(data,${stepOnly});postMessage(result,[result.buffer])}`].join('\n'));
   const w=new Worker(script);URL.revokeObjectURL(script);
   return new Promise((resolve,reject)=>{
    w.onmessage=e=>{w.terminate();if(!stepOnly)downloadBlob(e.data,'BEAN-Dumper.zip','application/zip');resolve(e.data)};

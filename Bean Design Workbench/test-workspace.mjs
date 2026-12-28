@@ -13,7 +13,8 @@ for (const [key, file] of Object.entries({
   ctx[key] = JSON.parse(read("src/" + file + ".json"));
 }
 vm.runInNewContext(
-  read("src/organize.js") +
+  read("src/cad-projects.js") +
+    read("src/organize.js") +
     "\n" +
     read("src/workbench.js") +
     "\nthis.hub=Hub;this.ui=Workbench",

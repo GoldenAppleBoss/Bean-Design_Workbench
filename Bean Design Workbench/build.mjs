@@ -93,6 +93,7 @@ const js =
     "precedents",
     "evidence",
     "library-ui",
+    "step/unpack-dumper",
     "plan",
     "director",
     "heist",
@@ -105,6 +106,7 @@ const js =
     "climb",
     "capture",
     "architecture",
+    "cad-projects",
     "organize",
     "workbench",
   ]) +
@@ -226,32 +228,15 @@ for (const f of ["index.html", "app.js", "review.js", "review.css"]) {
 
 fs.cpSync("src/covers", "dist/assets/robots/covers", { recursive: true });
 await import("./src/lowline/build.cjs");
-const hubText = read("organize.js");
-const listing = Function(
-  hubText.slice(
-    hubText.indexOf(" const projects="),
-    hubText.indexOf(" const clips="),
-  ) + ";return projects",
-)();
-const paths = Function(
-  "LOW",
-  "SECURE",
-  "CLIMB",
-  "RELAY_DATA",
-  "return " + hubText.split("const cadFiles=")[1].split("\n")[0],
-)(
-  ...["lowline", "secure", "climb", "relay-assets"].map((n) =>
-    JSON.parse(read(n + ".json")),
-  ),
+const { projects, stepOf } = createRequire(import.meta.url)(
+  "./src/cad-projects.cjs",
 );
 const exportsById = {};
-for (const [key, name] of listing) {
+for (const [key, name] of projects) {
   if (key === "strata") continue;
   exportsById[key] = [
     key === "reference" ? "Dumper F (archive)" : name,
-    key === "reference"
-      ? files.assembly
-      : paths[key]?.url || "assets/robots/" + key + "-Stowed.step.gz",
+    key === "reference" ? files.assembly : stepOf(key),
   ];
   const page = "dist/assets/robots/cad-" + key + ".html";
   const html = fs.readFileSync(page, "utf8");
@@ -263,15 +248,15 @@ for (const [key, name] of listing) {
     );
 }
 fs.writeFileSync("dist/step/projects.json", JSON.stringify(exportsById));
-const stowedWorker = read("plan.js")
-  .split("async function sample(")[1]
-  .split("utf(scriptBytes),")[1]
-  .split("].join(")[0]
-  .trim();
 fs.writeFileSync(
   "dist/step/dumper.js",
   'importScripts("../' +
     files.fflate +
     '");\n' +
-    Function("stepOnly", "return " + stowedWorker)(true),
+    read("step/unpack-dumper.js") +
+    "onmessage=({data})=>{const result=unpackDumper(data,true);postMessage(result,[result.buffer])}\n",
 );
+// Download code shared by the Workbench, the inspector and archived pages.
+for (const f of fs.readdirSync("src/step"))
+  if (f !== "unpack-dumper.js")
+    fs.copyFileSync("src/step/" + f, "dist/step/" + f);

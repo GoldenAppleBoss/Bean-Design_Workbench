@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import vm from "node:vm";
+import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { restore } from "./dist/step/decode.mjs";
@@ -27,19 +28,11 @@ console.log(
   Object.keys(parts).length,
   "verified assets",
 );
-const src = read("src/organize.js"),
-  plan = read("src/plan.js");
-const projects = Function(
-  src.slice(src.indexOf(" const projects="), src.indexOf(" const clips=")) +
-    ";return projects",
-)();
-const cad = Function(
-  "LOW",
-  "SECURE",
-  "CLIMB",
-  "RELAY_DATA",
-  "return " + src.split("const cadFiles=")[1].split("\n")[0],
-)(...["lowline", "secure", "climb", "relay-assets"].map(json));
+const {
+  projects,
+  cadFiles: cad,
+  stepOf,
+} = createRequire(import.meta.url)("./src/cad-projects.cjs");
 const assets = json("assets");
 for (const [id, name] of projects) {
   if (id === "strata") continue;
@@ -61,11 +54,6 @@ for (const [id, name] of projects) {
     continue;
   }
   if (id === "reference") {
-    const worker = plan
-      .split("async function sample(")[1]
-      .split("utf(scriptBytes),")[1]
-      .split("].join(")[0]
-      .trim();
     const context = {
       Uint8Array,
       Uint16Array,
@@ -73,18 +61,13 @@ for (const [id, name] of projects) {
       TextDecoder,
       TextEncoder,
       DataView,
-      postMessage: (b) => {
-        bytes = b;
-      },
     };
-    context.self = context;
+    context.data = fs.readFileSync("dist/" + assets.assembly);
     vm.runInNewContext(
-      read("dist/" + assets.fflate) +
-        "\n" +
-        Function("stepOnly", "return " + worker)(true),
+      read("dist/" + assets.fflate) + "\n" + read("src/step/unpack-dumper.js"),
       context,
     );
-    context.onmessage({ data: fs.readFileSync("dist/" + assets.assembly) });
+    bytes = vm.runInContext("unpackDumper(data, true)", context);
     assert.match(
       Buffer.from(bytes.subarray(0, 64)).toString(),
       /ISO-10303-21;/,
@@ -105,7 +88,7 @@ for (const [id, name] of projects) {
     );
     bytes = Buffer.from(text);
   } else {
-    const path = cad[id]?.url || "assets/robots/" + id + "-Stowed.step.gz";
+    const path = stepOf(id);
     const p = parts[path];
     bytes = p
       ? await restore(fs.readFileSync("dist/step/" + p.name), p)

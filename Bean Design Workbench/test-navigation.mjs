@@ -22,7 +22,10 @@ const main = {},
     Studio: { board: () => ({ list: [] }) },
     Plan: { local: () => true, saved: () => {} },
   };
-vm.runInNewContext(read("organize.js") + ";this.hub=Hub", ctx);
+vm.runInNewContext(
+  read("cad-projects.js") + read("organize.js") + ";this.hub=Hub",
+  ctx,
+);
 const hub = ctx.hub;
 assert.equal(hub.clips.length, 32);
 assert.deepEqual(

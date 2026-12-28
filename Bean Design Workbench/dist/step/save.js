@@ -41,10 +41,10 @@
   }finally{if(button){button.textContent=initial;button.disabled=false}}
  }
 
- async function project(id,button){
+ async function project(id,button,fail=message=>alert('STEP export failed. '+message)){
   if(id==='strata'||id==='onyx')return run('onyx27','',button)
   const label=button.textContent
-  button.disabled=true;button.textContent='Preparing...'
+  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Preparing...'
   try{
    const archive=id==='summit-legacy'?['Lowline Summit Archive','assets/robots/summit-Stowed.step.gz']:
     id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
@@ -92,8 +92,8 @@
    const a=document.createElement('a')
    a.download=name+'.step';a.href=URL.createObjectURL(new Blob([bytes],{type:'application/step'}))
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-  }catch(e){alert('STEP export failed. '+e.message)}
-  finally{button.textContent=label;button.disabled=false}
+  }catch(e){fail(e.message)}
+  finally{button.textContent=label;button.disabled=false;button.removeAttribute('aria-busy')}
  }
  window.BeanStep={project,mesh:(model,b)=>run('facet','',b,model),full:b=>run('full','',b),solid:b=>run('onyx27','',b),facet:b=>run('facet','',b),read:path=>run('legacy',path)}
 })()

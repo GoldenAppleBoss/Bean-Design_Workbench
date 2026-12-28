@@ -9,7 +9,7 @@ test('Onyx starts in Inspect and honors each Workbench simulation link',()=>{
  const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
  const html=buildOnyxInspector(read('./Onyx-27.html'))
  const js=gunzipSync(Buffer.from(html.match(/id="asset-play">([^<]+)/)[1],'base64')).toString()
- const runs=[...read('../organize.js').matchAll(/Onyx-27\.html\?run=(\w+)/g)].map(m=>({id:m[1]}))
+ const runs=[...read('../cad-projects.js').matchAll(/Onyx-27\.html\?run=(\w+)/g)].map(m=>({id:m[1]}))
  assert.equal(runs.length,7)
  // Exercise the page's actual query parser, tab handlers and startup dispatch.
  const params=html.match(/window\.__beanParams = [\s\S]+?\n};/)[0]

@@ -20,7 +20,12 @@ const ctx = {
   CLIMB: JSON.parse(read("../climb.json")),
   RELAY_DATA: JSON.parse(read("../relay-assets.json")),
 };
-runInNewContext(read("../organize.js") + ";this.Hub=Hub", ctx);
+runInNewContext(
+  read("../cad-projects.js").toString() +
+    read("../organize.js") +
+    ";this.Hub=Hub",
+  ctx,
+);
 const fixtures = { board: () => ({ list: [] }), preset: () => ({}) };
 const data = families(ctx.Hub, fixtures, library, { families: {}, studio: {} });
 assert.equal(data.lowline.all.length, 7);
