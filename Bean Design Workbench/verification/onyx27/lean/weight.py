@@ -51,6 +51,11 @@ with (out/'mass.csv').open('w',encoding='utf8',newline='') as f:
             if k in chain:
                 m=.094/48
                 b='Tsubaki RS25 single, .094 lb/ft per 48 pitches'
+            if mat=='Polyester webbing':
+                # The legacy ledger costed these eight strap segments as aluminum.
+                assert k in {'H0519','H0520','H0521','H0522','H0523','H0524','S0486','S0538'} and b=='Aluminum estimate'
+                m=v*1430*.0254**3/.45359237
+                b='Solid polyester envelope at 1430 kg/m3'
             if k in allocations:
                 m=allocations[k]
                 b='Vendor specification'

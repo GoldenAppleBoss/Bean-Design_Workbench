@@ -66,7 +66,7 @@ function test(name,id,mesh,i,v,m){
  }
 }
 for(let i=0;i<travel;i++){
- const angle=-2.43*i/(travel-1)
+ const angle=-2.445*i/(travel-1)
  const mat=new T.Matrix4().makeTranslation(...center).multiply(new T.Matrix4().makeRotationY(angle)).multiply(new T.Matrix4().makeTranslation(...center.map(x=>-x)))
  for(const {id,local,v} of arms){
    const pose=mat.clone().multiply(local)

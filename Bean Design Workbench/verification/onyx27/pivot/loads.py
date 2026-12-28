@@ -54,10 +54,10 @@ def load(f,m):
         moment+=wt*center
         bound+=wt*rmax
         count+=1
-    # Tray deploy angle is negative around +Y. Positive alpha runs 0 -> 2.43 rad.
+    # Tray deploy angle is negative around +Y. Positive alpha runs 0 -> 2.445 rad.
     x,z=moment
     alpha=pi-atan2(z,x)
-    assert 0<alpha<2.43
+    assert 0<alpha<2.445
     peak=hypot(x,z)
     Nm=.112984829
     eff=.90**2*.97*.98**4
@@ -80,7 +80,7 @@ def load(f,m):
                     inputSpindleBendingKsi=bend(max(chain*(13.11-12.75),
                         tooth*(10.49-10.28)/cos(radians(20))),.375,.19))
     return dict(trayParts=count,movingLb=total,cgInRelativeToHinge=([x/total,z/total]),
-                peakGravityLbIn=peak,peakAtDegrees=alpha*180/pi,extendedGravityLbIn=abs(x*cos(2.43)-z*sin(2.43)),
+                peakGravityLbIn=peak,peakAtDegrees=alpha*180/pi,extendedGravityLbIn=abs(x*cos(2.445)-z*sin(2.445)),
                 outerRadiusBoundLbIn=bound,assumedEfficiency=eff,idealGravityA=amps_needed(peak*Nm/16),
                 estimatedGravityA=amps_needed(peak*Nm/(16*eff)),outerRadiusBoundA=amps_needed(bound*Nm/(16*eff)),
                 gravity=screen(peak),at60StatorA=screen(60*4.11/279*.90*16*eff/Nm))

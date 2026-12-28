@@ -1,0 +1,29 @@
+{
+  "sides": [
+    {
+      "sign": -1,
+      "beforeLb": 0.8304269134385152,
+      "afterLb": 0.6737410157002941,
+      "savedLb": 0.15668589773822106,
+      "edgeAllowanceG": 4.254237899620586,
+      "webAreaM2": 0.28084040783751707,
+      "own5gShearPsi": 0.6980325483840594
+    },
+    {
+      "sign": 1,
+      "beforeLb": 0.8304269134384563,
+      "afterLb": 0.6737410157002468,
+      "savedLb": 0.1566858977382095,
+      "edgeAllowanceG": 4.254237899619648,
+      "webAreaM2": 0.2808404078374552,
+      "own5gShearPsi": 0.6980325483840104
+    }
+  ],
+  "savedLb": 0.31337179547643057,
+  "foamMm": 6.07902,
+  "adhesiveGsm": 60,
+  "edgeAndProcessGsm": 15.148239999999987,
+  "graphicGsm": 23.113999999999997,
+  "faceBendingStiffnessRatio": 1.0186262209292876,
+  "limits": "Cosmetic covers only. Fixed face modulus. Own weight over two 10 in shear sections. Lower core shear modulus and crush margin require coupon, insert and installed-panel checks."
+}

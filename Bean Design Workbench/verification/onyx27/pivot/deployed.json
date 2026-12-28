@@ -2,7 +2,7 @@
   "b074d61": {
     "sha256": "02f40aac01f22683b49dc0349163deffb2e37e875d5ea90f349a5f48e042da03",
     "armId": "DR-LINKL-0",
-    "trayAngleRad": -2.43,
+    "trayAngleRad": -2.445,
     "attackStowedIn": [
       -8.093774672548182,
       13.36122,
@@ -12,8 +12,8 @@
     "peak": {
       "front": {
         "cutZIn": 11.3,
-        "normalKsi": 5.81587918485907,
-        "unresolvedTorsionLbIn": 1.3452754807455558e-13
+        "normalKsi": 5.944900327461372,
+        "unresolvedTorsionLbIn": 1.362523988662128e-13
       },
       "side": {
         "cutZIn": 11.3,
@@ -24,8 +24,8 @@
     "atStopSection": {
       "areaIn2": 0.5625,
       "front": {
-        "normalKsi": 4.954214167430243,
-        "unresolvedTorsionLbIn": 1.3452754807455558e-13
+        "normalKsi": 5.072187434643992,
+        "unresolvedTorsionLbIn": 1.362523988662128e-13
       },
       "side": {
         "normalKsi": 35.64994842616149,
@@ -42,16 +42,16 @@
         0.25
       ],
       "frontShearLbf": [
-        316.2846305356353,
-        347.8508421609086
+        324.5140739768657,
+        357.5048612136561
       ],
       "nominalOverlapIn": [
         0.375,
         0.375
       ],
-      "frontPeakRootShearKsi": 11.528983962637914,
-      "frontPeakCheekBearingKsi": 5.890286041163467,
-      "frontPeakArmProjectedPressureKsi": 3.710408983049692,
+      "frontPeakRootShearKsi": 11.848951653797455,
+      "frontPeakCheekBearingKsi": 6.053761090740092,
+      "frontPeakArmProjectedPressureKsi": 3.8133851862789983,
       "sideSignedReactionLbf": [
         630.0146185756655,
         -730.0146185756668
@@ -60,14 +60,14 @@
       "sidePeakRootAxialKsi": null
     },
     "ifOnlySmallScrewsEngage": null,
-    "ifBlockedFrontTorqueLbIn": 818.9999999999994,
-    "inscribedSpindleTorsionKsi": 84.67732166879168,
+    "ifBlockedFrontTorqueLbIn": 837.9504751109107,
+    "inscribedSpindleTorsionKsi": 86.63663238520567,
     "sideMomentAboutHingeLbIn": 1510.8047186929887
   },
   "revision": {
-    "sha256": "3937e585ef705ca51b07c6ce37303db1e09aba17f9224fe486c1a8aa2da82ab3",
+    "sha256": "681d3c0516c90c9d616c7f19767eb6c5975e0f8d580388315b4bbbd0f197f260",
     "armId": "DR-LINKL-0",
-    "trayAngleRad": -2.43,
+    "trayAngleRad": -2.445,
     "attackStowedIn": [
       -8.093774672548182,
       13.36122,
@@ -77,8 +77,8 @@
     "peak": {
       "front": {
         "cutZIn": 11.3,
-        "normalKsi": 2.275735056528673,
-        "unresolvedTorsionLbIn": 0.7333346748765116
+        "normalKsi": 2.322141559928662,
+        "unresolvedTorsionLbIn": 0.7427371572126285
       },
       "side": {
         "cutZIn": 13.25,
@@ -89,8 +89,8 @@
     "atStopSection": {
       "areaIn2": 0.9386694750000018,
       "front": {
-        "normalKsi": 1.7114643492015909,
-        "unresolvedTorsionLbIn": 1.691238471689697
+        "normalKsi": 1.7446376183715404,
+        "unresolvedTorsionLbIn": 1.712922759097942
       },
       "side": {
         "normalKsi": 28.495766005892833,
@@ -113,11 +113,11 @@
         0.19
       ],
       "frontShearLbf": [
-        43.9427054222314,
-        27.428132809400807,
-        25.80927370206403,
-        32.980213757325636,
-        40.15117946061186
+        44.54542995805739,
+        27.40403324655388,
+        26.33110539576838,
+        33.68641086752155,
+        41.04220427066972
       ],
       "nominalOverlapIn": [
         0.375,
@@ -126,9 +126,9 @@
         0.32628000000000057,
         0.32628000000000057
       ],
-      "frontPeakRootShearKsi": 2.3026921966131826,
-      "frontPeakCheekBearingKsi": 0.8945982438452079,
-      "frontPeakArmProjectedPressureKsi": 0.6476707035709044,
+      "frontPeakRootShearKsi": 2.353792958898927,
+      "frontPeakCheekBearingKsi": 0.9144509415992611,
+      "frontPeakArmProjectedPressureKsi": 0.6620436478625019,
       "sideSignedReactionLbf": [
         19.156260117746193,
         47.3350582686186,
@@ -151,18 +151,18 @@
         0.19
       ],
       "frontShearLbf": [
-        146.0187070730042,
-        33.33335442680009,
-        195.99344714087852
+        149.42111205303289,
+        33.333354524395205,
+        200.07184277116906
       ],
       "nominalOverlapIn": [
         0.32628000000000057,
         0.32628000000000057,
         0.32628000000000057
       ],
-      "frontPeakRootShearKsi": 11.240331850309778,
-      "frontPeakCheekBearingKsi": 4.366880275320475,
-      "frontPeakArmProjectedPressureKsi": 3.1615313799074443,
+      "frontPeakRootShearKsi": 11.4742300799193,
+      "frontPeakCheekBearingKsi": 4.457749973734766,
+      "frontPeakArmProjectedPressureKsi": 3.227319170024595,
       "sideSignedReactionLbf": [
         262.42326140820643,
         -33.33333321408105,
@@ -171,8 +171,8 @@
       "sideUnbalancedTiltLbIn": 144.34535918531682,
       "sidePeakRootAxialKsi": null
     },
-    "ifBlockedFrontTorqueLbIn": 818.9999999999994,
-    "inscribedSpindleTorsionKsi": 84.67732166879168,
+    "ifBlockedFrontTorqueLbIn": 837.9504751109107,
+    "inscribedSpindleTorsionKsi": 86.63663238520567,
     "sideMomentAboutHingeLbIn": 1510.8047186929887
   }
 }

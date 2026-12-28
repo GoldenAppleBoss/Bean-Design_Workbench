@@ -52,7 +52,8 @@
   // lift until the upper hook swings home. The carriage stays parked.
   const deploy=full?(.92/2.43)*(E(1.17,1.77)-E(11.1,11.68))
                    :.15*(E(3.66,4.4)-E(6.4,6.85))
-  return {...B.base(),deploy,belt:0,cone:null,ring:null,status,dx,lift,hook:base+a.r,lean:a.a,reach:base+b.r,tilt:b.a,
+  // Partial climb angles remain independent of the new intake end stop.
+  return {...B.base(),deploy,tray:deploy*2.43,belt:0,cone:null,ring:null,status,dx,lift,hook:base+a.r,lean:a.a,reach:base+b.r,tilt:b.a,
    seated:t>=1.11,onLow:t>=1.11&&t<=5.05,onHigh:t>=3.28&&t<=10.65,onTop:t>=8.84}
  }
  function sample(mode,t,opt={}){

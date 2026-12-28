@@ -9,6 +9,7 @@ const asset=path=>readFileSync(new URL('../../dist'+path,import.meta.url))
 globalThis.fetch=async url=>new Response(asset(url.split('?')[0]))
 assert.equal(motion.sample('summit',motion.length.summit).deploy,0)
 assert.equal(motion.sample('summit',10).deploy*2.43,.92)
+assert.equal(motion.sample('summit',10).tray,.92)
 for(const mode of ['low','high','slot','gem','jewel','linkage','grip']){
  const home=motion.sample('cad',0).sx
  let travel=0
@@ -28,7 +29,7 @@ for(const inspect of [false,true]){
  checkAssembly21(rig,root,b)
  // Each assembly owns independent moving geometry. Exercise the index loop
  // through an arbitrary non-integer number of pitches and back to its datum.
- const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27rib')
+ const data=await globalThis.BeanR9.load('/assets/robots/onyx-r9.bin?v=27slim')
  let beltMesh
  rig.traverse(o=>{if(o.userData.records?.[0]?.id==='R0020')beltMesh=o})
  assert(beltMesh)
@@ -96,6 +97,27 @@ function checkAssembly21(rig,root,b){
  }
  assert(Number.isFinite(margin))
  console.log('Intake frame clearance (in)',margin)
+ // Check the physical end stop using the rig's actual rotation and both
+ // detailed machined lands. The native STEP check verifies the bearing area.
+ rig.updatePose({...data.home,deploy:1})
+ root.updateMatrixWorld(true)
+ const deployed=new T.Matrix4().multiplyMatrices(inv,rig.getObjectByName('Tray').matrixWorld)
+ for(const id of ['DR-LINKL-0','DR-LINKR-0']){
+   const row=data.items.find(r=>r[0]===id)
+   const [verts]=data.mesh[row[3]]
+   const v=new T.Vector3()
+   let count=0
+   for(let j=0;j<verts.length;j+=3){
+     v.fromArray(verts,j).multiplyScalar(.001).applyMatrix4(deployed)
+     if(v.x>=-15.690001&&v.x<=-13.25){
+       assert(v.z>=6.62-1e-6,id+' cuts into bumper hem')
+       if(Math.abs(v.z-6.62)<1e-6)count++
+     }
+   }
+   assert(count>=4,id+' does not seat on the bumper')
+ }
+ rig.updatePose(data.home)
+ root.updateMatrixWorld(true)
  const wheel=rig.getObjectByName('Wheel0'),steer=rig.getObjectByName('Steer0');
  root.tick({...b,x:0,y:0,a:0});root.tick({...b,x:.0508,y:0,a:0});
  assert(Math.abs(wheel.matrix.elements[0]-Math.cos(1))<1e-6,'One radian of forward travel');

@@ -2,13 +2,13 @@
 
 ## Estimated dry mass
 
-The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **112.21 lb** for the modeled parts, including the new frame gussets, the ribbed side plates, aluminum backing brackets and the enclosed deployment gears. This is 2.21 lb over the 110 lb design target. Bumpers and battery are excluded. The harness, main breaker and radio still need to be added and weighed.
+The [mass audit](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/lean/README.md) totals **109.90 lb** for the modeled parts, including the new frame gussets, the ribbed side plates, aluminum backing brackets and the enclosed deployment gears. Only 0.10 lb remains in the 110 lb CAD budget. Bumpers and battery are excluded. The harness, main breaker and radio still need to be added and weighed.
 
 ## Intake pivot
 
-The [pivot drawings and load checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/pivot/README.md) trace the drive from the X44 to the left arm. Five fasteners per side attach each ribbed 7075-T6 plate to the original Citrus cheek. Both towers tie into the front frame rail. The six-screw gear housing supports all three idler pins. Search for DR-LINK, P32-TIE and P33-CASE to inspect these connections.
+The [pivot drawings and load checks](https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/verification/onyx27/pivot/README.md) trace the drive from the X44 to the left arm. Five fasteners per side attach each ribbed 7075-T6 plate to the original Citrus cheek. Both towers tie into the front frame rail. At full deployment the curved lower edge of each plate wraps the bumper corner. A 0.406 × 0.375 in land bears on the fabric hem. The spindle center, roller spacing and side drive stay fixed. The six-screw gear housing supports all three idler pins. Search for DR-LINK, P32-TIE and P33-CASE to inspect these connections.
 
-The moving intake weighs an estimated 8.16 lb. Peak static support requires about 53.7 A in the drive model. The Inspector uses simplified gravity and a 32 A command limit. Its playback cannot establish lift capacity or impact resistance. Test the drive, shaft, welds and module screws on a restrained mechanism. The four single-piece mast rails have no external torque boxes. Full-extension 5g sway still exceeds the earlier limits.
+The moving intake weighs an estimated 8.22 lb. Peak static support requires about 54.0 A in the drive model. The Inspector uses simplified gravity and a 32 A command limit. Its playback cannot establish lift capacity or impact resistance. Test the drive, shaft, welds and module screws on a restrained mechanism. The four single-piece mast rails have no external torque boxes. At full extension the modeled 5g response exceeds the earlier sway limits. Estimated sustained sway increased from 3.844 to 4.305 in and peak sway increased from 6.046 to 6.594 in.
 
 ## Chain adjustment and transfer
 
@@ -44,7 +44,7 @@ The model also includes lined planet gears, ground pins, bearing races and cages
 
 A 3.851 lb CRYSTAL has an 11 in outside diameter and a 7 in bore. Rapier handles 36 rigid collision spheres, gravity and rolling contact. The post-contact solve now checks the continuous ring centerline against oriented guide boxes and resolves the guide and roller contacts together. It applies angular and linear corrections. Tire compliance is estimated. The ring is rigid, so local foam deformation remains an approximation.
 
-The stowed intake has 0.09 in of nominal front frame clearance. In the default floor pickup the ring center reaches 3 in above the carpet 0.100 s after first roller contact, down from 0.300 s. The 31 simulated starts take 1.033–1.267 s from carpet contact to confirmed grip. The default floor start takes 1.267 s, leaving two 60 Hz frames before the 1.300 s cutoff. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
+The stowed intake has 0.04 in of nominal front frame clearance. In the default floor pickup the ring center reaches 3 in above the carpet 0.100 s after first roller contact, down from 0.300 s. The 31 simulated starts take 1.033–1.267 s from carpet contact to confirmed grip. The default floor start takes 1.267 s, leaving two 60 Hz frames before the 1.300 s cutoff. These results use assumed sliding friction based on static tests. See the [intake test notes](onyx-intake/README.md) for limitations.
 
 ## Ring scoring
 

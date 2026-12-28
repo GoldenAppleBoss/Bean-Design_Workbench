@@ -1,41 +1,41 @@
 {
   "gravity": {
-    "trayWeightLbf": 8.162966972961465,
-    "peakGravityInLb": 74.07617257312252,
-    "worstScrewCoupleLbf": 158.11116485325803
+    "trayWeightLbf": 8.224378573211247,
+    "peakGravityInLb": 74.42362260207902,
+    "worstScrewCoupleLbf": 158.88098706347577
   },
   "stowed5gByActiveTowerCount": {
     "1": {
-      "rollMomentInLb": 553.469165135817,
-      "pitchMomentInLb": 564.5710644933548,
+      "rollMomentInLb": 556.7410346413355,
+      "pitchMomentInLb": 567.7816772234138,
       "priorUnsupportedBridge": {
-        "rollBendingKsi": 114.88224833089389,
+        "rollBendingKsi": 115.56138232555288,
         "bendingInertiaIn4": 0.00030110677083333335
       },
       "integratedBase": {
-        "rollBendingKsi": 10.495415279612528,
+        "rollBendingKsi": 10.557459619865325,
         "bendingInertiaIn4": 0.0098876953125
       },
-      "foreAftScrewCoupleLbf": 1129.1421289867096,
-      "lateralEdgeReactionPerScrewLbf": 1869.8282605939764,
-      "lineWeldNormalEnvelopeKsi": 6.719416266239101,
-      "lineWeldShearEnvelopeKsi": 0.4451058746195945
+      "foreAftScrewCoupleLbf": 1135.5633544468276,
+      "lateralEdgeReactionPerScrewLbf": 1880.881873788296,
+      "lineWeldNormalEnvelopeKsi": 6.7574673412643405,
+      "lineWeldShearEnvelopeKsi": 0.44677444416553236
     },
     "2": {
-      "rollMomentInLb": 276.7345825679085,
-      "pitchMomentInLb": 282.2855322466774,
+      "rollMomentInLb": 278.3705173206678,
+      "pitchMomentInLb": 283.8908386117069,
       "priorUnsupportedBridge": {
-        "rollBendingKsi": 57.44112416544694,
+        "rollBendingKsi": 57.78069116277644,
         "bendingInertiaIn4": 0.00030110677083333335
       },
       "integratedBase": {
-        "rollBendingKsi": 5.247707639806264,
+        "rollBendingKsi": 5.2787298099326625,
         "bendingInertiaIn4": 0.0098876953125
       },
-      "foreAftScrewCoupleLbf": 564.5710644933548,
-      "lateralEdgeReactionPerScrewLbf": 934.9141302969882,
-      "lineWeldNormalEnvelopeKsi": 3.3597081331195504,
-      "lineWeldShearEnvelopeKsi": 0.22255293730979725
+      "foreAftScrewCoupleLbf": 567.7816772234138,
+      "lateralEdgeReactionPerScrewLbf": 940.440936894148,
+      "lineWeldNormalEnvelopeKsi": 3.3787336706321702,
+      "lineWeldShearEnvelopeKsi": 0.22338722208276618
     }
   }
 }

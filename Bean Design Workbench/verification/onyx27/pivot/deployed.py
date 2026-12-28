@@ -11,7 +11,7 @@ from shapely.ops import polygonize
 
 # No gravity or chassis acceleration. Resolve external loads in the stowed
 # part frame. In the deployed robot frame +X is rearward, -Y is inward.
-ANGLE=-2.43
+ANGLE=-2.445
 LOAD=100.
 C,S=math.cos(ANGLE),math.sin(ANGLE)
 FORCES={'front':np.array([C,0.,S])*LOAD, 'side':np.array([0.,-1.,0.])*LOAD}

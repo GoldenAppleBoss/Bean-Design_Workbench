@@ -31,7 +31,7 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False), encoding='utf-8')
 
 
-def match_mesh(mesh):
+def match_mesh(mesh, minimum=0):
     """Simplify the multi-robot viewer only, following src/crystal/facet-match.py."""
     import numpy as np
     import vtk
@@ -41,6 +41,7 @@ def match_mesh(mesh):
     extent = np.ptp(points, axis=0)
     target = int(np.interp(extent.max(), [0,500,1000,2500,5000,12000,30000],
                            [28,62,86,136,202,360,560]))
+    target = max(target, minimum)
     if len(faces) <= target:
         return mesh
     vertices, cells = vtk.vtkPoints(), vtk.vtkCellArray()
@@ -111,7 +112,11 @@ def prepare(repo, out, manifests):
                         save(mesh, mesh_step(path))
                     proxy = out/f'{sig}.lite.json'
                     if not proxy.exists():
-                        save(proxy, match_mesh(json.loads(mesh.read_bytes())['mesh']))
+                        # Keep the six spokes and tooth band on the 72T wrist gear.
+                        # Aggressive decimation here can collapse the axial extent
+                        # and trigger fallback to the entire 30k triangle BREP mesh.
+                        save(proxy, match_mesh(json.loads(mesh.read_bytes())['mesh'],
+                                               4000 if key=='V21-G72' else 0))
                     files[sig] = str(path)
             elif not row.get('remove') and not row.get('source'):
                 raise ValueError(f'Missing shape or source for {key}')

@@ -1,6 +1,8 @@
 # Onyx • Citrus intake
 
-The [current carriage build](../../verification/onyx27/impact-reducer/README.md) starts from the published Citrus revision. Use it for the reinforced guides, fixed stops, output spindle and inspector. The older intake scripts below reproduce their respective historical revisions.
+The [current pivot and bumper seat](../../verification/onyx27/pivot/README.md) supersedes the original deployment stop and stow margins. See the [current dry weight and machining notes](../../verification/onyx27/lean-finish/README.md).
+
+The [carriage build](../../verification/onyx27/impact-reducer/README.md) starts from the published Citrus revision. Use it for the reinforced guides, fixed stops, output spindle and inspector. The older intake scripts below reproduce their respective historical revisions.
 
 ![Deployed intake on Onyx](deployed.png)
 
@@ -8,11 +10,11 @@ The four rollers, roller motor, side belts and pulleys come from the [1678 Epsil
 
 ## Carriage update
 
-The carriage clearance change leaves all four roller centers, side drive, pivot and deployment travel unchanged. The original 31-start report remains the timing baseline. See the [current regression results](../../verification/onyx27/scoring-results.json) and [carriage regeneration procedure](../../verification/onyx27/README.md#stowed-intake). The elevator no longer requests an intake movement during a score.
+The earlier carriage clearance change left all four roller centers, side drive, pivot and deployment travel unchanged. The original 31-start report remains the timing baseline. See the [current regression results](../../verification/onyx27/scoring-results.json) and [carriage regeneration procedure](../../verification/onyx27/README.md#stowed-intake). The elevator no longer requests an intake movement during a score.
 
 ## Measured geometry
 
-Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. All four axes move together through 2.43 radians.
+Dimensions are in inches. The deployed center coordinates use the Onyx model frame with negative X toward the front. The table gives the nominal 2.430 rad pickup target. All four axes move together. The new [mechanical limit](../../verification/onyx27/pivot/seat.json) is 2.445 rad. At this limit the contoured pivot arms bear on the bumper hem. Contact can open during a pickup.
 
 | Component | Onyx search ID | Diameter | X | Z |
 | --- | --- | ---: | ---: | ---: |
@@ -29,7 +31,7 @@ Onshape Measure gave front to kicker 3.60730, front to middle 5.54823 and middle
 
 The tray axis moved from (−14.90, 8.0989) to (−12.36, 10.94) in the X–Z plane. The green wheels now share the lower index return axis. The shaft extension joins the two existing journals. This clears the opening below the roof guide. The deployment gears and supports sit inboard. The new cheek straps connect the original mounting holes to the pivot.
 
-Using the −13.00 front frame edge, the nominal minimum front allowance is 0.09 in at the stationary mount. The moving pack reaches X = −12.81 when folded. The bumper face is farther out. Check the stop, backlash and tolerances on hardware. This is a CAD clearance check, not a certification of match legality.
+At the −13.00 in front frame edge, the revised arms reach X = −12.96 in when folded. This leaves 0.04 in nominal clearance in the detailed model. Check the stop, backlash and tolerances on hardware before relying on this clearance.
 
 ## Pickup physics
 

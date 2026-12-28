@@ -6,8 +6,8 @@ const unpack=b=>JSON.parse(gunzipSync(b))
 const plan=JSON.parse(read(process.argv[2]+'/plan.json'))
 const revised=new Set(plan.edits.map(x=>x.id)),removed=new Set(plan.removed)
 const stock=new Set(plan.edits.filter(x=>x.stockOnly||x.nativeOnly).map(x=>x.id))
-assert.equal(revised.size,621)
-assert.equal(stock.size,256)
+assert.equal(revised.size,771)
+assert.equal(stock.size,404)
 const adapted=new Set(["H0879","DR-MOUNTL-0", "DR-FOOTL-0", "DR-MOUNTR-0", "DR-FOOTR-0", "H0814", "H0802", "DR-BUSHL-0", "DR-LINKL-0", "DR-BUSHR-0", "DR-LINKR-0", "DR-PINL-0", "DR-LUGL-0", "DR-COLLARL-0", "DR-PINR-0", "DR-LUGR-0", "DR-CAPR-0", "DR-COLLARR-0", "H0878", "DR-GEAR0-0", "DR-GEAR1-0", "DR-GEAR2-0", "DR-PIN0-0", "DR-PIN1-0", "H0880", "T0335", "T0078", "T0343"])
 
 for (const [f,g] of [['src/play/onyx-match.bin','dist/play/onyx-match.bin'],['src/crystal/onyx-r9.bin','dist/assets/robots/onyx-r9.bin']]){

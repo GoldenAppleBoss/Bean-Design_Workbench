@@ -49,7 +49,7 @@ for k,(v,t,r) in g.items():
     lo=np.array([g[b][0].min(0) for b in static]);hi=np.array([g[b][0].max(0) for b in static])
     from itertools import product
     bb=np.array(list(product(*zip(v.min(0),v.max(0)))))
-    for i,theta in enumerate(np.linspace(0,-2.43,281)):
+    for i,theta in enumerate(np.linspace(0,-2.445,281)):
         rot=matrix(1,theta);u=(bb-a)@rot+a
         candidates=np.where(np.all((u.min(0)<=hi+.06)&(u.max(0)>=lo-.06),axis=1))[0]
         if len(candidates)==0:continue
@@ -66,8 +66,33 @@ for side in 'LR':
     for seat in ('P30-OUT-'+side,'DR-BUSH'+side+'-0'):
         gap=stats['DR-PIN'+side+'-0',seat]
         assert len(gap)==281 and min(v for i,v in gap)>.0008
+# Validate full-stroke contact on both sides. Bound every triangle over the
+# hem's entire X interval, including edge intersections with the two limits.
+# The mesh is rounded to one millionth of an inch per vertex. The companion
+# seat.py uses the unrounded STEP solids to measure area and penetration.
+for side in 'LR':
+    link='DR-LINK'+side+'-0'
+    v,t,_=g[link]
+    u=(v-a)@matrix(1,-2.445)+a
+    hem=g['S0028'][0]
+    start,end=hem[:,0].min(),hem[:,0].max()
+    low=u[(u[:,0]>=start)&(u[:,0]<=end),2].min()
+    left=u[t].reshape(-1,3)
+    right=np.roll(u[t],1,axis=1).reshape(-1,3)
+    for bound in (start,end):
+        crossing=(left[:,0]<bound)!=(right[:,0]<bound)
+        if not crossing.any():continue
+        p=left[crossing];delta=right[crossing]-p
+        low=min(low,np.min(p[:,2]+(bound-p[:,0])*delta[:,2]/delta[:,0]))
+    clearance=low-hem[:,2].max()
+    assert abs(clearance)<1e-6,(link,clearance)
+    samples=stats[link,'S0028']
+    assert samples[-1][0]==280 and all(d>0 for i,d in samples if i<280)
+    print('hem',link,'signed plane clearance',clearance)
 for (k,b),samples in stats.items():
     hit=[i for i,val in samples if val<=0]
     if hit:
-        assert k in ('DR-LINKL-0','DR-LINKR-0') and b=='P31-STOP-'+k[7] and hit==[0],(k,b,hit)
+        assert k in ('DR-LINKL-0','DR-LINKR-0'),(k,b,hit)
+        assert ((b=='P31-STOP-'+k[7] and hit==[0]) or
+                (b=='S0028' and hit==[280])),(k,b,hit)
     print('sweep',k,b,round(min(v for i,v in samples),5),len(hit),hit[:1],hit[-1:])

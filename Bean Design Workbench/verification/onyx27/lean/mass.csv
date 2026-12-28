@@ -31,15 +31,15 @@ B0029,A01,1833 Russo One 1,P0336,0.077234,0.0,0.0,Bumpers excluded
 B0030,A01,1833 Russo One 8,P0337,0.169927,0.0,0.0,Bumpers excluded
 B0031,A01,1833 Russo One 3,P0338,0.131648,0.0,0.0,Bumpers excluded
 B0032,A01,1833 Russo One 3,P0338,0.131648,0.0,0.0,Bumpers excluded
-B0033,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0033,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0034,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0035,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0036,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0035,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0036,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0037,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0038,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0038,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0039,A05,Cut panel standoff 2.223,R14-post,0.248145,0.024205,0.0,R14 material 2700 kg/m3
 B0040,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0041,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0041,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0042,A05,Headstock plate | relieved,IM7/8552 CFRP | balanced laminate,2.3359131,0.1350243,-0.1157057,STEP at 1600 kg/m3
 B0043,A05,Headstock support · fitted bronze sleeve,B25-B0043,0.064268,0.018226,0.0,R14 material 7850 kg/m3
 B0044,A05,Headstock journal sleeve,4140 steel,0.05757,0.016327,0.0,CAD 7850 kg/m3
@@ -47,27 +47,27 @@ B0045,A05,Bearing spacer,P0345,0.134819,0.013151,0.0,R14 material 2700 kg/m3
 B0046,A05,Shaft extension B0046,Ti-6Al-4V,0.134844,0.021581,-0.016661,Retained mesh at 4430 kg/m3
 B0047,A05,Cut panel standoff 2.223,R14-post,0.248145,0.024205,0.0,R14 material 2700 kg/m3
 B0048,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0049,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0050,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0049,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0050,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0051,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0052,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0053,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0052,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0053,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0054,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0055,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0055,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0056,A05,Hoist plate | relieved,IM7/8552 CFRP | balanced laminate,1.4328792,0.0828257,-0.0740993,STEP at 1600 kg/m3
 B0057,A05,Headstock support · fitted bronze sleeve,B25-B0043,0.064268,0.018226,0.0,R14 material 7850 kg/m3
 B0058,A05,Headstock journal sleeve,4140 steel,0.05757,0.016327,0.0,CAD 7850 kg/m3
 B0059,A05,Bearing spacer,P0345,0.134819,0.013151,0.0,R14 material 2700 kg/m3
 B0060,A05,Shaft extension B0060,Ti-6Al-4V,0.204872,0.0327885,-0.0253135,Retained mesh at 4430 kg/m3
-B0061,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0061,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0062,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0063,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0064,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0063,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0064,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0065,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0066,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0066,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0067,A05,Cut panel standoff 2.223,R14-post,0.248145,0.024205,0.0,R14 material 2700 kg/m3
 B0068,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0069,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0069,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0070,A05,Headstock plate | relieved,IM7/8552 CFRP | balanced laminate,2.3359131,0.1350243,-0.1157057,STEP at 1600 kg/m3
 B0071,A05,Headstock support · fitted bronze sleeve,B25-B0043,0.064268,0.018226,0.0,R14 material 7850 kg/m3
 B0072,A05,Headstock journal sleeve,4140 steel,0.05757,0.016327,0.0,CAD 7850 kg/m3
@@ -75,13 +75,13 @@ B0073,A05,Bearing spacer,P0349,0.134819,0.013151,0.0,R14 material 2700 kg/m3
 B0074,A05,Shaft extension B0074,Ti-6Al-4V,0.134845,0.0215811,-0.0166609,Retained mesh at 4430 kg/m3
 B0075,A05,Cut panel standoff 2.223,R14-post,0.248145,0.024205,0.0,R14 material 2700 kg/m3
 B0076,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0077,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0078,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0077,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0078,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0079,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0080,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
-B0081,A05,10-32 x 1.125 SHCS · UNF,Alloy steel · right hand 32 TPI,0.038997,0.011059,0.0,CAD 7850 kg/m3
+B0080,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
+B0081,A05,10-32 x 1.125 SHCS · UNF,Ti-6Al-4V Grade 5,0.038997,0.0062412,-0.0048178,Retained mesh at 4430 kg/m3
 B0082,A05,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
-B0083,A05,No 10 washer,P0341,0.003782,0.001073,0.0,R14 material 7850 kg/m3
+B0083,A05,No 10 washer,Ti-6Al-4V Grade 5,0.003782,0.0006053,-0.0004677,Retained mesh at 4430 kg/m3
 B0084,A05,Hoist plate | relieved,IM7/8552 CFRP | balanced laminate,1.4328792,0.0828257,-0.0740993,STEP at 1600 kg/m3
 B0085,A05,Headstock support · fitted bronze sleeve,B25-B0043,0.064268,0.018226,0.0,R14 material 7850 kg/m3
 B0086,A05,Headstock journal sleeve,4140 steel,0.05757,0.016327,0.0,CAD 7850 kg/m3
@@ -223,8 +223,8 @@ DR-INSERT5-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m
 DR-INSERT6-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m3
 DR-INSERT7-0,A09,Bonded wheel insert,6061-T6,0.168071,0.016394,0.0,CAD 2700 kg/m3
 DR-KICK-0,A09,1678 P-0816 full width roller,Polycarbonate,5.690791,0.246711,0.0,CAD 1200 kg/m3
-DR-LINKL-0,A09,"Ribbed intake side plate, 3/8 stock and 3 in root",7075-T6,8.3686149,0.8495625,0.7869385,STEP at 2810 kg/m3
-DR-LINKR-0,A09,"Ribbed intake side plate, 3/8 stock and 3 in root",7075-T6,8.3686149,0.8495625,0.7869385,STEP at 2810 kg/m3
+DR-LINKL-0,A09,"Ribbed intake side plate, 3/8 stock with integral bumper seat",7075-T6,8.6710823,0.8802683,0.8176443,STEP at 2810 kg/m3
+DR-LINKR-0,A09,"Ribbed intake side plate, 3/8 stock with integral bumper seat",7075-T6,8.6710823,0.8802683,0.8176443,STEP at 2810 kg/m3
 DR-LUGL-0,A09,Shoulder spacer L,7075-T6,0.0458563,0.0046552,-0.0050538,STEP at 2810 kg/m3
 DR-LUGR-0,A09,Shoulder spacer R,7075-T6,0.0458563,0.0046552,-0.0050538,STEP at 2810 kg/m3
 DR-MID-0,A09,1678 P-0817 full width roller,Polycarbonate,5.571178,0.241526,0.0,CAD 1200 kg/m3
@@ -309,10 +309,10 @@ H0061,A09,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 mat
 H0062,A09,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
 H0063,A09,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
 H0064,A09,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
-H0065,A05,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
-H0066,A05,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
-H0067,A05,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
-H0068,A05,10-32 × 2-9/16 in saddle SHCS,F25-H0061,0.083451,0.023667,0.0,R14 material 7850 kg/m3
+H0065,A05,10-32 × 2-9/16 in saddle SHCS,Ti-6Al-4V Grade 5,0.083451,0.0133558,-0.0103112,Retained mesh at 4430 kg/m3
+H0066,A05,10-32 × 2-9/16 in saddle SHCS,Ti-6Al-4V Grade 5,0.083451,0.0133558,-0.0103112,Retained mesh at 4430 kg/m3
+H0067,A05,10-32 × 2-9/16 in saddle SHCS,Ti-6Al-4V Grade 5,0.083451,0.0133558,-0.0103112,Retained mesh at 4430 kg/m3
+H0068,A05,10-32 × 2-9/16 in saddle SHCS,Ti-6Al-4V Grade 5,0.083451,0.0133558,-0.0103112,Retained mesh at 4430 kg/m3
 H0069,A08,Winch nut rail,P0396,0.085428,0.008333,0.0,R14 material 2700 kg/m3
 H0070,A08,Winch nut rail,P0396,0.085428,0.008333,0.0,R14 material 2700 kg/m3
 H0071,A08,Winch nut rail,P0397,0.073682,0.007187,0.0,R14 material 2700 kg/m3
@@ -350,13 +350,13 @@ H0109,A07,Feed shaft · fitted bronze sleeve,B25-H0107,0.017447,0.000889,0.0,R14
 H0110,A07,Jaw pivot · installed bronze bushing,B25-H0110,0.028799,0.001467,0.0,R14 material 1410 kg/m3
 H0111,A07,Pivot tube,P0412,0.115741,0.01129,0.0,R14 material 2700 kg/m3
 H0112,A07,Jaw drive spindle,T-H0112,0.123675,0.012064,0.0,R14 material 2700 kg/m3
-H0113,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0114,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+H0113,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0114,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 H0115,A07,Jaw pivot · installed bronze bushing,B25-H0110,0.028799,0.001467,0.0,R14 material 1410 kg/m3
 H0116,A07,Pivot tube,P0412,0.115741,0.01129,0.0,R14 material 2700 kg/m3
 H0117,A07,Jaw drive spindle,T-H0117,0.123675,0.012064,0.0,R14 material 2700 kg/m3
-H0118,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0119,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+H0118,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0119,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 H0121,A08,Gear drive dowel,P0415,0.002379,0.000675,0.0,R14 material 7850 kg/m3
 H0122,A08,Gear stand-off,P0416,0.001352,0.000132,0.0,R14 material 2700 kg/m3
 H0123,A08,Gear drive dowel,P0415,0.002379,0.000675,0.0,R14 material 7850 kg/m3
@@ -691,28 +691,28 @@ H0504,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0
 H0505,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0.000664,0.0,CAD 4200 kg/m3
 H0506,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0.000664,0.0,CAD 4200 kg/m3
 H0507,A01,"Deck spacer, full-depth screw lands",6061-T6 aluminum,0.2407448,0.0234831,-0.0266889,STEP at 2700 kg/m3
-H0508,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
-H0509,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
+H0508,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
+H0509,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
 H0510,A01,"Deck spacer, full-depth screw lands",6061-T6 aluminum,0.2407448,0.0234831,-0.0266889,STEP at 2700 kg/m3
-H0511,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
-H0512,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
+H0511,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
+H0512,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
 H0513,A01,"Deck spacer, full-depth screw lands",6061-T6 aluminum,0.2407448,0.0234831,-0.0266889,STEP at 2700 kg/m3
-H0514,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
-H0515,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
+H0514,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
+H0515,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
 H0516,A01,"Deck spacer, full-depth screw lands",6061-T6 aluminum,0.2407448,0.0234831,-0.0266889,STEP at 2700 kg/m3
-H0517,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
-H0518,A01,8-32 × 0.3125 in SHCS,F25-H0508,0.013515,0.003833,0.0,R14 material 7850 kg/m3
-H0519,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.02748,0.0,Aluminum estimate
-H0520,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.02748,0.0,Aluminum estimate
-H0521,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.01308,0.0,Aluminum estimate
-H0522,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.02748,0.0,Aluminum estimate
-H0523,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.02748,0.0,Aluminum estimate
-H0524,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.01308,0.0,Aluminum estimate
+H0517,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
+H0518,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.013515,0.002163,-0.00167,Retained mesh at 4430 kg/m3
+H0519,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.0145541,-0.0129259,Solid polyester envelope at 1430 kg/m3
+H0520,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.0145541,-0.0129259,Solid polyester envelope at 1430 kg/m3
+H0521,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.0069274,-0.0061526,Solid polyester envelope at 1430 kg/m3
+H0522,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.0145541,-0.0129259,Solid polyester envelope at 1430 kg/m3
+H0523,A03,Battery strap · 0.47 in upright,Polyester webbing,0.281718,0.0145541,-0.0129259,Solid polyester envelope at 1430 kg/m3
+H0524,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.0069274,-0.0061526,Solid polyester envelope at 1430 kg/m3
 H0525,A05,Open hoist foot | relieved,7075-T6,1.4402186,0.1462077,-0.1001823,STEP at 2810 kg/m3
-H0526,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0527,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0528,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0529,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
+H0526,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0527,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0528,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0529,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
 H0530,A05,Hoist leg Â· recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
 H0531,A05,Bearing pedestal,IM7/8552 CFRP | balanced laminate,1.635775,0.0945538,-0.0650062,Retained mesh at 1600 kg/m3
 H0532,A05,Hoist shear tie · rear motor relief,F24-H0532,0.190893,0.01862,0.0,R14 material 2700 kg/m3
@@ -720,13 +720,13 @@ H0533,A05,Hoist rail return · shortened,F24-H0533,0.044403,0.004331,0.0,R14 mat
 H0534,A05,Hoist truss Â· two bearing seats and reducer clearance | relieved,7075-T6,3.4876146,0.3540546,-0.0337194,STEP at 2810 kg/m3
 H0535,A05,Bed to front tube,P0554,0.383174,0.037376,0.0,R14 material 2700 kg/m3
 H0536,A03,Battery end shoe · twin side returns,HDPE 0.375 in,2.886209,0.099057,0.0,CAD 950 kg/m3
-H0537,A01,8-32 × 3/8 in socket cap · battery shoe,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0538,A01,8-32 × 3/8 in socket cap · battery shoe,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+H0537,A01,8-32 × 3/8 in socket cap · battery shoe,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0538,A01,8-32 × 3/8 in socket cap · battery shoe,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 H0539,A05,Open hoist foot | relieved,7075-T6,1.4402186,0.1462077,-0.1001823,STEP at 2810 kg/m3
-H0540,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0541,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0542,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
-H0543,A01,8-32 × 0.3125 in SHCS,F25-H0526,0.012342,0.0035,0.0,R14 material 7850 kg/m3
+H0540,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0541,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0542,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
+H0543,A01,8-32 × 0.3125 in SHCS,Ti-6Al-4V Grade 5,0.012342,0.0019753,-0.0015247,Retained mesh at 4430 kg/m3
 H0544,A05,Hoist leg Â· recut for lowered tube,IM7/8552 CFRP | balanced laminate,0.718161,0.0415123,-0.0285397,Retained mesh at 1600 kg/m3
 H0545,A05,Bearing pedestal,IM7/8552 CFRP | balanced laminate,1.635775,0.0945538,-0.0650062,Retained mesh at 1600 kg/m3
 H0546,A05,Hoist shear tie · motor relief,P23-H0546-clear,0.167979,0.016385,0.0,R14 material 2700 kg/m3
@@ -734,8 +734,8 @@ H0547,A05,Hoist rail return · motor relief,P23-H0547-clear,0.066063,0.006444,0.
 H0548,A05,Hoist side truss | relieved,7075-T6,2.9408945,0.2985528,-0.0723202,STEP at 2810 kg/m3
 H0549,A05,Bed to front tube,P0554,0.383174,0.037376,0.0,R14 material 2700 kg/m3
 H0550,A03,Battery end shoe · twin side returns,HDPE 0.375 in,2.886209,0.099057,0.0,CAD 950 kg/m3
-H0551,A01,8-32 × 3/8 in socket cap · battery shoe,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0552,A01,8-32 × 3/8 in socket cap · battery shoe,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+H0551,A01,8-32 × 3/8 in socket cap · battery shoe,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0552,A01,8-32 × 3/8 in socket cap · battery shoe,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 H0557,A05,Hoist crossmember,IM7/8552 CFRP | balanced laminate,4.569141,0.2641131,-0.1815779,Retained mesh at 1600 kg/m3
 H0558,A05,Hoist diagonal,IM7/8552 CFRP | balanced laminate,0.684618,0.0395734,-0.0272066,Retained mesh at 1600 kg/m3
 H0559,A05,Hoist diagonal,IM7/8552 CFRP | balanced laminate,0.684618,0.0395734,-0.0272066,Retained mesh at 1600 kg/m3
@@ -792,12 +792,12 @@ H0621,A05,Hoist support · fitted bronze sleeve,B25-H0621,0.032251,0.001643,0.0,
 H0622,A05,Hoist support · fitted bronze sleeve,B25-H0621,0.032251,0.001643,0.0,R14 material 1410 kg/m3
 H0623,A08,Pivot reaction arm,P0595,0.004922,0.00048,0.0,R14 material 2700 kg/m3
 H0624,A08,Pivot reaction lug · flush bearing seat,F24-H0624,0.024485,0.002388,0.0,R14 material 2700 kg/m3
-H0625,A01,Eccentric crush sleeve,P0597,0.132591,0.037603,0.0,R14 material 7850 kg/m3
-H0626,A01,Eccentric crush sleeve,P0597,0.132591,0.037603,0.0,R14 material 7850 kg/m3
+H0625,A01,Eccentric crush sleeve,Ti-6Al-4V Grade 5,0.132591,0.0212204,-0.0163826,Retained mesh at 4430 kg/m3
+H0626,A01,Eccentric crush sleeve,Ti-6Al-4V Grade 5,0.132591,0.0212204,-0.0163826,Retained mesh at 4430 kg/m3
 H0627,A08,Pivot reaction arm,P0598,0.004922,0.00048,0.0,R14 material 2700 kg/m3
 H0628,A08,Pivot reaction lug · flush bearing seat,F24-H0624,0.024485,0.002388,0.0,R14 material 2700 kg/m3
-H0629,A01,Eccentric crush sleeve,P0597,0.132591,0.037603,0.0,R14 material 7850 kg/m3
-H0630,A01,Eccentric crush sleeve,P0597,0.132591,0.037603,0.0,R14 material 7850 kg/m3
+H0629,A01,Eccentric crush sleeve,Ti-6Al-4V Grade 5,0.132591,0.0212204,-0.0163826,Retained mesh at 4430 kg/m3
+H0630,A01,Eccentric crush sleeve,Ti-6Al-4V Grade 5,0.132591,0.0212204,-0.0163826,Retained mesh at 4430 kg/m3
 H0631,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
 H0632,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
 H0633,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
@@ -808,14 +808,14 @@ H0637,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.01988
 H0638,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
 H0639,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
 H0640,A05,Redirect hub sleeve,POM-H acetal | natural,0.433487,0.0223948,-0.0198892,Retained mesh at 1430 kg/m3
-H0660,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
-H0661,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
+H0660,A05,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0661,A05,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0666,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0667,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0669,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0670,A08,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Â· certified Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
-H0672,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
-H0673,A05,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
+H0672,A05,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0673,A05,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0675,A09,10-32 × 0.3125 in reduced head socket screw,F24-H0675,0.015977,0.004531,0.0,R14 material 7850 kg/m3
 H0676,A09,10-32 × 0.3125 in reduced head socket screw,F24-H0675,0.015977,0.004531,0.0,R14 material 7850 kg/m3
 H0682,A10,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
@@ -870,8 +870,8 @@ H0827,A07,Jaw reducer journal,T-H0827,0.043024,0.004197,0.0,R14 material 2700 kg
 H0828,A07,32T jaw gear H0828,Acetal,0.726704,0.0370179,-0.0338671,Retained mesh at 1410 kg/m3
 H0829,A07,Jaw reducer journal,T-H0829,0.043024,0.004197,0.0,R14 material 2700 kg/m3
 H0830,A07,Kraken X44 Wrist feed,WCP-0941,6.758723,0.75,0.0,X44 assembly
-H0833,A07,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
-H0834,A07,10-32 × 7/16 flat head socket screw,F24-H0660,0.012231,0.003469,0.0,R14 material 7850 kg/m3
+H0833,A07,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
+H0834,A07,10-32 × 7/16 flat head socket screw,Ti-6Al-4V Grade 5,0.012231,0.0019575,-0.0015115,Retained mesh at 4430 kg/m3
 H0835,A07,Feed gearbox bridge,P0699,1.206159,0.117653,0.0,R14 material 2700 kg/m3
 H0836,A07,Feed output pinion 32T,P0700,0.446798,0.043582,0.0,R14 material 2700 kg/m3
 H0837,A07,Feed output journal,P0701,0.04499,0.012759,0.0,R14 material 7850 kg/m3
@@ -899,10 +899,10 @@ H0867,A07,Output key,P0720,0.000523,0.000148,0.0,R14 material 7850 kg/m3
 H0868,A07,Output key,P0720,0.000523,0.000148,0.0,R14 material 7850 kg/m3
 H0869,A07,Jaw flange key,P0721,0.000323,9.2e-05,0.0,R14 material 7850 kg/m3
 H0870,A07,Jaw flange key,P0721,0.000323,9.2e-05,0.0,R14 material 7850 kg/m3
-H0871,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0872,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0874,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
-H0875,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+H0871,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0872,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0874,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
+H0875,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 H0877,A09,,,0,0,-0.000144,Removed
 H0878,A09,"Deployment 20T 24DP gear, .250 liner seat",4340 Q&T,0.0788803,0.0223704,0.0004364,STEP at 7850 kg/m3
 H0879,A09,Tray idler liner,Acetal,0.0034978,0.0001782,-8e-07,STEP at 1410 kg/m3
@@ -1029,20 +1029,20 @@ IMP-R-1,A05,"10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread en
 IMP-R-2,A05,"10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope",ASTM A574,0.058566,0.016609,0.0,CAD 7850 kg/m3
 IMP-R-3,A05,"10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope",ASTM A574,0.058566,0.016609,0.0,CAD 7850 kg/m3
 IMP-R-4,A05,"10-32 x 1-5/8 SHCS | Aspen SO088-1032X158X125X03, nominal thread envelope",ASTM A574,0.058566,0.016609,0.0,CAD 7850 kg/m3
-K-1b0,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K-1b1,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K-1b2,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K-1b3,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.039039,0.003808,0.000813,STEP at 2700 kg/m3
-K-1b4,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.039039,0.003808,0.000813,STEP at 2700 kg/m3
-K-1b5,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
+K-1b0,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K-1b1,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K-1b2,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K-1b3,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.0394147,0.0038447,0.0008497,STEP at 2700 kg/m3
+K-1b4,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.0394147,0.0038447,0.0008497,STEP at 2700 kg/m3
+K-1b5,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
 K-1s0,A04,"Co-cured spread-tow face, .009 in",M46J / epoxy insulated laminate,3.9265521,0.2340619,-0.4416541,STEP at 1650 kg/m3
 K-1s1,A04,"Co-cured spread-tow face, .009 in",M46J / epoxy insulated laminate,3.9265521,0.2340619,-0.4416541,STEP at 1650 kg/m3
-K1b0,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K1b1,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K1b2,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
-K1b3,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.039039,0.003808,0.000813,STEP at 2700 kg/m3
-K1b4,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.039039,0.003808,0.000813,STEP at 2700 kg/m3
-K1b5,A04,"Crush sleeve, .239 in",6061-T6 aluminum,0.042182,0.0041146,0.0008786,STEP at 2700 kg/m3
+K1b0,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K1b1,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K1b2,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
+K1b3,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.0394147,0.0038447,0.0008497,STEP at 2700 kg/m3
+K1b4,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.0394147,0.0038447,0.0008497,STEP at 2700 kg/m3
+K1b5,A04,"Crush sleeve, .2413 in",6061-T6 aluminum,0.042588,0.0041542,0.0009182,STEP at 2700 kg/m3
 K1s0,A04,"Co-cured spread-tow face, .009 in",M46J / epoxy insulated laminate,3.9265521,0.2340619,-0.4416541,STEP at 1650 kg/m3
 K1s1,A04,"Co-cured spread-tow face, .009 in",M46J / epoxy insulated laminate,3.9265521,0.2340619,-0.4416541,STEP at 1650 kg/m3
 N0001,A03,"REV Servo Hub, 6 V bus",REV-11-1855,1.40974,0.0970034,-0.0429966,Vendor specification
@@ -1205,13 +1205,13 @@ S0004,A01,Bumper,P0004,434.755579,0.0,0.0,Bumpers excluded
 S0005,A01,Hem,P0005,2.372348,0.0,0.0,Bumpers excluded
 S0006,A01,Hem,P0005,2.372348,0.0,0.0,Bumpers excluded
 S0007,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0008,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0008,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0009,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0010,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0010,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0011,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0012,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0012,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0013,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0014,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0014,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0015,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0016,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0017,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
@@ -1227,13 +1227,13 @@ S0026,A01,Bumper widened,R13-P0010,401.564077,0.0,0.0,Bumpers excluded
 S0027,A01,Hem widened,R13-P0011,2.112584,0.0,0.0,Bumpers excluded
 S0028,A01,Hem widened,R13-P0011,2.112584,0.0,0.0,Bumpers excluded
 S0029,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0030,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0030,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0031,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0032,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0032,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0033,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0034,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0034,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0035,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0036,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0036,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0037,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0038,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0039,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
@@ -1252,13 +1252,13 @@ S0051,A01,Bumper,P0014,434.755589,0.0,0.0,Bumpers excluded
 S0052,A01,Hem,P0005,2.372348,0.0,0.0,Bumpers excluded
 S0053,A01,Hem,P0005,2.372348,0.0,0.0,Bumpers excluded
 S0054,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0055,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0055,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0056,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0057,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0057,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0058,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0059,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0059,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0060,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0061,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0061,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0062,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0063,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0064,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
@@ -1274,13 +1274,13 @@ S0073,A01,Bumper widened,R13-P0015,401.564125,0.0,0.0,Bumpers excluded
 S0074,A01,Hem widened,R13-P0011,2.112584,0.0,0.0,Bumpers excluded
 S0075,A01,Hem widened,R13-P0011,2.112584,0.0,0.0,Bumpers excluded
 S0076,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0077,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0077,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0078,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0079,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0079,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0080,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0081,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0081,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0082,A01,"Captive latch, continuous base and blind pilot boss",7075-T651 aluminum,0.2812064,0.0285474,-0.0209906,STEP at 2810 kg/m3
-S0083,A01,Latch pin,Custom alloy steel shoulder,0.028767,0.008158,0.0,CAD 7850 kg/m3
+S0083,A01,Latch pin,Ti-6Al-4V Grade 5,0.028767,0.004604,-0.003554,Retained mesh at 4430 kg/m3
 S0084,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0085,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
 S0086,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00072,0.0,CAD 4200 kg/m3
@@ -1295,16 +1295,16 @@ S0094,A01,1/8 in blind rivet · 0.125 in set grip,Aluminum / steel,0.004747,0.00
 S0095,A01,"Electrical tray, insulated ribbed battery and distribution supports",Electrical glass veil over carbon / epoxy,7.9566181,0.4886668,-0.5765192,STEP at 1700 kg/m3
 S0460,A03,"Removable electronics ladder, isolated faces",Glass veil over carbon / epoxy,2.073568,0.1273511,-0.0749119,Retained mesh at 1700 kg/m3
 S0461,A03,Power Distribution Hub,REV-11-1850,20.532306,1.1397899,0.2397899,Vendor specification
-S0486,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.01308,0.0,Aluminum estimate
+S0486,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.0069274,-0.0061526,Solid polyester envelope at 1430 kg/m3
 S0512,A03,"Removable electronics ladder, isolated faces",Glass veil over carbon / epoxy,2.073568,0.1273511,-0.0749119,Retained mesh at 1700 kg/m3
 S0513,A03,NI roboRIO 2.0 · am-3000a,NI/AndyMark am-3000a STEP,10.549535,0.7385486,-0.0114514,Vendor specification
-S0538,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.01308,0.0,Aluminum estimate
+S0538,A03,Battery strap · 0.47 in cross-run,Polyester webbing,0.134091,0.0069274,-0.0061526,Solid polyester envelope at 1430 kg/m3
 S0564,A03,WCP-1492 · MK ES17-12 battery,Sealed battery assembly,136.196135,0.0,0.0,Battery excluded
 S0610,A05,Forward brace,IM7/8552 CFRP | balanced laminate,2.943859,0.1701658,-0.1169892,Retained mesh at 1600 kg/m3
 S0611,A05,Aft stay,P0030,0.205021,0.019998,0.0,R14 material 2700 kg/m3
 S0612,A05,Forward stay,IM7/8552 CFRP | balanced laminate,0.82895,0.0479163,-0.0329427,Retained mesh at 1600 kg/m3
 S0613,A05,Kraken X60 hoist motor,T-short-input,12.114408,1.2,0.0,X60 assembly
-S0615,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,13.3820097,1.3585107,-0.4927213,STEP at 2810 kg/m3
+S0615,A05,Captured lift rail | blind wall pockets and integral follower ears,7075-T6,11.4124321,1.1585637,-0.6926683,STEP at 2810 kg/m3
 S0616,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0617,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0641,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1330,7 +1330,7 @@ S0682,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.05
 S0683,A05,Headshaft,P0046,0.130566,0.037028,0.0,R14 material 7850 kg/m3
 S0684,A05,,,0,0,-0.2,Removed
 S0685,A05,,,0,0,-0.071035,Removed
-S0686,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,15.2383449,1.5469616,-0.6350704,STEP at 2810 kg/m3
+S0686,A05,Captured lift rail | blind wall pockets and integral follower ears,7075-T6,13.0513925,1.3249472,-0.8570848,STEP at 2810 kg/m3
 S0687,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0688,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0712,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1401,7 +1401,7 @@ S0845,A05,Forward brace,IM7/8552 CFRP | balanced laminate,2.943859,0.1701658,-0.
 S0846,A05,Aft stay,P0030,0.205021,0.019998,0.0,R14 material 2700 kg/m3
 S0847,A05,Forward stay,IM7/8552 CFRP | balanced laminate,0.82895,0.0479163,-0.0329427,Retained mesh at 1600 kg/m3
 S0849,A05,Hoist double cheek bearing block | relieved,7075-T6,1.843946,0.1871931,-0.3094839,STEP at 2810 kg/m3
-S0850,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,13.3820097,1.3585107,-0.4927213,STEP at 2810 kg/m3
+S0850,A05,Captured lift rail | blind wall pockets and integral follower ears,7075-T6,11.4124321,1.1585637,-0.6926683,STEP at 2810 kg/m3
 S0851,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0852,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0876,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1427,7 +1427,7 @@ S0917,A05,Shielded radial bearing · ten balls,Bearing steel / polymer cage,0.05
 S0918,A05,Headshaft,P0060,0.130566,0.037029,0.0,R14 material 7850 kg/m3
 S0919,A05,,,0,0,-0.2,Removed
 S0920,A05,,,0,0,-0.071035,Removed
-S0921,A05,Captured lift rail | internal wall stock and integral follower ears,7075-T6,15.2383449,1.5469616,-0.6350704,STEP at 2810 kg/m3
+S0921,A05,Captured lift rail | blind wall pockets and integral follower ears,7075-T6,13.0513925,1.3249472,-0.8570848,STEP at 2810 kg/m3
 S0922,A05,Guide ladder cap,IM7/8552 CFRP | balanced laminate,0.996754,0.057616,-0.039611,Retained mesh at 1600 kg/m3
 S0923,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
 S0947,A05,Incline timing belt,P0036,1.047281,0.045403,0.0,R14 material 1200 kg/m3
@@ -1615,7 +1615,7 @@ S1208,A06,Output 22T with broached drive flat,7075-T6,0.473873,0.048107,0.0,CAD 
 S1209,A07,R wrist output trunnion,4140 steel,0.296346,0.084044,0.0,CAD 7850 kg/m3
 S1210,A07,Wrist bridge S1210,Quasi-isotropic CFRP,4.767138,0.2669469,-0.1980571,Retained mesh at 1550 kg/m3
 S1211,A07,Inboard Feed axle,R13-spanP0087,0.587977,0.057353,0.0,R14 material 2700 kg/m3
-S1212,A07,Inboard Hollow transfer core,R13-spanP0088,6.573498,0.334851,0.0,R14 material 1410 kg/m3
+S1212,A07,"Transfer core, balanced annular pockets",Acetal,3.3370435,0.1699873,-0.1648637,STEP at 1410 kg/m3
 S1215,A07,Foam band,P0089,0.644693,0.007453,0.0,R14 material 320 kg/m3
 S1216,A07,Foam band,P0089,0.644693,0.007453,0.0,R14 material 320 kg/m3
 S1217,A07,Foam band,P0089,0.644693,0.007453,0.0,R14 material 320 kg/m3
@@ -1634,10 +1634,10 @@ S1231,A07,Spacer collar,P0096,0.011209,0.000571,0.0,R14 material 1410 kg/m3
 S1232,A07,Spacer collar,P0096,0.011209,0.000571,0.0,R14 material 1410 kg/m3
 S1233,A07,Cheek standoff,P0097,0.077635,0.007573,0.0,R14 material 2700 kg/m3
 S1234,A07,Jaw timing pulley S1234,Acetal,0.578763,0.0294819,-0.0269731,Retained mesh at 1410 kg/m3
-S1235,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+S1235,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 S1236,A07,Cheek standoff,P0097,0.077635,0.007573,0.0,R14 material 2700 kg/m3
 S1237,A07,Jaw timing pulley,P0100,0.288193,0.028111,0.0,R14 material 2700 kg/m3
-S1238,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+S1238,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 S1239,A07,Jaw belt,P0101,0.196601,0.008523,0.0,R14 material 1200 kg/m3
 S1240,A07,Jaw belt,P0101,0.196601,0.008523,0.0,R14 material 1200 kg/m3
 S1241,A07,Jaw drive sleeve S1241,CFRP sleeve,1.103337,0.0629797,-0.0446443,Retained mesh at 1580 kg/m3
@@ -1670,10 +1670,10 @@ S1267,A07,Spacer collar,P0096,0.011209,0.000571,0.0,R14 material 1410 kg/m3
 S1268,A07,Spacer collar,P0096,0.011209,0.000571,0.0,R14 material 1410 kg/m3
 S1269,A07,Cheek standoff,P0097,0.077635,0.007573,0.0,R14 material 2700 kg/m3
 S1270,A07,Jaw timing pulley S1270,Acetal,0.578763,0.0294819,-0.0269731,Retained mesh at 1410 kg/m3
-S1271,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+S1271,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 S1272,A07,Cheek standoff,P0097,0.077635,0.007573,0.0,R14 material 2700 kg/m3
 S1273,A07,Jaw timing pulley,P0119,0.288193,0.028111,0.0,R14 material 2700 kg/m3
-S1274,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
+S1274,A07,8-32 x 0.375 SHCS,Ti-6Al-4V Grade 5,0.014066,0.0022512,-0.0017378,Retained mesh at 4430 kg/m3
 S1275,A07,Jaw belt,P0101,0.196601,0.008523,0.0,R14 material 1200 kg/m3
 S1276,A07,Jaw belt,P0101,0.196601,0.008523,0.0,R14 material 1200 kg/m3
 S1277,A07,Jaw drive sleeve S1277,CFRP sleeve,1.103337,0.0629797,-0.0446443,Retained mesh at 1580 kg/m3
@@ -2970,33 +2970,33 @@ T0081,A09,Carrier flange,T-foot796,0.62377,0.060845,0.0,R14 material 2700 kg/m3
 T0091,A08,"Ladder bearing tower, drilled for motor bridge",7075-T6,2.0219778,0.2052665,-0.1850065,STEP at 2810 kg/m3
 T0092,A08,"Ladder bearing tower, drilled for motor bridge",7075-T6,2.0219778,0.2052665,-0.1850065,STEP at 2810 kg/m3
 T0093,A08,Tray input integral gear and chain spindle,4340 Q&T,0.556014,0.1576851,0.1356381,STEP at 7850 kg/m3
-T0094,A04,"Sponsor graphic, .003 in",Printed PET overlaminate with PSA,1.3086969,0.0676099,-0.6888171,STEP at 1430 kg/m3
-T0095,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0096,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0097,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0098,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0099,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0100,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0101,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0102,A04,Low head button 3.625,Alloy steel,0.101679,0.030656,0.0,R14 retained guard budget
-T0103,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0104,A04,Low head button 3.625,Alloy steel,0.101679,0.030656,0.0,R14 retained guard budget
-T0105,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0106,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0108,A04,"Sponsor graphic, .003 in",Printed PET overlaminate with PSA,1.3086969,0.0676099,-0.6888171,STEP at 1430 kg/m3
-T0109,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0110,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0111,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0112,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0113,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0114,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0115,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0116,A04,Low head button 3.625,Alloy steel,0.101679,0.030656,0.0,R14 retained guard budget
-T0117,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0118,A04,Low head button 3.625,Alloy steel,0.101679,0.030656,0.0,R14 retained guard budget
-T0119,A04,Panel washer,R13-washer,0.004434,0.001264,0.0,R14 retained guard budget
-T0120,A04,Low head button 0.3125,Alloy steel,0.013475,0.004633,0.0,R14 retained guard budget
-T0121,A04,"Sandwich web, .239 in",ROHACELL 51 IG-F with two bond films,104.0375372,0.2706188,0.0341098,STEP at 72 kg/m3
+T0094,A04,"Sponsor graphic, .0007 in",Direct UV ink and clear coat,0.3053626,0.0143415,-0.7420855,STEP at 1300 kg/m3
+T0095,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0096,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0097,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0098,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0099,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0100,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0101,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0102,A04,Low head button 3.625,Ti-6Al-4V Grade 5,0.101679,0.0162731,-0.0143829,Retained mesh at 4430 kg/m3
+T0103,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0104,A04,Low head button 3.625,Ti-6Al-4V Grade 5,0.101679,0.0162731,-0.0143829,Retained mesh at 4430 kg/m3
+T0105,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0106,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0108,A04,"Sponsor graphic, .0007 in",Direct UV ink and clear coat,0.3053626,0.0143415,-0.7420855,STEP at 1300 kg/m3
+T0109,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0110,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0111,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0112,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0113,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0114,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0115,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0116,A04,Low head button 3.625,Ti-6Al-4V Grade 5,0.101679,0.0162731,-0.0143829,Retained mesh at 4430 kg/m3
+T0117,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0118,A04,Low head button 3.625,Ti-6Al-4V Grade 5,0.101679,0.0162731,-0.0143829,Retained mesh at 4430 kg/m3
+T0119,A04,Panel washer,Ti-6Al-4V Grade 5,0.004434,0.0007096,-0.0005544,Retained mesh at 4430 kg/m3
+T0120,A04,Low head button 0.3125,Ti-6Al-4V Grade 5,0.013475,0.0021566,-0.0024764,Retained mesh at 4430 kg/m3
+T0121,A04,"Sandwich web, .2413 in",ROHACELL 31 IG-F PMI with two epoxy bond coats and edge seal,105.0387352,0.1669697,-0.0695393,STEP at 44 kg/m3
 T0122,A04,"Side panel frame tie, twin ligaments",6061-T6 aluminum,0.2396619,0.0233775,-0.0153795,STEP at 2700 kg/m3
 T0123,A04,Frame tie return,R14-return,0.089578,0.008808,0.0,R14 retained guard budget
 T0124,A04,3/16 in blind rivet Â· frame tie,Aluminum / steel,0.014089,0.005594,0.0,R14 retained guard budget
@@ -3005,7 +3005,7 @@ T0126,A04,"Side panel frame tie, twin ligaments",6061-T6 aluminum,0.2396619,0.02
 T0127,A04,Frame tie return,R14-return,0.089578,0.008808,0.0,R14 retained guard budget
 T0128,A04,3/16 in blind rivet Â· frame tie,Aluminum / steel,0.014089,0.005594,0.0,R14 retained guard budget
 T0129,A04,3/16 in blind rivet Â· frame tie,Aluminum / steel,0.014089,0.005594,0.0,R14 retained guard budget
-T0130,A04,"Sandwich web, .239 in",ROHACELL 51 IG-F with two bond films,104.0375372,0.2706188,0.0341098,STEP at 72 kg/m3
+T0130,A04,"Sandwich web, .2413 in",ROHACELL 31 IG-F PMI with two epoxy bond coats and edge seal,105.0387352,0.1669697,-0.0695393,STEP at 44 kg/m3
 T0131,A04,"Side panel frame tie, twin ligaments",6061-T6 aluminum,0.2396619,0.0233775,-0.0153795,STEP at 2700 kg/m3
 T0132,A04,Frame tie return,R14-return,0.089578,0.008808,0.0,R14 retained guard budget
 T0133,A04,3/16 in blind rivet Â· frame tie,Aluminum / steel,0.014089,0.005594,0.0,R14 retained guard budget
@@ -3210,10 +3210,10 @@ V17HTB_H_L_-32,A03,Top rail 6061 top flange (Left),6061 Aluminum,0.280746,0.0273
 V17HTB_H_L_8,A03,Top rail 6061 top flange (Left),6061 Aluminum,0.280746,0.027385,0.0,CAD 2700 kg/m3
 V17HTB_H_R_-32,A03,Top rail 6061 top flange (Right),6061 Aluminum,0.280746,0.027385,0.0,CAD 2700 kg/m3
 V17HTB_H_R_8,A03,Top rail 6061 top flange (Right),6061 Aluminum,0.280746,0.027385,0.0,CAD 2700 kg/m3
-V17HTB_L_B147,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_L_B150,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_L_B153,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_L_B156,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
+V17HTB_L_B147,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_L_B150,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_L_B153,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_L_B156,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
 V17HTB_L_N148,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17HTB_L_N151,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17HTB_L_N154,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
@@ -3222,10 +3222,10 @@ V17HTB_L_W149,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
 V17HTB_L_W152,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
 V17HTB_L_W155,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
 V17HTB_L_W158,A03,No 10 Washer,P0341,0.003782,0.001073,0.0,Hardware estimate
-V17HTB_R_B116,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_R_B119,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_R_B122,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
-V17HTB_R_B125,A03,10-32 x 0.875 SHCS · UNF,Alloy steel · right hand 32 TPI,0.032039,0.009086,0.0,CAD 7850 kg/m3
+V17HTB_R_B116,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_R_B119,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_R_B122,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
+V17HTB_R_B125,A03,10-32 x 0.875 SHCS · UNF,Ti-6Al-4V Grade 5,0.032039,0.0051276,-0.0039584,Retained mesh at 4430 kg/m3
 V17HTB_R_N117,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17HTB_R_N120,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
 V17HTB_R_N123,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
@@ -3242,19 +3242,19 @@ V17K44_SO_L1_1,A07,Wrist deck standoff 0.610 in,6061-T6,0.086575,0.008445,0.0,CA
 V17K44_SO_L1_2,A07,Wrist deck standoff 0.610 in,6061-T6,0.086575,0.008445,0.0,CAD 2700 kg/m3
 V17K44_SO_R1_1,A07,Wrist deck standoff 0.610 in,6061-T6,0.086575,0.008445,0.0,CAD 2700 kg/m3
 V17K44_SO_R1_2,A07,Wrist deck standoff 0.610 in,6061-T6,0.086575,0.008445,0.0,CAD 2700 kg/m3
-V17K44_ST_L1_B31,A07,10-32 x 1.25 SHCS · UNF,Alloy steel · right hand 32 TPI,0.042476,0.012046,0.0,CAD 7850 kg/m3
-V17K44_ST_L1_B34,A07,10-32 x 1.25 SHCS · UNF,Alloy steel · right hand 32 TPI,0.042476,0.012046,0.0,CAD 7850 kg/m3
-V17K44_ST_R1_B5,A07,10-32 x 1.25 SHCS · UNF,Alloy steel · right hand 32 TPI,0.042476,0.012046,0.0,CAD 7850 kg/m3
-V17K44_ST_R1_B8,A07,10-32 x 1.25 SHCS · UNF,Alloy steel · right hand 32 TPI,0.042476,0.012046,0.0,CAD 7850 kg/m3
-V17K44_WMP_L1,A07,L ribbed SRS V2 deck,6061-T6,2.4856596,0.2424604,-0.0518206,STEP at 2700 kg/m3
-V17K44_WMP_R1,A07,R ribbed SRS V2 deck,6061-T6,2.4856596,0.2424604,-0.0518206,STEP at 2700 kg/m3
+V17K44_ST_L1_B31,A07,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+V17K44_ST_L1_B34,A07,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+V17K44_ST_R1_B5,A07,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+V17K44_ST_R1_B8,A07,10-32 x 1.25 SHCS · UNF,Ti-6Al-4V Grade 5,0.042476,0.006798,-0.005248,Retained mesh at 4430 kg/m3
+V17K44_WMP_L1,A07,L ribbed SRS V2 deck,6061-T6,2.1283177,0.207604,-0.086677,STEP at 2700 kg/m3
+V17K44_WMP_R1,A07,R ribbed SRS V2 deck,6061-T6,2.1283177,0.207604,-0.086677,STEP at 2700 kg/m3
 V17R2B1,A03,Transfer belt 90T HTD 5M x 9 mm,WCP-0623,0.521818,0.022622,0.0,Elastomer
 V17R2B2,A03,Transfer belt 90T HTD 5M x 9 mm,WCP-0623,0.521818,0.022622,0.0,Elastomer
-V17R2P1,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.6957279,0.2629512,-0.0342438,STEP at 2700 kg/m3
+V17R2P1,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.300966,0.2244447,-0.0727503,STEP at 2700 kg/m3
 V17R2P1_B73,A03,,,0,0,-0.008289,Removed
 V17R2P1_B76,A03,,,0,0,-0.008289,Removed
-V17R2P1_B79,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P1_B82,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
+V17R2P1_B79,A03,10-32 x 0.75 SHCS · UNF,Ti-6Al-4V Grade 5,0.029229,0.0046779,-0.0036111,Retained mesh at 4430 kg/m3
+V17R2P1_B82,A03,10-32 x 0.75 SHCS · UNF,Ti-6Al-4V Grade 5,0.029229,0.0046779,-0.0036111,Retained mesh at 4430 kg/m3
 V17R2P1_N74,A03,,,0,0,-0.000907,Removed
 V17R2P1_N77,A03,,,0,0,-0.000907,Removed
 V17R2P1_N80,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
@@ -3263,11 +3263,11 @@ V17R2P1_W75,A03,,,0,0,-0.001073,Removed
 V17R2P1_W78,A03,,,0,0,-0.001073,Removed
 V17R2P1_W81,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
 V17R2P1_W84,A03,"No. 10 flat washer, selected grip",Steel,0.0038081,0.00108,7e-06,STEP at 7850 kg/m3
-V17R2P2,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.6957279,0.2629512,-0.0342438,STEP at 2700 kg/m3
+V17R2P2,A03,"Roll 2 bearing cheek, closed two-bolt lap",6061-T6 aluminum,2.300966,0.2244447,-0.0727503,STEP at 2700 kg/m3
 V17R2P2_B85,A03,,,0,0,-0.008289,Removed
 V17R2P2_B88,A03,,,0,0,-0.008289,Removed
-V17R2P2_B91,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
-V17R2P2_B94,A03,10-32 x 0.75 SHCS · UNF,Alloy steel · right hand 32 TPI,0.029229,0.008289,0.0,CAD 7850 kg/m3
+V17R2P2_B91,A03,10-32 x 0.75 SHCS · UNF,Ti-6Al-4V Grade 5,0.029229,0.0046779,-0.0036111,Retained mesh at 4430 kg/m3
+V17R2P2_B94,A03,10-32 x 0.75 SHCS · UNF,Ti-6Al-4V Grade 5,0.029229,0.0046779,-0.0036111,Retained mesh at 4430 kg/m3
 V17R2P2_N86,A03,,,0,0,-0.000907,Removed
 V17R2P2_N89,A03,,,0,0,-0.000907,Removed
 V17R2P2_N92,A03,10-32 locknut · captive nylon,18-8 stainless / nylon,0.022019,0.000907,0.0,CAD 1140 kg/m3
@@ -3284,14 +3284,14 @@ V19-WCP-1296L,A09,WCP-1296 Straight Flex 30A,WCP-1296,1.904116,0.085988,0.0,Sili
 V19-WCP-1296R,A09,WCP-1296 Straight Flex 30A,WCP-1296,1.904116,0.085988,0.0,Silicone
 V20-BRACKET-1,A03,"Guide • throat return, tapped 10-32",6061-T6,0.638026,0.062235,0.0,CAD 2700 kg/m3
 V20-BRACKET1,A03,"Guide • throat return, tapped 10-32",6061-T6,0.638026,0.062235,0.0,CAD 2700 kg/m3
-V20-C-BOLT-1-0,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
-V20-C-BOLT-1-1,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
-V20-C-BOLT1-0,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
-V20-C-BOLT1-1,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
+V20-C-BOLT-1-0,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
+V20-C-BOLT-1-1,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
+V20-C-BOLT1-0,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
+V20-C-BOLT1-1,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
 V20-CHANNEL-1,A03,Transfer guide • machined sensor windows,Polycarbonate,5.929799,0.257073,0.0,CAD 1200 kg/m3
 V20-CHANNEL1,A03,Transfer guide • machined sensor windows,Polycarbonate,5.929766,0.257072,0.0,CAD 1200 kg/m3
-V20-F-BOLT-1,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
-V20-F-BOLT1,A03,10-32 x 0.5 SHCS,Alloy steel,0.023616,0.006698,0.0,CAD 7850 kg/m3
+V20-F-BOLT-1,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
+V20-F-BOLT1,A03,10-32 x 0.5 SHCS,Ti-6Al-4V Grade 5,0.023616,0.0037796,-0.0029184,Retained mesh at 4430 kg/m3
 V20-F-FOOT-1,A03,Guide • flare landing,6061-T6,0.068628,0.006694,0.0,CAD 2700 kg/m3
 V20-F-FOOT1,A03,Guide • flare landing,6061-T6,0.068628,0.006694,0.0,CAD 2700 kg/m3
 V20-F-POST-1,A03,Guide • motor flange extension,6061-T6,0.144971,0.014141,0.0,CAD 2700 kg/m3
@@ -3393,7 +3393,7 @@ V21-FOOT-R,A07,Sheave tower foot · service relief,F25-V21-FOOT-R,0.187709,0.018
 V21-FWD-L,A07,Fairlead standoff,6061-T6,0.039278,0.003831,0.0,CAD 2700 kg/m3
 V21-FWD-R,A07,Fairlead standoff,6061-T6,0.039278,0.003831,0.0,CAD 2700 kg/m3
 V21-G12,A07,WCP 12T 20DP SplineXS pinion,WCP-1010,0.149076,0.042278,0.0,Hardware estimate
-V21-G72,A07,WCP 72T 20DP 1/2 hex gear,WCP-0724,3.735601,0.37923,0.0,7075 gear assumed
+V21-G72,A07,"WCP-0724 72T blank, six machined openings",7075-T6,2.0604435,0.2091715,-0.1700585,STEP at 2810 kg/m3
 V21-GASKET-S1623-1,A08,IR baffle and window support,Black silicone,0.000261,1.1e-05,0.0,CAD 1200 kg/m3
 V21-GASKET-S16231,A08,IR baffle and window support,Black silicone,0.000261,1.1e-05,0.0,CAD 1200 kg/m3
 V21-GASKET-S1711-1,A08,IR baffle and window support,Black silicone,0.000261,1.1e-05,0.0,CAD 1200 kg/m3
@@ -3410,31 +3410,31 @@ V21-HUB-S1736,A08,Bonded magnet carrier,6061-T6,0.058211,0.005678,0.0,CAD 2700 k
 V21-HUB-S1813,A08,Bonded magnet carrier,6061-T6,0.058211,0.005678,0.0,CAD 2700 kg/m3
 V21-LEAD-L,A07,Lift line moving lead,1 mm UHMWPE,0.007751,0.000266,0.0,CAD 950 kg/m3
 V21-LEAD-R,A07,Lift line moving lead,1 mm UHMWPE,0.007751,0.000266,0.0,CAD 950 kg/m3
-V21-M3-LGA1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LGA2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LGB1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LGB2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LJA1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LJA2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LJB1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-LJB2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RGA1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RGA2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RGB1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RGB2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RJA1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RJA2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RJB1,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
-V21-M3-RJB2,A07,M3 × 12 · low head socket,Alloy steel,0.006278,0.001781,0.0,CAD 7850 kg/m3
+V21-M3-LGA1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LGA2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LGB1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LGB2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LJA1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LJA2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LJB1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-LJB2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RGA1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RGA2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RGB1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RGB2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RJA1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RJA2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RJB1,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
+V21-M3-RJB2,A07,M3 × 12 · low head socket,Ti-6Al-4V Grade 5,0.006278,0.0010048,-0.0007762,Retained mesh at 4430 kg/m3
 V21-MAG-S1552,A08,4 mm diametric magnetic target,Custom diametric magnet,0.00078,7.6e-05,0.0,Aluminum estimate
 V21-MAG-S1629,A08,4 mm diametric magnetic target,Custom diametric magnet,0.00078,7.6e-05,0.0,Aluminum estimate
 V21-MAG-S1736,A08,4 mm diametric magnetic target,Custom diametric magnet,0.00078,7.6e-05,0.0,Aluminum estimate
 V21-MAG-S1813,A08,4 mm diametric magnetic target,Custom diametric magnet,0.00078,7.6e-05,0.0,Aluminum estimate
 V21-MPL,A07,X44 carrier plate,6061-T6,1.183082,0.115402,0.0,CAD 2700 kg/m3
-V21-MPL-0,A07,10-32 × 0.4375 in socket screw,F24-V21-MPL-0,0.023264,0.006598,0.0,Part notes 7850 kg/m3
-V21-MPL-1,A07,10-32 × 0.4375 in socket screw,F24-V21-MPL-0,0.023264,0.006598,0.0,Part notes 7850 kg/m3
-V21-MPL-2,A07,10-32 × 0.4375 in socket screw,F24-V21-MPL-0,0.023264,0.006598,0.0,Part notes 7850 kg/m3
-V21-MPL-3,A07,10-32 × 0.4375 in socket screw,F24-V21-MPL-0,0.023264,0.006598,0.0,Part notes 7850 kg/m3
+V21-MPL-0,A07,10-32 × 0.4375 in socket screw,Ti-6Al-4V Grade 5,0.023264,0.0037233,-0.0028747,Retained mesh at 4430 kg/m3
+V21-MPL-1,A07,10-32 × 0.4375 in socket screw,Ti-6Al-4V Grade 5,0.023264,0.0037233,-0.0028747,Retained mesh at 4430 kg/m3
+V21-MPL-2,A07,10-32 × 0.4375 in socket screw,Ti-6Al-4V Grade 5,0.023264,0.0037233,-0.0028747,Retained mesh at 4430 kg/m3
+V21-MPL-3,A07,10-32 × 0.4375 in socket screw,Ti-6Al-4V Grade 5,0.023264,0.0037233,-0.0028747,Retained mesh at 4430 kg/m3
 V21-N3-LGA1,A07,M3 × 0.5 retaining nut,Steel,0.0025,0.000709,0.0,CAD 7850 kg/m3
 V21-N3-LGA2,A07,M3 × 0.5 retaining nut,Steel,0.0025,0.000709,0.0,CAD 7850 kg/m3
 V21-N3-LGB1,A07,M3 × 0.5 retaining nut,Steel,0.0025,0.000709,0.0,CAD 7850 kg/m3
@@ -3629,7 +3629,7 @@ V29-TAKE-R-LOW-NUT,A08,1/4-28 all-metal flanged locknut,Alloy steel,0.0314339,0.
 V29-TAKE-R-LOW-PIN,A08,"Low pivot roller, stepped dead axle",Ground alloy steel,0.0507122,0.0143819,0.0143819,STEP at 7850 kg/m3
 V29-TAKE-R-LOW-ROLL,A08,RS25 free-running back-side roller,Acetal homopolymer,0.4339848,0.022107,0.022107,STEP at 1410 kg/m3
 VIS-L00,A05,Limelight 4,Limelight 4,6.494321,0.3,0.05,Vendor specification
-VIS-L01,A05,Optical carrier L,6061-T6,2.9589337,0.2886253,-1.57e-05,STEP at 2700 kg/m3
+VIS-L01,A05,Rear-pocket optical carrier L,6061-T6,1.9599044,0.1911763,-0.0974647,STEP at 2700 kg/m3
 VIS-L02,A05,Indexed cap L,Indexed cap L,0.68867,0.067175,0.0,Aluminum camera mount
 VIS-L03,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
 VIS-L04,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
@@ -3641,7 +3641,7 @@ VIS-L09,A05,WCP-0255,WCP-0255,0.029147,0.002843,0.0,Aluminum estimate
 VIS-L10,A05,WCP-0255,WCP-0255,0.029147,0.002843,0.0,Aluminum estimate
 VIS-L22,A05,Lens grille,Lens grille,0.525453,0.051255,0.0,Aluminum camera mount
 VIS-R11,A05,Limelight 4,Limelight 4,6.494321,0.3,0.05,Vendor specification
-VIS-R12,A05,Optical carrier R,6061-T6,2.9589337,0.2886253,-1.57e-05,STEP at 2700 kg/m3
+VIS-R12,A05,Rear-pocket optical carrier R,6061-T6,1.9599044,0.1911763,-0.0974647,STEP at 2700 kg/m3
 VIS-R13,A05,Indexed cap R,Indexed cap R,0.68867,0.067175,0.0,Aluminum camera mount
 VIS-R14,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate
 VIS-R15,A05,WCP-0257,WCP-0257,0.040521,0.003953,0.0,Aluminum estimate

@@ -1,0 +1,77 @@
+{
+  "hinge": {
+    "parent": "Frame",
+    "axis": [
+      0,
+      1,
+      0
+    ],
+    "type": "hinge",
+    "center": [
+      -12.36,
+      0,
+      10.94
+    ]
+  },
+  "deployedRad": -2.445,
+  "hemTopIn": 6.62,
+  "bareBumperTopIn": 6.59,
+  "flatContactAreaBothIn2": 0.3044999999997027,
+  "viewerBoundsMaxErrorIn": {
+    "S0026": 0.00042852962991801746,
+    "S0028": 3.941497794812676e-09,
+    "DR-E248B21-0": 0.0012761838900168243,
+    "DR-LINKL-0": 1.1596207388109292e-05,
+    "DR-LINKR-0": 1.1596207388109292e-05
+  },
+  "arms": {
+    "DR-LINKL-0": {
+      "minHemGapIn": 3.23380867141211e-13,
+      "minBareBumperGapIn": 0.02394448724708707,
+      "landHeightIn": 6.620000000000373,
+      "verticalGapToBareTopIn": 0.0300000000003234,
+      "penetrationIn3": {
+        "S0028": 0.0,
+        "S0026": 0.0
+      },
+      "landAreaIn2": 0.15750000000015915,
+      "landLengthIn": 0.4200000000004255,
+      "flatContactAreaIn2": 0.1522499980708255,
+      "contactWidthIn": 0.375,
+      "contactLengthIn": 0.4059999948555347,
+      "contactXIn": [
+        -15.67599999492812,
+        -15.270000000000397
+      ],
+      "contactYIn": [
+        13.173720472439765,
+        13.548720472439765
+      ]
+    },
+    "DR-LINKR-0": {
+      "minHemGapIn": 3.23380867141211e-13,
+      "minBareBumperGapIn": 0.02394448724708769,
+      "landHeightIn": 6.620000000000373,
+      "verticalGapToBareTopIn": 0.0300000000003234,
+      "penetrationIn3": {
+        "S0028": 0.0,
+        "S0026": 0.0
+      },
+      "landAreaIn2": 0.15750000000015915,
+      "landLengthIn": 0.4200000000004255,
+      "flatContactAreaIn2": 0.15225000192887714,
+      "contactWidthIn": 0.3749999999999982,
+      "contactLengthIn": 0.4060000051436743,
+      "contactXIn": [
+        -15.676000005216258,
+        -15.270000000000397
+      ],
+      "contactYIn": [
+        -13.548720472437008,
+        -13.17372047243701
+      ]
+    }
+  },
+  "method": "Native STEP face intersections and minimum solid distances. Inspector mesh only cross-checks deployed bounds.",
+  "limits": "Nominal rigid surfaces. Gaps below 1e-7 in are numerical contact. No allowance for sewing, compression, preload, or impact. Area is not a load rating."
+}

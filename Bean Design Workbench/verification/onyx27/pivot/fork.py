@@ -37,6 +37,31 @@ for side in 'LR':
     def rounded(p,r,lo=outer-.3,hi=outer+.03):
         return cq.Workplane(obj=flat(p,lo,hi)).edges('|Y').fillet(25.4*r).val()
     blade=rounded(path,.265,inner,outer)
+    # An integral bumper seat machined on the same blank. Draw in the
+    # deployed side view, then rotate back to the fixture coordinates.
+    # .60 inside radius leaves relief around the .54 nominal bumper roll.
+    def deployed(u,h):
+        a=2.445
+        return mm(x+math.cos(a)*(u-x)+math.sin(a)*(h-z),
+                  z-math.sin(a)*(u-x)+math.cos(a)*(h-z))
+    # Keep the back edge within the stowed frame. The R.100 tangent
+    # starts at the hem land and blends to a 55 degree line into the web.
+    def blend(degrees):
+        a=math.radians(degrees)
+        return deployed(-15.270+.10*math.sin(a),6.720-.10*math.cos(a))
+    t=math.radians(55)
+    saddle=(cq.Workplane('XZ',origin=mm(0,outer,0))
+        .moveTo(*deployed(-15.270+.10*math.sin(t)+.68,6.720-.10*math.cos(t)+.68*math.tan(t)))
+        .lineTo(*blend(55))
+        .threePointArc(blend(27.5),blend(0))
+        .lineTo(*deployed(-15.69,6.62))
+        .threePointArc(deployed(-15.69-.60/math.sqrt(2),6.02+.60/math.sqrt(2)),deployed(-16.29,6.02))
+        .threePointArc(deployed(-16.334,5.914),deployed(-16.44,5.87))
+        .lineTo(*deployed(-16.67,5.87))
+        .lineTo(*deployed(-17.70,6.095))
+        .lineTo(*deployed(-17.00,6.80))
+        .close().extrude(.375*25.4).val())
+    blade=blade.fuse(saddle).clean()
     pockets=[
       ([(-11.72,10.75),(-10.32,11.81),(-10.32,13.25),(-11.94,11.33)],.12),
       ([(-12.57,11.49),(-12.02,11.60),(-10.44,13.54),(-12.57,14.27)],.12),
@@ -76,8 +101,8 @@ for side in 'LR':
         nut=hexagon(cx,cz,.4375,12.565,12.815).cut(cyl(cx,cz,.125,12.55,12.89))
         add('P30-NUT-'+side+str(i),nut,'1/4-28 thin all-metal locknut, 7/16 AF','Steel',7850,
             'Seat on washer. Check full prevailing thread engagement after tightening, then mark.','#84929D')
-    add('DR-LINK'+side+'-0',blade,'Ribbed intake side plate, 3/8 stock and 3 in root','7075-T6',2810,
-        'Fit AF .3755 to spindle, deburr broach. Use both .257 bores plus the three existing rear bores. Blue-check the stop face and shim axial play.')
+    add('DR-LINK'+side+'-0',blade,'Ribbed intake side plate, 3/8 stock with integral bumper seat','7075-T6',2810,
+        'Fit AF .3755 to spindle, deburr broach. Use both .257 bores plus the three existing rear bores. Blue-check the stow stop and deployed bumper land and shim axial play.')
     rows.append(dict(id='DR-DOWEL'+side+'-0',remove=True))
 for k in ('DR-E248B10-0','DR-E248B19-0'):
     rows.append(dict(id=k,stockOnly=True,description='Citrus three-hole cheek bracket, tapped arm seat',

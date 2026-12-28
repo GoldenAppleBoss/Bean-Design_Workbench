@@ -52,6 +52,17 @@ sub(re.search(r' const cells=\[.*\]',s)[0],' const cells='+json.dumps(grid,separ
 sub("'Elbow','Tray','Low','High'","'Elbow','Tray','TrayInput','TrayIdler','GearA','GearB','Low','High'")
 l=re.search(r'const detail27=new Set\((\[.*?\])\)',s)
 detail=sorted((set(json.loads(l[1]))|set(keys))-set(d['removed']))
+# Only the output sprocket touches the machined end stop. Constrain
+# outgoing velocity at each integration substep, preserve chain stretch,
+# motor inertia, gear backlash and reverse travel.
+sub(' chainModel26.run(s,tau,load,dt)', ''' if(id==='tray'&&f.mode==='intake')s.upperStop=2.445*s.R
+ chainModel26.run(s,tau,load,dt)''')
+sub('   for(let i=0;i<4;i++)x[i]+=h*v[i]', '''   for(let i=0;i<4;i++)x[i]+=h*v[i]
+   if(s.upperStop!=null&&x[3]>=s.upperStop){
+     s.stopImpulse=(s.stopImpulse||0)+Math.max(0,v[3])/inv[3]
+     x[3]=s.upperStop
+     v[3]=Math.min(0,v[3])
+   }''')
 sub(l[0],'const detail27=new Set('+json.dumps(detail,separators=(',',':'))+')')
 (p/'lean.js').write_bytes(s.encode())
 raw=(p/'onyx-r9.bin').read_bytes()
