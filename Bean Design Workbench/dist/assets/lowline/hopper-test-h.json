@@ -1,0 +1,205 @@
+{
+  "fit": {
+    "heightIn": 7.295,
+    "gapAtMeterIn": 1.15,
+    "drillMM": [
+      [
+        38.1,
+        7.62,
+        6.35
+      ],
+      [
+        38.1,
+        392.43,
+        6.35
+      ],
+      [
+        158.115,
+        7.62,
+        5.55625
+      ],
+      [
+        158.115,
+        392.43,
+        5.55625
+      ],
+      [
+        278.13,
+        7.62,
+        6.35
+      ],
+      [
+        278.13,
+        392.43,
+        6.35
+      ]
+    ]
+  },
+  "clearance": {
+    "poses": 601,
+    "foldEnvelopeGapMM": 14.180012,
+    "liftLateralGapMM": 27.305
+  },
+  "trials": [
+    {
+      "options": {},
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 6,
+      "hits": 6,
+      "oldRailGapMM": -4.177944,
+      "railAndPostGapMM": 4.497267,
+      "samples": 26,
+      "maxRoofN": 5.583,
+      "maxDepthMM": 0.35
+    },
+    {
+      "options": {
+        "diameter": 7.1
+      },
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 6,
+      "hits": 6,
+      "oldRailGapMM": -5.015949,
+      "railAndPostGapMM": 3.619313,
+      "samples": 38,
+      "maxRoofN": 11.563,
+      "maxDepthMM": 0.945
+    },
+    {
+      "options": {
+        "drive": 3.5
+      },
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 6,
+      "hits": 6,
+      "oldRailGapMM": -4.181493,
+      "railAndPostGapMM": 4.494048,
+      "samples": 28,
+      "maxRoofN": 5.687,
+      "maxDepthMM": 0.356
+    },
+    {
+      "options": {
+        "offset": 0.75
+      },
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 6,
+      "hits": 6,
+      "oldRailGapMM": -4.408215,
+      "railAndPostGapMM": 3.541735,
+      "samples": 12,
+      "maxRoofN": 5.13,
+      "maxDepthMM": 0.316
+    },
+    {
+      "options": {
+        "offset": -0.75
+      },
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 6,
+      "hits": 6,
+      "oldRailGapMM": -4.408215,
+      "railAndPostGapMM": 3.624085,
+      "samples": 12,
+      "maxRoofN": 5.13,
+      "maxDepthMM": 0.316
+    },
+    {
+      "options": {
+        "mode": "retain"
+      },
+      "deltaZin": 0,
+      "taken": 6,
+      "exits": 0,
+      "hits": 0,
+      "oldRailGapMM": -4.177944,
+      "railAndPostGapMM": 4.497267,
+      "samples": 26,
+      "maxRoofN": 5.583,
+      "maxDepthMM": 0.35
+    }
+  ],
+  "oversized": [
+    {
+      "adverse": {
+        "options": {
+          "diameter": 7.1,
+          "offset": -0.75
+        },
+        "deltaZin": 0,
+        "taken": 4,
+        "exits": 0,
+        "hits": 0,
+        "oldRailGapMM": -7.441943,
+        "railAndPostGapMM": 0.665761,
+        "samples": 15,
+        "maxRoofN": 5.9,
+        "maxDepthMM": 0.411
+      },
+      "realigned": {
+        "options": {
+          "diameter": 7.1,
+          "offset": -0.5
+        },
+        "deltaZin": 0,
+        "taken": 6,
+        "exits": 6,
+        "hits": 6,
+        "oldRailGapMM": -7.948701,
+        "railAndPostGapMM": 0.503815,
+        "samples": 35,
+        "maxRoofN": 12.084,
+        "maxDepthMM": 0.987
+      }
+    },
+    {
+      "adverse": {
+        "options": {
+          "diameter": 7.1,
+          "offset": 0.75
+        },
+        "deltaZin": 0,
+        "taken": 4,
+        "exits": 0,
+        "hits": 0,
+        "oldRailGapMM": -7.451026,
+        "railAndPostGapMM": 0.656547,
+        "samples": 15,
+        "maxRoofN": 5.917,
+        "maxDepthMM": 0.412
+      },
+      "realigned": {
+        "options": {
+          "diameter": 7.1,
+          "offset": 0.5
+        },
+        "deltaZin": 0,
+        "taken": 6,
+        "exits": 6,
+        "hits": 6,
+        "oldRailGapMM": -7.948701,
+        "railAndPostGapMM": 0.503815,
+        "samples": 35,
+        "maxRoofN": 12.084,
+        "maxDepthMM": 0.987
+      }
+    }
+  ],
+  "lower": {
+    "options": {},
+    "deltaZin": -0.75,
+    "taken": 6,
+    "exits": 6,
+    "hits": 6,
+    "oldRailGapMM": 3.205165,
+    "railAndPostGapMM": 11.242819,
+    "samples": 13758,
+    "maxRoofN": 70.044,
+    "maxDepthMM": 8.414
+  }
+}

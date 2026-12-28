@@ -1,17 +1,17 @@
-// Lowline Summit G deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit H deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-h.json')))
 // Swerve centers are wheel contact datums. Their collision boxes must use
 // the asymmetric installed solid extent, not the stock span around zero.
-function steeringEnvelope(){
+function steeringEnvelope(key){
  const assets=path.join(__dirname,'../../dist/assets'),dir=path.join(assets,'robots')
  const T=require(path.join(dir,fs.readdirSync(dir).find(n=>/^three-[a-f0-9]+\.js$/.test(n))))
- require(path.join(assets,'lowline/low-vendor.js'))
- const assembly=globalThis.LowVendor.make(T,'swerve')
+ require(path.join(assets,'lowline/low-vendor-h.js'))
+ const assembly=globalThis.LowVendor.make(T,key)
  assembly.updateMatrixWorld(true)
  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
  let radius=0
@@ -25,14 +25,15 @@ function steeringEnvelope(){
    if(o.name==='fork')radius=Math.max(radius,Math.hypot(v.x,v.y))
   }
  })
- console.log('Local X2i bounds',lo,hi,'steering radius',radius)
+ console.log('Installed '+key+' bounds',lo,hi,'steering radius',radius)
  for(let i=0;i<2;i++){lo[i]=Math.min(lo[i],-radius);hi[i]=Math.max(hi[i],radius)}
  return {mid:lo.map((x,i)=>(x+hi[i])/2),half:lo.map((x,i)=>(hi[i]-x)/2)}
 }
-const steer=steeringEnvelope()
+const corners=Object.fromEntries(['mk5nA','mk5nB'].map(k=>[k,steeringEnvelope(k)]))
 const parts=model.parts.map(b=>{
  let [x,y,z]=b.center.map(dim),[a,w,d]=b.size.map(c=>dim(c)*.5)
- if(b.vendor==='swerve'){
+ if(corners[b.vendor]){
+  const steer=corners[b.vendor]
   const tr=(i,q)=>b.rotation[i].reduce((sum,m,j)=>sum+m*q[j],0)
   x+=tr(0,steer.mid);y+=tr(1,steer.mid);z+=tr(2,steer.mid)
   a=Math.abs(tr(0,steer.half));w=Math.abs(tr(1,steer.half));d=Math.abs(tr(2,steer.half))

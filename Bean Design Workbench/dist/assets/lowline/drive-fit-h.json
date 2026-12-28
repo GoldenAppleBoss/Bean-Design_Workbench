@@ -1,0 +1,44 @@
+{
+ "LF-Y": {
+  "vendor": "mk5nB",
+  "overlaps": [],
+  "nearest_mm": []
+ },
+ "RF-Y": {
+  "vendor": "mk5nA",
+  "overlaps": [],
+  "nearest_mm": []
+ },
+ "LR-Y": {
+  "vendor": "mk5nA",
+  "overlaps": [],
+  "nearest_mm": [
+   [
+    2.78,
+    "drive",
+    "Q112"
+   ],
+   [
+    23.3195,
+    "drive",
+    "Lpost1"
+   ]
+  ]
+ },
+ "RR-Y": {
+  "vendor": "mk5nB",
+  "overlaps": [],
+  "nearest_mm": [
+   [
+    2.78,
+    "drive",
+    "Q52"
+   ],
+   [
+    23.3195,
+    "drive",
+    "Rpost-1"
+   ]
+  ]
+ }
+}

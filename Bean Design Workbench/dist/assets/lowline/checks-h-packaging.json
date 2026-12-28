@@ -1,0 +1,1409 @@
+{
+ "step_sha256": "2cd8cce218870cf77493b4a0e7159a093ef167402c828a8a35be74e855f468fd",
+ "register_sha256": "aefece192276c15e6420706571ba8936a1b1e51d717881fa503cacf4245a61ca",
+ "names": [
+  "H-0L-head",
+  "H-0L-nut",
+  "H-0L-riser",
+  "H-0L-screw",
+  "H-0L-sleeve",
+  "H-0L-washer",
+  "H-0R-head",
+  "H-0R-nut",
+  "H-0R-riser",
+  "H-0R-screw",
+  "H-0R-sleeve",
+  "H-0R-washer",
+  "H-1L-head",
+  "H-1L-nut",
+  "H-1L-riser",
+  "H-1L-screw",
+  "H-1L-sleeve",
+  "H-1L-washer",
+  "H-1R-head",
+  "H-1R-nut",
+  "H-1R-riser",
+  "H-1R-screw",
+  "H-1R-sleeve",
+  "H-1R-washer",
+  "H-2L-head",
+  "H-2L-nut",
+  "H-2L-riser",
+  "H-2L-screw",
+  "H-2L-sleeve",
+  "H-2L-washer",
+  "H-2R-head",
+  "H-2R-nut",
+  "H-2R-riser",
+  "H-2R-screw",
+  "H-2R-sleeve",
+  "H-2R-washer",
+  "H-cross0",
+  "H-cross1",
+  "H-cross2",
+  "H-roof",
+  "LFmod",
+  "LRmod",
+  "Q1",
+  "Q64",
+  "RFmod",
+  "RRmod",
+  "f000",
+  "f001",
+  "f034",
+  "f035"
+ ],
+ "units": "Lengths in millimeters unless specified. Dynamic times in seconds.",
+ "open": [],
+ "release_holds": [
+  {
+   "corners": [
+    "LFmod",
+    "RFmod",
+    "LRmod",
+    "RRmod"
+   ],
+   "issue": "Nominal motor casing interference",
+   "evidence": "See motor_case_fit. A point interior to both solids proves interference. The clocking test uses every yaw that registers all three captive screws.",
+   "actions": [
+    "Keep the original motor and housing geometry. Confirm motor revisions, register spacing and tolerances with the module supplier.",
+    "Gauge actual clearance on an unpowered, fully seated assembly. Check shaft, pilot, temperature and fastener margins before release.",
+    "If clearance is insufficient, verify a supplier-approved motor pairing or repackage the chassis for a different module and repeat the installed checks. Equal shims move both motors axially and preserve their center spacing."
+   ]
+  },
+  {
+   "trials": [
+    "diameter_7_1_offset_-0.75",
+    "diameter_7_1_offset_0.75"
+   ],
+   "issue": "Off-center pickup failure",
+   "actions": [
+    "Measure alignment sensitivity and verify recentering before pickup."
+   ]
+  }
+ ],
+ "scope": "STEP mounted wheel and fork sweep against frame rails, fasteners and keeper, plus independent sheet contact reconstruction. Excludes manufacturing tolerances, thermal growth, shaft retention and dynamic impacts.",
+ "instruments": {
+  "audit.py": "7e6206f92572908a50bfb0ea61fec0d3221d8837f40e3df086d21cfb7011aaac",
+  "drive.py": "ef2bc6fb278a4cdd6a91b88681c935dc4396782d4a8f709b87d69e239563abad",
+  "motors.py": "adea78c26eb9860b5ad55b62301c6bcf456a8245631ab9c5909ebc389a10ef00",
+  "physical.py": "1db8bdab3484e0270ac765bb91f65890825aa627d807db44a37624466855a931",
+  "replay.cjs": "05881a0b94dd97dea0715c2483151bda2701189afe0f586508c1a4c37acc54a4",
+  "retainer.py": "f568abcc60698ce64efaf7f9716769e80cad5ba43e240372c1ad1960116fd0d0"
+ },
+ "modules": {
+  "LFmod": {
+   "motor_mounts": {
+    "X60": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.548781999999989,
+     "register_clearance_to_back": 1.8012180000000058,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        246.562683,
+        162.162536
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        275.987464,
+        141.559083
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        296.590917,
+        170.983864
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      }
+     ],
+     "1mm_shim_shift_interference": [
+      0.8129999999999997,
+      0.8129999999999997,
+      0.8129999999999997
+     ]
+    },
+    "X44": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.385499999999993,
+     "register_clearance_to_back": 1.964500000000001,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        208.078827,
+        171.989903
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        211.515805,
+        196.445271
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        232.534195,
+        168.552925
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      }
+     ],
+     "1mm_shim_shift_interference": [
+      0.8129999999999997,
+      0.8129999999999997,
+      0.8129999999999997
+     ]
+    }
+   },
+   "motor_case_fit": {
+    "common_volume_mm3": 0.002033024522202273,
+    "centroid_mm": [
+     242.96554136989087,
+     175.76883735954212,
+     113.24554860102378
+    ],
+    "requires_bench_clearance_check": true,
+    "nominal_intersection": true,
+    "scope": "X60 can vs X44 can only. Separate from captive screws and motor shims. Confirm running and assembly clearance on hardware before release.",
+    "radial_at_fillet_equator_mm": {
+     "X60_fillet_outer_radius": 30.059183090338998,
+     "X44_radius": 22.0,
+     "axis_spacing": 52.04819994200125,
+     "signed_gap": -0.010983148337750492
+    },
+    "clocking": {
+     "witness_xyz": [
+      242.96458065958967,
+      175.76913813405486,
+      113.27674188958
+     ],
+     "by_motor": {
+      "X60": {
+       "registered_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ]
+      },
+      "X44": {
+       "registered_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ]
+      }
+     },
+     "registered_pairs": 81,
+     "pairs_with_shared_interior_point": 81
+    }
+   },
+   "supplier_hand": "B",
+   "axle_xyz": [
+    260.34999995000004,
+    260.35,
+    50.8
+   ],
+   "tread_size": [
+    60.32500010000001,
+    101.60000000000002,
+    101.6
+   ],
+   "contact_height": -7.105427357601002e-15,
+   "mounts": [
+    {
+     "xy": [
+      314.325,
+      174.625
+     ],
+     "station": "f035",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      212.725,
+      314.325
+     ],
+     "station": "f034",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      174.625,
+      314.325
+     ],
+     "station": "f034",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      314.325,
+      314.325
+     ],
+     "station": "corner spacer",
+     "diameter": 4.826,
+     "drill": 5.0,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      314.325,
+      212.725
+     ],
+     "station": "f035",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    }
+   ],
+   "azimuth": {
+    "wheel_radius": 58.285251055261,
+    "fork_radius": 51.221891185755204,
+    "radial_allowance": 0.1,
+    "rail_distance": {
+     "f034": 61.963767200021834,
+     "f035": 61.96376727073246
+    },
+    "gap": 3.578516144760833
+   }
+  },
+  "RFmod": {
+   "motor_mounts": {
+    "X60": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.548781999999989,
+     "register_clearance_to_back": 1.8012180000000058,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        246.562683,
+        -162.162536
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        275.987464,
+        -141.559083
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        296.590917,
+        -170.983864
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      }
+     ]
+    },
+    "X44": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.385499999999993,
+     "register_clearance_to_back": 1.964500000000001,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        208.078827,
+        -171.989903
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        211.515805,
+        -196.445271
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        232.534195,
+        -168.552925
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      }
+     ]
+    }
+   },
+   "motor_case_fit": {
+    "common_volume_mm3": 0.0020329531926907137,
+    "centroid_mm": [
+     242.96553903766218,
+     -175.7688296948872,
+     113.24554896406653
+    ],
+    "requires_bench_clearance_check": true,
+    "nominal_intersection": true,
+    "scope": "X60 can vs X44 can only. Separate from captive screws and motor shims. Confirm running and assembly clearance on hardware before release.",
+    "radial_at_fillet_equator_mm": {
+     "X60_fillet_outer_radius": 30.059183090338998,
+     "X44_radius": 22.0,
+     "axis_spacing": 52.04819994200125,
+     "signed_gap": -0.010983148337750492
+    },
+    "clocking": {
+     "witness_xyz": [
+      242.96458065958967,
+      -175.76913813405486,
+      113.27674188958
+     ],
+     "by_motor": {
+      "X60": {
+       "registered_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ]
+      },
+      "X44": {
+       "registered_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ]
+      }
+     },
+     "registered_pairs": 81,
+     "pairs_with_shared_interior_point": 81
+    }
+   },
+   "supplier_hand": "A",
+   "axle_xyz": [
+    260.35,
+    -260.35,
+    50.8
+   ],
+   "tread_size": [
+    60.325000200000034,
+    101.60000000000002,
+    101.6
+   ],
+   "contact_height": -7.105427357601002e-15,
+   "mounts": [
+    {
+     "xy": [
+      314.325,
+      -314.325
+     ],
+     "station": "corner spacer",
+     "diameter": 4.826,
+     "drill": 5.0,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      314.325,
+      -212.725
+     ],
+     "station": "f035",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      314.325,
+      -174.625
+     ],
+     "station": "f035",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      212.725,
+      -314.325
+     ],
+     "station": "f000",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      174.625,
+      -314.325
+     ],
+     "station": "f000",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    }
+   ],
+   "azimuth": {
+    "wheel_radius": 58.28525103074796,
+    "fork_radius": 51.22189113575729,
+    "radial_allowance": 0.1,
+    "rail_distance": {
+     "f000": 61.963767235377134,
+     "f035": 61.96376723537714
+    },
+    "gap": 3.5785162046291745
+   }
+  },
+  "LRmod": {
+   "motor_mounts": {
+    "X60": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.548781999999989,
+     "register_clearance_to_back": 1.8012180000000058,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        -296.590917,
+        170.983864
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        -275.987464,
+        141.559083
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        -246.562683,
+        162.162536
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      }
+     ]
+    },
+    "X44": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.385499999999993,
+     "register_clearance_to_back": 1.964500000000001,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        -232.534195,
+        168.552925
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        -211.515805,
+        196.445271
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        -208.078827,
+        171.989903
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      }
+     ]
+    }
+   },
+   "motor_case_fit": {
+    "common_volume_mm3": 0.002032953192690637,
+    "centroid_mm": [
+     -242.96553903766218,
+     175.7688296948872,
+     113.24554896406654
+    ],
+    "requires_bench_clearance_check": true,
+    "nominal_intersection": true,
+    "scope": "X60 can vs X44 can only. Separate from captive screws and motor shims. Confirm running and assembly clearance on hardware before release.",
+    "radial_at_fillet_equator_mm": {
+     "X60_fillet_outer_radius": 30.059183090338998,
+     "X44_radius": 22.0,
+     "axis_spacing": 52.04819994200125,
+     "signed_gap": -0.010983148337750492
+    },
+    "clocking": {
+     "witness_xyz": [
+      -242.96458065958967,
+      175.76913813405486,
+      113.27674188958
+     ],
+     "by_motor": {
+      "X60": {
+       "registered_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ]
+      },
+      "X44": {
+       "registered_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        60.0,
+        90.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        330.0
+       ]
+      }
+     },
+     "registered_pairs": 81,
+     "pairs_with_shared_interior_point": 81
+    }
+   },
+   "supplier_hand": "A",
+   "axle_xyz": [
+    -260.34999995000004,
+    260.35,
+    50.8
+   ],
+   "tread_size": [
+    60.32500010000001,
+    101.60000000000002,
+    101.6
+   ],
+   "contact_height": -7.105427357601002e-15,
+   "mounts": [
+    {
+     "xy": [
+      -314.325,
+      314.325
+     ],
+     "station": "corner spacer",
+     "diameter": 4.826,
+     "drill": 5.0,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -314.325,
+      212.725
+     ],
+     "station": "f001",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -314.325,
+      174.625
+     ],
+     "station": "f001",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -212.725,
+      314.325
+     ],
+     "station": "f034",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -174.625,
+      314.325
+     ],
+     "station": "f034",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    }
+   ],
+   "azimuth": {
+    "wheel_radius": 58.285251055261,
+    "fork_radius": 51.2218911857552,
+    "radial_allowance": 0.1,
+    "rail_distance": {
+     "f034": 61.96376720002179,
+     "f001": 61.96376727073246
+    },
+    "gap": 3.5785161447607905
+   }
+  },
+  "RRmod": {
+   "motor_mounts": {
+    "X60": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.548781999999989,
+     "register_clearance_to_back": 1.8012180000000058,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        -296.590917,
+        -170.983864
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        -275.987464,
+        -141.559083
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      },
+      {
+       "axis": [
+        -246.562683,
+        -162.162536
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.1276869999999946,
+       "full_pitch_equivalents": 6.460078110236214,
+       "bottom_margin": 2.436813000000001
+      }
+     ]
+    },
+    "X44": {
+     "imported_casing_valid": true,
+     "gauge": 0.12700000000000955,
+     "pilot_z_overlap": 4.385499999999993,
+     "register_clearance_to_back": 1.964500000000001,
+     "minor_diameter": 4.0386,
+     "major_diameter": 4.826,
+     "threads": [
+      {
+       "axis": [
+        -232.534195,
+        -168.552925
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        -211.515805,
+        -196.445271
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      },
+      {
+       "axis": [
+        -208.078827,
+        -171.989903
+       ],
+       "tap_error": 0.0,
+       "punch_error": 0.0,
+       "engagement": 5.327686999999997,
+       "full_pitch_equivalents": 6.712046614173225,
+       "bottom_margin": 0.7223129999999998
+      }
+     ]
+    }
+   },
+   "motor_case_fit": {
+    "common_volume_mm3": 0.002033024522202269,
+    "centroid_mm": [
+     -242.96554136989084,
+     -175.7688373595421,
+     113.24554860102377
+    ],
+    "requires_bench_clearance_check": true,
+    "nominal_intersection": true,
+    "scope": "X60 can vs X44 can only. Separate from captive screws and motor shims. Confirm running and assembly clearance on hardware before release.",
+    "radial_at_fillet_equator_mm": {
+     "X60_fillet_outer_radius": 30.059183090338998,
+     "X44_radius": 22.0,
+     "axis_spacing": 52.04819994200125,
+     "signed_gap": -0.010983148337750492
+    },
+    "clocking": {
+     "witness_xyz": [
+      -242.96458065958967,
+      -175.76913813405486,
+      113.27674188958
+     ],
+     "by_motor": {
+      "X60": {
+       "registered_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ]
+      },
+      "X44": {
+       "registered_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ],
+       "witness_inside_deltas_deg": [
+        0.0,
+        30.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        270.0,
+        300.0
+       ]
+      }
+     },
+     "registered_pairs": 81,
+     "pairs_with_shared_interior_point": 81
+    }
+   },
+   "supplier_hand": "B",
+   "axle_xyz": [
+    -260.34999995000004,
+    -260.35,
+    50.8
+   ],
+   "tread_size": [
+    60.32500010000001,
+    101.60000000000002,
+    101.6
+   ],
+   "contact_height": -7.105427357601002e-15,
+   "mounts": [
+    {
+     "xy": [
+      -314.325,
+      -174.625
+     ],
+     "station": "f001",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -212.725,
+      -314.325
+     ],
+     "station": "f000",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -174.625,
+      -314.325
+     ],
+     "station": "f000",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -314.325,
+      -314.325
+     ],
+     "station": "corner spacer",
+     "diameter": 4.826,
+     "drill": 5.0,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    },
+    {
+     "xy": [
+      -314.325,
+      -212.725
+     ],
+     "station": "f001",
+     "diameter": 4.826,
+     "drill": 5.207,
+     "axis_error": 0.0,
+     "strap_error": 0.0,
+     "radial_gap": 0.07620000000000005
+    }
+   ],
+   "azimuth": {
+    "wheel_radius": 58.285251055261,
+    "fork_radius": 51.221891185755204,
+    "radial_allowance": 0.1,
+    "rail_distance": {
+     "f000": 61.96376720002179,
+     "f001": 61.96376727073245
+    },
+    "gap": 3.5785161447607905
+   }
+  }
+ },
+ "rail_trial": {
+  "dx": 10,
+  "control_gap": 3.6785161447608345,
+  "changed_gap": -3.282417979459346,
+  "blocked": 4
+ },
+ "keeper": {
+  "bounds": [
+   -68.58000000000001,
+   -200.025,
+   447.802,
+   223.52,
+   200.025,
+   450.97700000000003
+  ],
+  "size": [
+   292.1,
+   400.05,
+   3.1750000000000114
+  ],
+  "volume_mm3": 370457.20498522115,
+  "predicted_volume_mm3": 370457.20498522435,
+  "estimated_kg_at_1200_kg_m3": 0.44454864598226534,
+  "through_holes_xy_diameter": [
+   [
+    -30.48,
+    -192.405,
+    6.35
+   ],
+   [
+    -30.48,
+    192.405,
+    6.35
+   ],
+   [
+    89.535,
+    -192.405,
+    5.55625
+   ],
+   [
+    89.535,
+    192.405,
+    5.55625
+   ],
+   [
+    209.55,
+    -192.405,
+    6.35
+   ],
+   [
+    209.55,
+    192.405,
+    6.35
+   ]
+  ],
+  "stations": {
+   "H-0L": {
+    "xy": [
+     -30.479999999999997,
+     192.405
+    ],
+    "max_offset": 3.552713678800501e-15,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999805,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904684
+   },
+   "H-0R": {
+    "xy": [
+     -30.479999999999997,
+     -192.405
+    ],
+    "max_offset": 3.552713678800501e-15,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999805,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904684
+   },
+   "H-1L": {
+    "xy": [
+     89.535,
+     192.405
+    ],
+    "max_offset": 0.0,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999982,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904686
+   },
+   "H-1R": {
+    "xy": [
+     89.535,
+     -192.405
+    ],
+    "max_offset": 0.0,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999982,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904686
+   },
+   "H-2L": {
+    "xy": [
+     209.54999999999998,
+     192.405
+    ],
+    "max_offset": 2.842170943040401e-14,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999982,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904683
+   },
+   "H-2R": {
+    "xy": [
+     209.54999999999998,
+     -192.405
+    ],
+    "max_offset": 2.842170943040401e-14,
+    "max_stack_gap": 5.684341886080802e-14,
+    "sleeve_radial_gap": 0.19843749999999982,
+    "thread_past_locknut": 5.918199999999956,
+    "rib_kg_at_2700": 0.07528370270904683
+   }
+  },
+  "replaced_items_still_present": [],
+  "blocked_after_3mm_shift": 6,
+  "control_bounds": [
+   -68.58,
+   -200.025,
+   447.802,
+   223.52000000000004,
+   200.025,
+   450.977
+  ],
+  "lowered_bounds": [
+   -68.58,
+   -200.025,
+   428.752,
+   223.52000000000004,
+   200.025,
+   431.927
+  ]
+ },
+ "physics": {
+  "sources": {
+   "drive-load.cjs": "22c8d20cf699b3b1a36b7ddc2e4f83463a3d8227c073f976d19234064ed81354",
+   "hopper.cjs": "76770b11843133ae682523e5ab4e2a8cccc8b8f3c5ec432967f41a0c0d95cda3",
+   "transport.js": "a74a1a7f9693e6ad670542bbcd92d4835af40d4d69356e37a675d4a1fac8d129"
+  },
+  "open": [],
+  "trials": {
+   "nominal": {
+    "diameter_in": 7,
+    "offset_in": 0,
+    "samples": 26,
+    "predicted": 26,
+    "peak_N": 5.583,
+    "compression_mm": 0.3503575758794213,
+    "normal_impulse_Ns": 0.048601111111111095,
+    "max_error_N": 0.0004933378446350112,
+    "max_error_mm": 0.00046314577186273853,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 4.856111111111111
+   },
+   "unchanged_STEP": {
+    "diameter_in": 7,
+    "offset_in": 0,
+    "samples": 26,
+    "predicted": 26,
+    "peak_N": 5.583,
+    "compression_mm": 0.3503575758794213,
+    "normal_impulse_Ns": 0.048601111111111095,
+    "max_error_N": 0.0004933378446350112,
+    "max_error_mm": 0.00046314577186273853,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 4.856111111111111
+   },
+   "drop_19_mm": {
+    "diameter_in": 7,
+    "offset_in": 0,
+    "samples": 13758,
+    "predicted": 13758,
+    "peak_N": 70.044,
+    "compression_mm": 8.41434710635971,
+    "normal_impulse_Ns": 338.13098666668446,
+    "max_error_N": 0.0004999932677307584,
+    "max_error_mm": 0.000499918546136513,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 4.675
+   },
+   "diameter_7_1": {
+    "diameter_in": 7.1,
+    "offset_in": 0,
+    "samples": 38,
+    "predicted": 38,
+    "peak_N": 11.563,
+    "compression_mm": 0.9451516302685368,
+    "normal_impulse_Ns": 0.16033555555555554,
+    "max_error_N": 0.00048686466273628604,
+    "max_error_mm": 0.0004949997855421273,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 4.886666666666667
+   },
+   "diameter_7_1_offset_-0.75": {
+    "diameter_in": 7.1,
+    "offset_in": -0.75,
+    "samples": 15,
+    "predicted": 15,
+    "peak_N": 5.9,
+    "compression_mm": 0.41061320421665515,
+    "normal_impulse_Ns": 0.031054444444444447,
+    "max_error_N": 0.00048365804175443117,
+    "max_error_mm": 0.0004767324797827488,
+    "captured": 4,
+    "exits": 0,
+    "crossings": 0,
+    "seconds": 8
+   },
+   "diameter_7_1_offset_-0.5": {
+    "diameter_in": 7.1,
+    "offset_in": -0.5,
+    "samples": 35,
+    "predicted": 35,
+    "peak_N": 12.084,
+    "compression_mm": 0.9872475975020216,
+    "normal_impulse_Ns": 0.12271944444444442,
+    "max_error_N": 0.0004994755839770604,
+    "max_error_mm": 0.00048043872856728953,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 6.373333333333333
+   },
+   "diameter_7_1_offset_0.5": {
+    "diameter_in": 7.1,
+    "offset_in": 0.5,
+    "samples": 35,
+    "predicted": 35,
+    "peak_N": 12.084,
+    "compression_mm": 0.9872475975020216,
+    "normal_impulse_Ns": 0.12271944444444442,
+    "max_error_N": 0.0004994755839770604,
+    "max_error_mm": 0.00048043872856728953,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 6.368333333333333
+   },
+   "diameter_7_1_offset_0.75": {
+    "diameter_in": 7.1,
+    "offset_in": 0.75,
+    "samples": 15,
+    "predicted": 15,
+    "peak_N": 5.917,
+    "compression_mm": 0.4119144552108695,
+    "normal_impulse_Ns": 0.031134444444444444,
+    "max_error_N": 0.000448940447807189,
+    "max_error_mm": 0.00047500948698336876,
+    "captured": 4,
+    "exits": 0,
+    "crossings": 0,
+    "seconds": 8
+   },
+   "half_step": {
+    "diameter_in": 7,
+    "offset_in": 0,
+    "samples": 46,
+    "predicted": 46,
+    "peak_N": 4.069,
+    "compression_mm": 0.255397192305503,
+    "normal_impulse_Ns": 0.03255833333333335,
+    "max_error_N": 0.00047952818534002795,
+    "max_error_mm": 0.0004455983323862281,
+    "captured": 6,
+    "exits": 6,
+    "crossings": 6,
+    "seconds": 4.843055555555556
+   },
+   "retained": {
+    "diameter_in": 7,
+    "offset_in": 0,
+    "samples": 26,
+    "predicted": 26,
+    "peak_N": 5.583,
+    "compression_mm": 0.3503575758794213,
+    "normal_impulse_Ns": 0.048601111111111095,
+    "max_error_N": 0.0004933378446350112,
+    "max_error_mm": 0.00046314577186273853,
+    "captured": 6,
+    "exits": 0,
+    "crossings": 0,
+    "seconds": 6
+   }
+  },
+  "limits": "Recomputed forces check implementation consistency. Contact constants need bench data. Compare half_step with nominal before using peak force estimates for sizing."
+ }
+}

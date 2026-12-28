@@ -1,15 +1,15 @@
-// Summit G quasi-static screen. Run node src/lowline/balance.cjs [model.json].
+// Summit H quasi-static screen. Run node src/lowline/balance.cjs [model.json].
 // X forward, Y left, Z up. Inch ratios cancel in tip acceleration calculations.
 'use strict'
 const assert=require('node:assert/strict'),path=require('node:path')
-const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
-require('../../dist/assets/lowline/low-vendor.js')
+const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-h.json')))
+require('../../dist/assets/lowline/low-vendor-h.js')
 require('./transport.js')
 const {parts,massBudget:{installed,reserve},retention}=M
 const g=9.80665,rad=Math.PI/180,inch=v=>v/25.4
 const installedSum=parts.reduce((s,b)=>s+b.kg,0)
 assert.ok(Math.abs(installedSum-installed)<1e-7)
-const wheels=parts.filter(b=>b.vendor==='swerve').map(b=>b.center.map(inch))
+const wheels=parts.filter(b=>b.vendor?.startsWith('mk5')).map(b=>b.center.map(inch))
 const bounds=i=>[Math.min(...wheels.map(p=>p[i])),Math.max(...wheels.map(p=>p[i]))]
 const [rear,front]=bounds(0),[right,left]=bounds(1)
 assert.equal(wheels.length,4)
@@ -48,7 +48,7 @@ function moment(f){
 }
 const travel=arm.map(moment),rise=mast.map(moment)
 const installedCase=[0,0,0,0],nominal=[reserve,0,0,6.5]
-const high=[front+2.5,rear-2.5].flatMap(x=>[left+2.5,right-2.5].map(y=>[reserve,x,y,31.61]))
+const high=[front+2.625,rear-2.625].flatMap(x=>[left+2.625,right-2.625].map(y=>[reserve,x,y,31.61]))
 // Rigid, level floor and no external contact. Net load projection for
 // braking at 6.5 m/s² shifts toward +X by h*a/g. Axle sums, not wheel loads.
 function test({p,f},loaded,extra){

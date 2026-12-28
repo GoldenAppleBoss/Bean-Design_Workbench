@@ -90,7 +90,7 @@ export async function inspect(){
   $('#find').placeholder='Find a part, SKU or material'
   $('#filter').replaceChildren(...['All model parts','Supplier CAD','Custom parts'].map(t=>new Option(t)))
   $('#colour').options[2].disabled=true
-  $('#sources').innerHTML='<p>Summit G · Select a part for its mass and supplier information.</p>'+link('../assets/lowline/Lowline-review-g.md','Engineering review')+link('../assets/lowline/summit-g.html','Open physics lab')
+  $('#sources').innerHTML='<p>Summit H · Select a part for its mass and supplier information.</p>'+link('../assets/lowline/Lowline-review-h.md','Engineering review')+link('../assets/lowline/summit-h.html','Open physics lab')
  }else if(catalog){
   $('#colour').options[1].textContent='Part references'
   $('#colour').options[2].disabled=true
@@ -98,7 +98,7 @@ export async function inspect(){
   $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
  const projectKey=({biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
- if(legacySummit)$('#sources').innerHTML='<p>Archived 716-body match model.</p>'+link('?inspect=summit','Open Summit G')
+ if(legacySummit)$('#sources').innerHTML='<p>Archived 716-body match model.</p>'+link('?inspect=summit','Open Summit H')
  if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
   const model={name:title.replace(/[^a-zA-Z0-9 ._-]/g,'-'),items:[],mesh:[]}

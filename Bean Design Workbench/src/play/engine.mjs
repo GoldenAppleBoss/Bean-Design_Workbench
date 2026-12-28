@@ -43,7 +43,7 @@ function add(game,group,entries){
 add('crystal','BEAN studies',[['strata','Onyx v27 · Preview',1,1,4.8,0],['sounder','Sounder',1,1,4.6,0]])
 add('beforecore','BEAN studies',[['biobean',bioName,2,1,4.35,1.43]])
 add('heist','BEAN studies',[
- ['summit','Lowline Summit G',6,3,4.8,4],['h2','Lowline H2',6,2,4.7,3.8],['hopper','Lowline H',6,0,5.1,3.8],
+ ['summit','Lowline Summit H',6,3,4.8,4],['h2','Lowline H2',6,2,4.7,3.8],['hopper','Lowline H',6,0,5.1,3.8],
  ['secure','Lowline C2',6,2,4.6,3.3],['climb','Lowline C',6,2,4.5,3.25],['park','Lowline S',6,0,4.9,3.2],
  ['low','Lowline',6,0,4.9,3],['relay','Relay',6,0,4.3,2.6]])
 library.chopshop={id:'chopshop',name:'254 · CHOPSHOP',game:'heist',group:'CADathon · team reconstructions',speed:3.3528,cap:4,climb:2,rate:2.8,type:'bubble',extra:'hybrid'}

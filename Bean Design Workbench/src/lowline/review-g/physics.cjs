@@ -9,7 +9,7 @@ const original=read(process.argv[2]), fixture=read(0)
 const derive=require('../drive-load.cjs')
 require('../transport.js')
 const report={open:[],trials:{},source:{}}
-for(const f of ['../drive-load.cjs','../transport.js','../inboard.cjs','../fold.cjs'])
+for(const f of ['../drive-load.cjs','../transport.js','../inboard.cjs','../fold.cjs','../hopper.cjs','../corners.cjs'])
  report.source[f]=hash('sha256').update(fs.readFileSync(require.resolve(f))).digest('hex')
 function check(ok,message){if(!ok)report.open.push(message)}
 const by=(m,key)=>m.parts.find(p=>p.id===key), rad=Math.PI/180

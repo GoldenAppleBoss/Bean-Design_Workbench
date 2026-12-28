@@ -30,7 +30,7 @@ def main():
             raise ValueError(ident)
         center = [round(d,5) for d in prop.CentreOfMass().Coord()]
         out[ident] = [round(vol,5), DENSITY[material], center]
-    (HERE/'mass-g.json').write_text(json.dumps(out,indent=1)+'\n',encoding='utf-8',newline='\n')
+    (HERE/'mass-h.json').write_text(json.dumps(out,indent=1)+'\n',encoding='utf-8',newline='\n')
     print(len(out),'homogeneous custom components')
 if __name__ == '__main__':
     main()

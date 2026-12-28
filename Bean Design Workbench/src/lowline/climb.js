@@ -60,7 +60,8 @@ function run(o={}){
  if(!(m1>0&&m2>0&&M*m2>m1*m1&&M>m1&&ratio>0))throw new Error('Check Summit stage mass and hoist ratio.')
  if(!Number.isFinite(M+ratio+cap)||Object.values(o).some(x=>typeof x==='number'&&!Number.isFinite(x)))throw new Error('Nonfinite Summit input.')
  const contact=follower(o.parts)
- const h=Math.min(.0005,Math.max(.00005,o.dt||.0005)),fps=clamp(o.fps||60,1,500)
+ // Resolve pawl engagement under the heavier module and keeper load.
+ const h=Math.min(.0005,Math.max(.00005,o.dt||.000125)),fps=clamp(o.fps||60,1,500)
  const high=o.level!=='medium',goal=inch*(high?47:38),line=inch*(high?45:35),stroke=inch*47.92
  const fault=o.fault||'none',mu=o.mu??.68,supply=o.voltage??12.4
  let offset=(o.offsetIn??(fault==='miss' ? .020:0))*inch

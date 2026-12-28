@@ -155,7 +155,7 @@ function apply(){
  const spin={grip:0,meter:1,right:2,left:3,upper:4,lower:5,kick:6}
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
-  o.visible=(!cut||pos.y>=-.02&&!['J30','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
   if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
   if(b.foldRate)u.quaternion.copy(base).premultiply(quat(axis,b.foldRate*model.deployment.th*a))
@@ -221,7 +221,7 @@ const row=(label,x)=>'<div class="row"><span>'+label+'</span><b>'+x+'</b></div>'
 function select(e){
  focus=e
  const b=e?.b,v=b&&stock(b)
- $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(v?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a><p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(v?(v.source.startsWith('https:')?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a>':'<strong>'+v.sku+'</strong>')+'<p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
  if(b)$('clear').onclick=()=>select(null)
  apply()
 }
@@ -383,7 +383,7 @@ document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))re
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
 new ResizeObserver(()=>{gl.setSize(stage.clientWidth,stage.clientHeight,false);paint();if(clip)graph()}).observe(stage)
-csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...model.parts.map(b=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor==='swerve'?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
+csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...model.parts.map(b=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
 const modeArg=new URLSearchParams(location.search).get('run')
 open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
 })()

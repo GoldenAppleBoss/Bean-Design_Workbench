@@ -34,14 +34,14 @@
     group.name = item.sku+' · '+item.name;
     group.userData = {vendorKey:key,sku:item.sku};
     let steer;
-    if (key==='swerve') {
+    if (key==='swerve'||key.startsWith('mk5')) {
       steer = new T.Group();
       steer.name = 'steer';
       group.add(steer);
     }
     for(const piece of item.parts) {
       const wheel = piece.name==='wheel', fork = piece.name==='fork';
-      const color = wheel ? 0x24292e : fork ? 0xadbbc3 : item.color;
+      const color = wheel ? 0x24292e : fork ? 0xadbbc3 : ['steering','drive'].includes(piece.name)?0x303842:item.color;
       const elastomer = wheel || key.startsWith('flex');
       const surface = new T.MeshStandardMaterial({
         color, metalness:elastomer ? 0.02 : 0.36, roughness:elastomer ? 0.85 : 0.49

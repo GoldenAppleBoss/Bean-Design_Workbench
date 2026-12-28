@@ -1,0 +1,435 @@
+{
+ "LF-X": {
+  "vendor": "mk5nA",
+  "overlaps": [
+   [
+    "fixed",
+    "s181"
+   ],
+   [
+    "fixed",
+    "i188"
+   ],
+   [
+    "fixed",
+    "fold-back"
+   ],
+   [
+    "fixed",
+    "fold-forward"
+   ],
+   [
+    "fixed",
+    "fold-floor"
+   ],
+   [
+    "drive",
+    "f072"
+   ],
+   [
+    "drive",
+    "f182"
+   ],
+   [
+    "drive",
+    "fold-forward"
+   ],
+   [
+    "steering-shim",
+    "s181"
+   ],
+   [
+    "steering",
+    "f072"
+   ],
+   [
+    "steering",
+    "s181"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.0609,
+    "steering",
+    "f182tab"
+   ],
+   [
+    2.2578,
+    "drive",
+    "fold-floor"
+   ],
+   [
+    3.0039,
+    "steering",
+    "c089"
+   ],
+   [
+    4.6037,
+    "drive",
+    "i188"
+   ],
+   [
+    4.848,
+    "steering",
+    "fold-back"
+   ]
+  ]
+ },
+ "RF-X": {
+  "vendor": "mk5nB",
+  "overlaps": [
+   [
+    "fixed",
+    "s156"
+   ],
+   [
+    "drive",
+    "f068"
+   ],
+   [
+    "drive",
+    "f157"
+   ],
+   [
+    "steering-shim",
+    "s156"
+   ],
+   [
+    "steering",
+    "f068"
+   ],
+   [
+    "steering",
+    "s156"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.0609,
+    "steering",
+    "f157tab"
+   ],
+   [
+    17.2828,
+    "steering",
+    "control-servo-hub"
+   ]
+  ]
+ },
+ "LR-X": {
+  "vendor": "mk5nB",
+  "overlaps": [
+   [
+    "fixed",
+    "s179"
+   ],
+   [
+    "drive",
+    "f072"
+   ],
+   [
+    "drive",
+    "f180"
+   ],
+   [
+    "steering-shim",
+    "s179"
+   ],
+   [
+    "steering",
+    "f072"
+   ],
+   [
+    "steering",
+    "s179"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.0609,
+    "steering",
+    "f180tab"
+   ],
+   [
+    20.2395,
+    "drive",
+    "Z115"
+   ],
+   [
+    28.2658,
+    "drive",
+    "Z114"
+   ]
+  ]
+ },
+ "RR-X": {
+  "vendor": "mk5nA",
+  "overlaps": [
+   [
+    "fixed",
+    "s154"
+   ],
+   [
+    "drive",
+    "f068"
+   ],
+   [
+    "drive",
+    "f155"
+   ],
+   [
+    "steering-shim",
+    "s154"
+   ],
+   [
+    "steering",
+    "f068"
+   ],
+   [
+    "steering",
+    "s154"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.0609,
+    "steering",
+    "f155tab"
+   ],
+   [
+    20.2395,
+    "drive",
+    "Z29"
+   ],
+   [
+    28.2658,
+    "drive",
+    "Z28"
+   ]
+  ]
+ },
+ "LF-Y": {
+  "vendor": "mk5nB",
+  "overlaps": [],
+  "nearest_mm": []
+ },
+ "RF-Y": {
+  "vendor": "mk5nA",
+  "overlaps": [],
+  "nearest_mm": []
+ },
+ "LR-Y": {
+  "vendor": "mk5nA",
+  "overlaps": [
+   [
+    "fixed",
+    "Lpost1"
+   ],
+   [
+    "drive",
+    "Q112"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.4419,
+    "steering",
+    "Q112"
+   ],
+   [
+    5.6645,
+    "steering",
+    "Lpost1"
+   ],
+   [
+    12.5065,
+    "drive",
+    "Lpost1"
+   ]
+  ]
+ },
+ "RR-Y": {
+  "vendor": "mk5nB",
+  "overlaps": [
+   [
+    "fixed",
+    "Rpost-1"
+   ],
+   [
+    "drive",
+    "Q52"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    1.4419,
+    "steering",
+    "Q52"
+   ],
+   [
+    5.6645,
+    "steering",
+    "Rpost-1"
+   ],
+   [
+    12.5065,
+    "drive",
+    "Rpost-1"
+   ]
+  ]
+ },
+ "LF-I": {
+  "vendor": "mk5i",
+  "overlaps": [
+   [
+    "fixed",
+    "s181"
+   ],
+   [
+    "fixed",
+    "i188"
+   ],
+   [
+    "fixed",
+    "fold-forward"
+   ],
+   [
+    "fixed",
+    "fold-floor"
+   ],
+   [
+    "steering",
+    "f072"
+   ],
+   [
+    "steering",
+    "fold-forward"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    0.1714,
+    "steering",
+    "f182"
+   ],
+   [
+    3.9505,
+    "steering",
+    "fold-floor"
+   ],
+   [
+    4.4767,
+    "steering",
+    "i188"
+   ],
+   [
+    10.0068,
+    "steering",
+    "fold-back"
+   ],
+   [
+    10.0986,
+    "steering",
+    "fold-tie1"
+   ]
+  ]
+ },
+ "RF-I": {
+  "vendor": "mk5i",
+  "overlaps": [
+   [
+    "fixed",
+    "s156"
+   ],
+   [
+    "drive",
+    "f068"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    0.1716,
+    "drive",
+    "f157"
+   ]
+  ]
+ },
+ "LR-I": {
+  "vendor": "mk5i",
+  "overlaps": [
+   [
+    "fixed",
+    "s179"
+   ],
+   [
+    "drive",
+    "f072"
+   ],
+   [
+    "steering",
+    "Q112"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    0.1716,
+    "drive",
+    "f180"
+   ],
+   [
+    11.42,
+    "steering",
+    "Lpost1"
+   ],
+   [
+    22.3861,
+    "drive",
+    "Z115"
+   ],
+   [
+    25.8541,
+    "drive",
+    "Z114"
+   ]
+  ]
+ },
+ "RR-I": {
+  "vendor": "mk5i",
+  "overlaps": [
+   [
+    "fixed",
+    "s154"
+   ],
+   [
+    "drive",
+    "Q52"
+   ],
+   [
+    "steering",
+    "f068"
+   ]
+  ],
+  "nearest_mm": [
+   [
+    0.1714,
+    "steering",
+    "f155"
+   ],
+   [
+    11.42,
+    "drive",
+    "Rpost-1"
+   ],
+   [
+    22.3861,
+    "steering",
+    "Z29"
+   ],
+   [
+    25.8541,
+    "steering",
+    "Z28"
+   ]
+  ]
+ }
+}

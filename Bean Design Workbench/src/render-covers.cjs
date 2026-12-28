@@ -81,9 +81,9 @@ function assembly(id, add) {
   } else if(id==='summit'){
     // Load the same manufactured meshes, vendor assemblies and fold as Inspect CAD.
     const {buildSummit}=play('./summit-c.mjs')
-    require('../dist/assets/lowline/low-fabricated-g.js')
-    require('../dist/assets/lowline/low-vendor.js')
-    const robot=buildSummit(JSON.parse(inputs('../dist/assets/lowline/summit-g.json')),globalThis.LowFabricated,globalThis.LowVendor)
+    require('../dist/assets/lowline/low-fabricated-h.js')
+    require('../dist/assets/lowline/low-vendor-h.js')
+    const robot=buildSummit(JSON.parse(inputs('../dist/assets/lowline/summit-h.json')),globalThis.LowFabricated,globalThis.LowVendor)
     robot.updateMatrixWorld(true)
     for(const o of robot.children){
       const g=o.geometry,attr=g.attributes

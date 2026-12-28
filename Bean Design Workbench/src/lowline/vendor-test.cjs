@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const assets = path.join(__dirname,'../../dist/assets');
 const T = require(path.join(assets,'robots',fs.readdirSync(path.join(assets,'robots')).find(n=>/^three-[a-f0-9]+\.js$/.test(n))));
-const file = path.join(assets,'lowline/low-vendor.js');
+const file = path.join(assets,'lowline/low-vendor-h.js');
 const raw = fs.readFileSync(file,'utf8');
 assert.doesNotMatch(raw,/Users[\\/]|OneDrive|vendor-source|\\+cache\\+|step-ID/);
 require(file);
@@ -14,7 +14,8 @@ const close = (a,b,tol=.00005) => assert.ok(Math.abs(a-b)<=tol, String(a)+' != '
 let total = 0;
 for (const [key,meta] of Object.entries(spec)) {
   assert.match(meta.sha256,/^[0-9a-f]{64}$/);
-  assert.match(meta.source,/^https:\/\//);
+  if(key.startsWith('mk5'))assert.match(meta.source,/^SDS[01]\.x_t$/)
+  else assert.match(meta.source,/^https:\/\//);
   const R = new T.Matrix3().set(...meta.R.flat());
   close(R.determinant(),1);
   const model = make(T,key);
@@ -62,10 +63,12 @@ assert.equal(spec.pxBolt.sku,'WCP-0269');
 assert.equal(spec.X60winch.sku,spec.X60.sku);
 close(bounds(make(T,'pxBolt')).min.z,-2,.003);
 close(bounds(make(T,'pxIn')).min.z,-.375,.003);
-const sw = make(T,'swerve');
+for(const hand of ['mk5nA','mk5nB']){
+const sw = make(T,hand);
 for(let i=0;i<6;i++) {
   sw.getObjectByName('steer').rotation.z=i*.3;
   sw.getObjectByName('wheelSpin').rotation.y=i*.7;
   close(bounds(sw).min.z,0,.013);
+}
 }
 console.log('Tested '+Object.keys(spec).length+' supplier models, '+total+' unique rendered triangles, cut stock lengths and independent wheel pivots.');

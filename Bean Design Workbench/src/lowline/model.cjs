@@ -1,4 +1,4 @@
-// Generate Summit revision G without changing the original study or match model.
+// Generate Summit revision H without changing the original study or match model.
 // Source CAD is mm. Shop dimensions and linkage pivots below are inches.
 const fs=require('node:fs'),path=require('node:path')
 require('./transport.js')
@@ -170,9 +170,9 @@ Object.assign(drives[1],{bodies:drives[0].bodies,motor:'Kraken X60',packaging:'I
 Object.assign(drives[5],{packaging:'Opposed six-wheel banks, recessed motors and internal spline sockets'})
 Object.assign(drives[6],{motor:'Kraken X44',packaging:'Meter and bridge linked by 18T pulleys'})
 drives.find(x=>x.function.includes('synchronized')).motor='Kraken X60, 16:1 plus one-way backstop target'
-const model={title:'1833 Lowline Summit G',revision:'summit-g',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
+const model={title:'1833 Lowline Summit H',revision:'summit-h',datum:old.datum,dimension_basis:'Engineering study. See the attached subsystem audit before fabrication.',parts,drives,climb:old.climb,transport:A,retention:old.retention}
 for(const mod of ['plates','fits','bridge','guard','restraint','gates','weight','stock'])require('./'+mod+'.cjs')(model)
-for(const mod of ['shooter','interface','linkage','slapdown','loops','durable','rollers','inboard','shield','fold'])require('./'+mod+'.cjs')(model)
+for(const mod of ['shooter','interface','linkage','slapdown','loops','durable','rollers','inboard','shield','fold','hopper','corners'])require('./'+mod+'.cjs')(model)
 // Resolve metadata after the subsystem builders have added hardware.
 for(const b of model.parts){
  if(b.vendor)b.material='Supplier model'
@@ -183,7 +183,7 @@ for(const b of model.parts){
 if(model.parts.length!==new Set(model.parts.map(b=>b.id)).size)throw Error('Duplicate part ID')
 if(model.parts.some(b=>![...b.center,...b.size,...b.angles,b.kg].every(Number.isFinite)))throw Error('Invalid part dimensions or mass')
 if(!process.argv.includes('--new-volumes')){
- const volume=require('./mass-g.json')
+ const volume=require('./mass-h.json')
  for(const [id,[mm3,density,centroid]] of Object.entries(volume)){
   const p=model.parts.find(b=>b.id===id)
   if(!p||p.vendor)throw Error('Regenerate the material ledger for '+id)

@@ -100,7 +100,7 @@ def motion(shapes, model, report, check):
 if __name__ == '__main__':
     step, register, output = map(Path,sys.argv[1:4])
     model = json.loads(register.read_text(encoding='utf-8'))
-    assert model['revision']=='summit-g'
+    assert model['revision'] in ('summit-g','summit-h')
     assert NAMES <= {p['id'] for p in model['parts']}, NAMES-{p['id'] for p in model['parts']}
     digest, shapes = read_step(step, NAMES)
     print('Imported', len(shapes), digest, flush=True)

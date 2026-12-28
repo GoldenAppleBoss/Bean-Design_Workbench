@@ -138,6 +138,27 @@ function run(opts={}){
    const dx=b.x-clamp(b.x,x,X),dy=b.y-y,d=Math.sqrt(dx*dx+dy*dy)||.001
    if(d<R+.05)contact(b,id,dx/d,dy/d,0,R+.05-d,0,0,0,.12,6900,23)
  }
+ // Closest point on the actual finite polycarbonate sheet. Handle the
+ // underside, face ends, long edges and their corners as one solid.
+ const roof=arch.roof
+ if(!Array.isArray(roof)||roof.length!==6||!roof.every(Number.isFinite)||
+    [0,2,4].some(i=>roof[i]>=roof[i+1]))throw Error('Hopper roof CAD bounds required')
+ function keeper(b){
+   const [x,X,y,Y,z,Z]=roof
+   const dx=b.x-clamp(b.x,x,X),dy=b.y-clamp(b.y,y,Y),dz=b.z-clamp(b.z,z,Z)
+   const d2=dx*dx+dy*dy+dz*dz
+   if(d2>=R*R)return
+   if(d2>1e-16){
+     const d=Math.sqrt(d2)
+     contact(b,'roof',dx/d,dy/d,dz/d,R-d,0,0,0,.13,7900,29)
+   }else{
+     // A penetrated center in an adverse test must be ejected through
+     // its nearest face, not treated as a zero-force contact.
+     const gaps=[b.x-x,X-b.x,b.y-y,Y-b.y,b.z-z,Z-b.z]
+     const i=gaps.indexOf(Math.min(...gaps))
+     contact(b,'roof',+(i===1)-(i===0),+(i===3)-(i===2),+(i===5)-(i===4),R+gaps[i],0,0,0,.13,7900,29)
+   }
+ }
  function colliders(b,drive){
   if(b.z<R)contact(b,'floor',0,0,1,R-b.z,-drive,0,0,.60,15500,39)
   if(b.x>30||b.x< -18||b.z>26)return
@@ -166,7 +187,7 @@ function run(opts={}){
   if(b.x<14.5&&b.x> -10.6){
    seg(b,'belt',9.52,10.29975,-6.89,10.29975,.03525,.87,a,.65975)
    seg(b,'idler',9.52,10.29975,10.16,9.65,.03525,.65,a,-.65975)
-   seg(b,'web',-2.7,17.63,10.8,17.63,.024,.13)
+   keeper(b)
    seg(b,'leaf',-5.62,o.ceiling||17.23,-1.7,o.ceiling||17.23,.055,.52)
    if(b.z>8){wall(b,'fence R',-8.07,-6.8,12.6);wall(b,'fence L',8.07,-6.8,12.6);wall(b,'splitter',0,-6.77,-1.84)}
   }

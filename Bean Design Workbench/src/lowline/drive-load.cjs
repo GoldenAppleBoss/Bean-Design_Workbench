@@ -38,6 +38,7 @@ module.exports=function derive(model){
  }
  const table=Array.from({length:129},(_,i)=>state(th*i/128))
  const contact=structuredClone(model.transport)
+ contact.roof=require('./hopper.cjs').surface(model)
  contact.bands={}
  for(const [key,id] of Object.entries({nose:'nose',bend:'bend',crest:'crest',kicker:'kick',bridge:'bridge',upper:'Upperdrum',lower:'Lowerdrum',meter:'Q13'})){
   const sleeve=byId.get(id+'-tread'), wheel=byId.get(id+'-W0')

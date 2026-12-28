@@ -269,13 +269,29 @@ def vendor_body(b, spec):
     key = b["vendor"]
     length = b.get("length_mm", max(b["size"])) if key in {"rail", "tube", "hex"} else None
     kwargs = {} if length is None else {"length_mm": length}
+    if key.startswith('mk5'):
+        from sds import module
+        from vendor import assemble
+        return assemble(list(module(key).values()))
     o = load_part(key, spec, **kwargs)
     if key == "rail":
+        if b.get('cornerTrim'):
+            # Bevel the inward edge at both ends of the 2x1 tube.
+            # X is the narrow dimension in the vendor frame.
+            for end in [-1,1]:
+                from OCP.gp import gp_Vec
+                s=b['innerEdge']
+                q = BRepBuilderAPI_MakePolygon()
+                for u,v in [(.51,.51),(.51,-.21),(-.21,.51)]:
+                    q.Add(gp_Pnt(s*u*IN,-1.2*IN,end*(length/2+v*IN)))
+                q.Close()
+                tool=BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(q.Wire()).Face(),gp_Vec(0,2.4*IN,0)).Shape()
+                o=subtract(o,tool)
         for pos in sorted(set(b.get("holes", []))):
             if abs(pos)*IN + .098*IN > length/2 + 1e-6:
                 raise ValueError(f"Hole outside stock at {pos} in")
             # Vendor local axes X = 1 inch, Y = 2 inch, Z = stock length.
-            o = subtract(o, cylinder(1, .196*IN, 2*IN + 2, [0., 0., pos*IN]))
+            o = subtract(o, cylinder(1, (.205 if b.get("cornerTrim") and abs(pos) in (6.875,8.375) else .196)*IN, 2*IN + 2, [0., 0., pos*IN]))
     return o
 
 
@@ -291,7 +307,7 @@ def definitions(parts, spec):
             if b.get("vendor"):
                 key = b["vendor"]
                 length = b.get("length_mm", max(b["size"])) if key in {"rail", "tube", "hex"} else None
-                signature = ("vendor", key, length, tuple(b.get("holes", [])))
+                signature = ("vendor", key, length, tuple(b.get("holes", [])),b.get("innerEdge"))
                 if signature not in geometry:
                     geometry[signature] = vendor_body(b, spec)
             else:
@@ -350,6 +366,8 @@ def write_step(model, target, spec):
             if key[0] == "vendor":
                 meta = spec.get(key[1], {})
                 sku = meta.get("sku", "") if isinstance(meta, dict) else ""
+                if key[1].startswith("mk5"):
+                    sku = "SDS " + key[1].upper() + " X60 X44"
                 title = " ".join(filter(None, [key[1], sku, f"{key[2]:.3f} mm" if key[2] else ""]))
             TDataStd_Name.Set_s(definition, S(title))
             rgb = bytes.fromhex(b.get("color", "#acb6be").lstrip("#"))
@@ -358,7 +376,7 @@ def write_step(model, target, spec):
         TDataStd_Name.Set_s(instance, S(label))
     st.UpdateAssemblies()
     writer = STEPCAFControl_Writer()
-    if model.get('revision') == 'summit-g':
+    if model.get('revision') == 'summit-h':
         # Keep the analytic surfaces and 3D edge curves. Avoid duplicating
         # a 2D parameter curve on every face in the large supplier pack.
         from OCP.Interface import Interface_Static

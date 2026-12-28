@@ -1,0 +1,1299 @@
+{
+ "step_sha256": "2cd8cce218870cf77493b4a0e7159a093ef167402c828a8a35be74e855f468fd",
+ "register_sha256": "aefece192276c15e6420706571ba8936a1b1e51d717881fa503cacf4245a61ca",
+ "names": [
+  "B-P0",
+  "B-P1",
+  "B-belt-1",
+  "Guard-tube",
+  "Hinge-L-cross0-screw",
+  "Hinge-L-cross1-screw",
+  "Hinge-L-cross2-screw",
+  "Hinge-L-dog-1",
+  "Hinge-L-dog1",
+  "Hinge-L-drive",
+  "Hinge-L-return",
+  "Hinge-L-root",
+  "K-P0",
+  "K-P1",
+  "K-belt-1",
+  "K-inner",
+  "K-reverse0",
+  "K-reverse1",
+  "K-seat",
+  "K-stub",
+  "K-support",
+  "Shield-apron-cover",
+  "Shield-kick-strip",
+  "bend",
+  "bend-tread",
+  "bridge",
+  "bridge-tread",
+  "cheekL",
+  "cheekR",
+  "crest",
+  "crest-tread",
+  "fold",
+  "fold-PX-first",
+  "fold-PX-in",
+  "fold-PX-output",
+  "fold-PX-second",
+  "fold-back",
+  "fold-counter",
+  "fold-forward",
+  "fold-input",
+  "fold-jack",
+  "fold-pinion",
+  "fold-race-A",
+  "fold-race-Bi",
+  "fold-race-Bo",
+  "fold-race-Ci",
+  "fold-race-Co",
+  "fold-return",
+  "fold-seat-A",
+  "fold-seat-Bi",
+  "fold-seat-Bo",
+  "fold-seat-Ci",
+  "fold-seat-Co",
+  "fold-sector",
+  "fold-tie0",
+  "fold-tie1",
+  "fold-tie2",
+  "fold-wheel",
+  "i095",
+  "i096",
+  "i097",
+  "i113",
+  "i114",
+  "i115",
+  "i131",
+  "i132",
+  "i133",
+  "i149",
+  "i150",
+  "i151",
+  "i188",
+  "i199",
+  "kick",
+  "kick-tread",
+  "nose",
+  "nose-tread",
+  "pivot-adapter-L",
+  "pivot-guide-L",
+  "pivot-guide-R",
+  "s183",
+  "tie"
+ ],
+ "open": [],
+ "faults": {
+  "fold-pinion": {
+   "control": {
+    "shift_mm": [
+     0,
+     0,
+     0
+    ],
+    "pitch_error": 3.460343123151688e-12,
+    "axial_overlap": 9.651999999999987,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "separate": {
+    "shift_mm": [
+     0,
+     20,
+     0
+    ],
+    "pitch_error": 3.460343123151688e-12,
+    "axial_overlap": -10.347999999999985,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "tighten": {
+    "shift_mm": [
+     2.9932312096979554e-14,
+     0,
+     1.0
+    ],
+    "pitch_error": -0.9999999999965397,
+    "axial_overlap": 9.651999999999987,
+    "collisions": 12,
+    "peak_overlap_mm3": 34.94630128886308
+   }
+  },
+  "fold-counter": {
+   "control": {
+    "shift_mm": [
+     0,
+     0,
+     0
+    ],
+    "pitch_error": -4.256150987203e-12,
+    "axial_overlap": 18.28800000000001,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "separate": {
+    "shift_mm": [
+     0,
+     20,
+     0
+    ],
+    "pitch_error": -4.256150987203e-12,
+    "axial_overlap": -1.711999999999989,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "tighten": {
+    "shift_mm": [
+     -2.685515851691788e-14,
+     0,
+     1.0
+    ],
+    "pitch_error": -1.0000000000042562,
+    "axial_overlap": 18.28800000000001,
+    "collisions": 12,
+    "peak_overlap_mm3": 60.181390021126425
+   }
+  },
+  "K-reverse0": {
+   "control": {
+    "shift_mm": [
+     0,
+     0,
+     0
+    ],
+    "pitch_error": -8.661515948915621e-12,
+    "axial_overlap": 5.334000000000003,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "separate": {
+    "shift_mm": [
+     0,
+     20,
+     0
+    ],
+    "pitch_error": -8.661515948915621e-12,
+    "axial_overlap": -14.665999999999997,
+    "collisions": 0,
+    "peak_overlap_mm3": 0
+   },
+   "tighten": {
+    "shift_mm": [
+     0.18201125538367177,
+     0,
+     -0.9832964471173786
+    ],
+    "pitch_error": -1.0000000000100968,
+    "axial_overlap": 5.334000000000003,
+    "collisions": 12,
+    "peak_overlap_mm3": 22.58336192529202
+   }
+  },
+  "i115": {
+   "shift_mm": [
+    4,
+    -12,
+    0
+   ],
+   "control_inset": 3.7549999999999955,
+   "shifted_inset": -8.245000000000005,
+   "shifted_axis_error": [
+    4.000000000020009,
+    3.9999999999699867
+   ],
+   "shifted_support": [
+    -11.356249999999989,
+    -11.356249999999989
+   ]
+  },
+  "i133": {
+   "shift_mm": [
+    4,
+    12,
+    0
+   ],
+   "control_inset": 3.7549999999999955,
+   "shifted_inset": -8.245000000000005,
+   "shifted_axis_error": [
+    3.999999999979991,
+    3.9999999999979963
+   ],
+   "shifted_support": [
+    -11.356249999999989,
+    -11.356249999999989
+   ]
+  },
+  "i151": {
+   "shift_mm": [
+    4,
+    -12,
+    0
+   ],
+   "control_inset": 3.7549999999999955,
+   "shifted_inset": -8.245000000000005,
+   "shifted_axis_error": [
+    3.9999999999969873,
+    3.999999999998
+   ],
+   "shifted_support": [
+    -11.356249999999989,
+    -11.356249999999989
+   ]
+  },
+  "B-belt-1": {
+   "shift_mm": [
+    4,
+    12,
+    0
+   ],
+   "control_inset": 3.7549999999999955,
+   "shifted_inset": -8.245000000000005,
+   "shifted_axis_error": [
+    4.000000000031001,
+    3.999999999969994
+   ],
+   "shifted_support": [
+    -11.356249999999989,
+    -11.356249999999989
+   ]
+  },
+  "K-belt-1": {
+   "shift_mm": [
+    4,
+    12,
+    0
+   ],
+   "control_inset": 3.7549999999999955,
+   "shifted_inset": -8.245000000000005,
+   "shifted_axis_error": [
+    3.9999999999899956,
+    3.9999999999899956
+   ],
+   "shifted_support": [
+    -11.356249999999989,
+    -11.356249999999989
+   ]
+  },
+  "i097": {
+   "shift_mm": [
+    4,
+    12,
+    0
+   ],
+   "control_inset": 4.238999999999976,
+   "shifted_inset": -7.761000000000024,
+   "shifted_axis_error": [
+    4.000000000030013,
+    3.999999999979991
+   ],
+   "shifted_support": [
+    -11.399999999999977,
+    -11.399999999999977
+   ]
+  },
+  "raised_guard": {
+   "centers": [
+    [
+     187.5177070649352,
+     -5.328764589463361e-15,
+     786.3292365857385
+    ],
+    [
+     152.51783721144736,
+     4.803621397438066e-15,
+     786.4246841609078
+    ]
+   ],
+   "delta_mm": [
+    -34.99986985348784,
+    1.0132385986901427e-14,
+    0.09544757516925984
+   ]
+  },
+  "replacement_pair": {
+   "axes": [
+    [
+     115.17549338349417,
+     207.009999999995
+    ],
+    [
+     115.1754933834955,
+     245.10999999999353
+    ]
+   ],
+   "teeth": [
+    30,
+    30
+   ],
+   "tip_radii": [
+    20.320000000005802,
+    20.320000000006875
+   ],
+   "root_radii": [
+    17.462499999992378,
+    17.46249999999184
+   ],
+   "module": [
+    1.2700000000003626,
+    1.2700000000004297
+   ],
+   "axial_overlap": 18.28800000000001,
+   "axial_ends": [
+    263.652,
+    281.94,
+    263.652,
+    281.94
+   ],
+   "center_distance": 38.099999999998545,
+   "pitch_error": -1.3343992577574681e-11,
+   "depth": 2.540000000014132,
+   "root_clearance": 0.317499999999292,
+   "sampled_profile_gap": 0.03829520165558444,
+   "poses": 24,
+   "clashes": 0,
+   "peak_overlap_mm3": 0
+  }
+ },
+ "scope": "Independent drive, torque, route and entry contact review. No hardware test, durability certification or whole-robot release.",
+ "meshes": {
+  "fold-pinion/fold-wheel": {
+   "axes": [
+    [
+     115.17549338349014,
+     156.20999999999987
+    ],
+    [
+     115.17549338349166,
+     207.01000000000164
+    ]
+   ],
+   "teeth": [
+    20,
+    60
+   ],
+   "tip_radii": [
+    13.970000000000516,
+    39.37000000000023
+   ],
+   "root_radii": [
+    11.11249999999101,
+    36.51249999999078
+   ],
+   "module": [
+    1.2700000000000469,
+    1.2700000000000076
+   ],
+   "axial_overlap": 9.651999999999987,
+   "axial_ends": [
+    240.28400000000002,
+    249.936,
+    240.28400000000002,
+    249.936
+   ],
+   "center_distance": 50.80000000000177,
+   "pitch_error": 1.0800249583553523e-12,
+   "depth": 2.539999999998976,
+   "root_clearance": 0.31750000001047596,
+   "sampled_profile_gap": 0.03910867301216525,
+   "poses": 120,
+   "clashes": 0,
+   "peak_overlap_mm3": 0
+  },
+  "fold-counter/fold-sector": {
+   "axes": [
+    [
+     115.175493383493,
+     207.010000000003
+    ],
+    [
+     115.17549338349198,
+     245.110000000002
+    ]
+   ],
+   "teeth": [
+    20,
+    40
+   ],
+   "tip_radii": [
+    13.9700000000049,
+    26.67000000000078
+   ],
+   "root_radii": [
+    11.112499999993995,
+    23.812499999990255
+   ],
+   "module": [
+    1.2700000000004454,
+    1.270000000000037
+   ],
+   "axial_overlap": 18.28800000000001,
+   "axial_ends": [
+    263.652,
+    281.94,
+    263.652,
+    281.94
+   ],
+   "center_distance": 38.099999999999,
+   "pitch_error": -6.195932655828074e-12,
+   "depth": 2.5400000000066782,
+   "root_clearance": 0.3175000000038466,
+   "sampled_profile_gap": 0.03860916572411468,
+   "poses": 120,
+   "clashes": 0,
+   "peak_overlap_mm3": 0
+  },
+  "K-reverse0/K-reverse1": {
+   "axes": [
+    [
+     174.17399154761148,
+     736.5814408939516
+    ],
+    [
+     183.4201633211015,
+     686.6299813803914
+    ]
+   ],
+   "teeth": [
+    40,
+    40
+   ],
+   "tip_radii": [
+    26.670000000001156,
+    26.67000000000229
+   ],
+   "root_radii": [
+    23.812499999991914,
+    23.81249999999228
+   ],
+   "module": [
+    1.270000000000055,
+    1.270000000000109
+   ],
+   "axial_overlap": 5.334000000000003,
+   "axial_ends": [
+    273.05,
+    278.384,
+    273.05,
+    278.384
+   ],
+   "center_distance": 50.79999999999729,
+   "pitch_error": -5.9898752624576446e-12,
+   "depth": 2.5400000000061524,
+   "root_clearance": 0.3175000000030863,
+   "sampled_profile_gap": 0.03947466768449385,
+   "poses": 120,
+   "clashes": 0,
+   "peak_overlap_mm3": 0
+  }
+ },
+ "fits": {
+  "fold-input/fold-pinion": {
+   "axial_overlap": 9.651999999999987,
+   "radial_clearance": 0.025399999998432676,
+   "phase_error_deg": 2.5135449277513544e-11
+  },
+  "fold-input/fold-race-A": {
+   "axial_overlap": 6.350000000000023,
+   "radial_clearance": 0.025399999998432676,
+   "phase_error_deg": 2.5135449277513544e-11
+  },
+  "fold-jack/fold-wheel": {
+   "axial_overlap": 9.651999999999987,
+   "radial_clearance": 0.025399999998413136,
+   "phase_error_deg": 2.5124791136477143e-11
+  },
+  "fold-jack/fold-counter": {
+   "axial_overlap": 18.28800000000001,
+   "radial_clearance": 0.025399999998413136,
+   "phase_error_deg": 2.5124791136477143e-11
+  },
+  "fold-jack/fold-race-Bi": {
+   "axial_overlap": 3.1750000000000114,
+   "radial_clearance": 0.025399999998413136,
+   "phase_error_deg": 2.5124791136477143e-11
+  },
+  "fold-jack/fold-race-Bo": {
+   "axial_overlap": 6.350000000000023,
+   "radial_clearance": 0.025399999998413136,
+   "phase_error_deg": 2.5124791136477143e-11
+  },
+  "pivot-adapter-L/fold-sector": {
+   "axial_overlap": 18.28800000000001,
+   "radial_clearance": 0.025399999998424683,
+   "phase_error_deg": 2.5139001991192345e-11
+  },
+  "pivot-adapter-L/fold-race-Ci": {
+   "axial_overlap": 6.350000000000023,
+   "radial_clearance": 0.025399999998424683,
+   "phase_error_deg": 2.5139001991192345e-11
+  },
+  "pivot-adapter-L/fold-race-Co": {
+   "axial_overlap": 6.350000000000023,
+   "radial_clearance": 0.025399999998424683,
+   "phase_error_deg": 2.5139001991192345e-11
+  },
+  "pivot-adapter-L/Hinge-L-drive": {
+   "axial_overlap": 1.7018000000000484,
+   "radial_clearance": 0.025399999998424683,
+   "phase_error_deg": 2.5139001991192345e-11
+  },
+  "pivot-adapter-L/i095": {
+   "axial_overlap": 9.144000000000005,
+   "radial_clearance": 0.025399999998424683,
+   "phase_error_deg": 2.5139001991192345e-11
+  }
+ },
+ "journals": {
+  "A": {
+   "max_axis_error": 0.0,
+   "axial_seat": 6.350000000000023,
+   "diametral_clearance": 0.03810000000000002
+  },
+  "Bi": {
+   "max_axis_error": 0.0,
+   "axial_seat": 3.1750000000000114,
+   "diametral_clearance": 0.03810000000000002
+  },
+  "Bo": {
+   "max_axis_error": 2.842170943040401e-14,
+   "axial_seat": 6.350000000000023,
+   "diametral_clearance": 0.03810000000000002
+  },
+  "Ci": {
+   "max_axis_error": 0.0,
+   "axial_seat": 6.350000000000023,
+   "diametral_clearance": 0.03810000000000002
+  },
+  "Co": {
+   "max_axis_error": 0.0,
+   "axial_seat": 6.350000000000023,
+   "diametral_clearance": 0.03810000000000002
+  }
+ },
+ "mounts": {
+  "Hinge-L-dog-1": {
+   "Hinge-L-drive": {
+    "axis_error": 1.1780344282773584e-11,
+    "engagement": 1.7017999999999915
+   },
+   "Hinge-L-root": {
+    "axis_error": 3.7018117280160675e-12,
+    "engagement": 5.8729999999999905
+   }
+  },
+  "Hinge-L-dog1": {
+   "Hinge-L-drive": {
+    "axis_error": 1.3043830727131805e-12,
+    "engagement": 1.7017999999999915
+   },
+   "Hinge-L-root": {
+    "axis_error": 6.330214027213511e-12,
+    "engagement": 5.8729999999999905
+   }
+  },
+  "Hinge-L-cross0-screw": {
+   "Hinge-L-root": {
+    "axis_error": 5.922790337889942e-12,
+    "engagement": 4.190999999999974
+   },
+   "cheekL": {
+    "axis_error": 5.922790337889942e-12,
+    "engagement": 6.0
+   }
+  },
+  "fold-tie0": {
+   "fold-back": {
+    "axis_error": 6.0111915445304476e-12,
+    "engagement": 3.1750000000000114
+   },
+   "i188": {
+    "axis_error": 6.0111915445304476e-12,
+    "engagement": 6.350000000000023
+   },
+   "fold-return": {
+    "axis_error": 2.842170943040401e-14,
+    "engagement": 51.18100000000001
+   }
+  },
+  "Hinge-L-cross1-screw": {
+   "Hinge-L-root": {
+    "axis_error": 1.017929782514024e-11,
+    "engagement": 4.190999999999974
+   },
+   "cheekL": {
+    "axis_error": 1.017929782514024e-11,
+    "engagement": 6.0
+   }
+  },
+  "fold-tie1": {
+   "fold-back": {
+    "axis_error": 0.0,
+    "engagement": 3.1750000000000114
+   },
+   "i188": {
+    "axis_error": 0.0,
+    "engagement": 6.350000000000023
+   },
+   "fold-forward": {
+    "axis_error": 0.0,
+    "engagement": 51.18100000000001
+   }
+  },
+  "Hinge-L-cross2-screw": {
+   "Hinge-L-root": {
+    "axis_error": 7.1787184369431275e-12,
+    "engagement": 4.190999999999974
+   },
+   "cheekL": {
+    "axis_error": 7.1787184369431275e-12,
+    "engagement": 6.0
+   }
+  },
+  "fold-tie2": {
+   "fold-back": {
+    "axis_error": 2.842170943040401e-14,
+    "engagement": 3.1750000000000114
+   },
+   "i188": {
+    "axis_error": 2.842170943040401e-14,
+    "engagement": 6.350000000000023
+   },
+   "fold-forward": {
+    "axis_error": 2.842170943040401e-14,
+    "engagement": 51.18100000000001
+   }
+  },
+  "K-inner": {
+   "error": 5.0009475674916796e-08,
+   "penetration": 4.7625000000000455
+  },
+  "K-seat": {
+   "error": 5.000060899947517e-08,
+   "penetration": 5.554980099999966
+  },
+  "s183/Hinge-L-return": {
+   "gap": 0.0
+  },
+  "Hinge-L-return/i188": {
+   "gap": 0.0
+  },
+  "i188/fold-forward": {
+   "gap": 0.0
+  },
+  "fold-back/fold-forward": {
+   "gap": 2.842170943040401e-14
+  }
+ },
+ "cartridges": {
+  "sku": "WCP-1474",
+  "rated_factor_per_stage": 4,
+  "reference_sha256": "878c22ae957287852d47d9b334530b97afbb91b9bb608202eeff82d6eed2fa8e",
+  "reference_volume_mm3": 48228.04604,
+  "basis": "Local WCP supplier STEP. Each cartridge is one consolidated solid. 4:1 is the catalog assumption. External spur teeth are measured.",
+  "axial_extents": {
+   "fold": [
+    79.81437999100001,
+    191.79450000900601
+   ],
+   "fold-PX-in": [
+    154.43200000000002,
+    173.48200000000003
+   ],
+   "fold-PX-first": [
+    168.882000142,
+    192.532
+   ],
+   "fold-PX-second": [
+    187.932000142,
+    211.582
+   ],
+   "fold-PX-output": [
+    206.98200006,
+    230.632
+   ]
+  },
+  "axis_errors": {
+   "fold": 2.1032064978498966e-12,
+   "fold-PX-in": 0.0,
+   "fold-PX-first": 0.0,
+   "fold-PX-second": 0.0,
+   "fold-PX-output": 0.0
+  },
+  "fold-PX-first": {
+   "axis": [
+    115.17549338349,
+    156.21
+   ],
+   "volume_mm3": 48227.94780725752,
+   "length": 23.649999858
+  },
+  "fold-PX-second": {
+   "axis": [
+    115.17549338349,
+    156.21
+   ],
+   "volume_mm3": 48227.94780725756,
+   "length": 23.649999858
+  },
+  "motor_overlap": 37.362500009006,
+  "gearbox_face_gap": 0.0,
+  "hex_insertion": 12.445999999999998,
+  "socket": {
+   "root_gap": 0.25399995999902103,
+   "flats_engaged": 12.192000039996998,
+   "face_clearance": 0.025399999996691847,
+   "phase_error": 1.9745982626773184e-11
+  }
+ },
+ "ratio": 96.0,
+ "routing": {
+  "i115": {
+   "teeth": [
+    18,
+    18
+   ],
+   "center_distance": 494.99999999999704,
+   "pitch_length": 1079.999999999994,
+   "pitch_residual": -5.9117155615240335e-12,
+   "axial_band": [
+    -314.38,
+    -305.38
+   ],
+   "edge_margins": [
+    0.6437500000000114,
+    0.6437500000000114
+   ],
+   "wrap_deg": [
+    180.0,
+    180.0
+   ],
+   "wrap_axis_errors": [
+    2.451326304149008e-11,
+    2.2719188146292908e-11
+   ],
+   "inside_radii": [
+    13.752,
+    13.752
+   ],
+   "pulley_inset": 1.111249999999984,
+   "belt_inset": 3.7549999999999955,
+   "shield": "cheekR",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 6.342276495794779
+  },
+  "i133": {
+   "teeth": [
+    18,
+    18
+   ],
+   "center_distance": 97.385401965592,
+   "pitch_length": 284.770803931184,
+   "pitch_residual": -0.22919606881600885,
+   "axial_band": [
+    305.38,
+    314.38
+   ],
+   "edge_margins": [
+    0.6437500000000114,
+    0.6437500000000114
+   ],
+   "wrap_deg": [
+    180.0,
+    180.0
+   ],
+   "wrap_axis_errors": [
+    2.412574590961559e-11,
+    1.9674644801235896e-11
+   ],
+   "inside_radii": [
+    13.752,
+    13.752
+   ],
+   "pulley_inset": 1.111249999999984,
+   "belt_inset": 3.7549999999999955,
+   "shield": "cheekL",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 9.898005248178501
+  },
+  "i151": {
+   "teeth": [
+    18,
+    18
+   ],
+   "center_distance": 104.95088207347277,
+   "pitch_length": 299.90176414694554,
+   "pitch_residual": -0.09823585305446159,
+   "axial_band": [
+    -314.38,
+    -305.38
+   ],
+   "edge_margins": [
+    0.6437500000000114,
+    0.6437500000000114
+   ],
+   "wrap_deg": [
+    180.0,
+    180.0
+   ],
+   "wrap_axis_errors": [
+    7.016421534085326e-12,
+    2.735730253429987e-12
+   ],
+   "inside_radii": [
+    13.752,
+    13.752
+   ],
+   "pulley_inset": 1.111249999999984,
+   "belt_inset": 3.7549999999999955,
+   "shield": "cheekR",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 10.958837830002803
+  },
+  "B-belt-1": {
+   "teeth": [
+    18,
+    18
+   ],
+   "center_distance": 129.9999377976095,
+   "pitch_length": 349.999875595219,
+   "pitch_residual": -0.00012440478099051688,
+   "axial_band": [
+    305.38,
+    314.38
+   ],
+   "edge_margins": [
+    0.6437500000000114,
+    0.6437500000000114
+   ],
+   "wrap_deg": [
+    180.0,
+    180.0
+   ],
+   "wrap_axis_errors": [
+    3.9097199361422065e-11,
+    3.1951567043765115e-11
+   ],
+   "inside_radii": [
+    13.752,
+    13.752
+   ],
+   "pulley_inset": 1.111249999999984,
+   "belt_inset": 3.7549999999999955,
+   "shield": "cheekL",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 6.937427126267679
+  },
+  "K-belt-1": {
+   "teeth": [
+    18,
+    18
+   ],
+   "center_distance": 154.99999999999883,
+   "pitch_length": 399.99999999999767,
+   "pitch_residual": -2.3305801732931286e-12,
+   "axial_band": [
+    305.38,
+    314.38
+   ],
+   "edge_margins": [
+    0.6437500000000114,
+    0.6437500000000114
+   ],
+   "wrap_deg": [
+    180.0,
+    180.0
+   ],
+   "wrap_axis_errors": [
+    5.367716548574561e-12,
+    1.0893340855055158e-11
+   ],
+   "inside_radii": [
+    13.752,
+    13.752
+   ],
+   "pulley_inset": 1.111249999999984,
+   "belt_inset": 3.7549999999999955,
+   "shield": "cheekL + Shield-kick-strip",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 5.681599968144573
+  },
+  "i097": {
+   "teeth": [
+    32,
+    25
+   ],
+   "center_distance": 200.34382502747908,
+   "pitch_length": 457.7124313985713,
+   "pitch_residual": -0.28756860142868845,
+   "axial_band": [
+    307.896,
+    313.896
+   ],
+   "edge_margins": [
+    0.6000000000000227,
+    0.6000000000000227
+   ],
+   "wrap_deg": [
+    181.27448223938956,
+    178.7255177604184
+   ],
+   "wrap_axis_errors": [
+    3.4570859329610434e-11,
+    1.4560905257890586e-11
+   ],
+   "inside_radii": [
+    9.931916357881,
+    7.703747154595
+   ],
+   "pulley_inset": 2.666999999999973,
+   "belt_inset": 4.238999999999976,
+   "shield": "Shield-apron-cover",
+   "outside_outline_mm2": 0.0,
+   "outer_edge_margin": 2.3297091348811847
+  }
+ },
+ "inner_faces": [
+  -318.135,
+  318.135
+ ],
+ "motion_basis": "Rotation about Y preserves every measured axial inset. Outline coverage excludes windows and is separate from impact testing.",
+ "shaft_fit": {
+  "i114": {
+   "shaft": "nose",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "i131": {
+   "shaft": "nose",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "i132": {
+   "shaft": "bend",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "i149": {
+   "shaft": "bend",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "i150": {
+   "shaft": "crest",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "B-P0": {
+   "shaft": "crest",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "B-P1": {
+   "shaft": "bridge",
+   "error": 7.105427357601002e-15,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "K-P0": {
+   "shaft": "K-stub",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "K-P1": {
+   "shaft": "kick",
+   "error": 0.0,
+   "overlap": 14.287500000000023,
+   "face": 14.287500000000023
+  },
+  "i096": {
+   "shaft": "tie",
+   "error": 0.0,
+   "overlap": 9.144000000000005,
+   "face": 9.144000000000005
+  }
+ },
+ "motion_occurrences": {
+  "nose-tread": {
+   "origin": [
+    174.17399154761,
+    0.0,
+    736.58144089395
+   ],
+   "span": [
+    50.80000000000001,
+    538.48,
+    50.799999999999955
+   ]
+  },
+  "kick-tread": {
+   "origin": [
+    292.48285636069,
+    0.0,
+    576.49220862757
+   ],
+   "span": [
+    50.799999999999955,
+    538.48,
+    50.799999999999955
+   ]
+  },
+  "bend-tread": {
+   "origin": [
+    78.618395924942,
+    0.0,
+    717.79195816565
+   ],
+   "span": [
+    50.800000000000004,
+    538.48,
+    50.799999999999955
+   ]
+  },
+  "crest-tread": {
+   "origin": [
+    6.781473911786998,
+    0.0,
+    641.27957822831
+   ],
+   "span": [
+    50.8,
+    538.48,
+    50.799999999999955
+   ]
+  },
+  "bridge-tread": {
+   "origin": [
+    -49.41841458781,
+    0.0,
+    524.05519356362
+   ],
+   "span": [
+    50.8,
+    538.48,
+    50.799999999999955
+   ]
+  },
+  "Guard-tube": {
+   "origin": [
+    187.51770706494,
+    0.0,
+    786.3292365857401
+   ],
+   "span": [
+    25.486490136849454,
+    636.27,
+    31.819149607344002
+   ]
+  }
+ },
+ "physics": {
+  "open": [],
+  "trials": {
+   "nominal": {
+    "ratio": 96,
+    "capacityNm": 44.07422950819672,
+    "samples": {
+     "bash": 1032,
+     "nose": 762,
+     "kicker": 282,
+     "bend": 84,
+     "crest": 210,
+     "bridge": 882
+    },
+    "peakN": {
+     "bash": 70.64259772907447,
+     "nose": 85.7108752717791,
+     "kicker": 80.30962901122763,
+     "bend": 15.61299656491375,
+     "crest": 39.65424164673921,
+     "bridge": 36.563820974561025
+    },
+    "maxNormalError": 0.0004998388292491995,
+    "maxDepthError": 0.0004981226984757114,
+    "count": 3252,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 4.856111111111111,
+    "maxTravel": 1,
+    "lastPosition": 1
+   },
+   "raised_guard": {
+    "ratio": 96,
+    "capacityNm": 44.07422950819672,
+    "samples": {
+     "nose": 702,
+     "kicker": 264,
+     "bend": 78,
+     "crest": 204,
+     "bridge": 852
+    },
+    "peakN": {
+     "nose": 83.34548031755475,
+     "kicker": 84.6808091435728,
+     "bend": 17.007335365347174,
+     "crest": 42.71652267688887,
+     "bridge": 36.57603631458157
+    },
+    "maxNormalError": 0.0004992838214477047,
+    "maxDepthError": 0.0004978428770083809,
+    "count": 2100,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 4.858333333333333,
+    "maxTravel": 1,
+    "lastPosition": 1
+   },
+   "half_step": {
+    "ratio": 96,
+    "capacityNm": 44.07422950819672,
+    "samples": {
+     "bash": 2028,
+     "nose": 1554,
+     "kicker": 564,
+     "bend": 174,
+     "crest": 432,
+     "bridge": 1776
+    },
+    "peakN": {
+     "bash": 71.17919949454465,
+     "nose": 85.9500431550571,
+     "kicker": 80.78294756236421,
+     "bend": 14.972965285736178,
+     "crest": 38.4867481711881,
+     "bridge": 36.57133227702406
+    },
+    "maxNormalError": 0.0004998762144765578,
+    "maxDepthError": 0.0004995814819999111,
+    "count": 6528,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 4.843055555555556,
+    "maxTravel": 1,
+    "lastPosition": 1
+   },
+   "normal_return": {
+    "ratio": 96,
+    "capacityNm": 44.07422950819672,
+    "samples": {
+     "bash": 1032,
+     "nose": 762,
+     "kicker": 282,
+     "bend": 84,
+     "crest": 210,
+     "bridge": 882
+    },
+    "peakN": {
+     "bash": 70.64259772906273,
+     "nose": 85.71087527113879,
+     "kicker": 80.30962901241266,
+     "bend": 15.612996561788446,
+     "crest": 39.65424164476043,
+     "bridge": 36.563820974635426
+    },
+    "maxNormalError": 0.0004998402526723567,
+    "maxDepthError": 0.0004981227273965771,
+    "count": 3252,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 6.4944444444444445,
+    "foldStarted": 5.616666666666666,
+    "maxTravel": 1,
+    "lastPosition": 0
+   },
+   "regeared": {
+    "ratio": 48,
+    "capacityNm": 22.03711475409836,
+    "samples": {
+     "bash": 1032,
+     "nose": 660,
+     "kicker": 294,
+     "bend": 78,
+     "crest": 210,
+     "bridge": 888
+    },
+    "peakN": {
+     "bash": 64.71960500267487,
+     "nose": 86.96732520967407,
+     "kicker": 76.15919823334472,
+     "bend": 14.069983870510564,
+     "crest": 40.94158659085274,
+     "bridge": 36.56485476444806
+    },
+    "maxNormalError": 0.0004998308372314852,
+    "maxDepthError": 0.0004997099092527435,
+    "count": 3162,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 12,
+    "foldStarted": 5.616666666666666,
+    "maxTravel": 1,
+    "lastPosition": 1
+   },
+   "low_current": {
+    "ratio": 96,
+    "capacityNm": 17.629691803278693,
+    "samples": {
+     "kicker": 400,
+     "bash": 1192,
+     "nose": 760,
+     "bend": 78,
+     "crest": 210,
+     "bridge": 886
+    },
+    "peakN": {
+     "kicker": 79.0290215706604,
+     "bash": 70.16256861214977,
+     "nose": 87.0841722451413,
+     "bend": 14.87723337836264,
+     "crest": 41.90626634415429,
+     "bridge": 36.56832840853523
+    },
+    "maxNormalError": 0.0004990590749471835,
+    "maxDepthError": 0.00049996391705176,
+    "count": 3526,
+    "captured": 6,
+    "exited": 6,
+    "crossings": 6,
+    "reported": 6,
+    "duration": 12,
+    "foldStarted": 5.616666666666666,
+    "maxTravel": 1,
+    "lastPosition": 1
+   }
+  },
+  "source": {
+   "../drive-load.cjs": "22c8d20cf699b3b1a36b7ddc2e4f83463a3d8227c073f976d19234064ed81354",
+   "../transport.js": "a74a1a7f9693e6ad670542bbcd92d4835af40d4d69356e37a675d4a1fac8d129",
+   "../inboard.cjs": "454d34d2931e6f1c5ded119afee109da639c04b334d7355f7c384145daa3027d",
+   "../fold.cjs": "88dfea326e91bf08fecba286d567f918da0eeafb7e53bed7028abe4ce49ee982",
+   "../hopper.cjs": "76770b11843133ae682523e5ab4e2a8cccc8b8f3c5ec432967f41a0c0d95cda3",
+   "../corners.cjs": "0a93b8a1c7ed884176a037393393c9563940d50104efa93f1982ccf193dc17b5"
+  },
+  "gravity": {
+   "peakNm": 28.05585425599969,
+   "tableMaxErrorNm": 9.033627179633186e-10,
+   "fullNm": 44.07422950819672,
+   "halfNm": 22.03711475409836,
+   "minHoldA": 19.09677462480563
+  }
+ }
+}

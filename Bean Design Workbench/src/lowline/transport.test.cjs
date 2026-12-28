@@ -4,8 +4,8 @@ require('./transport.js')
 const folder=path.join(__dirname,'../../dist/assets/lowline/')
 const traces=process.argv[3]
 if(traces)fs.mkdirSync(traces,{recursive:true})
-const robot=require(folder+'summit-g.json')
-require(folder+'low-vendor.js')
+const robot=require(folder+'summit-h.json')
+require(folder+'low-vendor-h.js')
 assert.deepEqual(robot.transport,{...LowFeed.arch,guard:robot.deployment.contact.guard,foldPivot:findPart('nose').pivot,apronPivot:findPart('apron').pivot})
 function findPart(id){return robot.parts.find(p=>p.id===id)}
 assert.throws(()=>LowFeed.run({dt:0,deployment:robot.deployment}))
@@ -146,7 +146,7 @@ const foldComparison=[48,gear].map(ratio=>{
 const run={inspection,defaults,cases:results,foldComparison}
 if(process.argv[2]){
  run.climb=JSON.parse(fs.readFileSync(process.argv[2])).summary
- fs.writeFileSync(path.join(folder,'results-g.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
+ fs.writeFileSync(path.join(folder,'results-h.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
 }
 console.log('Captured / released / through / time / automatic fallback')
 for(const [k,v] of Object.entries(summary))console.log(k,...v)

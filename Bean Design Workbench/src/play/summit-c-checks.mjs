@@ -2,16 +2,16 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,Vector3} from 'three'
 import {buildSummit,studyMode} from './summit-c.mjs'
-import '../../dist/assets/lowline/low-vendor.js'
-import '../../dist/assets/lowline/low-fabricated-g.js'
+import '../../dist/assets/lowline/low-vendor-h.js'
+import '../../dist/assets/lowline/low-fabricated-h.js'
 
 const dist=path=>readFileSync(new URL('../../dist/'+path,import.meta.url),'utf8')
-const model=JSON.parse(dist('assets/lowline/summit-g.json'))
+const model=JSON.parse(dist('assets/lowline/summit-h.json'))
 const root=buildSummit(model,globalThis.LowFabricated,globalThis.LowVendor)
 const records=root.children.map(body=>body.userData.records[0])
-assert.equal(records.length,1132)
-assert.equal(new Set(records.map(r=>r.studyId)).size,1132)
-assert.equal(records.filter(r=>r.review[2]).length,199)
+assert.equal(records.length,1053)
+assert.equal(new Set(records.map(r=>r.studyId)).size,1053)
+assert.equal(records.filter(r=>r.review[2]).length,175)
 assert.equal(new Set(records.map(r=>r.assembly)).size,12)
 const extent=new Box3().setFromObject(root,true).getSize(new Vector3())
 assert.ok(Math.abs(extent.x-.8255)<.002&&Math.abs(extent.y-.8255)<.002&&Math.abs(extent.z-.80272)<.002,JSON.stringify(extent))
@@ -26,9 +26,9 @@ for(const fraction of [50,100,0,100]){
  }
 }
 assert.deepEqual(['cad','intake','climb','medium','high'].map(studyMode),['cad','feed','high','medium','high'])
-assert.match(dist('play/play.js'),/summit-g\.json/)
+assert.match(dist('play/play.js'),/summit-h\.json/)
 assert.match(dist('play/play.js'),/summit-legacy/)
-console.log('Summit G inspector geometry, assembly groups, suppliers, intake poses and build verified.')
+console.log('Summit H inspector geometry, assembly groups, suppliers, intake poses and build verified.')
 
 assert.equal(model.beltRegister.filter(b=>b.kind==='belt').length,16)
 for (const id of ['Shield-L-liner','Shield-R-liner','Shield-apron-cover','fold-sector','fold-pinion','fold-counter','fold-wheel'])

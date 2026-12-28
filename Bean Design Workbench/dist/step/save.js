@@ -63,7 +63,7 @@
     return await download(button,version[1]?Number(version[1]):undefined)
    }
    const [name,path]=archive||(await (await fetch(new URL('projects.json',root),{cache:'no-cache'})).json())[id]
-   // Summit G is a full, standalone gzip archive, outside the legacy
+   // Summit H is a full, standalone gzip archive, outside the legacy
    // delta catalog. Stream it into a blob without building a second 491 MB array.
    if(id==='summit'){
     const url=new URL('../'+path,root)
@@ -71,9 +71,9 @@
     if(!globalThis.DecompressionStream){a.href=url.href;a.download=name+'.step.gz'}
     else{
      const r=await fetch(url)
-     if(!r.ok)throw Error('Cannot load the Summit G assembly ('+r.status+')')
+     if(!r.ok)throw Error('Cannot load the Summit H assembly ('+r.status+')')
      const file=await new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/step'}}).blob()
-     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('Incomplete Summit G STEP file')
+     if(!(await file.slice(0,64).text()).includes('ISO-10303-21;')||!(await file.slice(-128).text()).includes('END-ISO-10303-21;'))throw Error('Incomplete Summit H STEP file')
      a.download=name+'.step';a.href=URL.createObjectURL(file)
      setTimeout(()=>URL.revokeObjectURL(a.href),60000)
     }

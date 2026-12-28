@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict')
 const path=require('node:path')
 const {verifyRoutes}=require('./inboard.cjs')
-const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
+const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-h.json')))
 const get=id=>m.parts.find(b=>b.id===id)
 const rows=verifyRoutes(m)
 assert.equal(rows.length,6)

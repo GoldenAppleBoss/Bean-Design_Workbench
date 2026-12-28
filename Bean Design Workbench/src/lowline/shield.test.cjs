@@ -3,7 +3,7 @@
 // the actual aluminum front tube may intercept a ray. No belt cover credit.
 'use strict'
 const assert=require('node:assert/strict'),path=require('node:path')
-const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
+const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-h.json')))
 const by=new Map(m.parts.map(p=>[p.id,p])),get=id=>{assert(by.has(id),id);return by.get(id)}
 const U=25.4,rad=Math.PI/180,inch=v=>v/U,near=(a,b,e=.00002)=>assert(Math.abs(a-b)<e,[a,b])
 const tube=get('Guard-tube'),nose=get('nose-tread'),kick=get('kick-tread')
