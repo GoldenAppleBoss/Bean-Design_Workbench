@@ -101,12 +101,21 @@ for (const held of [true, false]) {
     m.ticks++;
     m.t += 1 / 60;
     b.cool -= 1 / 60;
-    const count = b.load;
+    const count = b.load,
+      front = b.hopper.front;
     m.fire(b, p, true);
     m.physics.tick(false);
     if (count !== b.load) rows.push(count - b.load);
-    close(b.hopper.front, desiredWall(b.hopper.angle));
+    // The wall trails the arm at no more than 27 in/s and never backs away.
+    const gap = desiredWall(b.hopper.angle) - front,
+      moved = b.hopper.front - front;
+    assert(
+      Math.abs(moved) < (27 * 0.0254) / 60 + 1e-7 &&
+        Math.abs(gap - moved) < 1e-7 + Math.max(0, Math.abs(gap) - 0.001),
+      "wall moved " + moved + " of " + gap,
+    );
   }
+  close(b.hopper.front, desiredWall(b.hopper.angle));
   assert.deepEqual(rows, held ? [4, 4] : [4, 4, 4]);
   assert.equal(b.load, held ? 4 : 0);
   // Stop feeding at the end of the fixture. A ball in the funnel still

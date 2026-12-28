@@ -69,7 +69,12 @@ console.log(
   "mm",
 );
 assert.equal(room(b), f3.capacity);
-assert.equal(h.crown, f3.rim + f3.stroke);
+// The review load is below capacity, so the net is only partly raised.
+const fill = (f3.reviewLoad - 13) / (f3.capacity - 13);
+assert(
+  Math.abs(h.crown - f3.rim - f3.stroke * fill * (2 - fill)) < 1e-9,
+  "net " + h.crown,
+);
 b.intaking = false;
 b.goal = target;
 let bursts = 0,

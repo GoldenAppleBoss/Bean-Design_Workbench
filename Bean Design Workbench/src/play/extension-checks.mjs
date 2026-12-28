@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { Match, lineup, library } from "./engine.mjs";
 import { pickupFootprint } from "./nose.mjs";
 import { bore, loadCargo } from "./mechanisms.mjs";
+import { f3 } from "./dumper-f3.mjs";
 function solo(id) {
   const slots = lineup("rebuilt");
   slots[0].id = id;
@@ -66,12 +67,16 @@ for (const model of Object.values(library).filter(
   const gap = -3.645 - 0.095 - b.x - b.nose;
   assert(gap > -0.018 && gap < 0.047, model.id + " post " + gap);
   move(-5.67, -1.8);
-  let rise = 0;
+  let rise = 0,
+    lift = 0;
   for (let i = 0; i < 118; i++) {
     step(3);
     rise = Math.max(rise, b.skid);
+    lift = Math.max(lift, b.ride?.lift || 0);
   }
-  assert(b.x > -2.5 && rise > 0.008, model.id + " bump " + rise);
+  assert(b.x > -2.5 && lift > 0.1, model.id + " bump lift " + lift);
+  // The Dumper pitches little enough for its pickup to clear the bump.
+  if (model.id !== "dumper") assert(rise > 0.008, model.id + " bump " + rise);
   if (b.hopper) {
     const count = b.m.cap;
     for (let i = 0; i < count; i++) {
@@ -85,7 +90,12 @@ for (const model of Object.values(library).filter(
       });
     }
     for (let i = 0; i < 75; i++) step(0);
-    assert(b.hopper.crown < (b.m.id === "citrus26" ? 0.733 : 0.65), model.id);
+    const limit =
+      { citrus26: 0.733, dumper: f3.rim + f3.stroke + 0.001 }[b.m.id] ?? 0.65;
+    assert(
+      b.hopper.crown < limit,
+      model.id + " net " + b.hopper.crown + " over " + limit,
+    );
     for (const c of b.cargo)
       assert(
         c.ball.z + 0.075 <=
