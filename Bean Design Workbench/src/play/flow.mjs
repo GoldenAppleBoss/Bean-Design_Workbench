@@ -371,6 +371,7 @@ function substep(b, ax, ay, angular) {
       omega26: 0.086,
       bear26: 0.094,
       windup26: 0.086,
+      downpour: 0.092,
     }[key] ?? (b.remy ? 0.006 : b.darwin ? 0.077 : f3.stroke);
   const fill = clip((b.load - 13) / max(1, b.m.cap - 13), 0, 1);
   const cover = b.transit
