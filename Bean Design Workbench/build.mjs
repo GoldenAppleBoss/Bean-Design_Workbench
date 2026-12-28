@@ -69,7 +69,8 @@ window.__beanAppReady=(async()=>{
  }
 })();
 </script></body></html>`;
-fs.writeFileSync('dist/index.html',shell);
+const guide='<style>'+read('guide.css')+'</style><script>'+read('guide.js')+'</script>';
+fs.writeFileSync('dist/index.html',shell.replace('</body>',()=>guide+'</body>'));
 console.log('Validated',db.robots.length,'dossiers,',Object.keys(db.hostImages).length,'images,',model.master.parts.length,'parts.',app);
 
 for(const n of fs.readdirSync('dist'))if(/^(?:studio|experiments|inter|team|workbench|studies|vault|agent-map)-[a-f0-9]{12}\.(js|css|png|woff2|gz|zip|md)$/.test(n)&&!generated.has(n))fs.unlinkSync('dist/'+n);
