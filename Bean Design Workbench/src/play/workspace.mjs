@@ -39,7 +39,7 @@ export function workspace(stage,stop){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')preferences.open=false})
  const mouse=one('#sensitivity23')
  mouse.value=String(prefs.sensitivity)
- mouse.onchange=()=>{remember({sensitivity:+mouse.value});stage.querySelector('canvas')?.onviewerchange23?.(+mouse.value)}
+ mouse.onchange=()=>{remember({sensitivity:+mouse.value});stage.querySelector('canvas')?.onviewerchange23?.(+mouse.value);one('#physicsStage iframe')?.contentDocument?.querySelector('main canvas')?.onviewerchange23?.(+mouse.value)}
  mouse.onchange()
  for(const el of settings.querySelectorAll('input')){
   el.checked=prefs[el.name]
@@ -54,15 +54,20 @@ export function workspace(stage,stop){
   apply()
  }
  function view(run){
+  document.body.classList.toggle('simulation',run)
   if(!run)stop()
   host.hidden=!run;tools.hidden=run;panel.scrollTop=0
   one('#tabRun').setAttribute('aria-pressed',run);one('#tabInspect').setAttribute('aria-pressed',!run)
  }
  function show(run){
-  view(run)
+  if(!run&&location.protocol!=='file:'){
+   const url=new URL(location.href)
+   url.searchParams.delete('simulation');history.replaceState(null,'',url)
+  }
+  view(run);panel.dispatchEvent(new Event('workspacechange'))
   if(matchMedia('(max-width:1000px)').matches){
    one('#tree').classList.remove('open')
-   panel.classList.toggle('open',true)
+   panel.classList.toggle('open',!run)
   }
  }
  one('#tabRun').onclick=()=>show(true)

@@ -53,7 +53,7 @@ export async function inspect(){
   const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===requested?title:t.name),k,false,k===requested))
   if(k==='summit'&&!window.BIO_LOCAL)pick.add(new Option('heist · Lowline Summit · 716-body archive','summit-legacy',false,legacySummit))
  }
- pick.onchange=()=>location.search='?inspect='+encodeURIComponent(pick.value)
+ pick.onchange=()=>location.search='?inspect='+encodeURIComponent(pick.value)+(document.body.classList.contains('simulation')?'&simulation=1':'')
  if(!m)throw Error('Robot unavailable in this browser.')
  document.title=title+' · CAD inspector'
  const slots=lineup(m.game);slots[0].id=id

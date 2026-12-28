@@ -1,3 +1,4 @@
+import {simulation} from './simulation.mjs'
 import {workspace,timeline,prefs,remember,frameButtons} from './workspace.mjs'
 import {physicsHost} from './physics-host.mjs'
 import {studyReview,manualStudy} from './review-studies.mjs'
@@ -261,7 +262,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const mobile=document.querySelector('#mobileReview')
  mobile.hidden=false
  mobile.onclick=()=>{document.querySelector('#tree').classList.remove('open');panel.classList.toggle('open');panel.scrollTop=0}
- function setPlay(on){playing=on;play.textContent=on?'Pause':active&&time>=active.length-.001?'Replay':time>0?'Resume':'Play';last=null;if(on)wake()}
+ function setPlay(on){playing=on;play.textContent=on?'Pause':active&&time>=active.length-.001?'Replay':'Play';last=null;if(on)wake()}
  function tint(){
   paint()
   if(!ghost||!active)return
@@ -533,11 +534,15 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  if(id==='strata'&&!window.BIO_LOCAL){
   query('.rv-runs').hidden=true;query('.rv-prompt').hidden=true;query('.rv-heading').hidden=true
  }
- const physics=physicsHost(params.get('inspect')==='summit-legacy'?null:id,stage,params,cancel,dock)
- const setView23=workspace(stage,()=>{physics?.close();cancel()})
- document.querySelector('#tabRun').addEventListener('click',()=>physics?.close())
+ let attach
+ const physics=physicsHost(params.get('inspect')==='summit-legacy'?null:id,stage,params,cancel,dock,doc=>attach(doc))
+ const view=workspace(stage,()=>{physics?.close();cancel()})
+ attach=simulation(host,id)
+ const setView23=run=>{view(run);attach(run?document.querySelector('#physicsStage iframe')?.contentDocument:null)}
+
  setView23(!!start||!!physics?.initial)
  if(physics?.initial)physics.open(physics.initial)
  else if(start)select(start)
+ else if(params.has("simulation"))document.querySelector("#tabRun").click()
  return {get active(){return active||physics?.active},inspect(){setView23(false)},select,end,updateManual,refresh(){if(active)frame(time);else updateManual()},stop(){setView23(false)}}
 }

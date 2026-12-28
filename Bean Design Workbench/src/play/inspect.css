@@ -125,3 +125,47 @@ body.no-readouts :is(#badge,#readout,.rv-meta,.rv-pulse){display:none!important}
  body.no-tree #tree{display:none}
  body.no-tree>section{grid-template-columns:minmax(0,1fr) clamp(267px,21vw,328px)!important}
 }
+
+/* One simulation workspace, including embedded studies */
+body:not(.simulation) :is(#studyMode,#simCamera,#simPhase,#simRail),
+.simulation :is(#tree,#views,#tools,#colour,#left,#badge,#readout,.rv-heading,.rv-runs,.rv-meta,.rv-note,.rv-prompt,.rv-close,.physics-options,.phase-track),
+.simulation.physics-active #review,.no-readouts :is(#simPhase,#simReadings){display:none!important}
+.simulation #review .rv-options{position:fixed;left:-200vw;visibility:hidden}
+body.simulation>section{grid-template-columns:minmax(0,1fr) clamp(282px,22vw,330px)!important;grid-template-rows:minmax(0,1fr)}
+.simulation :is(main,#physicsStage:not([hidden])){position:relative;grid-area:1/1;min-width:0;min-height:0;background:#edf3f9}
+.simulation #panel{grid-area:1/2;display:block!important;background:white;padding:16px}
+.simulation #physicsStage iframe{height:calc(100% - 112px)}
+.simulation #review{border:0;margin:0}
+#simCamera,#simPhase{position:absolute;grid-area:1/1;left:12px;z-index:3;display:flex;gap:6px;font-size:12px}
+#simCamera{top:12px}
+#simCamera button,#simPhase{background:#fffffff5;border:1px solid #d2dfed;box-shadow:0 2px 5px #142e490c;padding:6px 10px;font-weight:600}
+#simCamera button:hover{background:#eaf3ff}
+#simPhase{bottom:124px;flex-direction:column;gap:1px;max-width:calc(100% - 24px);border-radius:8px;pointer-events:none}
+#simPhase small{font-weight:400;font-size:11px}
+#simPhase strong{max-height:3em;overflow:hidden}
+#simRail :is(h2,summary){letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:#536d89;margin:0 0 9px;border:0;padding:0}
+#simInputs{display:flex;flex-wrap:wrap;gap:7px 5px}
+#simInputs label{display:grid;width:100%;grid-template-columns:40% minmax(0,1fr);margin:0}
+#simInputs input[type=checkbox]{justify-self:end;width:16px;height:16px}
+#simInputs small{display:block}
+#simRail button{font-size:12px}
+#simInputs button[aria-pressed=true]{background:#e2efff;color:#155fb6}
+#simRestart{margin-top:10px;background:#155fb6;color:white;border-color:#155fb6;font-weight:600}
+#simReadings{border-block:1px solid var(--edge);margin:15px 0;padding:15px 0}
+#simMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#simReadings small,#simReadings strong{display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#simMetrics strong{font-size:17px}
+#simMetrics div:only-child{grid-column:1/-1}
+#simSummary div{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+#simSummary strong{text-align:right;font-size:12px}
+.simulation #reviewDock{z-index:4}
+.simulation #reviewDock output{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simulation #reviewDock strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1000px){
+ body.simulation>section{grid-template-columns:minmax(0,1fr)!important}
+ body.simulation #panel{grid-area:auto;z-index:6}
+ body.simulation #panel:not(.open){display:none!important}
+ body.simulation nav{display:flex!important;justify-content:flex-end}
+ #studyMode{max-width:52vw}
+}
+@media(max-height:540px){#simPhase{display:none}}

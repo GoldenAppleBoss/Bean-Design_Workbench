@@ -18,7 +18,7 @@ const studies={
  strata:['Onyx-27.html',{intake:'Pickup',low:'Cave L1',high:'Cave L2',slot:'Classifier',gem:'Gemstone',climb:'Low climb',summit:'Traversal'}],
  dumper:['Dumper-F3.html',{pickup:'Ground pickup',burst:'Burst',full:'Discharge',load:'Fill & settle',pass:'Pass',close:'Close shot',drop:'Drop',deploy:'Deploy',return:'Return'}]
 }
-export function physicsHost(id,stage,params,stop,standardDock){
+export function physicsHost(id,stage,params,stop,standardDock,attach){
  const recording=recordings[id]
  if(!(studies[id]||recording)||window.BIO_LOCAL)return null
  const [file,modes]=studies[id]||[null,{shot:"Shot study",...(recording.lift?{lift:"Lift study"}:{})}],onyx=id==='strata',low=id==='summit'
@@ -28,12 +28,6 @@ export function physicsHost(id,stage,params,stop,standardDock){
  const runs=box.lastElementChild
  if(recording)box.firstElementChild.textContent='Original studies'
  document.querySelector('#review').prepend(box)
- const menu=document.createElement('select')
- menu.id='solverMode';menu.setAttribute('aria-label','Physics test')
- for(const [mode,name] of Object.entries(modes))menu.add(new Option(name,mode))
- menu.onchange=()=>open(menu.value)
- menu.hidden=true
- document.querySelector('#robot').after(menu)
  const mount=document.createElement('div')
  mount.id='physicsStage'
  mount.hidden=true
@@ -42,7 +36,7 @@ export function physicsHost(id,stage,params,stop,standardDock){
  function close(){
   if(!frame)return
   cancelAnimationFrame(raf);cleanup?.();cleanup=null
-  frame.remove();dock.remove();stage.append(standardDock);menu.hidden=true;mount.hidden=true;frame=null
+  frame.remove();dock.remove();stage.append(standardDock);mount.hidden=true;frame=null;attach(null)
   document.body.classList.remove('physics-active')
   for(const b of runs.children)b.setAttribute('aria-pressed','false')
   const u=new URL(location.href);u.searchParams.delete('run');history.replaceState(null,'',u)
@@ -59,7 +53,7 @@ export function physicsHost(id,stage,params,stop,standardDock){
   document.querySelector('#panel').classList.remove('open')
   document.body.classList.add('physics-active')
   standardDock.remove()
-  mount.hidden=false;menu.hidden=false;menu.value=mode
+  mount.hidden=false
   frame=document.createElement('iframe')
   frame.title=modes[mode]+' physics'
   const current=frame
@@ -71,18 +65,17 @@ export function physicsHost(id,stage,params,stop,standardDock){
  }
  function connect(doc,mode){
   const q=s=>doc.querySelector(s),get=a=>dock.querySelector('[data-act="'+a+'"]')
-  const overlays=doc.createElement('style')
-  overlays.textContent='body.no-readouts :is(#badge,#notice,#readout,.rv-meta,#hud,#legend,.hud,#result,#scores){display:none!important}'
-  doc.head.append(overlays)
-  doc.body.classList.toggle('no-readouts',!prefs.readouts)
   const style=doc.createElement('style')
+  const scene=onyx?'main':'#stage'
+  style.textContent='html,body{margin:0!important;height:100dvh!important;overflow:hidden!important}body{visibility:hidden!important}'+scene+'{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important}'+scene+' canvas{visibility:visible!important}'
+  doc.head.append(style)
+  doc.defaultView.dispatchEvent(new doc.defaultView.Event('resize'))
+  attach(doc)
   if(recording){
    const arc=q('#arc')
    if(!arc)return
    const seconds=mode==='lift'?(id==='climb'?12:4.45):+arc.max
    const end=Math.round(seconds*60)
-   style.textContent='#arc,#clock,#percent,#play,#restart,#zero,#rate{display:none!important}'
-   doc.head.append(style)
    const range=dock.querySelector('input'),speed=dock.querySelector('select')
    const play=get('play')
    let running=prefs.auto,t=0,last=null,previous=-1
@@ -119,17 +112,6 @@ export function physicsHost(id,stage,params,stop,standardDock){
    render(0);raf=requestAnimationFrame(tick)
    return
   }
-  style.textContent='header,nav,footer,#transport,#reviewDock{display:none!important}body{margin:0!important;height:100dvh!important}'+
-   (low?'main{height:100dvh!important}#stage{min-width:0}':
-    onyx?'#tree,.onyxTabs,#tabRun,#tabInspect,.rv-runs,#review .rv-heading{display:none!important}body>section{grid-template-columns:minmax(0,1fr) minmax(235px,27%)!important;height:100dvh!important}main{grid-column:1!important}#panel{grid-column:2!important}':
-    '#left,.tabs,#nav,#test #mode,#test #play,#test #rate{display:none!important}main{display:grid!important;height:100dvh!important;grid-template-columns:minmax(0,1fr) minmax(235px,27%)!important}#stage{grid-column:1!important}#right{grid-column:2!important;width:auto!important}#test .runBar{position:static!important;padding-top:0!important}')
-  style.textContent+=' @media(max-width:820px){body>section,body>main{grid-template-columns:1fr!important}#right,#panel,#side{position:absolute!important;right:0;top:0;bottom:0;width:min(275px,80vw)!important;z-index:8;background:white;overflow:auto;display:none!important}body.options-open :is(#right,#panel,#side){display:block!important}}'
-  doc.head.append(style)
-  doc.defaultView.dispatchEvent(new doc.defaultView.Event('resize'))
-  const more=document.createElement('button')
-  more.textContent='Settings';more.id='solverSettings'
-  more.onclick=()=>doc.body.classList.toggle('options-open')
-  mount.append(more)
   if(onyx){
    for(const el of doc.querySelectorAll('[data-run]'))el.hidden=true
    doc.querySelector('main canvas')?.onviewerchange23?.(prefs.sensitivity)
@@ -205,7 +187,7 @@ export function physicsHost(id,stage,params,stop,standardDock){
   function sync(){
    raf=requestAnimationFrame(sync)
    const s=slider(),btn=play()
-   if(!s||!btn||s.closest('[hidden]')){dock.hidden=true;return}
+   if(!s||!btn||s.closest('[hidden]')){ready=false;dock.hidden=true;return}
    if(onyx&&!framed&&+s.max>1){
     framed=true
     doc.querySelector('main canvas')?.onviewerchange23?.(prefs.sensitivity)
@@ -217,7 +199,7 @@ export function physicsHost(id,stage,params,stop,standardDock){
    }
    dock.hidden=false
    range.max=s.max;range.min=s.min;range.value=s.value
-   const title=btn.textContent.trim()
+   const title=btn.textContent.trim().replace(/^Resume$/,'Play')
    if(title!==get('play').textContent)get('play').textContent=title
    const value=s.value+' / '+s.max+' f  ·  '+(q(low?'#clock':onyx?'#reviewDock output':'#elapsed')?.textContent.split('·').at(-1)||'')
    if(out.textContent!==value)out.textContent=value
@@ -227,7 +209,7 @@ export function physicsHost(id,stage,params,stop,standardDock){
   sync()
   const pause=()=>{if(document.hidden&&/pause/i.test(play()?.textContent))play().click()}
   document.addEventListener('visibilitychange',pause)
-  cleanup=()=>{held.dispose();more.remove();document.removeEventListener('visibilitychange',pause)}
+  cleanup=()=>{held.dispose();document.removeEventListener('visibilitychange',pause)}
  }
  for(const [mode,label] of Object.entries(modes)){
   const btn=document.createElement('button')
