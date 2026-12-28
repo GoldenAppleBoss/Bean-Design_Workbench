@@ -53,8 +53,8 @@
  const launch=document.createElement('button')
  launch.id='learn-open';launch.title='Help and tutorials (?)';launch.setAttribute('aria-label','Help and tutorials');launch.innerHTML=Workbench.glyph('help')
  q('#wb-theme').before(launch)
- const open=()=>{if(!dlg.open){if(document.querySelector('dialog[open]'))return;dlg.showModal()} }
- const hide=()=>{try{localStorage.setItem(key,'1')}catch{};dlg.close()}
+ const open=()=>{if(!dlg.open){if(document.querySelector('dialog[open]'))return;tour?dlg.show():dlg.showModal()} }
+ const hide=()=>{clean();clean=()=>{};remember();dlg.close();tour=false;launch.focus({preventScroll:true})}
  const current=()=>{const path=location.hash.slice(1).split('/');return path[0]==='projects'&&['rosters','new','inspect'].includes(path[1])?(path[1]==='inspect'?'cad-'+path[2]:path[1]):document.body.dataset.page}
  const find=id=>pages.find(p=>p[0]===id)||pages[0]
  const button=(act,text,cls='')=>'<button type="button" class="'+cls+'" data-do="'+act+'">'+text+'</button>'
@@ -66,8 +66,8 @@
   dlg.querySelector('#learn-title').focus({preventScroll:true})
  }
  function help(id=current()){
-  selected=find(id)
-  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','Practice camera')+button('here','This page')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
+  if(tour&&dlg.open)hide();selected=find(id)
+  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','Live CAD tour')+button('here','This page')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
   const input=dlg.querySelector('input')
   input.oninput=()=>list(input.value)
   list('');article()
@@ -85,88 +85,129 @@
   box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page →','learn-hot'):'')+button('nextTopic','Next guide')
   box.scrollTop=0
  }
+ // A nonmodal dialog keeps the highlighted page and its embedded viewer interactive.
  const steps=[
- ['','Welcome to BEAN','Start with a robot, inspect its mechanisms and try the camera. This short tour leaves your work untouched.'],
- ['#tabs [data-route="projects"]','Start with a robot','Robots & projects brings together complete builds. Filter by game, open a robot, then choose its CAD or motion study.'],
- ['#wb-search','Jump to a page','Use Search or Ctrl K (⌘ K on Mac) to find a tool, team or concept without navigating back through menus.'],
- ['camera','Move around a model','Drag to orbit. Scroll or pinch to zoom. Right-drag to pan. Try the buttons below, then Fit to reset.'],
- ['#tabs [data-route="animations"]','See what moves','Choose a motion and watch one handoff. Replay it before changing a setting. For a live match, open Playground.'],
- ['#tabs [data-route="runs"]','Start your own design','In Agent, create a game brief or resume a saved run. In Concept Studio, duplicate a design before experimenting.'],
- ['#learn-open','Help follows you','Open the question mark for the current page, FAQs and every walkthrough. Use This page to return to the guide for your workspace.']]
- function show(i,practice=false){
-  step=i
-  const [sel,title,body]=steps[i],cam=sel==='camera'
-  const visual=cam||i===0
-  mount('<div class="learn-ring"></div><section><header><small>'+(practice?'Camera practice':'Getting started &nbsp; / &nbsp; '+(i+1)+' of '+steps.length)+'</small>'+close+'</header>'+
-   (visual?'<canvas width="680" height="292" aria-label="Interactive robot camera practice"></canvas>':'')+
+ ['projects','', 'Explore the Workbench','Follow a real robot from the catalog to the CAD inspector and a motion test. Next opens each page. Skip or close at any time.'],
+ ['projects','.rg-grid [href="#projects/lowline"], .rg-grid [href*="summit"], .rg-card:has(img[src*="summit"])','Find Lowline','Choose Lowline to continue into its Summit H project.'],
+ ['summit','.hub-action[onclick*="cad-summit"]','Open the assembly','Choose View CAD to inspect Lowline Summit H. The inspector loads the full assembly, so give it a moment.','click'],
+ ['cad-summit','@canvas[data-engine]','Orbit the robot','Drag over the robot with one finger or the left mouse button. Look underneath the frame for the four drive modules.','orbit'],
+ ['cad-summit','@canvas[data-engine]','Zoom into a corner','Point at a wheel and scroll, or pinch with two fingers. Right-drag to pan. Double-click a part to center it.','zoom'],
+ ['cad-summit','@#views [title="View Fit"]','Fit the assembly','Press Fit to frame the robot again. With the viewer focused, F also works.','fit'],
+ ['cad-summit','@#views [title="View Top"]','Check the hopper','Choose Top to see the lid and the two lanes. Use Corner to return to an angled view.','click'],
+ ['animations','#motion-filter','Find a motion','Filter by robot to narrow the list. Next opens Summit’s pickup and shot test.'],
+ ['summit-shot','@#simCamera button:nth-child(2)','Follow the ball','Choose Side, then watch the pickup and shot sequence. Follow the ball from the intake to the belts.','click'],
+ ['playground','@#cam','Change the field camera','Try a different camera in Playground. Compare the view of your robot with the space available around it.'],
+ ['simulation','@#game','Compare match outcomes','Choose a game in Simulation. Keep the schedule and opponents fixed while comparing robot choices.'],
+ ['runs','button[onclick*="create"]','Start a design run','Use the game brief to begin a run. You can return here later to resume one. This tour leaves saved runs alone.'],
+ ['home','select[aria-label="Isolate mechanism"]','Explore a concept','In Concept Studio, isolate a mechanism to see its place in the design. Duplicate the concept before experimenting.'],
+ ['process','[aria-label="Study settings"]','Inspect a study','Open Study settings to check assumptions before running a comparison.'],
+ ['robots','#family','Find design references','Filter the robot library by mechanism family. Select a team to review its evidence.'],
+ ['projects','#learn-open','Return whenever you like','Use the question mark for this page’s guide, FAQs or another live CAD session.']]
+ let practice=false
+ const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
+ function show(i,short=false){
+  clean();clean=()=>{}
+  if(dlg.open&&!tour)dlg.close()
+  step=i;practice=short
+  const [page,selector,title,body,action]=steps[i],inside=selector.startsWith('@')
+  const first=short?3:0,last=short?6:steps.length-1
+  if(document.body.dataset.page!==page||page==='projects'&&location.hash.startsWith('#projects/'))tab(page)
+  mount('<div class="learn-ring" hidden></div><section><header><small>'+(short?'Live CAD':'Site tour')+' · '+(i-first+1)+' / '+(last-first+1)+'</small>'+close+'</header>'+
    '<h2 tabindex="-1" id="learn-title">'+title+'</h2><p>'+body+'</p>'+
-   (cam?'<div class="learn-controls">'+button('orbit','Orbit')+button('pan','Pan')+button('minus','− Zoom')+button('plus','+ Zoom')+button('fit','Fit')+'</div>':'')+
-   (practice?'':'<progress value="'+(i+1)+'" max="'+steps.length+'"></progress>')+
-   '<footer>'+button('close',practice?'Close':'Skip tour')+'<span></span>'+(practice?button('help','Back to help','learn-hot'):(i?button('back','Back'):'')+button('next',!i?'Take the tour →':i===steps.length-1?'Finish':'Next →','learn-hot'))+'</footer></section>','tour')
-  const card=dlg.querySelector('section'),ring=dlg.firstElementChild
-  function position(){
-   const anchor=sel&&!cam?q(sel):null,rect=anchor?.getBoundingClientRect()
-   const r=rect&&rect.width&&rect.x>=0&&rect.right<=innerWidth&&rect.bottom<=innerHeight?rect:anchor?q('#rail-toggle').getBoundingClientRect():null
-   let x=(innerWidth-card.offsetWidth)/2,y=(innerHeight-card.offsetHeight)/2
-   if(r&&r.width&&r.x>=0&&r.bottom+28+card.offsetHeight<innerHeight){
-    Object.assign(ring.style,{display:'block',left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'})
-    x=Math.min(innerWidth-card.offsetWidth-14,Math.max(14,r.left));y=r.bottom+16
-   }else ring.style.display='none'
-   card.style.left=x+'px';card.style.top=y+'px'
+   '<div role="status" class="learn-note"></div><progress value="'+(i-first+1)+'" max="'+(last-first+1)+'"></progress>'+
+   '<footer>'+button('close','Skip tour')+'<span></span>'+(i>first?button('back','Back'):'')+button('next',i===last?'Finish':!i?'Start tour →':action?'Skip step':'Next →','learn-hot')+'</footer></section>','tour')
+  const card=dlg.querySelector('section'),ring=dlg.firstElementChild,note=dlg.querySelector('.learn-note'),next=dlg.querySelector('[data-do=next]')
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let node,frame,doc,anim,disposed=false,done=false,tick,observer,raf
+  const start=performance.now()
+  const ac=new AbortController()
+  const listen=(el,type,fn)=>el.addEventListener(type,fn,{capture:true,signal:ac.signal})
+  function complete(){
+   if(done||disposed)return
+   done=true;note.textContent='✓ '+({orbit:'Orbit gesture detected',zoom:'Zoom gesture detected',fit:'Fit selected'}[action]||'Control selected')
+   next.textContent=i===last?'Finish':'Next →'
   }
-  position();window.addEventListener('resize',position)
-  const stop=visual?camera(dlg.querySelector('canvas'),!cam):()=>{}
-  clean=()=>{stop();window.removeEventListener('resize',position)}
- }
- // Orthographic practice scene. Sort faces by depth as the orbit changes.
- function camera(c,auto){
-  const ctx=c.getContext('2d'),model=[],pts=new Map()
-  function box(x,y,z,a,b,d,color){
-   const v=Array.from({length:8},(_,n)=>[x+(n&1?a:-a),y+(n&2?b:-b),z+(n&4?d:-d)])
-   for(const face of ['0132','4576','0154','2376','0462','1573'])model.push([Array.from(face,k=>v[k]),color])
-  }
-  box(0,0,-.35,1.35,1.12,.19,'#3677e8')
-  box(0,0,-.1,1.19,.96,.08,'#cad9ef')
-  for(const s of [-1,1]){
-   for(const u of [-1,1])box(s*.93,u*.8,-.62,.23,.23,.16,'#60758f')
-   box(-.65,s*.72,.4,.09,.07,.5,'#a4bbda')
-   box(.74,s*.72,.24,.08,.07,.34,'#a4bbda')
-   box(.04,s*.72,.55,.75,.08,.07,'#edf6ff')
-  }
-  box(-.65,0,.88,.17,.84,.13,'#57dec3');box(.75,0,.57,.14,.82,.12,'#57dec3')
-  let yaw=.67,pitch=.47,zoom=1,x=0,y=0,id,prev=0
-  const clamp=(v,l,h)=>Math.min(h,Math.max(l,v))
-  function draw(){
-   ctx.clearRect(0,0,c.width,c.height)
-   zoom=clamp(zoom,.45,2.6);pitch=clamp(pitch,-1.5,1.5);x=clamp(x,-240,240);y=clamp(y,-105,105)
-   const project=([a,b,d])=>{
-    const t=a*Math.sin(yaw)+b*Math.cos(yaw)
-    return [340+x+80*zoom*(a*Math.cos(yaw)-b*Math.sin(yaw)),150+y+80*zoom*(t*Math.sin(pitch)-d*Math.cos(pitch)),t*Math.cos(pitch)+d*Math.sin(pitch)]
+  function place(){
+   const w=innerWidth,h=innerHeight,cw=card.offsetWidth,ch=card.offsetHeight
+   let x=(w-cw)/2,y=selector?h-ch-12:(h-ch)/2
+   ring.hidden=true
+   if(node?.isConnected){
+    const b=node.getBoundingClientRect(),f=frame?.getBoundingClientRect()
+    const l=Math.max(4,(f?.left||0)+Math.max(0,b.left)),t=Math.max(4,(f?.top||0)+Math.max(0,b.top))
+    const r=Math.min(w-4,f?.right??w,(f?.left||0)+b.right),bottom=Math.min(h-4,f?.bottom??h,(f?.top||0)+b.bottom)
+    if(r>l&&bottom>t){
+     ring.hidden=false
+     Object.assign(ring.style,{left:l-3+'px',top:t-3+'px',width:r-l+6+'px',height:bottom-t+6+'px'})
+     const left=l-cw-18,right=r+18
+     if(right+cw<=w-10){x=right;y=(t+bottom-ch)/2}
+     else if(left>=10){x=left;y=(t+bottom-ch)/2}
+     else y=t>h-bottom?10:h-ch-10
+    }
    }
-   model.map(([v,k])=>{const p=v.map(project);return [p,k,p.reduce((s,e)=>s+e[2],0)]}).sort((a,b)=>a[2]-b[2]).forEach(([p,k])=>{
-    ctx.beginPath();p.forEach(([u,v])=>ctx.lineTo(u,v));ctx.closePath();ctx.fillStyle=k;ctx.fill();ctx.strokeStyle='#192f4d';ctx.lineWidth=2;ctx.stroke()
+   card.style.left=Math.max(6,Math.min(w-cw-6,x))+'px'
+   card.style.top=Math.max(6,Math.min(h-ch-6,y))+'px'
+  }
+  const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(place)}
+  function escape(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hide()}}
+  function scenePending(el){return el.tagName==='CANVAS'&&!doc.querySelector('#views [title="View Fit"]')}
+  function bind(){
+   if(!selector)return
+   frame=inside?q('#view iframe'):null
+   const currentDoc=inside?frame?.contentDocument:document
+   if(doc!==currentDoc&&currentDoc&&inside){
+    listen(currentDoc,'keydown',escape);listen(currentDoc,'scroll',refresh)
+    listen(frame.contentWindow,'resize',refresh)
+   }
+   doc=currentDoc
+   const el=doc?.querySelector(inside?selector.slice(1):selector.startsWith('#learn')?selector:'#view '+selector)
+   if(!el?.getBoundingClientRect().width||scenePending(el)){
+    note.textContent=performance.now()-start<9500?inside?'Loading live controls…':'Locating the control…':'Control unavailable. You can go back or continue.'
+    place();return
+   }
+   node=el;note.textContent=''
+   const scene=node.tagName==='CANVAS'
+   if(inside)frame.scrollIntoView({block:'nearest',behavior:'instant'})
+   if(!scene&&node!==launch)node.scrollIntoView({block:'center',inline:'nearest',behavior:reduce?'instant':'smooth'})
+   if(!reduce&&!scene&&node.offsetWidth<innerWidth*.84){
+    const scale=node.offsetWidth<145?1.16:1.05
+    anim=node.animate([{scale:'1'},{scale:String(scale),offset:.65},{scale:String(scale)}],{duration:440,easing:'ease-out',fill:'forwards'})
+    anim.onfinish=refresh
+   }
+   if(i===1)listen(node,'click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+    e.preventDefault();e.stopPropagation()
+    setTimeout(()=>{if(!disposed)show(2)},0)
    })
+   if(action==='click'||action==='fit')listen(node,'click',()=>{
+    complete()
+    if(i===2)setTimeout(()=>{if(!disposed&&document.body.dataset.page==='cad-summit')show(3)},0)
+   })
+   if(action==='fit')listen(doc,'keydown',e=>{if(e.key.toLowerCase()==='f'&&!e.target.closest('input,textarea,select'))complete()})
+   if(scene){
+    const fingers=new Map()
+    let span=0
+    const distance=()=>{const [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+    listen(node,'pointerdown',e=>{fingers.set(e.pointerId,e);if(fingers.size===2)span=distance()})
+    for(const k of ['pointerup','pointercancel','lostpointercapture'])listen(node,k,e=>fingers.delete(e.pointerId))
+    listen(node,'pointermove',e=>{
+     const p=fingers.get(e.pointerId);if(!p)return
+     if(action==='orbit'&&fingers.size===1&&p.button===0&&Math.hypot(p.clientX-e.clientX,p.clientY-e.clientY)>10)complete()
+     if(action==='zoom'&&fingers.size===2){fingers.set(e.pointerId,e);if(Math.abs(distance()-span)>5)complete()}
+    })
+    if(action==='zoom')listen(node,'wheel',e=>{if(e.deltaY)complete()})
+   }
+   observer=new ResizeObserver(refresh);observer.observe(node);observer.observe(card)
+   place()
   }
-  function tick(t){if(prev)yaw+=Math.min(50,t-prev)*.00042;prev=t;draw();id=requestAnimationFrame(tick)}
-  draw();if(auto&&!matchMedia('(prefers-reduced-motion: reduce)').matches)id=requestAnimationFrame(tick)
-  c.oncontextmenu=e=>e.preventDefault()
-  c.onwheel=e=>{e.preventDefault();zoom*=Math.exp(-e.deltaY*.0015);draw()}
-  c.onpointerdown=e=>{cancelAnimationFrame(id);c.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
-  c.onlostpointercapture=e=>pts.delete(e.pointerId)
-  c.onpointermove=e=>{
-   const old=pts.get(e.pointerId);if(!old)return
-   const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY
-   if(pts.size===2){
-    const other=[...pts.values()].find(o=>o!==old),dist=a=>Math.hypot(a.clientX-other.clientX,a.clientY-other.clientY)
-    zoom*=Math.max(1,dist(e))/Math.max(1,dist(old))
-   }else if(e.buttons&2){x+=dx*680/c.clientWidth;y+=dy*292/c.clientHeight}
-   else{yaw+=dx*.012;pitch+=dy*.012}
-   pts.set(e.pointerId,e);draw()
-  }
-  c.action=k=>{if(k==='fit'){yaw=.67;pitch=.47;zoom=1;x=y=0}
-   if(k==='orbit')yaw+=.5;if(k==='pan')x=x>=150?-80:x+50
-   if(k==='plus')zoom*=1.22;if(k==='minus')zoom/=1.22;draw()}
-  return ()=>cancelAnimationFrame(id)
+  listen(window,'resize',refresh);listen(document,'scroll',refresh)
+  place();bind()
+  tick=setInterval(()=>{
+   if(document.body.dataset.page!==page){
+    if(i===2&&document.body.dataset.page==='cad-summit')show(3)
+    else hide()
+   }else if(!node?.isConnected||frame&&(!frame.isConnected||frame.contentDocument!==doc)){anim?.cancel();observer?.disconnect();bind()}
+  },300)
+  clean=()=>{disposed=true;clearInterval(tick);cancelAnimationFrame(raf);observer?.disconnect();anim?.cancel();ac.abort()}
  }
  dlg.onclick=e=>{
   const k=e.target.closest('button')?.dataset.do
@@ -176,20 +217,19 @@
   if(k==='help')return help(selected?.[0])
   if(k==='here')return help()
   if(k==='camera')return show(3,true)
-  if(k==='back')return show(step-1)
-  if(k==='next')return step===steps.length-1?hide():show(step+1)
+  if(k==='back')return show(step-1,practice)
+  if(k==='next')return step===(practice?6:steps.length-1)?hide():show(step+1,practice)
   if(k==='visit'){hide();tab(selected[0]);return}
   if(k.startsWith('topic:')||k==='nextTopic'){
    selected=k==='nextTopic'?pages[(pages.indexOf(selected)+1)%pages.length]:find(k.slice(6))
    const input=dlg.querySelector('input');if(k==='nextTopic')input.value=''
    list(input.value);article();dlg.querySelector('h3').focus({preventScroll:true});return
   }
-  dlg.querySelector('canvas')?.action(k)
+
  }
  dlg.oncancel=e=>{e.preventDefault();hide()}
- dlg.onclose=()=>{clean();try{localStorage.setItem(key,'1')}catch{};launch.focus({preventScroll:true})}
  document.addEventListener('keydown',e=>{
-  if(dlg.open){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}return}
+  if(dlg.open){if(!tour||dlg.contains(e.target))e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}return}
   if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){e.preventDefault();help()}
  },true)
  Workbench.help=launch.onclick=()=>{if(document.body.classList.contains('menu-open'))Workbench.menu();help()}
