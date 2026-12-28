@@ -1,5 +1,7 @@
 # Onyx v27 wrist drive and end effector audit
 
+Historical baseline. See the [WCP jaw update](../jaw/README.md) for current installed parts, guide fit, tension and mass.
+
 Engineering preview. The screenshot shows the A06 wrist leveling drive at its A05 carriage attachment. The A07 gripper has separate jaw timing belts. The replacement leaves those belts and the jaw geometry unchanged.
 
 ![Isolated right drive from installed geometry](wrist.png)

@@ -1,0 +1,22 @@
+{
+  "washer to shaft": {
+    "distance_mm": 5.684341886080802e-14,
+    "common_mm3": 0.0
+  },
+  "washer seat": {
+    "distance_mm": 5.684341886080802e-14,
+    "common_mm3": 0.0
+  },
+  "lower bore": {
+    "distance_mm": 0.025399999998122622,
+    "common_mm3": 0.0
+  },
+  "upper shoulder": {
+    "distance_mm": 5.684341886080802e-14,
+    "common_mm3": 0.0
+  },
+  "stack": {
+    "distance_mm": 0.0,
+    "common_mm3": 0.0
+  }
+}

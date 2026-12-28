@@ -6,7 +6,7 @@ async function load(url){
   const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
   const bytes=await res.arrayBuffer()
   const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3705)throw Error('Onyx assembly incomplete')
+  if(data.items.length!==3697)throw Error('Onyx assembly incomplete')
   return data
  })().catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
@@ -244,7 +244,7 @@ function angles(e,t){
     for (let [r, l] of [["Right", -1], ["Left", 1]]) {
       E[r] = l * (Math.asin(Math.max(-1, Math.min(1, (e.gap - 4.26) / 6.65))) - Math.asin((o.gap - 4.26) / 6.65));
       for (let h = 1; h <= 4; h++) E[r + h] = (e.drop || 0) / 4;
-      E[r + "Spin"] = E[r + "HTD0"] = E[r + "HTD1"] = l*(e.gripAngle??a/1.06), E[r + "Aperture"] = -E[r], E[r + "Lift"] = (e.drop || 0) / .405;
+      E[r + "Spin"] = E[r + "HTD0"] = E[r + "HTD1"] = l*(e.gripAngle??a), E[r + "Aperture"] = -E[r], E[r + "Lift"] = (e.drop || 0) / .405;
     }
     for (let [r, l, h, c, w] of [["Low", 2, "hook", "lean", -1], ["High", 3, "reach", "tilt", 1]]) {
       E[r] = e[c], E[r + "PivotDrive"] = -e[c] * 48 / 18;
