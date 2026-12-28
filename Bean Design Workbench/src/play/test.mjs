@@ -14,6 +14,7 @@ const jobs = [
   ["check-r9.mjs"],
   ["biobean-step-check.mjs"],
   ["autocheck.mjs"],
+  ["bio-retention.mjs"],
   ["../dumper-f3/fuel-check.cjs", "../dumper-f3/model.json.gz"],
   ["../lowline/transport-2910.test.cjs", "--sweep"],
   // Split the full matches by game and seed so none holds up the rest.

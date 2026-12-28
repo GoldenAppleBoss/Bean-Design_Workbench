@@ -25,7 +25,7 @@ const CadProjects=(()=>{
   ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27finish2'},'Live',"Follow the gripper at the top of the Cave."],
   ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27finish2'},'Live',"Inspect the hooks and lift at the low bar."],
   ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27finish2'},'Live',"Follow the climb between bars."],
-  ['bio-intake','BioBean v6.7','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=pair&auto=1'},'3.52 s','Follow two Seeds from the rigid pickup through the fixed receiver into separate metered pockets.'],
+  ['bio-intake','BioBean v6.7','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=pair&auto=1'},'3.54 s','Follow two Seeds from the rigid pickup through the fixed receiver into separate metered pockets.'],
   ['bio-score','BioBean v6.7','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=seed&auto=1'},'3.58 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
   ['bio-door','BioBean v6.7','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
   ['bio-climb','BioBean v6.7','Barn climb','biobean-barn','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=climb&auto=1'},'6.25 s','Lower the four crawlers, drive over the toe and hold on the Barn slope.'],

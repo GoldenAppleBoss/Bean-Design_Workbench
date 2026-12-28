@@ -41,14 +41,14 @@ const { abs, atan2, cos, hypot, min, max, sin, PI, sign } = Math;
 const inch = 0.0254,
   dt = 1 / 60;
 // Drive encoder feedback, in robot-forward m/s. Reduce the head setpoint
-// from 2.15 to 1.90 m/s over the last 1 m/s of approach. No Seed pose,
+// from 2.10 to 1.95 m/s between 1.5 and 2.3 m/s approach. No Seed pose,
 // angle or velocity is available to this controller. Latch the approach
 // setting so only sensed head load triggers recovery on a fast pickup.
 export function intakeTread2910(b) {
   const forward = b.vx * cos(b.a) + b.vy * sin(b.a);
-  return 2.15 - 0.25 * clamp(forward - 2.3, 0, 1);
+  return 2.1 - 0.15 * clamp((forward - 1.5) / 0.8, 0, 1);
 }
-const headRadius = 0.0262,
+const headRadius = 0.02595,
   receiverRadius = 0.0242;
 const zero = () => [0, 0],
   pair = (f) => [f(0), f(1)],
