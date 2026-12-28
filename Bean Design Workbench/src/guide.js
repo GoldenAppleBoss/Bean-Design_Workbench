@@ -105,13 +105,20 @@
  ['projects','#learn-open','Return whenever you like','Use the question mark for this page’s guide, FAQs or another live CAD session.']]
  let practice=false
  const remember=()=>{try{localStorage.setItem(key,'1')}catch{}}
+ // Robot forms are not saved until submitted.
+ const unsaved=()=>{
+  const form=q('.rg-form')
+  return form&&(form.querySelector('.rg-editor:not([hidden])')||[...form.querySelectorAll('input,textarea')].some(el=>el.value!==el.defaultValue))
+ }
  function show(i,short=false){
+  const [page,selector,title,body,action]=steps[i],inside=selector.startsWith('@')
+  const leaving=document.body.dataset.page!==page||page==='projects'&&location.hash.startsWith('#projects/')
+  if(leaving&&unsaved()&&!confirm('Leave this page? Unsaved robot details will be lost.'))return
   clean();clean=()=>{}
   if(dlg.open&&!tour)dlg.close()
   step=i;practice=short
-  const [page,selector,title,body,action]=steps[i],inside=selector.startsWith('@')
   const first=short?3:0,last=short?6:steps.length-1
-  if(document.body.dataset.page!==page||page==='projects'&&location.hash.startsWith('#projects/'))tab(page)
+  if(leaving)tab(page)
   mount('<div class="learn-ring" hidden></div><section><header><small>'+(short?'Live CAD':'Site tour')+' · '+(i-first+1)+' / '+(last-first+1)+'</small>'+close+'</header>'+
    '<h2 tabindex="-1" id="learn-title">'+title+'</h2><p>'+body+'</p>'+
    '<div role="status" class="learn-note"></div><progress value="'+(i-first+1)+'" max="'+(last-first+1)+'"></progress>'+
@@ -214,7 +221,6 @@
   if(!k)return
   if(k==='close')return hide()
   if(k==='start')return show(0)
-  if(k==='help')return help(selected?.[0])
   if(k==='here')return help()
   if(k==='camera')return show(3,true)
   if(k==='back')return show(step-1,practice)
@@ -229,7 +235,12 @@
  }
  dlg.oncancel=e=>{e.preventDefault();hide()}
  document.addEventListener('keydown',e=>{
-  if(dlg.open){if(!tour||dlg.contains(e.target))e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}return}
+  if(dlg.open){
+   if(q('dialog[open]:not(#bean-learn)'))return
+   if(tour&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();Workbench.search();return}
+   if(!tour||dlg.contains(e.target))e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}
+   return
+  }
   if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){e.preventDefault();help()}
  },true)
  Workbench.help=launch.onclick=()=>{if(document.body.classList.contains('menu-open'))Workbench.menu();help()}
