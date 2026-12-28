@@ -7,7 +7,7 @@ function open(){
   req.onupgradeneeded=()=>req.result.createObjectStore('robot')
   req.onerror=()=>reject(req.error)
   req.onsuccess=()=>resolve(req.result)
- })
+ }).catch(e=>{db=null;throw e})
 }
 export async function read(key){
  const conn=await open()

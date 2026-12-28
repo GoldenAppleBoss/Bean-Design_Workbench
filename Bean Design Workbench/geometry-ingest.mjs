@@ -138,7 +138,11 @@ async function editIndex(root,mutate){
  let guard
  for(let i=0;!guard;i++){
   try{guard=await f.open(lock,'wx')}
-  catch(e){if(e.code!=='EEXIST'||i>=100)throw e;await wait(50)}
+  catch(e){
+   if(e.code!=='EEXIST')throw e
+   requireOK(i<100,'Geometry library is locked by '+lock+'. If no import is running, delete that file and retry.')
+   await wait(50)
+  }
  }
  try{
   let manifest={version:1,assets:[]}

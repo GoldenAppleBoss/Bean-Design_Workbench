@@ -56,6 +56,7 @@ class LocalEngine {
   this.ids??=ids;
   const input=JSON.stringify({op,args,archive:archive?Buffer.from(archive).toString('base64'):null,ids:this.ids});
   const r=spawnSync(process.env.BEAN_PYTHON||'python3',['-I','-c',engine,'dist/'+assets['local-python']],{input,encoding:'utf8',maxBuffer:32*1024*1024});
+  if(r.error)throw r.error;
   assert.equal(r.status,0,r.stderr);calls++;
   const data=JSON.parse(r.stdout);
   if(data.archive)data.archive=new Uint8Array(Buffer.from(data.archive,'base64'));
