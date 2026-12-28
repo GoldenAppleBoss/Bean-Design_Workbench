@@ -51,6 +51,7 @@ for(const [id,name]of projects){
  }else{
  const path=cad[id]?.url||('assets/robots/'+id+'-Stowed.step.gz')
  const p=parts[path];bytes=p?await restore(fs.readFileSync('dist/step/'+p.name),p):fs.readFileSync('dist/'+path)
+ if(!p&&path.endsWith('.gz'))bytes=gunzipSync(bytes)
  }
  assert.match(Buffer.from(bytes.subarray(0,64)).toString(),/ISO-10303-21;/)
  assert.match(Buffer.from(bytes.subarray(-128)).toString(),/END-ISO-10303-21;/)

@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {gunzipSync} from 'node:zlib';
 const read=s=>fs.readFileSync('src/'+s+'.js','utf8');
-const ev=read('evidence'),C=Function(ev.slice(ev.indexOf('const Captain='))+';return Captain')();
+const ev=read('evidence'),C=Function('BEAN_GUIDE','DB',read('matrix')+';'+ev+';return Captain')(fs.readFileSync('src/FRC_BEST_PRACTICES.md','utf8'),JSON.parse(gunzipSync(fs.readFileSync('dist/'+JSON.parse(fs.readFileSync('src/assets.json','utf8')).database))));
 let mock={};
 const S=Function('$','const SQUAD_STUDY='+fs.readFileSync('src/squad-study.json','utf8')+';'+read('heist')+read('squad')+';return Squad')(key=>mock[key]??={isConnected:true,innerHTML:''});
 const q=S.defaults;

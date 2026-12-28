@@ -14,9 +14,9 @@ for(const {id} of data.options)assert.equal(data.cases.filter(c=>c.option_id===i
 const src=fs.readFileSync('dist/'+data.files.shot.url,'utf8')
 const ctx=vm.createContext({console:{warn(){},log(){}},devicePixelRatio:1,ResizeObserver:class{observe(){}},Option:class{},document:{getElementById:id=>nodes[id]??={clientWidth:840,clientHeight:440,options:[{}],append(){},add(){},value:id==='camera'?'auto':'0'},querySelectorAll:()=>[]}})
 const nodes={}
-const scripts=Array.from(src.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1])
-vm.runInContext(scripts[0],ctx)
-vm.runInContext("THREE.WebGLRenderer=class {shadowMap={}; setClearColor(){} setPixelRatio(){} setSize(){} render(){} };"+scripts[1],ctx)
+const scripts=Array.from(src.matchAll(/<script(?: data-bean-finish)?>([\s\S]*?)<\/script>/g),m=>m[1])
+for(const s of scripts.slice(0,-1))vm.runInContext(s,ctx)
+vm.runInContext("THREE.WebGLRenderer=class {capabilities={isWebGL2:true}; shadowMap={}; setClearColor(){} setPixelRatio(){} setSize(){} render(){} };"+scripts.at(-1),ctx)
 const evaluate=src=>vm.runInContext(src,ctx)
 assert.equal(evaluate('items.length'),363)
 assert.equal(evaluate('slots.length'),6)
