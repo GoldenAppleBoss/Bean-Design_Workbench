@@ -1,0 +1,125 @@
+{
+  "sha256": "3937e585ef705ca51b07c6ce37303db1e09aba17f9224fe486c1a8aa2da82ab3",
+  "left": [
+    {
+      "id": "P30-SHCS-L0",
+      "centerXZ": [
+        -12.29171747,
+        14.750351930000003
+      ],
+      "fullDepthLigamentIn": 0.21813156963986524,
+      "sampledRadialGapIn": 0.0029814079904346147,
+      "nominalHeadSeatIn2": 0.09845535391855477
+    },
+    {
+      "id": "P30-SHCS-L1",
+      "centerXZ": [
+        -11.50088891,
+        16.08595851
+      ],
+      "fullDepthLigamentIn": 0.2723049979374984,
+      "sampledRadialGapIn": 0.002860221475065816,
+      "nominalHeadSeatIn2": 0.09845535391855477
+    },
+    {
+      "id": "P30-SHCS-L2",
+      "centerXZ": [
+        -9.550033369000001,
+        19.385513720000002
+      ],
+      "fullDepthLigamentIn": 0.37103336900000095,
+      "sampledRadialGapIn": 0.0008930822878651795,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756023504,
+      "tipRecessIn": 0.048720472439763185,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    },
+    {
+      "id": "P30-SHCS-L3",
+      "centerXZ": [
+        -9.548181301,
+        20.260511760000004
+      ],
+      "fullDepthLigamentIn": 0.36918130100000074,
+      "sampledRadialGapIn": 0.0009341864936933536,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756023504,
+      "tipRecessIn": 0.048720472439763185,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    },
+    {
+      "id": "P30-SHCS-L4",
+      "centerXZ": [
+        -9.546329232,
+        21.135509799
+      ],
+      "fullDepthLigamentIn": 0.34549020099999816,
+      "sampledRadialGapIn": 0.0008889045099413906,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756023504,
+      "tipRecessIn": 0.048720472439763185,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    }
+  ],
+  "right": [
+    {
+      "id": "P30-SHCS-R0",
+      "centerXZ": [
+        -12.29171747,
+        14.750351930000003
+      ],
+      "fullDepthLigamentIn": 0.21813156963986524,
+      "sampledRadialGapIn": 0.002927060724157743,
+      "nominalHeadSeatIn2": 0.09845535391855477
+    },
+    {
+      "id": "P30-SHCS-R1",
+      "centerXZ": [
+        -11.50088891,
+        16.08595851
+      ],
+      "fullDepthLigamentIn": 0.2723049979374984,
+      "sampledRadialGapIn": 0.0028693165093635897,
+      "nominalHeadSeatIn2": 0.09845535391855477
+    },
+    {
+      "id": "P30-SHCS-R2",
+      "centerXZ": [
+        -9.550033369000001,
+        19.385513720000002
+      ],
+      "fullDepthLigamentIn": 0.37103336900000095,
+      "sampledRadialGapIn": 0.0008665479777495988,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756299017,
+      "tipRecessIn": 0.048720472437008056,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    },
+    {
+      "id": "P30-SHCS-R3",
+      "centerXZ": [
+        -9.548181301,
+        20.260511760000004
+      ],
+      "fullDepthLigamentIn": 0.36918130100000074,
+      "sampledRadialGapIn": 0.0010464622552570496,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756299017,
+      "tipRecessIn": 0.048720472437008056,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    },
+    {
+      "id": "P30-SHCS-R4",
+      "centerXZ": [
+        -9.546329232,
+        21.135509799
+      ],
+      "fullDepthLigamentIn": 0.34549020099999816,
+      "sampledRadialGapIn": 0.0009349173759657797,
+      "verifiedSeatIn2": 0.044011945477498794,
+      "threadOverlapIn": 0.32627952756299017,
+      "tipRecessIn": 0.048720472437008056,
+      "nominalHeadSeatIn2": 0.04496816819486175
+    }
+  ]
+}

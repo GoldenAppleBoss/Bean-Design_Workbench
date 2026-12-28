@@ -7,6 +7,7 @@ from loads import load
 def main(mesh,ledger):
     case=load(mesh,ledger)
     W=case['movingLb']
+    # Bound the original two-bolt pair alone, without credit for the rear three.
     # Signed projection of the two original Citrus holes about the spindle.
     a=(-12.29171747+12.36,14.75035193-10.94)
     b=(-11.50088891+12.36,16.08595851-10.94)
@@ -32,7 +33,7 @@ def main(mesh,ledger):
     result=dict(boltPitchIn=pitch,oneSideWeightLb=W,boltDemandLbf=bolt,
         boltThreadShearKsi=bolt/(math.pi*.196**2/4)/1000,
         compositeBearingKsi=bolt/(.23622*.25)/1000,bladeBearingKsi=bolt/(.375*.25)/1000,
-        bladeNominalBendingKsi=6*trayTorque/(.375*1.50**2)/1000,
+        bladeNominalBendingKsi=6*trayTorque/(.225*3.0**2)/1000,
         journalSpanIn=span,overhangIn=over,innerBearingLbf=r1,outerBearingLbf=r2,
         peakProjectedBearingPsi=max(r1,r2)/(.5*.25),
         spindleNominalBendingKsi=bend/1000,spindleNominalVonMisesKsi=math.hypot(bend,math.sqrt(3)*torsion)/1000)

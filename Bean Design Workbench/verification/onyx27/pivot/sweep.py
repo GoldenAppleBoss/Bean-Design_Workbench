@@ -22,7 +22,7 @@ O={k:obj(v,t) for k,(v,t,r) in g.items()}
 a=np.array([-12.36,0.,10.94]); stats={}
 def checks(k):
     if k.startswith(('DR-LINK','P30-NUT','P30-SHCS','P30-WASH')):return 1
-    if k.startswith(('DR-MOUNT','P30-OUT','DR-BUSH','P31-','DR-FOOT')):return 2
+    if k.startswith(('DR-MOUNT','P30-OUT','DR-BUSH','P31-','P32-','P33-','DR-FOOT')):return 2
     return 0
 def on_arm(link):
     while link and link!='Frame':

@@ -1,54 +1,50 @@
 # Onyx intake pivot
 
-The two openings visible from above were pockets cut into one part per side, DR-MOUNTL-0 and DR-MOUNTR-0. The lower section supported the spindle. The raised end stopped the intake at stow. The pockets saved weight but left thin, irregular walls above an unsupported strip of plate.
+The moving plate now extends from the deployment spindle past the original two cheek bolts to three more holes in the existing Citrus assembly. Each tower also connects to the front frame rail. The five deployment gears sit in a bolted housing that supports both ends of the idler pins.
 
-| Earlier left pivot | Revised left pivot |
+| Earlier two-bolt connection | Revised five-fastener connection |
 | --- | --- |
-| ![Old milled tower and narrow arm](before.png) | ![Revised tower, solid stop, wider arm and recessed base screws](after.png) |
+| ![Narrow arm at full deployment](before.png) | ![Ribbed load plate spanning the side of the intake](after.png) |
 
-Both views isolate the pivot from the stowed CAD. The surrounding cheek, guard, drive chain and module are omitted for visibility. The stop contacts the wide face of the arm at stow and clears it on deployment.
+These views isolate the left pivot and cheek at full deployment. Rollers, belts, rail and swerve module are omitted for visibility. The three small circles at the long end show the recessed tips of screws installed from inside the cheek.
 
-## Stock and assembly
+## Mechanical connection
 
-| Component | Stock per side | Work required |
-| --- | --- | --- |
-| DR-LINK | 3/8 in 7075-T6 plate, 1.500 in across the main section | Cut the arm profile, broach a 0.3755 in hex and drill the two 0.257 in holes at the original 1.552 in spacing. |
-| DR-MOUNT and P31-OUT | Two 1/4 × 2-1/4 in 6061 plates | Cut the inner to 4.995 in and the outer to 7.310 in with a single upper miter. The open edge relief in the inner plate clears the roller-drive pulley. |
-| P31-FRONT, REAR and CAP | 1/8 in front and rear webs, 1/16 in flush cap | Join both webs to the uprights, cap and base. Leave the rear web set back for pulley clearance. |
-| P31-STOP | 5/8 × 3/4 in 6061 solid bar, 2 in long | Join the ends and rear edge to the outer upright. Keep the weld off the contact face and out of the arm sweep. Finish the two stop faces together. |
-| DR-FOOT | 3/8 × 2-1/4 × 3.630 in 6061 plate | Replace both the old shoe and the thin bridge. Drill two 0.196 in through holes and counterbore 0.350 in diameter × 0.250 in deep. Seat on the original module spacer. |
+1. **Moving plate.** Machine each DR-LINK from 3/8 in 7075-T6 plate. The 3 in root has three triangular pockets cut 0.150 in deep. The three outer pockets are 0.300 in deep. Leave full-depth webs around the pivot and at all five fasteners. Broach the 0.3755 in hex and check both faces against the shaft shoulders. Keep both original 0.257 in cheek holes, two 1/4-28 × 1-1/8 in button screws and load-spreading washers.
+2. **Long joint.** Fit the two original three-hole brackets DR-E248B10-0 and DR-E248B19-0 in 6061-T6. The previous material mapping grouped these with rubber parts. This is a new stock specification for Onyx. The source shape is unchanged. Isolate the aluminum from the composite, seal cut edges and install the three 10-32 socket screws from the counterbored side before the rollers. Use lengths 1-1/2, 1-1/8 and 3/4 in in order from the hinge. Tap only the plate. The [seat check](lap.json) gives 0.326 in nominal overlap and 0.049 in tip recess. Gauge the 0.191 in pass holes against actual thread crests and the assembled hole pattern. The 0.188 in shank model leaves only 0.0015 in nominal radial room.
+3. **Fixed support.** Machine the inner 1/4 × 2-1/4 in and outer 1/4 × 3-3/4 in 6061 uprights. Keep the inboard pulley relief. Join both 1/8 in webs, flush 1/16 in cap, and the 3/8 × 2-1/4 × 3.630 in base in a fixture. The wider mitered ear carries a solid 5/8 × 3/4 × 2 in stop. Finish both stops together. Line-bore after welding and gauge the installed 0.502 in sleeve bores.
+4. **Second frame attachment.** Each P32-TIE uses 1/2 in 6061 plate with 3/16 in relief on each side. Weld both 1.760 in lands under DR-FOOT. Before closing the front rail, install two 1.875 in anti-crush tubes. Fit two 10-32 × 2-1/2 in screws per side from below through existing S0002 rail holes and washers into the gusset. H0478 has two 0.438 in service slots. Seal their edges. The [tie check](tie_fit.json) verifies the rail, plate and clamp contacts. Check actual thread depth, weld quality, heat-affected material, panel access and module screw preload.
 
-These are fabricated supports made from standard stock. Use a fixture, qualify the welds and account for loss of temper in the heat-affected zones. Line-bore each pair of plates after welding, then press the 1/2 × 5/8 × 1/4 in bronze sleeves flush. Gauge the 0.502 in installed bores. The left drive input now runs in sleeves seated directly in both uprights. The separate H0877 housing is retired. Install the recessed module screws before refitting the external panel.
+![Side plate and spindle section](joint.png)
 
-![Section through the left arm and spindle](joint.png)
+## Deployment gearbox
 
-## Where the loads go
+| Earlier exposed train | New removable bearing cover |
+| --- | --- |
+| ![Uncovered idlers on the inboard wall](open.png) | ![Six-screw housing with relief for the intake jackshaft](closed.png) |
 
-- **Weight.** Each arm uses two 1/4-28 × 1-1/8 in button socket screws in the original Citrus cheek, with load-spreading washers and locking nuts. Seal the composite bores and isolate carbon from aluminum. The thin guard receives no bearing credit.
-- **Support.** The 0.500 in journals have 2.260 in between bearing centers, up from 2.035 in. Arm overhang falls from 0.786 to 0.611 in. Four wall edges seat on each base over a combined 1.579 in².
+The X44 chain drive ends 3.266 in from the hinge. The three intermediate gears bridge that offset while preserving direction and the 1:1 transfer. Simply deleting them would break the torque path. A straight drive between the shafts also needs clearance for the existing jackshaft and pulley. This revision keeps the ratio and centers.
+
+Machine P33-CASE from 1/2 in 7075 stock. Its internal pocket encloses the teeth. The side relief clears H0105. Six 8-32 × 5/8 in screws attach the cover to the tower. Line up the three blind idler bores with the tower before final reaming. Each solid 3/16 in steel pin is retained at the tower and supported in the cover. The two unsupported studs and the stepped stud with its screw and washer are retired. Check pin fit and gear float before tightening. The cap and case meet at a flush corner. Dress any projecting weld bead clear of that seam.
+
+The [fit checks](fit.json) cover 43 drive parts and 73 positions across each of four tooth meshes. Minimum gear-to-cover clearance at stow is 0.007 in. The earlier H0879 display mesh intruded into H0880 because its polygonal bore was undersized. The released model re-tessellates the original P0725 STEP sleeve at its existing location. The nominal radial clearance is 0.00025 in. The packed surface and nominal fit are both checked. No collision pair is disabled.
+
 - **Torque.** The existing X44 drives the 16:1 reducer. A one-piece carrier spindle and broached adapter drive the 16T chain sprocket. The chain turns a supported input shaft and five indexed 20T, 24 DP gears drive the left pivot. The output gear and arm engage opposite 3/8 in hex ends on a common spindle. The right spindle is passive. The intake cross tube and cheeks couple the sides. The original roller axes, roller transmission and 2.43 rad deployment travel remain in place.
 - **Retention.** Install the end washers and 10-32 screws against the stack, with 0.001 in nominal relief at each spindle end. Check engagement, face contact and end float before applying threadlocker and torque marks. Threaded holes and purchased fasteners use nominal envelopes. The drawing uses the installed model. It omits thread form and manufacturing tolerances.
 - **Camera mounts.** VIS-L01 and VIS-R12 are full tapped 6061-T6 carriers. The earlier relief cut passed through their mounting region. Both plates now seat on the fixed braces, with eight fasteners per side. The STEP builder converts all 24 camera placements into the native assembly frame. The closest measured hoist belt gap is 0.071 in. See [vision verification](../../../src/onyx-vision/README.md).
 
 The [team study](precedents.md) covers 2056, 1323, 2910 and 604. Onyx adopts separated support planes and a positive output connection. The check below treats one side as carrying the entire intake.
 
-## Strength and limits
+## Loads and limits
 
-The [arm sections](sections.json) compare the installed models at seven heights, including the hex and both bolt holes. With the same alloy, bending stiffness at the stop section (z = 12.90 in) increases by factors of 3.83 and 4.73 about the two axes. Section modulus increases by factors of 2.81 and 3.12. These ratios describe the arm locally. They exclude fastener play and compliance elsewhere in the assembly.
+The [deployed comparison](deployed.md) uses an independent 100 lbf load at one roller end for each direction. The calculated peak plate stress falls from 5.82 to 2.28 ksi in the front case and from 40.20 to 30.41 ksi in the side case. With all five holes bearing, the calculated peak front screw force falls from 348 to 44 lbf. The [section results](deployed.json) include a separate 196 lbf case with the three small screws taking the load first. A locked spindle still sees 84.7 ksi nominal torsional stress under that frontal load. These are static sensitivities, with no claim that a full-speed collision is survivable.
 
-The [one-sided static calculation](support.json) assigns all 6.65 lb of moving parts to one arm. Estimated demand is 25.3 lbf per cheek bolt and 1,549 psi peak projected sleeve pressure. The [horizontal 5g stow calculation](../lean/structural.json) gives 164.6 lbf at a single active stop and 2.17 ksi nominal arm stress, down from 7.67 ksi. Sharing between stops halves the demand. Modeled clearance to the carriage is 0.048 in after allowances. Acceleration in the opposite direction can lift the arms off the stops. A deployed hit needs a separate test.
+The [stowed 5g calculation](../lean/structural.json) gives 192 lbf at one active stop and an estimated 0.0465 in of clearance to the carriage after allowances. The stop can unload in the reverse direction. It provides no support when deployed. The [rail reaction model](tie_load.json) assumes equal axial compliance at all four fasteners on one side. The lateral case peaks near 180 lbf at a module screw. At the worst direction the estimated peak reaches 1,327 lbf. The original module screws have only 0.155 in nominal thread overlap. Verify pullout and spacer rocking. The [unsupported base calculation](rock.json) is a separate case with no credit for the new rail ties.
 
-**The module connection still needs proof.** The [base calculation](rock.json) estimates 8.84 ksi nominal bending stress across the gross section of the revised base versus 96.78 ksi in the previous bridge under the same one-sided 5g load. The model excludes local counterbore stresses and assumes rigid joints. With only one tower active, the fore-aft load needs a 951 lbf screw couple. A separate lateral case gives an estimated 1,575 lbf per screw for the assumed 0.148 in edge lever. These are reaction estimates. The model shows only 0.155 in nominal thread overlap in each module. Check actual tapped depth, screw material, preload, pullout, spacer rocking and weld integrity on a restrained fixture. No impact rating is established.
+The [drive calculation](support.json) uses 8.16 lb of moving parts. With 72.5% assumed efficiency, peak static support takes 8.37 N·m or approximately 53.7 A. The Inspector uses simplified gravity and a 32 A limit. Its successful playback cannot establish lift capacity. The tooth, journal and spindle estimates omit fatigue and shock. Measure breakaway torque, holding current, heating, impact deflection, screw movement and permanent set on a restrained mechanism. The elevator still exceeds the earlier [full-extension sway limits](../lean/loads.md). The [mass estimate](../lean/README.md) exceeds the 110 lb design target.
 
-**Lifting capacity remains unverified.** The [drive calculation](loads.py) uses the [component ledger](../lean/mass.csv) and mesh centroids. Peak static demand is 7.16 N·m at 104.6° or about 45.1 A with 72.5% assumed efficiency. Using the maximum radius for every part gives 58.3 A. The Inspector uses simplified gravity and a 32 A command limit. At 60 A the calculated 9.22 N·m output gives 99.6 ksi nominal Lewis tooth stress. Measure breakaway torque, current, tracking and heating through the stroke before choosing a current limit. Verify gear material, spindle transitions, fatigue, retention and fastener preload.
+## Verification
 
-The four single-piece elevator rails still exceed the earlier [5g lateral displacement limits](../lean/loads.md).
+Follow the [rebuild instructions](../lean/README.md). The [281-position sweep](sweep.py) covers the moving side plates and fixed supports. Only the intended stop contacts occur at stow. The [base clearance check](travel.json) projects every vertex onto additional separating axes when a world-aligned box is too coarse. Its lower bounds are 0.105 in to the moving intake and 0.314 in to the chain. The [Inspector logs](../scoring-results.json) cover all 43 scenarios.
 
-## Reproducing the checks
-
-Follow the [rebuild instructions](../lean/README.md). Run `python verification/onyx27/pivot/web_section.py` from the Workbench directory with commit 1c69d50 available. Regenerate the drawing with `python verification/onyx27/pivot/drawing.py src/crystal/onyx-r9.bin joint.png`.
-
-- [Drive fit](fit.json) covers four gear pairs at 73 positions each and the installed seating surfaces.
-- [Assembly checks](assembly.json) cover the base, tool access, chain, screw stack and adjacent solids. The closest unrelated part to either base is 0.040 in away.
-- [Arm sweep](sweep.py) tests 281 positions from stow to 2.43 rad. The only arm-to-tower contacts are the stops at stow. The [moving chain and tray check](travel.json) uses conservative bounding boxes against the fixed bases. The separate carriage sweep checks 695 moving parts against 192 stowed intake parts.
-- [Inspector results](../scoring-results.json) record pickup, scoring and climbing on the released geometry. Each of the four deployment gear shafts uses its actual angle during self-collision tests. The Citrus roller locations, transmissions, motor commands and success criteria are unchanged.
+From the Workbench directory run `python verification/onyx27/pivot/deployed.py` with b074d61 available locally. For the drawing run `python verification/onyx27/pivot/drawing.py src/crystal/onyx-r9.bin joint.png`. The archived [web comparison](sections.json) applies only to the two previous constant-thickness arms.

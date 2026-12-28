@@ -10,7 +10,7 @@ const Hub=(()=>{
  const dumperViewer='play/Dumper-F3.html'
  const dumperStep=dumperViewer+'?export=step'
  const projects=[
-  ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3572],
+  ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3597],
   ['biobean','BioBean v6.4','beforeCore','Opposed roller and belt intake, tapered internal guides, two Seed pockets and a tilting rear launcher.','biobean',typeof BIOBEAN_SOLIDS==='number'?BIOBEAN_SOLIDS:null],
   ['summit','Lowline Summit F','Hero Heist','Six-ball Mystic with a powered transfer, paired shooter and fold-flat climber.','summit',1060],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
@@ -23,13 +23,13 @@ const Hub=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
-  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27brace'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
-  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27brace'},'Live',"Inspect the lift, pitch and release at the lower level."],
-  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27brace'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
-  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27brace'},'Live',"Check the transfer into the Classifier."],
-  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27brace'},'Live',"Follow the gripper at the top of the Cave."],
-  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27brace'},'Live',"Inspect the hooks and lift at the low bar."],
-  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27brace'},'Live',"Follow the climb between bars."],
+  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27rib'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
+  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27rib'},'Live',"Inspect the lift, pitch and release at the lower level."],
+  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27rib'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
+  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27rib'},'Live',"Check the transfer into the Classifier."],
+  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27rib'},'Live',"Follow the gripper at the top of the Cave."],
+  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27rib'},'Live',"Inspect the hooks and lift at the low bar."],
+  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27rib'},'Live',"Follow the climb between bars."],
   ['bio-intake','BioBean v6.4','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.4&run=pair&auto=1'},'3.53 s','Fill the rear pocket, stop the meter and bring a second Seed over the bumper.'],
   ['bio-score','BioBean v6.4','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.4&run=seed&auto=1'},'4.42 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
   ['bio-door','BioBean v6.4','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.4&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
@@ -132,7 +132,7 @@ const Hub=(()=>{
  const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-F.step.gz'},biobean:{url:'play/BioBean-v6.4.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
-  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html?v=27brace" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,572 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
+  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html?v=27rib" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,597 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
  async function exportStep(button,id){
@@ -164,7 +164,7 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-f.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html?v=27brace':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-f.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html?v=27rib':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
   const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit F'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
@@ -281,7 +281,7 @@ const Hub=(()=>{
     <h2>Engineering preview</h2><p>Test the slapdown, transfer and handoff with a 3.851 lb crystal. Drag to reposition the crystal. Enable field elements to run the Mine, scoring fixtures or climb rungs. Clear it for an open-floor test.</p><p>Match play shares the CAD model and joint geometry. Use the physics inspector for contact tests. Cycle time, structural strength and drive loads need physical validation.</p>
     <div class="hf-actions">${jump('strata-intake','Test intake','play','primary')+jump('strata-summit','Traversal','play')}<a class="hub-action" href="assets/robots/strata-design.md" download>Design record</a><a class="hub-action" href="assets/robots/r9-parts.csv" download="1833-26o-0000-Onyx-v27.csv">Parts CSV</a><button class="hub-action" onclick="BeanStep.full(this)">Archive · R14 STEP</button></div></div>
     <button class="hf-stage" aria-label="Inspect BEAN Onyx v27" onclick="tab('cad-strata')">${cover('strata','Onyx v27')}</button></section>
-    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>CAD dry estimate</dt><dd title="Wiring, radio and main breaker still to be weighed">109.82 lb</dd></div><div><dt>CAD assembly</dt><dd>3,572 placements</dd></div></dl>
+    <dl class="bio-metrics"><div><dt>Frame</dt><dd>26 × 26 in</dd></div><div><dt>Stowed height</dt><dd>41.85 in</dd></div><div><dt>CAD dry estimate</dt><dd title="Wiring, radio and main breaker still to be weighed">112.21 lb</dd></div><div><dt>CAD assembly</dt><dd>3,597 placements</dd></div></dl>
     <div class="hub-reels">${cards}</div>
     <section class="bio-notes"><div><h2>Independent ranking points</h2><p>Two rings through the opposing Classifier earn Coopertition. Four matching stacks earn Color-Sort. Allow 24 seconds for the trip and one matched preload, and the 15 remaining placements must average 6.4 seconds each.</p></div><div><h2>Cave Exit</h2><p>A leave and climb yield 22 movement points. Two partner leaves reach 26. Keep the exit lane clear and reserve the final 15 seconds for the hooks. Use the top cone and center placement controls when pursuing the Gemstone instead.</p></div></section>
     <p class="bio-caveat">These strategy estimates predate the current revision. Validate the reach envelope and assembled weight separately.</p>

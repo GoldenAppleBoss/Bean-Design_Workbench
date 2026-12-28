@@ -381,8 +381,9 @@ def evaluate_post(tray):
         force=torque/arm/count
         tilt=(torque/count+tray['mass_kg']*5*g0/N*4.6/count)*4.6/(E*I)
         # Lower fastener is nearest the stop. Bound bending with the
-        # 1.50 in wide straight throat and its actual plate thickness.
-        k=.375*1.50**3/12
+        # 3 in root and only the .225 in floor under its reliefs.
+        # Omit the full-depth triangular ribs and all rear fasteners.
+        k=.225*3.0**3/12
         extension=3.81-arm
         blade=force*extension**3/(3*E*k*3.81)
         # Stop bar and the narrowest .75 x .25 upper extension in series.
@@ -396,7 +397,7 @@ def evaluate_post(tray):
         overhang=(13.54872+13.17372)/2-12.75
         journal=force*overhang**2/(3*29e6)*(span/(np.pi*.5**4/64)+overhang/(np.pi*.375**4/64))
         elastic=7.37*(tilt+blade+(journal+land)/arm)
-        yield_screen=force*extension*(1.50/2)/k
+        yield_screen=force*extension*(3./2)/k
         tray['two_stops' if count==2 else 'single_stop']=dict(reaction_lbf=force,arm_in=arm,
             strap_bend_screen_psi=yield_screen,post_I_in4=I,elastic_normal_in=elastic,
             post_bend_psi=(torque+tray['mass_kg']*5*g0/N*4.6)*max(x0+12.96,-10.71-x0)/count/I,

@@ -118,8 +118,13 @@ def assembly(out,viewer):
     group('T0077','PIV-WASHER-INPUT-OUT')
     group('P31-OUT-L','PIV-BUSH-INPUT-1')
     group('H0879','H0878')
-    group('H0880','PIV-IDLER-WASHER','PIV-IDLER-SCREW')
-    group('PIV-IDLER-SCREW','PIV-IDLER-WASHER')
+    group('DR-MOUNTL-0','P33-CASE')
+    # Shared flush corner only. Verify both separating planes explicitly.
+    assert abs(ext['P33-CASE'][1][1]-ext['P31-CAP-L'][0][1])<1.e-6
+    assert abs(ext['P33-CASE'][1][2]-ext['P31-CAP-L'][0][2])<1.e-6
+    group('P31-CAP-L','P33-CASE')
+    for i in range(len(COVER_BOLTS)):
+        group('P33-CASE-BOLT-'+str(i),'DR-MOUNTL-0','P33-CASE')
     group('T0335','T0337','T0339','T0341','T0078','PIV-SCREW-OUTPUT')
     group('T0343','T0334','PIV-BUSH-OUTPUT-0','PIV-BUSH-OUTPUT-1')
     group('T0076','T0078','PIV-WASHER-OUTPUT')
@@ -133,17 +138,17 @@ def assembly(out,viewer):
             checked[pair(k,q)]=dist(k,q)
     for p in seats:
         assert checked[p]<.00006,(p,checked[p])
-    # Existing idler's display mesh approximates its .188 bore with a polygon.
-    # Compare the actual nominal ID and OD instead of treating a facet as metal.
+    # Check both the original sleeve bore and the re-tessellated installed fit.
     c=np.asarray(AXES[1])
     liner=cq.importers.importStep(str(out/'native'/'H0879.step')).val()
     bore=min(e.radius()/MM for e in liner.Edges() if e.geomType()=='CIRCLE')
-    assert np.linalg.norm(np.asarray(rows['H0879'][5])[::2]-c)<1.e-6
+    assert np.linalg.norm(xyz['H0879'][:,::2]-c,axis=1).min()>.09399
     stud=np.linalg.norm(xyz['H0880'][:,::2]-c,axis=1)
     clearance=bore-stud[(xyz['H0880'][:,1]<10.364)].max()
     assert clearance>.00024,clearance
+    assert checked[pair('H0879','H0880')]>.0002
     for p,val in checked.items():
-        if p in seats or p==pair('H0879','H0880'):continue
+        if p in seats:continue
         assert val>0,(p,val)
     for i in range(2):
         assert abs(checked[pair(f'PIV-BUSH-INPUT-{i}','T0093')]-.001)<.00006
@@ -154,6 +159,10 @@ def assembly(out,viewer):
             assert abs(checked[pair(part,'DR-PIN'+side+'-0')]-.001)<.00006
         assert abs(checked[pair('DR-LINK'+side+'-0','DR-PIN'+side+'-0')]-.00025)<.00002
         assert max(abs(xyz['PIV-SCREW-'+side+'-OUT'][:,1]))<13.70
+    for key in ('H0880','DR-PIN0-0','DR-PIN1-0'):
+        assert abs(checked[pair('P33-CASE',key)]-.00025)<.00002
+    for key in GEARS:
+        assert checked[pair('P33-CASE',key)]>.006
     return dict(driveParts=len(edited),neighborsAfterBroadPhase=len(checked),seats=len(seats),
                 idlerNominalRadialClearanceIn=clearance,unexpectedStowedContacts=0)
 

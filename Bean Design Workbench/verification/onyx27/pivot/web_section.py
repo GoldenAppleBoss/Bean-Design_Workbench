@@ -1,4 +1,4 @@
-"""Compare the arm sections in two installed Onyx meshes, including both bores.
+"""Historical comparison of the two constant-thickness arms, before ribbing.
 Run from the Workbench root with python web_section.py [new onyx-r9.bin].
 The earlier shape is read from the last released model in Git.
 """
@@ -31,7 +31,7 @@ def section(tri,h):
     return np.asarray([area,Ix,Iy,Ix/(pieces[0][2]/2),Iy/max(max(X-cx,cx-x) for x,X,t in pieces)])
 if __name__=='__main__':
     ref=geometry(subprocess.check_output(['git','show','1c69d50:./src/crystal/onyx-r9.bin']))
-    new=geometry(Path(sys.argv[1] if len(sys.argv)>1 else 'src/crystal/onyx-r9.bin').read_bytes())
+    new=geometry(Path(sys.argv[1]).read_bytes() if len(sys.argv)>1 else subprocess.check_output(['git','show','b074d61:./src/crystal/onyx-r9.bin']))
     for h in (10.94,11.30,11.78,12.90,14.03,14.75035193,16.08595851):
         a,b=section(ref,h),section(new,h)
         label=('area_in2','Ix_in4','Iy_in4','Sx_in3','Sy_in3')

@@ -75,6 +75,8 @@ def assess(out,tower,g):
                 separation=query(obj,m)
                 if k in screws:
                     assert abs(separation)<1e-5,(k,separation)
+                elif k=='P32-TIE-'+side:
+                    assert separation<1e-5
                 elif k==spacer:
                     assert abs(separation)<.00051,(k,separation)
                 else:

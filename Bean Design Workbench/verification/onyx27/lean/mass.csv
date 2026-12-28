@@ -189,13 +189,13 @@ DR-E244B0-0,A09,.375  Round ID .875  OD Radial Bearing  217-3239,Steel,0.130649,
 DR-E245B0-0,A09,18T HTD5 9mm pulley DR-E245B0-0,Acetal,0.790312,0.0402581,-0.0368319,Retained mesh at 1410 kg/m3
 DR-E246B0-0,A09,1678-24-P-0813,6061-T6,0.111896,0.010915,0.0,CAD 2700 kg/m3
 DR-E247B0-0,A09,6455K43_Plastic Ball Bearing,Steel,0.007449,0.002113,0.0,CAD 7850 kg/m3
-DR-E248B10-0,A09,Citrus E0800 body 10,Black rubber,3.89787,0.168983,0.0,CAD 1200 kg/m3
+DR-E248B10-0,A09,"Citrus three-hole cheek bracket, tapped arm seat",6061-T6,3.89787,0.3802126,0.2112296,Retained mesh at 2700 kg/m3
 DR-E248B12-0,A09,Bias reinforced hollow hex DR-E248B12-0,CFRP hollow hex,4.598399,0.2624818,-0.1860632,Retained mesh at 1580 kg/m3
 DR-E248B13-0,A09,Citrus E0800 body 13,Black rubber,0.320301,0.013886,0.0,CAD 1200 kg/m3
 DR-E248B14-0,A09,Side-drive guard DR-E248B14-0,Quasi-isotropic CFRP,2.574677,0.144175,-0.106968,Retained mesh at 1550 kg/m3
 DR-E248B15-0,A09,Citrus E0800 body 15,Black rubber,0.207163,0.008981,0.0,CAD 1200 kg/m3
 DR-E248B18-0,A09,Cross tube DR-E248B18-0,CFRP tube,4.709572,0.2637233,-0.1956657,Retained mesh at 1550 kg/m3
-DR-E248B19-0,A09,Citrus E0800 body 19,Black rubber,3.897859,0.168983,0.0,CAD 1200 kg/m3
+DR-E248B19-0,A09,"Citrus three-hole cheek bracket, tapped arm seat",6061-T6,3.897859,0.3802115,0.2112285,Retained mesh at 2700 kg/m3
 DR-E248B2-0,A09,Citrus E0800 body 2,6061-T6,0.183635,0.017912,0.0,CAD 2700 kg/m3
 DR-E248B20-0,A09,Citrus E0800 body 20,6061-T6,0.87184,0.085043,0.0,CAD 2700 kg/m3
 DR-E248B21-0,A09,Citrus cheek DR-E248B21-0,Quasi-isotropic CFRP,10.169973,0.5694911,-0.4225259,Retained mesh at 1550 kg/m3
@@ -223,15 +223,15 @@ DR-INSERT5-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m
 DR-INSERT6-0,A09,Bonded wheel insert,6061-T6,0.087765,0.008561,0.0,CAD 2700 kg/m3
 DR-INSERT7-0,A09,Bonded wheel insert,6061-T6,0.168071,0.016394,0.0,CAD 2700 kg/m3
 DR-KICK-0,A09,1678 P-0816 full width roller,Polycarbonate,5.690791,0.246711,0.0,CAD 1200 kg/m3
-DR-LINKL-0,A09,"3/8 in plate intake pivot arm, 1-1/2 in web",7075-T6,3.3709646,0.3422125,0.2795885,STEP at 2810 kg/m3
-DR-LINKR-0,A09,"3/8 in plate intake pivot arm, 1-1/2 in web",7075-T6,3.3709646,0.3422125,0.2795885,STEP at 2810 kg/m3
+DR-LINKL-0,A09,"Ribbed intake side plate, 3/8 stock and 3 in root",7075-T6,8.3686149,0.8495625,0.7869385,STEP at 2810 kg/m3
+DR-LINKR-0,A09,"Ribbed intake side plate, 3/8 stock and 3 in root",7075-T6,8.3686149,0.8495625,0.7869385,STEP at 2810 kg/m3
 DR-LUGL-0,A09,Shoulder spacer L,7075-T6,0.0458563,0.0046552,-0.0050538,STEP at 2810 kg/m3
 DR-LUGR-0,A09,Shoulder spacer R,7075-T6,0.0458563,0.0046552,-0.0050538,STEP at 2810 kg/m3
 DR-MID-0,A09,1678 P-0817 full width roller,Polycarbonate,5.571178,0.241526,0.0,CAD 1200 kg/m3
-DR-MOUNTL-0,A09,"Inboard pivot plate, 1/4 x 2-1/4",6061-T6,2.1926954,0.2138836,-0.9774434,STEP at 2700 kg/m3
+DR-MOUNTL-0,A09,"Inboard pivot plate, 1/4 x 2-1/4",6061-T6,2.1880377,0.2134293,-0.9778977,STEP at 2700 kg/m3
 DR-MOUNTR-0,A09,"Inboard pivot plate, 1/4 x 2-1/4",6061-T6,2.3113331,0.225456,-0.970805,STEP at 2700 kg/m3
-DR-PIN0-0,A09,Headed idler spindle 0,4340 Q&T,0.0127222,0.003608,0.000673,STEP at 7850 kg/m3
-DR-PIN1-0,A09,Headed idler spindle 1,4340 Q&T,0.0127222,0.003608,0.000673,STEP at 7850 kg/m3
+DR-PIN0-0,A09,"3/16 ground gear pin, supported at each end",4340 Q&T,0.0146342,0.0041502,0.0012152,STEP at 7850 kg/m3
+DR-PIN1-0,A09,"3/16 ground gear pin, supported at each end",4340 Q&T,0.0146342,0.0041502,0.0012152,STEP at 7850 kg/m3
 DR-PINL-0,A09,Ground dual-journal spindle L,4340 Q&T,0.5634725,0.1598004,0.0632784,STEP at 7850 kg/m3
 DR-PINR-0,A09,Ground dual-journal spindle R,4340 Q&T,0.5634725,0.1598004,0.0632784,STEP at 7850 kg/m3
 DR-ROOT-0,A09,Compliant transfer wheel,Green urethane,1.112149,0.048215,0.0,CAD 1200 kg/m3
@@ -661,7 +661,7 @@ H0472,A08,Lower guide runner,P0539,0.004277,0.000147,0.0,R14 material 950 kg/m3
 H0473,A08,Lower guide runner,P0539,0.004277,0.000147,0.0,R14 material 950 kg/m3
 H0474,A08,Lower guide runner,P0539,0.004277,0.000147,0.0,R14 material 950 kg/m3
 H0475,A08,Lower guide runner,P0539,0.004277,0.000147,0.0,R14 material 950 kg/m3
-H0478,A01,"Co-cured bellypan, continuous underside and ribbed free bays",Insulated carbon / epoxy grid laminate,13.2332251,0.788833,-1.369794,STEP at 1650 kg/m3
+H0478,A01,"Co-cured bellypan, continuous underside and ribbed free bays",Insulated carbon / epoxy grid laminate,13.2218186,0.788153,-1.370474,STEP at 1650 kg/m3
 H0479,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0.000664,0.0,CAD 4200 kg/m3
 H0480,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0.000664,0.0,CAD 4200 kg/m3
 H0481,A01,1/8 in blind rivet Â· set grip 0.0945 in,Aluminum / steel,0.004375,0.000664,0.0,CAD 4200 kg/m3
@@ -905,8 +905,8 @@ H0874,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
 H0875,A07,8-32 x 0.375 SHCS,Alloy steel,0.014066,0.003989,0.0,CAD 7850 kg/m3
 H0877,A09,,,0,0,-0.000144,Removed
 H0878,A09,"Deployment 20T 24DP gear, .250 liner seat",4340 Q&T,0.0788803,0.0223704,0.0004364,STEP at 7850 kg/m3
-H0879,A09,Tray idler liner,P0725,0.003509,0.000179,0.0,R14 material 1410 kg/m3
-H0880,A09,Tray idler stepped journal,4340 Q&T,0.0216776,0.0061478,0.0034828,STEP at 7850 kg/m3
+H0879,A09,Tray idler liner,Acetal,0.0034978,0.0001782,-8e-07,STEP at 1410 kg/m3
+H0880,A09,"3/16 ground gear pin, supported at each end",4340 Q&T,0.0146342,0.0041502,0.0014852,STEP at 7850 kg/m3
 HOLD-AN-A,A05,Latching actuator front winding | bonded 72-turn AWG 30 pack,Copper winding,0.012489,0.004043,0.0,Copper
 HOLD-AN-B,A05,Latching actuator aft winding | opposing 72-turn AWG 30 pack,Copper winding,0.012489,0.004043,0.0,Copper
 HOLD-AN-Barrel,A05,"Polarized dog barrel | front 1/2-32 x .125 thread, face spanner holes, retained threadlocker",17-4 PH stainless steel,0.033676,0.009551,0.0,CAD 7850 kg/m3
@@ -1062,8 +1062,14 @@ P30-OUT-L,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.006
 P30-OUT-R,A09,Pivot plain bearing 1/2 x 5/8 x 1/4,SAE 841 bronze,0.0272182,0.0064899,0.0064899,STEP at 6600 kg/m3
 P30-SHCS-L0,A09,1/4-28 x 1-1/8 button socket screw,Alloy steel,0.0677952,0.0192267,0.0192267,STEP at 7850 kg/m3
 P30-SHCS-L1,A09,1/4-28 x 1-1/8 button socket screw,Alloy steel,0.0677952,0.0192267,0.0192267,STEP at 7850 kg/m3
+P30-SHCS-L2,A09,"10-32 x 1.5 socket screw, long lap L2",Alloy steel,0.0540972,0.0153419,0.0153419,STEP at 7850 kg/m3
+P30-SHCS-L3,A09,"10-32 x 1.125 socket screw, long lap L3",Alloy steel,0.0436875,0.0123897,0.0123897,STEP at 7850 kg/m3
+P30-SHCS-L4,A09,"10-32 x 0.75 socket screw, long lap L4",Alloy steel,0.0332778,0.0094376,0.0094376,STEP at 7850 kg/m3
 P30-SHCS-R0,A09,1/4-28 x 1-1/8 button socket screw,Alloy steel,0.0677952,0.0192267,0.0192267,STEP at 7850 kg/m3
 P30-SHCS-R1,A09,1/4-28 x 1-1/8 button socket screw,Alloy steel,0.0677952,0.0192267,0.0192267,STEP at 7850 kg/m3
+P30-SHCS-R2,A09,"10-32 x 1.5 socket screw, long lap R2",Alloy steel,0.0540972,0.0153419,0.0153419,STEP at 7850 kg/m3
+P30-SHCS-R3,A09,"10-32 x 1.125 socket screw, long lap R3",Alloy steel,0.0436875,0.0123897,0.0123897,STEP at 7850 kg/m3
+P30-SHCS-R4,A09,"10-32 x 0.75 socket screw, long lap R4",Alloy steel,0.0332778,0.0094376,0.0094376,STEP at 7850 kg/m3
 P30-WASH-L0,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
 P30-WASH-L1,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
 P30-WASH-R0,A09,"1/4 in load spread washer, .625 OD x .060",Stainless steel,0.0150735,0.0043021,0.0043021,STEP at 7900 kg/m3
@@ -1072,18 +1078,37 @@ P31-CAP-L,A09,"Pivot tower cap, 1/16 in sheet",6061-T6,0.3178125,0.0310006,0.031
 P31-CAP-R,A09,"Pivot tower cap, 1/16 in sheet",6061-T6,0.3178125,0.0310006,0.0310006,STEP at 2700 kg/m3
 P31-FRONT-L,A09,"Front shear web, 1/8 in sheet",6061-T6,1.2549938,0.1224167,0.1224167,STEP at 2700 kg/m3
 P31-FRONT-R,A09,"Front shear web, 1/8 in sheet",6061-T6,1.2549938,0.1224167,0.1224167,STEP at 2700 kg/m3
-P31-OUT-L,A09,"Outboard pivot plate, 1/4 x 2-1/4",6061-T6,3.5244144,0.3437844,0.3437844,STEP at 2700 kg/m3
-P31-OUT-R,A09,"Outboard pivot plate, 1/4 x 2-1/4",6061-T6,3.6011135,0.3512659,0.3512659,STEP at 2700 kg/m3
+P31-OUT-L,A09,"Outboard pivot plate, 1/4 x 3-3/4",6061-T6,4.0287894,0.392983,0.392983,STEP at 2700 kg/m3
+P31-OUT-R,A09,"Outboard pivot plate, 1/4 x 3-3/4",6061-T6,4.1054885,0.4004645,0.4004645,STEP at 2700 kg/m3
 P31-REAR-L,A09,"Rear shear web, 1/8 in sheet",6061-T6,1.0146094,0.0989687,0.0989687,STEP at 2700 kg/m3
 P31-REAR-R,A09,"Rear shear web, 1/8 in sheet",6061-T6,1.0146094,0.0989687,0.0989687,STEP at 2700 kg/m3
 P31-STOP-L,A09,"Stow abutment, 5/8 x 3/4 solid bar",6061-T6,0.9375,0.0914472,0.0914472,STEP at 2700 kg/m3
 P31-STOP-R,A09,"Stow abutment, 5/8 x 3/4 solid bar",6061-T6,0.9375,0.0914472,0.0914472,STEP at 2700 kg/m3
+P32-CLAMP-L0,A09,10-32 x 2-1/2 socket head cap screw,Alloy steel,0.083383,0.0236473,0.0236473,STEP at 7850 kg/m3
+P32-CLAMP-L1,A09,10-32 x 2-1/2 socket head cap screw,Alloy steel,0.083383,0.0236473,0.0236473,STEP at 7850 kg/m3
+P32-CLAMP-R0,A09,10-32 x 2-1/2 socket head cap screw,Alloy steel,0.083383,0.0236473,0.0236473,STEP at 7850 kg/m3
+P32-CLAMP-R1,A09,10-32 x 2-1/2 socket head cap screw,Alloy steel,0.083383,0.0236473,0.0236473,STEP at 7850 kg/m3
+P32-CRUSH-L0,A09,"3/8 round anti-crush sleeve, length 1.875, .202 bore",6061-T6,0.1469986,0.0143388,0.0143388,STEP at 2700 kg/m3
+P32-CRUSH-L1,A09,"3/8 round anti-crush sleeve, length 1.875, .202 bore",6061-T6,0.1469986,0.0143388,0.0143388,STEP at 2700 kg/m3
+P32-CRUSH-R0,A09,"3/8 round anti-crush sleeve, length 1.875, .202 bore",6061-T6,0.1469986,0.0143388,0.0143388,STEP at 2700 kg/m3
+P32-CRUSH-R1,A09,"3/8 round anti-crush sleeve, length 1.875, .202 bore",6061-T6,0.1469986,0.0143388,0.0143388,STEP at 2700 kg/m3
+P32-TIE-L,A09,1/2 plate ribbed pivot gusset to WCP front rail,6061-T6,1.7733145,0.1729756,0.1729756,STEP at 2700 kg/m3
+P32-TIE-R,A09,1/2 plate ribbed pivot gusset to WCP front rail,6061-T6,1.7733145,0.1729756,0.1729756,STEP at 2700 kg/m3
+P32-WASH-L0,A09,No. 10 narrow washer .375 x .040,Alloy steel,0.003136,0.0008894,0.0008894,STEP at 7850 kg/m3
+P32-WASH-L1,A09,No. 10 narrow washer .375 x .040,Alloy steel,0.003136,0.0008894,0.0008894,STEP at 7850 kg/m3
+P32-WASH-R0,A09,No. 10 narrow washer .375 x .040,Alloy steel,0.003136,0.0008894,0.0008894,STEP at 7850 kg/m3
+P32-WASH-R1,A09,No. 10 narrow washer .375 x .040,Alloy steel,0.003136,0.0008894,0.0008894,STEP at 7850 kg/m3
+P33-CASE,A09,Removable deployment gear housing and pin carrier,7075-T6,2.4702287,0.2507719,0.2507719,STEP at 2810 kg/m3
+P33-CASE-BOLT-0,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
+P33-CASE-BOLT-1,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
+P33-CASE-BOLT-2,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
+P33-CASE-BOLT-3,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
+P33-CASE-BOLT-4,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
+P33-CASE-BOLT-5,A09,"8-32 x 5/8 socket screw, idler case",Alloy steel,0.0209826,0.0059507,0.0059507,STEP at 7850 kg/m3
 PIV-BUSH-INPUT-0,A09,Oil bronze journal INPUT 0,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
 PIV-BUSH-INPUT-1,A09,Oil bronze journal INPUT 1,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
 PIV-BUSH-OUTPUT-0,A09,Oil bronze journal OUTPUT 0,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
 PIV-BUSH-OUTPUT-1,A09,Oil bronze journal OUTPUT 1,SAE 841,0.0272182,0.0066866,0.0066866,STEP at 6800 kg/m3
-PIV-IDLER-SCREW,A09,4-40 x 5/16 socket screw,Alloy steel,0.0055831,0.0015834,0.0015834,STEP at 7850 kg/m3
-PIV-IDLER-WASHER,A09,No. 4 idler thrust washer,4340 Q&T,0.0011275,0.0003198,0.0003198,STEP at 7850 kg/m3
 PIV-SCREW-INPUT-IN,A09,10-32 x 1/2 button socket screw INPUT-IN,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
 PIV-SCREW-INPUT-OUT,A09,10-32 x 1/2 button socket screw INPUT-OUT,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3
 PIV-SCREW-L-IN,A09,10-32 x 1/2 button socket screw L-IN,Alloy steel,0.0210424,0.0059676,0.0059676,STEP at 7850 kg/m3

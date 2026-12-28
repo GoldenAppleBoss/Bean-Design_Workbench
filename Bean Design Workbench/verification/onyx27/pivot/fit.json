@@ -1,8 +1,8 @@
 {
   "assembly": {
-    "driveParts": 37,
-    "neighborsAfterBroadPhase": 154,
-    "seats": 46,
+    "driveParts": 43,
+    "neighborsAfterBroadPhase": 182,
+    "seats": 57,
     "idlerNominalRadialClearanceIn": 0.0002493591943875245,
     "unexpectedStowedContacts": 0
   },

@@ -67,12 +67,13 @@ def load(f,m):
         tooth=t/(10/24)/.98**4
         chain=t/R/.98**4/.97
         pin_reaction=2*tooth/cos(radians(20))
-        # Nominal external cantilever. Forces near two flanks treated as additive.
+        # Two supported ends. Sum both tooth forces. Use the full span
+        # between the blind seat ends as a conservative point-load beam.
         def bend(moment,d,di=0.):
             return moment*32*d/(pi*(d**4-di**4))/1.e3
         return dict(pivotNm=t*Nm,chainDeltaLbf=chain,worstMeshLbf=tooth,
                     approxLewisKsi=tooth*24/(.16*.32)/1.e3,
-                    worstIdlerJournalKsi=bend(pin_reaction*.085,.1875,.112),
+                    worstIdlerJournalKsi=bend(pin_reaction*(10.545-10.015)/4,.1875),
                     pivotHexTorsionKsi=.5*bend(t,.375,.19),
                     # Overhung chain and pinion on a two-bearing input. Bound each
                     # end with the smaller tapped hex.

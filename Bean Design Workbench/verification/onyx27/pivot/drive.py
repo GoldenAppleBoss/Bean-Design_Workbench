@@ -17,6 +17,8 @@ BOLT=('Alloy steel',7850,'#30363D')
 STAINLESS=('17-4 PH',7800,'#BFC9D4')
 AXES=[(-12.134270090912576,7.682221476290869),(-12.446770090912576,8.45474215203),
       (-12.417692875408086,9.287568040186072),(-12.284127220129973,10.110127861824944),(-12.36,10.94)]
+COVER_BOLTS=[(-12.75,7.095),(-11.65,7.095),(-11.65,8.25),
+             (-11.65,10.20),(-11.685,11.365),(-12.785,11.415)]
 OUTPUT=(8.114720172649898,7.48)
 PIVOT=AXES[-1]
 N,DP,PA=20,24,math.radians(20)
@@ -159,23 +161,29 @@ class Build:
             bore=['.3755 AF','.250 liner seat','.188 journal','.188 journal','.3755 AF'][i]
             self.add(GEARS[i], 'Deployment 20T 24DP gear, '+bore, GEAR_LINKS[i],gear(i,phase),STEEL,
                      '20 degree involute, .003 pair backlash. Clock to indexed home position. Harden and finish-grind tooth flanks. Confirm contact under load.')
-        for i in (2,3):
-            c=AXES[i]
-            pin=rod(c,.093,10.195,10.545).fuse(rod(c,.143,10.145,10.195))
-            self.add('DR-PIN'+str(i-2)+'-0','Headed idler spindle '+str(i-2),'Frame',
-                     pin,STEEL,'Ream tower for retaining fit on .186 spindle. Nominal seat shown. Press from gear side, use retaining compound and gauge end float.')
-        c=AXES[1]
-        # The .380 tower hole holds a shouldered stud. The idler is serviced from the inboard side.
-        boss=rod(c,.19,10.365,10.545).fuse(rod(c,.09375,10.194,10.365)).cut(rod(c,.056,10.18,10.55))
-        self.add('H0880','Tray idler stepped journal','Frame',boss,STEEL,
-                 'Press and retain .380 register in tower. Ground .1875 journal. Tap 4-40 through for removable thrust screw.')
-        head=rod(c,.056,10.194,10.5065).fuse(rod(c,.0915,10.082,10.194))
-        # Thin washer bridges the .188 running bore. Account for its thickness under the head.
-        head=head.cut(hexagon(c,.09375,10.07,10.14)).translate((0,-MM*.025,0))
-        self.add('PIV-IDLER-WASHER','No. 4 idler thrust washer','Frame',tube(c,.268,.12,10.169,10.194),STEEL,
-                 'Seat against end of spindle, clear of rotating sleeve and gear.')
-        self.add('PIV-IDLER-SCREW','4-40 x 5/16 socket screw','Frame',head,BOLT,
-                 'Use removable threadlocker. Check that idler floats between thrust faces.')
+        # The removable front wall carries the free ends of all three
+        # idler journals. Blind seats trap the pins at assembly.
+        y=9.900
+        cap=cq.Workplane('XZ',origin=(0,10.365*MM,0)).center(-12.225*MM,9.255*MM).rect(1.53*MM,4.67*MM).extrude(.465*MM).edges('|Y').fillet(.145*MM).val()
+        cap=cap.cut(rod((-11.35,9.22),.325,9.85,10.4))
+        for i,c in enumerate(AXES):
+            cap=cap.cut(rod(c,.481,10.191,10.390))
+            if i in (0,4):
+                cap=cap.cut(rod(c,.307,10.005,10.195))
+            else:
+                cap=cap.cut(rod(c,.094,10.012,10.20))
+                pin=rod(c,.09375,10.015,10.545)
+                k=['H0880','DR-PIN0-0','DR-PIN1-0'][i-1]
+                self.add(k,'3/16 ground gear pin, supported at each end','Frame',pin,STEEL,
+                    'Press in the .180 deep tower seat. Capture in slip-fit cover seat. Grind to fit .188 running bore, check end float.')
+        for i,c in enumerate(COVER_BOLTS):
+            cap=cap.cut(rod(c,.090,9.87,10.38))
+            h=rod(c,.082,9.90,10.525).fuse(rod(c,.135,9.736,9.90))
+            h=h.cut(hexagon(c,.140625,9.73,9.83))
+            self.add('P33-CASE-BOLT-'+str(i),'8-32 x 5/8 socket screw, idler case','Frame',h,BOLT,
+                'Full shank envelope. Thread into tower from inboard, install before adjacent rollers.')
+        self.add('P33-CASE','Removable deployment gear housing and pin carrier','Frame',cap,ALLOY,
+            'Machine 7075 from 1/2 stock, pocket to .174. Finish idler bores on the assembled tower datum. Verify side clearance, pin fit, end float and contact pattern.')
     def countershaft(self):
         c=AXES[0]
         body=rod(c,.25,10.362,12.900).fuse(hexagon(c,.375,10.199,10.362),
@@ -229,6 +237,10 @@ if __name__=='__main__':
         extract(repo,out/'native',['T0335','H0879'])
     b=Build(out)
     b.pivots()
+    # The archived 25-sided viewer bore intersects its pin. Re-tessellate
+    # the actual sleeve at the same placement, with no change in diameter.
+    b.add('H0879','Tray idler liner','TrayIdler',placed(out/'native','H0879'),
+          ('Acetal',1410,'#263955'),'Source P0725. Preserve the .188 bore. Gauge running clearance after installation.')
     b.train()
     b.countershaft()
     b.reducer(placed(out/'native','T0335'))
