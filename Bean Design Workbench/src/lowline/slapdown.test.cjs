@@ -2,7 +2,7 @@
 // registrations in the assembled model, with a corrupted example per rule.
 'use strict'
 const path=require('node:path'),assert=require('node:assert/strict')
-const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
+const m=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
 const U=25.4,rad=Math.PI/180,axes=['nose','kick','bend','crest','bridge']
 const near=(a,b,e=.001)=>assert.ok(Math.abs(a-b)<e,[a,b])
 function check(parts){

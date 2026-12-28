@@ -4,9 +4,10 @@ require('./transport.js')
 const folder=path.join(__dirname,'../../dist/assets/lowline/')
 const traces=process.argv[3]
 if(traces)fs.mkdirSync(traces,{recursive:true})
-const robot=require(folder+'summit-f.json')
+const robot=require(folder+'summit-g.json')
 require(folder+'low-vendor.js')
-assert.deepEqual(robot.transport,LowFeed.arch)
+assert.deepEqual(robot.transport,{...LowFeed.arch,guard:robot.deployment.contact.guard,foldPivot:findPart('nose').pivot,apronPivot:findPart('apron').pivot})
+function findPart(id){return robot.parts.find(p=>p.id===id)}
 assert.throws(()=>LowFeed.run({dt:0,deployment:robot.deployment}))
 assert.throws(()=>LowFeed.run(),/CAD/)
 assert.deepEqual(robot.deployment,require('./drive-load.cjs')(robot))
@@ -54,7 +55,7 @@ function test(name,options,expected){
   defaults=settings
   assert.equal(settings.ratio,1)
  }
- assert(m.peakFoldA<=35.001 && m.peakFoldRPM<=7758)
+ assert(m.peakFoldA<=35.001 && m.peakFoldRPM<=6000)
  const lead=actual.approachLead
  assert(Math.abs(frames[0].balls[0].x-(26+actual.drive/.0254*(lead-actual.dt)))<.001)
  if(expected>0){
@@ -97,7 +98,8 @@ for(const mode of ['single','stagger','retain'])test(mode,{mode},mode==='retain'
 for(const offset of [.4,-.4,.75,-.75])for(const mode of ['auto','pair'])test('offset'+offset+'-'+mode,{offset,mode})
 for(const fault of ['sensor','launcher','meter','belt','intake'])test(fault,{fault},0)
 for(const [name,opts] of Object.entries({aimOff:{aim:2},tiredBattery:{pack:11.5},lossOfGrip:{mu:.69},counterOff:{kicker:false},passiveRamp:{powerRamp:false},beltStop:{creep:0},slowQueue:{creep:.45},lowVoltage:{pack:7.2}}))test(name,opts)
-assert.equal(results.counterOff.taken,0)
+// With the lower bash bar some balls coast past an unpowered kicker.
+assert(results.counterOff.taken<nominal.taken && results.counterOff.hits<nominal.hits)
 assert.equal(results.passiveRamp.exits,0)
 for(const offset of [.4,-.4,.75,-.75]){
  const a=results['offset'+offset+'-auto'],forced=results['offset'+offset+'-pair']
@@ -134,7 +136,7 @@ inspection.withSixLb=(installed+reserve+.142*6)/.45359237
 const foldComparison=[48,gear].map(ratio=>{
  const deployment={...robot.deployment,gear:ratio}
  const {metrics:m,frames}=LowFeed.run({deployment,approachLead:2.1,stowAt:4,end:12})
- const available=4.11/279*ratio*efficiency*maxReturnA
+ const available=7.09/366*ratio*efficiency*maxReturnA
  assert(m.deployedAt<m.firstRollerAt && m.hits===6 && m.foldStart>4)
  if(available<peakGravityNm)assert(!m.stowedAt && frames.at(-1).arm>.98)
  else assert(m.stowedAt>m.foldStart && frames.at(-1).arm<.002)
@@ -144,7 +146,7 @@ const foldComparison=[48,gear].map(ratio=>{
 const run={inspection,defaults,cases:results,foldComparison}
 if(process.argv[2]){
  run.climb=JSON.parse(fs.readFileSync(process.argv[2])).summary
- fs.writeFileSync(path.join(folder,'results-f.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
+ fs.writeFileSync(path.join(folder,'results-g.json'),JSON.stringify(run,(k,v)=>typeof v==='number'?+v.toFixed(9):v,2)+'\n')
 }
 console.log('Captured / released / through / time / automatic fallback')
 for(const [k,v] of Object.entries(summary))console.log(k,...v)

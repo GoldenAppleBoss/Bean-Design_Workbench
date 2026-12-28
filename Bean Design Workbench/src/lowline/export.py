@@ -9,6 +9,9 @@ Vendor transforms are right-handed local-to-world matrices. A vendor part
 is a single reusable XCAF definition, never a faceted viewer mesh.
 """
 import argparse
+import gzip
+import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -355,7 +358,7 @@ def write_step(model, target, spec):
         TDataStd_Name.Set_s(instance, S(label))
     st.UpdateAssemblies()
     writer = STEPCAFControl_Writer()
-    if model.get('revision') == 'summit-f':
+    if model.get('revision') == 'summit-g':
         # Keep the analytic surfaces and 3D edge curves. Avoid duplicating
         # a 2D parameter curve on every face in the large supplier pack.
         from OCP.Interface import Interface_Static
@@ -363,21 +366,44 @@ def write_step(model, target, spec):
             raise RuntimeError('STEP writer does not support compact export')
     writer.SetColorMode(True)
     writer.SetNameMode(True)
-    if not writer.Transfer(doc, STEPControl_AsIs) or writer.Write(str(target)) != IFSelect_RetDone:
+    if not writer.Transfer(doc, STEPControl_AsIs):
+        raise RuntimeError('STEP transfer failed')
+    # Avoid a second full-size assembly on disk when publishing.
+    if target.suffix == '.gz':
+        buf = io.BytesIO()
+        status = writer.WriteStream(buf)
+        with gzip.GzipFile(str(target), 'wb', compresslevel=6, mtime=0) as archive:
+            archive.write(buf.getbuffer())
+        length = buf.getbuffer().nbytes
+        digest = hashlib.sha256(buf.getbuffer()).hexdigest()
+    else:
+        status = writer.Write(str(target))
+        length = target.stat().st_size
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    if status != IFSelect_RetDone:
         raise RuntimeError(f"Cannot export {target}")
     report = {
         "instances": len(parts), "groups": len(roles), "definitions": len(labels),
         "vendor_instances": sum(k[0] == "vendor" for k, loc in made.values()),
         "vendor_definitions": sum(k[0] == "vendor" for k in labels),
         "expected_solids": sum(solids[k] for k, loc in made.values()),
-        "invalid_definitions": issues, "bytes": target.stat().st_size,
+        "invalid_definitions": issues, "bytes": length, "sha256": digest,
     }
     return report
 
 
 def readback(target, report):
     reader = STEPControl_Reader()
-    if reader.ReadFile(str(target)) != IFSelect_RetDone or reader.TransferRoots() < 1:
+    if target.suffix == '.gz':
+        with gzip.open(target, 'rb') as archive:
+            buf = io.BytesIO(archive.read())
+        if hashlib.sha256(buf.getbuffer()).hexdigest() != report['sha256']:
+            raise ValueError('Compressed STEP did not round-trip')
+        status = reader.ReadStream(target.stem, buf)
+        del buf
+    else:
+        status = reader.ReadFile(str(target))
+    if status != IFSelect_RetDone or reader.TransferRoots() < 1:
         raise RuntimeError(f"Cannot read back {target}")
     model = reader.OneShape()
     report.update(roots=reader.NbRootsForTransfer(), solids=count(model))

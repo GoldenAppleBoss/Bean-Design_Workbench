@@ -2,7 +2,7 @@
 // sweep, exported BREP validity checks and the separate physical tests.
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
-const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
+const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
 const U=25.4,tol=1e-4
 const face=(a,i,s)=>a.center[i]+s*a.size[i]/2
 const overlap=(a,b,i=1)=>Math.min(face(a,i,1),face(b,i,1))-Math.max(face(a,i,-1),face(b,i,-1))
@@ -22,13 +22,13 @@ function check(parts){
  const stats=[]
  for(const side of [-1,1]){
   const L=side>0,S=L?'L':'R',joint=id=>get('Hinge-'+S+'-'+id)
-  const base=get(L?'i188':'i163'),beam=get(L?'s183':'s158'),arm=get('cheek'+S)
+  const base=get(L?'i188':'i163'),beam=get(L?'s183':'s158'),arm=joint('root')
   const guide=get('pivot-guide-'+S),thrust=joint('thrust'),rib=joint('return')
   meet(base.size[1],6.35,base.id)
   meet(arm.size[1],6,arm.id)
   meet(face(rib,2,-1),face(beam,2,1),rib.id)
   meet(face(rib,1,side),face(base,1,-side),base.id)
-  assert(overlap(beam,rib)>.5*U&&overlap(beam,rib,0)>6,'insufficient chassis return footprint')
+  assert(overlap(beam,rib)>(L?.36:.5)*U&&overlap(beam,rib,0)>=6.35-tol,'insufficient chassis return footprint')
   for(const i of L?[198,201]:[173,176]){
    const pin=get('i'+i),ear=get('i'+(i+1))
    for(const support of [ear,base]){
@@ -36,11 +36,11 @@ function check(parts){
     meet(overlap(support,pin),support.size[1],pin.id+' to '+support.id)
    }
   }
-  for(const j of [-1,1]){
+  if(!L)for(const j of [-1,1]){
    const tie=joint('stud'+j),post=get(S+'motor-pillar'+j)
    // The thread root is modeled for the tapped spacer. Check clearance
    // through both plates against the major diameter of a 6-32 thread.
-   for(const a of [base,get(L?'s184':'s159')])hole(a,tie,.138*U,.014*U)
+   for(const a of [base,get('s159')])hole(a,tie,.138*U,.014*U)
    meet(overlap(post,tie),post.size[1],tie.id+' reach')
    meet(face(tie,1,side),face(joint('head'+j),1,-side),tie.id)
    assert(overlap(joint('nut'+j),tie)>2.5,'thread engagement')

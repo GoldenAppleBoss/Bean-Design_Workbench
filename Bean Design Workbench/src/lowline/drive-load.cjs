@@ -58,9 +58,11 @@ module.exports=function derive(model){
  }
  const tube=byId.get('Guard-tube'),[x,z]=at(tube,th,tube.center)
  contact.guard=[x/.0254-tube.size[0]/50.8,x/.0254+tube.size[0]/50.8,z/.0254-tube.size[2]/50.8,z/.0254+tube.size[2]/50.8].map(v=>+v.toFixed(6))
- const gear=96,efficiency=.79,maxReturnA=30
+ const gear=require('./fold.cjs').ratio(model),efficiency=.79,maxReturnA=30
+ const routes=require('./inboard.cjs')
+ routes.verifyRoutes(model)
  const peakGravityNm=Math.max(...table.map(row=>Math.abs(row[1])))
- const returnCapacityNm=gear*efficiency*maxReturnA*4.11/279
+ const returnCapacityNm=gear*efficiency*maxReturnA*7.09/366
  return {th,gear,efficiency,maxReturnA,peakGravityNm,returnCapacityNm,kg:moving.reduce((s,p)=>s+p.kg,0),table,contact,driveJ,
-  assumption:'Single rigid intake. X44 rotor estimate 55e-6 kg m². Folding reduction target 96:1 at 79% efficiency. Hardware and loaded test pending.'}
+  assumption:'Single rigid intake. X60 rotor estimate 80e-6 kg m². Two supplier cartridges and two spur meshes. Estimated loaded efficiency 79%. Bench validation required.'}
 }

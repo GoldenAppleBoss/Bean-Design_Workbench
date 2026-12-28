@@ -1,10 +1,10 @@
-// Lowline Summit F deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
+// Lowline Summit G deployment sweep. Run with node src/lowline/swing.cjs [model.json] [--strict]
 // Positive values are clearance in inches. Negative values identify solid
 // envelope overlaps for review. Axial joints and omitted bores need CAD checks.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const rad=Math.PI/180,dim=c=>c/25.4
-const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
+const model=JSON.parse(fs.readFileSync(process.argv.slice(2).find(x=>!x.startsWith('--'))||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
 // Swerve centers are wheel contact datums. Their collision boxes must use
 // the asymmetric installed solid extent, not the stock span around zero.
 function steeringEnvelope(){
@@ -135,6 +135,11 @@ function gap(a,b){
  // Verify the five concentric hub fits by axis position, bore type and
  // local section. A shifted journal falls through to the overlap screen.
  const mid=Math.hypot(dx,dz)
+ // Captive broach on the final 1/2 inch shaft. Check its flats, center
+ // and signed rotational rate rather than treating the journal as solid.
+ if(a.b.hex && b.b.hexBore && a.A && b.b.foldRate===1 && mid<1e-6 &&
+    Math.abs(a.angle-b.angle)<1e-6 && a.b.hex<=b.b.hexBore)
+   return (b.b.hexBore-a.b.hex)*.5
  if(b.b.loop?.axis==='Y'&&!a.b.loop)return gap(b,a)
  if(a.b.loop?.axis==='Y'&&b.disc){
   const loop=a.b.loop
@@ -252,7 +257,7 @@ for(const [id,b,limit] of [['K-belt-1','b038',.1],['kick-tread','b038',.1],['bri
  console.log(id,b,'minimum',+min.toFixed(4))
  assert.ok(min>limit,id+' lost clearance to '+b)
 }
-for(const [key,start,end] of [['cheekL','i200','i197'],['cheekR','i175','i172']]){
+for(const [key,start,end] of [['Hinge-L-root','i200','i197'],['Hinge-R-root','i175','i172']]){
  for(const [id,t]of [[start,0],[end,1]])assert.ok(Math.abs(gap(pose(roller(key),t),pose(roller(id),t)))<.0001,'Check '+key+' stop '+id)
 }
 console.log('Verified both stop angles, 400 mm pitch, 2 in pitch axes and 61 reversing tooth phases.')
@@ -274,7 +279,7 @@ const noseGap=Math.min(...guard.flatMap(a=>nose.map(b=>gap(pose(a,1),pose(b,1)))
 assert.ok(noseGap>.30&&noseGap<1,'Guard gap or missing bar')
 const section=guard.filter(p=>p.b.id==='Guard-tube')
 const low=Math.min(...section.flatMap(p=>outline(pose(p,1)).map(([x,z])=>z)))
-assert.ok(low>=7.4,'Guard blocks the approach')
+assert.ok(low>=6.35&&low<=6.55,'Check bar depth against both low bumper and compressed pickup trials')
 console.log('Nose to guard and deployed guard lower edge',noseGap.toFixed(4),low.toFixed(4))
 // Simply supported center and off-center X load on the installed tube.
 const tube=section[0],L=2*tube.w*.0254,h=2*tube.a*.0254,b=2*tube.d*.0254
@@ -327,6 +332,6 @@ for(const top of [6.55,7.75,8.50]){
   contact[hit]++
  }
  console.log('First contact at '+top+' in top',contact)
- if(top>=7.75)assert.equal(contact.roller,0)
+ assert.equal(contact.roller,0)
 }
 if(process.argv.includes('--strict'))assert.ok([...deploy,...raised].every(x=>x.gap>=-.001),'Unresolved envelope contacts. Inspect joints before release.')

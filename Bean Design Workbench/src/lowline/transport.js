@@ -10,7 +10,7 @@ const index={radius:60/64,stroke:4.2,speed:29.92,stall:.608,volt:7.4}
 const mirrored=a=>a.slice().reverse().map(v=>-v).concat(a)
 const discharge=mirrored([3.25,4.25,5.25])
 const wheels={upper:discharge,lower:discharge}
-const arch={check,index,wheels,guard:[25.155,26.405,7.73,8.73],nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
+const arch={check,index,wheels,guard:[25.225,26.475,6.36,7.36],nose:[23.89,7.38,1],bend:[23.14,11.14,1],crest:[20.12,13.96,1],
  kicker:[17.60,2.705,1],bridge:[15.49885,16.16,1],meter:[10.84,17.60,.89],lower:[-11.26,11.50,1.5],upper:[-6.57,19.6234,1.5],
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
 function run(opts={}){
@@ -55,8 +55,18 @@ function run(opts={}){
  function force(b,x,y,z){
   b.fx+=x;b.fy+=y;b.fz+=z
  }
+ // Moving contacts feed their counter-torque back to the loaded fold.
+ // The apron is a geared follower. Its pivot and swept angle are separate.
+ const [px,pz,foldDeg]=arch.foldPivot,[apX,apZ,apronDeg]=arch.apronPivot
+ const follower=apronDeg/foldDeg
+ let armLoad=0,c=1,s=0
+ const rotate=(x,z)=>[px+c*(x-px)-s*(z-pz),pz+s*(x-px)+c*(z-pz)]
  function contact(b,id,nx,ny,nz,depth,ux,uy,uz,mu,stiff,damp,a,lx,lz,other){
   if(depth<=0)return
+  const moving=a===head||id==='bash'||id==='apron'
+  const ratio=id==='apron'?follower:1
+  const x=b.x-(R-depth)*nx-(id==='apron'?apX:px),z=b.z-(R-depth)*nz-(id==='apron'?apZ:pz)
+  if(moving){ux+=ratio*armW*z;uz-=ratio*armW*x}
   const rx=b.vx-ux+R*(b.wz*ny-b.wy*nz), ry=b.vy-uy+R*(b.wx*nz-b.wz*nx), rz=b.vz-uz+R*(b.wy*nx-b.wx*ny),
    vn=rx*nx+ry*ny+rz*nz, normal=Math.max(0,inch*(stiff*depth-damp*vn))
   if(!normal)return
@@ -66,6 +76,14 @@ function run(opts={}){
   const q=-Math.min(mu*normal/Math.max(speed,.2),M*inch/(dt*(other?7:3.5))),u=q*tx,v=q*ty,w=q*tz,
     xx=normal*nx+u,yy=normal*ny+v,zz=normal*nz+w
   force(b,xx,yy,zz)
+  if(moving){
+   armLoad+=ratio*(x*zz-z*xx)*inch
+   if(id==='bash'){
+    stats.firstGuardAt??=now
+    stats.maxGuardForceN=Math.max(stats.maxGuardForceN||0,normal)
+    stats.maxGuardDepthMM=Math.max(stats.maxGuardDepthMM||0,depth*25.4)
+   }
+  }
   const t=R/inertia/inch*dt,ax=t*(nz*v-ny*w),ay=t*(nx*w-nz*u),az=t*(ny*u-nx*v)
   b.wx+=ax;b.wy+=ay;b.wz+=az
   if(other){force(other,-xx,-yy,-zz);other.wx+=ax;other.wy+=ay;other.wz+=az}
@@ -83,7 +101,8 @@ function run(opts={}){
   if(o.trace||rollK)b.contacts.push([id,+normal.toFixed(3),+(depth*25.4).toFixed(3),+(vn*inch).toFixed(3),+(q*speed).toFixed(3),nx,ny,nz])
  }
  function roller(b,id,P,a,boost=1,radius=P[2],width=8.08){
-  let x=b.x-P[0],z=b.z-P[1],y=b.y-clamp(b.y,-width,width),rr=R+radius,ll=x*x+y*y+z*z
+  const [X,Z]=a===head?rotate(P[0],P[1]):P
+  let x=b.x-X,z=b.z-Z,y=b.y-clamp(b.y,-width,width),rr=R+radius,ll=x*x+y*y+z*z
   const band=arch.bands?.[id]
   if(band){
     y=b.y-clamp(b.y,band[0],band[1])
@@ -123,10 +142,11 @@ function run(opts={}){
   if(b.z<R)contact(b,'floor',0,0,1,R-b.z,-drive,0,0,.60,15500,39)
   if(b.x>30||b.x< -18||b.z>26)return
   let j=b.lane,a=belts[j]
-  if(b.x>8&&arm===1){
+  if(b.x>5){
    seg(b,'bumper',15.9,1.32,15.9,6.2,.35,.32)
    seg(b,'bumper top',15.9,6.2,12.9,6.2,.35,.32)
-   seg(b,'apron',...arch.plate,.05,.16)
+   const theta=(1-arm)*fold.th*follower,u=arch.plate[2]-apX,v=arch.plate[3]-apZ
+   seg(b,'apron',apX,apZ,apX+u*Math.cos(theta)-v*Math.sin(theta),apZ+v*Math.cos(theta)+u*Math.sin(theta),.05,.16)
    seg(b,'lip',12.02,9.19,10.34,10.16,.05,.13)
    for(let id of ['nose','bend','crest'])roller(b,id,arch[id],head,1,arch[id][2],10.60)
    // Each roller reflects torque into the same grip shaft. The geared
@@ -134,12 +154,14 @@ function run(opts={}){
    if(o.kicker)roller(b,'kicker',o.kicker,head,-1,o.kicker[2],10.60)
    if(o.bridge)roller(b,'bridge',o.cross||arch.bridge,head,1,arch.bridge[2],10.60)
    roller(b,'meter',arch.meter,meter)
-   const a=flap[j],c=Math.cos(a),s=Math.sin(a),v=-flapW[j]*clamp(-(b.x-check.x)*s+(b.z-check.z)*c,0,check.length)
-   seg(b,'inlet',check.x,check.z,check.x-check.length*s,check.z+check.length*c,.0225,.10,null,0,v*c,v*s)
+   const a=flap[j],ca=Math.cos(a),sa=Math.sin(a),va=-flapW[j]*clamp(-(b.x-check.x)*sa+(b.z-check.z)*ca,0,check.length)
+   seg(b,'inlet',check.x,check.z,check.x-check.length*sa,check.z+check.length*ca,.0225,.10,null,0,va*ca,va*sa)
    const [x0,x1,z0,z1]=arch.guard
-   seg(b,'bash',x0,z0,x1,z0,0,.24)
-   seg(b,'bash',x1,z0,x1,z1,0,.24)
-   seg(b,'bash',x0,z0,x0,z1,0,.24)
+   // One contact at the closest face or corner of the actual section.
+   // Three independent segments counted each corner up to three times.
+   const X=px+c*(b.x-px)+s*(b.z-pz),Z=pz+c*(b.z-pz)-s*(b.x-px)
+   const dx=X-clamp(X,x0,x1),dz=Z-clamp(Z,z0,z1),dist=Math.hypot(dx,dz)
+   if(dist<R&&dist>0)contact(b,'bash',(c*dx-s*dz)/dist,0,(s*dx+c*dz)/dist,R-dist,0,0,0,.24,7900,29)
   }
   if(b.x<14.5&&b.x> -10.6){
    seg(b,'belt',9.52,10.29975,-6.89,10.29975,.03525,.87,a,.65975)
@@ -163,10 +185,10 @@ function run(opts={}){
  const sample=()=>frames.push({t:now,arm,travel,gate,folding,stowLocked,armAmps,flap:[...flap],servoA,open:[...open],phase:stage,volts:bus,amps:supply,drive:cap-stop,ready,trip,
     speed:Object.values(parts).map(p=>p.w/rpm),q:Object.values(parts).map(p=>p.q),current:Object.values(parts).map(p=>p.A),
     balls:balls.map(b=>({id:b.id,x:b.x,y:b.y,z:b.z,angle:b.angle,v:inch*Math.hypot(b.vx,b.vy,b.vz),done:b.done,held:b.held,shot:b.shot,contacts:b.contacts})),...{hits:stats.hits,exits:stats.exits}})
- const {gear,efficiency,maxReturnA}=fold, kT=4.11/279*gear*efficiency, reflectedJ=.000055*gear**2
+ const {gear,efficiency,maxReturnA}=fold, kT=7.09/366*gear*efficiency, reflectedJ=.000080*gear**2
  // Back-integrate the work available for braking between each CAD pose
  // and full extension. Include gravity, reflected inertia, estimated drag
- // and the actual X44 current limit. A slower end speed reduces stop impact.
+ // and the actual X60 current limit. A slower end speed reduces stop impact.
  const brake=new Float64Array(fold.table.length),step=fold.th/(brake.length-1)
  let energy=0
  for(let j=brake.length-2;j>=0;j--){
@@ -192,14 +214,21 @@ function run(opts={}){
   const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
   const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
   const torque=t0+t*(t1-t0),J=j0+t*(j1-j0)+reflectedJ,gradient=(j1-j0)*n/fold.th
-  const w=gear*armW, emf=12*w/(7758*rpm)
+  const w=gear*armW, emf=12*w/(6000*rpm)
   const requested=folding?-Math.min(4,Math.sqrt(14*arm*fold.th)):
    Math.sqrt(brake[i]**2*(1-t)+brake[i+1]**2*t)*.97
-  armAmps=clamp(120*(requested-armW)-torque/kT,-maxReturnA,35)
-  armAmps=clamp(armAmps,(-bus-emf)*279/12,(bus-emf)*279/12)
-  const foldSupply=Math.max(0,armAmps*(emf+armAmps*12/279)/bus)
-  armW+=(armAmps*kT+torque-1.3*armW-.5*gradient*armW**2)/J*dt
+  // After the stop is reached gravity seats the arm. Restore its
+  // position under ball loads within the same stator and battery limits.
+  const seated=stats.deployedAt!==undefined&&!folding
+  armAmps=clamp(seated?120*(22*fold.th*(1-arm)-armW):120*(requested-armW)-torque/kT,-maxReturnA,35)
+  armAmps=clamp(armAmps,(-bus-emf)*366/12,(bus-emf)*366/12)
+  const foldSupply=Math.max(0,armAmps*(emf+armAmps*12/366)/bus)
+  stats.maxOpeningNm=Math.max(stats.maxOpeningNm||0,-armLoad)
+  armW+=(armAmps*kT+torque+armLoad-1.3*armW-.5*gradient*armW**2)/J*dt
   arm=clamp(arm+armW*dt/fold.th,0,1)
+  armLoad=0
+  c=Math.cos((1-arm)*fold.th);s=Math.sin((1-arm)*fold.th)
+  if(seated)stats.maxReboundDeg=Math.max(stats.maxReboundDeg||0,(1-arm)*foldDeg)
   stats.peakFoldRPM=Math.max(stats.peakFoldRPM||0,Math.abs(w/rpm))
   stats.peakFoldA=Math.max(stats.peakFoldA||0,Math.abs(armAmps))
   if(arm===1||!arm){
@@ -291,7 +320,7 @@ function run(opts={}){
     Object.assign(stats.shots.find(x=>x.id===b.id),{hit,height,y})
     log(hit?'Through opening':'Miss',b.id,height)
    }else if(b.shot&&b.z<R){b.done=true;stats.misses++;log('Short',b.id,b.x)}
-   if(o.trace)o.trace(h,now,b)
+   if(o.trace)o.trace(h,now,b,arm,armW)
   }
   stats.peakServoA=Math.max(stats.peakServoA||0,servoA)
   supply=o.other+servoA*index.volt/(bus*.88)+foldSupply

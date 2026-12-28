@@ -1,0 +1,34 @@
+Local X2i bounds [ -2.5, -2.5, 0 ] [ 4.6875, 4.6875, 6.588964462280273 ] steering radius 2.256909680946473
+Deploy pairs 26888 poses 601 overlap candidates 0
+
+Lift pairs 9688 poses 1231 overlap candidates 0
+
+nose 23.8900 7.3800
+bend 23.1400 11.1400
+crest 20.1200 13.9600
+kick 17.6000 2.7050
+bridge 15.4988 16.1600
+Q13 10.8400 17.6000
+apron 13.8492 8.2596
+kick-tread bridge-tread stowed 11.6181 deployed 11.6181 minimum 11.6181 at 0.3879
+kick-tread apron stowed 9.5688 deployed 4.3542 minimum 2.7408 at 0.7233
+crest-tread bridge-tread stowed 3.1181 deployed 3.1181 minimum 3.1181 at 0.1013
+crest-tread Q13 stowed 11.1587 deployed 8.0783 minimum 4.1335 at 0.5979
+nose-tread kick-tread stowed 5.8371 deployed 5.8371 minimum 5.8371 at 0.2029
+bend-tread kick-tread stowed 8.0916 deployed 8.0916 minimum 8.0916 at 0.2258
+crest-tread kick-tread stowed 9.5337 deployed 9.5337 minimum 9.5337 at 0.1467
+K-belt-1 b038 minimum 0.4869
+kick-tread b038 minimum 0.35
+bridge-tread apron minimum 6.701
+cheekL tie minimum 0.2173
+crest-tread Q19 minimum 4.9862
+Verified both stop angles, 400 mm pitch, 2 in pitch axes and 61 reversing tooth phases.
+Intake bounds X, |Y|, Z 12.7635 12.8500 31.6030
+Nose to guard and deployed guard lower edge 0.3351 6.3600
+400 N beam, span fraction 0.25 section MPa 18.15 load-point deflection mm 0.419 gap in 0.3186 strain energy J 0.0839
+400 N beam, span fraction 0.5 section MPa 24.2 load-point deflection mm 0.745 gap in 0.3058 strain energy J 0.1491
+400 N beam, span fraction 0.75 section MPa 18.15 load-point deflection mm 0.419 gap in 0.3186 strain energy J 0.0839
+Stowed frame candidates, excluding bumpers []
+First contact at 6.55 in top { cheek: 0, bar: 97, roller: 0, clear: 0 }
+First contact at 7.75 in top { cheek: 0, bar: 97, roller: 0, clear: 0 }
+First contact at 8.5 in top { cheek: 0, bar: 97, roller: 0, clear: 0 }

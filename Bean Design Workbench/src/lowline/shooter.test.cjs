@@ -1,10 +1,10 @@
-// Summit F. Check the axial stack, the supplier can through each spar,
+// Summit G. Check the axial stack, the supplier can through each spar,
 // and the worst installed-profile clearance to each simulated moving piece.
 // Run node src/lowline/shooter.test.cjs [alternate model JSON].
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const assets=path.join(__dirname,'../../dist/assets')
-const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(assets,'lowline/summit-f.json')))
+const model=JSON.parse(fs.readFileSync(process.argv[2]||path.join(assets,'lowline/summit-g.json')))
 require('./transport.js')
 require(path.join(assets,'lowline/low-vendor.js'))
 const dir=path.join(assets,'robots')

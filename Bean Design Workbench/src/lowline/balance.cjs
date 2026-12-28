@@ -1,8 +1,8 @@
-// Summit F quasi-static screen. Run node src/lowline/balance.cjs [model.json].
+// Summit G quasi-static screen. Run node src/lowline/balance.cjs [model.json].
 // X forward, Y left, Z up. Inch ratios cancel in tip acceleration calculations.
 'use strict'
 const assert=require('node:assert/strict'),path=require('node:path')
-const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-f.json')))
+const M=require(path.resolve(process.argv[2]||path.join(__dirname,'../../dist/assets/lowline/summit-g.json')))
 require('../../dist/assets/lowline/low-vendor.js')
 require('./transport.js')
 const {parts,massBudget:{installed,reserve},retention}=M

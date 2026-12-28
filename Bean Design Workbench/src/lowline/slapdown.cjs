@@ -1,4 +1,4 @@
-// Summit F. All machine coordinates below are inches, X forward and Z up.
+// Summit G. All machine coordinates below are inches, X forward and Z up.
 // The measured outer wire and roller bores are from the local STEP reports.
 'use strict'
 const ref=require('./source-2910.json')
@@ -140,8 +140,7 @@ module.exports=function slapdown(m){
  for(const id of ['B-belt-1','B-belt1','K-belt-1','K-belt1']){const p=get(id);p.pivot=pivot;p.kg=id[0]==='K'?.011:.010}
  for(const [id,k] of [['i113','nose'],['i114','nose'],['i131','bend'],['i132','bend'],['i149','crest'],['i150','crest']])
   get(id).label=k+' drive · 18T HTD 5M'
- const foldMotor=m.drives.find(d=>d.bodies.includes('fold'))
- foldMotor.packaging='96:1 fold reduction target (physical reducer open), 32:25 timing drive to apron'
+ // fold.cjs installs the physical drive after the inboard guides.
  const meter=m.drives.find(d=>d.bodies.includes('Q13'))
  meter.bodies=['Q13','Q14','Q19','B-gear16','B-gear40']
  meter.packaging='Meter only · 16:40 spur pair'

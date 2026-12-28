@@ -156,8 +156,9 @@ function apply(){
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
   o.visible=(!cut||pos.y>=-.02&&!['J30','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
-  if($('guards')?.getAttribute('aria-pressed')==='true'&&b.shield)o.visible=false
+  if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
+  if(b.foldRate)u.quaternion.copy(base).premultiply(quat(axis,b.foldRate*model.deployment.th*a))
   const pivot=b.pivot||b.hinge
   if(pivot){
     const p=new V(pivot[0],0,pivot[1]),angle=b.pivot?pivot[2]*a*r:b.face*(f.unfold||0)*pi/2
@@ -324,7 +325,7 @@ function open(next){
    apply();paint()
   }
   const mb=model.massBudget
-  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The 96:1 fold drive is a simulation target. Physical installation remains open.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
+  $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',model.parts.length)+row('Supplier instances',mcount)+row('Supplier models',new Set(model.parts.filter(b=>b.vendor).map(b=>b.vendor)).size)+row('Motors incl. servos',model.drives.reduce((s,d)=>s+d.count,0))+(mb.dryLb?row('Dry with reserve',fmt(mb.dryLb,2)+' lb')+row('Below 100 lb',fmt(100-mb.dryLb,2)+' lb')+row('Operating estimate',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Dry includes hardware and wiring reserve. Operating adds bumpers and battery. The X60 drives two 4:1 PlanetaryX cartridges, then 20-to-60 and 20-to-40 spur pairs. Open drivetrains hides the near plates for inspection.</p>':row('Installed',fmt(mb.installed/.45359237,2)+' lb')+row('With allowance',fmt((mb.installed+mb.reserve)/.45359237,2)+' lb')+'<p class="note">Includes battery, bumpers and 1.4 kg for hardware and wiring. Verify the scale weight, reducer, restraint and linkage before fabrication.</p>')
  }else{
   $('solve').onclick=solve
   if($('flight'))$('flight').onclick=()=>fit('flight')
@@ -367,7 +368,7 @@ if($('guards'))$('guards').onclick=()=>{
  const off=$('guards').getAttribute('aria-pressed')!=='true'
  $('guards').setAttribute('aria-pressed',String(off))
  $('guards').classList.toggle('on',off)
- $('guards').textContent=off?'Show guards':'Hide guards'
+ $('guards').textContent=off?'Close drivetrains':'Open drivetrains'
  apply()
 }
 $('field').classList.add('on')
