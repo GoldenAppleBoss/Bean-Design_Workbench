@@ -77,22 +77,51 @@ body:has(#review:not([hidden]))>section{grid-template-columns:clamp(224px,19vw,3
 .rv-grip b{font-size:12px;margin-right:auto}
 #review .rv-active:not([hidden])+.rv-prompt{font-size:0}
 #review .rv-active:not([hidden])+.rv-prompt:after{content:'Timing and contact are estimates.';font-size:11px}
-body.dumper main{background:radial-gradient(circle,#78849b4d 1px,transparent 1.45px) 6px 6px/28px 28px,radial-gradient(ellipse at 54% 40%,#242b37,#151b22)}
-.dumper #badge,.dumper #poseLabel,.dumper #restore,.dumper #studyView{position:absolute;z-index:4;color:#e4eaf1;background:#181d24eb;border:1px solid #ffffff21;border-radius:10px;padding:9px 14px;font:500 14px system-ui}
-.dumper #badge{left:16px;top:16px;bottom:auto;right:auto;display:flex!important;gap:9px;align-items:center;color:#bdc7d1}
-.dumper #badge:before{content:'';width:19px;height:19px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='%23bdc7d1' fill='none' stroke-width='1.6' d='M12 1L22 7V17L12 23L2 17V7ZM2 7L12 13L22 7M12 13V23'/%3E%3C/svg%3E")}
-.dumper #studyView{top:16px;right:16px;display:flex;align-items:center;padding:0 4px}
-#studyView select,#studyView button{font:600 14px system-ui;color:#edf2f9;border:0;background:#181d24;padding:8px;cursor:pointer}
-#studyView button{font-size:21px;padding:4px 10px;border-left:1px solid #ffffff20}
-.dumper #poseLabel{display:none;left:16px;bottom:16px;color:#c2cad4}
-.dumper.model-only #poseLabel{display:block}
-.dumper #restore{right:16px;bottom:16px;top:auto}
-.dumper #restore:hover,#studyView button:hover{background:#334255}
-.dumper #notice{top:68px}
-.dumper main.reviewing #studyView,.dumper main.reviewing #badge{display:none!important}
 
-dialog.summit-study{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#e9eef4}
-dialog.summit-study[open]{display:flex;flex-direction:column}
-dialog.summit-study>button{align-self:flex-start;margin:5px 12px;color:#095abb}
-dialog.summit-study iframe{width:100%;border:0;flex:1;min-height:0}
- #review .summit-runs button:first-child:nth-last-child(3){grid-column:1/-1}
+#modes{display:flex;gap:2px;padding:3px;border-radius:8px;background:#e7eef6}
+#modes button{background:none;border-color:transparent;font-weight:600}
+#modes button[aria-pressed=true],#reviewDock [data-act=play]{background:#155fb6;color:white}
+#workspacePreferences{position:relative;z-index:9}
+#workspacePreferences summary{margin:0;border:1px solid var(--edge);border-radius:6px;background:#fff;padding:6px 9px;font-size:12px;font-weight:500}
+#workspacePreferences[open] #viewerSettings{position:absolute;right:0;top:calc(100% + 7px);width:232px;padding:14px;gap:12px;border:1px solid var(--edge);border-radius:9px;background:white;box-shadow:0 8px 26px #132c4a20}
+@media(max-width:670px){#workspacePreferences[open] #viewerSettings{position:fixed;top:95px;right:12px}}
+#viewerSettings{display:flex;flex-wrap:wrap;gap:5px 12px;padding-bottom:12px;border-bottom:1px solid var(--edge);margin-bottom:10px}
+#viewerSettings label{display:flex;align-items:center;gap:6px;margin:0;font-size:12px}
+#viewerSettings label:first-child{width:100%}
+#viewerSettings input{margin:0;width:15px;height:15px}
+#reviewDock:not([hidden]){display:grid;gap:4px;width:min(610px,calc(100% - 22px));padding:10px 14px;bottom:14px;border-radius:12px;box-shadow:0 5px 22px #102f5521}
+#reviewDock .rv-row{display:flex;align-items:center;gap:5px}
+#reviewDock input{width:100%;padding:0}
+#reviewDock .rv-row:last-child>*{flex:1}
+#reviewDock [data-act=loop]{display:block}
+#reviewDock [aria-pressed=true]{background:#e2efff;color:#074d9e}
+#physicsStage:not([hidden]){position:absolute;inset:0;min-height:0;background:#edf3f9;z-index:2}
+#physicsStage iframe{display:block;border:none;width:100%;height:calc(100% - 115px)}
+.physics-active #tree,.physics-active #views,.physics-active #tools,.physics-active #colour,.physics-active #left{display:none}
+
+.physics-active main{display:none}.physics-active section{grid-template-rows:minmax(0,1fr)}
+.physics-options{margin:0 0 16px}
+.physics-options h2{border:none;margin:0 0 8px}
+#review [hidden],#panel [hidden]{display:none!important}
+@media(max-width:1000px){#modes{margin-left:auto}}
+@media(max-width:560px){header{gap:5px;padding:6px}#robot{max-width:53vw}#tools,#views{flex-wrap:nowrap;overflow:auto;width:100%}#tools button,#views button{flex:none}#reviewDock:not([hidden]){padding:6px;width:calc(100% - 8px)}#reviewDock .rv-row{gap:2px}#reviewDock button,#reviewDock select{font-size:11px;padding:6px 2px}}
+
+.physics-active #panel,.physics-active nav{display:none!important}
+#physicsStage:not([hidden]){grid-column:auto;grid-row:auto}
+
+#solverMode{order:2}
+#solverSettings{display:none}
+
+@media(max-width:820px){#solverSettings{display:block;position:absolute;right:8px;bottom:119px}#physicsStage #reviewDock{left:50%;width:min(610px,calc(100% - 14px))}}
+
+#reviewDock .phase-track{display:flex;gap:2px;height:4px}
+.phase-track i{background:#d8e4f2;border-radius:3px}
+.phase-track i.current{background:#155fb6}
+#physicsStage iframe{background:#fff}
+#physicsStage .rv-row output{max-width:56%;overflow:hidden;text-overflow:ellipsis}
+
+body.no-readouts :is(#badge,#readout,.rv-meta,.rv-pulse){display:none!important}
+@media(min-width:1001px){
+ body.no-tree #tree{display:none}
+ body.no-tree>section{grid-template-columns:minmax(0,1fr) clamp(267px,21vw,328px)!important}
+}

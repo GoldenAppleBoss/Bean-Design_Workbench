@@ -100,29 +100,3 @@ export function buildSummit(model,custom,vendor){
  root.pose({})
  return root
 }
-
-// Keep the part selection, section plane, hidden parts and camera when
-// returning from the solver. Closing the dialog unloads its WebGL context.
-export function summitControls(root,run){
- const holder=document.querySelector('#review'),model=root.userData.summit
- const budget=model.massBudget,kitKg=root.children.reduce((kg,o)=>kg+(o.userData.accessory?o.userData.records[0].g/1000:0),0)
- holder.hidden=false
- holder.innerHTML='<h2>Summit H</h2><p>'+model.parts.length.toLocaleString('en-US')+' base components · '+model.drives.reduce((n,d)=>n+d.count,0)+' motors<br>'+budget.dryLb.toFixed(2)+' lb dry with reserve before panel kit<br>'+ (budget.dryLb+kitKg/.45359237).toFixed(2)+' lb including panel kit (estimated)<br>'+((budget.installed+budget.reserve+kitKg)/.45359237).toFixed(2)+' lb with battery and bumpers</p><div class="rv-runs summit-runs"></div>'
- const mobile=document.querySelector('#mobileReview')
- mobile.hidden=false;mobile.textContent='Simulation';mobile.onclick=()=>open('feed')
- const dialog=document.createElement('dialog')
- dialog.className='summit-study'
- dialog.setAttribute('aria-label','Summit H physics')
- dialog.innerHTML='<button type="button">Back to inspection</button><iframe title="Lowline Summit H physics"></iframe>'
- document.body.append(dialog)
- const frame=dialog.querySelector('iframe')
- const open=mode=>{frame.src=studyURL+'?run='+mode;dialog.showModal()}
- dialog.querySelector('button').onclick=()=>dialog.close()
- dialog.onclose=()=>frame.removeAttribute('src')
- for(const [title,mode] of [['Simulation','feed'],['High climb','high'],['Medium climb','medium']]){
-  const button=document.createElement('button')
-  button.textContent=title;button.onclick=()=>open(mode)
-  holder.querySelector('div').append(button)
- }
- if(run&&run!=='cad')open(studyMode(run))
-}

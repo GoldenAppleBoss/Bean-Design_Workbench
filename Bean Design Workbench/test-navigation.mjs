@@ -19,7 +19,8 @@ for(const cover of fs.readdirSync('src/covers').filter(path=>path.endsWith('.png
 for(const [route,name] of hub.projects){
  hub.screens['cad-'+route]()
  const src=route==='summit'?'assets/lowline/summit-h.html':route==='reference'?'play/Dumper-F3.html':route==='strata'?'play/Onyx-27.html':route==='biobean'?'play/inspect.html?inspect=biobean':'assets/robots/cad-'+route+'.html'
- assert(main.innerHTML.includes(src))
+ const target=({capture:'secure',reference:'dumper',lowline:'low'}[route]||route)
+ assert(main.innerHTML.includes('src="play/inspect.html?inspect='+target+'"'))
  const data=fs.readFileSync('dist/'+src.split('?')[0],'utf8')
  if(route==='reference'){
   assert.equal(name,'Dumper F3')
@@ -46,7 +47,10 @@ for(const [key,,,,target,file] of hub.clips){
  assert(hub.projects.find(p=>p[0]===target))
  if(!file)continue
  hub.screens[key]()
- assert(main.innerHTML.includes('src="'+file.url+'"'))
+ const inspectId=({capture:'secure',reference:'dumper',lowline:'low'})[target]||target
+ assert(main.innerHTML.includes('src="play/inspect.html?inspect='+inspectId+'&'),key)
+ const mode=new URL(file.url,'https://local.invalid').searchParams.get('run')||(key.endsWith('-climb')?'lift':'shot')
+ assert(main.innerHTML.includes('&run='+mode),key)
  if(['biobean','strata','reference','summit'].includes(target))assert(fs.existsSync('dist/'+file.url.split(/[?#]/)[0]))
  else assert.equal(fs.statSync('dist/'+file.url).size,file.size)
 }

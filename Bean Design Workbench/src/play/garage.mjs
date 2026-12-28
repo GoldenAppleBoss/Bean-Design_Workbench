@@ -32,7 +32,7 @@ function projectLinks(v){
  }
  if(!v.project)return ''
  if(v.id==='summit')return inspectLink(v.id)+btn('tab/'+v.project,'Project')
- const cad=v.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'">View CAD</a><a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'?export=step">Export STEP</a>':btn('tab/cad-'+v.project,'View CAD')
+ const cad=v.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=dumper">View CAD</a><a class="hub-action" target="_blank" rel="noopener" href="'+f3Viewer+'?export=step">Export STEP</a>':btn('tab/cad-'+v.project,'View CAD')
  const service=v.id==='biobean'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=biobean&amp;run=battery&amp;auto=1">Battery swap</a>':''
  return cad+btn('tab/'+v.project,'Project')+service
 }
@@ -227,7 +227,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
  function detail(f,selected){
   detailId=f.id
   const active=selected||f.current,ref=interviews[active.id],r=readings[active.id]
-  const preview=v=>v.id==='dumper'?'<a class="rg-art" target="_blank" rel="noopener" href="'+f3Viewer+'" aria-label="View Dumper F3 CAD">'+art(v)+'</a>':'<div class="rg-art">'+art(v)+'</div>'
+  const preview=v=>v.id==='dumper'?'<a class="rg-art" target="_blank" rel="noopener" href="play/inspect.html?inspect=dumper" aria-label="View Dumper F3 CAD">'+art(v)+'</a>':'<div class="rg-art">'+art(v)+'</div>'
   const evidence=ref?`<div class="rg-research"><small>${active.id==='chopshop'?'CADathon reconstruction':'Design references'} · Motion needs video verification</small>
   <p>${e(ref.metrics||'Drive and mechanism settings are simulator estimates.')}</p>
   <p><b>Simulator test</b> · ${r.acc} m/s² over the first 0.25 s · ${r.ms} ms to 2 m/s${r.bps?' · '+r.bps+' BPS over '+r.n+' fuel':''}</p>
@@ -236,7 +236,7 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
   `<section class="rg-summary">${preview(active)}<div><small>${e(gameName(f))}</small><h2>${e(active.label)}</h2><p>${e(ref?.detail||(active!==f.current&&active.description)||f.description||active.description)}</p>
    ${lib[active.id]&&!lib[active.id].hidden?btn('play/'+active.id,glyph('play')+'Try in Playground','primary'):''}
    ${lib[active.id]&&!['strata','summit'].includes(active.id)&&!active.created?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect='+encodeURIComponent(active.id)+'&amp;run='+({strata:'intake',sounder:'intake',biobean:'seed'}[active.id]||'check')+'">System check</a>':''}
-   ${lib[active.id]&&active.id!=='summit'?inspectLink(active.id):''}
+   ${lib[active.id]&&!active.project?inspectLink(active.id):''}
    ${active.id==='strata'?btn('exportOnyx','Solid STEP'):''}
    ${projectLinks(active)}
    ${active.id==='dumper'?'<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=dumper&amp;run=hopper">Full hopper</a>':''}

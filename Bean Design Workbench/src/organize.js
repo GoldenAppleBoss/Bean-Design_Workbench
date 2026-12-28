@@ -102,15 +102,17 @@ const Hub=(()=>{
  }
  function motion(key){
   const [,robot,title,,id,f,duration,desc]=clips.find(c=>c[0]===key)
+  const target=({capture:'secure',reference:'dumper',lowline:'low'})[id]||id
+  const viewer='play/inspect.html?inspect='+target+'&'+(f?.url.includes('?')?f.url.split('?')[1].replace(/^inspect=[^&]+&/,''):'run='+(key.endsWith('-climb')?'lift':'shot'))
   if(key==='retention'){CaptureStudy.showLab();return}
   $('#view').innerHTML=`<div class="hub hub-player">${head(robot+' · '+title)}
-  <iframe title="${robot} ${title}" src="${f.url}" allowfullscreen></iframe>
-  <div class="hub-foot"><p>${desc}</p><a class="hub-action" href="${f.url}" target="_blank" rel="noopener">Full window</a></div></div>`
+  <iframe title="${robot} ${title}" src="${viewer}" allowfullscreen></iframe>
+  <div class="hub-foot"><p>${desc}</p><a class="hub-action" href="${viewer}" target="_blank" rel="noopener">Full window</a></div></div>`
  }
  function park(){
   const f=SECURE.files
   $('#view').innerHTML=`<div class="hub hub-player">${head('Lowline S',`<a class="hub-action primary" onclick="Hub.downloadStep(this,event)" href="${f['Park.step'].url}" download="Lowline S.step">Download STEP</a>`)}
-  <iframe title="Lowline S assembly" src="assets/robots/park.html"></iframe>
+  <iframe title="Lowline S assembly" src="play/inspect.html?inspect=park"></iframe>
   <div class="hub-foot"><p>477 solids · Captive lanes with parking endgame</p><a class="hub-action" href="${f['Park.json'].url}" download="Lowline S.json">CAD data</a></div></div>`
  }
  function runs(){
@@ -132,7 +134,7 @@ const Hub=(()=>{
  const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  function exportLink(id,name){
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
-  if(id==='strata')return '<a class="hub-action" href="play/Onyx-27.html?v=27finish2" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,597 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
+  if(id==='strata')return '<a class="hub-action" href="play/inspect.html?inspect=strata" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,597 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
  async function exportStep(button,id){
@@ -164,8 +166,8 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src=id==='summit'?'assets/lowline/summit-h.html':id==='reference'?dumperViewer:id==='biobean'?'play/inspect.html?inspect=biobean':id==='strata'?'play/Onyx-27.html?v=27finish2':'assets/robots/cad-'+id+'.html',step=cadFiles[id],clip=clips.find(c=>c[4]===id)
-  const inspect='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id),step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const inspect=src
   const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
