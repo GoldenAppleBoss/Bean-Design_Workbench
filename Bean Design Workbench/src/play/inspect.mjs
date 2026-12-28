@@ -6,7 +6,7 @@ import { profile, installReview, manualPose, applyPose } from "./review.mjs";
 import { makeRender } from "./review-canvas.mjs";
 import { roundRadius } from "./round.mjs";
 import * as T from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { viewer } from "./viewer.mjs";
 import { Match, library, lineup } from "./engine.mjs";
 import { robot, chassis } from "./models.mjs";
 import { f3 } from "./dumper-f3.mjs";
@@ -729,30 +729,32 @@ export async function inspect() {
   let sel = [],
     focus = null,
     point = null,
-    first = null,
-    second = null,
-    cam,
-    orbit,
-    bounds,
-    queued = false;
+    bounds;
   const undo = [],
     redo = [],
     keys = {},
     inputs = {},
-    buttons = [],
-    rays = new T.Raycaster(),
-    mouse = new T.Vector2(),
-    plane = new T.Plane();
+    buttons = [];
+  const cad = viewer({
+    canvas,
+    stage,
+    halfView,
+    iso,
+    ortho: state.ortho,
+    marks,
+    readout: (text) => ($("#readout").textContent = text),
+    render: () =>
+      globalThis.BeanFinish.draw(T, render, scene, cad.camera, state.edges),
+    setSize(w, h) {
+      render.setSize(w, h, false);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+    },
+  });
+  const { paint: draw, clearMeasure } = cad;
+  cad.sensitivity(+(document.querySelector("#sensitivity23")?.value || 1));
+  canvas.onviewerchange23 = cad.sensitivity;
   const visible = () => parts.filter((p) => p.body.visible);
-  function draw() {
-    if (!queued) {
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        globalThis.BeanFinish.draw(T, render, scene, cam, state.edges);
-      });
-    }
-  }
   function snapshot() {
     return JSON.stringify(state);
   }
@@ -860,108 +862,23 @@ export async function inspect() {
       box.setFromCenterAndSize(new V(0, 0, 0.5), new V(1, 1, 1));
     return box;
   }
-  function resize() {
-    const w = Math.max(1, stage.clientWidth),
-      h = Math.max(1, stage.clientHeight),
-      a = w / h;
-    render.setSize(w, h, false);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    if (cam.isPerspectiveCamera) cam.aspect = a;
-    else {
-      cam.left = -a;
-      cam.right = a;
-      cam.top = 1;
-      cam.bottom = -1;
-    }
-    cam.updateProjectionMatrix();
-    draw();
-  }
-  function camera() {
-    const dir = cam?.position.clone() || new V(...iso),
-      target = orbit?.target.clone() || new V();
-    const scale = cam
-      ? cam.isPerspectiveCamera
-        ? dir.distanceTo(target) * Math.tan(halfView)
-        : 1 / cam.zoom
-      : 1;
-    orbit?.dispose();
-    cam = state.ortho
-      ? new T.OrthographicCamera(-1, 1, 1, -1, 0.001, 250)
-      : new T.PerspectiveCamera((2 * halfView) / D, 1, 0.001, 250);
-    cam.up.set(0, 0, 1);
-    cam.position.copy(
-      dir
-        .sub(target)
-        .normalize()
-        .multiplyScalar(scale / Math.tan(halfView))
-        .add(target),
-    );
-    if (state.ortho) cam.zoom = 1 / scale;
-    orbit = new OrbitControls(cam, canvas);
-    orbit.target.copy(target);
-    orbit.zoomToCursor = true;
-    orbit.mouseButtons.MIDDLE = 2;
-    const viewerSensitivity23 = (scale) =>
-      Object.assign(orbit, {
-        rotateSpeed: 0.68 * scale,
-        zoomSpeed: 1.65 * scale,
-        panSpeed: 0.97 * scale,
-        minDistance: 0.044,
-        maxDistance: 35,
-        minZoom: 0.05,
-        maxZoom: 100,
-      });
-    viewerSensitivity23(
-      +(document.querySelector("#sensitivity23")?.value || 1),
-    );
-    canvas.onviewerchange23 = viewerSensitivity23;
-    orbit.addEventListener("change", draw);
-    orbit.update();
-    resize();
-  }
   function fit(dir = null, set = visible(), envelope = null) {
+    if (!envelope && (light || !file) && set.length)
+      return cad.fit(
+        set.map((p) => p.body),
+        { dir, margin: dumper ? 1.165 : 1.1 },
+      );
     const box = envelope || extent(set),
       center = box.getCenter(new V()),
       s = box.getSize(new V());
-    const d = dir ? new V(...dir) : cam.position.clone().sub(orbit.target);
+    const d = dir ? new V(...dir) : cad.direction();
     let scale = Math.max(
       0.016,
       (s.length() * 0.55) / Math.min(1, stage.clientWidth / stage.clientHeight),
     );
-    if ((light || !file) && set.length && !envelope) {
-      // Fit the projected silhouette rather than the diagonal of the enclosing box.
-      const n = d.clone().normalize(),
-        right = new V().crossVectors(cam.up, n).normalize(),
-        up = new V().crossVectors(n, right);
-      const v = new V(),
-        aspect = stage.clientWidth / stage.clientHeight;
-      const margins = [-Infinity, -Infinity, -Infinity, -Infinity];
-      for (const p of set) {
-        const pos = p.body.geometry.attributes.position;
-        for (let j = 0; j < pos.count; j++) {
-          v.fromBufferAttribute(pos, j)
-            .applyMatrix4(p.body.matrixWorld)
-            .sub(center);
-          const x = v.dot(right) / aspect,
-            y = v.dot(up),
-            z = state.ortho ? 0 : v.dot(n) * Math.tan(halfView);
-          margins[0] = Math.max(margins[0], z + x);
-          margins[1] = Math.max(margins[1], z - x);
-          margins[2] = Math.max(margins[2], z + y);
-          margins[3] = Math.max(margins[3], z - y);
-        }
-      }
-      const [r, l, t, bottom] = margins;
-      center
-        .addScaledVector(right, ((r - l) * aspect) / 2)
-        .addScaledVector(up, (t - bottom) / 2);
-      scale =
-        Math.max(0.016, (l + r) / 2, (t + bottom) / 2) * (dumper ? 1.165 : 1.1);
-    }
     if (envelope) {
       const n = d.clone().normalize(),
-        right = new V().crossVectors(cam.up, n).normalize(),
+        right = new V().crossVectors(cad.camera.up, n).normalize(),
         up = new V().crossVectors(n, right);
       const aspect = stage.clientWidth / stage.clientHeight,
         point = new V();
@@ -1036,20 +953,8 @@ export async function inspect() {
           .addScaledVector(up, (top - bottom) / 2 - scale * pad);
       }
     }
-    cam.position.copy(
-      d
-        .normalize()
-        .multiplyScalar(scale / Math.tan(halfView))
-        .add(center),
-    );
-    orbit.target.copy(center);
-    if (state.ortho) cam.zoom = 1 / scale;
-    cam.updateProjectionMatrix();
-    orbit.update();
-    draw();
+    cad.place(center, d, scale);
   }
-  camera();
-  new ResizeObserver(resize).observe(stage);
   for (const [k, d] of Object.entries({
     Front: [1, 0, 0],
     Rear: [-1, 0, 0],
@@ -1163,17 +1068,15 @@ export async function inspect() {
     $("#plane").disabled = k < 0;
     if (k < 0) {
       render.clippingPlanes = [];
+      cad.section(-1);
       $("#slice").textContent = "Off";
     } else {
       const v =
         bounds.min.getComponent(k) +
         (bounds.max.getComponent(k) - bounds.min.getComponent(k)) * state.plane;
-      plane.normal.set(0, 0, 0).setComponent(k, state.flip ? 1 : -1);
-      plane.constant = v * (state.flip ? -1 : 1);
-      render.clippingPlanes = [plane];
+      render.clippingPlanes = [cad.section(k, v, state.flip)];
       $("#slice").textContent = fmt(v);
     }
-    draw();
   }
   // Manual dragging and sliders obey the same exclusion as the robot.
   // Moving any actuator first returns the two conflicting axes to stow.
@@ -1352,7 +1255,7 @@ export async function inspect() {
   function present(v) {
     document.body.classList.toggle("model-only", v);
     requestAnimationFrame(() => {
-      resize();
+      cad.resize();
       fit();
     });
   }
@@ -1697,11 +1600,7 @@ export async function inspect() {
     if (p && program) $("#selected").scrollIntoView({ block: "nearest" });
   }
   function refresh() {
-    if (
-      (cam.isOrthographicCamera !== true && state.ortho) ||
-      (cam.isOrthographicCamera && !state.ortho)
-    )
-      camera();
+    if (cad.ortho !== state.ortho) cad.project(state.ortho);
     move();
     bounds = extent();
     cut();
@@ -1711,46 +1610,6 @@ export async function inspect() {
     toolbar();
   }
 
-  function clearMeasure() {
-    first = second = null;
-    $("#readout").textContent = "";
-    for (const o of marks.children) {
-      o.geometry.dispose();
-      o.material.dispose();
-    }
-    marks.clear();
-    draw();
-  }
-  function measure(v) {
-    if (second) clearMeasure();
-    const marker = new T.Mesh(
-      new T.SphereGeometry(0.006, 16, 12),
-      new T.MeshBasicMaterial({ color: 0xec541a, depthTest: false }),
-    );
-    marker.renderOrder = 9;
-    marker.position.copy(v);
-    marks.add(marker);
-    if (!first) {
-      first = v;
-      $("#readout").textContent = "A   " + v.toArray().map(fmt).join("  ");
-    } else {
-      second = v;
-      const d = v.clone().sub(first);
-      const line = new T.Line(
-        new T.BufferGeometry().setFromPoints([first, v]),
-        new T.LineBasicMaterial({ color: 0xb33618, depthTest: false }),
-      );
-      line.renderOrder = 8;
-      marks.add(line);
-      $("#readout").textContent =
-        fmt(d.length()) +
-        "   " +
-        (d.length() * 1000).toFixed(2) +
-        " mm\nΔ XYZ   " +
-        d.toArray().map(fmt).join("  ");
-    }
-    draw();
-  }
   function feature(p, hit) {
     const n = hit.face.normal,
       v = p.body.worldToLocal(hit.point.clone()),
@@ -1822,22 +1681,13 @@ export async function inspect() {
       hit.point.toArray().map(fmt).join(" / ")
     );
   }
-  function hitTest(e) {
-    const a = canvas.getBoundingClientRect();
-    mouse.set(
-      ((e.clientX - a.left) * 2) / a.width - 1,
-      1 - ((e.clientY - a.top) * 2) / a.height,
+  const hitTest = (e) =>
+    cad.pick(
+      e,
+      parts
+        .filter((p) => p.body.visible && !state.ghost.includes(p.i))
+        .map((p) => p.body),
     );
-    rays.setFromCamera(mouse, cam);
-    return rays
-      .intersectObjects(
-        parts
-          .filter((p) => p.body.visible && !state.ghost.includes(p.i))
-          .map((p) => p.body),
-        false,
-      )
-      .find((h) => !state.cut || plane.distanceToPoint(h.point) >= 0);
-  }
   function joint(p) {
     if (summit) return p.r.joint;
     if (id === "biobean")
@@ -1873,112 +1723,56 @@ export async function inspect() {
     if (/Turret/.test(s)) return "turret";
     if (/feed|roller|grip|kicker/i.test(s)) return "drive";
   }
-  let drag = null;
-  canvas.addEventListener(
-    "pointerdown",
-    (e) => {
-      if (!e.isPrimary) {
-        drag = null;
-        orbit.enabled = true;
-        return;
-      }
-      if (e.button !== 0) return;
-      const h =
-          state.grab && !review?.active && !e.ctrlKey && !e.shiftKey
-            ? hitTest(e)
-            : null,
+  cad.gestures({
+    hit: hitTest,
+    grab(e) {
+      if (!state.grab || state.measure || review?.active) return;
+      if (e.ctrlKey || e.shiftKey) return;
+      const h = hitTest(e),
         p = h && parts[h.object.userData.partIndex],
-        k = p && state.grab && !state.measure && joint(p);
-      drag = {
-        x: e.clientX,
-        y: e.clientY,
-        p,
-        h,
-        k: inputs[k] ? k : null,
-        old: snapshot(),
-        v: state.pose[k],
-        moved: false,
+        k = p && joint(p),
+        el = inputs[k];
+      if (!el) return;
+      const old = snapshot(),
+        v = state.pose[k];
+      return {
+        move(dx, dy) {
+          const delta =
+            k === "turret" || k === "drive"
+              ? dx
+              : k === "intake" && !light
+                ? Math.abs(dx) > Math.abs(dy)
+                  ? dx
+                  : -dy
+                : -dy;
+          review?.end();
+          setPose(
+            k,
+            T.MathUtils.clamp(
+              v +
+                (delta * (+el.max - el.min)) /
+                  Math.max(180, stage.clientHeight * 0.6),
+              +el.min,
+              +el.max,
+            ),
+          );
+          clearMeasure();
+          move();
+        },
+        end(moved) {
+          if (!moved || snapshot() === old) return;
+          save(old);
+          toolbar();
+        },
       };
-      if (drag.k) {
-        orbit.enabled = false;
-        canvas.setPointerCapture(e.pointerId);
-      }
     },
-    true,
-  );
-  canvas.addEventListener(
-    "pointermove",
-    (e) => {
-      if (!drag) return;
-      const { x, y, k, v } = drag,
-        dx = e.clientX - x,
-        dy = e.clientY - y;
-      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-      drag.moved = true;
-      if (!k) return;
-      const el = inputs[k],
-        delta =
-          k === "turret" || k === "drive"
-            ? dx
-            : k === "intake" && !light
-              ? Math.abs(dx) > Math.abs(dy)
-                ? dx
-                : -dy
-              : -dy;
-      review?.end();
-      setPose(
-        k,
-        T.MathUtils.clamp(
-          v +
-            (delta * (+el.max - el.min)) /
-              Math.max(180, stage.clientHeight * 0.6),
-          +el.min,
-          +el.max,
-        ),
-      );
-      clearMeasure();
-      move();
+    tap(e) {
+      const h = hitTest(e),
+        p = h && parts[h.object.userData.partIndex];
+      if (state.measure && h) cad.measure(h.point);
+      else select(p, e.shiftKey, p ? feature(p, h) : null);
     },
-    true,
-  );
-  function release(e) {
-    orbit.enabled = true;
-    const active = drag;
-    drag = null;
-    if (!active) return;
-    let { moved, k, old, p, h } = active;
-    if (moved) {
-      if (k && snapshot() !== old) {
-        save(old);
-        toolbar();
-      }
-      return;
-    }
-    if (!h) {
-      h = hitTest(e);
-      p = h && parts[h.object.userData.partIndex];
-    }
-    if (state.measure && h) measure(h.point);
-    else select(p, e.shiftKey, p ? feature(p, h) : null);
-  }
-  canvas.addEventListener("pointerup", release, true);
-  canvas.addEventListener(
-    "pointercancel",
-    () => {
-      drag = null;
-      orbit.enabled = true;
-    },
-    true,
-  );
-  canvas.ondblclick = (e) => {
-    const hit = hitTest(e);
-    if (hit) {
-      cam.position.add(hit.point).sub(orbit.target);
-      orbit.target.copy(hit.point);
-      orbit.update();
-      draw();
-    }
-  };
+  });
   window.addEventListener("keydown", (e) => {
     const key = e.key.toLowerCase();
     if (e.target.matches("input[type=search],select")) return;

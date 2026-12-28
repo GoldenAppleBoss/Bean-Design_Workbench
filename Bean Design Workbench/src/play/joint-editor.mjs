@@ -1,6 +1,6 @@
 import "../cad-finish.js";
 import * as T from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { viewer } from "./viewer.mjs";
 import {
   assemble,
   channels,
@@ -42,7 +42,8 @@ export function editor(el, model) {
     phase = 0,
     stamp = 0,
     frame = 0,
-    picking = false;
+    picking = false,
+    framed = false;
   el.innerHTML = `<div class="rg-stage"><div class="rg-canvas"></div>
  <div class="rg-float">${btn("fit", "Fit")}${btn("home", "Stowed")}<span id="coord">+X forward · Z up</span></div>
  <div class="rg-timeline">${btn("run", "Play")}<select id="solo" aria-label="Preview motion"><option value="">Full cycle</option>${Object.entries(
@@ -62,7 +63,6 @@ export function editor(el, model) {
  <div class="rg-line">${btn("assign", "Assign selected")}${btn("fixed", "Make fixed")}</div>
  <small>Click a part in the model or select rows. Hold Shift to add parts. Assign them to the active joint.</small></div>`;
   const scene = new T.Scene(),
-    camera = new T.PerspectiveCamera(36, 1, 0.001, 250),
     box = $(".rg-canvas");
   const renderer = new T.WebGLRenderer({
     antialias: true,
@@ -70,9 +70,7 @@ export function editor(el, model) {
     preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
-  camera.up.set(0, 0, 1);
   box.append(renderer.domElement);
-  const controls = new OrbitControls(camera, renderer.domElement);
   scene.add(new T.HemisphereLight(0xf5faff, 0xb8c5d5, 2.15));
   const light = new T.DirectionalLight(0xfff6ea, 2.24);
   light.position.set(4, -3, 7);
@@ -100,36 +98,23 @@ export function editor(el, model) {
     0.03,
   );
   scene.add(arrow, axis);
-  const draw = () => globalThis.BeanFinish.draw(T, renderer, scene, camera);
-  function resize() {
-    const w = box.clientWidth,
-      h = box.clientHeight;
-    if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    draw();
-  }
+  // Drawn at once, because a thumbnail copies the canvas straight away.
+  const draw = () => globalThis.BeanFinish.draw(T, renderer, scene, cad.camera);
+  const cad = viewer({
+    canvas: renderer.domElement,
+    stage: box,
+    halfView: Math.PI / 10,
+    iso: [1, -1.48, 0.93],
+    render: draw,
+    setSize: (w, h) => renderer.setSize(w, h),
+  });
   if (model.traced)
     for (const t of el.querySelectorAll(".rg-align input,.rg-align select"))
       t.disabled = true;
-  const observer = new ResizeObserver(resize);
-  observer.observe(box);
-  resize();
-  controls.addEventListener("change", draw);
   function home() {
     root.pose({});
-    const bounds = new T.Box3().setFromObject(root, true),
-      c = bounds.getCenter(new T.Vector3());
-    const r = bounds.getBoundingSphere(new T.Sphere()).radius;
-    camera.position
-      .copy(c)
-      .addScaledVector(
-        new T.Vector3(1, -1.48, 0.93).normalize(),
-        (3.52 * r) / Math.min(1, camera.aspect),
-      );
-    controls.target.copy(c);
-    controls.update();
+    root.updateMatrixWorld(true);
+    cad.fit(root.parts, { dir: [1, -1.48, 0.93], margin: 1.6 });
     pose();
   }
   function dispose(obj) {
@@ -153,7 +138,8 @@ export function editor(el, model) {
         .toArray()
         .map((n) => Math.round(n * 1000))
         .join(" × ") + " mm";
-    if (!camera.position.length()) home();
+    if (!framed) home();
+    framed = true;
     refresh();
   }
   function pose() {
@@ -386,26 +372,12 @@ export function editor(el, model) {
     else return;
     rebuild();
   };
-  let start;
-  const ray = new T.Raycaster();
-  renderer.domElement.addEventListener("pointerdown", (ev) => {
-    start = [ev.clientX, ev.clientY];
-  });
-  renderer.domElement.addEventListener("pointerup", (ev) => {
-    if (!start || Math.hypot(start[0] - ev.clientX, start[1] - ev.clientY) > 5)
-      return;
-    const r = renderer.domElement.getBoundingClientRect();
-    ray.setFromCamera(
-      new T.Vector2(
-        (2 * (ev.clientX - r.left)) / r.width - 1,
-        1 - (2 * (ev.clientY - r.top)) / r.height,
-      ),
-      camera,
-    );
-    const hit = ray.intersectObjects(root.parts, false)[0];
-    if (!hit) return;
+  const hit = (ev) => cad.pick(ev, root.parts);
+  function tap(ev) {
+    const found = hit(ev);
+    if (!found) return;
     if (picking && joint) {
-      J[joint - 1].pivot = hit.point
+      J[joint - 1].pivot = found.point
         .multiplyScalar(1000)
         .toArray()
         .map(Math.round);
@@ -415,10 +387,11 @@ export function editor(el, model) {
       return;
     }
     if (!ev.shiftKey) selected.clear();
-    const i = root.pick(hit);
+    const i = root.pick(found);
     selected[selected.has(i) ? "delete" : "add"](i);
     parts();
-  });
+  }
+  cad.gestures({ tap, hit });
   rebuild();
   if (P.length === 1)
     notify(
@@ -447,8 +420,7 @@ export function editor(el, model) {
     },
     close() {
       stop();
-      observer.disconnect();
-      controls.dispose();
+      cad.dispose();
       dispose(scene);
       renderer.dispose();
       renderer.forceContextLoss();
