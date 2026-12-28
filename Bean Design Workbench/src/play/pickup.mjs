@@ -1,24 +1,16 @@
+import { robotSpec } from "./robots/index.mjs";
 // The pickup roller is continuous. Reserve only the occupied width, until a
 // ball has moved one diameter off the lip. Parallel contacts remain possible.
 const { abs, cos, sin } = Math;
 export function fuelIntake(b) {
+  const spec = robotSpec(b.m).intake;
   const [depth, span, clear] = b.teamFuel
     ? [
         b.teamFuel.assembly.nose + b.teamFuel.assembly.radius + 0.065,
         b.teamFuel.width / 2 + 0.025,
         b.teamFuel.stages >= 8 ? 7 : 8,
       ]
-    : b.note
-      ? [0.466, 0.137, 10]
-      : b.remy
-        ? [0.697, 0.336, 8]
-        : b.darwin
-          ? [0.746, 0.347, 8]
-          : b.f3
-            ? [0.635, 0.3048, 7]
-            : b.m.id === "kit26"
-              ? [0.589, 0.3, 13]
-              : [0.644, 0.324, 10];
+    : [spec.depth, spec.span, spec.clear];
   return { depth, span, clear, recent: [], total: 0, peak: 0 };
 }
 export function hasSpace(b, front, side, z, tick) {

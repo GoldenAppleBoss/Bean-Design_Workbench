@@ -1,5 +1,4 @@
 import { best, clamp, dist, wrap, yawQuat } from "./math.mjs";
-import { bioName } from "./bio-version.mjs";
 import { isSummit, recovered, requiredRPM } from "./summit-fire.mjs";
 import { f3 } from "./dumper-f3.mjs";
 import { liveF3, inboundF3 } from "./dumper-live.mjs";
@@ -27,94 +26,12 @@ import { Physics, dimensions } from "./physics.mjs";
 import { defend } from "./defense.mjs";
 // Z up. All dimensions in metres. Red starts on +X in Heist.
 import { fields, games } from "./fields/index.mjs";
-export { games };
+import { library, robotSpec } from "./robots/index.mjs";
+export { games, library };
 export const skills = ["Rookie", "Regular", "Expert", "Elite"];
 export const station = (i) => (i < 3 ? "Red " : "Blue ") + ((i % 3) + 1);
 export const short = (i) => (i < 3 ? "R" : "B") + ((i % 3) + 1);
-import { addTeams, grip, reefHeight } from "./teams.mjs";
-export const library = {};
-function add(game, group, entries) {
-  for (const [
-    id,
-    name,
-    cap,
-    climb,
-    speed,
-    rate,
-    type = games[game].piece,
-    extra = "",
-  ] of entries)
-    library[id] = {
-      id,
-      name,
-      group,
-      game,
-      cap,
-      climb,
-      speed: +(speed * 1.037).toFixed(3),
-      rate,
-      type,
-      extra,
-    };
-}
-add("crystal", "BEAN studies", [
-  ["strata", "Onyx v27 · Preview", 1, 1, 4.8, 0],
-  ["sounder", "Sounder", 1, 1, 4.6, 0],
-]);
-add("beforecore", "BEAN studies", [["biobean", bioName, 2, 1, 4.35, 1.43]]);
-add("heist", "BEAN studies", [
-  ["summit", "Lowline Summit H", 6, 3, 4.8, 4],
-  ["h2", "Lowline H2", 6, 2, 4.7, 3.8],
-  ["hopper", "Lowline H", 6, 0, 5.1, 3.8],
-  ["secure", "Lowline C2", 6, 2, 4.6, 3.3],
-  ["climb", "Lowline C", 6, 2, 4.5, 3.25],
-  ["park", "Lowline S", 6, 0, 4.9, 3.2],
-  ["low", "Lowline", 6, 0, 4.9, 3],
-  ["relay", "Relay", 6, 0, 4.3, 2.6],
-]);
-library.chopshop = {
-  id: "chopshop",
-  name: "254 · CHOPSHOP",
-  game: "heist",
-  group: "CADathon · team reconstructions",
-  speed: 3.3528,
-  cap: 4,
-  climb: 2,
-  rate: 2.8,
-  type: "bubble",
-  extra: "hybrid",
-};
-add("heist", "Filler robots", [
-  ["mystic", "Mystic", 6, 1, 4.3, 2.7],
-  ["captain", "Commander", 3, 2, 3.7, 1.45, "panel"],
-  ["hybrid", "Gadgeteer", 4, 1, 4.45, 2.8, "bubble", "hybrid"],
-]);
-add("rebuilt", "BEAN studies", [
-  ["dumper", "Dumper F3", f3.capacity, 0, f3.speed / 1.037, f3.rate],
-]);
-add("reef", "Online CAD · AdvantageScope", [
-  ["manta", "6328 · Manta", 1, 2, 4.9, 1.7],
-  ["kit25", "2025 KitBot", 1, 0, 3.3, 1, "coral", "L1"],
-]);
-add("rebuilt", "Online CAD · AdvantageScope", [
-  ["darwin", "6328 · Darwin", 36, 0, 4.9, 19],
-  ["kit26", "2026 KitBot", 15, 0, 3.35, 3],
-]);
-add("rebuilt", "Online CAD · MECO Robotics", [
-  ["remy", "8324 · Remy", 32, 1, 4.74, 17],
-  ["note", "8324 · 16th Note (practice)", 1, 0, 3.58, 3.4],
-]);
-add("reef", "Filler robots", [
-  ["coral", "Coral specialist", 1, 1, 4.6, 1.4],
-  ["algae", "Algae specialist", 1, 2, 4.6, 1.6, "algae"],
-  ["flex", "All-rounder", 1, 2, 4.4, 1.4],
-]);
-add("rebuilt", "Filler robots", [
-  ["shooter", "Turret bot", 23, 2, 4.5, 5.2],
-  ["runner", "Cycler", 32, 1, 4.9, 4.1],
-  ["tower", "Climb specialist", 12, 3, 4.3, 3.5],
-]);
-addTeams(library);
+import { grip, reefHeight } from "./teams.mjs";
 export const lineup = (key) =>
   fields[key].lineup.map((id, i) => ({
     id,
@@ -440,9 +357,7 @@ export class Match {
       if (b.type !== "panel" && !this.field.ownDeployGate && b.deploy < 0.82)
         return;
       const reach =
-        (b.m.id === "undertow" || b.m.id === "op25") && p.type === "coral"
-          ? -front
-          : front;
+        robotSpec(b.m).rearCoral && p.type === "coral" ? -front : front;
       if (
         !b.manta &&
         (p.z > 0.34 ||
@@ -1256,7 +1171,7 @@ export class Match {
         y *= scale;
       }
       if (
-        (b.manta || b.m.id === "undertow" || b.m.id === "op25") &&
+        robotSpec(b.m).rearCoral &&
         b.mode === "coral" &&
         !b.goal &&
         p !== b.dock
@@ -1298,7 +1213,7 @@ export class Match {
         }
       } else if (p !== b.dock) {
         if (
-          (b.manta || b.m.id === "undertow" || b.m.id === "op25") &&
+          robotSpec(b.m).rearCoral &&
           b.mode === "coral" &&
           !p.source &&
           d < 0.68

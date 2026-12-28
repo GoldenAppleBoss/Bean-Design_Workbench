@@ -2,6 +2,7 @@
 // +Y runs along that bumper. The pose is shared by Rapier, the field,
 // the mechanism inspector and both human and AI drivers. See reef-cage.md.
 import {rad,mechanism} from './advantage.mjs'
+import {robots} from './robots/index.mjs'
 import { clamp } from "./math.mjs";
 const {sin,cos,asin,atan2,hypot,abs,PI,min,max}=Math
 export const cageLanes=[1.0525,2.143,3.2335]
@@ -11,48 +12,25 @@ const ease=x=>{const u=clamp(x);return u*u*(3-2*u)}
 // Each row specifies the capture face, tangent offset, pivot, grip in the
 // deployed position, cage rotation, loaded chassis tilt, rise and phase times.
 // Heights use the robot model origin. Arm travel is solved from the grip.
-function mount(face,offset,pivot,height,reach,z,rotation,lean,rise,times,device){
+// The device swings a grip about a pivot on the approach face, then turns the
+// cage and lifts. Heights use the robot model origin. Arm travel is solved
+// from the grip. Match footage in reef-cage.md constrains the order, direction
+// and relative extent of these motions. Distances and angles are estimates.
+function mount({face,travel,pitch,twist,yaw,...p}){
  const a=faces[face]
- return {face,a,nx:Math.round(cos(a)),ny:Math.round(sin(a)),offset,pivot,height,reach,z,
-  rotation:rotation*rad,lean:lean*rad,rise,times,device,length:hypot(reach-pivot,z-height)}
+ return {...p,face,a,nx:Math.round(cos(a)),ny:Math.round(sin(a)),
+  rotation:p.rotation*rad,lean:p.lean*rad,length:hypot(p.reach-p.pivot,p.z-p.height),
+  // Final travel under the guides, suspended pitch and twist excursion and
+  // resting yaw. No film fit for practice rigs.
+  ...(travel&&{travel,pitch:pitch*rad,twist:twist*rad,yaw:yaw*rad,settle:1.55})}
 }
-export const mounts={
- manta:   mount('left', .0508,.3429,.320,.498,.390, 88,  3,.164,[1.13,.30,.23,1.50],'Side grapple'),
- op25:    mount('left', .094,.3236,.502,.492,.428,124,  9,.176,[.64,.29,.19,.87],'Side guides'),
- citrus25:mount('right',-.075,.205,.321,.438,.440, 85, -3,.176,[.83,.52,.19,1.41],'Capture wheels'),
- baja25:  mount('left', .080,.235,.235,.515,.462, 90,  5,.174,[.98,.43,.29,1.98],'Sprung barb'),
- spectre: mount('rear', 0,.223,.289,.475,.585, 87,  0,.132,[.96,.22,.10,1.18],'Sliding latch'),
- aurelia: mount('left',-.005,.208,.262,.506,.438, 83,  5,.166,[.92,.37,.19,1.25],'Powered hoop'),
- firefly: mount('left', .083,.219,.371,.484,.448, 72,  2,.122,[.75,.42,.18,1.07],'Magnetic wheels'),
- bread25: mount('right',.021,.243,.206,.478,.431, 75,  7,.125,[.61,.41,.18,1.50],'Spring spear'),
- undertow:mount('right',.060,.268,.307,.499,.414, 84, -4,.153,[.53,.34,.13,.95],'Roller claw'),
- daisy25: mount('rear',-.005,.282,.206,.506,.451, 76,  3,.156,[.88,.42,.20,2.80],'Harpoon'),
- vortex25:mount('left', .039,.236,.206,.490,.431, 88,  3,.155,[.87,.41,.24,1.83],'Cage jack'),
- coral:   mount('front',0,.125,.214,.474,.761,0,0,.190,[1.32,.48,.20,1.73],'Shallow hooks'),
- algae:   mount('front',0,.125,.214,.480,.558,0,0,.238,[1.09,.45,.20,1.84],'Deep hooks'),
- flex:    mount('front',0,.125,.214,.489,.558,0,0,.219,[1.23,.40,.20,1.68],'Deep hooks'),
- kit25:   mount('front',0,0,0,.595,0,0,0,0,[],'Park')
-}
-// Measured in the approach frame. The match footage in reef-cage.md
-// constrains the order, direction and relative extent of these motions.
-// Distances and angles are estimates, not camera calibration results.
-// Final travel under the guides (m), suspended pitch excursion (deg),
-// twist excursion (deg), resting yaw (deg). No film fit for practice rigs.
-const responses={
- manta:[.095,7,-8,-3],op25:[.057,9,19,5],citrus25:[.085,6,10,3],
- baja25:[.074,6,-6,-2],spectre:[.095,10,15,3],aurelia:[.067,4,-8,-2],
- firefly:[.087,7,10,3],bread25:[.070,6,-7,-2],undertow:[.061,6,6,2],
- daisy25:[.073,4,-5,-1],vortex25:[.079,5,12,3]
-}
-for(const [id,[travel,pitch,twist,yaw]] of Object.entries(responses)){
- Object.assign(mounts[id],{travel,pitch:pitch*rad,twist:twist*rad,yaw:yaw*rad,settle:1.55})
-}
+export const mounts=Object.fromEntries(Object.entries(robots).filter(([,r])=>r.cage).map(([id,r])=>[id,mount(r.cage)]))
 export function cageDock(b){
  const {s}=b,p=mounts[mechanism(b)]
  const cy=-s*cageLanes[b.i%3],seat=b.m.climb
  // Single-post grippers straddle the nearer of the two leading pipes.
  // Paired hooks and split harpoons straddle the cage centre.
- const post=['manta','baja25','bread25','daisy25','vortex25','coral','algae','flex','kit25'].includes(mechanism(b))?0:Math.sign(p.offset||1)*pipe
+ const post=p.centered?0:Math.sign(p.offset||1)*pipe
  return {x:s*(p.reach+pipe+(p.travel||0)),y:cy+s*(p.offset-post),a:(s>0?PI:0)-p.a,
   cy,post,seat,z:p.z+carpet,device:p.device,face:p.face}
 }

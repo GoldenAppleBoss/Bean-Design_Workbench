@@ -1,3 +1,4 @@
+import { robotSpec } from "./robots/index.mjs";
 import { clamp, wrap } from "./math.mjs";
 import { isSummit, requiredRPM } from "./summit-fire.mjs";
 // Live SI version of the 120 Hz hopperRun contact model in the compacting study.
@@ -53,6 +54,7 @@ export const desiredWall = (angle) => {
   return wall[j] + (wall[j + 1] - wall[j]) * (k - j);
 };
 export function setup(b) {
+  const spec = robotSpec(b.m);
   set6328(b);
   b.remy = (b.m.mechanism || b.m.id) === "remy";
   b.note = (b.m.mechanism || b.m.id) === "note";
@@ -61,7 +63,7 @@ export function setup(b) {
   if (b.remy || b.f3) b.hoodAngle = b.hoodTarget = 0;
   b.teamFuel = b.m.teamModel?.year === 2026 ? b.m.teamModel : null;
   b.chop = (b.m.mechanism || b.m.id) === "chopshop";
-  b.turret = b.chop || b.teamFuel?.style === "turret" || b.m.id === "shooter";
+  b.turret = !!spec.turret;
   b.turretYaw = 0;
   if (b.chop) {
     b.hoodAngle = b.hoodTarget = 0.56;
@@ -295,20 +297,13 @@ function substep(b, ax, ay, angular) {
     b.deploy = 1 - h.angle / top;
   } else {
     const old = h.angle,
-      oldFront = h.front;
+      oldFront = h.front,
+      { pack } = robotSpec(b.m);
     let effort = 1 / (1 + min(14, h.pressure) * 0.53);
     const goal = clamp(
       loading || occupied
         ? low
-        : top -
-            (top - low) *
-              clamp(
-                b.teamFuel?.id === "reblitz"
-                  ? (b.load - 10) / 24
-                  : (b.load - 13) / 32,
-                0,
-                1,
-              ),
+        : top - (top - low) * clamp((b.load - pack[0]) / pack[1], 0, 1),
       low,
       top,
     );
@@ -337,11 +332,13 @@ function substep(b, ax, ay, angular) {
     hem = h.front - 0.0023 - R;
   // The hard shell is driven by the lift, not deformed by individual balls.
   const high = b.teamFuel?.id === "ripcurrent";
-  const rigid = b.teamFuel?.id === "citrus26";
+  const { net } = robotSpec(b.m),
+    { rim, stroke } = net,
+    rigid = !!net.lid;
   if (rigid) {
     const requested = b.transit
-      ? 0.55
-      : 0.55 + 0.182 * clamp((b.load - 16) / 47, 0, 1);
+      ? net.lid
+      : net.lid + net.rise * clamp((b.load - 16) / 47, 0, 1);
     h.crown = approach(
       h.crown,
       requested,
@@ -350,29 +347,6 @@ function substep(b, ax, ay, angular) {
   }
   // Tensioned covers have finite travel. Do not use the highest ball
   // to raise the lid that constrains it on the following solver step.
-  const key = b.teamFuel?.id;
-  const rim =
-    {
-      reblitz: 0.538,
-      op26: 0.506,
-      cyclone: 0.526,
-      bear26: 0.541,
-      omega26: 0.516,
-      windup26: 0.526,
-      ripcurrent: 0.538,
-    }[key] ?? (b.f3 ? f3.rim : 0.55);
-  const stroke =
-    {
-      reblitz: 0.076,
-      op26: 0.101,
-      cyclone: 0.076,
-      ripcurrent: 0.109,
-      poofs26: 0.064,
-      omega26: 0.086,
-      bear26: 0.094,
-      windup26: 0.086,
-      downpour: 0.092,
-    }[key] ?? (b.remy ? 0.006 : b.darwin ? 0.077 : f3.stroke);
   const fill = clamp((b.load - 13) / max(1, b.m.cap - 13), 0, 1);
   const cover = b.transit
     ? b.f3
@@ -567,7 +541,7 @@ function substep(b, ax, ay, angular) {
       );
       a.y = clamp(a.y, -half, half);
       // Constrain the crown near its tied edges and under the sloped nose.
-      const end = key === "reblitz" ? 0.424 : key === "omega26" ? 0.468 : rim;
+      const end = net.nose ?? rim;
       const bevel = max(0, 1 - (h.front - a.x) / 0.12);
       // At full crown the cross cords turn down by 1.9 in at the side
       // seams. Resolve the sphere against the sloped surface, not a flat lid.
@@ -778,7 +752,7 @@ export function moveSystems(b, m) {
     b.wristAngle = approach(
       b.wristAngle ?? (op ? cradle : -0.15),
       angle,
-      sec * (b.m.id === "undertow" ? 18.33 : op ? 8 : 4.9),
+      sec * robotSpec(b.m).wristRate,
     );
   }
   if (b.chop) {
@@ -818,13 +792,7 @@ export function moveSystems(b, m) {
       b.hoodAngle = approach(b.hoodAngle, b.hoodTarget, 2.22 * sec);
     }
     const diff = fire ? m.physics.heading(b, target) - b.a : -b.turretYaw;
-    const limit = b.chop
-      ? 2 * PI
-      : b.teamFuel?.id === "op26"
-        ? (185 * PI) / 180
-        : b.teamFuel?.id === "cyclone"
-          ? PI
-          : Infinity;
+    const limit = (robotSpec(b.m).turret * PI) / 180;
     let goal = fire ? b.turretYaw + wrap(diff) : 0;
     if (goal > limit) goal -= 2 * PI;
     if (goal < -limit) goal += 2 * PI;
@@ -915,13 +883,11 @@ export function moveSystems(b, m) {
   } else {
     if ((b.intaking || b.acquire) && b.deploy > 0.2)
       b.roller +=
-        ((b.chop ? 6.7056 : b.m.id === "undertow" ? 4.572 : 2.55) * sec) /
+        (robotSpec(b.m).pickupSpeed * sec) /
         (b.m.teamModel?.assembly?.radius || 0.044);
     if (b.chop) b.belt = b.upfeed;
     else if (b.intaking || b.feeding || b.wantFire || b.acquire || b.placing)
-      b.belt +=
-        ((b.teamFuel?.rate || (b.m.id === "undertow" ? 9.144 : 1.22)) * sec) /
-        0.036;
+      b.belt += ((b.teamFuel?.rate || robotSpec(b.m).beltSpeed) * sec) / 0.036;
   }
   b.wantFire = null;
 }

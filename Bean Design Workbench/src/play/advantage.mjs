@@ -2,6 +2,7 @@
 // Travel limits and target poses per Team 6328 RobotCode2025Public and
 // RobotCode2026Public. Only the end stops and measured geometry are fixed.
 // Contact speeds, grip, settling and shot scatter are model parameters.
+import { robotSpec } from "./robots/index.mjs";
 import { clamp, wrap } from "./math.mjs";
 export const rad = Math.PI / 180;
 const { sin, cos, hypot, PI, abs, min } = Math;
@@ -64,11 +65,9 @@ export function hoodTarget(b, p) {
 }
 export function rotateHood(b, p) {
   b.hoodTarget = hoodTarget(b, p);
-  const id = b.teamFuel?.id;
-  if (id === "op26") b.hoodTarget = clamp(b.hoodTarget, 16.5 * rad, 50.5 * rad);
-  if (id === "windup26") b.hoodTarget = clamp(b.hoodTarget, 12 * rad, 36 * rad);
-  if (id === "poofs26") b.hoodTarget = clamp(b.hoodTarget, 0, 48.5 * rad);
-  if ((id === "downpour" || id === "bear26") && p) {
+  const { hood, reverseShot } = robotSpec(b.m);
+  if (hood) b.hoodTarget = clamp(b.hoodTarget, hood[0] * rad, hood[1] * rad);
+  if (reverseShot && p) {
     // Send a steep reverse shot across the wheel at short range when facing the hub.
     const dx = p.x - b.x,
       dy = p.y - b.y;

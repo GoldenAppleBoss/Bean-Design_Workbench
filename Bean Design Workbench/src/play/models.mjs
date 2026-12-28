@@ -18,6 +18,7 @@ import { splitCages, cageRig } from "./reef-cage-view.mjs";
 import { rad, maxSlam, darwinFront, stageX, stageZ } from "./advantage.mjs";
 import { lightning } from "./lightning.mjs";
 import { grip } from "./teams.mjs";
+import { robotSpec } from "./robots/index.mjs";
 import { hardware } from "./hardware.mjs";
 import { lettering } from "./drums.mjs";
 import { marking, studyRig } from "./team-rigs.mjs";
@@ -802,103 +803,56 @@ function accessory(b, root, steps) {
   }
 }
 import { chopshop } from "./chopshop.mjs";
-export async function robot(b, local, crystalMatch = false) {
-  if (!local && b.m.id === "strata")
-    return onyxPreview(b, colors, chassis.inspect, crystalMatch);
-  if (!local && b.m.id === "sounder")
-    return strata(b, skin, colors, chassis.inspect);
-  if (!local && b.m.id === "biobean")
-    return beanRobot(b, bin, skin, colors, chassis.inspect);
-  const updates = [],
-    root = new T.Group();
-  if (!local && !chassis.inspect && b.m.id === "op25") {
-    root.add(await lightning(b, updates, bin, skin, colors));
-  } else if (!local && b.m.id === "dumper")
-    root.add(
-      dumperRig(await bin("dumper-f3"), b, updates, {
-        skin,
-        colors,
-        inspect: chassis.inspect,
-      }),
-    );
-  else if (!local && b.chop)
-    root.add(
-      chopshop(b, updates, {
-        chassis,
-        shapes,
-        shaft,
-        weave,
-        colors,
-        steel,
-        dark,
-      }),
-    );
-  else if (!local && b.m.teamModel)
-    root.add(
-      b.m.teamModel.cad
-        ? await advantageRig(b, updates)
-        : studyRig(b, updates, {
-            chassis,
-            shapes,
-            shaft,
-            weave,
-            colors,
-            steel,
-            dark,
-          }),
-    );
-  else if (!local && b.m.group.startsWith("Filler") && b.m.game === "reef") {
-    const type =
-      b.m.id === "algae" ? "arm" : b.m.id === "coral" ? "funnel" : "tilt";
+// Builders by the model named in robots/. Each returns the robot's group.
+const builders = {
+  lightning: (b, steps, tools) =>
+    chassis.inspect
+      ? studyRig(b, steps, tools)
+      : lightning(b, steps, bin, skin, colors),
+  dumper: async (b, steps) =>
+    dumperRig(await bin("dumper-f3"), b, steps, {
+      skin,
+      colors,
+      inspect: chassis.inspect,
+    }),
+  chopshop,
+  rig: advantageRig,
+  study: studyRig,
+  practice(b, steps, tools) {
+    const { style } = robotSpec(b.m);
     const teamModel = {
       id: b.m.id,
       team: 0,
       year: 2025,
-      style: type,
+      style,
       tint: colors[b.team],
-      stages: type === "arm" ? 3 : 2,
+      stages: style === "arm" ? 3 : 2,
       width: 0.59,
     };
-    root.add(
-      studyRig({ ...b, m: { ...b.m, teamModel } }, updates, {
-        chassis,
-        shapes,
-        shaft,
-        weave,
-        colors,
-        steel,
-        dark,
-      }),
-    );
-  } else if (!local && b.m.group.startsWith("Filler") && b.m.game === "rebuilt")
-    root.add(cycler(b, updates));
-  else if (!local && ["manta", "darwin", "remy", "note"].includes(b.m.id))
-    root.add(await advantageRig(b, updates));
-  else if (!local && b.m.game === "heist" && b.m.group.startsWith("Filler"))
-    otherDetail(root, b, updates, {
-      chassis,
-      shaft,
-      shapes,
-      colors,
-      steel,
-      dark,
-      panelLift,
-    });
-  else if (!local && b.m.group.startsWith("BEAN")) {
-    const parts = JSON.parse(new TextDecoder().decode(await bin("studies")))[
-      b.m.id
-    ];
-    root.add(studyMesh(b, parts, updates));
-  } else {
-    root.add(
-      local
-        ? local.clone()
-        : b.m.group.startsWith("Online")
-          ? await cad(b.m.id, b.team)
-          : filler(b),
-    );
-    if (!local) accessory(b, root, updates);
-  }
+    return studyRig({ ...b, m: { ...b.m, teamModel } }, steps, tools);
+  },
+  cycler,
+  async studies(b, steps) {
+    const all = JSON.parse(new TextDecoder().decode(await bin("studies")));
+    return studyMesh(b, all[b.m.id], steps);
+  },
+  kit: (b) => cad(b.m.id, b.team),
+};
+export async function robot(b, local, crystalMatch = false) {
+  const model = local ? null : robotSpec(b.m).model;
+  if (model === "onyx")
+    return onyxPreview(b, colors, chassis.inspect, crystalMatch);
+  if (model === "sounder") return strata(b, skin, colors, chassis.inspect);
+  if (model === "biobean")
+    return beanRobot(b, bin, skin, colors, chassis.inspect);
+  const updates = [],
+    root = new T.Group(),
+    tools = { chassis, shapes, shaft, weave, colors, steel, dark };
+  if (local) root.add(local.clone());
+  else if (model === "gadget")
+    otherDetail(root, b, updates, { ...tools, panelLift });
+  else root.add(await builders[model](b, updates, tools));
+  if (model === "kit") accessory(b, root, updates);
   if (!local && b.m.game === "reef" && b.m.id !== "op25")
     reefDetail(root, b, updates, { chassis, shapes });
   if (b.m.game === "reef" && b.m.climb) {

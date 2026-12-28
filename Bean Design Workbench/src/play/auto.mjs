@@ -1,3 +1,4 @@
+import { robotSpec } from "./robots/index.mjs";
 import { dist, wrap } from "./math.mjs";
 import { openings } from "./cavern.mjs";
 import { midfield, splitPlan, rankLeads, trenchRoles } from "./midfield.mjs";
@@ -309,7 +310,7 @@ function compile(m, b, k, dice, lane) {
           p: m.stock(b, "coral"),
           a:
             Math.atan2(lane * 0.16, sign * 0.717) +
-            (b.manta || b.m.id === "undertow" || b.m.id === "op25" ? PI : 0),
+            (robotSpec(b.m).rearCoral ? PI : 0),
         });
         go(6.11, lane * 2.43);
         branch(true, side * s * (rep % 2 ? -1 : 1));

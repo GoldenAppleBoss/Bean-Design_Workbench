@@ -1,6 +1,7 @@
 // Moving collision envelope measured in the intake-forward chassis frame.
 // A powered mouth consumes fuel via sweep(). The external structure still
 // collides with the field and with both bumpers and collectors of other bots.
+import { robotSpec } from "./robots/index.mjs";
 import R from "@dimforge/rapier3d-compat";
 import { liveF3 } from "./dumper-live.mjs";
 import { bumpHeight } from "./terrain.mjs";
@@ -22,17 +23,7 @@ export function pickupFootprint(b) {
       low: max(0, (z - 1) * 0.0254 - 0.025),
     };
   }
-  const end = t
-    ? t.nose + t.radius
-    : b.remy
-      ? 0.637
-      : b.note
-        ? 0.402
-        : b.darwin
-          ? 0.684
-          : b.m.id === "kit26"
-            ? 0.57
-            : 0.599;
+  const end = t ? t.nose + t.radius : robotSpec(b.m).intake.nose;
   const slide = t?.kind === "slide" || b.remy;
   const length = slide
     ? end - 0.298 * (1 - d)

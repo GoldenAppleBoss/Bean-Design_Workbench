@@ -1,3 +1,4 @@
+import { robotSpec } from "./robots/index.mjs";
 import { clamp, wrap, yawQuat } from "./math.mjs";
 import { isSummit, exitSpeed, summitLead } from "./summit-fire.mjs";
 import { containMine } from "./mine.mjs";
@@ -64,57 +65,17 @@ import { extension, containTips } from "./nose.mjs";
 import { ride } from "./terrain.mjs";
 export { bumpHeight } from "./terrain.mjs";
 export function dimensions(m) {
-  let hh = m.game === "heist",
-    wide = m.type === "panel",
-    long = m.id === "kit25";
-  let hx = long
-      ? 0.489
-      : hh && !wide
-        ? 0.422
-        : m.game === "rebuilt"
-          ? {
-              dumper: 0.428625,
-              darwin: 0.432,
-              kit26: 0.416,
-              note: 0.226,
-              remy: 0.4255,
-            }[m.mechanism || m.id] || 0.411
-          : 0.443,
-    hy = long ? 0.43 : (m.mechanism || m.id) === "dumper" ? 0.441325 : hx;
-  const compactCave = (m.mechanism || m.id) === "strata";
-  if (m.game === "crystal") hx = hy = compactCave ? 0.41275 : 0.45085;
-  if (m.type === "seed") hx = hy = m.id === "biobean" ? 0.4331 : 0.4326;
-  if ((m.mechanism || m.id) === "chopshop") {
-    hx = 0.44958;
-    hy = 0.40513;
-  }
-  if (m.teamModel) [hx, hy] = m.teamModel.size;
+  const {
+    half: [hx, hy],
+    top,
+  } = robotSpec(m);
   const spec = ratings(m);
   return {
     hx,
     hy,
     ...spec,
     mass: spec.empty,
-    top:
-      m.game === "crystal"
-        ? compactCave
-          ? 0.645
-          : 1.05
-        : (m.mechanism || m.id) === "chopshop"
-          ? 1.16
-          : m.type === "seed"
-            ? m.id === "biobean"
-              ? 0.693577
-              : 0.730982
-            : wide || m.game === "reef"
-              ? 0.96
-              : m.id === "remy"
-                ? 0.568
-                : m.id === "note"
-                  ? 0.546
-                  : m.id === "darwin"
-                    ? 0.56
-                    : 0.5,
+    top,
   };
 }
 export class Physics {

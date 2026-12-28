@@ -1,6 +1,7 @@
 // REEFSCAPE. Manual `5.7, 5.6 and 6.5.1. Metres, seconds, world Z up.
 // Chute exit velocity, spin, capture windows, rebound and wrist offsets
 // are simulation estimates. The receiving robot is never the projectile target.
+import { robotSpec } from "./robots/index.mjs";
 import { clamp, yawQuat } from "./math.mjs";
 import { judgeReefDislodgement } from "./referee.mjs";
 const { abs, sin, cos, hypot, PI } = Math;
@@ -8,9 +9,7 @@ export const pipeR = 0.05715,
   pipeHalf = 0.1508125,
   ballR = 0.206375;
 export function mouthSign(b) {
-  return b.manta || ["op25", "undertow", "baja25", "kit25"].includes(b.m.id)
-    ? -1
-    : 1;
+  return robotSpec(b.m).rearStation ? -1 : 1;
 }
 export function stationRequest(m, b) {
   if (b.load || b.acquire || b.mode !== "coral" || !m.supply[b.team])
