@@ -23,6 +23,7 @@ const bodies=model.parts.map(([id,name,,mesh,,,link,spin,m])=>{
   const p=[0,4,8].map(j=>(v[i]*m[j]+v[i+1]*m[j+1]+v[i+2]*m[j+2])/100+m[j+3])
   for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],p[j]);hi[j]=Math.max(hi[j],p[j])}
   if(face)pts.push(p)
+  if(id==='6260')r=Math.max(r,Math.hypot(p[0]+24,p[2]-372))
   if(yaw){
    const dx=ax?radial(p,pivot,0,2):p[0]-pivot[0]
    r=Math.max(r,Math.hypot(dx,p[1]-pivot[1]))
@@ -42,7 +43,7 @@ const bodies=model.parts.map(([id,name,,mesh,,,link,spin,m])=>{
   lo[0]=lo[2]=-Infinity;hi[0]=hi[2]=Infinity
   assert.ok(tool.frames.every(f=>!f[2]))
  }
- return {id,name,lo,hi,link,mesh,pts}
+ return {id,name,lo,hi,link,mesh,pts,r}
 })
 const area=poly=>Math.abs(poly.reduce((s,[x,z],i)=>{
  const [u,v]=poly[(i+1)%poly.length]
@@ -79,26 +80,55 @@ for(const panel of globalThis.BeanBioPanels)test('BioBean truck '+panel.link+' s
  assert.equal(mount.link,link)
  assert.equal(mount.name,'Barn shield removable face')
  near(outer-inner,25.4/16)
- near(355+.25+.22*25.4+.25,inner)
- const stacks=[]
- let areaBond=0
- for(let i=0;i<hardware.length;i+=3){
-  const {c:[x,,z],size:[w,,h]}=hardware[i]
-  let y=355
-  for(const part of hardware.slice(i,i+3)){
-   const [a,b,c]=part.c,[u,v,t]=part.size
-   assert.deepEqual([a,c,u,t],[x,z,w,h])
-   near(b*side-v/2,y)
-   y+=v
+ near(355+4*.25+2*.22*25.4+25.4/16,inner)
+ const [[cx,cz,radius]]=panel.holes
+ const R=radius*Math.cos(Math.PI/128) // least inscribed radius of rendered port
+ const stacks=[],materials={Polycarbonate:(outer-inner)*(area(outline)-Math.PI*radius**2)}
+ let areaBond=0,usable=0
+ // The new skins are inside the mounted drive motors on both faces.
+ const endBody=bodies.find(t=>t.id===(side>0?'6260':'4205'))
+ assert.ok(outer<Math.max(side*endBody.hi[1],side*endBody.lo[1]))
+ function clearRectangle(l,r,u,v){
+  // The silhouette is convex and counter-clockwise.
+  for(const x of [l,r])for(const z of [u,v])for(let k=0;k<outline.length;k++){
+   const [a,b]=outline[k],[c,d]=outline[(k+1)%outline.length]
+   assert.ok((x-a)*(d-b)<(z-b)*(c-a),'outside sheet '+[x,z])
   }
-  near(y,inner)
-  const bounds=[x-w/2,x+w/2,z-h/2,z+h/2]
-  const contact=footprint(mount,bounds,side)
-  near(contact,w*h)
-  areaBond+=contact
-  stacks.push([...bounds,355])
+  assert.ok(Math.hypot(gap(l,r,cx,cx),gap(u,v,cz,cz))>radius,'port intrusion')
  }
- assert.equal(stacks.length,5)
+ for(const [x,z,w,h] of [panel.art,panel.art2,panel.art3,panel.art4]){
+  clearRectangle(x,x+w,z,z+h)
+  usable+=w*h
+ }
+ assert.ok(usable>=110000)
+ for(const part of hardware){
+  const {c:[x,y,z],size:[w,t,h],label,material}=part
+  const bounds=[x-w/2,x+w/2,z-h/2,z+h/2],back=side*y-t/2
+  clearRectangle(...bounds)
+  assert.ok(back>=355-eps&&back+t<=inner+eps)
+  if(label==='Land bond'){
+   near(back,355)
+   const contact=footprint(mount,bounds,side)
+   near(contact,w*h)
+   areaBond+=contact
+  }
+  if(label==='Skin bond')near(back+t,inner)
+  materials[material]=(materials[material]||0)+w*t*h
+  stacks.push([...bounds,back])
+ }
+ assert.equal(hardware.filter(p=>p.label==='Land bond').length,9)
+ assert.equal(hardware.filter(p=>p.label==='Skin bond').length,4)
+ // Every bond film gets its complete bearing area on both faces.
+ for(const {c:[x,y,z],size:[w,t,h],material} of hardware){
+  if(material!=='Bond film')continue
+  for(const sign of [-1,1]){
+   const plane=side*y+sign*t/2
+   if(Math.abs(plane-inner)<eps||Math.abs(plane-355)<eps)continue
+   const contacts=hardware.filter(({c:[a,b,c],size:[u,v,k]})=>
+    Math.abs(side*b-sign*v/2-plane)<eps&&Math.abs(a-x)+w/2<=u/2+eps&&Math.abs(c-z)+h/2<=k/2+eps)
+   assert.equal(contacts.length,1,'bond support '+[x,y,z,sign])
+  }
+ }
  const stops=bodies.filter(t=>t.link===link&&t.name==='Barn shield standoff')
  const screws=bodies.filter(t=>t.link===link&&t.name==='Barn shield screw')
  assert.equal(stops.length,5)
@@ -114,6 +144,7 @@ for(const panel of globalThis.BeanBioPanels)test('BioBean truck '+panel.link+' s
   assert.ok(d>0,label+' intersects '+id)
   if(!margins[label]||d<margins[label].mm)margins[label]={mm:d,id}
  }
+ const plates=[...stacks,[x0,x1,z0,z1,inner]]
  const L=218,end=Math.acos(1-258/L)
  for(const part of bodies){
   const {id,lo,hi,name}=part
@@ -122,7 +153,8 @@ for(const panel of globalThis.BeanBioPanels)test('BioBean truck '+panel.link+' s
   if(part.link.startsWith('Truck')&&!same)continue
   if(part.link.startsWith('Link')){
    // Relative lateral coordinate is P+(y-P)cos(t)+(z-Q-L)sin(t).
-   // sin(t)>=0. Bound a cos(t)+b sin(t) by hypot(a,b), clipping the\n   // unhelpful sign of b to zero on this half-turn.
+   // sin(t)>=0. Bound a cos(t)+b sin(t) by hypot(a,b), clipping the
+   // unhelpful sign of b to zero on this half-turn.
    const [P,Q]=part.link[4]==='0'?[267,240]:[294,194]
    const s=part.link.endsWith('L')?1:-1
    const delta=Math.max(Math.abs(s*lo[1]-P),Math.abs(s*hi[1]-P))
@@ -142,20 +174,40 @@ for(const panel of globalThis.BeanBioPanels)test('BioBean truck '+panel.link+' s
    const a=k*end/intervals,b=(k+1)*end/intervals
    const dy=same?0:L*Math.min(Math.sin(a),Math.sin(b))
    const rangeLow=same?0:L*(1-Math.cos(a)),rangeHigh=same?0:L*(1-Math.cos(b))
-   for(const [l,r,u,v,y] of [...stacks,[x0,x1,z0,z1,inner]]){
-    if(y===355&&id===mountId)continue
+   for(const [l,r,u,v,y] of plates){
+    if(y<=355+eps&&id===mountId)continue
+    // Fixed X60 escapes the moving sheet through its clearance port.
+    // First bound the full projection while axially engaged. Once out,
+    // separation on y alone remains positive even as z drops by 258 mm.
+    if(id==='6260'&&side>0&&y===inner){
+     assert.deepEqual([cx,cz],[-24,372])
+     check('X60 port',Math.hypot(Math.max(0,y+dy-ymax),Math.max(0,R-part.r-rangeHigh)),id)
+     continue
+    }
     const d=Math.hypot(gap(l,r,lo[0],hi[0]),Math.max(0,y+dy-ymax),gap(u,v,lo[2]+rangeLow,hi[2]+rangeHigh))
-    const label=!same?'chassis':id===mountId?'mount to skin':name.startsWith('Barn shield')?'cassette':y===inner?'sheet to drive':'pads to drive'
+    const label=!same?'chassis':id===mountId?'bond gap':name.startsWith('Barn shield')?'cassette':y===inner?'sheet to drive':'support to drive'
     check(label,d,id)
    }
   }
  }
  const tool=model.service.groups.find(g=>g.pin).pin
- check('service pin',tool.center[2]-Math.max(...tool.segments.map(s=>s[2]))-z1,'shop')
+ if(side<0){
+  const [x,,z]=tool.center,grip=Math.max(...tool.segments.map(s=>s[2]))
+  check('service pin',R-Math.hypot(x-cx,z-cz)-grip,'shop')
+  for(const [l,r,u,v] of stacks)check('service pin',Math.hypot(gap(l,r,x,x),gap(u,v,z,z))-grip,'shop')
+ }
  const treads=bodies.filter(p=>p.link===link&&p.name==='Barn traction loop')
  assert.equal(treads.length,2)
  check('above tread',z0-Math.min(...treads.map(b=>b.lo[2])),'tread')
- console.log(link,'contact mm2',areaBond.toFixed(1),'polycarbonate mm3',Math.round(area(outline)*(outer-inner)+areaBond*5.588),
+ console.log(link,'contact mm2',areaBond.toFixed(1),'usable mm2',usable,'materials mm3',materials,
   Object.fromEntries(Object.entries(margins).map(([n,t])=>[n,[+t.mm.toFixed(3),t.id]])))
- assert.ok(margins.arms.mm>35&&margins['service pin'].mm>=10&&margins['sheet to drive'].mm>7)
+ assert.ok(margins.arms.mm>35&&margins[side<0?'service pin':'X60 port'].mm>=10)
+ assert.ok(margins['sheet to drive'].mm>10&&margins['support to drive'].mm>5)
+ assert.ok(margins.chassis.mm>10&&margins['above tread'].mm>15)
+ // Fixed mount stack is intentionally seated. The guards and supports
+ // additionally tolerate 3 mm of relative displacement toward moving
+ // parts. This is a swept perturbation, not a prediction of flex.
+ for(const [label,{mm}] of Object.entries(margins)){
+  if(label!=='cassette'&&label!=='bond gap')assert.ok(mm-3>0,label)
+ }
 })

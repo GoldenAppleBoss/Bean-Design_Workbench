@@ -48,11 +48,71 @@
   place(best,0,0,width,height)
   return result
  }
+ // Separate, registered print fields keep white vinyl off the service ports
+ // and fasteners. A row reads left to right from OUTSIDE the robot. Columns
+ // read top to bottom. Numbers are indices in the approved Onyx side roster.
+ const row=(...items)=>({items,row:true}),col=(...items)=>({items,row:false})
+ const plans={
+  bio:[
+   [row(3,6,col(5,row(7,8)),col(4,11)),1,col(0,9,10),2],
+   [row(1,col(row(6,col(4,8)),row(9,10))),col(2,5),col(row(3,7),11),0]
+  ],
+  summit:[
+   [col(0,row(1,col(3,8)),2,5,10),col(4,9),col(6,11),7],
+   [col(0,row(col(2,5),7),4,8,9,10,11),1,3,6]
+  ],
+  legacy:[
+   [col(row(col(0,2),col(3,6)),row(5,8)),col(row(1,col(7,9,11)),10),4],
+   [col(row(3,col(0,10,11)),row(2,col(5,9))),col(row(1,7),4,8),6]
+  ]
+ }
+ const spaces=p=>[p.art,p.art2,p.art3,p.art4].filter(Boolean)
+ function showcase(panel,marks){
+  // Reference area in mm². Give very wide names enough cap height while
+  // preserving tier order. Fit every zone on a side at the same scale.
+  const areas={Platinum:9500,Gold:6400,Silver:3350,Bronze:2670,Supporter:2200}
+  const compact=panel.printPlan==='legacy'
+  if(compact)Object.assign(areas,{Platinum:8320,Gold:5300,Silver:2970})
+  const gap=compact?5.5:6,fields=spaces(panel),side=panel.side
+  function measure(group){
+   if(typeof group==='number'){
+    const mark=marks[group],ratio=Math.abs(mark.w/mark.h)
+    let area=areas[mark.tier]
+    if(mark.tier==='Supporter')area=Math.max(1510,area*ratio/13.62)
+    if(mark.tier==='Bronze')area=Math.max(2450,area*ratio/14.94)
+    return {mark,w:Math.sqrt(area*ratio),h:Math.sqrt(area/ratio)}
+   }
+   const items=group.items.map(measure),{row}=group
+   const along=row?'w':'h',across=row?'h':'w'
+   return {items,row,[along]:items.reduce((s,c)=>s+c[along],gap*(items.length-1)),
+    [across]:Math.max(...items.map(c=>c[across]))}
+  }
+  const blocks=plans[panel.printPlan][side<0?0:1].map(measure)
+  if(blocks.length!==fields.length)throw Error('Print field count changed')
+  const scale=Math.min(...blocks.map((b,i)=>Math.min(fields[i][2]/b.w,fields[i][3]/b.h)))
+  const result=[]
+  function place(b,x,z,w,h){
+   if(b.mark){
+    const dx=b.w*scale,dz=b.h*scale
+    result.push({...b.mark,x:x-side*(w-dx)/2,z:z-(h-dz)/2,w:-side*dx,h:-dz})
+    return
+   }
+   const axis=b.row?'w':'h',gaps=gap*(b.items.length-1)
+   const factor=((b.row?w:h)-gaps*scale)/(b[axis]-gaps)
+   for(const item of b.items){
+    const span=item[axis]*factor
+    place(item,x,z,b.row?span:w,b.row?h:span)
+    if(b.row)x-=side*(span+gap*scale)
+    else z-=span+gap*scale
+   }
+  }
+  fields.forEach(([x,z,w,h],i)=>place(blocks[i],side<0?x:x+w,z+h,w,h))
+  return result
+ }
  function layout(panel){
   if(layoutCache.has(panel))return layoutCache.get(panel)
-  const {side,art,art2}=panel,marks=globalThis.BeanStickers.onyx(side)
-  const result=art2?[...pack([0,3,4,7,9,10].map(i=>marks[i]),art,side),
-   ...pack([1,2,5,6,8,11].map(i=>marks[i]),art2,side)]:pack(marks,art,side)
+  const {side,art}=panel,marks=globalThis.BeanStickers.onyx(side)
+  const result=panel.printPlan?showcase(panel,marks):pack(marks,art,side)
   layoutCache.set(panel,result)
   return result
  }
@@ -152,11 +212,13 @@
   // The motion proof uses four walls per post and two fastener primitives.
   // Reconstitute each as one selectable part, matching the accessory STEP.
   for(let i=0;i<p.hardware.length;i++){
-   const {c,size,r,len,bore,pad,material}=p.hardware[i]
+   const {c,size,r,len,bore,pad,material,label}=p.hardware[i]
    if(pad){
-    place(new T.BoxGeometry(...size).translate(...c),0x252931,material==='Bond film'?'Bond layer':'Stand-off pad',material)
+    place(new T.BoxGeometry(...size).translate(...c),material==='Aluminum'?0xb4bec6:0x252931,label,material)
    }else if(size&&i%13===0){
-    const mate=p.hardware[i+1].c
+    // The register alternates vertical and horizontal walls. Opposite
+    // verticals determine the tube center, just as in the exported STEP.
+    const mate=p.hardware[i+2].c
     const square=w=>[[-w,-w],[w,-w],[w,w],[-w,w]]
     const half=size[2]/2,depth=size[1]/2
     const g=sheet(T,square(half),[square(half-size[0])],-depth,depth)
@@ -181,5 +243,5 @@
   const ids=new Set([...globalThis.BeanDumperPanels.map(p=>p.mountId),'l_flank','r_flank'])
   for(const part of parts)if(ids.has(part.id)){delete part.alpha;part.color=ink}
  }
- globalThis.BeanPanels={layout,graphics,install,mark,blacken}
+ globalThis.BeanPanels={spaces,layout,graphics,install,mark,blacken}
 })()

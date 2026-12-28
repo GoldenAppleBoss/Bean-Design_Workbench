@@ -77,6 +77,8 @@ export async function inspect(){
  $('#sources').innerHTML=(op?link(pkg,'Drawings')+link(source.source,'Binder')+link(source.btb,'Interview')+'<p>BEAN reconstruction · '+sheets.length+' indexed sheets. BOM text uses OCR. Check the linked page before using a quantity or weight. Rows describe individual assemblies and revisions. Dimensions and timing are estimates. Interview previews show individual poses only.</p>'+references:'<p>Dimensions describe the displayed mesh. Motion ranges are simulation values.</p>')
  if(bio){
   const {version,count,occurrences,massKg}=root.userData.bio
+  let kitGrams=0
+  root.traverse(o=>{if(o.userData.accessory)kitGrams+=o.userData.records[0].g||0})
   const note=version===currentBio?'Three 62 mm lift bands support the Seed across the intake. Two transfer bands move it over the idlers. The pickup and transfer rollers share a drive. Three lower magazine belts and four lower meter belts support an off-center Seed up to the launcher. The model includes the battery and bumpers.':version===6.6?'Three lift bands span the intake. A single lower magazine belt and two lower meter belts leave the sides open.':version===6.5?'The single center band leaves wide openings at the sides. The two transfer bands also drive the elbow shaft.':version===6.4?'Four powered shafts, five wide traction bands and two free idlers carry the Seed to the index belts. Timing belts run beside the solid side plates. Simulation includes battery and bumpers.':version===5.3?'Guarded Barn drive and padded keepers.':version===5.2?'The flat 1/16-inch 6061 bellypan stays bolted to the rails. Choose Battery swap in Simulation to review the service path. Timing is illustrative.':version===5.1?'Each bent flange has three dedicated pan clamps and four shared bumper bolts. Search for “Permanent deck clamp” to list the 12 fasteners.':version===5?'The internal guides start behind the roller. Hide the transmission guard face to inspect the gear mesh. The aluminum camera mount follows launcher pitch. The Barn study ends with the four dogs seated.':bioV2?'147 mm nominal Seed · 19.3 mm peak compression<br>3.09 mm rigid ramp clearance in the nominal model. Test under load before release.':'Select a part to check its material, mass estimate and available supplier or FRCDesign references.'
   const linerLink=version===5.4?'<a href="BioBean-wide-liners.step" download>Slapdown leaves STEP · 4131 / 4137</a>':''
   const bom=bioV2?'':'<a href="biobean'+version+'.csv" download>Download BOM</a><a href="biobean'+version+'-custom.csv" download>Custom parts</a>'
@@ -84,7 +86,7 @@ export async function inspect(){
    const q=new URLSearchParams(params);q.set('rev',n)
    return link('?'+q,n===currentBio?'Current v'+revisionLabel(n):'v'+revisionLabel(n)+' archive')
   }).join(' ')
-  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(version===6.7?' before sponsor kit (adds about 0.21 kg)':'')+'<br>'+note+'</p>'+links
+  $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(kitGrams?' before sponsor kit (adds '+(kitGrams/1000).toFixed(2)+' kg plus adhesive and graphics)':'')+'<br>'+note+'</p>'+links
  }
  if(dumper)$('#sources').innerHTML+=link('Dumper-F3.html','Full Dumper F3 CAD')+link('Dumper-F3.html?export=step','Export STEP')
  if(summit){
@@ -105,6 +107,12 @@ export async function inspect(){
   $('#sources').innerHTML+='<p>Base CAD and BOM exclude the removable sponsor kit. Insert its STEP at the assembly origin.</p>'
   const a=document.createElement('a')
   a.href=accessory;a.download='';a.textContent='Sponsor kit STEP';$('#sources').append(a)
+  for(const side of ['R','L']){
+   const proof=document.createElement('a')
+   proof.href=accessory.replace('.step','-'+side+'.svg')
+   proof.download='';proof.textContent=(side==='R'?'Right':'Left')+' artwork SVG'
+   $('#sources').append(proof)
+  }
  }
  if(projectKey&&!window.BIO_LOCAL)button('#tools','Export STEP',e=>BeanStep.project(legacySummit?'summit-legacy':projectKey,e.currentTarget))
  const exportMesh=button('#tools','Faceted STEP',e=>{
@@ -358,6 +366,19 @@ export async function inspect(){
  camera();new ResizeObserver(resize).observe(stage)
  for(const [k,d] of Object.entries({Front:[1,0,0],Rear:[-1,0,0],Left:[0,1,0],Right:[0,-1,0],Top:[.00001,0,1],Bottom:[.00001,0,-1],Corner:iso,Fit:null}))button('#views',k,()=>fit(d),'View '+k)
 
+ const panels=parts.filter(p=>p.body.userData.accessory&&p.body.children.some(c=>c.userData.decal))
+ if(panels.length===2){
+  const right=panels.find(p=>p.r.studyId.startsWith('SP-R-'))
+  let next=right
+  button('#views','Sponsors',()=>{
+   review?.stop()
+   if(!next.body.visible||state.cut||state.ghost.length)show()
+   root.updateMatrixWorld(true)
+   const direction=new V(0,next===right?-1:1,0).transformDirection(next.body.matrixWorld)
+   fit(direction.toArray(),[next])
+   next=panels.find(p=>p!==next)
+  },'Frame the sponsor panel. Click again to see the opposite side.')
+ }
  function toggle(k){change(()=>{state[k]=!state[k];if(k==='measure')clearMeasure()})}
  function show(){change(()=>{state.hide=[];state.ghost=[];state.cut=0})}
  function act(action,ids=sel){

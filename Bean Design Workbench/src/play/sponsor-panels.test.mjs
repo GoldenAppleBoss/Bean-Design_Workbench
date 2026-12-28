@@ -22,10 +22,22 @@ for(const [name,panels] of Object.entries(kits)){
     assert.ok(h<0&&w*p.side<0)
     const l=Math.min(x,x+w),r=Math.max(x,x+w),b=z+h,t=z
     tiers.get(tier).push(Math.abs(w*h))
-    assert.ok([p.art,p.art2].filter(Boolean).some(([a,y,W,H])=>l>=a-1e-6&&r<=a+W+1e-6&&b>=y-1e-6&&t<=y+H+1e-6),name)
+    if(p.printPlan){
+     assert.ok(-h>=12,name+' printed height')
+     const original=BeanStickers.onyx(p.side).find(m=>m.name===name)
+     assert.ok(Math.abs(w/h-original.w/original.h)<1e-6,name+' aspect')
+     for(const [u,v,R] of p.holes)assert.ok(Math.hypot(Math.max(0,l-u,u-r),Math.max(0,b-v,v-t))>=Math.max(7,R)+4,name+' hole margin')
+     for(const prev of used)assert.ok(Math.hypot(Math.max(0,l-prev.r,prev.l-r),Math.max(0,b-prev.t,prev.b-t))>=5,name+' separation')
+    }
+    assert.ok(BeanPanels.spaces(p).some(([a,y,W,H])=>l>=a-1e-6&&r<=a+W+1e-6&&b>=y-1e-6&&t<=y+H+1e-6),name)
     for(const [u,v,R] of p.holes||[])assert.ok(Math.hypot(Math.max(0,l-u,u-r),Math.max(0,b-v,v-t))>Math.max(7,R),name)
     for(const prev of used)assert.ok(l>prev.r||r<prev.l||b>prev.t||t<prev.b,name)
     used.push({l,r,b,t})
+   }
+   if(p.printPlan){
+    const area=BeanPanels.spaces(p).reduce((s,[,,w,h])=>s+w*h,0)
+    assert.ok(area>=({bio:119000,summit:81000,legacy:56000})[p.printPlan])
+    assert.ok(art.reduce((s,m)=>s+Math.abs(m.w*m.h),0)>=.60*area)
    }
    const mesh=mark(T,p,1),g=mesh.geometry,u=g.attributes.position,t=g.index.array
    assert.equal(mesh.material.side,T.FrontSide)
@@ -44,6 +56,23 @@ for(const [name,panels] of Object.entries(kits)){
   }
  })
 }
+test('Both Summit rigs center every installed post on the four registered tube walls',()=>{
+ for(const p of [...BeanLowlinePanels,...BeanLowlineMatchPanels]){
+  const root=new T.Group()
+  install(T,root,p,.001)
+  const posts=root.children.filter(o=>o.name.startsWith('Hollow mount post'))
+  assert.equal(posts.length,2)
+  posts.forEach((post,i)=>{
+   const expected=new T.Box3()
+   for(const {c,size} of p.hardware.slice(i*13,i*13+4))
+    expected.union(new T.Box3().setFromCenterAndSize(new T.Vector3(...c),new T.Vector3(...size)))
+   const actual=new T.Box3().setFromObject(post)
+   for(const end of ['min','max'])assert.ok(actual[end].multiplyScalar(1000).distanceTo(expected[end])<.001)
+   const cg=post.userData.records[0].centerMM
+   assert.ok(new T.Vector3(...cg).distanceTo(expected.getCenter(new T.Vector3()))<.001)
+  })
+ }
+})
 test('Summit high and medium climb include installed panel mass and moments',()=>{
  const model=JSON.parse(fs.readFileSync(new URL('../../dist/assets/lowline/summit-h.json',import.meta.url)))
  const root=new T.Group()
@@ -51,7 +80,7 @@ test('Summit high and medium climb include installed panel mass and moments',()=
  const extra=root.children.map(o=>o.userData.records[0]).map(r=>({kg:r.g/1000,center:r.centerMM,id:r.studyId}))
  const parts=model.parts.concat(extra)
  const delta=LowClimb.masses(parts).kg-LowClimb.masses(model.parts).kg
- assert.ok(Math.abs(delta-.68017)<.0001)
+ assert.ok(Math.abs(delta-1.435075)<.0001)
  for(const level of ['medium','high']){
   const run=LowClimb.run({parts,level,ratio:16,voltage:12,deployment:model.deployment})
   assert.ok(run.frames.length>20)

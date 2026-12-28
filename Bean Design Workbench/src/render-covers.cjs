@@ -176,8 +176,8 @@ function assembly(id, add) {
 // Orthographic framing uses all projected vertices instead of model extents.
 function render(id) {
   const [azimuth,elevation] = {
-    strata:[-122,23],biobean:[-59,21],reference:[-57,25],relay:[-54,29],climb:[-38,26],
-    park:[-52,31],summit:[-58,22],capture:[-43,28],h2:[-53,26],hopper:[-40,28]
+    strata:[-122,23],biobean:[-65,18],reference:[-57,25],relay:[-54,29],climb:[-38,26],
+    park:[-52,31],summit:[-67,18],capture:[-43,28],h2:[-53,26],hopper:[-40,28]
   }[id] || (archives.includes(id)?[-48,21]:[-46,25])
   const az = azimuth*rad, el = elevation*rad
   const eye = vector(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el))

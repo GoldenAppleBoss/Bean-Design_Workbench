@@ -63,10 +63,9 @@ def build_panel(p):
     add(sheet, 'Sponsor panel', 'Black PC')
     items = p['hardware']
     if 'link' in p:
-        for i, pad in enumerate(items):
+        for pad in items:
             assert pad['pad']
-            face = ['inboard', 'spacer', 'outboard'][i % 3]
-            add(feature(pad), f'Land {i//3+1} {face}', pad['material'])
+            add(feature(pad), pad['label'], pad['material'])
         name = p['link'] + ' on ' + p['mountId']
     else:
         # Each post is one hollow extrusion, not four independent walls.
