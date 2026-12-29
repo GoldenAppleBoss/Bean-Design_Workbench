@@ -60,7 +60,7 @@ window.__beanAppReady=(async()=>{
   window.GEOMETRY_ASSETS=await localCAD;
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
-   s.src="studio-5e1a594a8737.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
+   s.src="studio-7190d493b12b.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
    document.body.append(s)
   });
  }catch(e){

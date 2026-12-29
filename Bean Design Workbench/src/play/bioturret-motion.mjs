@@ -31,8 +31,12 @@ export function simulateMotion({mass=.170,angle=0,mode='left',sample=true,profil
  // reset, preassigned launch speed or enforced turret/Seed pose.
  // Use a coarse 5° pre-aim for the incoming shooting lane. Keep
  // independent servo travel and cable limits even at the wrap.
- const preAim=(abs(v)>1.7?37:25)*dt
- const predicted=solveWindow(chassis(0),g,preAim)
+ let preAim,predicted
+ for(let ticks=25;ticks<=103&&!predicted;ticks+=6){
+  preAim=ticks*dt
+  predicted=solveWindow(chassis(0),g,preAim)
+ }
+ if(mode==='unassisted'&&!predicted)throw Error('Missing direct-aim control')
  const reference=mode==='unassisted'&&predicted?
   Math.atan2(sin(predicted.heading-predicted.lead),cos(predicted.heading-predicted.lead)):predicted?.heading??0
  const initial=Math.round(reference*36/PI)*PI/36

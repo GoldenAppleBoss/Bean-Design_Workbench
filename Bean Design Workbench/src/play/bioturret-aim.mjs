@@ -1,4 +1,4 @@
-// R2D. Plan in the Silo frame. Positive X points out of the aperture.
+// R2E. Plan in the Silo frame. Positive X points out of the aperture.
 // The controller gets odometry, a fixed port, motor feedback and a staged
 // switch. It never sees Seed mass, simulated outcomes or future poses.
 import G from './bioturret-contact.json' with {type:'json'}
@@ -69,7 +69,7 @@ function evaluate(b,g,wait,profile,hoodIndex,locked){
  // At high crossing speeds an oblique entry leaves little lateral
  // clearance for the trailing end. Wait for a release within 10 degrees
  // of the port normal. Recheck this condition through feed commitment.
- if(abs(mid.v)>1.7&&abs(mid.y)>mid.x*Math.tan(PI/18))return null
+ if(abs(mid.v)>1.25&&abs(mid.y)>mid.x*Math.tan(PI/18))return null
  const yaw=locked??wrap(intercept(mid,(h+H)/2,(x+X)/2)-mid.a)
  if(!Number.isFinite(yaw)||abs(yaw)>PI)return null
  const p=forecast(b,g,wait+l),q=forecast(b,g,wait+L)

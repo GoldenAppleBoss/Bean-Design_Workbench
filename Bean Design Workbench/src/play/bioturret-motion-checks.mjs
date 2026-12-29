@@ -32,7 +32,7 @@ function lane(angle,grams,mode){
  const trial=simulateMotion({angle,mode,mass:grams/1000,sample:false})
  const {s,hits,g,releases:[f],committed:k}=trial
  const id=[angle,grams,mode].join(' ')
- assert(f&&k&&!s.overload&&!s.lost.length&&!s.collision&&s.peak<.035,id+' no clean release')
+ assert(f&&f.q.entry&&f.q.boost&&!f.q.tieContact&&k&&!s.overload&&!s.lost.length&&!s.collision&&s.peak<.035,id+' no clean release')
  const fire=s.events.find(e=>e.what==='fire')
  assert(abs(fire.heading-fire.shuttle)<Math.PI/720&&abs(fire.heading)<=Math.PI+1e-6,id)
  const speed=hypot(f.b.vx,f.b.vy)

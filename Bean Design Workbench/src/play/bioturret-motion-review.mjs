@@ -167,7 +167,7 @@ async function controls(){
  const {createR2,stepR2,addSeed}=await import('./bioturret-physics.mjs')
  const {stepShot}=await import('./bio-shot.mjs')
  for(const grams of [170,200]){
-  const state=createR2({mass:grams/1000,rpm:2270})
+  const state=createR2({mass:grams/1000,rpm:2490})
   addSeed(state,{x:.159,y:0,z:.258,vx:0,vy:0,vz:0,yaw:0,omega:0,theta:0,spin:0,stage:'index'})
   while(!state.released.length&&!state.lost.length&&state.time<4)
    stepR2(state,1/60,{fire:state.time>1.05})

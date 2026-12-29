@@ -33,6 +33,7 @@ for(let deg=part-180;deg<=180;deg+=size)for(const grams of [170,200]){
  const pass=ok&&held===0&&peak===2&&releases.length===4&&flight.length===4&&frames.at(-1).hits===4&&
   releases.every((p,i)=>p.id===i+1&&p.hit==='hit'&&flight[i].outcome==='hit')&&status.maxError<1e-8
  rows.push({deg,grams,pass,peak,exits:s.released.length,hitCount:frames.at(-1).hits,drift:status.maxError,
+  minTieCenter:s.tieDist,maxEntryNm:s.peakEntry,maxLowerNm:s.peakLower,
   maxHeadNm:s.peakHead,maxKickerNm:s.peakKicker,maxServoNm:s.peakTorque,
   peakN:s.peakLoad,compression:s.peak,releases,end:frames.at(-1).t})
  if(!pass)console.error(deg,grams,'failed',s.lost.map(p=>p.status),s.seeds.map(p=>[p.id,p.x,p.z]),s.overload)

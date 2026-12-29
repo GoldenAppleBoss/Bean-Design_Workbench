@@ -1,6 +1,6 @@
 // beforeCore imports use the existing STEP stream decoder, with R2's own
 // self-contained manifests. No donor CAD is requested during assembly.
-export const r2Summary='<h3>BioTurret R2</h3><p>R2D leads a fixed Silo while driving. The transfer shuttle and shooter can turn independently. The fixed fallback locks both axes and aims with the chassis. A second roller drives the lower face of the Seed. The three-position cam adjusts the hood before feeding. The 2.18 m stationary benchmark runs at 2,270 rpm. Compare hood positions or replay a moving shot in CAD Inspector. Foam contact properties are estimates. A miss stays in play. Both variants use the guided Barn animation and have no front Door scorer.</p>'
+export const r2Summary='<h3>BioTurret R2</h3><p>R2E leads a fixed Silo while driving. The transfer shuttle and shooter can turn independently. The fixed fallback locks both axes and aims with the chassis. Two driven rollers replace the curved entry guide. The three-position cam adjusts the hood before feeding. The 2.18 m stationary benchmark runs at 2,490 rpm. Compare hood positions or replay a moving shot in CAD Inspector. Foam contact properties are estimates. A miss stays in play. Both variants use the guided Barn animation and have no front Door scorer.</p>'
 export const r2Controls=fixed=>`<p>Select a station and take control after the autonomous and disabled periods.</p>
  <table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>${[
   ['Drive','Left stick','WASD'],['Turn chassis','Right stick','J / L'],

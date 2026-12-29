@@ -1,0 +1,1302 @@
+{
+  "revision": "BioTurret R2E",
+  "basis": "Nominal CAD measurements and engineering estimates. Units are mm, g, seconds and N unless indicated. The STEP module hashes identify the turret subassemblies. The download hashes cover complete robots.",
+  "step": {
+    "yaw": {
+      "moduleSha256": "5f96aca92eb17d87eddf3c6672b6bda7868345707f56a68350c0159d2109575f",
+      "downloadSha256": "22679a7d48634dc963427719ae650a0b103d567384d76de4fd365e87269aa92d",
+      "downloadBytes": 801181432,
+      "labels": 553,
+      "solids": 835,
+      "maxBoundError_mm": 4.920760034110572e-06,
+      "maxVolumeError_mm3": 0.0011615331803795925
+    },
+    "fixed": {
+      "moduleSha256": "15fe0505a6ee6977debc0c71e6ef908d054bfb924a1135e4bbcfd799eeee02a1",
+      "downloadSha256": "c7b8cf5a61a3fda99a554461af4375470334203bd9ae4f82ec85cfcd65627c50",
+      "downloadBytes": 702458614,
+      "labels": 473,
+      "solids": 755,
+      "maxBoundError_mm": 4.920760034110572e-06,
+      "maxVolumeError_mm3": 0.0011615331798964235
+    }
+  },
+  "mass": {
+    "aim": {
+      "channels": 20,
+      "dry_lb": 114.73912843154747,
+      "spare_g": 118.32935300000099,
+      "bumpered_lb": 127.10941587707923,
+      "gross_kg": 63.502861197,
+      "full_with_two_seeds_N": 626.08459475756,
+      "three_percent_up_lb": 118.1813022844939,
+      "all_splices_charged_dry_lb": 116.6758188569177
+    },
+    "fixed": {
+      "channels": 18,
+      "dry_lb": 111.3938109452767,
+      "spare_g": 1635.739840000002,
+      "bumpered_lb": 123.76409839080846,
+      "gross_kg": 61.98545071,
+      "full_with_two_seeds_N": 611.2038812052215,
+      "three_percent_up_lb": 114.73562527363501,
+      "all_splices_charged_dry_lb": 113.33050137064693
+    }
+  },
+  "vendorInputSha256": {
+    "WCP-1270": "2055437061a1be3bda86f39343da291c5334662bcf2f2dcd3ecbbb9832da26b8",
+    "WCP-1317": "2de999c833e975bb1a48d4b2be8c4a31de08e4c7c7fab5ba618e2577fc5bde2d",
+    "WCP-0911": "9d6eee2ae3abf0b8057973344927b1d891bb391318317a873140200da01f25ec",
+    "WCP-0034": "11ee7c545fad53c1f25e34a90a8c8f0ecf284f820b4085a5bb019f3fea37f5c5",
+    "WCP-0197": "5926e5e596ff81ea02b8ff5481c03366b37b95731ee8a74fe68b344254dd9dcd",
+    "WCP-1315": "a3d5911656d6be505ac6740f46f886cb644316be53d9e01e5bd1af54cf11d842",
+    "WCP-0910": "49b50829d67f890bf68bbd1512066fa72bd23d2231672060fba33ecb17f9f42b",
+    "WCP-0135": "ea914ddaf1b4d922bfeb5a86352ba64321c279431d1f9f338605170f9f3f18d7",
+    "WCP-0941": "503dff32f3e25502adfa7a0b7f9733b0b7b08e677be5a03c8c82386ba2dfade1"
+  },
+  "supportAndMountOccurrences": {
+    "BT003": {
+      "stock": null,
+      "label": "BT003 Post foot fillet",
+      "installedBrepSha256": "fa8833cf108abeab68c4f326a0407e1d911d5c39cef1c17541dab2c309f45c54",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT004": {
+      "stock": null,
+      "label": "BT004 Post foot fillet",
+      "installedBrepSha256": "a42f74b5cfb455541ad87366666067db40c1cafff595bf5b335980bc8e8f8543",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT005": {
+      "stock": null,
+      "label": "BT005 Post foot fillet",
+      "installedBrepSha256": "c17be206202dccb567d6710edd845c6a261c339ebae4122dc5d2a07997ab05de",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT006": {
+      "stock": null,
+      "label": "BT006 Post foot fillet",
+      "installedBrepSha256": "1e69f49bf95f7a9d749af5461acbdcc24f0cd6de4b61c64dc5e59597d1c858c0",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT020": {
+      "stock": null,
+      "label": "BT020 Post foot fillet",
+      "installedBrepSha256": "893fc5ccd3f19ad3a03801323922448d4e0d399658605fb39f28d6c8c033310b",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT021": {
+      "stock": null,
+      "label": "BT021 Post foot fillet",
+      "installedBrepSha256": "02b756d77e7f1fc0cfecfee4b0e0ec825955ebf7948054907658a3d30a34fd2f",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT022": {
+      "stock": null,
+      "label": "BT022 Post foot fillet",
+      "installedBrepSha256": "cb7860b9f59f9923d420669775f7013ad9bf4b0ae83e0a8546e395f4e27d0a17",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT023": {
+      "stock": null,
+      "label": "BT023 Post foot fillet",
+      "installedBrepSha256": "5a392aff396f4c8bea4fdbc59878d43a295459a6e2d5fd9c4103d99832440eaf",
+      "treatment": "Continuous 2.4 mm leg TIG fillet. Dress joint and verify HAZ strength."
+    },
+    "BT035": {
+      "stock": "WCP-1270",
+      "label": "BT035 Continuous WCP post",
+      "installedBrepSha256": "7b36680e596d5f9a60185c3c9897d25fe24acb3bd754c6a118ab630eb4ae4218",
+      "treatment": "WCP-1270 Rev1 aluminum round tube, saw square to 442.4 mm. OD 25.3746, ID 22.2250 mm. No mid-height joint."
+    },
+    "BT038": {
+      "stock": "WCP-1317",
+      "label": "BT038 WCP annulus shoulder",
+      "installedBrepSha256": "2860ca505ae706de2353bdcfe5eea718199c64ead6fafb480ecbafe3f13d6954",
+      "treatment": "WCP-1317 cut in one setup. Face to 6 mm. Flush full-penetration groove weld to BT129 at R169 before machining bearing lands. Concentric 21.6 mm vent."
+    },
+    "BT040": {
+      "stock": "WCP-1317",
+      "label": "BT040 WCP rib saddle",
+      "installedBrepSha256": "068e5f6a5359d44e16433f2bebdf765c4ce073c0f6f3a1ca60052211e448aa10",
+      "treatment": "WCP-1317 full thickness 6.35 mm single shear web. Mill R12.6873 saddle. Two existing M4 clamps retain rib. Through taps shown at nominal thread OD."
+    },
+    "BT044": {
+      "stock": "WCP-1270",
+      "label": "BT044 Continuous WCP post",
+      "installedBrepSha256": "406b84d3424613efd1d4573e2acaf633df5b1344086ba9f2571e2e748b58d46f",
+      "treatment": "WCP-1270 Rev1 aluminum round tube, saw square to 442.4 mm. OD 25.3746, ID 22.2250 mm. No mid-height joint."
+    },
+    "BT047": {
+      "stock": "WCP-1317",
+      "label": "BT047 WCP annulus shoulder",
+      "installedBrepSha256": "206b1fe9d628a67509df6414e582c6c15e8b350998763264205d73357184fb1e",
+      "treatment": "WCP-1317 cut in one setup. Face to 6 mm. Flush full-penetration groove weld to BT129 at R169 before machining bearing lands. Concentric 21.6 mm vent."
+    },
+    "BT049": {
+      "stock": "WCP-1317",
+      "label": "BT049 WCP rib saddle",
+      "installedBrepSha256": "f64efb1a89abc36382ead87c26605b91533433a3543a031d293e105941880594",
+      "treatment": "WCP-1317 full thickness 6.35 mm single shear web. Mill R12.6873 saddle. Two existing M4 clamps retain rib. Through taps shown at nominal thread OD."
+    },
+    "BT380": {
+      "stock": "WCP-0034",
+      "label": "BT380 Shuttle yaw face screw",
+      "installedBrepSha256": "2b4732462a8ba1ef5d09bead9444ea8e91e28c6b7179a58281f39f3a659eea6b",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT381": {
+      "stock": "WCP-0034",
+      "label": "BT381 Shuttle yaw face screw",
+      "installedBrepSha256": "c66b48c651db29070fcffe09031004b0c576ce6b16b4ae2bfc707b186f76f680",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT382": {
+      "stock": "WCP-0034",
+      "label": "BT382 Shuttle yaw face screw",
+      "installedBrepSha256": "baec160e765fe655e70b3b71973050adef2091c60005cb50c15b21324b761ed8",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT383": {
+      "stock": "WCP-0034",
+      "label": "BT383 Shuttle yaw face screw",
+      "installedBrepSha256": "5de0dd189a9f8dcd8df7ad20d0459ccd0480e0acfea8a85a517c96831d33c587",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT384": {
+      "stock": "WCP-1317",
+      "label": "BT384 Yaw anchor bridge",
+      "installedBrepSha256": "ce788ec68c4b5271ccbde997bdb167ad7ff549a601285072785171fa07fc92a5",
+      "treatment": "WCP-1317 raw stock faced to 6.0 mm. Mill R169. Flush full penetration groove-weld root to BT129 before finish machining. 5.20 mm mounting holes."
+    },
+    "BT385": {
+      "stock": "WCP-0911",
+      "label": "BT385 Yaw hex standoff",
+      "installedBrepSha256": "364d3177f69fb07a643d995fe97de735550b5e125717b868a5a2a3ed724c9ada",
+      "treatment": "WCP-0911 tapped 10-32 through 4.0386 mm bore. Cut 50.18205 mm. Nominal external thread envelope."
+    },
+    "BT389": {
+      "stock": "WCP-1315",
+      "label": "BT389 X44 yaw motor plate",
+      "installedBrepSha256": "f5481a5cc7d188da72dd56da49fc8aba0071bb1670cf6c58d8e88b85a01a6478",
+      "treatment": "WCP-1315 as rolled. Four 5.20 mm holes on 34.925 mm circle and 19.25 mm pilot. Two through-bolted lands on 12.7 mm centers."
+    },
+    "BT393": {
+      "stock": "WCP-0034",
+      "label": "BT393 Launcher yaw face screw",
+      "installedBrepSha256": "a3b3e2c254018f26c2518abb8e38e909c3b1c4bfa347c3bc24dcdeb02fd3ad87",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT394": {
+      "stock": "WCP-0034",
+      "label": "BT394 Launcher yaw face screw",
+      "installedBrepSha256": "ecffb6aa62141c6d8141cc960bfa38fb0ef0e3ddf34573cbc0b6316b2978e340",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT395": {
+      "stock": "WCP-0034",
+      "label": "BT395 Launcher yaw face screw",
+      "installedBrepSha256": "fea879a7c31a9ecef1270726605e3a71ac807104b24f07152c3c87ce08160f47",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT396": {
+      "stock": "WCP-0034",
+      "label": "BT396 Launcher yaw face screw",
+      "installedBrepSha256": "46dc65b8b6efb4fcb778120f212072ada1088e9ca21969a9d50c9727b978a425",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT397": {
+      "stock": "WCP-1317",
+      "label": "BT397 Yaw anchor bridge",
+      "installedBrepSha256": "880d181797456a8437ded8d9b47e270d9b2aa77c51e429b993577ff12e8b2be2",
+      "treatment": "WCP-1317 raw stock faced to 6.0 mm. Mill R169. Flush full penetration groove-weld root to BT129 before finish machining. Through taps 10-32."
+    },
+    "BT402": {
+      "stock": "WCP-1315",
+      "label": "BT402 X44 yaw motor plate",
+      "installedBrepSha256": "908980b6c23d38709c561efdf96beace8133723f31437815ec4ac86a45c32766",
+      "treatment": "WCP-1315 as rolled. Four 5.20 mm holes on 34.925 mm circle and 19.25 mm pilot. Two through-bolted lands on 12.7 mm centers."
+    },
+    "BT404": {
+      "stock": "WCP-0941",
+      "label": "BT404 Shooter Kraken X44 housing",
+      "installedBrepSha256": "047cabd073d5ef4470186abd89f8f0b2a84b693de865ce65420e3c566f75be24",
+      "treatment": "WCP-0941 X44 stock, housing clocked -60 degrees about +Y on native six-hole circle to clear standoff heads. Complete motor mass charged at BT404."
+    },
+    "BT405": {
+      "stock": "WCP-0941",
+      "label": "BT405 Shooter Kraken X44 harness cap",
+      "installedBrepSha256": "b9a63fdaf304c09aa9c256e861af13c6dc4f43fcb90fe9cbd6e2a0f82caae0f3",
+      "treatment": "WCP-0941 X44 stock, housing clocked -60 degrees about +Y on native six-hole circle to clear standoff heads. Complete motor mass charged at BT404."
+    },
+    "BT406": {
+      "stock": "WCP-0034",
+      "label": "BT406 Shooter face screw",
+      "installedBrepSha256": "c2a6e1d9224ae5903b536f87ba16d2c37022ba8f0913c5b650f0c3c708063bd0",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT407": {
+      "stock": "WCP-0034",
+      "label": "BT407 Shooter face screw",
+      "installedBrepSha256": "5de674d1daf68e136981c93b1158562e6ddc4b960f6ce2ebeeeb73330af247df",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT408": {
+      "stock": "WCP-0034",
+      "label": "BT408 Shooter face screw",
+      "installedBrepSha256": "3cba819ac16b6952330b13b3c659da1c3265089f97f6f2b400fae98eb3e43ac8",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT409": {
+      "stock": "WCP-0034",
+      "label": "BT409 Shooter face screw",
+      "installedBrepSha256": "d44f8884aed8a5a557c5e55089ce4dfe8504743e85252911e9bbb5c00bd38455",
+      "treatment": "WCP-0034 full 10-32 x 3/8 button. Nominal 5.55 mm insertion at the motor face. Mass from STEP volume at 7.85 g/cc. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT410": {
+      "stock": "WCP-0911",
+      "label": "BT410 Shooter hex standoff",
+      "installedBrepSha256": "8e69a805b381dd5ac554fbd882c29046628b2a902a384030d389d034e1e394eb",
+      "treatment": "WCP-0911 extruded 3/8 inch AF stock. Saw to 29.325 mm, tap 10-32 through 4.0386 mm bore, nominal outside thread shown."
+    },
+    "BT411": {
+      "stock": "WCP-0911",
+      "label": "BT411 Shooter hex standoff",
+      "installedBrepSha256": "e8e1126e41197a66cd73ba63c59a5484f2ab97313a0feca7a286875b33f517b2",
+      "treatment": "WCP-0911 extruded 3/8 inch AF stock. Saw to 29.325 mm, tap 10-32 through 4.0386 mm bore, nominal outside thread shown."
+    },
+    "BT415": {
+      "stock": "WCP-1315",
+      "label": "BT415 X44 shooter plate",
+      "installedBrepSha256": "0860f8e535a6cddd173c8fb24c305cb859028b646b611559f9e2a30b84f54c1d",
+      "treatment": "WCP-1315 original thickness. Ream 19.25 mm pilot register, 5.20 mm clearances on 34.925 mm bolt circle. 55 mm tapped standoff spacing."
+    },
+    "BT719": {
+      "stock": "WCP-0197",
+      "label": "BT719 10-32 X44 face washer",
+      "installedBrepSha256": "a53e0f07664d967eac13254abf40696dae0fddb44bfaf0a760ef87d85975af9c",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT720": {
+      "stock": "WCP-0197",
+      "label": "BT720 10-32 X44 face washer",
+      "installedBrepSha256": "de54d0d6a5c9989f8e15d07b9fd409badbb4fbfbcb2d159a01bd4f9b58f9e0f9",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT721": {
+      "stock": "WCP-0197",
+      "label": "BT721 10-32 X44 face washer",
+      "installedBrepSha256": "14b642fc1067f8e75305887479605337a14c11aaf10fd17867fa6bd7603ee3f4",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT722": {
+      "stock": "WCP-0197",
+      "label": "BT722 10-32 X44 face washer",
+      "installedBrepSha256": "244a4b3b2f10f546619e8cc981ba6267e500a5a3d30320bbfc0ac943f730915d",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT723": {
+      "stock": "WCP-0197",
+      "label": "BT723 10-32 X44 face washer",
+      "installedBrepSha256": "933581c1b7856d969d348825c48695de5b2c4f2f2e38dd15e9ee88e7035663f3",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT724": {
+      "stock": "WCP-0197",
+      "label": "BT724 10-32 X44 face washer",
+      "installedBrepSha256": "b6e01cdd2892541c6bbd5f9d24687bc3c3d482e337b747714467d0ab02ad5db8",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT725": {
+      "stock": "WCP-0197",
+      "label": "BT725 10-32 X44 face washer",
+      "installedBrepSha256": "d7787aac40c89e447be3701396fd4b2b14ab950a959c4158e7b894d10f38c898",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT726": {
+      "stock": "WCP-0197",
+      "label": "BT726 10-32 X44 face washer",
+      "installedBrepSha256": "b477f07baab0c6a84680f68c200ed5ffffee927e84e16edb1446e4a7251c195e",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT727": {
+      "stock": "WCP-0197",
+      "label": "BT727 10-32 X44 face washer",
+      "installedBrepSha256": "50a0a106465eb78a31066a7680bb4f604cec6644158dfaa2949c22740df700b9",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT728": {
+      "stock": "WCP-0197",
+      "label": "BT728 10-32 X44 face washer",
+      "installedBrepSha256": "a5cbd28ed8c44798e8213991dfb3923a62898691de0eea82f71b441f4e72c872",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT729": {
+      "stock": "WCP-0197",
+      "label": "BT729 10-32 X44 face washer",
+      "installedBrepSha256": "b791c4159851aa00bf5e74f7946db641a047aa6a5f385718f479379139bc39ad",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT730": {
+      "stock": "WCP-0197",
+      "label": "BT730 10-32 X44 face washer",
+      "installedBrepSha256": "20434876579765c331ccf17a3a937ff6ad4726a63499ae6db3d7f5e7f0b111d7",
+      "treatment": "WCP-0197 steel flat washer. Break head-side bore 0.10 x 45 degrees to clear underhead fillet. Thickness 0.80 mm. Charge untrimmed mass. Registered to the motor housing shoulder behind the 2.5 mm pilot."
+    },
+    "BT902": {
+      "stock": null,
+      "label": "BT902 Post cap fillet",
+      "installedBrepSha256": "e243e638561fad9ed1a61de3f8159e8cc1feea55b0a2cfc136b10bbee88d96c7",
+      "treatment": "Continuous 2.35 mm TIG fillet against machined pad. Weld to tube prior to ring machining."
+    },
+    "BT903": {
+      "stock": null,
+      "label": "BT903 Web saddle fillet",
+      "installedBrepSha256": "b182077f86cb4da723841d669b32bb57a55e3e0715c3097ae3748f766cdbf5be",
+      "treatment": "18 mm continuous TIG fillet along each fitted edge. Check distortion and weld access in jig."
+    },
+    "BT904": {
+      "stock": null,
+      "label": "BT904 Web saddle fillet",
+      "installedBrepSha256": "3521dc227396492c7dcb8f858e3ccbe4b5130ab7f7e2169b6555c85ac5819b7f",
+      "treatment": "18 mm continuous TIG fillet along each fitted edge. Check distortion and weld access in jig."
+    },
+    "BT909": {
+      "stock": null,
+      "label": "BT909 Post cap fillet",
+      "installedBrepSha256": "bc26de447881cbe0c26f926833a33fdca214749b4d39b150ab2a6e1a39a838a4",
+      "treatment": "Continuous 2.35 mm TIG fillet against machined pad. Weld to tube prior to ring machining."
+    },
+    "BT910": {
+      "stock": null,
+      "label": "BT910 Web saddle fillet",
+      "installedBrepSha256": "f64bc3ed99954fcaadd2b38ff595d1966f8d13ef420b0e37426bcf1bb594624c",
+      "treatment": "18 mm continuous TIG fillet along each fitted edge. Check distortion and weld access in jig."
+    },
+    "BT911": {
+      "stock": null,
+      "label": "BT911 Web saddle fillet",
+      "installedBrepSha256": "81dd59ea05e37942602829b190a69c4f225dea68ec62b8c24abec8ff2084feeb",
+      "treatment": "18 mm continuous TIG fillet along each fitted edge. Check distortion and weld access in jig."
+    },
+    "BT960": {
+      "stock": "WCP-0034",
+      "label": "BT960 Standoff screw",
+      "installedBrepSha256": "e9d17ac9bae246e4afa03d24e21cd942f318b02ef87a3d6e35648b4ca64ecf4c",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT961": {
+      "stock": "WCP-0197",
+      "label": "BT961 Bearing washer",
+      "installedBrepSha256": "3218c83488f025e0d5785bff0c0d0f636177852a54dcccd4fa5c7ca88da9a54f",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT962": {
+      "stock": "WCP-0034",
+      "label": "BT962 Standoff screw",
+      "installedBrepSha256": "16f6a9ed4537aeef6619e517d5b7ca7eb38afa5df6c32e5770f4f7dcd4e244e8",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT963": {
+      "stock": "WCP-0197",
+      "label": "BT963 Bearing washer",
+      "installedBrepSha256": "d115fa7fb162d0ce1254071497bbdadc6e3eea3f5ab80cde78dfeb03af64c73f",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT964": {
+      "stock": "WCP-0034",
+      "label": "BT964 Standoff screw",
+      "installedBrepSha256": "7e26a29c64da263900f39bc04d020dfb5c32952defc5f5d1a26caef5ac33e398",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT965": {
+      "stock": "WCP-0197",
+      "label": "BT965 Bearing washer",
+      "installedBrepSha256": "aac56aa07a41426e275bb01de50888f171c93498451998cc5abd0285c61c9e2a",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT966": {
+      "stock": "WCP-0034",
+      "label": "BT966 Standoff screw",
+      "installedBrepSha256": "c112705fbe54414cceeadadebe5b7410d0b8794ea25dc3a02aefcfc7f65141f8",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT967": {
+      "stock": "WCP-0197",
+      "label": "BT967 Bearing washer",
+      "installedBrepSha256": "5e772f117b37637f54a5dbff282b1f61cc81914b50f1b043ee008f6ef2cac600",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT968": {
+      "stock": "WCP-0034",
+      "label": "BT968 Standoff screw",
+      "installedBrepSha256": "d026c0ce9c73089dbd6ba9c54b8c9dcf736963c61efe5468a84efef2c4566b11",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT969": {
+      "stock": "WCP-0197",
+      "label": "BT969 Bearing washer",
+      "installedBrepSha256": "3bde5507fdda0e5dcd641c4b4dc5f21f38aff767696dfd97f7c40b47c9405e6b",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT970": {
+      "stock": "WCP-0034",
+      "label": "BT970 Standoff screw",
+      "installedBrepSha256": "3db0853470a7f505ddd8a9d3d80678e17f15053ff7d6b9b2746cd969fdfe1b9c",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT971": {
+      "stock": "WCP-0197",
+      "label": "BT971 Bearing washer",
+      "installedBrepSha256": "fccc08972b94263226ed62aa2615d9bd97e3262e907922016b1179d5738efbb8",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT972": {
+      "stock": "WCP-0034",
+      "label": "BT972 Standoff screw",
+      "installedBrepSha256": "5ec08c6e7c383e3ae1002e5989cd9f933c13847c1f17f2883b36fdff5033ad79",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT973": {
+      "stock": "WCP-0197",
+      "label": "BT973 Bearing washer",
+      "installedBrepSha256": "0fcb27f80195772978880955d737922491df3579353697d5659e6129a711bdac",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT974": {
+      "stock": "WCP-0034",
+      "label": "BT974 Standoff screw",
+      "installedBrepSha256": "d1f206c3952c2074bd0ca9c3e8a2f81d6693bdcd964af419eda977a7e4525832",
+      "treatment": "WCP-0034 standard 10-32 x 3/8 low profile. Positive engagement through plate."
+    },
+    "BT975": {
+      "stock": "WCP-0197",
+      "label": "BT975 Bearing washer",
+      "installedBrepSha256": "c39c3f20ddcac6c22153df461377415ae822bae841704aeab59b5ef093f8b90b",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT976": {
+      "stock": "WCP-0910",
+      "label": "BT976 Yaw clearance sleeve",
+      "installedBrepSha256": "c0c5cf7daa4105215858cac07cd5894c4f73e5aa58cc40107057e6d5e6c1bc14",
+      "treatment": "WCP-0910 straight clearance spacer, saw 8.18205 mm."
+    },
+    "BT977": {
+      "stock": "WCP-0910",
+      "label": "BT977 Yaw clearance sleeve",
+      "installedBrepSha256": "aa3d558285e280c0459f7a1225118f015774bc57fd3686fb3e1dba2d7d66901e",
+      "treatment": "WCP-0910 straight clearance spacer, saw 8.18205 mm."
+    },
+    "BT978": {
+      "stock": "WCP-0911",
+      "label": "BT978 Yaw hex standoff",
+      "installedBrepSha256": "01846489d5a6e23bdae71c39d3972a0d5271b212cdd6ea8e81d6bc26dadb8e48",
+      "treatment": "WCP-0911 tapped 10-32 through 4.0386 mm bore. Cut 50.18205 mm. Nominal external thread envelope."
+    },
+    "BT980": {
+      "stock": "WCP-0135",
+      "label": "BT980 Bridge screw",
+      "installedBrepSha256": "6d74d73b33ad4c89a7558b699a390693e83163254403b31a9de6190e7dc989d9",
+      "treatment": "WCP-0135 standard 10-32 x 3/4 BHCS."
+    },
+    "BT981": {
+      "stock": "WCP-0197",
+      "label": "BT981 Bearing washer",
+      "installedBrepSha256": "8dbe8240fca8ef046e4505414f8bfebc79dc599327a893f3a61f89c93e33346d",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT982": {
+      "stock": "WCP-0135",
+      "label": "BT982 Bridge screw",
+      "installedBrepSha256": "1a0dee3cbf2f9ba8167f49aa34af95457958b9a1fc5ba39b822ae22aa602f773",
+      "treatment": "WCP-0135 standard 10-32 x 3/4 BHCS."
+    },
+    "BT983": {
+      "stock": "WCP-0197",
+      "label": "BT983 Bearing washer",
+      "installedBrepSha256": "a18e9c1f59f22cdcb98ac791f339f02fbc3cbc4cddbdb2743271c2778b193666",
+      "treatment": "WCP-0197. Retain mass prior to 0.10 mm bore break as on motor face screws."
+    },
+    "BT378": {
+      "stock": "WCP-0941",
+      "label": "BT378 Shuttle yaw X44 187",
+      "installedBrepSha256": "5b0b94698b5c775c686a744705d63e3c5d8e6a2ad07aa92a702554489a5449d6",
+      "treatment": "Relocated retained 4205 X44 occurrence, motor charged on central body"
+    },
+    "BT379": {
+      "stock": "WCP-0941",
+      "label": "BT379 Shuttle yaw X44 188",
+      "installedBrepSha256": "f050bd2e35cb5aa53473a4688d95597d3c6fcbec2c85308ea64122e16e52f346",
+      "treatment": "Relocated retained 4205 X44 occurrence, motor charged on central body"
+    },
+    "BT390": {
+      "stock": "WCP-0941",
+      "label": "BT390 Launcher yaw X44 186",
+      "installedBrepSha256": "2c97239b5564586a2ee37c4270875a469d8ec1fa3dd1fddaad7605d2728bddad",
+      "treatment": "Relocated retained 4205 X44 occurrence, motor charged on central body"
+    },
+    "BT391": {
+      "stock": "WCP-0941",
+      "label": "BT391 Launcher yaw X44 187",
+      "installedBrepSha256": "ff9ac3101acdb047fd8235bdc307bfb81f0e29ba4dcb1bd2b402d626defe5dee",
+      "treatment": "Relocated retained 4205 X44 occurrence, motor charged on central body"
+    },
+    "BT392": {
+      "stock": "WCP-0941",
+      "label": "BT392 Launcher yaw X44 188",
+      "installedBrepSha256": "bb835ccdb050c06812049d36e531cd0ffa4af55a58bd6d320b3aba85d8bdb752",
+      "treatment": "Relocated retained 4205 X44 occurrence, motor charged on central body"
+    },
+    "BT403": {
+      "stock": "WCP-0941",
+      "label": "BT403 Shooter X44 186",
+      "installedBrepSha256": "1da1fb2986110848e3af7f91865d15775f2d9f097ee5bdf46c5a576ff507a081",
+      "treatment": "Retained WCP-0941 assembly"
+    }
+  },
+  "motorFaces": [
+    {
+      "motor": 378,
+      "plate": 389,
+      "faceGap_mm": 5.684341886080802e-14,
+      "contact_mm2": 971.8858383077857,
+      "boltAxisErrors_mm": [
+        4.8937996906794865e-09,
+        4.894028676358725e-09,
+        4.894001067530822e-09,
+        4.893829753490425e-09
+      ]
+    },
+    {
+      "motor": 391,
+      "plate": 402,
+      "faceGap_mm": 1.1368683772161603e-13,
+      "contact_mm2": 971.8858383071114,
+      "boltAxisErrors_mm": [
+        4.820708487826469e-09,
+        4.820700518230756e-09,
+        4.82040924707279e-09,
+        4.820416194843286e-09
+      ]
+    },
+    {
+      "motor": 404,
+      "plate": 415,
+      "faceGap_mm": 2.842170943040401e-14,
+      "contact_mm2": 971.8858383075716,
+      "boltAxisErrors_mm": [
+        4.899258826710805e-09,
+        4.89924356928013e-09,
+        4.894534067759351e-09,
+        4.894451066493587e-09
+      ]
+    }
+  ],
+  "support1g": [
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -197.91759734009938,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "free",
+      "theta_rad": 0.003448311629830466,
+      "oppositeDrop_mm": 1.1361755781337657,
+      "post_MPa": 6.823539163063329,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -197.91759734009938,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "pin",
+      "theta_rad": 0.0020897204971915637,
+      "oppositeDrop_mm": 0.6885367823184054,
+      "post_MPa": 6.823539163063329,
+      "tieN": 29.066861700677542
+    },
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -197.91759734009938,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "built-in",
+      "theta_rad": 0.0016368567863119297,
+      "oppositeDrop_mm": 0.539323850379952,
+      "post_MPa": 6.823539163063329,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -165.3841469416024,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "free",
+      "theta_rad": 0.004213717578335213,
+      "oppositeDrop_mm": 1.3883672705917234,
+      "post_MPa": 8.338128917679143,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -165.3841469416024,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "pin",
+      "theta_rad": 0.002553566190668333,
+      "oppositeDrop_mm": 0.8413681402478324,
+      "post_MPa": 8.338128917679143,
+      "tieN": 35.51869994453058
+    },
+    {
+      "diameter": "1",
+      "variant": "aim",
+      "kg": 6.2662472870000006,
+      "zero_cg_mm": [
+        -197.91759734009938,
+        12.289528548413626,
+        607.9887657115913
+      ],
+      "load_x_mm": -165.3841469416024,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "built-in",
+      "theta_rad": 0.0020001823947793733,
+      "oppositeDrop_mm": 0.6590350967998688,
+      "post_MPa": 8.338128917679143,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "free",
+      "theta_rad": 0.0025349158017291132,
+      "oppositeDrop_mm": 0.8352230702222212,
+      "post_MPa": 5.016106171650468,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "pin",
+      "theta_rad": 0.0015361910633896365,
+      "oppositeDrop_mm": 0.5061557529985928,
+      "post_MPa": 5.016106171650468,
+      "tieN": 21.3675720008359
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "built-in",
+      "theta_rad": 0.0012032828172764776,
+      "oppositeDrop_mm": 0.3964666472573834,
+      "post_MPa": 5.016106171650468,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "free",
+      "theta_rad": 0.0025349158017291132,
+      "oppositeDrop_mm": 0.8352230702222212,
+      "post_MPa": 5.016106171650468,
+      "tieN": 0
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "pin",
+      "theta_rad": 0.0015361910633896365,
+      "oppositeDrop_mm": 0.5061557529985928,
+      "post_MPa": 5.016106171650468,
+      "tieN": 21.3675720008359
+    },
+    {
+      "diameter": "1",
+      "variant": "fixed",
+      "kg": 4.7488368,
+      "zero_cg_mm": [
+        -202.31286693828326,
+        14.778308590364862,
+        638.1281977863558
+      ],
+      "load_x_mm": -202.31286693828326,
+      "post_center_x_mm": -344.4875,
+      "I_mm4": 8373.41333319347,
+      "brace": "built-in",
+      "theta_rad": 0.0012032828172764776,
+      "oppositeDrop_mm": 0.3964666472573834,
+      "post_MPa": 5.016106171650468,
+      "tieN": 0
+    }
+  ],
+  "ringProfiles": {
+    "totals": {
+      "shuttle": 0.004051290876772335,
+      "head": 0.0040512908767859936,
+      "dryReduction_g": 713.5494583223912,
+      "clampHoles": 136
+    },
+    "parts": [
+      {
+        "id": 130,
+        "z": [
+          542.0,
+          544.0
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.399999999984758,
+        "ligamentOtherSide_mm": 3.3999999999796526,
+        "original_g": 64.989,
+        "updated_g": 33.49064871527582,
+        "removed_g": 31.498351284724187,
+        "yawInertiaReduction": 0.0008627207684733187,
+        "continuousRadialWeb_mm": 4.749999999999741,
+        "holes": 12,
+        "sha": "3adf57c5a9b9aaa1028ec31a516801b34a6771fc81a843821918d91be32d5654"
+      },
+      {
+        "id": 131,
+        "z": [
+          535.65,
+          542.0
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.399999999984758,
+        "ligamentOtherSide_mm": 1.522999999979643,
+        "original_g": 174.406,
+        "updated_g": 74.39760973556488,
+        "removed_g": 100.00839026443512,
+        "yawInertiaReduction": 0.002739138439902701,
+        "continuousRadialWeb_mm": 2.872999999999732,
+        "holes": 12,
+        "sha": "055a690c7d528d4b0766b5456e4cb2f5d859d43b03056965bccf39fd5544c0d3"
+      },
+      {
+        "id": 132,
+        "z": [
+          532.65,
+          535.65
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.4999999999847575,
+        "ligamentOtherSide_mm": 3.4999999999796523,
+        "original_g": 97.64,
+        "updated_g": 50.391708103937496,
+        "removed_g": 47.248291896062504,
+        "yawInertiaReduction": 0.001294081152709954,
+        "continuousRadialWeb_mm": 4.749999999999741,
+        "holes": 12,
+        "sha": "d9909383b25c61bd132c53ec603853d00dc0bd298e18a0d0644d38ef65b8bc8d"
+      },
+      {
+        "id": 134,
+        "z": [
+          550.0,
+          552.0
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.399999999984758,
+        "ligamentOtherSide_mm": 3.3999999999796526,
+        "original_g": 64.989,
+        "updated_g": 33.490648715275796,
+        "removed_g": 31.498351284724208,
+        "yawInertiaReduction": 0.000862720768473318,
+        "continuousRadialWeb_mm": 4.749999999999741,
+        "holes": 12,
+        "sha": "ccf351affd2ab51e6dce87a9af23fe2145eda1287d42162582a5566f5ab21a8d"
+      },
+      {
+        "id": 135,
+        "z": [
+          552.0,
+          558.35
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.399999999984758,
+        "ligamentOtherSide_mm": 1.522999999979643,
+        "original_g": 174.406,
+        "updated_g": 74.3976097355654,
+        "removed_g": 100.00839026443461,
+        "yawInertiaReduction": 0.0027391384399026953,
+        "continuousRadialWeb_mm": 2.872999999999732,
+        "holes": 12,
+        "sha": "a994cfc2586651dd107ac86075ef71683fa6016ed2fddc589e82251813c10398"
+      },
+      {
+        "id": 136,
+        "z": [
+          558.35,
+          561.35
+        ],
+        "seatHalfWidth": 5.999999999984759,
+        "ligamentCut_mm": 3.399999999984758,
+        "ligamentOtherSide_mm": 3.3999999999796526,
+        "original_g": 97.484,
+        "updated_g": 50.23597307291338,
+        "removed_g": 47.24802692708661,
+        "yawInertiaReduction": 0.0012940811527100034,
+        "continuousRadialWeb_mm": 4.749999999999741,
+        "holes": 12,
+        "sha": "675113b7bbe5d4f09dea5b4c2a0aabcd24b4eb174368eaa5c5b86e8821b47c27"
+      },
+      {
+        "id": 190,
+        "z": [
+          535.65,
+          542.0
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 0.172999999988801,
+        "original_g": 98.88,
+        "updated_g": 53.4887276524527,
+        "removed_g": 45.39127234754729,
+        "yawInertiaReduction": 0.000990047335302582,
+        "continuousRadialWeb_mm": 2.872999999999641,
+        "holes": 8,
+        "sha": "c1c371b74579bd0bfbe8f497ae4126551a822e39d84e7c9a8cb2d0a7e0162c75"
+      },
+      {
+        "id": 191,
+        "z": [
+          542.0,
+          544.4
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.9999999998897673,
+        "ligamentOtherSide_mm": 1.9999999999888094,
+        "original_g": 48.207,
+        "updated_g": 31.050758616639026,
+        "removed_g": 17.156241383360975,
+        "yawInertiaReduction": 0.0003741911188545301,
+        "continuousRadialWeb_mm": 4.599999999999644,
+        "holes": 8,
+        "sha": "d533093bf74d208a7646dce095b4aae7e851822d995fedb0963ec7c49a24dad4"
+      },
+      {
+        "id": 192,
+        "z": [
+          534.45,
+          535.65
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 1.8999999999888098,
+        "original_g": 24.07,
+        "updated_g": 15.491992974870525,
+        "removed_g": 8.578007025129475,
+        "yawInertiaReduction": 0.0001870955594272474,
+        "continuousRadialWeb_mm": 4.599999999999644,
+        "holes": 8,
+        "sha": "bb30dc381ab96365a3152248c2506a6b637fbc790ce09d8e9524afe0f14b20e0"
+      },
+      {
+        "id": 227,
+        "z": [
+          552.0,
+          558.35
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 0.172999999988801,
+        "original_g": 98.88,
+        "updated_g": 53.48872765245235,
+        "removed_g": 45.39127234754765,
+        "yawInertiaReduction": 0.0009900473353025858,
+        "continuousRadialWeb_mm": 2.872999999999641,
+        "holes": 8,
+        "sha": "23a9f0d7ff636154f1e5fd9a0bb99fd8fc3aefafb76981ba2fab5089ad7f2d00"
+      },
+      {
+        "id": 228,
+        "z": [
+          549.6,
+          552.0
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.9999999998897673,
+        "ligamentOtherSide_mm": 1.9999999999888094,
+        "original_g": 48.207,
+        "updated_g": 31.050758616639037,
+        "removed_g": 17.156241383360964,
+        "yawInertiaReduction": 0.00037419111885453316,
+        "continuousRadialWeb_mm": 4.599999999999644,
+        "holes": 8,
+        "sha": "d697562fbf875dda121696c6e4966e5eaa5c77386d0be56781452bdacfa9aa4b"
+      },
+      {
+        "id": 229,
+        "z": [
+          558.35,
+          559.55
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 1.8999999999888098,
+        "original_g": 24.07,
+        "updated_g": 15.491992974870522,
+        "removed_g": 8.578007025129478,
+        "yawInertiaReduction": 0.00018709555942724755,
+        "continuousRadialWeb_mm": 4.599999999999644,
+        "holes": 8,
+        "sha": "ab4b3c7060fbdb6dbfc6d38373492fb12862c67cebf4a8fed84f76e57bbd156b"
+      },
+      {
+        "id": 209,
+        "z": [
+          524.0,
+          528.0
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 13.95252833525199,
+        "original_g": 227.248,
+        "updated_g": 120.35369255627013,
+        "removed_g": 106.89430744372986,
+        "yawInertiaReduction": 0.002499956863187976,
+        "continuousRadialWeb_mm": 6.051773085975426,
+        "holes": 8,
+        "sha": "a5821ac3285ba2ad0572ae2cde6c6e74e03775a9ad04e23121f4bd4692699e40",
+        "gear": {
+          "tangentialN": 28.632784538296352,
+          "radialN": 10.42148129609742,
+          "nominalRimMPa": 15.155959740778004,
+          "radialBeamDeflection_mm": 0.0950288478338795,
+          "nominalSpokeMPa": 3.8654259126700046
+        },
+        "verifiedToothVertices": 2112
+      },
+      {
+        "id": 246,
+        "z": [
+          566.0,
+          570.0
+        ],
+        "seatHalfWidth": 3.9999999998897686,
+        "ligamentCut_mm": 1.8999999998897676,
+        "ligamentOtherSide_mm": 13.951773086085321,
+        "original_g": 227.248,
+        "updated_g": 120.35369255488172,
+        "removed_g": 106.89430744511827,
+        "yawInertiaReduction": 0.0024999568632016267,
+        "continuousRadialWeb_mm": 6.051773085964457,
+        "holes": 8,
+        "sha": "9efed5581db9268ddb70782b621f2ee8fdc24a063eb552113c82787fbae6a43d",
+        "gear": {
+          "tangentialN": 13.600572655690767,
+          "radialN": 4.9502036156462745,
+          "nominalRimMPa": 7.199080876869552,
+          "radialBeamDeflection_mm": 0.045138702721092765,
+          "nominalSpokeMPa": 1.836077308518252
+        },
+        "verifiedToothVertices": 2112
+      }
+    ]
+  },
+  "rimPlaneStressAt4_8Nm": [
+    {
+      "mesh_step_mm": 1.0,
+      "nodes": 12530,
+      "elements": 22752,
+      "model_area_mm2": 9647.305108690423,
+      "peak_vm": 8.04502852864575,
+      "peak_abs_radial_mm": 0.00482318277895981,
+      "peak_move_mm": 0.005026247213587358
+    },
+    {
+      "mesh_step_mm": 0.65,
+      "nodes": 28432,
+      "elements": 53372,
+      "model_area_mm2": 9647.433740296743,
+      "peak_vm": 9.202964378645278,
+      "peak_abs_radial_mm": 0.0049126752429194415,
+      "peak_move_mm": 0.005120410128853392
+    },
+    {
+      "mesh_step_mm": 0.45,
+      "nodes": 57932,
+      "elements": 110876,
+      "model_area_mm2": 9647.447886606202,
+      "peak_vm": 8.497427964906874,
+      "peak_abs_radial_mm": 0.004946512184280261,
+      "peak_move_mm": 0.0051554902113199845
+    }
+  ],
+  "upperLowerSweptBounds": [
+    {
+      "hood_deg": -4,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": -3,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": -2,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": -1,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": 0,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": 1,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": 2,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": 3,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    },
+    {
+      "hood_deg": 4,
+      "pairs": 26852,
+      "minBound_mm": 2.798999999999978,
+      "headID": 369,
+      "shuttleID": 286
+    }
+  ],
+  "beltDrive": {
+    "primary": {
+      "centers_mm": 149.99999999999994,
+      "axial_mm": 0.0,
+      "nominal_pitch_length_mm": 399.9999999999999
+    },
+    "secondary": {
+      "centers_mm": 80.00000000000009,
+      "axial_mm": 0.0,
+      "nominal_pitch_length_mm": 260.00000000000017
+    },
+    "gear_distance_mm": 45.7200000000001,
+    "gap_gears_pitch_mm": 9.947598300641403e-14,
+    "main_opposed_mm": 195.20000000000002,
+    "main_entry_mm": 195.2000000000001,
+    "secondary_traction_distance_mm": 79.99999999999999,
+    "shaft_pitch_xz_mm": {
+      "113": [
+        -14.0,
+        360.0
+      ],
+      "370": [
+        -291.20000000000005,
+        692.0
+      ],
+      "740": [
+        -291.2,
+        692.0
+      ],
+      "741": [
+        -183.85064241500896,
+        796.766957701795
+      ],
+      "756": [
+        -183.85064241500868,
+        796.7669577017948
+      ],
+      "757": [
+        -146.13813006681264,
+        822.6142943612491
+      ],
+      "770": [
+        -146.13813006681264,
+        822.6142943612491
+      ],
+      "920": [
+        -146.138130066813,
+        822.614294361249
+      ],
+      "921": [
+        -105.92634590703,
+        753.454968058233
+      ],
+      "940": [
+        -105.92634590702983,
+        753.4549680582331
+      ]
+    }
+  },
+  "selectedHoodPairs": {
+    "checks": 493,
+    "worstOverlap_mm3": 0.0
+  },
+  "rollerGeometry": {
+    "measured_centers_mm": {
+      "entry": [
+        -105.92634590702983,
+        753.4549680582331
+      ],
+      "opposed": [
+        -146.13813006681264,
+        822.6142943612491
+      ],
+      "main": [
+        -291.2,
+        692.0
+      ],
+      "tie": [
+        -104.46981898185675,
+        800.5718172314138
+      ]
+    },
+    "lengths_mm": {
+      "axisDistance": 79.99999999999999,
+      "entryGap": 119.00000000000004,
+      "opposingGap": 118.99999999999999,
+      "pitchLength": 260.0
+    },
+    "tieClearance_mm": 1.4576623766019416,
+    "negativeTiePenetration_mm3": 61.57161114449839
+  },
+  "entryLoadScreen": {
+    "rpm": [
+      1600,
+      3000
+    ],
+    "hoodIndex": [
+      -4,
+      4
+    ],
+    "mass": [
+      0.17,
+      0.2
+    ],
+    "tieGap": [
+      0.022757176903373172,
+      0.02302096290534092
+    ],
+    "normal": [
+      122.71764196877294,
+      169.46106954739406
+    ],
+    "torque": [
+      1.1496862626867,
+      1.1962873915736267
+    ],
+    "beltDifferential": [
+      72.23691833579284,
+      75.16495361899604
+    ],
+    "deflect_mm": [
+      1.0787944798751894,
+      1.4493855405628904
+    ],
+    "bending_MPa": [
+      71.62858547541371,
+      94.15564626742751
+    ],
+    "units": "tieGap in m, mass in kg, hoodIndex in degrees, normal and beltDifferential in N, torque in N m."
+  },
+  "geometryDetail": "Support part identifiers refer to the inspection CSV. Supplier stock is cut or machined as indicated. Hashes refer to local input CAD before machining and final installed BReps respectively."
+}

@@ -68,7 +68,7 @@ export function simulatePair({angle=90,fixed=false,kind='pair',pitch=0,spacing=2
   }
   return true
  })
- const ok=valid&&!s.overload&&pieces.length===count&&!s.lost.length&&s.released.length===pieces.length&&status.maxError<.001&&s.peak<.035
+ const ok=valid&&s.released.every(p=>p.entry&&p.boost&&!p.tieContact)&&!s.overload&&pieces.length===count&&!s.lost.length&&s.released.length===pieces.length&&status.maxError<.001&&s.peak<.035
  return {frames,ok,s,status,pieces,count,flight}
 }
 function playback(b,kind,title,fixed){
@@ -222,7 +222,7 @@ function hoodReplay(b,fixed){
  // Only requests are scheduled. Travel, dwell, feed and release come from
  // the same actuator and contact steps as Playground, including interlocks.
  const program=[
-  [0,0,'Spin up','One 170 g Seed starts in the index. The wheel command is 2,750 rpm.'],
+  [0,0,'Spin up','One 170 g Seed starts in the index. The wheel command is 3,900 rpm.'],
   [.30,-4,'High stop','The servo turns the cam toward the −4° stop.'],
   [.90,4,'Low stop','The cam passes through center on the way to +4°.'],
   [1.80,0,'Return to center','The hood has to settle before the shooter can feed.'],
@@ -232,7 +232,7 @@ function hoodReplay(b,fixed){
  return {id:'hood',title:'Powered hood',view:[-.42,-1,.28],
   stepsFor(){
    if(steps)return steps
-   const s=createR2({fixed,mass:.17,rpm:2750})
+   const s=createR2({fixed,mass:.17,rpm:3900})
    const p=addSeed(s,{x:.159,y:0,z:.258,vx:0,vy:0,vz:0,yaw:0,omega:0,theta:0,spin:0,stage:'index'})
    frames=[]
    const save=()=>{
@@ -244,7 +244,7 @@ function hoodReplay(b,fixed){
    let phase=0
    for(let i=0;i<hz*5&&!s.released.length&&!s.lost.length;i++){
     if(phase+1<program.length&&i/hz>=program[phase+1][0])phase++
-    const control={hoodIndex:program[phase][1],fire:phase===program.length-1,rpm:2750}
+    const control={hoodIndex:program[phase][1],fire:phase===program.length-1,rpm:3900}
     for(let j=0;j<Math.round(1/(hz*s.dt))&&!s.released.length&&!s.lost.length;j++)stepR2(s,s.dt,control)
     save()
    }
@@ -274,8 +274,8 @@ function hoodReplay(b,fixed){
 export function turretReview(b){
  const fixed=b.m.id==='bioturret-fixed'
  function idle(){Object.assign(b,pose({}),{fixed,camAngle:0,hoodTrim:0,mouth:0,leg:0,trackTravel:0,hang:null,deploy:0})}
- return {summary:(fixed?'':'R2D · Shoot on the move starts with a staged Seed and a prescribed drive path. Compare a lateral shot with lead disabled. The port uses the field opening dimensions. Swerve rotation assumes ideal rolling. ')+
- 'Four Seeds uses a 1 m/s pickup approach with 1.68 m minimum spacing as slots open. Two Seeds uses opposite offsets. Both use a stationary, aligned shot at 2.18 m. The servo selects one of three cam stops before feeding. Mass, foam grip, stiffness and position feedback are modeled. No end-over-end tipping. Folding and Barn are motion previews.',
+ return {summary:(fixed?'':'R2E · Shoot on the move starts with a staged Seed and a prescribed drive path. Compare a lateral shot with lead disabled. The port uses the field opening dimensions. Swerve rotation assumes ideal rolling. ')+
+ 'Four Seeds uses a 1 m/s pickup approach with 1.68 m minimum spacing as slots open. Two Seeds uses opposite offsets. Both use a stationary, aligned shot at 2.18 m. The servo selects one of three cam stops before feeding. Two driven drums carry the Seed through the hood. Mass, foam grip, stiffness and position feedback are modeled. No end-over-end tipping. Folding and Barn are motion previews.',
  runs:[playback(b,'pair','Two Seeds',fixed),playback(b,'single','One Seed',fixed),playback(b,'hold','Hold and queue',fixed),playback(b,'stall','Loss of power',fixed),
  {id:'fold',title:'Intake fold',steps:[{title:'Deploy',duration:.9,note:'75:1 drive motion preview'},{title:'Retract',duration:.9,note:'No Seed in the intake'}],sample(t){idle();b.mouth=.5-.5*Math.cos(Math.PI*t/.9);return []}},
  {id:'climb',title:'Barn climb',steps:[{title:'Lift and climb',duration:6.25,note:'Prescribed link and lock travel with both axes parked. Loaded climb unverified.'}],
