@@ -269,16 +269,32 @@ async function render(id) {
   const right = vector(-Math.sin(az),Math.cos(az),0)
   const camera = new T.Matrix4().makeBasis(right,right.clone().cross(eye),eye).transpose()
   const items = [], bounds = new T.Box3()
-  let occurrences=0
+  let occurrences=0,sourceFaces=0,renderedFaces=0
   await assembly(id,(vertices,triangles,matrix,color,alpha=1,decal=false,colors)=>{
     if (!decal) occurrences++
+    sourceFaces+=triangles.length/3
     // Refine round stock before projection. Keep hand-drawn lettering and
     // dense supplier meshes in their original topology.
-    if (!decal && !colors) {
-      const patch=globalThis.BeanFinish.arcs(vertices,triangles,13000)
-      if(patch){vertices=patch.positions;triangles=patch.indices}
+    if (!decal) {
+      const patch=globalThis.BeanFinish.arcs(vertices,triangles,30000)
+      if(patch){
+        // Merged vendor meshes use packed per-vertex stock colours. Propagate
+        // the nearest endpoint so an added station never blends two parts.
+        if(colors){
+          const expanded=new Uint32Array(patch.positions.length/3)
+          expanded.set(colors)
+          const {parents}=patch
+          for(let i=0;i<parents.length;i+=3){
+            expanded[colors.length+i/3]=colors[parents[i+(parents[i+2]<.5?0:1)]]
+          }
+          colors=expanded
+        }
+        vertices=patch.positions
+        triangles=patch.indices
+      }
     }
     if (!vertices.length || !triangles.length || !/^#[a-f0-9]{6}$/i.test(color)) throw Error('Invalid CAD mesh for '+id)
+    renderedFaces+=triangles.length/3
     const coords = new Float32Array(vertices.length), p = vector()
     matrix.premultiply(camera)
     for (let j=0;j<vertices.length;j+=3) {
@@ -322,8 +338,8 @@ async function render(id) {
       const color=colors?colors[t[j]]:baseColor
       const sky=Math.max(0,(.45-.89*ny)/len)
       // Broad overhead softbox, opposed strip light and a grazing highlight.
-      const light=decal?1:.39+.52*sun+.235*rim+.205*sky
-      const glint=decal?0:64*rim**20+44*sun**28+22*(1-1/len)**4+18*sky**10+2
+      const light=decal?1:.30+.676*sun+.26*rim+.195*sky
+      const glint=decal?0:83*rim**20+57*sun**28+26*(1-1/len)**4+18*sky**10+2
       const r=Math.min(255,(color>>16)*light+.93*glint)
       const green=Math.min(255,((color>>8)&255)*light+glint)
       const blue=Math.min(255,(color&255)*light+1.08*glint)
@@ -412,7 +428,7 @@ async function render(id) {
   if(area<12) throw Error('Small or empty projection for '+id)
   const png=encode(width/samples,height/samples,out)
   fs.writeFileSync(path.join(__dirname,'covers',id+'.png'),png)
-  console.log(id,occurrences+' occurrences',area.toFixed(1)+'% image coverage',png.length+' bytes')
+  console.log(id,occurrences+' occurrences',sourceFaces+' -> '+renderedFaces+' triangles',area.toFixed(1)+'% image coverage',png.length+' bytes')
 }
 
 function encode(w,h,pixels) {
