@@ -3,6 +3,8 @@ import {touchDrive,caveHelp,caveReport,crystalHud} from './cavern-ui.mjs'
 import {standing} from './cavern.mjs'
 import {index,populate,allowed} from './registry.mjs'
 import {bioRules,bioControls,bioFiles,bioScore} from './bio-ui.mjs'
+import {r2Controls,r2Summary,r2Files,saveR2} from './bioturret-ui.mjs'
+window.saveR2=saveR2
 import {Match,games,library,lineup,skills,station,short,dt,clamp} from './engine.mjs'
 import {clock,scoreboard} from './scoreboard.mjs'
 import {shiftGrace} from './hub.mjs'
@@ -306,8 +308,12 @@ function hud(){
   const intakeRate=liveF3(selected)?(selected.inlet.confirmed||[]).filter(t=>sim.ticks-t<60).length:selected.inlet?.recent.length
   meters.textContent=(selected.hang||selected.type==='panel'||selected.ma||key==='reef'&&selected.type==='coral'?'':Math.round(selected.rpm)+' rpm · ')+(selected.darwin||selected.remy||selected.teamFuel||selected.chop&&selected.type==='bubble'?Math.round(selected.hoodAngle*180/Math.PI+(selected.remy?16:0))+'° hood · ':'')+detail+(selected.inlet&&!selected.hang?' · '+intakeRate+' BPS in · '+(selected.releaseTicks||[]).filter(t=>sim.ticks-t<60).length+' out':selected.panelReserve?' · 1 panel held':'')
  }
- if(key==='beforecore'&&!meters.hidden)meters.textContent=selected.engaged?selected.action+' · '+(selected.grade*180/Math.PI).toFixed(1)+'°':selected.load+'/2 Seeds · '+(selected.goal?.door||selected.scoreDoor?'Door':'Silo')+' · '+(selected.mouth>.01?'Intake '+Math.round(selected.mouth*100)+'%':'Rear '+(4+selected.deploy*33).toFixed(0)+'°')
- if(key==='beforecore'&&!meters.hidden&&!selected.engaged&&selected.mouth===1)
+ if(selected.r2&&!meters.hidden&&!selected.engaged){
+  const deg=v=>Math.round(v*180/Math.PI)+'°'
+  const target=selected.fixed?'Fixed':(selected.r2Manual?'Manual ':'Aim ')+deg(selected.turretYaw)+' · shuttle '+deg(selected.shuttleYaw)
+  meters.textContent=selected.load+'/2 Seeds · '+target+' · '+Math.round(selected.rpm)+' rpm · '+selected.r2.phase
+ }else if(key==='beforecore'&&!meters.hidden)meters.textContent=selected.engaged?selected.action+' · '+(selected.grade*180/Math.PI).toFixed(1)+'°':selected.load+'/2 Seeds · '+(selected.goal?.door||selected.scoreDoor?'Door':'Silo')+' · '+(selected.mouth>.01?'Intake '+Math.round(selected.mouth*100)+'%':'Rear '+(4+selected.deploy*33).toFixed(0)+'°')
+ if(key==='beforecore'&&!selected.r2&&!meters.hidden&&!selected.engaged&&selected.mouth===1)
   meters.textContent+=' · '+Math.round(selected.rpm)+' rpm'
  if(key==='crystal'){
   if(!meters.hidden)meters.textContent=crystalHud(sim,selected)+' · '+Math.hypot(selected.vx,selected.vy).toFixed(1)+' m/s'
@@ -365,7 +371,11 @@ function hud(){
 function winner(){let d=sim.total(0)-sim.total(1);return d===0?'Tie match':(d>0?'Red':'Blue')+' wins by '+Math.abs(d)}
 function controls(){
  if(key==='crystal')return show('Driver controls',`<b>Crystal Caverns</b> · <span id="device">${esc(pad?.id||'No gamepad detected')}</span>${caveHelp}<table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>${help(key).map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</table>`)
- if(key==='beforecore')return show('beforeCore controls',bioControls)
+ if(key==='beforecore'){
+  const active=sim.bots[player<0?view.seat:player]
+  if(active?.r2)return show('BioTurret R2 controls',r2Controls(active.fixed))
+  return show('beforeCore controls',bioControls)
+ }
  show('Driver controls',`<p><b>${games[key].name}</b> · <span id="device">${esc(pad?.id||'No gamepad detected')}</span></p>
  <p>Select a seat from <b>Watch AI</b>. After auto and the 3-second disabled period, drive relative to the camera. Press the right stick to reverse the view. Intake and scoring keep your chosen view. ${key==='rebuilt'?'Hold RT to ferry to your side outside the alliance zone or shoot at the hub inside it. The right stick turns the chassis while the turret tracks. On fixed shooters, release the right stick to resume aiming.':''} Lead the intake into pieces. Hold score to aim and fire. Slow down and let the chassis settle for a tighter group. Release the drive stick to let vision bring you into range. Hold climb during endgame to approach your assigned position.</p>
  <p class="note">Follow centers your robot and keeps the field steady as you turn. Chase rotates with the chassis. Driver places you at your station. Drag to change the angle and scroll to zoom. Reset camera restores the preset.</p>
@@ -394,7 +404,7 @@ function report(){
  }
 }
 $('#referee').onclick=$('#report').onclick=()=>report()
-$('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Caverns</b><p>'+games.crystal.info+'</p><p>Field dimensions and bumper contacts come from the supplied AP242 field assembly. Onyx v27 is an engineering preview. Match play shares the model and joint geometry. Open Inspect for the dedicated contact simulation. Verify against a prototype before fabrication. Low lifts four inches. High takes the next brown rung. Traversal moves again to the outermost rung. Try Three Onyx from Mechanism view to stage an alliance. Check the final measured mass and suspended height before release. The simulated score is 20 for either finish. Use Y for the top cone and A for center placement. Hold RT to align and execute. Both robots use estimated drive parameters. The ring contact model uses flat cylinders. Pickup, wrist timing and scoring assists are estimates. The two low rungs are closer together than two Sounder chassis widths. Automatic foul values are simulation estimates. Open Referee for the call history.</p><p>Complete matching stacks of four in every color, send two rings to the opposite Classifier and aim for 26 movement points. Classifier totals break the Gemstone tie first, then total score, then a seeded draw.</p>'):key==='beforecore'?show('Rules & models',bioRules):show('Rules & models',`<b>${games[key].name}</b> · ${sim.g.auto} s auto · 3 s disabled · ${sim.g.time-sim.g.auto} s teleop
+$('#about').onclick=()=>key==='crystal'?show('Rules & models','<b>Crystal Caverns</b><p>'+games.crystal.info+'</p><p>Field dimensions and bumper contacts come from the supplied AP242 field assembly. Onyx v27 is an engineering preview. Match play shares the model and joint geometry. Open Inspect for the dedicated contact simulation. Verify against a prototype before fabrication. Low lifts four inches. High takes the next brown rung. Traversal moves again to the outermost rung. Try Three Onyx from Mechanism view to stage an alliance. Check the final measured mass and suspended height before release. The simulated score is 20 for either finish. Use Y for the top cone and A for center placement. Hold RT to align and execute. Both robots use estimated drive parameters. The ring contact model uses flat cylinders. Pickup, wrist timing and scoring assists are estimates. The two low rungs are closer together than two Sounder chassis widths. Automatic foul values are simulation estimates. Open Referee for the call history.</p><p>Complete matching stacks of four in every color, send two rings to the opposite Classifier and aim for 26 movement points. Classifier totals break the Gemstone tie first, then total score, then a seeded draw.</p>'):key==='beforecore'?show('Rules & models',(sim.bots.some(b=>b.r2)?r2Summary:'')+bioRules):show('Rules & models',`<b>${games[key].name}</b> · ${sim.g.auto} s auto · 3 s disabled · ${sim.g.time-sim.g.auto} s teleop
  <p>${sim.g.info}</p><p>AI level changes reaction time, acceleration, speed, accuracy, handling and climb time. Robots choose open objectives, avoid traffic and return to their own endgame positions.</p>
  <table><tr><th>Robot</th><th>Capacity</th><th>m/s</th><th>Climb</th></tr>${Object.values(library).filter(m=>m.game===key&&!m.hidden).map(m=>`<tr><td>${esc(m.name)}</td><td>${m.cap}</td><td>${m.speed}</td><td>${(key==='reef'?['Park','Shallow','Deep']:['Park','Low','Medium','High'])[m.climb]}</td></tr>`).join('')}</table>
  <h3>Referee</h3>${guide(sim)}
@@ -450,7 +460,7 @@ function manage(path){
 }
 $('#rosters').onclick=()=>manage('rosters')
 $('#cad').onclick=()=>{
- show('Import CAD',`<button id="persistent" class="primary">Save a robot &amp; set up motion</button> <h3>Temporary import</h3>${key==='beforecore'?bioFiles:key==='crystal'?'<p>Crystal Caverns · 1,036 STEP bodies</p>':''}<p>Use a single local STEP, IGES, STL, OBJ or GLB assembly for <b>${sim.g.name}</b>. Geometry stays in this tab. Importing resets the match.</p>
+ show('Import CAD',`<button id="persistent" class="primary">Save a robot &amp; set up motion</button> <h3>Temporary import</h3>${key==='beforecore'?bioFiles+r2Files:key==='crystal'?'<p>Crystal Caverns · 1,036 STEP bodies</p>':''}<p>Use a single local STEP, IGES, STL, OBJ or GLB assembly for <b>${sim.g.name}</b>. Geometry stays in this tab. Importing resets the match.</p>
  <div class="row"><label>Use as<select id="use"><option value="field">Field</option><option value="robot">Robot</option></select></label><label>Vertical axis<select id="axis"><option>Z</option><option>Y</option><option>X</option></select></label><label>Rotation<select id="angle">${[0,90,180,270].map(a=>opt(a,a+'°')).join('')}</select></label></div>
  <input id="pick" type="file" aria-label="CAD file" accept=".glb,.obj,.stl,.stp,.step,.iges,.igs">
  <div class="row"><label>Fit scale (%)<input id="ratio" type="number" min="20" max="400" value="100"></label><label>Floor offset (m)<input id="height" type="number" min="-5" max="5" value="0" step=".01"></label></div>

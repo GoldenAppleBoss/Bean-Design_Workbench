@@ -12,6 +12,7 @@ const Hub=(()=>{
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3697],
   ['biobean','BioBean v6.7','beforeCore','Rigid 2910 intake with recessed guides, a fixed receiver and two metered Seed pockets.','biobean',2171],
+  ['bioturret','BioTurret R2','beforeCore','Independent shuttle, rotating shooter and Barn climber. Compare the fixed fallback and inspect two consecutive Seeds.','bioturret',2205],
   ['summit','Lowline Summit H','Hero Heist','R2 intake with a Kraken X44 divider, twin REV guide servos and a covered six-Bubble magazine.','summit',1237],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
@@ -23,6 +24,8 @@ const Hub=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
+  ...[['series','Four Seeds',180,'Contact simulation'],['pair','Two Seeds',90,'Contact simulation'],['single','Single pickup',0,'Contact simulation'],['hold','Hold and queue',-90,'Contact simulation'],['stall','Power loss',0,'Fault test'],['fold','Intake fold',0,'Joint preview'],['climb','Barn climb',0,'Joint preview']].map(([mode,label,a,time])=>['bt-'+mode,'BioTurret R2',label,'bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run='+mode+'&angle='+a},time,'Inspect the '+label.toLowerCase()+' sequence with the full R2 assembly.']),
+  ['bt-fixed','BioTurret R2','Fixed fallback','bioturret','bioturret',{url:'play/inspect.html?inspect=bioturret-fixed&run=pair'},'Contact simulation','Retain the same intake and powered feed on rigid adapters.'],
   ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27finish2'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
   ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27finish2'},'Live',"Inspect the lift, pitch and release at the lower level."],
   ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27finish2'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
@@ -103,7 +106,7 @@ const Hub=(()=>{
  function motion(key){
   const [,robot,title,,id,f,duration,desc]=clips.find(c=>c[0]===key)
   const target=({capture:'secure',reference:'dumper',lowline:'low'})[id]||id
-  const viewer='play/inspect.html?inspect='+target+'&'+(f?.url.includes('?')?f.url.split('?')[1].replace(/^inspect=[^&]+&/,''):'run='+(key.endsWith('-climb')?'lift':'shot'))
+  const viewer=id==='bioturret'?f.url:'play/inspect.html?inspect='+target+'&'+(f?.url.includes('?')?f.url.split('?')[1].replace(/^inspect=[^&]+&/,''):'run='+(key.endsWith('-climb')?'lift':'shot'))
   if(key==='retention'){CaptureStudy.showLab();return}
   $('#view').innerHTML=`<div class="hub hub-player">${head(robot+' · '+title)}
   <iframe title="${robot} ${title}" src="${viewer}" allowfullscreen></iframe>
@@ -131,13 +134,14 @@ const Hub=(()=>{
   if(local)Plan.saved()
   else refreshRuns(false).then(()=>{if(state.tab==='runs')$('#plan-runs').innerHTML=runList(WB.runs)})
  }
- const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
+ const cadFiles={bioturret:{url:'play/BioTurret-R2-yaw.step.json'},summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  // For mounted intakes, project counts describe rendered components. Whole-robot STEP files describe the archived host.
  const intakes={biobean:'biobean',summit:'lowline'}
  function archiveStep(id,name){
   return `<button class="hub-action" aria-label="Archived full robot STEP for ${name} before the 2910 intake" onclick="Hub.exportStep(this,'${id}')">Archived full robot STEP</button>`
  }
  function exportLink(id,name,compact=false){
+  if(id==='bioturret')return '<button class="hub-action step-direct" onclick="BeanStep.project(&quot;bioturret&quot;,this)">Turret STEP</button>'+(compact?'':'<button class="hub-action step-direct" onclick="BeanStep.project(&quot;bioturret-fixed&quot;,this)">Fixed STEP</button>')
   if(intakes[id]){
    const base='play/2910/'+intakes[id]
    const step=`<a class="hub-action step-direct" href="${base}.step.gz" download="${name} 2910 intake.step" onclick="Hub.downloadStep(this,event)" aria-label="Download deployed 2910 intake STEP for ${name}">2910 intake STEP</a>`
@@ -149,6 +153,7 @@ const Hub=(()=>{
  }
  async function exportStep(button,id){
   if(button.disabled)return
+  if(id==='bioturret'||id==='bioturret-fixed')return BeanStep.project(id,button)
   if(id==='reference')return window.open(dumperStep,'_blank','noopener')
   const label=button.textContent
   button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Preparing…'
@@ -379,7 +384,19 @@ const Hub=(()=>{
    <div class="cad-links"><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.7" target="_blank" rel="noopener">Inspect v6.7 ↗</a>${exportLink('biobean','BioBean v6.7')}<a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.6" target="_blank" rel="noopener">v6.6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.5" target="_blank" rel="noopener">v6.5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.4" target="_blank" rel="noopener">v6.4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.3" target="_blank" rel="noopener">v6.3 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.2" target="_blank" rel="noopener">v6.2 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.1" target="_blank" rel="noopener">v6.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6" target="_blank" rel="noopener">v6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.9" target="_blank" rel="noopener">v5.9 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.8" target="_blank" rel="noopener">v5.8 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.7" target="_blank" rel="noopener">v5.7 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.6" target="_blank" rel="noopener">v5.6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.5" target="_blank" rel="noopener">v5.5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.4" target="_blank" rel="noopener">v5.4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.3" target="_blank" rel="noopener">v5.3 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.2" target="_blank" rel="noopener">v5.2 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.1" target="_blank" rel="noopener">v5.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5" target="_blank" rel="noopener">v5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=4" target="_blank" rel="noopener">v4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=3" target="_blank" rel="noopener">v3.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=2" target="_blank" rel="noopener">v2 archive ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html#orient" target="_blank" rel="noopener">Rev G pickup study ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html" target="_blank">Rev G viewer ↗</a><a class="hub-action" href="assets/robots/BioBean-RevG.zip" download>Rev G files</a></div>
    <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Verify foam grip, ratchet seating and ramp traction under load. The 6.25 s climb is a simulated target from alignment.</p></div>`
  }
- const screens={strata,biobean,reference,summit,h2,hopper,...Object.fromEntries(projects.map(([k])=>['cad-'+k,()=>assembly(k)])),projects:projectHome,concepts,animations,park,runs,...Object.fromEntries(clips.map(([k])=>[k,()=>motion(k)]))}
+ function bioturret(){
+  $('#view').innerHTML=`<div class="hub">${head('BioTurret R2',jump('cad-bioturret','View CAD')+jump('bt-series','Four Seeds','play','primary'))}
+   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore · R2C</div><h2>Four Seeds at 1&nbsp;m/s</h2>
+   <p>Watch the intake hold the next Seed while the lift is busy. The shuttle turns to reload while the shooter stays on target. Compare 170 g and 200 g Seeds in CAD Inspector.</p>
+   <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret" target="_blank" rel="noopener">Playground</a>${jump('bt-fixed','Fixed fallback')}</div></div>
+   <button class="hf-stage" aria-label="Inspect BioTurret R2" onclick="tab('cad-bioturret')">${pic('bioturret')}</button></section>
+   <dl class="bio-metrics"><div><dt>Dry estimate</dt><dd>114.75 lb</dd></div><div><dt>Approach</dt><dd>1.0 m/s</dd></div><div><dt>170 g hits</dt><dd>1,444 / 1,444</dd></div><div><dt>200 g hits</dt><dd>1,444 / 1,444</dd></div></dl>
+   <section class="bio-notes"><div><h2>Test the handoff</h2><p>Try a 200 g Seed at the longest shuttle turn. The two-Seed tests cover seven offsets and two spacings on both the turret and fixed fallback.</p><a class="hub-action" href="play/inspect.html?inspect=bioturret&amp;run=series&amp;angle=180&amp;massG=200&amp;auto=1" target="_blank" rel="noopener">Try 200 g ↗</a> <a class="hub-action" href="play/bioturret-entries.csv" download>Entry results</a></div>
+   <div><h2>Check the shot</h2><p>Four broadside Seeds at each whole degree from −180° to +180°. Shots assume a stationary, aligned Silo at 2.18 m. Foam properties and position feedback still need bench tests.</p><a class="hub-action" href="play/bioturret-results.csv" download>Results by heading</a></div></section>
+   <div class="cad-links">${exportLink('bioturret','BioTurret R2')}<a class="hub-action" href="play/bioturret-inspection.csv" download>Part sources</a></div>
+   <div class="cad-links">${clips.filter(c=>c[4]==='bioturret').map(c=>jump(c[0],c[2],'play')).join('')}</div></div>`
+ }
+ const screens={bioturret,strata,biobean,reference,summit,h2,hopper,...Object.fromEntries(projects.map(([k])=>['cad-'+k,()=>assembly(k)])),projects:projectHome,concepts,animations,park,runs,...Object.fromEntries(clips.map(([k])=>[k,()=>motion(k)]))}
  async function downloadFieldSTEP(link){
  const label=link.textContent
  try{

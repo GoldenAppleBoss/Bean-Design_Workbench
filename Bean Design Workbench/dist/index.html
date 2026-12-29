@@ -6,7 +6,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')
 <link rel="icon" href="team-3bc5bbc5d0eb.png">
 <link rel="preload" href="inter-7607354f1c7c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="workbench-f0db539ededc.css">
-<script src="step/save.js"></script></head>
+<script src="step/save.js?v=6ca1b2705b1d"></script></head>
 <body>
 <aside class="bean-sidebar" id="rail">
 <a class="bean-brand" href="#projects" aria-label="BEAN Design Workbench" onclick="tab('projects');return false"><img src="team-3bc5bbc5d0eb.png" alt=""><span><b>BEAN</b><small>Team 1833</small></span></a>
@@ -60,7 +60,7 @@ window.__beanAppReady=(async()=>{
   window.GEOMETRY_ASSETS=await localCAD;
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
-   s.src="studio-a9cfc14bcacd.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
+   s.src="studio-2da0220de141.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
    document.body.append(s)
   });
  }catch(e){

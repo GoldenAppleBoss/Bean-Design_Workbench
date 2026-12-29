@@ -53,6 +53,16 @@
   const label=button.textContent
   button.disabled=true;button.textContent='Preparing...'
   try{
+   if(id==='bioturret'||id==='bioturret-fixed'){
+    const name='BioTurret-R2-'+(id==='bioturret'?'yaw':'fixed')+'.step'
+    const {assembly}=await import(new URL('biobean.mjs?v=67',root).href)
+    const output=await assembly(new URL('../play/'+name+'.json',root),button)
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(output);a.download=name
+    document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    return
+   }
    const archive=id==='summit-legacy'?['Lowline Summit Archive','assets/robots/summit-Stowed.step.gz']:
     id==='biobean2'?['BioBean v2','play/BioBean-v2.step.gz']:
     id==='biobean'&&location.pathname.endsWith('/cad-biobean.html')?['BioBean v1 Rev G','play/BioBean-v1.step.gz']:null

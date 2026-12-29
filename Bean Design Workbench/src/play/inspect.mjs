@@ -41,6 +41,7 @@ export async function inspect(){
  }
  try{populate(library,await index())}catch{}
  const m=library[id],op=id==='op25'||id==='op26',light=id==='op25',year=light?25:26
+ const r2=id==='bioturret'||id==='bioturret-fixed'
  const bio=id==='biobean'
  // The original self-contained package embeds only the v3 asset.
  const revision=window.BIO_LOCAL===true?3:Number(window.BIO_LOCAL||params.get('rev'))
@@ -93,6 +94,10 @@ export async function inspect(){
   if(mounted)$('#sources').innerHTML+=links
   else $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(kitGrams?' before sponsor kit (adds '+(kitGrams/1000).toFixed(2)+' kg plus adhesive and graphics)':'')+'<br>'+note+'</p>'+links
  }
+ if(r2){
+  $('#sources').innerHTML='<p>BioTurret R2 · '+(id==='bioturret'?'Independent shooter and shuttle':'Rigid adapters · chassis aim')+'. Full deployed model with Barn climber. The two-Seed simulation starts on carpet and computes exit velocity. Nominal shots currently fall short of the Silo.</p>'+link('bioturret-inspection.csv','Component provenance')
+  $('#find').placeholder='Find a part or assembly'
+ }
  if(light)$('#sources').innerHTML+=link('lightning/index.html','Lightning drawing viewer')
  if(summit){
   $('#find').placeholder='Find a part, SKU or material'
@@ -105,7 +110,7 @@ export async function inspect(){
   $('#find').placeholder='Find a part, supplier or material'
   $('#filter').replaceChildren(...['All model parts','Supplier references','FRCDesign references','No linked reference'].map(t=>new Option(t)))
  }else if(!op)for(const i of [1,2,4,5,6])$('#filter').options[i].disabled=true
- const projectKey=({strata:'strata',dumper:'reference',biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
+ const projectKey=r2?id:({strata:'strata',dumper:'reference',biobean:archive?'biobean'+bioRevision:'biobean',low:'lowline',secure:'capture',climb:'climb',summit:'summit',relay:'relay',park:'park',h2:'h2',hopper:'hopper'})[id]
  if(legacySummit)$('#sources').innerHTML='<p>Archived 716-body match model.</p>'+link('?inspect=summit','Open Summit H')
  if(!window.BIO_LOCAL&&(summit||bio&&root.userData.bio.version===6.7)){
   const accessory='../assets/robots/'+id+'-sponsors.step'
@@ -209,7 +214,7 @@ export async function inspect(){
    if(r.studyId)group=r.assembly||base
    if(r.upload)group=file.joints[r.upload.joint-1]?.name||'Chassis'
    const stock=r.profile?'Machined profile':r.axis!=null?'Round':r.holes?'Drilled plate':r.box?'Block':'Profile'
-   const bought=summit?!!r.review?.[2]:/^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(obj.name)&&!code
+   const bought=r2?r.origin?.startsWith('supplier'):summit?!!r.review?.[2]:/^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(obj.name)&&!code
    const dims=r.size&&!r.holes&&!r.profile?r.size.map(Math.abs):size.toArray()
    const p={i:parts.length,group,name,code,sheet,body,center,size,dims,stock,color,r,series,bought,orig,mat,home:body.position.clone(),single}
    if(summit&&bought)p.supplier=r.review[2]
@@ -234,7 +239,7 @@ export async function inspect(){
     p.mass=volume/Math.pow(inches,3)*density
     p.error=(p.mass/sheet.lb-1)*100
    }
-   p.label=summit?name:dumper&&r.studyId?name+' · '+r.studyId:(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
+   p.label=r2?name+' · '+r.studyId:summit?name:dumper&&r.studyId?name+' · '+r.studyId:(code?code+' · ':'')+name+(code||r.upload?'':' · '+stock+' '+(i+1))
    if(code&&sheet&&p.label.includes(' · '+code+' · '))p.label=p.label.slice(code.length+3)
    if(!groups.has(group))groups.set(group,groups.size)
    parts.push(p);body.userData.partIndex=p.i
@@ -242,7 +247,7 @@ export async function inspect(){
   if(!single){obj.geometry=new T.BufferGeometry();obj.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(0),3));obj.raycast=()=>{}}
  }
  if(!parts.length)throw Error('No visible solids in this revision.')
- if(id==='biobean'){
+ if(id==='biobean'||r2){
   const ramp=root.userData.ramp=new T.Group()
   const deck=new T.Mesh(new T.BoxGeometry(1.27,1.35,.016),new T.MeshStandardMaterial({color:0x8194a3,transparent:true,opacity:.38}))
   deck.rotation.y=Math.atan(.75);deck.position.set(-.9458,0,.3746);ramp.add(deck)
@@ -252,6 +257,7 @@ export async function inspect(){
  }
  const defaults=light?{elevator:9.7,arm:12,intake:125,float:0,climber:96,drive:0}:op?{turret:0,hood:55,intake:0,drive:0}:file?Object.fromEntries([...new Set(file.joints.map(j=>j.channel))].map(k=>[k,0])):{intake:0,...(m.game==='reef'?{elevator:0,arm:0}:{}),...(b.turret?{turret:0,hood:55}:{}),drive:0}
  if(dumper)Object.assign(defaults,{intake:100,hood:60,steer:0,wheel:0})
+ if(r2)Object.assign(defaults,{leg:0,tread:0,intake:100,...(id==='bioturret'?{turret:0,shuttle:0}:{})})
  if(id==='biobean')Object.assign(defaults,{leg:0,pitch:0})
  if(bio&&bioRevision>=5.3)defaults.tread=0
  if(id==='strata'||id==='sounder')Object.assign(defaults,{sequence:0,traverse:0})
@@ -443,6 +449,7 @@ export async function inspect(){
  }
  slider($('#plane'),n=>{state.plane=n;cut()})
  const config={tread:['Barn tread travel',0,887.5,.5,' mm'],pitch:['Stage pitch',0,100,1,'%'],leg:['Climber',0,100,1,'%'],sequence:['Scoring',0,100,1,'%'],traverse:['Climb',0,100,1,'%'],elevator:['Elevator',0,52,.1,'″'],arm:['Arm',-68,88,1,'°'],climber:['Climber',32,96,1,'°'],float:['Floating roller',0,14,1,'°'],intake:light?['Intake',0,125,1,'°']:['Intake',0,100,1,'%'],drive:['Rollers',0,720,1,'°'],turret:['Turret',-185,185,1,'°'],hood:['Release angle',39.5,73.5,.5,'°'],explode:['Pull apart',0,1,.01,'×']}
+ if(r2)Object.assign(config,{turret:['Shooter heading',-180,180,1,'°'],shuttle:['Transfer heading',-180,180,1,'°']})
  if(program&&b.chop)Object.assign(config,{turret:['Turret',-360,360,1,'°'],hood:['Launch angle',38,63,.5,'°'],arm:['Panel wrist',-90,70,1,'°'],extension:['Carriage reach',0,100,1,'%'],climb:['Suction climb',0,100,1,'%'],elevator:['Carriage lift',0,43,.1,'″']})
  if(program&&b.ma)Object.assign(config,{arm:['Wrist',-78,88,1,'°'],elevator:['Lift travel',0,62.36,.01,'″']})
  if(program&&b.m.game==='rebuilt'&&!b.turret)config.hood=['Launch angle',35,b.remy?74:90,.5,'°']
@@ -553,6 +560,7 @@ export async function inspect(){
   }
   if(p)html+='<p>'+esc(p.group)+' · '+((dumper||summit)&&p.r.source?esc(p.r.source):p.r.upload?'Uploaded CAD':p.r.studyId||m.game==='crystal'?'BEAN design':id==='biobean'?'BEAN STEP':p.sheet?'Reconstructed from references':p.bought?'Bought · approximate':'Shape inferred')+'<br>'+p.dims.map(fmt).join(' × ')+(p.mass?'<br>Estimated stock '+p.mass.toFixed(3)+' lb · '+p.error.toFixed(1)+'% vs sheet':'')+(sel.length>1?'<br>'+sel.length+' selected':'')+'</p>'
   else html+='<p>'+(focus?'No separate body linked. See drawing for this item.':'Pick a face or search the assembly. Shift-click to add parts.')+'</p>'
+  if(r2&&p)html+='<p>'+esc(p.r.origin)+' · '+esc(p.r.supplier||p.r.mat||'Material unspecified')+'</p>'
   if(p?.r.review){
    const [msg,ref,url]=p.r.review
    html+='<p>'+esc(p.r.mat)+' · '+(p.r.g==null?'accessory':Number(p.r.g).toFixed(1)+' g estimated')+'<br>'+esc(p.r.link)+(p.r.spin?' / '+esc(p.r.spin):'')+'</p><p>'+esc(msg)+'</p>'

@@ -68,6 +68,7 @@ async function bin(id){
   if(!r.ok)throw Error('Missing model '+id+' (HTTP '+r.status+')')
   const bytes=new Uint8Array(await r.arrayBuffer())
   // Some servers send Content-Encoding: gzip and the browser unwraps the file.
+  if(/^bioturret-r2(?:-match)?$/.test(id)&&bytes[0]===66&&bytes[1]===84&&bytes[2]===82&&bytes[3]===50)return bytes
   if(bio&&bytes[0]===123)return bytes
   if(bio&&(bytes[0]!==31||bytes[1]!==139))throw Error(id+'.bin did not contain a model')
   return gunzipSync(bytes)
@@ -350,9 +351,11 @@ function accessory(b,root,steps){
  }
 }
 import {chopshop} from './chopshop.mjs'
+import {bioTurretRobot} from './bioturret-model.mjs'
 export async function robot(b,local,crystalMatch=false){
  if(!local&&b.m.id==='strata')return onyxPreview(b,colors,chassis.inspect,crystalMatch)
  if(!local&&b.m.id==='sounder')return strata(b,skin,colors,chassis.inspect)
+ if(!local&&(b.m.id==='bioturret'||b.m.id==='bioturret-fixed'))return bioTurretRobot(b,bin,skin,colors,chassis.inspect||b.fullCAD)
  if(!local&&b.m.id==='biobean')return beanRobot(b,bin,skin,colors,chassis.inspect||b.fullCAD)
  const updates=[],root=new T.Group()
  if(!local&&!chassis.inspect&&b.m.id==='op25'){

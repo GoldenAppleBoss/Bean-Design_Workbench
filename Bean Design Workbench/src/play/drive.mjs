@@ -5,7 +5,11 @@
 import continuousMass from './floor-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
+import r2Spec from './bioturret-drive.json' with {type:'json'}
+// Same drive modules and traction assumptions as the donor chassis.
+// R2's loaded masses, heights and inertias come from its own CAD inventory.
 const profiles={
+ ...Object.fromEntries(Object.entries(r2Spec).map(([id,r])=>[id,[r.empty,526,1.05,r.samples[0],.288925,.288925,5.87,.9]])),
  strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
  sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
  biobean:[61.115455+continuousMass.reduce((g,p)=>g+p[0],0)/1000,526,1.05,6.248977,.288925,.288925,5.87,.9],
@@ -131,14 +135,24 @@ export function syncPayload(b){
   // inertia at every pose. Use the same 21 samples as the CAD budget.
   inertia=b.baseI+yawInertia(balance.yawDelta,cap(b.deploy,0,1))
  }
- if(b.type==='seed')inertia=b.deploy?yawInertia(pitchI,b.deploy):yawInertia(pickupI,extension)
+ const r2=r2Spec[b.m.id]
+ if(r2){
+  inertia=yawInertia(r2.samples,extension)
+  // Parallel-axis shift about the displaced (-184,0) mm bearing center.
+  for(const group of ['yaw','feed']){
+   const a=(group==='yaw'?b.turretYaw:b.shuttleYaw)||0,[x,y]=r2.arm[group]
+   inertia-=.368*(x*(cos(a)-1)-y*sin(a))
+  }
+ }else if(b.type==='seed')inertia=b.deploy?yawInertia(pitchI,b.deploy):yawInertia(pickupI,extension)
  let reach=b.type==='panel'?.17:b.type==='coral'?.22+lift*.132:b.type==='algae'?.36:.19
  if(t?.year===2025){
   const [x]=grip(b)
   inertia+=carriageShift(t,x)
   reach=x
  }
- if(b.type==='fuel'&&b.cargo?.length===b.load){
+ if(r2&&b.r2){
+  for(const p of b.r2.seeds)inertia+=pieceKg.seed*(p.x*p.x+p.y*p.y+(.127**2+.07366**2)/5)
+ }else if(b.type==='fuel'&&b.cargo?.length===b.load){
   for(const c of b.cargo){
    const x=c.ball?.x??c.park?.[0]??.16,y=c.ball?.y??c.park?.[1]??.14
    inertia+=pieceKg.fuel*(x*x+y*y+.00225)
@@ -206,7 +220,8 @@ export function driveForces(b,slope,dt,yawError=b.requestYaw){
  const onyx=(b.m.mechanism||b.m.id)==='strata'
  const raised=onyx&&b.job&&['low','high','gem','jewel','slot'].includes(b.job.mode)
  // F3 budgeted CG at rest, deployed empty and at the 36-piece load.
- const height=b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(yawInertia(balance.height,cap(b.deploy,0,1))+balance.loadedRise*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
+ const ride=r2Spec[b.m.id]
+ const height=ride?((yawInertia(ride.rise,b.mouth)*b.empty+(b.r2?.seeds||[]).reduce((m,p)=>m+pieceKg.seed*p.z,0))/b.mass):b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(yawInertia(balance.height,cap(b.deploy,0,1))+balance.loadedRise*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
  let tx=cap(height*((b.ax||0)*c+(b.ay||0)*s)/(G*u),.47)
  let ty=cap(height*((b.ay||0)*c-(b.ax||0)*s)/(G*w),.47)
  const grip=b.mu*(slope?.73:1)*(raised?1-.74*Math.sin(PI*b.job.t):1),tip=cap((height-.315)*1.44,.26)

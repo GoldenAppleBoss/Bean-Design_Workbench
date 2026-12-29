@@ -7,6 +7,7 @@ import {stationRequest,dispense,troughPoint} from './reef-play.mjs'
 import {instance} from './registry.mjs'
 import {shareLanes,driverLane} from './traffic.mjs'
 import {BeforeCore} from './beforecore.mjs'
+import {TurretMatch,isBioTurret} from './bioturret-match.mjs'
 import {officials,tally,judgeHubEntry} from './referee.mjs'
 import {assessmentSeconds,enterHub,hubActive} from './hub.mjs'
 import {branchFor,reefPickup,shotPose} from './assist.mjs'
@@ -41,7 +42,8 @@ function add(game,group,entries){
   library[id]={id,name,group,game,cap,climb,speed:+(speed*1.037).toFixed(3),rate,type,extra}
 }
 add('crystal','BEAN studies',[['strata','Onyx v27 · Preview',1,1,4.8,0],['sounder','Sounder',1,1,4.6,0]])
-add('beforecore','BEAN studies',[['biobean',bioName,2,1,4.35,1.43]])
+add('beforecore','BEAN studies',[['biobean',bioName,2,1,4.35,1.43],
+ ['bioturret','BioTurret R2',2,1,4.35,0],['bioturret-fixed','BioTurret R2 · Fixed',2,1,4.35,0]])
 add('heist','BEAN studies',[
  ['summit','Lowline Summit H',6,3,4.8,4],['h2','Lowline H2',6,2,4.7,3.8],['hopper','Lowline H',6,0,5.1,3.8],
  ['secure','Lowline C2',6,2,4.6,3.3],['climb','Lowline C',6,2,4.5,3.25],['park','Lowline S',6,0,4.9,3.2],
@@ -65,7 +67,10 @@ export const dt=1/60
 export const delta=r=>Math.atan2(sin(r),cos(r))
 export class Match{
  constructor(key,slots=lineup(key),seed=1833,custom=[],selection='random'){
-  if(key==='beforecore')return new BeforeCore(games[key],slots,library,seed,custom,selection)
+  if(key==='beforecore'){
+   const Constructor=slots.some(({id})=>isBioTurret(library[id]?.mechanism||id))?TurretMatch:BeforeCore
+   return new Constructor(games[key],slots,library,seed,custom,selection)
+  }
   Object.assign(this,{key,g:games[key],seed,t:0,ticks:0,done:false,points:[0,0],auto:[0,0],first:0,events:[],pieces:[],flights:[],goals:[],imported:custom,obstacles:[...custom],placed:[],netBalls:[],next:0})
   officials(this)
   const hh=key==='heist',reef=key==='reef',cavern=key==='crystal'

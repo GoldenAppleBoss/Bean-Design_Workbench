@@ -88,6 +88,7 @@ const listing=Function(hubText.slice(hubText.indexOf(' const projects='),hubText
 const paths=Function('LOW','SECURE','CLIMB','RELAY_DATA','return '+hubText.split('const cadFiles=')[1].split('\n')[0])(...['lowline','secure','climb','relay-assets'].map(n=>JSON.parse(read(n+'.json'))))
 const exportsById={}
 for(const [key,name] of listing){
+ if(key==='bioturret'){exportsById[key]=[name,paths[key].url];exportsById['bioturret-fixed']=['BioTurret R2 fixed','play/BioTurret-R2-fixed.step.json'];continue}
  if(key==='strata')continue
  exportsById[key]=[key==='reference'?'Dumper F (archive)':name,key==='reference'?files.assembly:paths[key]?.url||'assets/robots/'+key+'-Stowed.step.gz']
  const page='dist/assets/robots/cad-'+key+'.html'

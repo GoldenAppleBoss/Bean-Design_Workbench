@@ -22,6 +22,7 @@ export function inputs(game,keys,pad,heading=0){
  hood:!rf&&!cc&&(button(1)||held('KeyZ')),set:cc?(button(1)||held('KeyU')?1:button(2)||held('KeyI')?2:button(3)||held('KeyO')?3:button(0)||held('KeyP')?4:0):rf?[0,1,2,3].findIndex(i=>button(i)||held('Digit'+(i+1),'Key'+'UIOP'[i]))+1:0,
  pole:rf?(button(4)||held('KeyQ')?-1:button(5)||held('KeyE')?1:0):0,
  choice:0,
+ ...(game==='beforecore'?{r2Yaw:Number(button(14)||held('BracketLeft'))-Number(button(15)||held('BracketRight'))}:{}),
  flip:button(11),next:!rf&&held('KeyC'),low:!rf&&!cc&&(button(10)||held('KeyT')),
  pause:button(8)||held('Escape')||!rf&&!cc&&held('KeyP'),reset:button(9)||held('KeyR'),
  stats:held('Period'),report:held('KeyB'),full:button(12)||held('KeyY'),
