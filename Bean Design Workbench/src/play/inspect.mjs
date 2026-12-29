@@ -95,7 +95,7 @@ export async function inspect(){
   else $('#sources').innerHTML+='<p>BEAN 1833 · v'+revisionLabel(version)+(archive?' archive':' design review')+'<br>'+count.toLocaleString('en-US')+' solids · '+occurrences.toLocaleString('en-US')+' parts · '+massKg.toFixed(2)+' kg estimated'+(kitGrams?' before sponsor kit (adds '+(kitGrams/1000).toFixed(2)+' kg plus adhesive and graphics)':'')+'<br>'+note+'</p>'+links
  }
  if(r2){
-  $('#sources').innerHTML='<p>BioTurret R2 · '+(id==='bioturret'?'Independent shooter and shuttle':'Rigid adapters · chassis aim')+'. Full deployed model with Barn climber. The two-Seed simulation starts on carpet and computes exit velocity. Nominal shots currently fall short of the Silo.</p>'+link('bioturret-inspection.csv','Component provenance')
+  $('#sources').innerHTML='<p>BioTurret R2 · '+(id==='bioturret'?'Independent shooter and shuttle. Choose Shoot on the move to compare field-relative lead with direct aim':'Rigid adapters · chassis aim')+'. The two-Seed simulation starts on carpet and computes exit velocity. Foam response and sensing need bench tests.</p>'+link('bioturret-inspection.csv','Component provenance')
   $('#find').placeholder='Find a part or assembly'
  }
  if(light)$('#sources').innerHTML+=link('lightning/index.html','Lightning drawing viewer')
@@ -369,12 +369,13 @@ export async function inspect(){
     for(const {body} of set)boundsOf(body)
     if(b.bioService&&b.serviceTime)root.traverse(o=>{if(o.userData.serviceTool)boundsOf(o)})
     for(const piece of pieces){
-     if(piece.type==='plate'||!piece.held&&Math.hypot(...piece.pos.slice(0,2))>1.06)continue
+     if(piece.type==='plate'||!envelope.fixture&&!piece.held&&Math.hypot(...piece.pos.slice(0,2))>1.06)continue
      include(point.fromArray(piece.pos).sub(center),({panel:.305,algae:.206,coral:.16,crystal:.156,seed:.127})[piece.type]||.089)
     }
    }
    if(envelope.inspectPath)envelope.inspectPath(visit)
    else visit(scene.children.filter(o=>o.name.startsWith('Review ')&&o.visible).map(o=>({pos:o.position.toArray(),type:o.name.slice(7)})))
+   for(const p of envelope.fixture||[])include(point.fromArray(p.pos).sub(center),p.radius)
    if(Number.isFinite(r+l+top+bottom)){
     scale=Math.max(.02,(r+l)*.5,(top+bottom)*.5/(1-pad))*1.102
     center.addScaledVector(right,(r-l)*aspect/2).addScaledVector(up,(top-bottom)/2-scale*pad)
@@ -695,7 +696,7 @@ export async function inspect(){
   function fitReview(run,data,close=false){
    if(!run&&!close)return fit()
    const box=extent()
-   if(!close)box.inspectPath=data.sampleEnvelope
+   if(!close){box.inspectPath=data.sampleEnvelope;box.fixture=run?.fixture}
    fit(run?.view||null,visible(),box)
   }
   const jointReview=!program

@@ -48,6 +48,47 @@ export function indexCommand(p,queue=false){
  if(queue)return min(3.25,max(-.4,min(stop*15,sqrt(max(0,48*stop)))))
  return min(3.25,sqrt(.75**2+48*max(0,p.x-.115)))
 }
+// Detect a spinning Seed by lack of progress along the mouth, then
+// change tread speed alone. X/Z are simulated 2 mm estimates. In
+// hardware this requires sensing at the mouth and transfer, not just
+// the index beams. A follower intentionally held for the lift is exempt.
+export function recoverMouth(s,manualReverse){
+ const [lead,next]=s.seeds
+ const p=s.seeds.find(v=>v.stage==='carpet'&&v.x>.32)
+ const held=p===next&&lead&&lead.x<.30&&(!lead.trap||lead.z<.525)
+ if(!p||!p.contact||held||manualReverse){s.recovery=null;return null}
+ const x=Math.round(p.x*500)/500,z=Math.round(p.z*500)/500
+ const floor=z<.11&&x>.53
+ let a=s.recovery
+ if(!a||a.id!==p.id||a.floor!==floor)
+  a=s.recovery={id:p.id,floor,x,z,progress:s.time,attempt:0}
+ if(a.mode==='back'){
+  // Back off the low kicker while keeping the Seed under the nose.
+  // Reverse only until the center moves about 20 mm or time runs out.
+  if(x<.604&&s.time-a.start<.48)return -1.5
+  a.mode='pull';a.start=s.time
+ }
+ if(a.mode==='pull'){
+  if(s.time-a.start<.40)return 3
+  a.mode=null;a.progress=s.time
+ }
+ if(a.mode==='meter'){
+  // At the passive tie the Seed can spin in place. Slow the upper
+  // tread while the independent rear index continues pulling inward.
+  if(x>.35&&s.time-a.start<.46)return 1
+  a.mode=null;a.progress=s.time
+ }
+ if(x<a.x-.008||z>a.z+.008){
+  a.x=min(a.x,x);a.z=max(a.z,z);a.progress=s.time
+ }
+ if(s.time-a.progress<.16)return null
+ if(a.attempt>=2){a.mode='stalled';return 0}
+ if(floor||x<.48&&z>.19){
+  a.mode=floor?'back':'meter';a.attempt++;a.start=s.time
+  return floor?-1.5:1
+ }
+ return null
+}
 function setup(){
  return {faces:bank.map(()=>({})),beds:beds.map(()=>({})),ground:{},ticks:0,sideLoad:0,sideDeflection:0,peak:0,peakLoad:0,peakClosure:0,peakOmega:0}
 }

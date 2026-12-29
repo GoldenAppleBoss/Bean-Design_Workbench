@@ -6,6 +6,8 @@ import {facing,rollerReach,strokeAt,travel} from './bio-pick.mjs'
 import {syncPayload,transfer} from './drive.mjs'
 import G from './bioturret-contact.json' with {type:'json'}
 import {createR2,addSeed,stepR2} from './bioturret-physics.mjs'
+import {recoverMouth} from './bioturret-infeed.mjs'
+import {trackShot,fieldExit} from './bioturret-aim.mjs'
 const {PI,sin,cos,min,max,abs,hypot,atan2}=Math
 const dt=1/60,rad=PI/180,headingOf=a=>atan2(sin(a),cos(a))
 const cap=(x,l,h)=>max(l,min(h,x)),dist=(u,v)=>hypot(u.x-v.x,u.y-v.y)
@@ -17,7 +19,7 @@ export const isBioTurret=id=>id==='bioturret'||id==='bioturret-fixed'
 function pose(b){
  const r=b.r2
  for(const k of ['turretYaw','shuttleYaw','flyAngle','rollerAngle','indexAngle','shuttleAngle','shuttleAngleA','shuttleAngleB','followerAngle'])b[k]=r[k]||0
- b.flyRPM=b.rpm=r.rpm;b.load=r.seeds.length
+ b.camAngle=r.camAngle;b.hoodTrim=r.hoodTrim;b.flyRPM=b.rpm=r.rpm;b.load=r.seeds.length
  // No cargo positions are derived from BioBean's stowed-pitch stations.
  b.seedCenters=[];b.seedSides=[];b.seedYaws=[]
 }
@@ -29,15 +31,17 @@ function local(b,p){
  return {x:X,y:Y,z:p.z,vx:dx*c+dy*s+b.omega*Y,vy:dy*c-dx*s-b.omega*X,vz:p.vz,
   yaw:-yaw,omega:v.z-b.omega,theta:0,spin:v.y*cos(b.a-yaw)-v.x*sin(b.a-yaw),roll}
 }
-function world(b,p){
- const c=cos(b.a),s=sin(b.a),x=p.x*c-p.y*s,y=p.x*s+p.y*c
- return {x:b.x+x,y:b.y+y,z:p.z,vx:b.vx-b.omega*y+p.vx*c-p.vy*s,vy:b.vy+b.omega*x+p.vy*c+p.vx*s,
-  vz:p.vz,rotation:b.a+p.yaw}
+// Recover the moving origin at the contact solver's release substep,
+// rather than snapping every exit to the end of the Rapier tick.
+function atExit(b,t){
+ const f=cap(t/dt,0,1),mix=(u,v)=>u+f*(v-u)
+ return {x:mix(b.tickX,b.x),y:mix(b.tickY,b.y),a:b.tickAngle+f*headingOf(b.a-b.tickAngle),
+  vx:mix(b.tickVX,b.vx),vy:mix(b.tickVY,b.vy),omega:mix(b.tickOmega,b.omega)}
 }
 function setup(b,withPreload){
  b.fixed=b.m.id==='bioturret-fixed'
  b.r2=createR2({heading:0,rpm:0,fixed:b.fixed})
- b.r2Heading=0;b.r2Manual=false;b.r2Intake=0;b.r2Fired=0
+ b.r2Tracker={};b.r2Moving=false;b.r2Heading=0;b.r2Manual=false;b.r2Intake=0;b.r2Fired=0
  if(withPreload){
   const seed=addSeed(b.r2,{x:.159,y:0,z:.258,vx:0,vy:0,vz:0,yaw:0,omega:0,theta:0,spin:0,stage:'index'})
   seed.fieldId='preload-'+b.i
@@ -106,7 +110,19 @@ export class TurretMatch extends BeforeCore{
   if(manual&&b.r2Manual&&!b.fixed){
    b.r2Fire=true;b.action='Manual Silo feed';return
   }
+  // The driver retains the direction of travel. Give the shooter a
+  // tractable velocity range even at full keyboard input. With no drive
+  // request the original stationary alignment remains available.
+  if(manual&&!b.fixed&&hypot(b.requestX,b.requestY)>.04){
+   const k=min(1,2/hypot(b.requestX,b.requestY))
+   b.requestX*=k;b.requestY*=k
+   b.r2Moving=true;return
+  }
   this.go(b,p,b.fixed?aim:b.a)
+  if(!manual&&!b.fixed&&dist(b,p)>.55&&dist(b,p)<4.2&&b.r2.state==='aim'){
+   const k=min(1,1.35/max(.01,hypot(b.requestX,b.requestY)))
+   b.requestX*=k;b.requestY*=k;b.r2Moving=true
+  }
   const hub=at(b,-.184,b.a)
   b.r2Heading=b.fixed?0:headingOf(atan2(hub.y-g.y,hub.x-g.x)-b.a)
   const aligned=dist(b,p)<.065&&abs(headingOf(aim-b.a-b.turretYaw))<.035
@@ -119,18 +135,7 @@ export class TurretMatch extends BeforeCore{
   if(this.t<15)b.autoTicks++
   b.cool=max(0,b.cool-dt);b.wait=max(0,b.wait-dt);b.stickRate=null
   b.requestX=b.requestY=b.requestYaw=0
-  b.r2Fire=b.r2Reverse=b.collecting=false
-  // A following Seed may legitimately wait in the pinch. Count only
-  // time spent leading an available intake. Each retry belongs to one
-  // piece, so an ejection cannot reverse the next pickup.
-  const lead=b.r2.seeds[0]
-  const atMouth=!b.live&&b.r2.state==='load'&&lead?.stage==='carpet'&&lead.x>.35
-  if(!atMouth||b.unjamID!==lead.id){
-   b.unjamID=atMouth?lead.id:null
-   b.unjamSince=this.t
-  }
-  const stalledFor=atMouth?this.t-b.unjamSince:0
-  const retry=stalledFor-1.8
+  b.r2Moving=b.r2Fire=b.r2Reverse=b.collecting=false
   b.mouthTo=b.deployTo=b.deploy=0;b.goal=b.shotSpot=null;b.guard=null
   if(b.engaged){this.ascent(b);return}
   const end=b.live?u.climb&&this.left<=20:this.left<=17.45
@@ -149,7 +154,7 @@ export class TurretMatch extends BeforeCore{
    b.requestX=(u.x||0)*scale;b.requestY=(u.y||0)*scale;b.stickRate=u.turn||0
    b.action=b.r2Reverse?'Reverse feed':b.collecting?'Intake':b.r2Manual?'Manual heading':'Silo aim'
    if((u.score||end)&&b.load&&!b.r2Reverse){
-    if(!b.r2Manual||b.fixed)b.stickRate=null
+    if(b.fixed||(!b.r2Manual&&hypot(b.requestX,b.requestY)<=.04))b.stickRate=null
     this.score(b,false,true)
    }
   }else if(b.load&&(b.cycles===0||b.batch||b.load===2||end||this.t-b.lastPickup>2.6||!this.pieces.length)){
@@ -160,21 +165,28 @@ export class TurretMatch extends BeforeCore{
    b.action='Defend'
   }else this.take(b)
   if(b.engaged)return
-  if(retry>=0&&retry<2&&retry%1<.32){
-   b.r2Reverse=true;b.r2Fire=false;b.action='Reverse stalled intake'
+  const tracker=b.r2Tracker
+  b.r2Hood=0;b.r2RPM=G.commandRpm
+  if(!b.fixed&&(b.r2Moving||b.r2.state==='fire'&&tracker.committed)){
+   const motion={x:b.x,y:b.y,a:b.a,vx:b.vx,vy:b.vy,omega:b.omega,
+    ax:(b.vx-(b.tickVX??b.vx))/dt,ay:(b.vy-(b.tickVY??b.vy))/dt}
+   const cmd=trackShot(tracker,b.r2,motion,b.r2Goal)
+   b.r2Hood=cmd.hoodIndex??b.r2.hoodTarget;b.r2Heading=cmd.heading;b.r2RPM=cmd.rpm;b.r2Fire=cmd.fire
+   b.action=cmd.reason+' · '+hypot(b.vx,b.vy).toFixed(1)+' m/s'+(cmd.lead!=null?' · '+Math.round(cmd.lead/rad)+'° lead':'')
+  }else{
+   tracker.plan=tracker.committed=null
   }
-  if(retry>=2){
-   // Two unsuccessful attempts. Keep the actual Seed in the solver
-   // and report the jam instead of retrying forever or deleting it.
-   b.requestX=b.requestY=0;b.collecting=b.r2Fire=false
-   b.action='Intake stalled'
-  }
-  b.r2Stalled=retry>=2
+  b.r2Retry=recoverMouth(b.r2,b.r2Reverse)
+  const retry=b.r2.recovery?.mode
+  b.r2Stalled=retry==='stalled'
+  if(retry)b.action=retry==='back'?'Regrip Seed':retry==='pull'?'Intake retry':
+   retry==='meter'?'Meter transfer':'Intake stalled · Q / LB'
   if(b.r2.seeds.some(p=>p.x>.28))b.mouthTo=1
   if(b.mouthTo){
    // With a Seed in the shared lift, meter the head and keep the
    // deployed approach available at 1 m/s. Retain the folding limit.
-   const speed=hypot(b.requestX,b.requestY),limit=b.mouth===1?(b.load?1:1.15):.65
+   const slow=retry==='back'||retry==='pull'||b.r2Reverse
+   const speed=hypot(b.requestX,b.requestY),limit=slow ? .25 : b.mouth===1?(b.load?1:1.15):.65
    if(speed>limit){b.requestX*=limit/speed;b.requestY*=limit/speed}
   }
   // While loaded, rate-limit the requested velocity vector. Measured
@@ -200,12 +212,22 @@ export class TurretMatch extends BeforeCore{
    if(b.engaged)continue
    const r=b.r2,c=cos(b.a),s=sin(b.a)
    const ax=(b.vx-b.tickVX)/dt,ay=(b.vy-b.tickVY)/dt
-   stepR2(r,dt,{heading:b.r2Heading,rpm:G.commandRpm,disabled,fire:!disabled&&b.r2Fire,
+   const start=r.time
+   const armed=!disabled&&b.r2Fire
+   // Last safety veto on a collision during the command tick. After
+   // commitment the feed cannot be recalled and the shot can still miss.
+   const veto=b.r2Moving&&(hypot(ax,ay)>.85||abs(b.omega)>.10)
+   if(disabled||veto){b.r2Tracker.plan=null;if(r.state!=='fire')b.r2Tracker.committed=null}
+   stepR2(r,dt,{hoodIndex:b.r2Hood,heading:b.r2Heading,rpm:b.r2RPM??G.commandRpm,disabled,fire:armed&&!veto,
     intake:b.mouth===1&&b.mouthTo===1&&!disabled&&!b.r2Stalled,reverse:!disabled&&b.r2Reverse,
+    regrip:b.r2Retry,field:true,
     approach:c*b.vx+s*b.vy,ax:c*ax+s*ay,ay:c*ay-s*ax})
    pose(b)
    for(const q of r.released.splice(0)){
-    const f=world(b,q),g=b.r2Goal||this.goal(b,false,true).g
+    const origin=atExit(b,q.exit+q.interval-start)
+    const f=fieldExit(origin,q),g=b.r2Tracker.committed?.g||b.r2Goal||this.goal(b,false,true).g
+    b.r2LastShot={origin,q,f,g,assisted:!!b.r2Tracker.committed}
+    b.r2Tracker.committed=null
     const id=q.fieldId??q.id
     this.flights.push({...f,b,g,id,type:'seed',kind:'silo',origin:{x:f.x,y:f.y,z:f.z},
      bearing:atan2(f.vy,f.vx),velocity:[f.vx,f.vy,f.vz],r:.07366,trail:[],age:0})
@@ -216,7 +238,8 @@ export class TurretMatch extends BeforeCore{
     if(!b.load){b.cycles++;b.batch=false}
    }
    for(const q of r.lost.splice(0)){
-    const f=world(b,q),p=this.drop(f.x,f.y,f.z,f.vx,f.vy,f.vz,b.team)
+    b.r2Tracker.committed=null
+    const f=fieldExit(b,q),p=this.drop(f.x,f.y,f.z,f.vx,f.vy,f.vz,b.team)
     p.id=q.fieldId??p.id
     p.q={x:0,y:0,z:sin(f.rotation/2),w:cos(f.rotation/2)}
     p.body.setRotation(p.q,true)

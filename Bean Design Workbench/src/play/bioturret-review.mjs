@@ -1,13 +1,15 @@
 // Independent R2 replay. Samples come exclusively from the live match
 // integrator. The timeline reads immutable frames, including failed runs.
 import {createR2,addSeed,stepR2} from './bioturret-physics.mjs'
+import {simulateMotion} from './bioturret-motion.mjs'
 import {barnPose} from './bio-barn.mjs'
 import {stepShot} from './bio-shot.mjs'
 import G from './bioturret-contact.json' with {type:'json'}
+import layout from './bio-layout.json' with {type:'json'}
 // Stationary aligned shot fixture. Project the port into the robot frame
 // once per test, before contact, using the Beforecore practice standoff.
 const rad=Math.PI/180,hz=60
-const keys=['turretYaw','shuttleYaw','flyAngle','rollerAngle','indexAngle','shuttleAngle','shuttleAngleA','shuttleAngleB','followerAngle','rpm']
+const keys=['camAngle','hoodTrim','turretYaw','shuttleYaw','flyAngle','rollerAngle','indexAngle','shuttleAngle','shuttleAngleA','shuttleAngleB','followerAngle','rpm']
 const pose=s=>Object.fromEntries(keys.map(k=>[k,s[k]||0]))
 export const isR2=b=>b.m.id==='bioturret'||b.m.id==='bioturret-fixed'
 export function simulatePair({angle=90,fixed=false,kind='pair',pitch=0,spacing=2.48,sample=true,offset=0,yaw=0,...cfg}={}){
@@ -93,19 +95,190 @@ function playback(b,kind,title,fixed){
   sample(t,options){
    this.stepsFor(options)
    frame=result.frames[Math.min(result.frames.length-1,Math.max(0,Math.round(t*hz)))]
-   Object.assign(b,frame.b,{fixed,hoodTrim:result.s.hoodIndex*rad,mouth:1,leg:0,trackTravel:0,hang:null,deploy:0})
+   Object.assign(b,frame.b,{fixed,mouth:1,leg:0,trackTravel:0,hang:null,deploy:0})
    return frame.draw
   },
+  clearOverlay(){b.camAngle=b.hoodTrim=0},
   readout(){return [['Shooter',Math.round(b.turretYaw/rad)+'°'],['Shuttle',Math.round(b.shuttleYaw/rad)+'°'],['Exits',frame.exits+' / '+result.count],['State',frame.speed!=null&&!result.s.lost.length?frame.speed.toFixed(2)+' m/s · Silo '+frame.hits+' / '+frame.resolved:frame.phase]]}
+ }
+}
+// Field fixtures are view overlays, kept out of the STEP tree and the solver.
+// The dashed path is the recorded chassis center. The dots only show positions
+// reached by the Seed after it left the wheel, never a hypothetical trajectory.
+function motionOverlay(T,scene,result){
+ const {g,frames}=result,group=new T.Group()
+ group.name='BioTurret moving shot study'
+ scene.add(group)
+ const port=layout.silos[0],r=port.portRadius/1000,depth=port.boreDepth/1000
+ // The opening starts at the scorer's plane and extends away from the robot.
+ const rim=new T.Group()
+ rim.position.set(g.x,g.y,g.z)
+ rim.rotation.set(0,Math.PI/2,g.normal,'ZYX')
+ group.add(rim)
+ const bore=new T.Mesh(new T.CylinderGeometry(r,r,depth,96,1,true),new T.MeshBasicMaterial({color:0x75a9c2,side:T.DoubleSide}))
+ bore.rotation.x=Math.PI/2
+ bore.position.z=-depth/2
+ rim.add(bore)
+ for(const z of [0,-depth]){
+  const face=new T.Mesh(new T.RingGeometry(r,r+.028,96),new T.MeshBasicMaterial({color:z?0x23465e:0x116896,side:T.DoubleSide}))
+  face.position.z=z
+  rim.add(face)
+ }
+ const line=(points,color)=>{
+  const geo=new T.BufferGeometry().setFromPoints(points)
+  const mark=new T.Line(geo,new T.LineDashedMaterial({color,dashSize:.062,gapSize:.035}))
+  mark.computeLineDistances()
+  group.add(mark)
+ }
+ for(const d of [-r-.028,r+.028]){
+  const x=g.x-d*Math.sin(g.normal),y=g.y+d*Math.cos(g.normal)
+  line([new T.Vector3(x,y,0),new T.Vector3(x,y,g.z)],0x6b869f)
+ }
+ line(frames.map(f=>new T.Vector3(f.x,f.y,.003)),0x316a94)
+ const points=[],counts=[]
+ for(const f of frames){
+  if(f.exits&&!f.resolved&&f.draw.length)points.push(new T.Vector3(...f.draw[0].pos))
+  counts.push(points.length)
+ }
+ const trail=new T.InstancedMesh(new T.SphereGeometry(.013,8,6),new T.MeshBasicMaterial({color:0xb0560b}),Math.max(1,points.length))
+ points.forEach((p,i)=>trail.setMatrixAt(i,new T.Matrix4().setPosition(p)))
+ trail.frustumCulled=false
+ group.add(trail)
+ return {
+  update(i){trail.count=counts[i]},
+  dispose(){
+   scene.remove(group)
+   trail.dispose()
+   group.traverse(item=>{item.material?.dispose();item.geometry?.dispose()})
+  }
+ }
+}
+// Ideal rolling display from the recorded field twist at each installed MK5n.
+// No wheel position from this visualization feeds back into the shot.
+function modulePoses(frames){
+ const roll=[0,0,0,0],angle=[0,0,0,0]
+ return frames.map((f,i)=>{
+  const lo=frames[Math.max(0,i-1)],hi=frames[Math.min(frames.length-1,i+1)]
+  const da=hi.a-lo.a,w=Math.atan2(Math.sin(da),Math.cos(da))/(hi.t-lo.t||1)
+  const c=Math.cos(f.a),s=Math.sin(f.a)
+  return roll.map((_,j)=>{
+   const u=c*f.vx+s*f.vy-w*(j%2 ? .288925 : -.288925)
+   const v=-s*f.vx+c*f.vy+w*(j>=2 ? .288925 : -.288925)
+   if(Math.hypot(u,v)>1e-5)angle[j]=Math.atan2(v,u)
+   roll[j]+=Math.hypot(u,v)*(f.t-lo.t)/.0508
+   return {angle:angle[j],roll:roll[j]}
+  })
+ })
+}
+function motionReplay(b){
+ let settings,result,frame,i,overlay,pods
+ const motionModes=[['left','Strafe left'],['right','Strafe right'],['in','Approach'],['out','Retreat'],['diagonal','Diagonal'],['arc','Arc'],['unassisted','Strafe without lead']]
+ return {id:'motion',title:'Shoot on the move',seedTest:true,motionModes,view:[.64,-1,.68],
+  stepsFor({mode='left',chassis=0,massG=170}={}){
+   const key=mode+'/'+chassis+'/'+massG
+   if(key!==settings){
+    this.clearOverlay()
+    result=simulateMotion({mode,angle:chassis,mass:massG/1000})
+    pods=modulePoses(result.frames)
+    settings=key
+   }
+   const {frames,g}=result,end=frames.at(-1).t
+   const radius=(layout.silos[0].portRadius+28)/1000
+   this.fixture=[{pos:[g.x,g.y,g.z],radius},{pos:[g.x,g.y,0],radius}]
+   this.times=frames.filter((_,j)=>j%15===0).map(f=>f.t)
+   const exit=frames.find(f=>f.exits)
+   const note=mode==='unassisted'?'Same lateral drive with lead disabled. Compare the Seed path with Strafe left.':'One staged Seed, a powered hood and a fixed Silo. The chassis follows the dashed test path.'
+   if(!exit||exit.t>=end)return [{title:'Track Silo',duration:end,note:note+' No release in this run.'}]
+   const shot=result.releases[0],drive=Math.hypot(shot.b.vx,shot.b.vy),speed=Math.hypot(shot.vx,shot.vy,shot.vz)
+   const steps=[]
+   if(result.committed?.t>0)steps.push({title:'Track Silo',duration:result.committed.t,note})
+   steps.push({title:'Feed shooter',duration:exit.t-(steps[0]?.duration||0),note:'The shuttle and shooter hold their angle through release. The chassis keeps moving.'},
+    {title:'Seed flight',duration:end-exit.t,note:'At release the chassis moved at '+drive.toFixed(2)+' m/s and the Seed left at '+speed.toFixed(2)+' m/s relative to the field. Dots trace its flight.'})
+   return steps
+  },
+  sample(t,options){
+   if(!result)this.stepsFor(options)
+   i=Math.max(0,Math.min(Math.round(t*hz),result.frames.length-1))
+   frame=result.frames[i]
+   Object.assign(b,frame.b,{fixed:false,hoodTrim:frame.b.hoodTrim,mouth:0,leg:0,trackTravel:0,deploy:0,pods:pods[i],
+    hang:{forward:frame.x,side:frame.y,yaw:frame.a}})
+   return frame.draw
+  },
+  overlay(T,scene){
+   overlay??=motionOverlay(T,scene,result)
+   overlay.update(i)
+  },
+  clearOverlay(){overlay?.dispose();overlay=null;b.camAngle=b.hoodTrim=0},
+  readout(){return [
+   ['Drive',Math.hypot(frame.vx,frame.vy).toFixed(2)+' m/s'],
+   ['Lead',Number((frame.lead/rad).toFixed(1))+'°'],
+   ['Flywheel',Math.round(frame.b.rpm)+' rpm'],
+   ['Silo',frame.resolved?frame.hits+' / '+frame.resolved:frame.exits?'In flight':i===result.frames.length-1?'Held':frame.phase]
+  ]}
+ }
+}
+function hoodReplay(b,fixed){
+ // A single 170 g preload starts at the same index datum as the calibration.
+ // Only requests are scheduled. Travel, dwell, feed and release come from
+ // the same actuator and contact steps as Playground, including interlocks.
+ const program=[
+  [0,0,'Spin up','One 170 g Seed starts in the index. The wheel command is 2,750 rpm.'],
+  [.30,-4,'High stop','The servo turns the cam toward the −4° stop.'],
+  [.90,4,'Low stop','The cam passes through center on the way to +4°.'],
+  [1.80,0,'Return to center','The hood has to settle before the shooter can feed.'],
+  [2.40,0,'Feed shooter','The replay ends at release. Exit speed comes from the Seed velocity.']
+ ]
+ let frames,steps,frame
+ return {id:'hood',title:'Powered hood',view:[-.42,-1,.28],
+  stepsFor(){
+   if(steps)return steps
+   const s=createR2({fixed,mass:.17,rpm:2750})
+   const p=addSeed(s,{x:.159,y:0,z:.258,vx:0,vy:0,vz:0,yaw:0,omega:0,theta:0,spin:0,stage:'index'})
+   frames=[]
+   const save=()=>{
+    const exit=s.released[0]
+    frames.push({b:pose(s),speed:exit?Math.hypot(exit.vx,exit.vy,exit.vz):null,
+     draw:[{id:p.id,type:'seed',pos:[p.x,p.y,p.z],rotation:[0,p.theta,p.yaw],held:!exit&&!s.lost.length&&p.stage!=='wheel'}]})
+   }
+   save()
+   let phase=0
+   for(let i=0;i<hz*5&&!s.released.length&&!s.lost.length;i++){
+    if(phase+1<program.length&&i/hz>=program[phase+1][0])phase++
+    const control={hoodIndex:program[phase][1],fire:phase===program.length-1,rpm:2750}
+    for(let j=0;j<Math.round(1/(hz*s.dt))&&!s.released.length&&!s.lost.length;j++)stepR2(s,s.dt,control)
+    save()
+   }
+   const last=s.released[0]||s.lost[0],end=last?last.exit+last.interval:s.time
+   steps=program.filter(([start])=>start<end).map(([start,,title,note],i)=>({
+    title,note,duration:Math.min(program[i+1]?.[0]??end,end)-start
+   }))
+   if(!s.released.length)steps.at(-1).note='No release. '+(s.lost[0]?.status||'The feed interlock stayed closed.')
+   return steps
+  },
+  sample(t){
+   this.stepsFor()
+   // The exit can fall between two 60 Hz samples. Only show its measurement
+   // when the timeline reaches that final, fractional frame.
+   const end=steps.reduce((sum,step)=>sum+step.duration,0)
+   frame=frames[t>=end-1e-8?frames.length-1:Math.max(0,Math.min(frames.length-2,Math.round(t*hz)))]
+   Object.assign(b,frame.b,{fixed,mouth:0,leg:0,trackTravel:0,deploy:0,hang:null,pods:null})
+   return frame.draw
+  },
+  clearOverlay(){b.camAngle=b.hoodTrim=0},
+  readout(){return [
+   ['Flywheel',Math.round(b.rpm)+' rpm'],['Hood',Number((b.hoodTrim/rad).toFixed(2))+'°'],
+   ['Cam',Math.round(b.camAngle/rad)+'°'],['Exit speed',frame.speed==null?'—':frame.speed.toFixed(2)+' m/s']
+  ]}
  }
 }
 export function turretReview(b){
  const fixed=b.m.id==='bioturret-fixed'
- function idle(){Object.assign(b,pose({}),{fixed,hoodTrim:0,mouth:0,leg:0,trackTravel:0,hang:null,deploy:0})}
- return {summary:'R2C · Broadside Seeds at 1 m/s. Four Seeds feeds centered pairs with 1.68 m minimum spacing as slots open. Two Seeds uses opposite offsets. Mass, foam grip, stiffness and position feedback are modeled. The port is stationary and aligned 2.18 m from the axis. The upper head holds aim and the lower shuttle returns to load. Three bolt positions change the hood angle while stopped. The stationary Silo check uses the Playground flight model and the simulated release. No end-over-end tipping. Folding and Barn are motion previews.',
+ function idle(){Object.assign(b,pose({}),{fixed,camAngle:0,hoodTrim:0,mouth:0,leg:0,trackTravel:0,hang:null,deploy:0})}
+ return {summary:(fixed?'':'R2D · Shoot on the move starts with a staged Seed and a prescribed drive path. Compare a lateral shot with lead disabled. The port uses the field opening dimensions. Swerve rotation assumes ideal rolling. ')+
+ 'Four Seeds uses a 1 m/s pickup approach with 1.68 m minimum spacing as slots open. Two Seeds uses opposite offsets. Both use a stationary, aligned shot at 2.18 m. The servo selects one of three cam stops before feeding. Mass, foam grip, stiffness and position feedback are modeled. No end-over-end tipping. Folding and Barn are motion previews.',
  runs:[playback(b,'pair','Two Seeds',fixed),playback(b,'single','One Seed',fixed),playback(b,'hold','Hold and queue',fixed),playback(b,'stall','Loss of power',fixed),
  {id:'fold',title:'Intake fold',steps:[{title:'Deploy',duration:.9,note:'75:1 drive motion preview'},{title:'Retract',duration:.9,note:'No Seed in the intake'}],sample(t){idle();b.mouth=.5-.5*Math.cos(Math.PI*t/.9);return []}},
  {id:'climb',title:'Barn climb',steps:[{title:'Lift and climb',duration:6.25,note:'Prescribed link and lock travel with both axes parked. Loaded climb unverified.'}],
   sample(t){idle();const {rise,forward,pitch,leg,tread}=barnPose(t,true);b.hang={up:rise,forward,pitch,barn:true};b.leg=leg;b.trackTravel=tread;return []}},
- playback(b,'series','Four Seeds · 1 m/s',fixed)]}
+ playback(b,'series','Four Seeds · 1 m/s',fixed),...fixed?[]:[motionReplay(b)],hoodReplay(b,fixed)]}
 }

@@ -6,9 +6,10 @@ const {sin,cos,abs,hypot,min,max,sqrt,PI,atan2}=Math
 const clamp=(v,l,h)=>max(l,min(h,v)),slew=(a,b,d)=>a+clamp(b-a,-d,d)
 const C=G.pivot,H=1/2400,rad=PI/180
 export const R2step=H
-export function createR2({heading=0,rpm=G.commandRpm,fixed=false,mu=1,b=.07366,stiffness=2500,dt=H,servo=.32,hoodIndex=0,mass=.170}={}){
+export function createR2({heading=0,rpm=G.commandRpm,fixed=false,mu=1,b=.07366,stiffness=2500,dt=H,servo=.32,hoodIndex=0,mass=.170,booster=G.booster}={}){
  if(![-4,0,4].includes(hoodIndex))throw Error("Invalid hood index")
- return {mass,hoodIndex,seeds:[],released:[],lost:[],id:0,time:0,phase:'Ready',fixed,mu,b,stiffness,dt,servo,
+ return {mass,hoodIndex,camAngle:25*hoodIndex*rad,hoodTrim:hoodIndex*rad,hoodTarget:hoodIndex,settle:0,booster,lowerAngle:booster?.angleDeg*rad,guideAngle:booster?booster.endDeg*rad:G.hood[2],
+  lowerRadius:booster?.radius,lowerRatio:booster?booster.radius*booster.ratio/G.wr:0,extraI:booster?.inertia||0,seeds:[],released:[],lost:[],id:0,time:0,phase:'Ready',fixed,mu,b,stiffness,dt,servo,
   turretYaw:fixed?0:clamp(heading,-PI,PI),shuttleYaw:0,flyAngle:0,rollerAngle:0,indexAngle:0,shuttleAngle:0,
   headRate:0,rate:0,fly:0,rpm:0,demand:rpm,index:0,roller:0,feed:0,feedA:0,feedB:0,shuttleAngleA:0,shuttleAngleB:0,passive:0,rem:0,
   state:'load',events:[],peak:0,peakLoad:0,peakTorque:0,collision:false}
@@ -58,6 +59,13 @@ function touch(s,p,nx,nz,d,lo,hi,drive,mu,tag,scale=1){
  if(tag===4)s.followForce+=ft
  if(tag===8){if(nx>0)s.feedForceA+=ft;else s.feedForceB-=ft;s.reaction+=(p.x-C+x)*Y-(p.y+y)*X}
  if(tag===16){s.wheelForce-=ft;p.wheel=true}
+ if(tag===512){
+  // Tangent reverses at the opposite face. Reflect the reaction
+  // through the reversing gears onto the same torque-limited rotor.
+  s.wheelForce+=ft*s.lowerRatio*(ft*s.fly>=0?1/s.booster.transmission:s.booster.transmission)
+  p.boost=true
+  s.peakLower=Math.max(s.peakLower||0,Math.abs(ft)*s.lowerRadius)
+ }
  if(tag===2||tag===1)s.indexForce+=ft*Math.sign(drive)
  if(tag===2)p.lift=true
  if(tag===8)p.trap=true
@@ -123,23 +131,28 @@ function advance(s,p,h,ctl){
  if(p.stage==='carpet'){p.stage='index';event(s,'index',p)}
  p.fx=-m*(ctl.ax||0);p.fy=-m*(ctl.ay||0);p.fz=-m*9.81;p.tau=p.roll=0
  if(p.z<.64){local(p,0,0);outer(s,p);webContact(s,p);guideContact(s,p)}
- if(p.z>.38&&p.z<.87){
+ if(p.z>.34&&p.z<.77){
   local(p,s.shuttleYaw,s.rate)
   for(const [x,z] of G.shuttle){
    line(p,x,z,x,G.upper,G.r)
    belt(s,p,x<C?-s.feedA:s.feedB,8)
   }
  }
- if(p.z>.61){
+ if(p.z>.51){
   local(p,s.turretYaw,s.headRate)
   const [x,z]=G.tire,[R,base,limit]=G.hood
   line(p,x,z,x,z,G.wr)
   for(let [l,r]of G.tires)touch(s,p,p.nx,p.nz,p.d,l,r,-s.fly*G.wr,.60,16,.66)
-  // Manual hood index rotates the tangent lead and curved face together.
+  // The cam carries the tangent face and lower roller together.
   const a=s.hoodIndex*rad,cs=cos(a),sn=sin(a),tx=x+R*cs,tz=z+R*sn
   if((p.z-z)*cs-(p.xl-x)*sn<0)line(p,tx+(z-base)*sn,tz-(z-base)*cs,tx,tz,0)
-  else arc(p,x,z,R,a,limit+a)
+  else arc(p,x,z,R,a,s.guideAngle+a)
   touch(s,p,p.nx,p.nz,p.d,-G.hoodHalf,G.hoodHalf,0,.3,64)
+  if(s.booster){
+   const bearing=a+s.lowerAngle,d=R+s.lowerRadius
+   line(p,x+d*cos(bearing),z+d*sin(bearing),x+d*cos(bearing),z+d*sin(bearing),s.lowerRadius)
+   touch(s,p,p.nx,p.nz,p.d,-s.booster.land,s.booster.land,s.fly*G.wr*s.lowerRatio,.6,512)
+  }
  }
  p.vx+=h*p.fx/m;p.vy+=h*p.fy/m;p.vz+=h*p.fz/m
  p.omega+=h*5*p.tau/(m*(A*A+s.b*s.b));p.spin+=h*5*p.roll/(2*m*s.b*s.b)
@@ -154,7 +167,7 @@ function advance(s,p,h,ctl){
 // travel beyond the bounded turn are not included.
 function rotate(s,dt,which,goal,off){
  const shuttle=which==='shuttleYaw',key=shuttle?'rate':'headRate'
- const inertia=shuttle?.0295:.0759,limit=shuttle?4.8:2.28
+ const inertia=shuttle?.0389:.0966,limit=shuttle?4.8:2.28
  const error=goal-s[which]
  const velocity=clamp(35*error,-min(3,sqrt(20*abs(error))),min(3,sqrt(20*abs(error))))
  const load=shuttle?s.reaction:0
@@ -169,11 +182,30 @@ function mode(s,state,p){
 function integrate(s,h,ctl){
  const off=ctl.disabled===true,fire=ctl.fire!==false&&!off
  const a=s.seeds[0],q=s.seeds[1],fixed=s.fixed
+ // Powered three-position cam. Traverse unloaded, settle before feeding.
+ // Never change detents during the half-second feed to release.
+ if(!off&&s.state!=='fire'&&(!a||a.z<G.hold+.01)){
+  if(ctl.hoodIndex!=null&&[-4,0,4].includes(ctl.hoodIndex)&&!s.camMove&&s.hoodIndex===s.hoodTarget)s.hoodTarget=ctl.hoodIndex
+  if(s.camMove||s.hoodTarget!==s.hoodIndex){
+   // REV face cam. 100 degrees per index, a 60 ms acceleration
+   // and deceleration at each stop, with 6 degrees of dwell.
+   if(!s.camMove)s.camMove={t:0,from:s.hoodIndex,to:s.hoodIndex+4*Math.sign(s.hoodTarget-s.hoodIndex)}
+   const m=s.camMove,t=m.t=min(.35,m.t+h)
+   const u=(t<.06?t*t/.12:t>.29?.29-(.35-t)**2/.12:t-.03)/.29
+   const cam=25*(m.from+u*(m.to-m.from))
+   const w=clamp((abs(cam)-6)/88,0,1)
+   s.camAngle=cam*rad
+   s.hoodIndex=Math.sign(cam)*2*(1-cos(PI*w))
+   if(t>=.35){s.hoodIndex=m.to;s.camMove=null}
+   s.hoodTrim=s.hoodIndex*rad;s.settle=.06
+  }else s.settle=max(0,s.settle-h)
+ }
  const target=fixed?0:clamp(ctl.heading??s.turretYaw,-PI,PI)
- const clear=!q||q.z<.425&&q.x>.1
+ // Leave 16 mm above the queued Seed below the lowest sweeping wrap.
+ const clear=!q||q.z+s.b+.016<G.shuttle[0][1]-G.r&&q.x>.1
  const aligned=abs(s.shuttleYaw-s.turretYaw)<.25*rad&&abs(s.rate)<.015&&abs(s.headRate)<.015
- if(a&&a.trap&&a.z>.613&&a.z<.64&&s.state==='load'&&clear)mode(s,'aim',a)
- if(s.state==='aim'&&a&&aligned&&fire&&clear&&s.rpm>0&&abs(s.rpm-(ctl.rpm??s.demand))<65)mode(s,'fire',a)
+ if(a&&a.trap&&a.z>G.hold-.012&&a.z<G.hold+.015&&s.state==='load'&&clear)mode(s,'aim',a)
+ if(s.state==='aim'&&a&&aligned&&fire&&clear&&!s.camMove&&s.hoodTarget===s.hoodIndex&&!s.settle&&s.rpm>0&&abs(s.rpm-(ctl.rpm??s.demand))<65)mode(s,'fire',a)
  if(s.state==='reset'&&abs(s.shuttleYaw)<.25*rad&&abs(s.rate)<.015)mode(s,'load',a)
  const moving=s.state==='fire'||s.state==='aim'
  const reversing=ctl.reverse&&s.state==='load'
@@ -183,24 +215,30 @@ function integrate(s,h,ctl){
  if(s.time+1e-9>=(s.nextIndex??0)){
   s.nextIndex=(s.nextIndex??0)+.0025
   let index=0
-  if(s.state==='load'&&a)index=a.x>=.10?indexCommand(a):a.z<.32?.75:clamp(.32+(.510-a.z)*25,.32,2.8)
+  if(s.state==='load'&&a)index=a.x>=.10?indexCommand(a):a.z<.32?.75:clamp(.32+(G.taper-a.z)*25,.32,2.8)
   else if(q&&s.state!=='reset')index=indexCommand(q,true)
   else if(s.state==='reset'&&a)index=indexCommand(a,true)
   // Start the queue drive after the leading Seed clears the upper
   // lift crowns and has been caught by the independent shuttle. The
   // second Seed still stops at the upstream index before turret yaw.
-  if(s.state==='load'&&a?.trap&&a.z>.525)index=q?indexCommand(q,true):0
+  if(s.state==='load'&&a?.trap&&a.z>G.handoff)index=q?indexCommand(q,true):0
+  // An explicit live intake command pre-spins the independent 4:1
+  // index drives. Pull across the tie at x=.410 before slowing down
+  // to stage. Never speed the index under an occupied lift.
+  const entering=a?.trap&&a.z>G.handoff?q:a
+  if(ctl.intake&&!ctl.reverse&&(!entering||entering.stage==='carpet'&&entering.x>.38))index=4.65
   s.requestIndex=index
  }
  let index=s.requestIndex
  if(reversing)index=-.6
  if(ctl.intake===false&&a?.stage==='carpet'&&!a.contact)index=0
  // The 5001 and intake speeds have independent acceleration limits.
- s.index=slew(s.index,off?0:index,h*25)
+ const priorIndex=s.index
+ s.index=slew(priorIndex,off?0:index,h*25)
  // When the index is busy, catch the follower in the vertical pinch
  // before the passive tie at x=.410. Estimate its height from the
  // simulated state. Release only when the shared lift is clear.
- const busy=a&&a.x<.30&&(!a.trap||a.z<.525)
+ const busy=a&&a.x<.30&&(!a.trap||a.z<G.handoff)
  // Meter every 20 ms. Height is a position-estimator input in this
  // simulation, not a claim of installed sensing at the pinch.
  if(s.time+1e-9>=(s.nextMeter??0)){
@@ -209,13 +247,28 @@ function integrate(s,h,ctl){
   s.meterSpeed=busy?(q?clamp(35*(.108-z),-.6,1.5):1.3):3
  }
  const intake=s.meterSpeed
- const requested=off||ctl.intake===false?0:reversing?-1.5:intake
+ // The mouth can reverse independently of a prior Seed held in the shuttle.
+ const requested=off||ctl.intake===false?0:ctl.reverse?-1.5:ctl.regrip??intake
  s.headN=s.kickerN=0
  const held=a&&s.state==='aim'
+ // Pre-spin the empty shuttle before the lift crowns release the Seed.
+ // The 25.4 mm pulleys request 144 rpm through the curved entrance,
+ // returning to 120 rpm at handoff. Both drives retain the 3.9 N cap.
+ const taking=s.state==='load'&&a&&a.z>=.32&&a.z<G.handoff
  const feedGoal=off||!a||s.state==='reset'?0:reversing?-.22:
-  held?clamp(18*(.625-a.z),-s.servo,s.servo):s.servo
+  held?clamp(18*(G.hold-a.z),-s.servo,s.servo):taking?1.2*s.servo:s.servo
  s.followForce=s.feedForceA=s.feedForceB=s.wheelForce=s.reaction=s.indexForce=0
  for(const p of s.seeds)advance(s,p,h,ctl)
+ // Power screen for the higher-speed pickup segment, including
+ // braking. The 36T index motors see reflected masses of 1.426 kg
+ // and 1.213 kg. The loaded transfer returns to 3.25 m/s or below
+ // before the next stage. Keep 75 percent transmission efficiency.
+ if(max(priorIndex,s.index)>3.25){
+  const a=(s.index-priorIndex)/h
+  let u=1.42631*a,v=1.21310*a
+  for(const p of s.seeds)if(p.stage==='carpet'){u+=p.inUpperLoad;v+=p.inLowerLoad}
+  s.pickupNm=max(s.pickupNm||0,abs(u)*G.indexR[0]/3,abs(v)*G.indexR[1]/3)
+ }
  // Synchronized intake motors. Each X60 is limited to 60 A stator
  // (1.00 Nm command cap) at 75% transmission efficiency. Reflected inertia and
  // gearing are from the installed 2910 head. React to measured shear
@@ -232,7 +285,7 @@ function integrate(s,h,ctl){
  // Three bored 4 inch tires, shaft and rotor. Approximate angular inertia
  // and 35A X44 torque ceiling from the direct-drive budget.
  const torque=clamp(.08*(demand-s.fly),-.48,.48)
- s.fly+=h*((off?0:torque)-s.wheelForce*G.wr-.00005*s.fly)/G.rotorInertia
+ s.fly+=h*((off?0:torque)-s.wheelForce*G.wr-.00005*s.fly)/(G.rotorInertia+s.extraI)
  s.rpm=s.fly*30/PI
  s.passive+=h*(s.followForce-.6*s.passive)/G.idlerMass
  // Split 25.4 mm-radius shuttles. Each REV drives only one face.
@@ -256,14 +309,14 @@ function integrate(s,h,ctl){
  for(const p of [...s.seeds]){
   const x=(p.x-C)*cos(s.turretYaw)+p.y*sin(s.turretYaw)+C
   const z=p.z-G.tire[1],u=x-G.tire[0],theta=G.hood[2]+s.hoodIndex*rad
-  const out=p.wheel&&z*cos(theta)-u*sin(theta)>s.b&&!(p.mask&(16|64))
+  const out=p.wheel&&z*cos(theta)-u*sin(theta)>s.b&&!(p.mask&(16|64|512))
   let fault=''
   if(p.z<.001||p.z>1.2||p.x<-.56||abs(p.y)>.43)fault='escaped'
   if(p.peak>.035)fault='overcompression'
   // Do not allow a driven coordinate through the 292 mm aperture.
   // Evaluate ellipse sections at their nearest deck height.
-  if(p.z>.475&&p.z<.7){
-   const k=sqrt(max(0,1-(max(0,.56265-p.z,p.z-.62035)/s.b)**2))
+  if(p.z>.44&&p.z<.66){
+   const k=sqrt(max(0,1-(max(0,G.deck[0]-p.z,p.z-G.deck[1])/s.b)**2))
    const r=hypot(p.x-C,p.y)
    if(r+A*k>.146){
     for(let i=0;i<48;i++){
@@ -273,11 +326,15 @@ function integrate(s,h,ctl){
    }
   }
   if(p.stage==='carpet'&&p.x>1.05&&p.contact)fault='rejected'
+  // Return an ejected Seed to Rapier as soon as it leaves the nose
+  // and kicker. Preserve the actual exit pose, velocity and spin.
+  if(!fault&&ctl.field&&p.stage==='carpet'&&!p.inTop&&!p.inBed&&p.x>.66&&p.vx>0)
+   fault=ctl.reverse?'ejected':'rejected'
   if(p===q&&hypot(p.x-a.x,p.y-a.y,p.z-a.z)<2*s.b)fault='pieces intersect'
   if(out||fault){
-   p.exit=s.time;p.status=fault||'released'
+   p.exit=s.time;p.interval=h;p.status=fault||'released'
    event(s,p.status,p);s.seeds.splice(s.seeds.indexOf(p),1)
-   if(fault){s.collision=true;s.lost.push(p)}else s.released.push(p)
+   if(fault){if(fault!=='ejected')s.collision=true;s.lost.push(p)}else s.released.push(p)
    if(p===a)mode(s,'reset',p)
   }
  }
@@ -286,7 +343,13 @@ function integrate(s,h,ctl){
 }
 export function stepR2(s,dt,ctl={}){
  s.rem+=dt
- while(s.rem+1e-12>=s.dt){integrate(s,s.dt,ctl);s.rem-=s.dt}
+ // Resolve the fast tire/roller transition at 9.6 kHz. A single
+ // 2,400 Hz contact step at launch speed spans several mm of tread.
+ while(s.rem+1e-12>=s.dt){
+  const n=s.seeds[0]?.z>G.tire[1]-.11?Math.max(1,Math.ceil(s.dt*9600)):1
+  for(let j=0;j<n;j++)integrate(s,s.dt/n,ctl)
+  s.rem-=s.dt
+ }
  return s
 }
 // Finite inner face of BT050, mirrored onto BT041. Minimize distance

@@ -1,49 +1,78 @@
-# BioTurret R2C
+# BioTurret R2D
 
-R2C changes the transfer controller on the R2B assembly. The 2910 intake geometry, Barn climber, fixed fallback and three-position hood remain in place. Open the BioTurret R2 project and choose **Four Seeds**. In CAD Inspector select **170 g** or **200 g** and a shooter heading. Set the hood to center. The two STEP downloads and parts register are on the project page.
+Open **BioTurret R2 → Shoot on the move** to compare a 2 m/s crossing with and without lead. **Powered hood** shows the actuator, the three settings and the measured exit from a staged Seed. **Four Seeds** tests continuous loading at a held shooter angle. The two STEP downloads contain the complete rotating and fixed robots. BioBean remains a separate design.
 
-## What passed
+In Playground hold **Space** or **RT** while driving to request a moving shot. Release the drive input while holding the trigger to seek the stationary shooting pose. Use **X** or **RB** to switch between assisted and manual turret control. Hold **Shift** or **LT** to collect. **Q** or **LB** reverses the mouth. A failed recovery can leave a jam. A miss returns the original Seed to play.
 
-| Test | 170 g | 200 g |
+## Packaging
+
+The shooter stays pointed at the target while a separate shuttle returns to the intake. Continuous reload means the turret can receive the next Seed anywhere within its ±180° travel. The shuttle still takes time to return, load and turn. The Barn climber, 2910 intake and fixed-head alternative remain available.
+
+| Installed measurement | R2D |
+| --- | ---: |
+| Main axle above floor | 692 mm, down 98 mm |
+| Nominal Seed release | about 826 mm, down 98 mm |
+| Top at low / center / high trim | 858.0 / 865.9 / 874.3 mm |
+| Minimum swept head to shuttle clearance | 2.799 mm |
+| Closest retained host clearance at the shuttle | 2.819 mm |
+| Rotating / fixed dry estimate | 116.04 / 111.21 lb |
+
+The deck drops 44 mm and the upper stack loses another 54 mm. Further lowering takes away the clearance to the intake deployment motor. Deployed BioBean tops out around 669 mm. The two-stage transfer costs about 197 mm of additional height at center trim. The revised supports use cut WCP-1270 and WCP-1269 tube, plate, welded tabs and bridge landings. The two Kraken X44 yaw pinions sit on opposite sides of the rings. Their minimum clearances to the retained chassis are 57.0 and 53.7 mm. The rotating estimate exceeds the earlier 115 lb goal by 1.04 lb.
+
+The top X44 drives the existing 101.6 mm tread and a 50.8 mm opposing drum. Two equal 20T pulleys, a 400-5M-09 belt and two 36T reversing gears make the treads pull in the same direction. The lower tread runs at half the upper surface speed. The shared drive model charges the opposing rotor inertia and transmission losses to the same motor. A short entry liner ends before the powered nip. A REV-41-3336 drives a captured cam to −4°, 0° or +4° while retaining a 119 mm gap. Allow 350 ms per step and 60 ms to settle before feeding.
+
+At 2,750 rpm with the same lowered geometry, driving the opposing face increased simulated exit speed from 5.47 to 7.13 m/s at 170 g and from 5.26 to 6.67 m/s at 200 g. The aligned 2.18 m benchmark uses 2,270 rpm. The shuttle pre-spins to 120% of normal speed during pickup, returning to normal at handoff. The drive cap remains 3.9 N per face.
+
+## Motion control and checks
+
+The Robot Library records for 2026 team 4414 informed the release table, radial and transverse compensation and search for rim clearance. The 2022 team 1690, 2026 team 1987 and 2026 team 2910 records informed velocity decomposition, pose timing and readiness checks. This is a level-floor simulation. It has no measured camera or tilt correction and makes no claim about matching a team's field performance.
+
+The planner predicts the pivot location and speed at release, including the offset from the chassis center. It checks both mass curves without reading the actual Seed mass. It waits for both yaw drives, flywheel and hood feedback. At a transverse speed above 1.7 m/s the release must be within 10° of the Silo normal. Stale tracking, strong acceleration, fast chassis rotation and out-of-range shots inhibit automatic feed. Once committed, a sudden reversal can cause a miss.
+
+| Simulation | 170 g | 200 g |
 | --- | ---: | ---: |
-| Four-Seed runs in CAD Inspector | 361/361 | 361/361 |
-| Consecutive stationary Silo shots | 1,444/1,444 | 1,444/1,444 |
-| Entry pairs including the fixed fallback | 84/84 | 84/84 |
-| Fourth exit from start of approach | 8.72–17.78 s | 9.25–18.23 s |
-| Minimum broadside clearance in a second flight calculation | 146.69 mm | 40.63 mm |
+| Four-Seed runs, 1 m/s approach | 361/361 | 361/361 |
+| Aligned Silo shots | 1,444/1,444 | 1,444/1,444 |
+| Entry pairs including fixed | 84/84 | 84/84 |
+| Fourth exit from start of approach | 7.58–16.67 s | 7.92–16.99 s |
+| Minimum stationary capsule clearance | 94.64 mm | 70.84 mm |
+| Moving shots on six prescribed paths | 2,166/2,166 | 2,166/2,166 |
+| Crossing without lead | 0/361 | 0/361 |
 
-[Four-Seed results](dist/play/bioturret-results.csv) · [Entry matrix](dist/play/bioturret-entries.csv) · [Installed parts](dist/play/bioturret-inspection.csv)
+The stationary fixture presents broadside Seeds at least 1.68 m apart as each slot opens. It holds one heading per run. The entry tests cover seven offsets up to ±18 mm, two spacings and five rotating headings plus the fixed fallback. The moving fixture starts with one staged Seed, pre-aims to the nearest 5° and sweeps chassis headings from −180° through +180° in 1° increments. It covers both strafes, approach, retreat, diagonal and arc. It does not attempt arbitrary driving during a pickup.
 
-The four-Seed run preserves the original failure fixture. Broadside Seeds approach at 1 m/s relative to the robot. As possession drops below two, another Seed enters the approach lane at least 1.68 m forward of the preceding center and at least 0.87 m forward of the chassis center. Each release retains its state and the same controller continues. The head stays aimed while the lower shuttle returns. Each integer heading from −180° through +180° is tested, including both travel limits. Both masses use the same commands.
+In the built Chrome Inspector, all 722 four-Seed runs matched the exit counts, Silo scores and end times of the direct simulations. The browser also passed all 168 entry pairs. The motion replay was checked at every heading for the left strafe and at nine headings apiece for each other path and the direct-aim control, at both masses. This gives 830 browser motion trials. The larger moving sweep above runs the same solver directly.
 
-The stationary shot check places the Silo on that bearing 2.17947 m from the turret axis. The same trajectory is also transformed to the actual field port and checked with the existing Beforecore scorer. This measures an already aligned shot. Driving at 1 m/s through the shot, acquiring the target, and arbitrary orientations are outside this fixture. The 84 additional pairs per mass exercise two spacings, seven lateral offsets up to ±18 mm and five turret headings plus the fixed fallback.
+An independent RK4 integration checks the entire Silo bore with a horizontal capsule. All 4,332 assisted shots cleared it with a minimum nominal margin of 65.68 mm. The mass-scaled drag and continuing-yaw checks passed too. A 600 mm port shift missed every moving shot. The 722 unassisted crossings use the same drive path and release window.
 
-Chrome selected each heading and both masses in the built Inspector, scrubbed to completion and checked exits, Silo counts and end times against the direct solver. It also replayed both entry matrices. Both variants exercised single pickup, hold and queue, power loss, fold and climb. The last two are joint previews.
+At three headings, simultaneous extremes of ±10 ms, ±0.5° yaw, ±1% launch speed, ±10 mm on both axes and ±0.04 m/s on both velocity components cleared 4,608/4,608 cases. Minimum clearance fell to 1.68 mm. Doubling those errors gave 4,422 scores and 4,152 conservative clearances in 4,608 trials. These are stress cases with no probability weighting.
 
-## Controller and power
+Live Playground checks scored 24/24 controlled moving shots across all four ports. Reversing after commitment produced a miss. In the mixed match the turret scored 16/19 and the fixed robot 20/22, with all 60 Seeds accounted for. The 144 pickup trials tracked the original Seed to release, including 31 automatic regrips. Six manual outtakes returned it to the field. These pickup tests measure transport only.
 
-R2B fed the following Seed straight into the passive tie near x = 401 mm while the shared index was busy. In a separate 200 g failure the lead Seed stalled near z = 517 mm as the servo faces reached their torque limits. The design follows the separate staging function in the 2022 179 collector and the controlled transfer principle in the 2024 3847 record. It retains the existing 2910 path. Neither historical piece establishes the foam properties used here.
+[Moving trials](dist/play/bioturret-motion.csv) · [Four-Seed results](dist/play/bioturret-results.csv) · [Entry matrix](dist/play/bioturret-entries.csv) · [Installed parts and sourcing](dist/play/bioturret-inspection.csv)
 
-* The head meters the following Seed in the vertical pinch around z = 108 mm. A height estimate sampled every 20 ms with 2 mm resolution drives the speed command. The index accelerates the leading Seed to a 2.8 m/s maximum, then tapers the command to 0.32 m/s by z = 510 mm. It updates every 2.5 ms. The shared drive can resume staging after the shuttle catches the leader and clears z = 525 mm.
-* The two intake motors share a bounded acceleration command. Signed contact forces and reflected inertias constrain the head and kicker to 1.00 N·m each with 75% assumed transmission efficiency. A 40 A stator limit failed to restart some loaded passes. The new controller assumes up to 60 A stator on the X60s. The estimated peak stator demands in the four-Seed sample were 57.73 A head, 38.42 A kicker and 38.59/26.74 A upper/lower index. The largest estimated branch supply was 31.25 A on a 10 V bus at 90% controller efficiency. These are component screens, without a full electrical or thermal model.
-* Each shuttle servo retains its 0.09906 N·m ceiling. The shooter retains the 2,750 rpm command and 0.48 N·m ceiling. Disabled feed produced no releases. At 2,000 rpm all four shots missed. Shifting the port 400 mm sideways in the independent check missed every first shot.
-* Playground limits a jam recovery to two reverse pulses for the current lead Seed. A waiting follower cannot start the timer. A persistent jam remains visible. In one mixed match the turret scored 14/14 releases with two rejected pickups. The fixed fallback scored 7/8. All 60 Seeds were accounted for.
+## CAD and validation limits
 
-## What still needs hardware evidence
+Both STEP modules were reopened and their named bodies compared with the build. Nominal bounds agreed within 0.000005 mm. The head and shuttle sweep checked nine hood positions and all relative yaw using radial bounds. The four bridge ends meet their flanges over 103.67 mm² each. The original WCP-0941 vendor file contains about 1 mm³ of overlap inside the motor model. These scoped checks do not certify every assembled contact.
 
-The 254 × 147.32 mm profile, foam stiffness of 2,500 N/m, friction and drag are modeled. Both masses use the original 0.057 per meter drag in the project scorer. A separate integration scaling drag inversely with mass also cleared all 1,444 heavy shots. The model integrates yaw and spin with the long axis horizontal. At 200 g the conservative enclosing sphere cannot certify clearance in every case. The broadside shape matters.
+The rotating Inspector model retains 2,304 occurrences and 10,657,703 triangles. Playground retains the same IDs, bounds and motion groups at 194,437 triangles. The fixed alternative has 2,238 occurrences and 183,779 Playground triangles. Measure from STEP. Fold and Barn studies are motion previews.
 
-The position controller uses estimated piece state. The two installed indexer sensors have no demonstrated view of both the intake pinch and upper handoff. Validate sensing or an encoder-based observer, latency, grip, belt tension, current, braking and foam deformation on a bench before relying on these results. The dry estimate is 114.75 lb with only 112 g margin. No new physical hardware is charged. The estimate and simulations do not confer fabrication approval.
+Before fabrication, check actual Seed grip, compression, tipping, servo current, braking, visibility of both handoffs, encoder latency, wire travel and loaded clearance. The cam needs verified position feedback and wear testing. A half-degree tracking error produced follower interference in the adverse check. The belt has fixed centers and no active tensioner. Check preload, bond strength, bearing play, heat and the power supply on hardware. Neither the mass estimate nor these simulations establish physical qualification.
 
-## Reproduction
+## Reproduce the simulations
 
-From the Workbench directory with the project dependencies installed, run these commands using Node 22 or later. Use a fresh output directory for each revision.
+Run from the Workbench directory with project dependencies and Node 22.12 or later. Use a fresh results directory. Rebuilding the launch curves writes the table used by the planner.
 
 ~~~sh
+node src/play/bioturret-curve.mjs
 node src/play/bioturret-series-checks.mjs results
 node src/play/bioturret-flight-checks.mjs results
 node src/play/bioturret-checks.mjs results
+node src/play/bioturret-motion-checks.mjs results 4
+node src/play/bioturret-motion-review.mjs --corners
+node src/play/bioturret-drive-checks.mjs
+node src/play/bioturret-jam-checks.mjs
 node src/play/bioturret-match-checks.mjs
 ~~~
 
-The series check can run in parallel with a zero-based shard number and a shard count after the output directory. Use every shard once before running the independent flight check. The entry checker also preserves the older centered two-Seed sweep and low-power controls.
+The series check accepts a zero-based shard number and a shard count after the output directory. Complete all shards before the independent flight check. The match mesh can be regenerated from the inspection asset with `python src/play/bioturret-lod.py` using the dependencies listed in that script.

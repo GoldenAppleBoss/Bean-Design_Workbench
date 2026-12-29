@@ -29,10 +29,10 @@ function identity(){
  assert(!normal.bots.some(b=>b.r2))
  assert.equal(normal.constructor.name,'BeforeCore')
  normal.dispose()
- for(const [id,empty] of [['bioturret',63.5089],['bioturret-fixed',61.317058]]){
+ for(const [id,empty] of [['bioturret',64.094957],['bioturret-fixed',61.903115]]){
   assert.equal(library[id].game,'beforecore')
   const m=match(id),b=m.bots[0]
-  assert.equal(b.m.id,id);close(b.empty,empty);close(b.top,.953)
+  assert.equal(b.m.id,id);close(b.empty,empty);close(b.top,.878)
   close(b.r2.seeds[0].x,.159)
   assert.equal(m.inventory(),60)
   m.previewClimb(0)

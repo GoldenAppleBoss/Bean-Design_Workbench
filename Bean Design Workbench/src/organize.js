@@ -12,7 +12,7 @@ const Hub=(()=>{
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3697],
   ['biobean','BioBean v6.7','beforeCore','Rigid 2910 intake with recessed guides, a fixed receiver and two metered Seed pockets.','biobean',2171],
-  ['bioturret','BioTurret R2','beforeCore','Independent shuttle, rotating shooter and Barn climber. Compare the fixed fallback and inspect two consecutive Seeds.','bioturret',2205],
+  ['bioturret','BioTurret R2','beforeCore','Track a Silo while driving, compare direct aim with lead, and test four consecutive Seeds. Includes the fixed fallback and Barn climber.','bioturret',2205],
   ['summit','Lowline Summit H','Hero Heist','R2 intake with a Kraken X44 divider, twin REV guide servos and a covered six-Bubble magazine.','summit',1237],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
@@ -24,6 +24,8 @@ const Hub=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
+  ['bt-hood','BioTurret R2','Powered hood','bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run=hood'},'Shooter bench','Watch the cam cycle through all three stops, then measure the release speed with both sides of the Seed driven.'],
+  ['bt-motion','BioTurret R2','Shoot on the move','bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run=motion&mode=left&chassis=0'},'Moving shot','Switch between Strafe left and Strafe without lead to compare the same drive path. Dots mark the Seed’s flight.'],
   ...[['series','Four Seeds',180,'Contact simulation'],['pair','Two Seeds',90,'Contact simulation'],['single','Single pickup',0,'Contact simulation'],['hold','Hold and queue',-90,'Contact simulation'],['stall','Power loss',0,'Fault test'],['fold','Intake fold',0,'Joint preview'],['climb','Barn climb',0,'Joint preview']].map(([mode,label,a,time])=>['bt-'+mode,'BioTurret R2',label,'bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run='+mode+'&angle='+a},time,'Inspect the '+label.toLowerCase()+' sequence with the full R2 assembly.']),
   ['bt-fixed','BioTurret R2','Fixed fallback','bioturret','bioturret',{url:'play/inspect.html?inspect=bioturret-fixed&run=pair'},'Contact simulation','Retain the same intake and powered feed on rigid adapters.'],
   ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27finish2'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
@@ -100,7 +102,7 @@ const Hub=(()=>{
   <div class="hub-reels" id="motion-grid"></div></div>`
   const sel=$('#motion-filter')
   sel.value=motionFilter
-  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(key)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
+  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,cover,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(id==='bioturret'?cover:key)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
   sel.onchange()
  }
  function motion(key){
@@ -385,14 +387,14 @@ const Hub=(()=>{
    <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Verify foam grip, ratchet seating and ramp traction under load. The 6.25 s climb is a simulated target from alignment.</p></div>`
  }
  function bioturret(){
-  $('#view').innerHTML=`<div class="hub">${head('BioTurret R2',jump('cad-bioturret','View CAD')+jump('bt-series','Four Seeds','play','primary'))}
-   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore · R2C</div><h2>Four Seeds at 1&nbsp;m/s</h2>
-   <p>Watch the intake hold the next Seed while the lift is busy. The shuttle turns to reload while the shooter stays on target. Compare 170 g and 200 g Seeds in CAD Inspector.</p>
-   <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret" target="_blank" rel="noopener">Playground</a>${jump('bt-fixed','Fixed fallback')}</div></div>
+  $('#view').innerHTML=`<div class="hub">${head('BioTurret R2',jump('cad-bioturret','View CAD')+jump('bt-motion','Shoot on the move','play','primary'))}
+   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore · R2D</div><h2>Shoot on the move</h2>
+   <p>Watch the turret lead a fixed Silo while the chassis moves. Change the drive path, heading or Seed mass in CAD Inspector. The shorter tower drives both faces of the Seed. Turn off lead to compare the same crossing.</p>
+   <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret" target="_blank" rel="noopener">Playground</a>${jump('bt-hood','Powered hood')}${jump('bt-fixed','Fixed fallback')}</div></div>
    <button class="hf-stage" aria-label="Inspect BioTurret R2" onclick="tab('cad-bioturret')">${pic('bioturret')}</button></section>
-   <dl class="bio-metrics"><div><dt>Dry estimate</dt><dd>114.75 lb</dd></div><div><dt>Approach</dt><dd>1.0 m/s</dd></div><div><dt>170 g hits</dt><dd>1,444 / 1,444</dd></div><div><dt>200 g hits</dt><dd>1,444 / 1,444</dd></div></dl>
+   <dl class="bio-metrics"><div><dt>Dry estimate</dt><dd>116.04 lb</dd></div><div><dt>Seed mass</dt><dd>170 or 200 g</dd></div><div><dt>Chassis heading</dt><dd>−180° to +180°</dd></div><div><dt>Hood</dt><dd>3 cam stops</dd></div></dl>
    <section class="bio-notes"><div><h2>Test the handoff</h2><p>Try a 200 g Seed at the longest shuttle turn. The two-Seed tests cover seven offsets and two spacings on both the turret and fixed fallback.</p><a class="hub-action" href="play/inspect.html?inspect=bioturret&amp;run=series&amp;angle=180&amp;massG=200&amp;auto=1" target="_blank" rel="noopener">Try 200 g ↗</a> <a class="hub-action" href="play/bioturret-entries.csv" download>Entry results</a></div>
-   <div><h2>Check the shot</h2><p>Four broadside Seeds at each whole degree from −180° to +180°. Shots assume a stationary, aligned Silo at 2.18 m. Foam properties and position feedback still need bench tests.</p><a class="hub-action" href="play/bioturret-results.csv" download>Results by heading</a></div></section>
+   <div><h2>Four Seeds at 1&nbsp;m/s</h2><p>The stationary benchmark uses a 1 m/s intake approach and a pre-aligned shot at 2.18 m. Both masses scored 1,444 of 1,444 simulated shots. Foam and sensing still need bench tests. The rotating build exceeds the dry target by 1.04 lb.</p>${jump('bt-series','Four Seeds','play')} <a class="hub-action" href="play/bioturret-results.csv" download>Stationary results</a> <a class="hub-action" href="play/bioturret-motion.csv" download>Moving shots</a></div></section>
    <div class="cad-links">${exportLink('bioturret','BioTurret R2')}<a class="hub-action" href="play/bioturret-inspection.csv" download>Part sources</a></div>
    <div class="cad-links">${clips.filter(c=>c[4]==='bioturret').map(c=>jump(c[0],c[2],'play')).join('')}</div></div>`
  }

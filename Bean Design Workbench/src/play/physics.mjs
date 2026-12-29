@@ -43,7 +43,9 @@ export function dimensions(m){
  if((m.mechanism||m.id)==='chopshop'){hx=.44958;hy=.40513}
  if(m.teamModel)[hx,hy]=m.teamModel.size
  const spec=ratings(m)
- return {hx,hy,...spec,mass:spec.empty,top:r2?.953:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.693577:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
+ // BioTurret R2D sector BT802 peaks at 874.33 mm with the hood at +4°.
+ // Keep 3 mm of clearance and round the collision envelope up to 878 mm.
+ return {hx,hy,...spec,mass:spec.empty,top:r2?.878:m.game==='crystal'?(compactCave?.645:1.05):(m.mechanism||m.id)==='chopshop'?1.16:m.type==='seed'?(m.id==='biobean'?.693577:.730982):wide||m.game==='reef'?.96:m.id==='remy'?.568:m.id==='note'?.546:m.id==='darwin'?.56:.5}
 }
 export class Physics{
  constructor(match,custom){

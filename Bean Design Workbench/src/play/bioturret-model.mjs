@@ -14,8 +14,8 @@ const added={
  LiftLower:yAxis(-91.85585,366,'indexAngle',24/18),LiftUpper:yAxis(-91.85585,480,'indexAngle',24/18),
  Entry:yAxis(-14,360,'indexAngle',24/18),
  FollowerLower:yAxis(-275.4,366,'followerAngle',-1),FollowerUpper:yAxis(-275.4,480,'followerAngle',-1),
- ShuttleInA:yAxis(-275.4,540,'shuttleAngleA',-1),ShuttleOutA:yAxis(-275.4,711,'shuttleAngleA',-1),
- ShuttleInB:yAxis(-92.6,540,'shuttleAngleB'),ShuttleOutB:yAxis(-92.6,711,'shuttleAngleB'),
+ ShuttleInA:yAxis(-275.4,540,'shuttleAngle',-1),ShuttleOutA:yAxis(-275.4,711,'shuttleAngle',-1),
+ ShuttleInB:yAxis(-92.6,540,'shuttleAngle'),ShuttleOutB:yAxis(-92.6,711,'shuttleAngle'),
  DeployGear:yAxis(-15,499.59968838518,'deployAngle',3),DeployMotor:yAxis(-15,499.59968838518,'deployAngle',75)
 }
 function decode(blob,inspect){
@@ -27,8 +27,8 @@ function decode(blob,inspect){
  const text=io.getUint32(4,true),total=io.getUint32(8,true),base=12+Math.ceil(text/4)*4
  if(base+total!==bytes.byteLength)bad()
  const {motion,items,bank,stage,source}=JSON.parse(new TextDecoder().decode(bytes.subarray(12,12+text)))
- if(stage!==(inspect?'inspection':'match')||items.length!==2251||new Set(items.map(r=>r[0])).size!==2251)bad()
- if(!source['BT-yaw.step'].startsWith('65b374e0eeb54259')||!source['BT-fixed.step'].startsWith('9c0cf1cb46f70df7'))bad()
+ if(stage!==(inspect?'inspection':'match')||items.length!==2350||new Set(items.map(r=>r[0])).size!==2350)bad()
+ if(!source['BT-yaw.step'].startsWith('daa606524d83b82b')||!source['BT-fixed.step'].startsWith('c56dbf2f3b24d8e9'))bad()
  const axes={...motion.axes,...added,...motion.revised}
  for(const [k,[x,z,f]] of Object.entries(motion.inputAxes))axes['in.'+k]=yAxis(x,z,k==='R'||k==='D'?'indexAngle':'rollerAngle',f)
  const start=base+bytes.byteOffset
@@ -63,7 +63,7 @@ function split(model,fixed,team,inspect){
    if(origin.startsWith('supplier'))sourced++
    ids.push(id)
  }
- if(ids.length!==(fixed?2139:2205))throw Error('R2 variant is missing installed bodies')
+ if(ids.length!==(fixed?2238:2304))throw Error('R2 variant is missing installed bodies')
  const meshes=[]
  for(const {link,spin,pod,glass,parts,v,t} of groups.values()){
    const geo=new T.BufferGeometry(),p=new Float32Array(3*v),i=v<65536?new Uint16Array(t):new Uint32Array(t)
@@ -86,7 +86,7 @@ function split(model,fixed,team,inspect){
    geo.computeVertexNormals()
    meshes.push({link,spin,pod,glass,geo,rec:parts[0].record})
  }
- return {meshes,meta:{version:'R2B',fixed,occurrences:ids.length,count:ids.length,triangles,massKg:total/1000,dryKg:dry/1000,sourced,source:model.source}}
+ return {meshes,meta:{version:'R2D',fixed,occurrences:ids.length,count:ids.length,triangles,massKg:total/1000,dryKg:dry/1000,sourced,source:model.source}}
 }
 export async function bioTurretRobot(b,bin,skin,colors,inspect=false){
  const fixed=b.fixed===true||b.m?.id==='bioturret-fixed'
@@ -136,11 +136,21 @@ export async function bioTurretRobot(b,bin,skin,colors,inspect=false){
      a.position.set(0,tread?sign*.218*Math.sin(leg(o)):0,dz+(tread?.218*(Math.cos(leg(o))-1):0))
    })
    if(pod>=0)parent=frame('Steer '+pod,parent,[pod>=2?288.925:-288.925,pod%2?288.925:-288.925,50.8],(a,o)=>a.rotation.z=o.pods?.[pod]?.angle??0)
+   // Three dwell angles correspond to -4, 0 and +4 degree settings.
+   if(spin==='Opposed'||spin==='Jack')parent=frame(link+' Hood',parent,data.axes.Hood[0],(a,o)=>a.rotation.y=-(o.hoodTrim||0))
    if(spin){
      const [pivot,axis,driver,mul]=data.axes[spin]
      parent=frame(link+' '+spin,parent,pivot,(a,o)=>{
        let q=driver==='deployAngle'?fold(o):driver==='liftLeg'?leg(o):driver==='track'?-(o.trackTravel||0)/( .150/(2*Math.PI) ):
          driver==='wheel'?o.pods?.[pod]?.roll??o.roll:driver==='index'?o.indexAngle:o[driver]
+       // Equal open pulleys keep absolute phase. The reversing gears
+       // spin relative to the carrier, which itself indexes around Wheel.
+       if(spin==='Jack'||spin==='Opposed')q=(q||0)-(o.hoodTrim||0)
+       if(driver==='camAngle' && !Number.isFinite(q)){
+         const h=T.MathUtils.clamp((o.hoodTrim||0)/turn,-4,4)
+         const u=Math.abs(h)
+         q=turn*Math.sign(h)*(u>=4-1e-8?100:u<1e-8?0:6+88*Math.acos(1-u/2)/Math.PI)
+       }
        a.rotation[axis]=mul*(q||0)
      })
    }

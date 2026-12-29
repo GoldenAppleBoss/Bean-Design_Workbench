@@ -180,6 +180,12 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
  const spin={},motor={},before={}
  for(const key of ['gates','inletGate','job','exitPose','traverse','sequence','roll','rollerDown','flyAngle','leg','mouth','type','mode','set','load','hang','deploy','rpm','goal','pickup','placing','lift','bargeLift','feeding','roller','belt','rotor','intaking','acquire','wristAngle','hoodAngle','turretYaw','elevator','engaged','cargo','manualHeight','reefPickup','skid','charging','fold','goalRpm','panelRoll','panelExtension','returning'])before[key]=b[key]
  if(id==='dumper')Object.assign(before,{rearBelt:b.rearBelt,primer:b.primer,pods:b.pods})
+ if(id==='bioturret'){
+  before.pods=b.pods
+  const modes=data.runs.find(r=>r.motionModes)?.motionModes||[]
+  options.mode=modes.find(([key])=>key===params.get('mode'))?.[0]||'left'
+  options.chassis=clamp(Math.round(Number(params.get('chassis'))||0),-180,180)
+ }
  const homeMA=b.ma?{...b.ma}:null,homeHopper=b.hopper?{...b.hopper}:null
  const query=s=>host.querySelector(s)
  const jointSliders=Object.fromEntries([...document.querySelectorAll('#motions input')].map((el,i)=>[Object.keys(pose())[i],el]))
@@ -310,6 +316,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   }
   const pieces=active.run.sample(time,options)
   if(!data.jointReview){applyPose(root,b);traces(b,trace)}
+  active.run.overlay?.(T,scene)
   drawPieces(pieces)
   const held=pieces.filter(p=>p.held).length
   const metric=b.m.game==='crystal'?['Lift',((b.exitPose?.h||0)).toFixed(1)+'″']:reef?['Lift',((b.ma?.travel??Math.max(0,b.elevator-.49))/.0254).toFixed(1)+'″']:['Flywheel',Math.round(b.rpm||0)+' rpm']
@@ -406,6 +413,7 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
   endStep()
   if(!active)return
   const u=new URL(location.href);u.searchParams.delete('run');if(!window.BIO_LOCAL)history.replaceState(null,'',u)
+  active.run.clearOverlay?.()
   setPlay(false);active=null;index=-1;ghost=false
   query('[data-act=ghost]').setAttribute('aria-pressed','false')
   Object.assign(b,before)
@@ -471,7 +479,15 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
    const sel=document.createElement('select');sel.setAttribute('aria-label',label)
    if(run.seedTest)sel.dataset.bioTurret=key==='angle'?'heading':key
    for(const [v,title] of arr)sel.add(new Option(title,v,false,v===options[key]))
-   sel.onchange=()=>{const t=time,on=playing;options[key]=+sel.value;if(run.seedTest){const u=new URL(location.href);u.searchParams.set(key,options[key]);history.replaceState(null,'',u)}prepareRun(run,on);frame(Math.min(t,active.length));if(!run.seedTest)fit(run,data)}
+   sel.onchange=()=>{
+    const t=time,on=playing
+    options[key]=run.motionModes&&key==='mode'?sel.value:+sel.value
+    if(run.seedTest){const u=new URL(location.href);u.searchParams.set(key,options[key]);history.replaceState(null,'',u)}
+    const changedPath=!!run.motionModes&&key==='mode'
+    prepareRun(run,on||changedPath&&prefs.auto&&t>=active.length)
+    frame(changedPath?0:Math.min(t,active.length))
+    if(!run.seedTest||changedPath&&prefs.fit)fit(run,data)
+   }
    box.append(sel);fields.append(box)
   }
   if(run.azimuth)option('angle','Shooter heading',Array.from({length:361},(_,i)=>[i-180,(i-180)+'°']))
@@ -494,7 +510,11 @@ export function installReview({b,root,parts,scene,profile:data,draw,fit,manual,p
     fields.append(box,hint)
    }
   }
-  if(run.seedTest){
+  if(run.motionModes){
+   option('mode','Drive path',run.motionModes)
+   option('chassis','Chassis heading',Array.from({length:361},(_,i)=>[i-180,(i-180)+'°']))
+   option('massG','Seed mass',[[170,'170 g'],[200,'200 g']])
+  }else if(run.seedTest){
    option('massG','Seed mass',[[170,'170 g'],[200,'200 g']])
    option('hoodIndex','Hood index',[[-4,'High (−4°)'],[0,'Center (0°)'],[4,'Low (+4°)']])
    if(run.id!=='series')option('offsetMm','First Seed offset',offsets.map(x=>[x,x+' mm']))
