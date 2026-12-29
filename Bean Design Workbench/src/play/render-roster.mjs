@@ -9,6 +9,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import * as T from 'three'
 import {Match,lineup,library} from './engine.mjs'
 import {robot} from './models.mjs'
+import {mountedMatch} from './intake-rig.mjs'
 import {f3} from './dumper-f3.mjs'
 import {referenceStrip} from './comparisons.mjs'
 const root=new URL('../../dist/play/',import.meta.url)
@@ -174,7 +175,9 @@ function render(model,id,park){
 async function snapshot(id,m,park){
  const slots=lineup(m.game)
  slots[0].id=id
- const sim=new Match(m.game,slots),b=sim.bots[0],model=await robot(b)
+ const sim=new Match(m.game,slots),b=sim.bots[0]
+ const model=['biobean','summit'].includes(id)?await mountedMatch(b,root):await robot(b)
+ if(id==='biobean')b.mouth=park?0:1
  const parkAngle=b.hopper?.angle
  b.deploy=1;b.elevator=.525
  if(b.hopper){b.hopper.front=.609;b.hopper.angle=.32}

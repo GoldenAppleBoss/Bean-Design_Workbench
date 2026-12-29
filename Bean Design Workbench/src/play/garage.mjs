@@ -246,12 +246,13 @@ export async function mount(host,{Hub,Studio,tab,glyph,toast,path}){
     const m=lib[v.id],uploaded=!!v.created
     return `<div class="rg-version">${preview(v)}<div class="rg-record">
      <div class="rg-line"><h3>${e(v.label)}</h3>${v===f.current?'<em>Current</em>':btn('active/'+i,'Make current','rg-quiet')}</div>
-     <small>${[uploaded?new Date(v.created).toLocaleDateString():null,v.count?v.count.toLocaleString()+' bodies':null,uploaded?v.joints+' joints':null,m?m.hidden?'Hidden in Playground':'In Playground':null].filter(Boolean).join('  ·  ')}</small>
+     <small>${[uploaded?new Date(v.created).toLocaleDateString():null,v.count?v.count.toLocaleString()+(['summit','biobean'].includes(v.id)?' installed components':' bodies'):null,uploaded?v.joints+' joints':null,m?m.hidden?'Hidden in Playground':'In Playground':null].filter(Boolean).join('  ·  ')}</small>
      <p>${e(v.description)}</p>
      <div class="rg-actions">${projectLinks(v)}
      ${(v.clips||[]).map(c=>btn('tab/'+c[0],glyph('play')+e(c[2]))).join('')}
      ${v.legacyD?['cad','intake','handoff','low','high','slot','gem','jewel',...(v.legacyD.startsWith('onyx-')?['grip','linkage']:[]),'climb',...(v.legacyD==='onyx-v2'?['traverse','summit']:[])].map(k=>`<a class="hub-action" href="assets/robots/cad-${v.legacyD}.html#${k}">${k.toUpperCase()}</a>`).join('')+'<a class="hub-action" href="assets/robots/'+v.legacyD+'.md">Design record</a>':''}
-    ${(v.id==='biobean'||bioArchives.get(v.id)>=3)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?currentBio:v.id.slice('biobean'.length)}${suffix}.csv" download>${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
+    ${['biobean','summit'].includes(v.id)?'<a class="hub-action" href="play/2910/'+(v.id==='summit'?'lowline':'biobean')+'.csv" download>Installed intake register</a>':''}
+    ${(v.id==='biobean'||bioArchives.get(v.id)>=3)?['','-custom'].map(suffix=>`<a class="hub-action" href="play/biobean${v.id==='biobean'?currentBio:v.id.slice('biobean'.length)}${suffix}.csv" download>${v.id==='biobean'?'Archived host · ':''}${suffix?'Custom parts':'Download BOM'}</a>`).join(''):''}
     ${v.bioG?['cad','intake','score','door','climb'].map(k=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${k}">${k==='cad'?'View CAD':k}</a>`).join(''):''}
     ${v.history?link('archive/'+v.history+'/cad','View CAD')+['intake','score','door','climb'].map((k,j)=>link('archive/'+v.history+'/'+k,glyph('play')+['Intake','Scoring','Door','Climb'][j])).join(''):''}
      ${v.archive?btn('archive','Open CAD in Studio'):''}${v.studio!=null?btn('studio/'+v.studio,'Open Studio'):v.legacyF?btn('archive-f','Open in Studio'):''}

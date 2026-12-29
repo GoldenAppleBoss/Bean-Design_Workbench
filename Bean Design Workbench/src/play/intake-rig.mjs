@@ -9,9 +9,9 @@ export async function mountIntake(root,bio){
  return set
 }
 
-export async function mountedMatch(b){
+export async function mountedMatch(b,baseURI){
  const bio=b.m.id==='biobean'
- const body=bio?await robot({...b,fullCAD:true}):await loadSummit()
+ const body=bio?await robot({...b,fullCAD:true}):await loadSummit(baseURI)
  const mount=await mountIntake(body,bio)
  // Use the same alliance bumper paint as the normal match viewport.
  const tint=new T.Color(matchColors[b.team])

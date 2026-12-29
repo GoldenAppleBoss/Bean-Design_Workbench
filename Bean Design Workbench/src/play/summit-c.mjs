@@ -15,8 +15,8 @@ export function studyMode(run){
  return ['climb','high','summit'].includes(run)?'high':run==='medium'?'medium':run==='cad'?'cad':'feed'
 }
 
-export async function loadSummit(){
- const base=new URL('../assets/lowline/',document.baseURI)
+export async function loadSummit(baseURI=document.baseURI){
+ const base=new URL('../assets/lowline/',baseURI)
  const [r]=await Promise.all([
   fetch(new URL('summit-h.json',base),{cache:'no-cache'}),
   import(new URL('low-fabricated-h.js',base).href),

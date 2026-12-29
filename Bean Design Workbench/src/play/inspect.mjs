@@ -48,10 +48,11 @@ export async function inspect(){
  const revisionLabel=n=>n===3?'3.1':String(n)
  const archive=bio&&bioRevision!==currentBio,bioV2=bio&&bioRevision===2
  const catalog=bio&&!bioV2
- const title=legacySummit?'Lowline Summit · 716-body archive':archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':m?.name
+ const currentTitle=(key,name)=>window.BIO_LOCAL?name:key==='summit'?name+' · Intake R2':key==='biobean'?name+' · Recessed intake':name
+ const title=legacySummit?'Lowline Summit · 716-body archive':archive?'BioBean v'+revisionLabel(bioRevision)+' · Archive':currentTitle(id,m?.name)
  const pick=$('#robot')
  for(const k of ['op25','op26',...Object.keys(library).filter(k=>!['op25','op26'].includes(k))]){
-  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===requested?title:t.name),k,false,k===requested))
+  const t=library[k];pick.add(new Option((t.teamModel?.year||t.game)+' · '+(k===requested?title:currentTitle(k,t.name)),k,false,k===requested))
   if(k==='summit'&&!window.BIO_LOCAL)pick.add(new Option('heist · Lowline Summit · 716-body archive','summit-legacy',false,legacySummit))
  }
  pick.onchange=()=>location.search='?inspect='+encodeURIComponent(pick.value)+(document.body.classList.contains('simulation')?'&simulation=1':'')
@@ -120,9 +121,11 @@ export async function inspect(){
  }
  if(mounted){
   const prefix='2910/'+intakeKey
+  $('#filter').add(new Option(bio?'Recessed intake and transfer':'Intake R2 and transfer','installed-intake'))
   const a=document.createElement('a')
   a.href=prefix+'.step.gz';a.download='';a.textContent='Deployed intake STEP.gz'
-  $('#sources').insertAdjacentHTML('afterbegin','<p>2910 intake and transfer · '+(bio?'BioBean':'Lowline')+'. STEP and inventory cover the deployed subassembly. Faceted STEP exports visible geometry in its current pose.</p>'+link(prefix+'.csv','Intake inventory')+link('2910/REVIEW.md','Integration review'))
+  const revision=bio?'BioBean v'+revisionLabel(bioRevision)+' · Recessed guides':'Lowline Summit H · Intake R2 · WCP-0941 and REV-41-3336'
+  $('#sources').insertAdjacentHTML('afterbegin','<p>'+revision+'. STEP and inventory cover the deployed 2910-derived intake and transfer. Faceted STEP exports visible geometry in its current pose.</p>'+link(prefix+'.csv','Intake inventory')+link('2910/REVIEW.md','Integration review'))
   $('#sources').prepend(a)
   button('#tools','Intake STEP',()=>a.click(),'Download the deployed intake subassembly (.step.gz)')
  }
@@ -524,11 +527,12 @@ export async function inspect(){
  }
  function list(){
   const host=$('#list'),frag=document.createDocumentFragment(),q=$('#find').value.trim().toLowerCase(),k=$('#filter').selectedIndex
-  const data=summit?(k===0?parts:parts.filter(p=>k===1?p.bought:!p.bought)):catalog?(k===0?parts:parts.filter(p=>k===1?p.supplier:k===2?p.native:!p.supplier&&!p.native)):
+  const data=mounted&&$('#filter').value==='installed-intake'?parts.filter(p=>p.r.installedIntake):
+   summit?(k===0?parts:parts.filter(p=>k===1?p.bought:!p.bought)):catalog?(k===0?parts:parts.filter(p=>k===1?p.supplier:k===2?p.native:!p.supplier&&!p.native)):
    [parts,parts.filter(p=>p.code&&!p.bought),parts.filter(p=>p.bought),parts.filter(p=>!p.sheet&&!p.r.upload),parts.filter(p=>Math.abs(p.error)>3),sheets,bom][k]
   const sets=new Map();let n=0
   for(const p of data){
-   if(q&&![p.label,p.group,p.code,p.sheet?.code,p.title,p.r?.mat??p.mat,p.sheet?.mat,p.r?.review?.[1],p.supplier,p.native].join(' ').toLowerCase().includes(q))continue
+   if(q&&![p.label,p.group,p.code,p.sheet?.code,p.title,p.r?.mat??p.mat,p.sheet?.mat,p.r?.review?.[1],p.r?.sku,p.r?.studyId,p.r?.installedIntake&&intakeKey==='lowline'?'Intake R2':'',p.supplier,p.native].join(' ').toLowerCase().includes(q))continue
    if(!sets.has(p.group))sets.set(p.group,[])
    sets.get(p.group).push(p);n++
   }

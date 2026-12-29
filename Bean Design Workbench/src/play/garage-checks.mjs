@@ -21,7 +21,8 @@ assert.equal(data.lowline.all.length,7)
 const summit=data.lowline.current
 assert.equal(summit.id,'summit')
 assert.equal(summit.label,'Lowline Summit H')
-assert.equal(summit.count,JSON.parse(read('../../dist/assets/lowline/summit-h.json')).parts.length)
+assert.equal(summit.count,1237)
+assert.equal(data.biobean.current.count,2171)
 assert.deepEqual(Array.from(summit.clips,c=>c[5].url).sort(),['assets/lowline/summit-h.html?run=feed','assets/lowline/summit-h.html?run=high'])
 const pinned=families(ctx.Hub,fixtures,library,{families:{lowline:{active:'h2'}},studio:{}}).lowline
 assert.equal(listingVersion(pinned,'mine','',library).id,'h2')
@@ -80,6 +81,16 @@ for(const v of projectCovers){
 }
 console.log(Object.keys(library).length,'roster entries and',projectCovers.length,'distinct project and archive covers checked.')
 const clips=versions.flatMap(v=>v.clips||[])
+for(const [key] of clips){
+ const name=key+'.png'
+ const png=read('../covers/'+name)
+ const digest=createHash('sha256').update(png).digest('hex').slice(0,12)
+ assert.equal(ctx.Hub.projectCover(key),'assets/robots/covers/'+name+'?v='+digest)
+ assert(!pngHashes.has(digest),'Duplicate motion preview '+key)
+ assert.equal(png.readUInt32BE(16),1024)
+ assert.equal(png.readUInt32BE(20),768)
+ pngHashes.add(digest)
+}
 assert.deepEqual(clips.map(c=>c[0]).sort(),Array.from(ctx.Hub.clips,c=>c[0]).sort())
 assert.equal(new Set(clips.map(c=>c[0])).size,clips.length)
 assert.equal(data.dumper.current.id,'dumper')
