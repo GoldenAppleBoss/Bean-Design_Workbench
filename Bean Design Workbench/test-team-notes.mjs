@@ -21,7 +21,8 @@ const rows = (zip,key)=>Buffer.from(zip[key]).toString().trim().split('\n').map(
 const byId = (zip,key)=>new Map(rows(zip,key).map(r=>[r.id,r]))
 const tide = JSON.parse(read('src/hightide-notes.json'))
 const mad = JSON.parse(read('src/madtown-notes.json'))
-const notes = [...tide,...mad]
+const poofs = JSON.parse(read('src/team254-notes.json'))
+const notes = [...tide,...mad,...poofs]
 const claims = byId(archive,'agent/claims.jsonl'), units = byId(archive,'agent/retrieval_units.jsonl')
 const groups = byId(archive,'agent/publication_versions.jsonl')
 const source = byId(archive,'data/technical_mechanisms.jsonl')
@@ -35,6 +36,15 @@ assert.equal(new Set(tide.map(n=>n.robot_id)).size,3)
 assert.deepEqual(new Set(mad.map(n=>n.robot_id)),new Set(['2023-1323','2024-1323','2025-1323','2026-1323']))
 assert.equal(db.robots.length,counts.robot_packets)
 assert.equal(Object.keys(archive).filter(k=>k.startsWith('agent/robot_packets/')&&k.endsWith('.json')).length,counts.robot_packets)
+assert.deepEqual(rows(archive,'data/binder_sources.jsonl'),db.binderSources)
+const team254 = ['2023-254','2024-254','2025-254','2026-254']
+assert.deepEqual(new Set(poofs.map(n=>n.robot_id)),new Set(team254))
+for(const id of team254)for(const section of ['intake','scoring','drivetrain'])
+  assert(poofs.some(n=>n.robot_id===id&&n.subsystem===section),id+' '+section)
+const official = db.binderSources.find(x=>x.robot_id==='2026-254'&&x.format==='pdf')
+assert(official && official.pages===28 && official.sha256.startsWith(official.id))
+assert(db.binderSources.some(x=>x.id==='discussion-2542026'))
+assert.equal(db.robots.find(x=>x.id==='2026-254').robot,'OVERLOAD')
 const references = rows(archive,'data/sources.jsonl')
 assert.deepEqual(references,db.sources)
 const more = db.robots.filter(r=>r.id==='2026-1323')
@@ -59,7 +69,18 @@ for(const n of notes) {
   assert.equal(version[0].label,n.version_label)
   assert.deepEqual(groups.get(version[0].id),version[0])
   const id = n.id+':construction'
-  if(mad.includes(n)){
+  if(poofs.includes(n)&&n.binder_id){
+    const pub=packet.technical_publications.find(x=>x.id===n.binder_id)
+    assert.deepEqual(pub,db.binderSources.find(x=>x.id===n.binder_id))
+    assert.equal(pub.robot_id,n.robot_id)
+    assert(packet.binder_audit.reviewed_source_ids.includes(pub.id))
+    assert(edges.some(([a,r,b])=>a==='publication/'+pub.id&&r==='documents'&&b===id))
+    for(const ref of n.page_references){
+      assert(pub.reviewed_pdf_pages.includes(ref.pdf_page))
+      assert.equal(ref.url,pub.url+'#page='+ref.pdf_page)
+    }
+  }
+  if(mad.includes(n)||poofs.includes(n)){
     assert.deepEqual(packet.dossier,db.robots.find(r=>r.id===n.robot_id))
     for(const [sub,text] of Object.entries(packet.dossier.subsystems))
       assert.equal(units.get(n.robot_id+':dossier:'+sub).text,text)
@@ -69,7 +90,7 @@ for(const n of notes) {
       assert(source && packet.dossier.source_ids.includes(source.id))
       assert(edges.some(([a,r,b])=>a===id&&r==='source'&&b==='source/'+source.id),url)
     }
-    if(n.year===2026 && n.subsystem!=='controls'){
+    if(n.robot_id==='2026-1323' && n.subsystem!=='controls'){
       for(const x of [n,claims.get(id),units.get(id)])
         assert.equal(x.evidence_type??x.evidence,'community_observation_unverified')
     }

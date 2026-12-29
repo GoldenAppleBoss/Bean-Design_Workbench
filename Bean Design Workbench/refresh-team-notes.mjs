@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {gunzipSync,gzipSync} from 'node:zlib'
+import {refreshTeam254} from './team254-publications.mjs'
 import {addMadTownPacket,refreshMadTownSummary} from './madtown-packet.mjs'
 import {vault} from './vault.mjs'
 
@@ -45,7 +46,7 @@ const lines = path => text(path).trimEnd().split('\n').map(line=>JSON.parse(line
 const save = (path,rows) => {
   tree[path] = Buffer.from(rows.map(row=>JSON.stringify(row)).join('\n')+'\n')
 }
-const mirrors = {sources:'sources',technicalNotes:'technical_mechanisms',robots:'robot_dossiers',
+const mirrors = {binderSources:'binder_sources',sources:'sources',technicalNotes:'technical_mechanisms',robots:'robot_dossiers',
   binderAudit:'binder_audit',dossierReviews:'dossier_research_reviews'}
 for (const [key,file] of Object.entries(mirrors))
   assert.deepEqual(db[key],lines('data/'+file+'.jsonl'),file)
@@ -53,7 +54,8 @@ assert.deepEqual(db.agentManifest,JSON.parse(text('agent/manifest.json')))
 const claims = lines('agent/claims.jsonl'), units = lines('agent/retrieval_units.jsonl')
 const versions = lines('agent/publication_versions.jsonl')
 const tide = load('hightide-notes.json'), mad = load('madtown-notes.json')
-const notes = [...tide,...mad]
+const poofs = load('team254-notes.json')
+const notes = [...tide,...mad,...poofs]
 const coverage = lines('data/evidence_coverage.jsonl')
 const catalog = JSON.parse(text('data/source_library.json'))
 addMadTownPacket(db,tree,mad.filter(n=>n.robot_id==='2026-1323'))
@@ -65,13 +67,14 @@ const evidence = {construction:'team_publication_paraphrase',
   team_stated_reason:'team_reason_or_boundary_paraphrase',engineering_analysis:'analyst_inference',
   recommended_validation:'proposed_test_not_performed',limitations:'evidence_boundary'}
 for (const n of notes) {
-  const team = mad.includes(n) ? '1323' : '4414'
-  assert.match(n.id,/^(1323-202[3456]|4414-202[456])-[a-z0-9-]+$/)
+  const team = poofs.includes(n) ? '254' : mad.includes(n) ? '1323' : '4414'
+  assert.match(n.id,/^(254-202[3456]|1323-202[3456]|4414-202[456])-[a-z0-9-]+$/)
   assert.equal(n.robot_id,n.year+'-'+team)
   assert(n.id.startsWith(team+'-'+n.year+'-'))
-  assert.equal(n.binder_id,null)
+  if(!poofs.includes(n))assert.equal(n.binder_id,null)
   for(const k of [...fields,'version_label','title','subsystem','evidence_type','source_url']) assert(n[k]?.trim(),n.id+' '+k)
-  for(const k of ['image_ids','pdf_pages','page_references']) assert.deepEqual(n[k],[])
+  assert.deepEqual(n.image_ids,[])
+  if(!n.binder_id)for(const k of ['pdf_pages','page_references'])assert.deepEqual(n[k],[])
   assert(Array.isArray(n.additional_sources))
   for(const url of [n.source_url,...n.additional_sources]) assert.match(url,/^https:\/\//)
 }
@@ -96,20 +99,22 @@ for(const robot of unique(notes.map(n=>n.robot_id))) {
   assert.deepEqual(p.source_review,review)
   assert.deepEqual(p.binder_audit,audit)
   const isMad = r.team===1323
-  const reviewTag = (isMad?'MadTown':'HighTide')+' thread review · '
+  const is254 = r.team===254
+  const reviewTag = (is254?'Team 254':isMad?'MadTown':'HighTide')+' thread review · '
   const additions = notes.filter(n=>n.robot_id===robot)
   for(const n of additions) {
     const {id,robot_id,year,subsystem,version_label,source_url,additional_sources,
       page_references,image_ids,binder_id,limitations} = n
     const urls = unique([source_url,...additional_sources])
-    if (isMad) {
+    if (isMad || is254) {
       for (const url of urls) {
         let src = db.sources.find(row=>row.url===url)
         if (!src) {
           const key = createHash('sha256').update(url).digest('hex').slice(0,16)
           assert(!db.sources.some(row=>row.id===key))
           src = {id:key,url,title:url===source_url ? n.title : url,
-            kind:new URL(url).hostname.endsWith('chiefdelphi.com')?'forum_discussion':'technical_interview',
+            kind:new URL(url).hostname.endsWith('chiefdelphi.com')?'forum_discussion':
+              url.endsWith('.pdf')?'team_release':new URL(url).hostname==='github.com'?'source_code':'technical_interview',
             review_basis:'Selected source for '+robot+'. Read the linked note for attribution and limits.',
             retrieved_on:'2026-12-29'}
           db.sources.push(src)
@@ -161,8 +166,9 @@ for(const robot of unique(notes.map(n=>n.robot_id))) {
       .flatMap(x=>[x.source_url,...x.additional_sources]))
     upsert(versions,v)
   }
-  if (isMad) {
-    refreshMadTownSummary(r,review,additions,units)
+  if (isMad || is254) {
+    if(is254)refreshTeam254(db,p,r,audit,review,additions,units)
+    else refreshMadTownSummary(r,review,additions,units)
     const common = {year:r.year,robot,robot_packet:path,required_game_context:'docs/game_'+r.year+'.md',
       subsystem:null,evidence:'source_review_with_separate_interpretation'}
     const locator = {file:'data/dossier_research_reviews.jsonl',robot_id:robot}
