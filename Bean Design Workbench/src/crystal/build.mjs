@@ -23,7 +23,8 @@ for(const part of model.make()){
  }
 }
 fs.writeFileSync('dist/play/strata.bin',gzipSync(new Int16Array(records),{level:9}))
-const inline=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(((?:#tree\/[\w%:./-]+|#image=[a-f0-9]+))\)/g,'<a href="$2">$1</a>').replace(/`([^`]+)`/g,'<code>$1</code>')
+const inline=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(((?:#tree\/[\w%:./-]+|#image=[a-f0-9]+))\)/g,'<a href="$2">$1</a>').replace(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g,'<a target="_blank" rel="noopener" href="$2">$1</a>').replace(/\[([^\]]+)\]\((?!#)[^)]+\)/g,'$1').replace(/`([^`]+)`/g,'<code>$1</code>')
+// Web links open in a new tab. Paths beside onyx.md do not exist in dist, so only their label stays.
 export const record=guide.split(/^## /m).slice(1).map((section,i)=>{
  const [heading,...blocks]=section.trim().split(/\n\n+/);
  const content=blocks.map(b=>{

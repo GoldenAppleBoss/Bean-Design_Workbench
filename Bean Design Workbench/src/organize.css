@@ -237,7 +237,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .strata-plan input[type=checkbox]{width:auto;margin:0}
 .strata-plan h3{font-size:16px;margin:16px 0 4px}
 .strata-plan p{font-size:14px;margin:6px 0}
-.strata-notes{margin:20px 0 48px;line-height:1.65;font-size:14px}
+.strata-notes{overflow-wrap:anywhere;margin:20px 0 48px;line-height:1.65;font-size:14px}
 .strata-notes details{padding:16px;border-top:1px solid var(--line)}
 .strata-notes summary{font-weight:600;font-size:16px;cursor:pointer}
 .strata-notes a{color:inherit;text-decoration:underline;text-underline-offset:3px}
@@ -245,7 +245,7 @@ body .root-crumb :is(i,#bean-page-name){display:none}
 .strata-notes li{margin:8px 0}
 .strata-table{overflow:auto}
 .strata-table table{width:100%;border-collapse:collapse}
-.strata-table td,.strata-table th{padding:8px 16px;text-align:left;vertical-align:top;white-space:normal;min-width:132px;border-bottom:1px solid var(--line)}
+.strata-table td,.strata-table th{overflow-wrap:normal;padding:8px 16px;text-align:left;vertical-align:top;white-space:normal;min-width:132px;border-bottom:1px solid var(--line)}
 .strata-table th{background:var(--soft)}
 
 .model-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
