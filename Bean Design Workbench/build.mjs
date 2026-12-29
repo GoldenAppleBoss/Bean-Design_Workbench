@@ -135,6 +135,7 @@ const css =
     .map((k) => themed(read(k + ".css")))
     .join("\n") +
   "\n" +
+  read("tokens.css") +
   read("theme.css") +
   "\n" +
   read("studies.css") +
@@ -213,7 +214,8 @@ for (const n of fs.readdirSync("dist"))
 
 // Lightning's binary assets are the supplied lossless gzip streams.
 for (const f of ["index.html", "app.js", "review.js", "review.css"]) {
-  const data = read("lightning/" + f);
+  const data =
+    (f === "review.css" ? read("tokens.css") : "") + read("lightning/" + f);
   fs.writeFileSync(
     "dist/play/lightning/" + f,
     f === "app.js"

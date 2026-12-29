@@ -215,7 +215,10 @@ for (let [f, out] of [["step", "step"]])
     outfile: dst + out + ".js",
     legalComments: "eof",
   });
-for (let f of ["index.html", "style.css"]) fs.copyFileSync(f, dst + f);
+fs.copyFileSync("index.html", dst + "index.html");
+const tokens = fs.readFileSync(base + "src/tokens.css", "utf8");
+for (let f of ["style.css", "season.css", "inspect.css"])
+  fs.writeFileSync(dst + f, tokens + fs.readFileSync(f, "utf8"));
 // Remove trailing spaces in the generated Three shader source.
 fs.writeFileSync(
   dst + "step.js",
@@ -251,7 +254,6 @@ esbuild.buildSync({
   outfile: dst + "season.js",
   legalComments: "eof",
 });
-fs.copyFileSync("season.css", dst + "season.css");
 fs.writeFileSync(
   dst + "simulation.html",
   fs
@@ -336,7 +338,6 @@ for (const code of ["op25", "op26"])
     gzipSync(fs.readFileSync(code + ".json")),
   );
 fs.copyFileSync("onyx-match.bin", dst + "onyx-match.bin");
-fs.copyFileSync("inspect.css", dst + "inspect.css");
 fs.writeFileSync(
   dst + "inspect.html",
   fs
