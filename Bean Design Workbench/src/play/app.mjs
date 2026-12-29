@@ -1106,7 +1106,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           .map(
             ({ i }, n) =>
               ["Traversal", "High", "Low"][n] +
-              (sim.bots[i].hanging && !sim.bots[i].job ? " ✓" : " …"),
+              (sim.bots[i].hanging && !sim.bots[i].job ? " done" : " climbing"),
           )
           .join(" · ") +
         " · " +
@@ -1185,7 +1185,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     if (!$("#stat").hidden)
       $("#stat").innerHTML =
         `${Math.round(fps)} fps · ${physicsHz} Hz physics · ${sim.physics.steps} steps &nbsp; #${seed}<br>${sim.bots.map((b) => short(b.i) + " &nbsp; " + b.action + " · " + Math.hypot(b.vx, b.vy).toFixed(1) + " m/s · " + b.mass.toFixed(1) + " kg · " + (key === "rebuilt" ? "push " + Math.round(b.pushN) + " N · " : "") + Math.round(b.effort || 0) + " N" + (b.slipping ? " · slip" : "") + " · " + b.omega.toFixed(2) + " rad/s · " + (b.measuredAlpha || 0).toFixed(1) + " rad/s² · " + b.inertia.toFixed(2) + " kg·m² · " + (b.inertia * b.omega).toFixed(1) + " N·m·s · " + Math.round(b.turnTorque || 0) + " N·m" + (b.pushLimited ? " · limited" : "")).join("<br>")}`;
-    $("#controls").style.color = pad ? "#7ee6bb" : "";
+    $("#controls").style.color = pad ? "var(--action)" : "";
   }
   function winner() {
     let d = sim.total(0) - sim.total(1);

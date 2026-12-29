@@ -43,7 +43,7 @@ export function touchDrive(field, keys, pressed) {
   box.id = "caveTouch";
   box.hidden = true;
   box.innerHTML = `<div><div id="joy" role="group" aria-label="Drive stick"><span></span></div>
- <div class="turn"><button aria-label="Turn left" data-code="KeyJ">↶</button><button aria-label="Turn right" data-code="KeyL">↷</button></div></div>
+ <div class="turn"><button aria-label="Turn left" data-code="KeyJ"><i class="ic ic-undo" aria-hidden="true"></i></button><button aria-label="Turn right" data-code="KeyL"><i class="ic ic-redo" aria-hidden="true"></i></button></div></div>
  <div class="caveKeys">${[
    ["U", "L1"],
    ["I", "L2"],
