@@ -1,389 +1,393 @@
 step_order,component,family,motion_group,volume_mm3,step_sha256
-1,2910 solid 0,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-2,2910 solid 1,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-3,2910 solid 3,2910 retained or adapted,input,663.14027,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-4,2910 solid 5,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-5,2910 solid 6,2910 retained or adapted,input,243.75090,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-6,2910 solid 7,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-7,2910 solid 12,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-8,2910 solid 14,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-9,2910 solid 15,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-10,2910 solid 16,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-11,2910 solid 17,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-12,2910 solid 18,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-13,2910 solid 19,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-14,2910 solid 20,2910 retained or adapted,input,226.27293,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-15,2910 solid 21,2910 retained or adapted,fixed,198023.47892,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-16,2910 solid 22,2910 retained or adapted,input,401.81158,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-17,2910 solid 23,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-18,2910 solid 24,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-19,2910 solid 25,2910 retained or adapted,input,276.94865,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-20,2910 solid 26,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-21,2910 solid 27,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-22,2910 solid 28,2910 retained or adapted,input,12539.33191,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-23,2910 solid 31,2910 retained or adapted,input,779.29536,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-24,2910 solid 32,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-25,2910 solid 35,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-26,2910 solid 36,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-27,2910 solid 37,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-28,2910 solid 38,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-29,2910 solid 39,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-30,2910 solid 40,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-31,2910 solid 41,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-32,2910 solid 43,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-33,2910 solid 44,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-34,2910 solid 46,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-35,2910 solid 48,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-36,2910 solid 49,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-37,2910 solid 50,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-38,2910 solid 51,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-39,2910 solid 52,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-40,2910 solid 53,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-41,2910 solid 54,2910 retained or adapted,input,128.37318,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-42,2910 solid 55,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-43,2910 solid 56,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-44,2910 solid 57,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-45,2910 solid 58,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-46,2910 solid 59,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-47,2910 solid 60,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-48,2910 solid 61,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-49,2910 solid 62,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-50,2910 solid 63,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-51,2910 solid 64,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-52,2910 solid 65,2910 retained or adapted,input,1147.11824,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-53,2910 solid 66,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-54,2910 solid 67,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-55,2910 solid 68,2910 retained or adapted,input,1428.79590,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-56,2910 solid 69,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-57,2910 solid 70,2910 retained or adapted,input,128.37318,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-58,2910 solid 71,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-59,2910 solid 74,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-60,2910 solid 75,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-61,2910 solid 76,2910 retained or adapted,input,12539.33191,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-62,2910 solid 77,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-63,2910 solid 78,2910 retained or adapted,input,663.14027,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-64,2910 solid 80,2910 retained or adapted,input,2470.77245,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-65,2910 solid 81,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-66,2910 solid 82,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-67,2910 solid 83,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-68,2910 solid 84,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-69,2910 solid 85,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-70,2910 solid 86,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-71,2910 solid 87,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-72,2910 solid 88,2910 retained or adapted,input,128.37318,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-73,2910 solid 89,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-74,2910 solid 90,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-75,2910 solid 91,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-76,2910 solid 92,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-77,2910 solid 93,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-78,2910 solid 94,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-79,2910 solid 95,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-80,2910 solid 96,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-81,2910 solid 97,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-82,2910 solid 98,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-83,2910 solid 99,2910 retained or adapted,input,1147.11824,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-84,2910 solid 100,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-85,2910 solid 101,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-86,2910 solid 102,2910 retained or adapted,input,1428.79590,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-87,2910 solid 103,2910 retained or adapted,input,36.02297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-88,2910 solid 104,2910 retained or adapted,input,128.37318,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-89,2910 solid 106,2910 retained or adapted,input,290.04278,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-90,2910 solid 107,2910 retained or adapted,input,278.48629,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-91,2910 solid 109,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-92,2910 solid 111,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-93,2910 solid 112,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-94,2910 solid 113,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-95,2910 solid 114,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-96,2910 solid 115,2910 retained or adapted,input,276.94865,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-97,2910 solid 116,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-98,2910 solid 118,2910 retained or adapted,input,290.04278,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-99,2910 solid 120,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-100,2910 solid 121,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-101,2910 solid 123,2910 retained or adapted,input,401.81158,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-102,2910 solid 124,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-103,2910 solid 125,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-104,2910 solid 128,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-105,2910 solid 129,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-106,2910 solid 131,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-107,2910 solid 132,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-108,2910 solid 134,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-109,2910 solid 135,2910 retained or adapted,input,663.14027,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-110,2910 solid 136,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-111,2910 solid 137,2910 retained or adapted,input,1483.33416,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-112,2910 solid 138,2910 retained or adapted,input,4104.94417,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-113,2910 solid 140,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-114,2910 solid 141,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-115,2910 solid 142,2910 retained or adapted,input,667.13844,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-116,2910 solid 143,2910 retained or adapted,input,779.29536,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-117,2910 solid 147,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-118,2910 solid 148,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-119,2910 solid 149,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-120,2910 solid 150,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-121,2910 solid 152,2910 retained or adapted,input,663.14027,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-122,2910 solid 155,2910 retained or adapted,input,276.94865,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-123,2910 solid 156,2910 retained or adapted,fixed,198023.47894,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-124,2910 solid 157,2910 retained or adapted,input,226.27293,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-125,2910 solid 158,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-126,2910 solid 160,2910 retained or adapted,input,724.16344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-127,2910 solid 161,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-128,2910 solid 163,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-129,2910 solid 164,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-130,2910 solid 165,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-131,2910 solid 166,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-132,2910 solid 167,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-133,2910 solid 168,2910 retained or adapted,input,90588.77517,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-134,2910 solid 169,2910 retained or adapted,input,194.88097,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-135,2910 solid 170,2910 retained or adapted,input,50.85955,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-136,2910 solid 171,2910 retained or adapted,input,7667.40961,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-137,2910 solid 172,2910 retained or adapted,input,2105.86350,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-138,2910 solid 173,2910 retained or adapted,input,194.88097,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-139,2910 solid 174,2910 retained or adapted,input,7667.40961,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-140,2910 solid 175,2910 retained or adapted,input,50.85955,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-141,2910 solid 176,2910 retained or adapted,input,2105.86350,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-142,2910 solid 177,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-143,2910 solid 178,2910 retained or adapted,input,113713.84541,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-144,2910 solid 179,2910 retained or adapted,input,46971.05931,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-145,2910 solid 180,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-146,2910 solid 181,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-147,2910 solid 182,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-148,2910 solid 183,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-149,2910 solid 184,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-150,2910 solid 185,2910 retained or adapted,input,12539.33191,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-151,2910 solid 186,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-152,2910 solid 187,2910 retained or adapted,input,113713.84541,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-153,2910 solid 188,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-154,2910 solid 189,2910 retained or adapted,input,194.88097,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-155,2910 solid 190,2910 retained or adapted,input,2105.86350,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-156,2910 solid 191,2910 retained or adapted,input,50.85955,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-157,2910 solid 192,2910 retained or adapted,input,7667.40961,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-158,2910 solid 193,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-159,2910 solid 194,2910 retained or adapted,input,90588.77517,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-160,2910 solid 195,2910 retained or adapted,input,46971.05931,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-161,2910 solid 196,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-162,2910 solid 197,2910 retained or adapted,input,50.85955,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-163,2910 solid 198,2910 retained or adapted,input,7667.40961,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-164,2910 solid 199,2910 retained or adapted,input,2105.86350,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-165,2910 solid 200,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-166,2910 solid 201,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-167,2910 solid 202,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-168,2910 solid 203,2910 retained or adapted,input,194.88097,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-169,2910 solid 204,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-170,2910 solid 206,2910 retained or adapted,input,18306.04506,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-171,2910 solid 207,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-172,2910 solid 208,2910 retained or adapted,input,175.02553,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-173,2910 solid 209,2910 retained or adapted,input,12539.33191,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-174,2910 solid 211,2910 retained or adapted,input,276.94865,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-175,2910 solid 212,2910 retained or adapted,input,546.98518,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-176,2910 solid 214,2910 retained or adapted,input,220.40875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-177,2910 solid 215,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-178,2910 solid 216,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-179,2910 solid 217,2910 retained or adapted,input,977.35188,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-180,2910 solid 218,2910 retained or adapted,input,977.35188,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-181,2910 solid 219,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-182,2910 solid 220,2910 retained or adapted,input,4008.78118,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-183,2910 solid 221,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-184,2910 solid 222,2910 retained or adapted,input,76439.90215,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-185,2910 solid 223,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-186,2910 solid 224,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-187,2910 solid 225,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-188,2910 solid 226,2910 retained or adapted,input,76439.90244,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-189,2910 solid 227,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-190,2910 solid 228,2910 retained or adapted,input,4008.78118,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-191,2910 solid 229,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-192,2910 solid 230,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-193,2910 solid 231,2910 retained or adapted,input,4008.78118,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-194,2910 solid 232,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-195,2910 solid 233,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-196,2910 solid 234,2910 retained or adapted,input,4008.78118,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-197,2910 solid 235,2910 retained or adapted,input,336.56384,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-198,2910 solid 236,2910 retained or adapted,input,199.93808,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-199,2910 solid 237,2910 retained or adapted,input,53923.10348,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-200,2910 solid 238,2910 retained or adapted,input,140086.04737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-201,2910 solid 239,2910 retained or adapted,input,139433.82436,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-202,2910 solid 242,2910 retained or adapted,input,452.71893,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-203,2910 solid 243,2910 retained or adapted,input,48999.96868,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-204,2910 solid 246,2910 retained or adapted,input,11187.78236,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-205,2910 solid 247,2910 retained or adapted,input,7256.14713,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-206,2910 solid 248,2910 retained or adapted,input,6986.45141,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-207,2910 solid 253,2910 retained or adapted,input,48999.96868,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-208,2910 solid 256,2910 retained or adapted,input,52167.37281,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-209,2910 solid 257,2910 retained or adapted,input,1771.74309,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-210,2910 solid 258,2910 retained or adapted,input,265867.37685,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-211,2910 solid 259,2910 retained or adapted,input,372603.49636,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-212,Keeper R rail,receiver keeper,fixed,15313.07424,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-213,Keeper L rail,receiver keeper,fixed,15313.07424,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-214,Keeper Rear sheet,receiver keeper,fixed,65194.96663,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-215,Keeper Front sheet,receiver keeper,fixed,27742.39297,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-216,L Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-217,L H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-218,L H shaft spacer,carrier and drive hardware,input,54.19247,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-219,L X60 face screw 0,carrier and drive hardware,fixed,141.49733,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-220,L X60 face washer 0,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-221,L X60 button head 0,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-222,L X60 face screw 1,carrier and drive hardware,fixed,141.49733,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-223,L X60 face washer 1,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-224,L X60 button head 1,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-225,L X60 face screw 2,carrier and drive hardware,fixed,141.49733,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-226,L X60 face washer 2,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-227,L X60 button head 2,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-228,L X60 face screw 3,carrier and drive hardware,fixed,141.49733,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-229,L X60 face washer 3,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-230,L X60 button head 3,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-231,L Low drive web,carrier and drive hardware,fixed,47201.97351,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-232,L Low pivot barrel,carrier and drive hardware,fixed,18100.43328,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-233,L Low post,carrier and drive hardware,fixed,41216.00000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-234,L Low brace,carrier and drive hardware,fixed,21850.00000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-235,L Low weld pad,carrier and drive hardware,fixed,609.45000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-236,R Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-237,R H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-238,R H shaft spacer,carrier and drive hardware,input,54.19247,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-239,R X60 face screw 0,carrier and drive hardware,fixed,141.52875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-240,R X60 face washer 0,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-241,R X60 button head 0,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-242,R X60 face screw 1,carrier and drive hardware,fixed,141.52875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-243,R X60 face washer 1,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-244,R X60 button head 1,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-245,R X60 face screw 2,carrier and drive hardware,fixed,141.52875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-246,R X60 face washer 2,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-247,R X60 button head 2,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-248,R X60 face screw 3,carrier and drive hardware,fixed,141.52875,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-249,R X60 face washer 3,carrier and drive hardware,fixed,40.99778,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-250,R X60 button head 3,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-251,R Low drive web,carrier and drive hardware,fixed,47226.76447,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-252,R Low pivot barrel,carrier and drive hardware,fixed,18100.43328,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-253,R Low post,carrier and drive hardware,fixed,41216.00000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-254,R Low brace,carrier and drive hardware,fixed,21850.00000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-255,R Low weld pad,carrier and drive hardware,fixed,609.45000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-256,H through axle tapped M5,carrier and drive hardware,input,26467.91811,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-257,H hollow drum,carrier and drive hardware,input,80994.02361,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-258,H bonded traction sleeve,carrier and drive hardware,input,86219.44449,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-259,L H bonded end insert,carrier and drive hardware,input,27245.65864,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-260,L H M5 axial thread,carrier and drive hardware,input,265.07188,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-261,L H inner race washer,carrier and drive hardware,input,231.97913,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-262,L H M5 socket head,carrier and drive hardware,input,283.72509,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-263,L W 10mm shoulder,carrier and drive hardware,input,1178.09725,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-264,L W M8 thread,carrier and drive hardware,input,904.77868,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-265,L W inboard flange,carrier and drive hardware,input,488.58049,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-266,L W bearing 1,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-267,L W bearing 2,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-268,L W inner spacer,carrier and drive hardware,input,252.96104,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-269,L W washer,carrier and drive hardware,input,398.10262,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-270,L W locknut,carrier and drive hardware,input,992.80611,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-271,L transfer belt N W H,carrier and drive hardware,input,14801.29814,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-272,R H bonded end insert,carrier and drive hardware,input,27245.65864,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-273,R H M5 axial thread,carrier and drive hardware,input,265.07188,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-274,R H inner race washer,carrier and drive hardware,input,231.97913,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-275,R H M5 socket head,carrier and drive hardware,input,283.72509,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-276,R W 10mm shoulder,carrier and drive hardware,input,1178.09725,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-277,R W M8 thread,carrier and drive hardware,input,904.77868,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-278,R W inboard flange,carrier and drive hardware,input,488.58049,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-279,R W bearing 1,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-280,R W bearing 2,carrier and drive hardware,input,1809.55737,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-281,R W inner spacer,carrier and drive hardware,input,252.96104,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-282,R W washer,carrier and drive hardware,input,398.10262,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-283,R W locknut,carrier and drive hardware,input,992.80611,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-284,R transfer belt N W H,carrier and drive hardware,input,14801.29814,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-285,L J stem flange,carrier and drive hardware,fixed,1346.61974,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-286,L J 6803 bearing 289.05,carrier and drive hardware,fixed,1519.74545,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-287,L J 6803 bearing 294.05,carrier and drive hardware,fixed,1519.74545,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-288,L X60 broached drive pulley,carrier and drive hardware,fixed,1429.49703,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-289,L X60 tubular pinion keeper,carrier and drive hardware,fixed,1054.36609,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-290,L X60 shaft washer,carrier and drive hardware,fixed,133.92609,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-291,L X60 retaining screw,carrier and drive hardware,fixed,92.06356,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-292,L X60 retainer button head,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-293,L J paired drive pulley,carrier and drive hardware,fixed,14773.66783,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-294,L motor belt,carrier and drive hardware,fixed,2231.22144,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-295,L T indexed eccentric,carrier and drive hardware,input,2460.33896,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-296,L T takeup bearing,carrier and drive hardware,input,1253.49547,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-297,L T retainer inner,carrier and drive hardware,input,60.67201,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-298,L T retainer outer,carrier and drive hardware,input,60.67201,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-299,L T takeup wheel,carrier and drive hardware,input,4439.70842,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-300,L side belt,carrier and drive hardware,input,5943.59168,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-301,R J stem flange,carrier and drive hardware,fixed,1346.61974,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-302,R J 6803 bearing 289.05,carrier and drive hardware,fixed,1519.74545,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-303,R J 6803 bearing 294.05,carrier and drive hardware,fixed,1519.74545,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-304,R X60 broached drive pulley,carrier and drive hardware,fixed,785.67994,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-305,R X60 tubular pinion keeper,carrier and drive hardware,fixed,1157.26731,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-306,R X60 shaft washer,carrier and drive hardware,fixed,133.92609,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-307,R X60 retaining screw,carrier and drive hardware,fixed,92.06356,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-308,R X60 retainer button head,carrier and drive hardware,fixed,141.31512,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-309,R J paired drive pulley,carrier and drive hardware,fixed,14445.33409,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-310,R motor belt,carrier and drive hardware,fixed,1673.41608,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-311,R T indexed eccentric,carrier and drive hardware,input,2460.33896,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-312,R T takeup bearing,carrier and drive hardware,input,1253.49547,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-313,R T retainer inner,carrier and drive hardware,input,60.67201,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-314,R T retainer outer,carrier and drive hardware,input,60.67201,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-315,R T takeup wheel,carrier and drive hardware,input,8395.95665,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-316,R side belt,carrier and drive hardware,input,3602.97712,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-317,R A inboard bearing carrier,carrier and drive hardware,input,4737.54282,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-318,R A stand-off 0,carrier and drive hardware,input,471.64667,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-319,R A bolt 0,carrier and drive hardware,input,483.94036,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-320,R A stand-off 1,carrier and drive hardware,input,471.64667,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-321,R A bolt 1,carrier and drive hardware,input,483.94036,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-322,R A 6803 bearing,carrier and drive hardware,input,1519.74545,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-323,R A bearing hex race,carrier and drive hardware,input,532.52287,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-324,R A bearing shoulder,carrier and drive hardware,input,95.89712,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-325,R A shortened axle,carrier and drive hardware,input,4070.08240,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-326,R A driven pulley,carrier and drive hardware,input,9422.78591,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-327,R A I chain pitch envelope,carrier and drive hardware,input,18857.64764,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-328,Fold C through shaft,carrier and drive hardware,fixed,9988.66215,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-329,Fold C hex spacer,carrier and drive hardware,fixed,1444.53206,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-330,Fold 60T input pulley pitch core,carrier and drive hardware,fixed,61970.93573,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-331,Fold C end washer,carrier and drive hardware,fixed,405.37344,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-332,Fold C axial M5 screw,carrier and drive hardware,fixed,256.97835,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-333,Fold 2910 reprofiled driven center,carrier and drive hardware,input,41962.58126,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-334,Fold belt,carrier and drive hardware,fixed,14073.75000,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-335,Fold idler slotted ear,carrier and drive hardware,fixed,1447.07828,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-336,Fold idler bearing,carrier and drive hardware,fixed,2800.63168,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-337,Fold idler pin,carrier and drive hardware,fixed,811.78754,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-338,Fold idler nut,carrier and drive hardware,fixed,590.93358,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-339,Fold idler head,carrier and drive hardware,fixed,395.84067,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-340,Divider through D shaft,carrier and drive hardware,fixed,6363.32710,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-341,Divider traction sleeve,carrier and drive hardware,fixed,32075.78135,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-342,Divider broached hollow hub,carrier and drive hardware,fixed,35735.59794,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-343,Divider upper D shoulder,carrier and drive hardware,fixed,558.79033,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-344,Divider axial keeper pin,carrier and drive hardware,fixed,23.98116,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-345,Divider keeper bolt -1,carrier and drive hardware,fixed,199.74246,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-346,Divider keeper threaded sleeve -1,carrier and drive hardware,fixed,120.59239,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-347,Divider keeper bolt head -1,carrier and drive hardware,fixed,283.72509,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-348,Divider cartridge fastener -1-1,carrier and drive hardware,fixed,136.45678,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-349,Divider cartridge fastener -11,carrier and drive hardware,fixed,136.45678,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-350,Divider keeper bolt 1,carrier and drive hardware,fixed,199.74246,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-351,Divider keeper threaded sleeve 1,carrier and drive hardware,fixed,120.59239,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-352,Divider keeper bolt head 1,carrier and drive hardware,fixed,283.72509,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-353,Divider cartridge fastener 1-1,carrier and drive hardware,fixed,136.45678,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-354,Divider cartridge fastener 11,carrier and drive hardware,fixed,136.45678,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-355,Divider keeper pedestal,carrier and drive hardware,fixed,10545.48490,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-356,Divider journal,carrier and drive hardware,fixed,801.52770,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-357,Divider 12 to 1 gearbox housing envelope,carrier and drive hardware,fixed,53516.67288,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-358,Divider X44 motor envelope,carrier and drive hardware,fixed,77547.07306,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-359,Recessed hinge bolt 133,carrier and drive hardware,input,353.48550,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-360,Recessed hinge bolt 145,carrier and drive hardware,input,353.48550,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-361,Recessed hinge bolt 33,carrier and drive hardware,input,353.48550,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-362,Relieved 2910 link 254,carrier and drive hardware,input,251904.34876,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-363,L Guide fixed saddle and blade,carrier and drive hardware,input,16786.26700,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-364,L Guide deployed stop M6 shoulder,carrier and drive hardware,input,2068.88013,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-365,L Guide compression spacer 0,carrier and drive hardware,input,484.06052,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-366,L Guide tie screw 0,carrier and drive hardware,input,235.95324,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-367,L Guide tie head 0,carrier and drive hardware,input,61.77157,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-368,L Guide compression spacer 1,carrier and drive hardware,input,484.06052,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-369,L Guide tie screw 1,carrier and drive hardware,input,235.95324,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-370,L Guide tie head 1,carrier and drive hardware,input,61.77157,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-371,L Guide servo angle,carrier and drive hardware,input,15562.59055,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-372,L Guide servo housing envelope,carrier and drive hardware,input,26727.83009,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-373,L Guide horn,carrier and drive hardware,guide,778.84100,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-374,L Guide forward blade,carrier and drive hardware,guide,32713.16386,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-375,R Guide fixed saddle and blade,carrier and drive hardware,input,16786.26700,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-376,R Guide deployed stop M6 shoulder,carrier and drive hardware,input,2068.88013,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-377,R Guide compression spacer 0,carrier and drive hardware,input,484.06052,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-378,R Guide tie screw 0,carrier and drive hardware,input,235.95324,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-379,R Guide tie head 0,carrier and drive hardware,input,61.77157,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-380,R Guide compression spacer 1,carrier and drive hardware,input,484.06052,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-381,R Guide tie screw 1,carrier and drive hardware,input,235.95324,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-382,R Guide tie head 1,carrier and drive hardware,input,61.77157,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-383,R Guide servo angle,carrier and drive hardware,input,15562.59055,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-384,R Guide servo housing envelope,carrier and drive hardware,input,26727.83009,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-385,R Guide horn,carrier and drive hardware,guide,778.84100,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-386,R Guide forward blade,carrier and drive hardware,guide,32713.16386,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-387,Spring shoe,carrier and drive hardware,fixed,42949.64013,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
-388,Shoe seat,carrier and drive hardware,fixed,31976.39634,c996faa0cd38ba7ecde7c56f403f0590585eabe3fa8d3000677a29702acfc447
+1,2910 solid 0,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+2,2910 solid 1,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+3,2910 solid 3,2910 retained or adapted,input,663.14027,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+4,2910 solid 5,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+5,2910 solid 6,2910 retained or adapted,input,243.75090,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+6,2910 solid 7,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+7,2910 solid 12,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+8,2910 solid 14,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+9,2910 solid 15,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+10,2910 solid 16,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+11,2910 solid 17,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+12,2910 solid 18,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+13,2910 solid 19,2910 retained or adapted,input,628.22199,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+14,2910 solid 20,2910 retained or adapted,input,226.27293,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+15,2910 solid 21,2910 retained or adapted,fixed,198023.47892,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+16,2910 solid 22,2910 retained or adapted,input,401.81158,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+17,2910 solid 23,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+18,2910 solid 24,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+19,2910 solid 25,2910 retained or adapted,input,276.94865,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+20,2910 solid 26,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+21,2910 solid 27,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+22,2910 solid 28,2910 retained or adapted,input,12539.33191,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+23,2910 solid 31,2910 retained or adapted,input,779.29536,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+24,2910 solid 32,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+25,2910 solid 35,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+26,2910 solid 36,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+27,2910 solid 37,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+28,2910 solid 38,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+29,2910 solid 39,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+30,2910 solid 40,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+31,2910 solid 41,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+32,2910 solid 43,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+33,2910 solid 44,2910 retained or adapted,input,724.16344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+34,2910 solid 46,2910 retained or adapted,input,724.16344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+35,2910 solid 48,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+36,2910 solid 49,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+37,2910 solid 50,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+38,2910 solid 51,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+39,2910 solid 52,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+40,2910 solid 53,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+41,2910 solid 54,2910 retained or adapted,input,128.37318,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+42,2910 solid 55,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+43,2910 solid 56,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+44,2910 solid 57,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+45,2910 solid 58,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+46,2910 solid 59,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+47,2910 solid 60,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+48,2910 solid 61,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+49,2910 solid 62,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+50,2910 solid 63,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+51,2910 solid 64,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+52,2910 solid 65,2910 retained or adapted,input,1147.11824,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+53,2910 solid 66,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+54,2910 solid 67,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+55,2910 solid 68,2910 retained or adapted,input,1428.79590,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+56,2910 solid 69,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+57,2910 solid 70,2910 retained or adapted,input,128.37318,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+58,2910 solid 71,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+59,2910 solid 74,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+60,2910 solid 75,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+61,2910 solid 76,2910 retained or adapted,input,12539.33191,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+62,2910 solid 77,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+63,2910 solid 78,2910 retained or adapted,input,663.14027,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+64,2910 solid 80,2910 retained or adapted,input,2470.77245,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+65,2910 solid 81,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+66,2910 solid 82,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+67,2910 solid 83,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+68,2910 solid 84,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+69,2910 solid 85,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+70,2910 solid 86,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+71,2910 solid 87,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+72,2910 solid 88,2910 retained or adapted,input,128.37318,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+73,2910 solid 89,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+74,2910 solid 90,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+75,2910 solid 91,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+76,2910 solid 92,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+77,2910 solid 93,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+78,2910 solid 94,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+79,2910 solid 95,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+80,2910 solid 96,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+81,2910 solid 97,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+82,2910 solid 98,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+83,2910 solid 99,2910 retained or adapted,input,1147.11824,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+84,2910 solid 100,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+85,2910 solid 101,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+86,2910 solid 102,2910 retained or adapted,input,1428.79590,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+87,2910 solid 103,2910 retained or adapted,input,36.02297,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+88,2910 solid 104,2910 retained or adapted,input,128.37318,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+89,2910 solid 106,2910 retained or adapted,input,290.04278,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+90,2910 solid 107,2910 retained or adapted,input,227.08493,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+91,2910 solid 109,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+92,2910 solid 111,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+93,2910 solid 112,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+94,2910 solid 113,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+95,2910 solid 114,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+96,2910 solid 115,2910 retained or adapted,input,276.94865,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+97,2910 solid 116,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+98,2910 solid 118,2910 retained or adapted,input,290.04278,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+99,2910 solid 120,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+100,2910 solid 121,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+101,2910 solid 123,2910 retained or adapted,input,401.81158,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+102,2910 solid 124,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+103,2910 solid 125,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+104,2910 solid 128,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+105,2910 solid 129,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+106,2910 solid 131,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+107,2910 solid 132,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+108,2910 solid 134,2910 retained or adapted,input,724.16344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+109,2910 solid 135,2910 retained or adapted,input,663.14027,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+110,2910 solid 136,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+111,2910 solid 137,2910 retained or adapted,input,1483.33416,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+112,2910 solid 138,2910 retained or adapted,input,4104.94417,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+113,2910 solid 140,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+114,2910 solid 141,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+115,2910 solid 142,2910 retained or adapted,input,667.13844,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+116,2910 solid 143,2910 retained or adapted,input,779.29536,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+117,2910 solid 147,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+118,2910 solid 148,2910 retained or adapted,input,724.16344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+119,2910 solid 149,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+120,2910 solid 150,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+121,2910 solid 152,2910 retained or adapted,input,663.14027,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+122,2910 solid 155,2910 retained or adapted,input,276.94865,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+123,2910 solid 156,2910 retained or adapted,fixed,198023.47894,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+124,2910 solid 157,2910 retained or adapted,input,226.27293,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+125,2910 solid 158,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+126,2910 solid 160,2910 retained or adapted,input,724.16344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+127,2910 solid 161,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+128,2910 solid 163,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+129,2910 solid 164,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+130,2910 solid 165,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+131,2910 solid 166,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+132,2910 solid 167,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+133,2910 solid 168,2910 retained or adapted,input,90588.77517,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+134,2910 solid 169,2910 retained or adapted,input,194.88097,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+135,2910 solid 170,2910 retained or adapted,input,50.85955,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+136,2910 solid 171,2910 retained or adapted,input,7667.40961,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+137,2910 solid 172,2910 retained or adapted,input,2105.86350,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+138,2910 solid 173,2910 retained or adapted,input,194.88097,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+139,2910 solid 174,2910 retained or adapted,input,7667.40961,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+140,2910 solid 175,2910 retained or adapted,input,50.85955,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+141,2910 solid 176,2910 retained or adapted,input,2105.86350,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+142,2910 solid 177,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+143,2910 solid 178,2910 retained or adapted,input,113713.84541,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+144,2910 solid 179,2910 retained or adapted,input,46971.05931,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+145,2910 solid 180,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+146,2910 solid 181,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+147,2910 solid 182,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+148,2910 solid 183,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+149,2910 solid 184,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+150,2910 solid 185,2910 retained or adapted,input,12539.33191,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+151,2910 solid 186,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+152,2910 solid 187,2910 retained or adapted,input,113713.84541,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+153,2910 solid 188,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+154,2910 solid 189,2910 retained or adapted,input,194.88097,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+155,2910 solid 190,2910 retained or adapted,input,2105.86350,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+156,2910 solid 191,2910 retained or adapted,input,50.85955,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+157,2910 solid 192,2910 retained or adapted,input,7667.40961,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+158,2910 solid 193,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+159,2910 solid 194,2910 retained or adapted,input,90588.77517,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+160,2910 solid 195,2910 retained or adapted,input,46971.05931,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+161,2910 solid 196,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+162,2910 solid 197,2910 retained or adapted,input,50.85955,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+163,2910 solid 198,2910 retained or adapted,input,7667.40961,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+164,2910 solid 199,2910 retained or adapted,input,2105.86350,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+165,2910 solid 200,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+166,2910 solid 201,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+167,2910 solid 202,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+168,2910 solid 203,2910 retained or adapted,input,194.88097,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+169,2910 solid 204,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+170,2910 solid 206,2910 retained or adapted,input,18306.04506,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+171,2910 solid 207,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+172,2910 solid 208,2910 retained or adapted,input,175.02553,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+173,2910 solid 209,2910 retained or adapted,input,12539.33191,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+174,2910 solid 211,2910 retained or adapted,input,276.94865,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+175,2910 solid 212,2910 retained or adapted,input,546.98518,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+176,2910 solid 214,2910 retained or adapted,input,220.40875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+177,2910 solid 215,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+178,2910 solid 216,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+179,2910 solid 217,2910 retained or adapted,input,977.35188,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+180,2910 solid 218,2910 retained or adapted,input,977.35188,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+181,2910 solid 219,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+182,2910 solid 220,2910 retained or adapted,input,4008.78118,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+183,2910 solid 221,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+184,2910 solid 222,2910 retained or adapted,input,76439.90215,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+185,2910 solid 223,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+186,2910 solid 224,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+187,2910 solid 225,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+188,2910 solid 226,2910 retained or adapted,input,76439.90244,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+189,2910 solid 227,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+190,2910 solid 228,2910 retained or adapted,input,4008.78118,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+191,2910 solid 229,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+192,2910 solid 230,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+193,2910 solid 231,2910 retained or adapted,input,4008.78118,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+194,2910 solid 232,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+195,2910 solid 233,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+196,2910 solid 234,2910 retained or adapted,input,4008.78118,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+197,2910 solid 235,2910 retained or adapted,input,336.56384,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+198,2910 solid 236,2910 retained or adapted,input,199.93808,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+199,2910 solid 237,2910 retained or adapted,input,53923.10348,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+200,2910 solid 238,2910 retained or adapted,input,140086.04737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+201,2910 solid 239,2910 retained or adapted,input,139433.82436,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+202,2910 solid 242,2910 retained or adapted,input,452.71893,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+203,2910 solid 243,2910 retained or adapted,input,48999.96868,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+204,2910 solid 246,2910 retained or adapted,input,11187.78236,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+205,2910 solid 247,2910 retained or adapted,input,7237.12943,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+206,2910 solid 248,2910 retained or adapted,input,6986.45141,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+207,2910 solid 253,2910 retained or adapted,input,48999.96868,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+208,2910 solid 256,2910 retained or adapted,input,52167.37281,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+209,2910 solid 257,2910 retained or adapted,input,649.89891,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+210,2910 solid 258,2910 retained or adapted,input,265867.37685,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+211,2910 solid 259,2910 retained or adapted,input,372603.49636,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+212,Keeper R rail,receiver keeper,fixed,15313.07424,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+213,Keeper L rail,receiver keeper,fixed,15313.07424,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+214,Keeper Rear sheet,receiver keeper,fixed,108914.32187,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+215,Keeper Front sheet,receiver keeper,fixed,25675.84648,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+216,L Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+217,L H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+218,L H shaft spacer,carrier and drive hardware,input,54.19247,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+219,L X60 face screw 0,carrier and drive hardware,fixed,141.49733,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+220,L X60 face washer 0,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+221,L X60 button head 0,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+222,L X60 face screw 1,carrier and drive hardware,fixed,141.49733,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+223,L X60 face washer 1,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+224,L X60 button head 1,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+225,L X60 face screw 2,carrier and drive hardware,fixed,141.49733,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+226,L X60 face washer 2,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+227,L X60 button head 2,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+228,L X60 face screw 3,carrier and drive hardware,fixed,141.49733,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+229,L X60 face washer 3,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+230,L X60 button head 3,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+231,L Low drive web,carrier and drive hardware,fixed,47201.97351,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+232,L Low pivot barrel,carrier and drive hardware,fixed,18100.43328,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+233,L Low post,carrier and drive hardware,fixed,41216.00000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+234,L Low brace,carrier and drive hardware,fixed,21850.00000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+235,L Low weld pad,carrier and drive hardware,fixed,609.45000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+236,R Cross tube keyed cheek,carrier and drive hardware,input,41757.17473,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+237,R H 6900 bearing envelope 10x22x6 mm,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+238,R H shaft spacer,carrier and drive hardware,input,54.19247,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+239,R X60 face screw 0,carrier and drive hardware,fixed,141.52875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+240,R X60 face washer 0,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+241,R X60 button head 0,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+242,R X60 face screw 1,carrier and drive hardware,fixed,141.52875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+243,R X60 face washer 1,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+244,R X60 button head 1,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+245,R X60 face screw 2,carrier and drive hardware,fixed,141.52875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+246,R X60 face washer 2,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+247,R X60 button head 2,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+248,R X60 face screw 3,carrier and drive hardware,fixed,141.52875,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+249,R X60 face washer 3,carrier and drive hardware,fixed,40.99778,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+250,R X60 button head 3,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+251,R Low drive web,carrier and drive hardware,fixed,47226.76447,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+252,R Low pivot barrel,carrier and drive hardware,fixed,18100.43328,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+253,R Low post,carrier and drive hardware,fixed,41216.00000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+254,R Low brace,carrier and drive hardware,fixed,21850.00000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+255,R Low weld pad,carrier and drive hardware,fixed,609.45000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+256,H through axle tapped M5,carrier and drive hardware,input,26467.91811,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+257,H hollow drum,carrier and drive hardware,input,80994.02361,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+258,H bonded traction sleeve,carrier and drive hardware,input,86219.44449,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+259,L H bonded end insert,carrier and drive hardware,input,27245.65864,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+260,L H M5 axial thread,carrier and drive hardware,input,265.07188,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+261,L H inner race washer,carrier and drive hardware,input,231.97913,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+262,L H M5 socket head,carrier and drive hardware,input,283.72509,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+263,L W 10mm shoulder,carrier and drive hardware,input,1178.09725,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+264,L W M8 thread,carrier and drive hardware,input,904.77868,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+265,L W inboard flange,carrier and drive hardware,input,488.58049,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+266,L W bearing 1,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+267,L W bearing 2,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+268,L W inner spacer,carrier and drive hardware,input,252.96104,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+269,L W washer,carrier and drive hardware,input,398.10262,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+270,L W locknut,carrier and drive hardware,input,992.80611,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+271,L transfer belt N W H,carrier and drive hardware,input,14801.29814,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+272,R H bonded end insert,carrier and drive hardware,input,27245.65864,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+273,R H M5 axial thread,carrier and drive hardware,input,265.07188,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+274,R H inner race washer,carrier and drive hardware,input,231.97913,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+275,R H M5 socket head,carrier and drive hardware,input,283.72509,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+276,R W 10mm shoulder,carrier and drive hardware,input,1178.09725,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+277,R W M8 thread,carrier and drive hardware,input,904.77868,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+278,R W inboard flange,carrier and drive hardware,input,488.58049,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+279,R W bearing 1,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+280,R W bearing 2,carrier and drive hardware,input,1809.55737,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+281,R W inner spacer,carrier and drive hardware,input,252.96104,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+282,R W washer,carrier and drive hardware,input,398.10262,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+283,R W locknut,carrier and drive hardware,input,992.80611,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+284,R transfer belt N W H,carrier and drive hardware,input,14801.29814,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+285,L J stem flange,carrier and drive hardware,fixed,1346.61974,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+286,L J 6803 bearing 289.05,carrier and drive hardware,fixed,1519.74545,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+287,L J 6803 bearing 294.05,carrier and drive hardware,fixed,1519.74545,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+288,L X60 broached drive pulley,carrier and drive hardware,fixed,1429.49703,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+289,L X60 tubular pinion keeper,carrier and drive hardware,fixed,1054.36609,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+290,L X60 shaft washer,carrier and drive hardware,fixed,133.92609,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+291,L X60 retaining screw,carrier and drive hardware,fixed,92.06356,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+292,L X60 retainer button head,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+293,L J paired drive pulley,carrier and drive hardware,fixed,14773.66783,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+294,L motor belt,carrier and drive hardware,fixed,2231.22144,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+295,L T indexed eccentric,carrier and drive hardware,input,2460.33896,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+296,L T takeup bearing,carrier and drive hardware,input,1253.49547,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+297,L T retainer inner,carrier and drive hardware,input,60.67201,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+298,L T retainer outer,carrier and drive hardware,input,60.67201,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+299,L T takeup wheel,carrier and drive hardware,input,4439.70842,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+300,L side belt,carrier and drive hardware,input,5943.59168,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+301,R J stem flange,carrier and drive hardware,fixed,1346.61974,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+302,R J 6803 bearing 289.05,carrier and drive hardware,fixed,1519.74545,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+303,R J 6803 bearing 294.05,carrier and drive hardware,fixed,1519.74545,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+304,R X60 broached drive pulley,carrier and drive hardware,fixed,785.67994,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+305,R X60 tubular pinion keeper,carrier and drive hardware,fixed,1157.26731,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+306,R X60 shaft washer,carrier and drive hardware,fixed,133.92609,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+307,R X60 retaining screw,carrier and drive hardware,fixed,92.06356,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+308,R X60 retainer button head,carrier and drive hardware,fixed,141.31512,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+309,R J paired drive pulley,carrier and drive hardware,fixed,14445.33409,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+310,R motor belt,carrier and drive hardware,fixed,1673.41608,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+311,R T indexed eccentric,carrier and drive hardware,input,2460.33896,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+312,R T takeup bearing,carrier and drive hardware,input,1253.49547,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+313,R T retainer inner,carrier and drive hardware,input,60.67201,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+314,R T retainer outer,carrier and drive hardware,input,60.67201,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+315,R T takeup wheel,carrier and drive hardware,input,8395.95665,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+316,R side belt,carrier and drive hardware,input,3602.97712,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+317,R A inboard bearing carrier,carrier and drive hardware,input,4737.54282,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+318,R A stand-off 0,carrier and drive hardware,input,471.64667,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+319,R A bolt 0,carrier and drive hardware,input,483.94036,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+320,R A stand-off 1,carrier and drive hardware,input,471.64667,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+321,R A bolt 1,carrier and drive hardware,input,483.94036,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+322,R A 6803 bearing,carrier and drive hardware,input,1519.74545,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+323,R A bearing hex race,carrier and drive hardware,input,532.52287,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+324,R A bearing shoulder,carrier and drive hardware,input,95.89712,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+325,R A shortened axle,carrier and drive hardware,input,4070.08240,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+326,R A driven pulley,carrier and drive hardware,input,9422.78591,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+327,R A I chain pitch envelope,carrier and drive hardware,input,18857.64764,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+328,Fold C through shaft,carrier and drive hardware,fixed,9988.66215,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+329,Fold C hex spacer,carrier and drive hardware,fixed,1444.53206,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+330,Fold 60T input pulley pitch core,carrier and drive hardware,fixed,61970.93573,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+331,Fold C end washer,carrier and drive hardware,fixed,405.37344,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+332,Fold C axial M5 screw,carrier and drive hardware,fixed,256.97835,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+333,Fold 2910 reprofiled driven center,carrier and drive hardware,input,41962.58126,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+334,Fold belt,carrier and drive hardware,fixed,14073.75000,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+335,Fold idler slotted ear,carrier and drive hardware,fixed,1447.07828,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+336,Fold idler bearing,carrier and drive hardware,fixed,2800.63168,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+337,Fold idler pin,carrier and drive hardware,fixed,811.78754,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+338,Fold idler nut,carrier and drive hardware,fixed,590.93358,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+339,Fold idler head,carrier and drive hardware,fixed,395.84067,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+340,Divider through D shaft,carrier and drive hardware,fixed,6363.32710,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+341,Divider traction sleeve,carrier and drive hardware,fixed,32075.78135,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+342,Divider broached hollow hub,carrier and drive hardware,fixed,35735.59794,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+343,Divider upper D shoulder,carrier and drive hardware,fixed,558.79033,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+344,Divider axial keeper pin,carrier and drive hardware,fixed,23.98116,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+345,Divider keeper bolt -1,carrier and drive hardware,fixed,199.74246,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+346,Divider keeper threaded sleeve -1,carrier and drive hardware,fixed,120.59239,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+347,Divider keeper bolt head -1,carrier and drive hardware,fixed,283.72509,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+348,Divider cartridge fastener -1-1,carrier and drive hardware,fixed,136.45678,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+349,Divider cartridge fastener -11,carrier and drive hardware,fixed,136.45678,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+350,Divider keeper bolt 1,carrier and drive hardware,fixed,199.74246,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+351,Divider keeper threaded sleeve 1,carrier and drive hardware,fixed,120.59239,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+352,Divider keeper bolt head 1,carrier and drive hardware,fixed,283.72509,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+353,Divider cartridge fastener 1-1,carrier and drive hardware,fixed,136.45678,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+354,Divider cartridge fastener 11,carrier and drive hardware,fixed,136.45678,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+355,Divider keeper pedestal,carrier and drive hardware,fixed,10545.48490,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+356,Divider journal,carrier and drive hardware,fixed,801.52770,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+357,Recessed hinge bolt 133,carrier and drive hardware,input,353.48550,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+358,Recessed hinge bolt 145,carrier and drive hardware,input,353.48550,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+359,Recessed hinge bolt 33,carrier and drive hardware,input,353.48550,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+360,Relieved 2910 link 254,carrier and drive hardware,input,251904.34876,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+361,L Guide fixed saddle and blade,carrier and drive hardware,input,16786.26700,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+362,L Guide deployed stop M6 shoulder,carrier and drive hardware,input,2068.88013,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+363,L Guide forward blade,carrier and drive hardware,guide,32532.22909,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+364,R Guide fixed saddle and blade,carrier and drive hardware,input,16786.26700,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+365,R Guide deployed stop M6 shoulder,carrier and drive hardware,input,2068.88013,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+366,R Guide forward blade,carrier and drive hardware,guide,32532.22909,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+367,Spring shoe,carrier and drive hardware,fixed,42949.64013,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+368,Shoe seat,carrier and drive hardware,fixed,31976.39634,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+369,Divider upper output socket,R2 hardware,fixed,942.40283,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+370,Divider spline input sleeve,R2 hardware,fixed,3873.16303,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+371,Divider X44 10-32 x 2 in SHCS R,R2 hardware,fixed,1104.29546,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+372,Divider X44 10-32 x 2 in SHCS L,R2 hardware,fixed,1104.29546,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+373,Divider 12 to 1 reducer packaging allowance,R2 hardware,fixed,73209.51410,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+374,Divider WCP-0941 X44 body and shaft,supplier CAD,fixed,112107.32550,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+375,Divider WCP-0941 X44 terminal,supplier CAD,fixed,2515.93754,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+376,L Guide M3 x 16 cap screw 0,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+377,L Guide M3 x 16 cap screw 1,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+378,L Guide M3 x 16 cap screw 2,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+379,L Guide M3 x 16 cap screw 3,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+380,L Guide windowed carrier,R2 hardware,input,9121.45624,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+381,L Guide REV-41-3336 housing,supplier CAD,input,25684.86510,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+382,L Guide REV-41-3336 output spline,supplier CAD,guide,70.91803,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+383,L Guide broached horn,R2 hardware,guide,682.76827,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+384,R Guide M3 x 16 cap screw 0,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+385,R Guide M3 x 16 cap screw 1,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+386,R Guide M3 x 16 cap screw 2,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+387,R Guide M3 x 16 cap screw 3,R2 hardware,input,176.25323,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+388,R Guide windowed carrier,R2 hardware,input,9121.45624,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+389,R Guide REV-41-3336 housing,supplier CAD,input,25684.86510,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+390,R Guide REV-41-3336 output spline,supplier CAD,guide,70.91803,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+391,R Guide broached horn,R2 hardware,guide,682.76827,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433
+392,Keeper stepped front rib,R2 hardware,fixed,66626.99438,70497f29f05fb7b1d035321ba4ac6fbc123802cf82a6e6bff4fa62cb78e9c433

@@ -15,13 +15,13 @@ const arch={check,index,wheels,guard:[25.225,26.475,6.36,7.36],nose:[23.89,7.38,
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
 // The CAD Y axis runs across the robot. Inertia about J from mounted meshes.
 function mounted(original){
- const [kg,mx,mz,J]=[7.625407618530355,1.8777086990843843,-0.17941558986338085,0.5990086215927914],th=124.8*rad
+ const [kg,mx,mz,J]=[7.552388159282284,1.8543216465472674,-0.1748483372913563,0.5911570587841115],th=124.8*rad
  const [pivot,nose,toe,mid,tie,box]=[[273.6227915988823, 216.91417608642226], [610.0802856388875, 191.79002248821675], [475.7842751633217, 35.22320857401182], [435.43417614701, 84.06061236837667], [353.5809309100526, 199.75218743359602], [613.6470532744783, 248.8352300236884], [434.32822421499304, 217.25602096163135]]
  const p=([x,z],r)=>[x/25.4,z/25.4,r/25.4]
  const contact={...original.contact,nose:p(nose,26.9875),toe:p(toe,17.4625),mid:p(mid,17.4625),
   tie:p(tie,6.875),capture:p([556,326.32746228],26.9875),meter:p([199.96,447],22.606),
   foldPivot:[pivot[0]/25.4,pivot[1]/25.4,124.8],bands:{},
-  roof:[153/25.4,175/25.4,...original.contact.roof.slice(2)],
+  roof:[153/25.4,175/25.4,-169/25.4,...original.contact.roof.slice(3)],rearRoof:[-68.58/25.4,26/25.4,...original.contact.roof.slice(2)],
   guard:[box[0]/25.4-1,box[0]/25.4+1,box[1]/25.4-1,box[1]/25.4+1]}
  const table=Array.from({length:201},(_,i)=>{
    const t=(1-i/200)*th
@@ -56,6 +56,7 @@ function run(opts={}){
  let lastExit=-Infinity,travel=0,clearFor=0,folding=false,stowLocked=false
  let now=0,bus=o.pack,supply=o.other,rollK=0,arm=0,armW=0,armAmps=0,stage='Deploy',aborted=false,
   gate=0,flap=[0,0],slideW=[0,0],slideLoad=[0,0],servoA=0,open=[0,0],release=false,ready=false,armedAt=null,settled=0,stop=0,trip=false
+ stats.escapes=[]
  const log=(type,id=null,x=null)=>events.push({t:+now.toFixed(5),type,id,x})
  function motor(a){
   const speed=a.w*a.ratio, ef=12*speed/a.free, c=(12/a.st),
@@ -84,7 +85,7 @@ function run(opts={}){
  // blade and horn has the following mass properties about the 590,152 mm
  // hinge. Estimate both servos with the existing 7.4 V gate actuator data.
  // The shaft angle is measured CCW in the X,Z plane relative to the arm.
- const guideStroke=56*rad,blade={kg:.0413567021,x:-.0564146964,z:-.00207025754,J:.000253036198}
+ const outline=[[6.13140191,9.978],[6.13140191,5.71631976],[6.13201517,5.6954819],[6.13385282,5.67471618],[6.1369085,5.65409446],[6.14117164,5.63368813],[6.14662748,5.61356784],[6.15325713,5.59380322],[6.16103765,5.57446269],[6.1699421,5.5556132],[6.17993966,5.53731999],[6.19099572,5.5196464],[6.20307201,5.50265359],[6.21612674,5.48640038],[6.2301147,5.47094305],[6.24498749,5.45633508],[6.26069362,5.44262705],[6.27717872,5.42986641],[10.42529086,2.40981115],[10.46652462,2.38392779],[10.51091709,2.36394081],[10.55763023,2.35022752],[10.60578216,2.34304681],[10.65446387,2.34253424],[10.70275632,2.34869948],[10.74974785,2.36142615],[10.79455132,2.38047399],[10.83632093,2.4054834],[10.87426814,2.43598226],[10.90767658,2.4713948],[10.93591554,2.51105249],[10.95845193,2.55420666],[10.9748603,2.60004264],[10.98483089,2.64769512],[10.98817546,2.6962645],[10.98817546,6]],guideStroke=56*rad,blade={"kg":0.041438855791853135,"x":-0.056268614595472485,"z":-0.0015912594976198722,"J":0.00025106343631597016}
  const guides=[-1,1].map(()=>({phi:guideStroke,w:0,relative:0,demand:0,A:0,Nm:0}))
  const gx=.590-px*inch,gz=.152-pz*inch
  let hx=0,hz=0,hvx=0,hvz=0
@@ -97,6 +98,11 @@ function run(opts={}){
   const desired=guideStroke*clamp((1-arm)/.62,0,1)
   let amps=0
   for(const u of guides){
+   // Single jammed horn on return. Its angle stays fixed relative to the head.
+   if(folding&&f==='guide'&&u===guides[0]){
+    u.relative=0;u.w=-armW;u.A=0;u.Nm=0
+    continue
+   }
    const theta=(1-lastArm)*fold.th+u.phi
    const ct=Math.cos(theta),st=Math.sin(theta)
    const x=ct*blade.x-st*blade.z,z=st*blade.x+ct*blade.z
@@ -137,6 +143,10 @@ function run(opts={}){
   const rx=b.vx-ux+R*(b.wz*ny-b.wy*nz), ry=b.vy-uy+R*(b.wx*nz-b.wz*nx), rz=b.vz-uz+R*(b.wy*nx-b.wx*ny),
    vn=rx*nx+ry*ny+rz*nz, normal=Math.max(0,inch*(stiff*depth-damp*vn))
   if(!normal)return
+  if(id==='rear roof'||id==='roof'){
+   stats.peakKeeperN=Math.max(stats.peakKeeperN||0,normal)
+   stats.peakKeeperMm=Math.max(stats.peakKeeperMm||0,depth*25.4)
+  }
   if(a===head||a===counter&&id!=='tie')stats.firstRollerAt??=now
   const tx=rx-nx*vn,ty=ry-ny*vn,tz=rz-nz*vn, speed=Math.sqrt(tx*tx+ty*ty+tz*tz)
   // Regularised Coulomb friction, bounded by effective tangential mass.
@@ -199,6 +209,12 @@ function run(opts={}){
   contact(b,id,A/d,0,B/d,R+t-d,ux+(a?a.w*sx:0),0,uz+(a?a.w*sz:0),mu,7900,29,a,sx,sz)
  }
  function wall(b,id,y,x,X){
+   if(b.held && id!=='splitter'){
+    const dx=b.x-clamp(b.x,-171.958/25.4,258.826/25.4),dy=b.y-Math.sign(y)*204.978/25.4,
+          dz=b.z-clamp(b.z,268.478/25.4,390.398/25.4),d=Math.hypot(dx,dy,dz)||.001
+    if(d<R+1.3335/25.4)contact(b,id,dx/d,dy/d,dz/d,R+1.3335/25.4-d,0,0,0,.12,6900,23)
+    return
+   }
    const dx=b.x-clamp(b.x,x,X),dy=b.y-y,d=Math.sqrt(dx*dx+dy*dy)||.001
    if(d<R+.05)contact(b,id,dx/d,dy/d,0,R+.05-d,0,0,0,.12,6900,23)
  }
@@ -207,20 +223,26 @@ function run(opts={}){
  const roof=arch.roof
  if(!Array.isArray(roof)||roof.length!==6||!roof.every(Number.isFinite)||
     [0,2,4].some(i=>roof[i]>=roof[i+1]))throw Error('Hopper roof CAD bounds required')
- function keeper(b){
-   const [x,X,y,Y,z,Z]=roof
-   const dx=b.x-clamp(b.x,x,X),dy=b.y-clamp(b.y,y,Y),dz=b.z-clamp(b.z,z,Z)
+ function keeper(b,box,id){
+   const [x,X,y,Y,z,Z]=box
+   let dx=b.x-clamp(b.x,x,X),dy=b.y-clamp(b.y,y,Y),dz=b.z-clamp(b.z,z,Z)
+   if(id==='rear roof' && b.x>-17/25.4 && Math.abs(b.y)>142/25.4 && Math.abs(b.y)<182/25.4){
+    // Closest point in the relief. Ignore the small R3 root fill conservatively.
+    const edge=Math.abs(b.y)<162/25.4?142/25.4:182/25.4
+    const offset=b.y-Math.sign(b.y)*edge,back=b.x+17/25.4
+    if(back*back<dx*dx+offset*offset)dx=back;else dy=offset
+   }
    const d2=dx*dx+dy*dy+dz*dz
    if(d2>=R*R)return
    if(d2>1e-16){
      const d=Math.sqrt(d2)
-     contact(b,'roof',dx/d,dy/d,dz/d,R-d,0,0,0,.13,7900,29)
+     contact(b,id,dx/d,dy/d,dz/d,R-d,0,0,0,.13,7900,29)
    }else{
      // A penetrated center in an adverse test must be ejected through
      // its nearest face, not treated as a zero-force contact.
      const gaps=[b.x-x,X-b.x,b.y-y,Y-b.y,b.z-z,Z-b.z]
      const i=gaps.indexOf(Math.min(...gaps))
-     contact(b,'roof',+(i===1)-(i===0),+(i===3)-(i===2),+(i===5)-(i===4),R+gaps[i],0,0,0,.13,7900,29)
+     contact(b,id,+(i===1)-(i===0),+(i===3)-(i===2),+(i===5)-(i===4),R+gaps[i],0,0,0,.13,7900,29)
    }
  }
  function colliders(b,drive){
@@ -244,9 +266,23 @@ function run(opts={}){
      const localX=hx+ct*(Xhead-hx)+st*(Zhead-hz),localZ=hz-st*(Xhead-hx)+ct*(Zhead-hz)
      const speed=-(guide?.relative||0)
      const x0=12.6,y0=8.07,dx=10.7,dy=2.5
-     const u=clamp(((localX-x0)*dx+(sign*b.y-y0)*dy)/(dx*dx+dy*dy),front?.558:.3,front?1:.500)
-     const Z=clamp(localZ,front?10-8*u:9.1,front?15-9*u:16-10*u)
-     const x=localX-x0-u*dx,y=b.y-sign*(y0+u*dy),z=localZ-Z
+     let u=clamp(((localX-x0)*dx+(sign*b.y-y0)*dy)/(dx*dx+dy*dy),front?.558:.3,front?1:.500)
+     let Z=clamp(localZ,front?10-8*u:9.1,front?15-9*u:16-10*u)
+            // Closest point on the rounded guide center plane, in inches.
+       if(front && (u<.592 || u>.935) && localZ<10-8*u+.82){
+        const span=Math.hypot(dx,dy),U=((localX-x0)*dx+(sign*b.y-y0)*dy)/span
+        let best=Infinity,inside=true,cu,cz
+        for(let i=0;i<outline.length;i++){
+         const [px,pz]=outline[i],[qx,qz]=outline[(i+1)%outline.length]
+         const vx=qx-px,vz=qz-pz,rx=U-px,rz=localZ-pz
+         if(vx*rz-vz*rx<0)inside=false
+         const t=clamp((vx*rx+vz*rz)/(vx*vx+vz*vz),0,1)
+         const dd=(rx-vx*t)**2+(rz-vz*t)**2
+         if(dd<best){best=dd;cu=px+t*vx;cz=pz+t*vz}
+        }
+        if(!inside){u=cu/span;Z=cz}else{u=U/span;Z=localZ}
+       }
+       const x=localX-x0-u*dx,y=b.y-sign*(y0+u*dy),z=localZ-Z
      const dist=Math.hypot(x,y,z)||1e-6
      const a=ct*x-st*z,q=st*x+ct*z
      const dxh=Xhead-hx-a,dzh=Zhead-hz-q
@@ -271,13 +307,8 @@ function run(opts={}){
    seg(b,'belt',9.52,10.29975,-6.89,10.29975,.03525,.87,a,.65975)
    seg(b,'idler',9.52,10.29975,10.16,9.65,.03525,.65,a,-.65975)
    seg(b,'pressure leaf',122/25.4,434/25.4,166/25.4,439/25.4,1.4/25.4,.52)
-   keeper(b)
-   // Rear roof remnant after the front cutback.
-   if(b.x< -17/25.4+R){
-     const dx=b.x-clamp(b.x,-2.7,-17/25.4),dz=b.z-clamp(b.z,roof[4],roof[5])
-     const d=Math.hypot(dx,dz)||1e-6
-     if(d<R)contact(b,'rear roof',dx/d,0,dz/d,R-d,0,0,0,.13,7900,29)
-   }
+   keeper(b,roof,'roof')
+   keeper(b,arch.rearRoof,'rear roof')
    seg(b,'leaf',-5.62,o.ceiling||17.23,-1.7,o.ceiling||17.23,.055,.52)
    if(b.z>8){wall(b,'fence R',-8.07,-6.8,12.6);wall(b,'fence L',8.07,-6.8,12.6);wall(b,'splitter',0,-6.77,-2.4)
     const dx=b.x+1.84,dy=b.y,d=Math.hypot(dx,dy)||.001,r=.53
@@ -329,6 +360,18 @@ function run(opts={}){
   if(now>=o.stowAt&&!folding){
    if(clearFor>=.080){folding=true;stowLocked=false;stats.foldStart=now;log('Stow permitted')}
    else if(!stowLocked){stowLocked=true;stats.lockAt=now;log('Stow inhibited')}
+  }
+  // Each blade must track before entering the chassis. Stop the study on
+  // loss of clearance permissive. This is not a model of a physical brake.
+  if(folding){
+   const target=guideStroke*clamp((1-arm)/.62,0,1)
+   const fault=guides.findIndex(u=>!Number.isFinite(u.phi)||Math.abs(target-u.phi)>5*rad||
+    (arm<.345&&Math.abs(guideStroke-u.phi)>.5*rad))
+   if(fault>=0){
+    stowLocked=true;stats.lockAt=now;stats.guideFault=fault===0?'right':'left'
+    stage='Guide tracking fault';log('Return inhibited · '+stats.guideFault+' guide')
+    sample();break
+   }
   }
   const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
   const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
@@ -440,6 +483,10 @@ function run(opts={}){
     Object.assign(stats.shots.find(x=>x.id===b.id),{hit,height,y})
     log(hit?'Through opening':'Miss',b.id,height)
    }else if(b.shot&&b.z<R){b.done=true;stats.misses++;log('Short',b.id,b.x)}
+   if(b.held&&!b.shot&&!b.escaped){
+    const path=b.x>10.2?'reverse':b.z>17.755?'over roof':Math.abs(b.y)>8.07?'side':!release&&b.x< -9.36?'rear gate':b.z<9?'under floor':null
+    if(path){b.escaped=true;stats.escapes.push({id:b.id,t:now,path,x:b.x,y:b.y,z:b.z});log('Escape '+path,b.id,b.x)}
+   }
    if(o.trace)o.trace(h,now,b,arm,armW)
   }
   stats.peakServoA=Math.max(stats.peakServoA||0,servoA)
@@ -457,7 +504,7 @@ function run(opts={}){
   if(rollK)sample()
   if(balls.every(b=>b.done)&&(o.stowAt==null||stats.stowedAt))break
  }
- stats.duration=now;stats.status=trip?'Brownout':stats.hits===o.count?'All through':stats.exits===o.count?'Miss':stats.taken<o.count?'Pickup incomplete':!release?'Hold':'Feed incomplete'
+ stats.duration=now;stats.status=stats.guideFault?'Guide tracking fault':trip?'Brownout':stats.hits===o.count?'All through':stats.exits===o.count?'Miss':stats.taken<o.count?'Pickup incomplete':!release?'Hold':'Feed incomplete'
  if(frames.at(-1).t!==now)sample()
  return {frames,metrics:stats,events,options:o}
 }

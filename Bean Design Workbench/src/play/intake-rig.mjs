@@ -4,8 +4,8 @@ import {loadSummit} from './summit-c.mjs'
 import {robot,colors as matchColors} from './models.mjs'
 
 export async function mountIntake(root,bio){
- const id=bio?'biobean':'lowline'
- const {set}=await globalThis.BeanIntake.mount(T,root,bio,'2910/'+id+'.bin')
+ const file=bio?'2910/biobean.bin':'2910/lowline.bin?v=lowline-r2'
+ const {set}=await globalThis.BeanIntake.mount(T,root,bio,file)
  return set
 }
 

@@ -105,9 +105,37 @@ for(const {o,b,pos} of entries){
  inchEntries.add(o);o.position.copy(pos)
  o.traverse(m=>{if(m.isMesh)m.userData.records=[{studyId:b.id,label:b.label,assembly:b.role}]})
 }
-const {set:drivePose,mass:mountedMass}=await globalThis.BeanIntake.mount(T,mountRoot,false,'../../play/2910/lowline.bin')
+const {set:drivePose,mass:mountedMass}=await globalThis.BeanIntake.mount(T,mountRoot,false,'../../play/2910/lowline.bin?v=lowline-r2')
 // Replace removed mass and shift the retained centers. Keep the original
 // mass for trimmed parts as a conservative estimate for the lift solver.
+// One register row per STEP solid. The host displays both keeper sheets in one mesh.
+const installedWeights=new Map(mountedMass.added.map(p=>[p.id,p.material]))
+const register=mountedMass.register.map(([key,name],i)=>{
+ const material=installedWeights.get(key)
+ let route=/^2910/.test(name)?'Adapted donor part':'Fabricated or adapted',sku='',source='',sha256='',note='Confirm dimensions, stock and drawing before ordering.'
+ let product=/WCP-0941/.test(name)?'X44':/REV-41-3336/.test(name)?'gateServo':material==='Kraken X60'?'X60':''
+ if(product){
+  const v=LowVendor.spec[product]
+  ;({sku,source,sha256}=v)
+  route=product==='X60'?'Motor family · confirm variant':'Installed supplier CAD'
+  note=product==='X44'?'Factory body and terminal. Internal gearing and wiring are unresolved.':product==='gateServo'?'Unscaled REV case and moving output. Qualify horn retention and wire clearance.':'Envelope only. Confirm mating geometry.'
+ }else if(/6900| W bearing [12]|6803|T takeup bearing/.test(name)){
+  sku=name.includes('6803')?'6803':name.includes('takeup')?'6705':'6900'
+  route='Bearing size · supplier pending'
+  note=({6900:'10 × 22 × 6',6803:'17 × 26 × 5',6705:'25 × 32 × 4'})[sku]+' mm bore, OD, width. Confirm seals, tolerance and rating.'
+ }else if(name.includes('forward blade')){
+  route='Polycarbonate guide';note='9 mm lower corner radii. Verify bond pads and normal thickness.'
+ }else if(/screw|nut|washer|bolt|fastener/i.test(name)){
+  route='Fastener candidate';note='Verify mating thread, grip length, engagement and head clearance.'
+ }else if(/belt|chain|pulley/i.test(name)){
+  route='Transmission candidate';note='Confirm pitch, width, tension and hub fit.'
+ }else if(/envelope|allowance/i.test(name)){
+  route='Packaging estimate';note='Requires detailed design and fit verification.'
+ }
+ return {key,name,order:i+1,material,route,sku,source,sha256,note}
+})
+const intakeParts=new Map(register.map(row=>[row.key,row]))
+
 const discarded=new Set(mountedMass.removed)
 const loaded=model.parts.filter(p=>!discarded.has(p.id)).map(p=>{
  const dx=mountedMass.shifted.find(q=>q.id===p.id)?.shift
@@ -132,7 +160,7 @@ for(const o of mountRoot.children){
  const prev=installed.get(id)
  if(!prev)throw Error('Unregistered part '+id)
  const size=new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).getSize(new V()).multiplyScalar(1000).toArray()
- const b={...prev,label:rec.label,role:prev.role||'intake',size,material:prev.material||'Modified plate'}
+ o.userData.assembly=id;const b={...prev,intake:intakeParts.get(id),label:rec.label,role:prev.role||'intake',size,material:prev.material||'Modified plate'}
  const e={o,b,pos:unit(prev.center),mounted:true}
  entries.push(e);byId.set(id,e)
 }
@@ -207,7 +235,7 @@ function apply(){
  for(const {mount,side} of guards)mount.visible=(!cut||side>0)&&filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
-  o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter==='r2'&&b.intake||filter==='candidate'&&b.intake?.sku||filter===b.role||filter==='stock'&&(b.vendor||b.intake?.route==='Installed supplier CAD')||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
   if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
   if(e.mounted)continue
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
@@ -272,10 +300,94 @@ function graph(){
 }
 const metric=(label,x)=>'<div><small>'+label+'</small><strong>'+x+'</strong></div>'
 const row=(label,x)=>'<div class="row"><span>'+label+'</span><b>'+x+'</b></div>'
+// Compare one sourcing candidate at a time. Both meshes use inches.
+const candidates=new Map(),partsByOrder=register
+const overlay=document.createElement('dialog')
+overlay.style.cssText='border:1px solid #b9c9d6;border-radius:14px;padding:18px;width:min(720px,90vw);max-height:89vh;color:#123456'
+overlay.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between"><strong>Catalog comparison · same scale</strong><button id="dismiss">Close</button></div><p id="current"></p><select aria-label="Catalog item" id="vendorChoice" style="width:100%;max-width:100%"></select><canvas id="compareCanvas" style="width:100%;touch-action:none;cursor:grab"></canvas><div id="dimensions"></div><p>Drag to rotate. Bounds use each model’s original axes. Confirm shaft, mounts, clearance and load before substitution.</p><button id="assign">Record candidate</button> <button id="unset">Clear candidate</button> <button id="exportCandidates">Save choices CSV</button><p id="status" role="status"></p>'
+document.body.append(overlay)
+const ui=id=>overlay.querySelector('#'+id)
+const choices=ui('vendorChoice')
+for(const [id,s] of Object.entries(LowVendor.spec))choices.add(new Option(s.sku+' · '+s.name,id))
+let renderer,redraw
+ui('dismiss').onclick=()=>overlay.close()
+ui('exportCandidates').onclick=()=>{
+ const rows=[['STEP order','component','candidate','vendor CAD SHA256','review'],...partsByOrder.map(a=>{
+  const picked=LowVendor.spec[candidates.get(a.order)]
+  return [a.order,a.name,picked?.sku||a.sku,picked?.sha256||a.sha256,picked?'Proposed only, fit unverified':a.route]
+ })]
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
+ a.download='Lowline-R2-candidates.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function compare(e,part){
+ const cv=ui('compareCanvas')
+ let geometry=e.o.geometry
+ if(part.key==='H-roof'){
+  // The host renders the two sheets as one non-indexed extrusion.
+  const pos=geometry.attributes.position,vertices=[]
+  for(let i=0;i<pos.count;i+=3){
+   if((pos.getX(i)<.1)!==(part.order===214))continue
+   for(let j=i;j<i+3;j++)vertices.push(pos.getX(j),pos.getY(j),pos.getZ(j))
+  }
+  geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geometry.computeVertexNormals()
+ }
+ if(!renderer){
+  renderer=new T.WebGLRenderer({canvas:cv,antialias:true})
+  renderer.setSize(1200,538,false)
+ }
+ choices.value=candidates.get(part.order)||Object.keys(LowVendor.spec).find(k=>LowVendor.spec[k].sku===part.sku)||'bearing'
+ ui('current').textContent='STEP '+part.order+' · '+part.name+'   /   '+part.route
+ function status(){const v=LowVendor.spec[candidates.get(part.order)];ui('status').textContent=v?v.sku+' recorded for this session. Export before closing the page.':'No manual choice. Selections do not change the installed CAD.'}
+ status()
+ ui('assign').onclick=()=>{candidates.set(part.order,choices.value);status()}
+ ui('unset').onclick=()=>{candidates.delete(part.order);status()}
+ let yaw=.6,tilt=.36
+ const dim=v=>v.toArray().map(x=>(x*25.4).toFixed(1)).join(' × ')
+ let prior=[]
+ function display(){
+  for(const m of prior)m.dispose()
+  prior=[]
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,1000)
+  scene.background=new T.Color(0xf2f6fa)
+  scene.add(new T.HemisphereLight(0xffffff,0xa3acbc,2))
+  const lamp=new T.DirectionalLight(0xffffff,2.3);lamp.position.set(2,4,5);scene.add(lamp)
+  const installed=new T.Mesh(geometry,e.o.material.clone())
+  installed.scale.setScalar(1/.0254)
+  const vendor=LowVendor.make(T,choices.value)
+  const sizes=[],pairs=[installed,vendor].map(obj=>{
+   obj.traverse(o=>{if(o.isMesh)prior.push(o.material)})
+   const bounds=new T.Box3().setFromObject(obj)
+   sizes.push(bounds.getSize(new T.Vector3()))
+   obj.position.sub(bounds.getCenter(new T.Vector3()))
+   const pivot=new T.Group();pivot.add(obj);scene.add(pivot);return pivot
+  })
+  const span=Math.max(...sizes.map(s=>s.length()))*1.06
+  camera.top=span/2;camera.bottom=-span/2;camera.right=span*600/538;camera.left=-camera.right
+  camera.position.z=220;camera.updateProjectionMatrix()
+  ui('dimensions').textContent='Left · '+dim(sizes[0])+' mm     /     Right · '+dim(sizes[1])+' mm'
+  redraw=()=>{pairs.forEach((p,i)=>{p.position.x=(i-.5)*span*1.08;p.rotation.set(tilt,yaw,0)});renderer.render(scene,camera)}
+  redraw()
+ }
+ cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId)
+ cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.009;tilt+=e.movementY*.009;redraw()}}
+ choices.onchange=display
+ overlay.onclose=()=>{for(const m of prior)m.dispose();if(geometry!==e.o.geometry)geometry.dispose()}
+ overlay.showModal();display()
+}
+
 function select(e){
  focus=e
- const b=e?.b,v=b&&stock(b)
- $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(v?(v.source.startsWith('https:')?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a>':'<strong>'+v.sku+'</strong>')+'<p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ const b=e?.b,v=b&&stock(b),part=b?.intake
+ $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(part?'<p><strong>'+part.route+'</strong></p><p>'+(part.sku?part.sku+' · ':'')+part.note+'</p><p>'+part.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm</p>':v?(v.source.startsWith('https:')?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a>':'<strong>'+v.sku+'</strong>')+'<p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ if(part)for(const row of register.filter(a=>a.key===b.id)){
+  const btn=document.createElement('button')
+  btn.textContent='Compare vendor CAD · '+row.order
+  btn.onclick=()=>compare(e,row)
+  $('focus').append(btn)
+ }
  if(b)$('clear').onclick=()=>select(null)
  apply()
 }
@@ -310,7 +422,7 @@ function result(c){
  $('track').max=c.frames.length-1
  $('readout').innerHTML='<div class="meta">Live telemetry</div><div class="metrics" id="live"></div><div class="meta">Run summary</div>'+
  (climb()?row('Result',s.outcome)+row('Settled hold',s.holdS?fmt(s.holdS,2)+' s':'—')+row('Peak line pull',fmt(s.peakTensionN,0)+' N')+row('Maximum drop',fmt(s.maxDropIn,2)+' in')+row('Test load',fmt(s.massKg)+' kg'):
- row('Result',s.status)+(c.options.stowAt?row('Return',s.stowedAt?'Stowed at '+fmt(s.stowedAt,2)+' s':s.lockAt?'Locked open':'No request reached'):'')+(s.alternate?row('Sensor fallback','Alternating'):'')+row('Through opening',s.hits+' / '+c.options.count)+row('Last exit',s.shots.length?fmt(s.shots.at(-1).t,2)+' s':'—')+row('Contact deflection',fmt(s.peakCompressionMm)+' mm'))+
+ row('Result',s.status)+(c.options.stowAt?row('Return',s.stowedAt?'Stowed at '+fmt(s.stowedAt,2)+' s':s.guideFault?'Return halted':s.lockAt?'Locked open':'No request reached'):'')+(s.alternate?row('Sensor fallback','Alternating'):'')+row('Through opening',s.hits+' / '+c.options.count)+row('Last exit',s.shots.length?fmt(s.shots.at(-1).t,2)+' s':'—')+row('Contact deflection',fmt(s.peakCompressionMm)+' mm'))+
  row('Lowest bus',fmt(s.minV,2)+' V')+'<p><small>'+(climb()?'Coupled lift model · Assumed 13 in pad, 15% mass margin. Backstop capacity requires a bench test.':'Contact model · 7 in nominal bubble. Friction and stiffness require bench measurements. Fixed 30° banks, 12 ft test station.')+'</small></p>'
  $('solve').disabled=false;$('transport').hidden=false;$('trace').hidden=false
  csv('trace',climb()?[['seconds','phase','lift_in','extension_in','rpm','current_A','bus_V','line_N','normal_N','brake_Nm'],...c.frames.map(f=>[f.t,f.phase,f.up,f.extension,f.rpm,f.amps,f.volts,f.tensionN,f.normalN,f.brakeNm])]:
@@ -341,7 +453,7 @@ function open(next){
  choose('Diameter','diameter',[7,6.9,7.1].map(t=>[t,t+' in']))+choose('Grip μ','grip',[.92,.83,.69].map(t=>[t,t]))+
  choose('Lateral offset','offset',[0,.4,-.4,.75,-.75].map(t=>[t,t+' in']))+
  choose('Drum rpm','rpm',[[0,'Automatic'],[2200,2200],[2400,2400],[2750,2750],[3000,3000]])+
- choose('Condition','fault',[['none','Nominal'],['intake','Intake off'],['meter','Meter off'],['belt','Belts off'],['sensor','Lost sensor'],['launcher','Drums off']]))+
+ choose('Condition','fault',[['none','Nominal'],['intake','Intake off'],['meter','Meter off'],['belt','Belts off'],['sensor','Lost sensor'],['launcher','Drums off'],['guide','Right guide jam on return']]))+
  '<button class="primary" id="solve">Run again</button>'+(climb()?'':' <button id="flight">Shot view</button>'))
  $('hide').onclick=()=>$('side').classList.add('collapse')
  $('hide').hidden=!matchMedia('(max-width:690px),(max-height:460px)').matches
@@ -349,7 +461,7 @@ function open(next){
  if(mode==='cad'){
   let fill=()=>{const q=$('find').value.toLowerCase()
    $('pick').replaceChildren(new Option('Select component…',''))
-   for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
+   for(const {b} of entries)if([b.label,b.id,stock(b)?.sku,b.intake?.sku,b.intake?.route].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
   };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
   $('arm').oninput=apply
   // Inspect the working linkage and its two hinge supports.
@@ -437,7 +549,14 @@ document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))re
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
 new ResizeObserver(()=>{gl.setSize(stage.clientWidth,stage.clientHeight,false);paint();if(clip)graph()}).observe(stage)
-csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
+csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,b.intake?.sku||stock(b)?.sku,b.intake?.route||stock(b)?.geometry||b.material,b.intake?.source||stock(b)?.source,b.intake?.sha256||stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.intake?b.intake.note:b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
 const modeArg=new URLSearchParams(location.search).get('run')
 open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
+if(!modeArg){
+ $('detail').value='slap';$('detail').onchange()
+ yaw=-.84;el=.44;center.set(12,0,11);span=Math.max(35,51*stage.clientHeight/stage.clientWidth)
+ apply();paint()
+ const row=register.find(r=>r.order===Number(new URLSearchParams(location.search).get('compare')))
+ if(row){const e=byId.get(row.key);select(e);compare(e,row)}
+}
 })().catch(error=>{document.getElementById('phase').textContent='Cannot load Lowline · '+error.message})
