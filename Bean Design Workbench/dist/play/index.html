@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=250432416b15"></head>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=82e044ae39ed"></head>
 <body>
 <header>
  <div class="title"><span class="mark" data-icon="field"></span><h1>Playground</h1></div>
@@ -21,6 +21,7 @@
     <span class="blue block"><b id="blue">0</b><small>Blue</small></span>
    </button>
    <div id="live" role="status" aria-live="polite"></div>
+   <div id="advice" hidden></div>
    <div id="penalty-popup" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
   <div id="upper"><select id="cam" aria-label="Camera"><option>Broadcast</option><option>Top</option><option>Orbit</option><option>Mechanism</option><option>Follow</option><option>Chase</option><option>Driver</option></select>
@@ -38,6 +39,8 @@
   <button id="reset" data-icon="reset" aria-label="Reset match" title="Reset match"></button>
   <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
   <div class="spacer"></div>
+  <button id="coach" title="See what to change after a match">Coach</button>
+  <button id="ghost" aria-pressed="false" title="Show a ghost that plays each action beside you">Ghost</button>
   <select id="player" aria-label="Control a station"></select>
   <button id="lineup" aria-expanded="true" title="Edit lineups" aria-label="Lineups" data-icon="list"><span>Lineups</span></button>
  </div>
@@ -52,5 +55,5 @@
  <div class="footer"><span id="source"></span><div class="spacer"></div><button id="inspectCad">Inspect CAD</button><button id="project">Robot page</button><button id="rosters">Rosters</button><button id="drivers">AI drivers</button><button id="models">Robot specs</button><button id="referee">Referee</button><button id="batch">Run series</button><button id="about">Rules &amp; models</button></div>
 </aside>
 <dialog id="modal"><div class="dtop"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div><article></article></dialog>
-<script type="module" src="play.js?v=2ea3181ef7f7"></script>
+<script type="module" src="play.js?v=7a6dbd2f0b75"></script>
 </body></html>
