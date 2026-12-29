@@ -1,7 +1,7 @@
 {
  "module": "898f38dc84dcd116048b3f8d562cf5639f85e43f6b6f7d3f7ef42e3ab8587d86",
  "js": "79a9e9779da0b7bfff69d50741a5fd632205ab29aaf78895c26609833af13ae7",
- "css": "59dc84a3eec22c26d0d7fc5c9b46f096f86163e4efb5ba4731beefab37b712ad",
+ "css": "ed49ee485ddc0c21ca11d1844d47329cb5ffa83ee8613a22ad27de14d9a153fc",
  "host": "2820a8f97a5dac676da5a2b561a814936e607658ddede6c8625b76d5c4e2d378",
  "total": "2,401",
  "cad": "All parts verified. Decompress the .gz file before importing the STEP.",
@@ -11,7 +11,7 @@
   "-60.0°",
   "42.0°"
  ],
- "picked": "Starboard turn 35A compliant wheelAssemblyLauncherReferenceam-3945MaterialUrethane",
+ "picked": "Starboard turn balance ringAssemblyLauncherReference58mm steel roundMaterialAl",
  "replay": {
   "low": "2650.0 ms",
   "high": "237.08 ms",
@@ -19,5 +19,5 @@
   "seam": "At 1350 ms, 2D capture switches to 3D contact. The next 1300 ms of powered grip lowers the center 5.51 mm.",
   "digest": "e4099cbe258ec9828035b7e6c7c295c51f3d6f08e2bc8ac32b194b8a57d018aa"
  },
- "html": "1ed2c21cbc903d169d5dcc40a6ef176955e001e630af98495bd72381debc94fb"
+ "html": "a781cd7b4b81d5877698733cc7dec00a7b12540a1041d0e27e30263369724fff"
 }

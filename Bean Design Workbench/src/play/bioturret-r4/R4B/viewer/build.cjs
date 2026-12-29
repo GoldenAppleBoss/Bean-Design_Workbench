@@ -22,7 +22,9 @@ const feed=q.trace.map(row=>upperPoint(row))
 if(q.t>feed.at(-1)[0])feed.push(upperPoint([q.t,q.x,q.z,q.pitch]))
 for(const seq of [load,feed])if(seq.some((r,i)=>!r.every(Number.isFinite)||i&&r[0]<=seq[i-1][0]))throw Error('Invalid trace')
 fs.writeFileSync(path.join(out,'traces.json'),JSON.stringify({load,feed,cut,draw,transition:capture.length,speed:Math.hypot(q.vx,q.vz),source:{[lower]:hash(lower),[upper]:hash(upper)}}))
-for(const file of ['index.html','review.css'])fs.copyFileSync(path.join(__dirname,file),path.join(out,file))
+const source=path.join(__dirname,'../../../..')
+fs.copyFileSync(path.join(__dirname,'index.html'),path.join(out,'index.html'))
+fs.writeFileSync(path.join(out,'review.css'),fs.readFileSync(path.join(source,'tokens.css'),'utf8')+fs.readFileSync(path.join(__dirname,'review.css'),'utf8'))
 require(path.join(root,'esbuild')).buildSync({
   entryPoints:[path.join(__dirname,'review.mjs')],outfile:path.join(out,'review.js'),
   bundle:true,platform:'browser',format:'esm',nodePaths:[root],target:'es2022',minify:true,legalComments:'eof'

@@ -3,8 +3,8 @@
 const T=THREE,$=id=>document.getElementById(id), V=T.Vector3,pi=Math.PI,r=pi/180,model=JSON.parse($('data').textContent),stage=$('stage')
 const gl=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true})
 gl.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)));stage.prepend(gl.domElement)
-const canvas=gl.domElement,scene=new T.Scene(),camera=new T.OrthographicCamera(-30,30,30,-30,.1,1100)
-camera.up.set(0,0,1);scene.background=new T.Color('#fafbfd')
+const canvas=gl.domElement,scene=new T.Scene()
+scene.background=new T.Color('#fafbfd')
 scene.add(new T.HemisphereLight(0xffffff,0xbfc8d5,1.64))
 for(const [x,y,z,p] of [[25,-35,55,2.08],[-45,28,26,1.2]]){
  const light=new T.DirectionalLight(0xfffdfa,p);light.position.set(x,y,z);scene.add(light)
@@ -169,7 +169,7 @@ for(const o of mountRoot.children){
 const guards=globalThis.BeanLowlinePanels.map(panel=>{
  const mount=new T.Group();group.add(mount)
  globalThis.BeanPanels.install(T,mount,panel,1/25.4)
- return {mount,side:panel.side}
+ return {mount}
 })
 const guardParts=guards.flatMap(({mount})=>mount.children.map(o=>{
  const rec=o.userData.records[0]
@@ -185,29 +185,28 @@ for(let i=0;i<6;i++){
 }
 const highlight=new T.BoxHelper(entries[0].o,0xe88a00);scene.add(highlight);highlight.visible=false
 let mode='cad',cut=false,field=true,focus=null,clip=null,frame=0,playing=false,repeat=false,pending=null,cam='iso'
-let yaw=-.91,el=.51,span=53,center=new V(3,0,11),drag=null,raf=null,start=0
+let start=0
 const climb=()=>mode==='high'||mode==='medium'
 const fmt=(x,n=1)=>Number.isFinite(x)?x.toFixed(n):'—'
-function orbit(){
- const factor=stage.clientWidth/Math.max(1,stage.clientHeight)
- camera.top=span/2;camera.bottom=-span/2;camera.right=factor*span/2;camera.left=-camera.right
- camera.position.set(Math.cos(yaw)*Math.cos(el),Math.sin(yaw)*Math.cos(el),Math.sin(el)).multiplyScalar(450).add(center)
- camera.lookAt(center);camera.updateProjectionMatrix()
-}
-function draw(){
- raf=null;orbit()
- if(highlight.visible)highlight.update()
- globalThis.BeanFinish.draw(T,gl,scene,camera,true)
-}
-const paint=()=>{if(raf===null)raf=requestAnimationFrame(draw)}
+const cad=BeanViewer(T)({
+ canvas,stage,ortho:true,metre:1/.0254,reach:450,
+ setSize(w,h){gl.setSize(w,h,false);if(clip)graph()},
+ render(){
+  if(highlight.visible)highlight.update()
+  globalThis.BeanFinish.draw(T,gl,scene,cad.camera,true)
+ }
+})
+const {paint}=cad
 function fit(view='iso'){
  if($('detail'))$('detail').value=''
  cam=view
- yaw=view==='side'?-pi/2:view==='front'?0:-.94;el=view==='iso'?.465:0
+ let yaw=view==='side'?-pi/2:view==='front'?0:-.94
+ const pitch=view==='iso'?.465:0
  const aspect=stage.clientWidth/Math.max(stage.clientHeight,1)
  const wide=view==='flight',h=climb()?100:wide?91:46
- span=Math.max(h,(climb()?80:wide?214:60)/aspect)
- center.set(wide?-65:climb()?-4:3,0,climb()?36:wide?29:11);if(wide)yaw=-pi/2;paint()
+ const span=Math.max(h,(climb()?80:wide?214:60)/aspect)
+ const center=new V(wide?-65:climb()?-4:3,0,climb()?36:wide?29:11);if(wide)yaw=-pi/2
+ cad.look({yaw,pitch,span,center})
 }
 // Flatten the loaded contact patch along its measured normal. Elastic
 // overlap is shared between foam and rollers. The solver owns the motion.
@@ -231,11 +230,14 @@ function apply(){
  let f=clip?.frames[frame]||{arm:+($('arm')?.value||0)/100},a=f.arm||0,h=f.up||0,ext=f.extension||0
  drivePose(a,f.q?.[0]||0,f.q?.[7]||0,f.guidePhi)
  const filter=$('filter').value
+ // Keep the far half, as cut through the robot's centerline.
+ const section=cad.section(cut?1:-1,-.02,true)
+ gl.clippingPlanes=section?[section]:[]
  const spin={grip:0,meter:1,right:2,left:3,upper:4,lower:5,kick:6}
- for(const {mount,side} of guards)mount.visible=(!cut||side>0)&&filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
+ for(const {mount} of guards)mount.visible=filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
-  o.visible=(!cut||pos.y>=-.02&&!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter==='r2'&&b.intake||filter==='candidate'&&b.intake?.sku||filter===b.role||filter==='stock'&&(b.vendor||b.intake?.route==='Installed supplier CAD')||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  o.visible=(!cut||!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter==='r2'&&b.intake||filter==='candidate'&&b.intake?.sku||filter===b.role||filter==='stock'&&(b.vendor||b.intake?.route==='Installed supplier CAD')||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
   if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
   if(e.mounted)continue
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
@@ -267,14 +269,14 @@ function apply(){
   if(wheel){wheel.rotation.y=(f.travel||0)/2;u.getObjectByName('steer').rotation.z=-Math.atan2(b.rotation[1][0],b.rotation[0][0])}
  }
  group.position.set(f.alignX||0,0,h);marks.position.copy(group.position)
- marks.visible=!cut&&(filter==='all'||filter==='bumper')
+ marks.visible=filter==='all'||filter==='bumper'
  shadow.visible=field&&!cut&&filter==='all'
  shadow.material.opacity=.27/(1+h*.12);shadow.position.x=group.position.x;shadow.scale.setScalar(1+h*.009)
  scaleMarker.position.z=h
  grid.visible=field;grid.material.opacity=mode==='cad'?.16:.72
  pad.visible=climb()&&field;gate.visible=mode==='feed'&&field
  for(let [i,b] of balls.entries()){
-  let s=f.balls?.[i];b.visible=!!s&&!s.done&&(!cut||s.y>=0)
+  let s=f.balls?.[i];b.visible=!!s&&!s.done
   if(b.visible){b.position.set(s.x,s.y,s.z);b.rotation.y=s.angle;b.scale.setScalar((clip.options?.diameter||7)/2);deform(b,s,b.scale.x)}
  }
  if(focus){highlight.setFromObject(focus.o);highlight.visible=focus.o.visible}else highlight.visible=false
@@ -474,21 +476,21 @@ function open(next){
     $('arm').value=100
     const [x,y,z]=[475.7843,260,35.2232].map(n=>n/25.4)
     const wide=view==='slap'
-    if(wide)center.set(14.8,0,9.8)
-    else center.set(x+1,y,z+1.2)
-    yaw=wide ? 1.12 : 1.2
-    el=wide ? .27 : .18
-    span=Math.max(wide?27:10,(wide?36:12)*stage.clientHeight/Math.max(1,stage.clientWidth))
-    apply();paint();return
+    cad.look({
+     center:wide?new V(14.8,0,9.8):new V(x+1,y,z+1.2),yaw:wide?1.12:1.2,pitch:wide?.27:.18,
+     span:Math.max(wide?27:10,(wide?36:12)*stage.clientHeight/Math.max(1,stage.clientWidth))
+    })
+    apply();return
    }
    const hinge=view.startsWith('hinge'),s=view==='hingeL'||view==='upper'?1:-1
    const datum=hinge?{center:[273.6228,s*265,216.9142]}:byId.get(s>0?'Uppermotor':'Lowermotor').b
    if(hinge)$('arm').value=100
    const [x,y,z]=datum.center.map(n=>n/25.4)
-   center.set(x+(hinge?1.6:0),y,z+(hinge ? .6:0))
-   yaw=s*(hinge?1.11:2.23);el=hinge ? .28:.36
-   span=(hinge?14:12)*Math.max(1,canvas.clientHeight/Math.max(1,canvas.clientWidth))
-   apply();paint()
+   cad.look({
+    center:new V(x+(hinge?1.6:0),y,z+(hinge ? .6:0)),yaw:s*(hinge?1.11:2.23),pitch:hinge ? .28:.36,
+    span:(hinge?14:12)*Math.max(1,canvas.clientHeight/Math.max(1,canvas.clientWidth))
+   })
+   apply()
   }
   const dry=mountedMass.dryEstimateLb+kitKg/.45359237
   $('readout').innerHTML='<div class="meta">Configuration</div>'+row('Components',entries.length+guardParts.length)+row('Dry with reserve',fmt(dry,2)+' lb')+row('Operating estimate',fmt((mountedMass.installedKg+model.massBudget.reserve+kitKg)/.45359237,2)+' lb')+'<p class="note">Includes both sponsor guards and the base wiring and hardware allowance. The operating estimate adds bumpers and battery. Confirm the measured weight and loaded take-up before fabrication.</p>'
@@ -500,32 +502,12 @@ function open(next){
  }
  fit()
 }
-const point=e=>new T.Vector2(2*(e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth-1,1-2*(e.clientY-canvas.getBoundingClientRect().top)/canvas.clientHeight)
-canvas.oncontextmenu=e=>e.preventDefault()
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,total:0,pan:e.button!==0||e.shiftKey}}
-canvas.onpointermove=e=>{
- if(!drag)return
- const x=e.clientX-drag.x,y=e.clientY-drag.y
- drag.total+=Math.abs(x)+Math.abs(y);drag.x=e.clientX;drag.y=e.clientY
- if(drag.pan)center.add(new V(-x,y,0).applyQuaternion(camera.quaternion).multiplyScalar(span/canvas.clientHeight))
- else{yaw-=x*.007;el=Math.max(-1.54,Math.min(1.54,el+y*.007))}
- paint()
-}
-canvas.onpointercancel=()=>drag=null
-canvas.onpointerup=e=>{
- if(drag?.total<4&&!drag.pan){
-  let ray=new T.Raycaster();ray.setFromCamera(point(e),camera)
-  let hit=ray.intersectObjects(entries.filter(t=>t.o.visible).map(t=>t.o),true).find(x=>x.object.isMesh)?.object
-  while(hit&&!hit.userData.assembly)hit=hit.parent
-  select(hit?byId.get(hit.userData.assembly):null)
- }
- drag=null
-}
-canvas.onwheel=e=>{
- e.preventDefault();const p=point(e),n=Math.max(3,Math.min(330,span*Math.exp(e.deltaY*.0011)))
- center.add(new V(p.x*canvas.clientWidth/canvas.clientHeight,p.y,0).applyQuaternion(camera.quaternion).multiplyScalar((span-n)/2))
- span=n;paint()
-}
+const hit=e=>cad.pick(e,entries.filter(t=>t.o.visible).map(t=>t.o),true)
+cad.gestures({hit,tap(e){
+ let o=hit(e)?.object
+ while(o&&!o.userData.assembly)o=o.parent
+ select(o?byId.get(o.userData.assembly):null)
+}})
 $('home').onclick=()=>fit();$('front').onclick=()=>fit('front');$('sideView').onclick=()=>fit('side')
 $('settings').onclick=()=>$('side').classList.toggle('collapse')
 $('filter').onchange=apply
@@ -548,13 +530,12 @@ document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))re
 }
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
-new ResizeObserver(()=>{gl.setSize(stage.clientWidth,stage.clientHeight,false);paint();if(clip)graph()}).observe(stage)
 csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,b.intake?.sku||stock(b)?.sku,b.intake?.route||stock(b)?.geometry||b.material,b.intake?.source||stock(b)?.source,b.intake?.sha256||stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.intake?b.intake.note:b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
 const modeArg=new URLSearchParams(location.search).get('run')
 open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
 if(!modeArg){
  $('detail').value='slap';$('detail').onchange()
- yaw=-.84;el=.44;center.set(12,0,11);span=Math.max(35,51*stage.clientHeight/stage.clientWidth)
+ cad.look({yaw:-.84,pitch:.44,span:Math.max(35,51*stage.clientHeight/stage.clientWidth),center:new V(12,0,11)})
  apply();paint()
  const row=register.find(r=>r.order===Number(new URLSearchParams(location.search).get('compare')))
  if(row){const e=byId.get(row.key);select(e);compare(e,row)}

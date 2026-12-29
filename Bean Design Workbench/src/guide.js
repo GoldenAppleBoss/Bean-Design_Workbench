@@ -91,7 +91,7 @@
  }
  function article(){
   const [id,title,a,b,faq,answer]=selected, box=dlg.querySelector('article')
-  box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page →'):'')+button('nextTopic','Next guide')
+  box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page'):'')+button('nextTopic','Next guide')
   box.scrollTop=0
  }
  // A nonmodal dialog keeps the highlighted page and its embedded viewer interactive.
@@ -218,6 +218,12 @@
   input:'M4 16L16 4l4 4L8 20H4zM13 7l4 4',
   check:'M4 12l5 5L20 6'}
  const art=k=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+(symbols[k]||symbols.click)+'"/></svg>'
+ // Robot forms are not saved until submitted.
+ const unsaved=()=>{
+  const form=q('.rg-form')
+  return form&&(form.querySelector('.rg-editor:not([hidden])')||[...form.querySelectorAll('input,textarea')].some(el=>el.value!==el.defaultValue))
+ }
+ const leaves=page=>['models','project-info','edit','add','new','rosters','run'].includes(page)?current()!==page:document.body.dataset.page!==page||page==='projects'&&location.hash.startsWith('#projects/')
  function routeTo(page){
   if(['models','project-info','edit','add'].includes(page)){
    if(current()!==page){
@@ -231,6 +237,7 @@
   else if(document.body.dataset.page!==page||page==='projects'&&location.hash.startsWith('#projects/'))tab(page)
  }
  function show(i){
+  if(leaves(steps[i][0])&&unsaved()&&!confirm('Leave this page? Unsaved robot details will be lost.'))return
   clean();clean=()=>{}
   if(dlg.open&&!tour)dlg.close()
   step=i
@@ -244,7 +251,7 @@
    (before?'<div class="learn-path">'+esc(find(steps[i-1][0])[1])+' → '+esc(find(page)[1])+'</div>':'')+
    '<h2 tabindex="-1" id="learn-title">'+esc(title)+'</h2><p>'+esc(body)+'</p>'+
    '<div role="status" class="learn-note"></div><progress value="'+(i+1)+'" max="'+steps.length+'"></progress>'+
-   '<footer>'+button('close','Skip tour')+(i?button('back','Back'):'')+'<span></span>'+(selector?button('skip','Skip step'):'')+button('next',i===last?'Finish':!selector&&!i?'Start tour →':'Next →','learn-hot')+'</footer></section>','tour')
+   '<footer>'+button('close','Skip tour')+(i?button('back','Back'):'')+'<span></span>'+(selector?button('skip','Skip step'):'')+button('next',i===last?'Finish':!selector&&!i?'Start tour':'Next','learn-hot')+'</footer></section>','tour')
   const card=dlg.querySelector('section'),ring=dlg.firstElementChild,note=dlg.querySelector('.learn-note'),next=dlg.querySelector('[data-do=next]')
   next.disabled=!advanceAllowed
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -395,7 +402,12 @@
  }
  dlg.oncancel=e=>{e.preventDefault();hide()}
  document.addEventListener('keydown',e=>{
-  if(dlg.open){if(!tour||dlg.contains(e.target))e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}return}
+  if(dlg.open){
+   if(q('dialog[open]:not(#bean-learn)'))return
+   if(tour&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation();Workbench.search();return}
+   if(!tour||dlg.contains(e.target))e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();hide()}
+   return
+  }
   if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){e.preventDefault();help()}
  },true)
  Workbench.help=launch.onclick=()=>{if(document.body.classList.contains('menu-open'))Workbench.menu();help()}
@@ -403,19 +415,19 @@
  q('#wb-help').setAttribute('aria-label','Help and tutorials')
  // Open once per document, without changing the requested page or saved work.
  function welcome(){
-  mount('<header><small><i></i> TEAM 1833 &nbsp; / &nbsp; FIELD GUIDE</small>'+close+'</header>'+
+  mount('<header><small>Team 1833</small>'+close+'</header>'+
    '<div class="welcome-copy" tabindex="0" aria-label="Workbench overview">'+
-   '<h2 id="learn-title" tabindex="-1">Welcome to the Bean Design Workbench</h2>'+
-   '<p class="welcome-lead">A design workspace for FIRST Robotics Competition students, mentors and strategy leads. Go from a game manual to a robot concept your team can inspect, test and review.</p>'+
+   '<h2 id="learn-title" tabindex="-1">Go from a game manual to a robot your team can test</h2>'+
+   '<p class="welcome-lead">The Bean Design Workbench is where FIRST Robotics Competition students, mentors and strategy leads inspect, test and review robot concepts.</p>'+
    '<div class="welcome-features">'+
    '<div>'+art('orbit')+'<h3>Inspect real robots</h3><p>Open a CAD assembly, isolate parts and check how mechanisms fit together.</p></div>'+
    '<div>'+art('intro')+'<h3>Test an idea</h3><p>Follow a game piece in motion, try a match in Playground or compare alliance lineups.</p></div>'+
    '<div>'+art('read')+'<h3>Compare designs</h3><p>Explore team references, branch a concept in Studio and record evidence for your decisions.</p></div></div>'+
-   '<div class="welcome-work"><h3>The agentic workflow</h3>'+
+   '<div class="welcome-work"><h3>Work with an agent</h3>'+
    '<p>In <b>Agent</b>, start a brief with the official manual and your team’s constraints. Download the task ZIP, attach it in ChatGPT and import the reply into the same run. Review priorities before asking the agent to refine geometry and select vendor parts.</p>'+
-   '<p>Using Codex? The <a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad skill on GitHub ↗</a> guides CAD iterations, measurements, simulation checks and independent review. Install it separately for agent-assisted CAD work.</p></div>'+
+   '<p>Using Codex? The <a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad skill on GitHub<i class="ic ic-out" aria-hidden="true"></i></a> guides CAD iterations, measurements, simulation checks and independent review. Install it separately for agent-assisted CAD work.</p></div>'+
    '<p class="welcome-tip">The guided tour starts with Lowline Summit H. You can skip any step or open Help for a tour of the current page.</p></div>'+
-   '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour →','learn-hot')+'</footer>','welcome')
+   '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour','learn-hot')+'</footer>','welcome')
  }
  welcome()
 })()

@@ -45,7 +45,7 @@ const sponsorPrints=globalThis.BeanDumperPanels.map(p=>{
 globalThis.BeanFinish.apply(assembly,{edges:true,THREE:T})
 const names=Object.keys(groups),perm=[...new Set(P.map(p=>p.material))],q={fold:0,pitch:0,spin:0,crown:0}
 const temp=new T.Object3D(),busy=[],slow=[],sim=new Fuel(M)
-let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,ortho=true,edge=true,focus=new V(3,0,10.5),yaw=-1,pitch=.47,span=45,camera,section=null,ray=new T.Raycaster(),clickA=null,noticeTimer=0,stamp=0
+let poses=[],hidden=new Set(),selected=-1,active='',tab='inspect',playing=false,cycle=false,rolling=false,follow=false,phase=0,mode='',dirty=true,edge=true,section=null,noticeTimer=0,stamp=0
 const mark=(id,v)=>$(id).classList.toggle('on',!!v)
 let clip=null,autoCamera=null
 function notify(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('note').hidden=true,2300)}
@@ -109,13 +109,17 @@ function update(recolor=false){
  if(selected>=0&&$('coords'))$('coords').textContent=poses[selected].pos.map(x=>x.toFixed(2)).join('  /  ')+' in'
  dirty=true
 }
+const marks=new T.Group();sc.add(marks)
+const cad=BeanViewer(T)({
+ canvas:can,stage,ortho:true,metre:1/.0254,near:1,far:2200,reach:560,halfView:15.5*pi/180,marks,
+ readout:t=>{$('read').textContent=t},
+ render(){dirty=true},setSize(w,h){r.setSize(w,h,false)}
+})
 mark('edges',edge)
 $('edges').onclick=()=>{edge=!edge;mark('edges',edge);globalThis.BeanFinish.edges(assembly,edge);dirty=true}
 function cut(){
  let a=$('cut').selectedIndex;$('plane').hidden=!a
- let normalV=new V()
- if(a)normalV.setComponent(a-1,a===2?1:-1)
- section=a?new T.Plane(normalV,+$('plane').value*(a===2?-1:1)):null
+ section=cad.section(a-1,+$('plane').value,a===2)
  for(const m of new Set([...batches,...sponsorPrints.map(p=>p.face)].map(b=>b.material))){m.clippingPlanes=section?[section]:[];m.needsUpdate=true}
  for(const b of fuelMeshes)if(b.visible)sectionBall(b)
  dirty=true
@@ -135,9 +139,9 @@ $('path').onchange=()=>{if($('path').checked){$('pose').value='open';$('pose').o
 $('outline').onchange=()=>{limits.visible=$('outline').checked;dirty=true}
 let presetCut
 const cams={'Kicker cutaway':[-1.32,.14,17,18.6,0,7.5],'Tower cutaway':[-1.35,.12,19,-4.25,0,12.8],Isometric:[-.96,.51,45,3,0,10.5],Intake:[0,.06,41,0,0,10],Side:[-pi/2,.015,43,4,0,10.6],Top:[-pi/2,pi/2-.001,49,4,0,10],Rear:[pi,.15,42,0,0,11],Underside:[-.88,-1.15,47,0,0,4],Primer:[-1.19,.22,21,-4,0,10],Hood:[-2.17,.61,28,-5,0,15]}
-function focusOnIntake(){
+function intakeCenter(){
  const a=q.fold*pi/180
- focus.set(12+7.1*Math.cos(a)+2*Math.sin(a),0,9+7.1*Math.sin(a)-2*Math.cos(a))
+ return new V(12+7.1*Math.cos(a)+2*Math.sin(a),0,9+7.1*Math.sin(a)-2*Math.cos(a))
 }
 function view(k){
  const sliced=k.endsWith('cutaway')
@@ -148,33 +152,21 @@ function view(k){
   ;[$('cut').value,$('plane').value]=presetCut
   presetCut=null;cut()
  }
- if(k==='Field'){const pass=sim.mode==='pass',w=pass?293:+$('range').value+103;focus.set(pass?-93:3-$('range').value/2,0,41);yaw=-1.48;pitch=.196;span=Math.max(112,w*stage.clientHeight/stage.clientWidth)}
- else{let a=cams[k];[yaw,pitch,span]=a;focus.set(...a.slice(3));if(k==='Isometric'){focus.z=q.crown?12.3:8;span=Math.max(46,64*stage.clientHeight/stage.clientWidth)}}
- if(k==='Kicker cutaway')focusOnIntake()
- if(!sliced&&k!=='Field'&&!['Hood','Primer'].includes(k))span=Math.max(span,(k==='Intake'||k==='Rear'?42:57)*stage.clientHeight/stage.clientWidth);$('view').value=k;dirty=true
+ let yaw,pitch,span,center
+ if(k==='Field'){const pass=sim.mode==='pass',w=pass?293:+$('range').value+103;center=new V(pass?-93:3-$('range').value/2,0,41);yaw=-1.48;pitch=.196;span=Math.max(112,w*stage.clientHeight/stage.clientWidth)}
+ else{let a=cams[k];[yaw,pitch,span]=a;center=new V(...a.slice(3));if(k==='Isometric'){center.z=q.crown?12.3:8;span=Math.max(46,64*stage.clientHeight/stage.clientWidth)}}
+ if(k==='Kicker cutaway')center=intakeCenter()
+ if(!sliced&&k!=='Field'&&!['Hood','Primer'].includes(k))span=Math.max(span,(k==='Intake'||k==='Rear'?42:57)*stage.clientHeight/stage.clientWidth)
+ cad.look({yaw,pitch,span,center});$('view').value=k;dirty=true
 }
 function fit(){
  if(!hidden.size&&selected<0&&!active){view(tab==='test'?'Field':'Isometric');return}
- let bb=new T.Box3()
- for(let i of chosen()){
-  const g=geos[P[i].mesh];if(!g.boundingBox)g.computeBoundingBox()
-  bb.union(g.boundingBox.clone().applyMatrix4(matrices[i]))
- }
- if(bb.isEmpty())return
- bb.getCenter(focus);span=Math.max(.8,bb.getSize(new V()).length()*1.04*Math.max(1,stage.clientHeight/stage.clientWidth));dirty=true
+ cad.fit(chosen().map(i=>({geometry:geos[P[i].mesh],matrixWorld:matrices[i]})))
 }
 $('fit').onclick=fit;$('view').onchange=()=>view($('view').value)
-mark('ortho',ortho)
-$('ortho').onclick=()=>{ortho=!ortho;mark('ortho',ortho);dirty=true}
-const pc=new T.PerspectiveCamera(31,1,.026,2200),oc=new T.OrthographicCamera(-1,1,1,-1,.02,2200)
-function cameraUpdate(){
- let w=stage.clientWidth,h=stage.clientHeight,a=w/h
- camera=ortho?oc:pc
- pc.near=Math.max(.025,span*.028);pc.aspect=a;oc.top=span/2;oc.right=span*a/2;oc.left=-oc.right;oc.bottom=-oc.top
- camera.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(ortho?560:span*.5/Math.tan(15.5*pi/180)).add(focus)
- camera.up.set(0,0,1);camera.lookAt(focus);camera.updateProjectionMatrix();camera.updateMatrixWorld()
-}
-new ResizeObserver(()=>{r.setSize(stage.clientWidth,stage.clientHeight,false);dirty=true}).observe(stage)
+function parallel(on){if(cad.ortho!==on)cad.project(on);mark('ortho',on)}
+parallel(true)
+$('ortho').onclick=()=>parallel(!cad.ortho)
 const open=new Set()
 function tree(){
  const text=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex
@@ -367,7 +359,7 @@ function setDeadline(t){
 }
 function setPickupView(){
  autoCamera=null;view('Isometric')
- focus.x=7;span=Math.max(52,74*stage.clientHeight/stage.clientWidth)
+ cad.look({center:cad.view.center.setX(7),span:Math.max(52,74*stage.clientHeight/stage.clientWidth)})
 }
 const presets=document.querySelectorAll('[data-fuel]')
 function updateFeed(){
@@ -465,7 +457,7 @@ function refresh(){
  q.wall=sim.wall;q.net=sim.net?.heights
  showBalls(sim.balls.map(b=>b.done?null:b.p),true);update()
  const b=sim.balls.find(b=>!b.done&&!b.landed&&!b.escaped)
- if(follow&&b)focus.set(...b.p)
+ if(follow&&b)cad.look({center:new V(...b.p)})
  write($('title'),trialTitle())
  $('status').textContent=(sim.mode==='load'?(atEnd()?'Fill complete':sim.options.pickup===false?'Settling':'Filling'):sim.status)+'  ·  '+sim.time.toFixed(2)+' s'
  write($('pressure'),s.instant>.03?'Local compression '+s.instant.toFixed(2)+'″  ·  '+(partNames.get(s.surface)||s.surface):'')
@@ -557,9 +549,9 @@ $('squeeze').onclick=()=>{
  for(let i=1;i<history.frames.length;i++){
   if(history.frames[i].state.stats.instant>history.frames[peak].state.stats.instant)peak=i
  }
- jump(peak);view('Kicker cutaway');yaw=-1.49;pitch=.07;span=13;trail.visible=false;controls()
+ jump(peak);view('Kicker cutaway');cad.look({yaw:-1.49,pitch:.07,span:13});trail.visible=false;controls()
 }
-$('follow').onclick=()=>{follow=!follow;if(follow){span=54;yaw=-1.25;pitch=.32}else view('Field');refresh();controls()}
+$('follow').onclick=()=>{follow=!follow;if(follow)cad.look({span:54,yaw:-1.25,pitch:.32});else view('Field');refresh();controls()}
 $('add').onclick=()=>{
  const first=!multi(),lanes=+$('lanes').value
  const added=sim.enqueue(Math.min(lanes,96-pickupCount()),lanes,+$('approach').value,+$('lat').value)
@@ -647,7 +639,7 @@ function tabs(t){
 }
 for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tabs(b.dataset.tab)
 for(let k of ['L','R'])$('toggle'+k).onclick=()=>{let left=k==='L';$(left?'right':'left').classList.remove('show');$(left?'left':'right').classList.toggle('show')}
-$('section').onclick=()=>{presetCut=null;tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');ortho=true;mark('ortho',true)}
+$('section').onclick=()=>{presetCut=null;tabs('inspect');$('pose').value='open';$('pose').onchange();$('cut').value='Y';$('plane').value=0;cut();$('path').checked=route.visible=true;view('Side');parallel(true)}
 $('trial').onclick=()=>{rpmEdited=false;$('mode').value='burst';$('pitch').value=0;$('compress').checked=true;tabs('test');$('play').click()}
 $('topics').innerHTML=[
  ['Motor geometry','Paired X60s run the pickup and primer directly. Each floor bank has its own drive. Verify shared motor phasing, mounting and cable access before applying power.'],
@@ -660,77 +652,49 @@ $('topics').innerHTML=[
  ['Before fabrication','Confirm physical stops, feed slip, wedge recovery, cam and cable routing, gearbox fit, motor current, mass, battery access and loaded clearance. The CAD represents nominal interfaces.']
 ].map(([a,b])=>'<details open><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 function setMode(v){
- mode=mode===v?'':v;clickA=null
+ mode=mode===v?'':v;cad.clearMeasure()
  for(let k of ['measure','drag','grab'])mark(k,k===mode)
  can.style.cursor=mode?'crosshair':'grab'
  if(mode)$('read').textContent=mode==='measure'?'Pick two surface points':mode==='drag'?'Drag a collector or hood part vertically':'Drag a ball parallel to the camera'
 }
 for(let k of ['measure','drag','grab'])$(k).onclick=()=>{if(k==='drag')tabs('inspect');setMode(k)}
-function pointer(e){
- let b=can.getBoundingClientRect()
- cameraUpdate();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},camera)
-}
+// Parts are instanced, so a hit also needs its place in the batch.
 function pick(e){
- pointer(e)
- const it=ray.intersectObjects(batches.filter(b=>b.visible),false).find(a=>!section||section.distanceToPoint(a.point)>=-.001)
+ const it=cad.pick(e,batches.filter(b=>b.visible))
  if(it)it.i=it.object.userData.map[it.instanceId];return it
 }
-let gesture=null,lastLine=null,pointers=new Map(),pinch=0
-const dist=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
-can.oncontextmenu=e=>e.preventDefault()
-can.onpointerdown=e=>{
- can.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
- if(pointers.size>1){pinch=dist();if(gesture)gesture.moved=true;return}
- const a=gesture={x:e.clientX,y:e.clientY,pan:e.button!==0||e.shiftKey}
+let held=null
+function grab(e){
+ if(e.shiftKey||e.ctrlKey)return
  if(mode==='drag'){
-  let p=pick(e);if(p){let j=P[p.i].motion;if(j){a.axis=j==='hood'||j==='pinion'?'hood':'fold';pause()}}
- }else if(mode==='grab'){
-  pointer(e)
-  const hit=ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false).find(hit=>!section||section.distanceToPoint(hit.point)>=0)||ray.intersectObjects(fuelMeshes.filter(b=>b.visible),false)[0]
-  if(hit){
-   pause();a.b=sim.balls[hit.object.userData.ball];a.b.held=true
-   a.plane=new T.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new V()),new V(...a.b.p))
+  const p=pick(e),j=p&&P[p.i].motion;if(!j)return
+  const el=$(j==='hood'||j==='pinion'?'hood':'fold'),from=+el.value,rate=el.id==='hood'?.07:.44
+  pause()
+  return{move(dx,dy){el.value=from-dy*rate;manual()}}
+ }
+ if(mode==='grab'){
+  const fuel=fuelMeshes.filter(b=>b.visible),hit=cad.pick(e,fuel)||cad.ray(e).intersectObjects(fuel,false)[0]
+  if(!hit)return
+  pause();const b=held=sim.balls[hit.object.userData.ball];b.held=true
+  const plane=new T.Plane().setFromNormalAndCoplanarPoint(cad.camera.getWorldDirection(new V()),new V(...b.p))
+  return{
+   move(dx,dy,e){const p=cad.ray(e).ray.intersectPlane(plane,new V());if(p){sim.drag(b,[p.x,p.y,Math.max(p.z,Fuel.radius)]);refresh()}},
+   end(moved){
+    b.held=false;held=null
+    if(moved&&sim.balls.includes(b)){
+     extended=false;setDeadline(sim.time+15);history.edit(trialState())
+     showTrial(true)
+    }
+    return true
+   }
   }
  }
 }
-can.onpointermove=e=>{
- if(!gesture||!pointers.has(e.pointerId))return
- pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
- if(pointers.size>1){let t=dist();span=Math.max(.5,Math.min(600,span*pinch/(t||1)));pinch=t;dirty=true;return}
- const a=gesture,dx=e.clientX-a.x,dy=e.clientY-a.y
- if(Math.abs(dx)+Math.abs(dy)<3&&!a.moved)return
- a.moved=true;a.x=e.clientX;a.y=e.clientY
- if(a.axis){$(a.axis).value=+$(a.axis).value-dy*(a.axis==='hood'?.07:.44);manual()}
- else if(a.b){pointer(e);const p=ray.ray.intersectPlane(a.plane,new V());if(p){sim.drag(a.b,[p.x,p.y,Math.max(p.z,Fuel.radius)]);refresh()}}
- else if(a.pan){focus.addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,0),-dx*span/stage.clientHeight).addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,1),dy*span/stage.clientHeight)}
- else{yaw-=dx*.008;pitch=Math.min(1.57,Math.max(-1.57,pitch+dy*.008))}
- dirty=true
-}
-can.onpointerup=can.onpointercancel=e=>{
- pointers.delete(e.pointerId)
- const a=gesture;gesture=null;if(!a)return
- if(a.b){
-  a.b.held=false
-  if(a.moved&&sim.balls.includes(a.b)){
-   extended=false;setDeadline(sim.time+15);history.edit(trialState())
-   showTrial(true)
-  }
-  return
- }
- if(a.moved||a.pan||e.type==='pointercancel'){dirty=true;return}
+cad.gestures({grab,hit:pick,tap(e){
  const hit=pick(e)
- if(mode==='measure'&&hit){
-  if(clickA){
-   const size=clickA.distanceTo(hit.point)
-   if(lastLine)sc.remove(lastLine)
-   lastLine=track([clickA.toArray(),hit.point.toArray()],0xe84927);lastLine.material.depthTest=false;lastLine.renderOrder=99
-   $('read').textContent=size.toFixed(3)+' in    /    '+(size*25.4).toFixed(2)+' mm';clickA=null
-  }else{clickA=hit.point;$('read').textContent='Pick the second point'}
-  dirty=true
- }else select(hit?.i??-1)
-}
-can.ondblclick=e=>{const p=pick(e);if(p){focus.copy(p.point);dirty=true}}
-can.onwheel=e=>{e.preventDefault();const old=span;span=Math.max(.45,Math.min(600,span*Math.exp(e.deltaY*.001)));const a=pick(e);if(a)focus.lerp(a.point,1-span/old);dirty=true}
+ if(mode==='measure'&&hit)cad.measure(hit.point)
+ else select(hit?.i??-1)
+}})
 document.onkeydown=e=>{
  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
  if(tab==='test'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
@@ -742,7 +706,7 @@ document.onkeydown=e=>{
  let cmd=({i:'iso',a:'all',h:'hide',f:'fit',o:'ortho',m:'measure',v:'drag',e:'edges',g:tab==='test'?'grab':null})[e.key.toLowerCase()]
  if(e.ctrlKey||e.metaKey)cmd=({z:'undo',y:'redo'})[e.key]
  if(cmd){e.preventDefault();$(cmd).click()}
- if(e.key==='Escape'){setMode('');if(lastLine)sc.remove(lastLine);select(-1)}
+ if(e.key==='Escape'){setMode('');select(-1)}
 }
 function download(data,name){
  let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data]));el.download='Dumper F3 '+name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),60000)
@@ -788,7 +752,7 @@ function progress(){
  write($('elapsed'),time.toFixed(3)+' s')
 }
 function jump(frame){
- if(gesture?.b)return
+ if(held)return
  pause();autoCamera=null
  if(tab==='test'){
   if(!history.frames.length)return
@@ -831,18 +795,16 @@ function prepareCamera(k){
  if(!['pickup','drop'].includes(k)||multi()||follow)return
  // Begin close enough to inspect the handoff, then widen to include the
  // hub. Orbiting, zooming or choosing a different view cancels this move.
- const start={focus:focus.clone(),yaw,pitch,span}
+ const start=cad.view
  view('Field')
- autoCamera={start,end:{focus:focus.clone(),yaw,pitch,span},at:k==='pickup'?.46:.16}
+ autoCamera={start,end:cad.view,at:k==='pickup'?.46:.16}
  transitionCamera()
 }
 function transitionCamera(){
  const {start,end,at}=autoCamera
  const t=Math.min(1,Math.max(0,(sim.time-at)/.39)),u=t*t*(3-2*t)
- focus.lerpVectors(start.focus,end.focus,u)
- yaw=start.yaw+(end.yaw-start.yaw)*u
- pitch=start.pitch+(end.pitch-start.pitch)*u
- span=start.span+(end.span-start.span)*u
+ const mix=k=>start[k]+(end[k]-start[k])*u
+ cad.look({center:start.center.clone().lerp(end.center,u),yaw:mix('yaw'),pitch:mix('pitch'),span:mix('span')})
  $('view').value=t<.5?'Isometric':'Field'
  if(t===1)autoCamera=null
  dirty=true
@@ -925,8 +887,7 @@ function tick(now){
   dirty=false
   const detail=Math.min(cycle||playing||rolling||clip?.moving?1.5:2,Math.max(1.5,devicePixelRatio))
   if(detail!==r.getPixelRatio())r.setPixelRatio(detail)
-  cameraUpdate()
-  globalThis.BeanFinish.draw(T,r,sc,camera,edge)
+  globalThis.BeanFinish.draw(T,r,sc,cad.camera,edge)
  }
  requestAnimationFrame(tick)
 }

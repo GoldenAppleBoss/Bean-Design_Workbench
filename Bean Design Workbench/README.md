@@ -35,7 +35,7 @@ Select **Dumper F3** in Robots & Projects or the REBUILT garage. [Open the sourc
 
 ## Onyx 27
 
-Open the Workbench from this directory with a local web server. With Python 3 installed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v27 and **Solid STEP** for the 3,597-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
+Open the Workbench from this directory with a local web server. With Python 3 installed, run `python serve.py` and open [Robots & Projects](http://127.0.0.1:8183/#projects). Select Onyx v27 and **Solid STEP** for the 3,697-component assembly. Use the inspector for mechanism tests and **Inspect** to stop the physics run.
 
 With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained Onyx-27.html including the STEP resources. The copy under dist/play loads the CAD library on demand. Run `node verify-onyx.mjs` to verify the STEP stream, CAD revision and export register. No third-party packages are required for those two scripts.
 
@@ -43,11 +43,24 @@ With Node 22 or newer, run `node share-onyx.mjs` to generate a self-contained On
 
 # Team BEAN Design Workbench
 
-This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.
+This is the private hosted edition. Publish future changes on this same Site. Edit the JavaScript files and shell in src, then run node build.mjs from this directory. A fresh clone needs `npm ci` in `src/play` first. The build checks asset hashes and JavaScript syntax and generates the HTML and versioned script in dist. Keep dist/assets in Git. The hosted app loads supplementary data on demand and keeps boards and run state in browser storage.
 
 The asset index in src/assets.json points to content-addressed assets. The library is gzip-compressed UTF-8 JSON. It includes the active and legacy reference assemblies, a map of WebP assets and gzip-compressed drawing URLs. The research packet, Python and PDF engines and original STEP bundle are separate archives. After changing assets update their hashed filenames and references and rebuild. Preserve the Studio board migration logic and browser storage keys on updates. Automatic Codex CLI mode is specific to the separate desktop build.
 
 Run node test-motion.mjs after changing the reference or flow code. It checks the 55 arm stations, fixed-height guides, delayed wall travel, speed bounds, and 51 paired flow seeds. The downloadable assembly includes the generator, constraints, OpenCascade check, and STEP data. Geometry is a packaging study. The slotted drive, elastic preload and fabric tension are design proposals.
+
+## Where things live
+
+| To change | Edit | Notes |
+| --- | --- | --- |
+| A game: rules, scoring, field, starting marks, bot planner | `src/play/fields/<game>.mjs` | The engine and physics call these hooks. Keep new game rules here. Some older game checks remain in the bot, view and mechanism files, and one in the engine. BeforeCore keeps its own match loop in `beforecore.mjs`, Crystal's drive and plans are in `cavern.mjs`, autonomous routines in `auto.mjs` and penalties in `referee.mjs` and `season-rules.mjs`. |
+| A robot: size, drive, intake, hopper, climb, rates | `src/play/robots/<game>.mjs` | `robots/index.mjs` explains every value and sets the menu order. A robot that lacks a value it needs stops the load. |
+| Match physics | `src/play/physics.mjs`, `flow.mjs` | One Rapier world for every game. The Dumper fuel, Lowline transport and Seed feed solvers use other units and time steps and stay separate. |
+| Match films, the ghost and Coach | `src/play/film.mjs`, `ghost.mjs`, `coach.mjs` | `film.mjs` records matches and computes driver numbers. `ghost.mjs` learns from films, searches for a plan and plays it. `coach.mjs` is the window. |
+| CAD projects, clips and STEP downloads | `src/cad-projects.js`, `src/step/` | The hub, the build and the checks share this list. `src/play/inspect.mjs` is the CAD inspector. |
+| CAD viewing: camera, zoom, fit, picking, sections, measuring | `src/play/viewer.mjs` | Used by the inspector and the joint editor. The standalone Lowline, Dumper F3 and Onyx 27 pages bundle it through `src/viewer-bundle.cjs`, so rebuild them after a change: `node build.mjs` for Lowline and Onyx, `node src/dumper-f3/bundle.cjs --viewer-only` for Dumper. Older pages are frozen. |
+
+Run `node src/play/golden.mjs` after a refactor. It replays 51 recorded matches and exports and fails if any result changes. Add `--quick` for the first 40 s of each match. Record new results only after an intended change, with `--record`.
 
 ## Library and agent decisions
 
@@ -87,13 +100,13 @@ New browser runs include captain_contract 1. Only the capability profile reaches
 
 Start at `#process`. The workbench presents the active Studio concept, five inspection steps, an orbitable assembly and linked deployment plots. `#examples` opens completed, read-only studies on a separate route. Open as branch copies the geometry and inputs into the active board. A study is an isolated model experiment. The manual-based workflow and its five gated design passes remain separate.
 
-The application shell, hash routing, keyboard palette and theme switch are in `src/workbench.js`. The setting persists in `bean.theme.v2`. The first paint reads it before loading styles. The build emits content-addressed JavaScript, CSS, font, logo, examples and worker assets. Keep the bundled Inter license in `dist/Inter-OFL.txt`. Theme tokens live in `src/theme.css` and legacy CSS conversion lives in `theme.mjs`.
+The application shell, hash routing, keyboard palette and theme switch are in `src/workbench.js`. The setting persists in `bean.theme.v2`. The first paint reads it before loading styles. The build emits content-addressed JavaScript, CSS, font, logo, examples and worker assets. Keep the bundled Inter license in `dist/Inter-OFL.txt`. Colors, the shared icons and the motion curve live in `src/tokens.css`. The Workbench, Playground, CAD inspector and Lightning viewer all start with that file, so change the accent there. Workbench theme rules live in `src/theme.css` and legacy CSS conversion lives in `theme.mjs`.
 
 `src/study-model.js` defines settings, case selection, evidence lookup and decisions. `src/study-worker.js` reuses the shipped mechanical and six-robot solvers. `src/studies.js` handles interactive views, cancellation and branching. `src/study-store.js` persists individual results in IndexedDB and exports Markdown, JSON, detailed CSVs and an importable board. The history view displays the newest 60 studies. If saving fails, keep the page open and download the report. Reloading a tab interrupts its worker. The site does not synchronize designs between browsers.
 
 ## Reproducing the worked studies
 
-Use Node 22 or newer and Python 3.10 or newer. Run `node verify.mjs` from this directory. It builds once and checks every test module. It exits unsuccessfully if any suite fails. The manual tests supply synthetic replies to the shipped Python kernel. The CAD tests exercise local packages and simulated builder returns. Neither test proves live model output or physical feasibility.
+Use Node 22 or newer and Python 3.10 or newer. After cloning, run `npm ci` in `src/play` to install the pinned build and physics packages. Then run `node verify.mjs` from this directory. It builds once, checks every test module and `verify-onyx.mjs`, then runs the Playground checks in parallel. It exits unsuccessfully if any suite fails. The manual tests supply synthetic replies to the shipped Python kernel. The CAD tests exercise local packages and simulated builder returns. Neither test proves live model output or physical feasibility.
 
 - Dumper F compares five compression plans under nominal feed, uneven feed and higher load. The extended study uses the same 20 seeds for every case, 300 trials total. The score is the smallest condition mean for successful hub entries by the selected time. The slider counts arrivals at intervals of 0.1 seconds. Compare nominal exit BPS and unfed pieces before choosing hardware.
 - The pivot study evaluates 55 poses at three allowances. Its extension peak occurs partway through deployment. The Studio sweep also checks potential contact pairs. Bounds use inches and exclude bumpers. Clearance between stations, flexible materials and real assembled tolerances need physical or detailed CAD inspection.
@@ -104,43 +117,21 @@ The source fixtures live in `src/study-examples.json`. The release check compare
 
 The Onshape page exports a native KrayonCAD brief, an envelope map, nine pose samples, proposed motion groups and a return template. It accepts a revision-matched assembly record and flags missing blocks, unresolved checks and blockers. Confirm the actual block configurations, mates, physical interfaces and envelope in the linked workspace. A returned record is a builder report. It cannot verify live document state. The original neutral CAD artifacts remain available.
 
-## BioBean v5.4 · beforeCore
+## BioBean · beforeCore
 
-[Inspection estimate](src/bio/v5.4/weight.txt) is 114.36 lb with a 4.41 lb allowance. Weigh the completed build before competition. [Previous guarded assembly](src/bio/v5.3/README.md).
+Open `play/inspect.html?inspect=biobean` for the current v6.7 assembly. Its [notes](src/bio/v6.7/README.md) cover the build, checks and limits. Add `&rev=5.4`, or any earlier version back to `&rev=2`, for an archived one. Add `&run=battery` for the battery swap. The orange thumb wheel there marks a temporary service pin that is not on the parts list. Animation timing is illustrative. Weigh the completed build before competition.
 
-Open `play/inspect.html?inspect=biobean` for the current assembly. The [CAD notes and test results](src/bio/v5.4/README.md) cover the internal intake guides, protected drive, formed aluminum LL4 mount, flat 1/16-inch 6061 aluminum bellypan, padded battery contacts, magazine ties, guarded Barn drives and mechanical climb locks. See the [parts list](dist/play/biobean5.3.csv) and [custom parts](src/bio/v5.4/exceptions.csv). Keep the STEP manifest beside all volumes under `dist/play/biobean5.3-step/`. From `src/play` run `npm run test:beforecore` after building.
+Older versions are finished files. Keep each STEP manifest in `dist/play` beside its folder of volumes. Their CAD scripts, notes and test records were removed from the working tree. Read them from the Git tag `before-unify`, for example `git show "before-unify:./src/bio/v5.4/README.md"`. The same tag holds the older Onyx viewers and `src/legacy`.
 
-Select **Simulation → Battery swap** or open `play/inspect.html?inspect=biobean&rev=5.4&run=battery` to review the rear exit path. The orange thumb wheel identifies the temporary launcher support pin. The pin appears only during service and is excluded from the robot parts list. Choose **Barn ascent** to review the guards through the full crawler stroke. The motion panel reports travel at the tread, common drive and relay belts. Scrub **Barn tread travel** under the joint controls to inspect the pulleys and ratchets independently. Animation timing is illustrative.
-
-## BioBean v5.2 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5.2&run=battery` for the original rear exchange on the flat bellypan. [CAD notes](src/bio/v5.2/README.md) · [Parts list](dist/play/biobean5.2.csv) · [Assembly manifest](dist/play/BioBean-v5.2.step.json)
-
-## BioBean v5.1 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5.1` for the formed pan with twelve independent clamps. [CAD notes](src/bio/v5.1/README.md) · [Parts list](dist/play/biobean5.1.csv) · [Assembly manifest](dist/play/BioBean-v5.1.step.json)
-
-## BioBean v5 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=5` for the previous four-clamp pan. Its [original notes](src/bio/v5/README.md), [parts list](dist/play/biobean5.csv) and [assembly manifest](dist/play/BioBean-v5.step.json) remain available.
-
-## BioBean v4 archive · beforeCore
-
-Open `play/inspect.html?inspect=biobean&rev=4` for the previous MK5n assembly. The [build and verification notes](src/bio/v4/README.md) include the [product register](src/bio/v4/product-index.csv), [custom parts](src/bio/v4/exceptions.csv), test limits, setup and release checks. Use the Garage for the STEP file, parts and mechanism studies. Keep the manifest and all volumes under `dist/play/biobean4-step/` together. Run `npm run test:beforecore` from `src/play` after building.
-
-## BioBean v3.1 archive · beforeCore
-
-The archived v3.1 assembly uses supplier geometry and drilled or trimmed WCP stock. See [the CAD build notes](src/bio/v3/README.md) for specific geometry treatments, the 44-product index, remaining envelopes and test limits. Inspect the archive at `play/inspect.html?inspect=biobean&rev=3`. The v2 archive uses `&rev=2`. The garage retains the older revisions.
-
-Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the full AP214 transfer. The download uses a manifest and 32 volumes. Retain all of dist/play/biobean3-step when deploying.
+Run `node src/play/biobean-checks.mjs` for the match and `node src/play/biobean-step-check.mjs` to assemble and hash the STEP transfers.
 
 ## BioBean v1 · beforeCore
 
 The Workbench routes are #biobean, #cad-biobean, #bio-intake, #bio-score, #bio-door, #bio-climb and #beforecore. All four clips use the same assembly with individually selectable solids. The project archive includes the original uploaded AP242 field and the stowed assembly in dist/play. Neither download is rescaled.
 
-The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. src/bio/pack.py repacks the robot mesh via CadQuery, checking the STEP digest before applying joint identities. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
+The field is transformed from STEP coordinates into the Z-up simulation with (x, −z, y). Measured openings, grade, and assumptions live in src/play/bio-layout.json. Field tessellation uses finer resolution for the scoring surfaces. At the `before-unify` tag, src/bio/pack.py repacks the robot mesh via CadQuery. The simulation uses the measured geometry for contact and the shot and grade profiles from the design study. Treat the camera views and match results as simulations.
 
-Rebuild Playground from src/play with npm run build, run npm test, then run node verify.mjs from the Site root. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
+Rebuild Playground from src/play with npm run build, then run node verify.mjs from the Site root. `npm test` runs every Playground check, and `node test.mjs bio` runs those with bio in the name. The dedicated biobean-checks.mjs verifies both STEP digests, the body count, transfer capacity, inventory, scoring and both driven climbs.
 
 ### BioBean v1 Rev G
 
@@ -148,11 +139,24 @@ Hold F or LT in beforeCore to run the intake at the selected driving speed. The 
 
 The front guides raise stowed height to 28.78 in. The 1,183-solid STEP and viewer share one mechanism model. Use #bio-intake for two pickups, #bio-score and #bio-door for the two releases and #bio-climb for driven tracks. In the standalone viewer #orient opens the passive contact study and #transfer follows the guided handoff. Foam grip, flex, centering and turn behavior require physical testing.
 
-The source archives in src/bio/archive retain revisions B through F. The robot page publishes Rev G.
+The robot page publishes Rev G. Source archives for revisions B through F are at the `before-unify` tag.
 
 ### Playground referee
 
 All five games use automatic calls. Select **Referee** or the score to review them. See the [referee audit](src/play/referee.md) for 2026 scoring windows, pin resets, blockades and simulation limits. The [other games](src/play/season-rules.md) have their own penalties and protected areas. The [2025 climb audit](src/play/reef-cage.md) lists every robot, its cage approach and the sources for its mechanism.
+
+### Coach and the ghost
+
+Playground saves every match you drive in this browser. After an AI match, open the score report and press **Save for the ghost** to add it too. Set the driver name in **Coach** so each driver gets their own numbers and plan.
+
+- **What to change** lists the costliest habits of a match with the time of each, and replays it from above beside the ghost.
+- **Plan** gives an open-field route, a defended route, what to ask of partners, the load to leave with and when to climb. **Test in full physics** plays both plans on the same seeds.
+- **Balls** in REBUILT are counted live. The ghost and the AI bots go to the pile that gives the most fuel for the time, counting the way back to the hub. While their hub is off they fill up, ferry that load into their own zone and fill up again. Defense goes to one robot: a bot set to **Flex**, or the ghost when it has the smallest hopper and no partner is defending. Bots set to **Cycle** never defend, and Rookie bots do not ferry. Season simulations keep their calibrated drivers.
+- **Ghost** on the field bar shows a see-through copy of your robot from the start of teleop. It plays one action at a time: collecting, scoring, ferrying, defending or climbing. When you switch, it restarts from your robot with your load. If it finishes first, it waits. The text under the clock says what to do, and starts with **Better:** when that differs from what you are doing. The ghost avoids your real partners and is chased by the real defenders, but it never touches the match.
+
+The search uses a fast model without collisions or running out of pieces, so its points are estimates. Coach shows how far the model is from your real scores. In REBUILT that model ranks loads wrongly, so the load and sharing rules come from full-physics matches instead (`proven` in `ghost.mjs`). Spots, pace, shooting and the climb time still come from the driver's films. The ghost can run beside you in every game. It cannot drive a robot itself in Crystal Caverns or beforeCore.
+
+FRSim's terms do not allow tools to collect its data. Type FRSim results into Coach by hand. They are listed but do not teach the ghost.
 
 ### Playground contact tests
 
@@ -164,7 +168,7 @@ Open #projects to browse by family. Built-in CAD and animation routes keep their
 
 The robot manager stores original uploads, part geometry, joint data, metadata and visibility choices in the browser's IndexedDB on the Workbench origin. Save separate copies of the original files before clearing site storage. A new version is independent. Editing a saved version updates its settings in place. Separate parts must share a datum. Identify the chassis, assign moving solids, set an axis and pivot or slide, and preview motion. Match behavior comes from the selected simulation profile. These settings do not infer the actual robot's inertia or validate clearances.
 
-From src/play run npm run build before running node build.mjs from the root. Test the manager with node garage-checks.mjs and the complete STEP round trip with npm run test:step. The main viewer uses the current model. The six historical BioBean viewers are self-contained archival HTML, compressed with gzip, checked against the original release hashes and opened in sandboxed frames. The original releases and catalog metadata can be recovered using src/bio/history.py in a full checkout with ImageMagick and the historical commits. Replaced research and database bundles are preserved in src/legacy. The live versions remain defined by src/assets.json.
+From src/play run npm run build before running node build.mjs from the root. Test the manager with node garage-checks.mjs and the complete STEP round trip with npm run test:step. The main viewer uses the current model. The six historical BioBean viewers are self-contained archival HTML, compressed with gzip, checked against the original release hashes and opened in sandboxed frames. The original releases, catalog metadata and replaced research bundles are at the `before-unify` tag. The live versions remain defined by src/assets.json.
 
 ### Roster measurements and motion
 

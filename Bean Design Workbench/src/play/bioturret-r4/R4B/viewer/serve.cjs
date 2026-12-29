@@ -9,7 +9,8 @@ const absolute=(root,rel)=>{
  if(!fs.realpathSync(target).startsWith(fs.realpathSync(root)+path.sep)||!fs.statSync(target).isFile())return null
  return target
 }
-function resolve(rel){return absolute(local,rel)}
+// The page shares the Workbench font, two folders up in dist.
+function resolve(rel){return /^inter-[a-f0-9]+\.woff2$/.test(rel)?absolute(path.resolve(local,'../..'),rel):absolute(local,rel)}
 function create(){
  return http.createServer((req,res)=>{
   let f

@@ -32,7 +32,7 @@ The tree uses `CAD-sources.json` to attach reviewed Onshape tabs to specific tea
 
 ## Inspect and share privately
 
-Refresh **Robot library → Knowledge tree** on localhost after import. If needed, run `python -m http.server 8183 --bind 127.0.0.1 --directory dist` and open [the local tree](http://127.0.0.1:8183/#tree). A STEP node offers the compressed file. For a verified uncompressed copy, replace `step-ID` with the full asset ID from the geometry search.
+Refresh **Robot library → Knowledge tree** on localhost after import. If needed, run `python serve.py` and open [the local tree](http://127.0.0.1:8183/#tree). A STEP node offers the compressed file. For a verified uncompressed copy, replace `step-ID` with the full asset ID from the geometry search.
 
 ```sh
 node agent.mjs extract step-ID "../../private-cad/inspection/intake.step"

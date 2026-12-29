@@ -8,7 +8,15 @@ function once(source,needle,replacement){
  return source.slice(0,at)+replacement+source.slice(at+needle.length)
 }
 
+// Replace from one marker up to the next, or through it.
+function between(source,from,to,replacement,through=false){
+ const at=source.indexOf(from),end=source.indexOf(to,at+from.length)+(through?to.length:0)
+ if(at<0||end<at+from.length)throw Error('Unexpected Onyx inspector format at '+from)
+ return once(source,source.slice(at,end),replacement)
+}
+
 import {readFileSync} from 'node:fs'
+import {createRequire} from 'node:module'
 const assetText=name=>readFileSync(new URL(name,import.meta.url),'utf8').replaceAll('\r\n','\n')
 function cadView(js){
  // Share the exact artwork and UV mapping with the match rig. T0094 and
@@ -35,7 +43,49 @@ function render22(){`)
  // Retain batched drawing and original pose buffers. Refine the displayed
  // rigid groups only. Articulated chain/tire vertices remain live.
  js=once(js,'     mesh.frustumCulled=false;mesh.matrixAutoUpdate=false\n     cache.push({target,items,geo,mesh,base', '     globalThis.BeanFinish.apply(mesh,{edges:q.edges,limit:36000})\n     mesh.frustumCulled=false;mesh.matrixAutoUpdate=false\n     cache.push({target,items,geo,mesh,base')
- return assetText('../cad-finish.js')+'\n;'+assetText('stickers.js')+'\n;'+js
+ // Use the shared viewer for the camera, orbit, fit, section, picking and
+ // measuring, in place of this page's older copy. Simulation code still reads
+ // the camera as N and the orbit as Z.
+ js=between(js,'var S3 = { type: "change" }','\n};','',true)
+ js=between(js,'  function u() {\n    O || (O = true','  function z() {','  var cad23;function u(){cad23?.paint()}\n')
+ js=between(js,'  function AA() {\n    let cA = Math.max(1, G.clientWidth)','  function rA(cA = null',`  cad23=BeanViewer(Gg)({
+    canvas:M,stage:G,halfView:k,iso:a,ortho:q.ortho,near:.014,marks:L,
+    readout:text=>{Ag("#readout").textContent=text},render(){render22()},
+    setSize(w,h){d.setSize(w,h,false);M.style.width=w+"px";M.style.height=h+"px"}
+  });
+  globalThis.onyxSensitivity23=cad23.sensitivity;
+  cad23.sensitivity(+(document.getElementById('sensitivity23')?.value||1));
+  function nA(){if(cad23.ortho!==q.ortho)cad23.project(q.ortho);N=cad23.camera;Z=cad23.orbit}
+`)
+ js=between(js,'    if ((i || !s) && uA.length && !xA) {','    if (xA) {\n      let DA = SI','    if ((i || !s) && uA.length && !xA) return cad23.fit(uA.map(b=>b.body),{dir:cA,margin:E?1.165:1.1});\n')
+ js=once(js,'N.position.copy(SI.normalize().multiplyScalar(eA / Math.tan(k)).add(vA)), Z.target.copy(vA), q.ortho && (N.zoom = 1 / eA), N.updateProjectionMatrix(), Z.update(), u();','cad23.place(vA,SI,eA);')
+ js=once(js,'nA(), new ResizeObserver(AA).observe(G);','nA();')
+ js=once(js,'d.clippingPlanes = [], Ag("#slice")','d.clippingPlanes = [], cad23.section(-1), Ag("#slice")')
+ js=once(js,'tA.normal.set(0, 0, 0).setComponent(cA, q.flip ? 1 : -1), tA.constant = uA * (q.flip ? -1 : 1), d.clippingPlanes = [tA]','d.clippingPlanes = [cad23.section(cA, uA, q.flip)]')
+ js=between(js,'  function Kg() {\n    x = X = null','  function pg(cA, uA) {','  function Kg(){cad23.clearMeasure()}\n')
+ js=between(js,'  function aC(cA) {\n    let uA = M.getBoundingClientRect()','  function Xe(cA) {','  function aC(e){return cad23.pick(e,H.filter(p=>p.body.visible&&!q.ghost.includes(p.i)).map(p=>p.body))}\n')
+ js=between(js,'  let CC = null;\n  M.addEventListener("pointerdown"','window.addEventListener("keydown", (cA) => {\n    let uA = cA.key.toLowerCase()',`  cad23.gestures({hit:aC,
+    grab(e){
+      if(!q.grab||q.measure||F?.active||e.ctrlKey||e.shiftKey)return
+      const hit=aC(e),key=hit&&Xe(H[hit.object.userData.partIndex]),input=iA[key]
+      if(!input)return
+      const old=z(),from=q.pose[key]
+      return{
+        move(dx,dy){
+          const by=key==='turret'||key==='drive'||key==='intake'&&!i&&Math.abs(dx)>Math.abs(dy)?dx:-dy
+          F?.end();q.pose[key]=os.clamp(from+by*(+input.max-input.min)/Math.max(180,G.clientHeight*.6),+input.min,+input.max);Kg();gA()
+        },
+        end(moved){if(moved&&z()!==old){sA(old);gI()}}
+      }
+    },
+    tap(e){
+      const hit=aC(e),part=hit&&H[hit.object.userData.partIndex]
+      if(q.measure&&hit)cad23.measure(hit.point)
+      else NI(part,e.shiftKey,part?pg(part,hit):null)
+    }
+  });
+  `)
+ return createRequire(import.meta.url)('../viewer-bundle.cjs')+'\n;'+assetText('../cad-finish.js')+'\n;'+assetText('stickers.js')+'\n;'+js
 }
 
 export function buildOnyxInspector(html,customize=cadView){

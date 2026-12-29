@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD inspector · BEAN</title><link rel="stylesheet" href="inspect.css"><script src="../step/save.js"></script></head>
-<body><header><a href="../#projects/models" title="Return to robots">‹ Robots</a><select id="robot" aria-label="Robot"></select><div id="views"></div><div id="tools"></div><select aria-label="Colour by" id="colour"><option>Material</option><option>Shape source</option><option>Weight vs sheet</option><option>Assembly</option></select></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD inspector · BEAN</title><script>
+try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
+</script><link rel="stylesheet" href="inspect.css"><script src="../step/save.js"></script></head>
+<body><header><a href="../#projects/models" title="Return to robots"><i class="ic ic-back" aria-hidden="true"></i>Robots</a><select id="robot" aria-label="Robot"></select><div id="views"></div><div id="tools"></div><select aria-label="Colour by" id="colour"><option>Material</option><option>Shape source</option><option>Weight vs sheet</option><option>Assembly</option></select></header>
 <nav><button id="left">Parts</button><button id="mobileReview" hidden>Motion review</button><button id="right">Inspect & move</button></nav>
 <section><aside id="tree"><div class="bar"><strong>Assembly</strong><small id="count"></small></div>
 <input type="search" id="find" placeholder="Find a part number or title" aria-label="Find a part">

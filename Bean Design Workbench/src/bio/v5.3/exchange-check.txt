@@ -1,3 +1,0 @@
-Checked both keeper sweeps including bonded liners. 0.5 degree increments and 0.5 mm lift increments.
-Battery, sling and handle against remaining robot at 524 poses per direction. Return path reversed.
-Hits Counter()

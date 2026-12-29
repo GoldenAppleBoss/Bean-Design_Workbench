@@ -1,44 +1,10 @@
-// All dimensions in SI. Running mass with battery, aggregate force at the
-// current limit, carpet coefficient, unloaded yaw inertia, half wheelbase,
-// half track, maximum yaw rate and usable fraction of pure turning torque.
-// Published configuration values are distinguished in the model library.
+// All dimensions in SI. Each robot's own values are in robots/.
 import continuousMass from './floor-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
 import r2Spec from './bioturret-drive.json' with {type:'json'}
-// Same drive modules and traction assumptions as the donor chassis.
-// R2's loaded masses, heights and inertias come from its own CAD inventory.
-const profiles={
- ...Object.fromEntries(Object.entries(r2Spec).map(([id,r])=>[id,[r.empty,526,1.05,r.samples[0],.288925,.288925,5.87,.9]])),
- strata:[67.68,601,1.12,5.81,.2461,.2461,6.55,.93],
- sounder:[62.14,523,1.08,6.21,.258,.241,6.12,.90],
- biobean:[61.115455+continuousMass.reduce((g,p)=>g+p[0],0)/1000,526,1.05,6.248977,.288925,.288925,5.87,.9],
- summit:[51.1,492,1.11,5.97,.272,.276,6.24,.91],
- h2:[50.5,497,1.12,5.74,.272,.276,6.48,.93],
- hopper:[47.8,473,1.07,5.48,.27,.275,6.61,.94],
- secure:[50.1,482,1.08,5.89,.272,.275,6.04,.89],
- climb:[49.7,475,1.07,5.82,.27,.273,5.98,.87],
- park:[46.9,447,1.05,5.13,.266,.276,6.35,.92],
- low:[46,462,1.06,4.94,.267,.272,6.55,.94],
- relay:[47.2,434,1.02,5.41,.264,.271,5.88,.89],
- mystic:[47,439,1.05,5.06,.271,.267,6.26,.93],
- captain:[60.5,509,1.08,7.38,.29,.288,5.31,.84],
- chopshop:[55,525,1.12,6.14,.303,.259,6.1,.89],
- hybrid:[50.6,436,1.03,6.24,.273,.281,5.67,.88],
- manta:[61,607,1.14,6.86,.284,.284,6.24,.916],
- kit25:[47,351,.92,6.36,.315,.272,4.56,.863],
- coral:[54,513,1.09,6.31,.277,.289,5.93,.904],
- algae:[58.4,519,1.055,6.94,.278,.287,5.64,.9],
- flex:[59,510,1.062,6.87,.281,.281,5.48,.896],
- dumper:[balance.lb*.45359237,573,1.13,6.77,10.875*.0254,11.375*.0254,6.15,.92],
- darwin:[60.9,590,1.14,6.39,.269875,.282575,6.65,.937],
- remy:[56,507,1.07,6.44,.272,.273,5.95,.91],
- kit26:[45.9,349,.936,5.27,.26,.267,4.96,.874],
- note:[23,169,.91,.841,.141,.146,7.14,.719],
- shooter:[59.5,531,1.1,6.76,.267,.266,5.95,.9],
- runner:[51.7,505,1.09,5.6,.264,.266,6.39,.93],
- tower:[62.2,521,1.12,7.34,.268,.268,5.64,.887]
-}
+import {robots,robotSpec} from './robots/index.mjs'
+const bio=robots.biobean.drive
 // Unloaded yaw inertia (kg·m²) from the BioBean v5.4 CAD part masses and their transformed
 // centers at 10% travel intervals. The pickup reaches farthest before touchdown.
 const pickupI=[6.248977,6.34062,6.470127,6.631188,6.808353,6.979132,7.118397,7.203949,7.221702,7.169043,7.055408]
@@ -68,9 +34,9 @@ for(let i=0;i<pickupI.length;i++){
   moment+=g*1e-6*(333.5+(X-329)*s+(Z-333.5)*c)
  }
  pickupI[i]+=delta
- bioHeight[0][i]+=(moment-bioHeight[0][i]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
+ bioHeight[0][i]+=(moment-bioHeight[0][i]*(bio[0]-61.148361))/bio[0]
  if(!i){
-  profiles.biobean[3]=pickupI[0]
+  bio[3]=pickupI[0]
   for(let j=0;j<pitchI.length;j++){
    // Removed outer meter hardware follows the launcher, never the intake.
    const t=j*3.3*Math.PI/180
@@ -83,7 +49,7 @@ for(let i=0;i<pickupI.length;i++){
     pitchMoment+=g*1e-6*(-dx*Math.sin(t)+dz*(Math.cos(t)-1))
    }
    pitchI[j]+=pitchDelta
-   bioHeight[1][j]+=(pitchMoment-bioHeight[1][j]*(profiles.biobean[0]-61.148361))/profiles.biobean[0]
+   bioHeight[1][j]+=(pitchMoment-bioHeight[1][j]*(bio[0]-61.148361))/bio[0]
   }
  }
 }
@@ -96,7 +62,7 @@ function carriageShift(t,x){
  return kg*(x*x-t.x*t.x)
 }
 export const ratings=m=>{
- const [empty,continuous,carpet,nominalI,axleX,axleY,turnRate,turnUse]=m.teamModel?.drive||profiles[m.mechanism||m.id]||[55,468,1.06,6.24,.277,.277,5.9,.89]
+ const [empty,continuous,carpet,nominalI,axleX,axleY,turnRate,turnUse]=robotSpec(m).drive
  const radius=Math.hypot(axleX,axleY)
  // Transient motor current at low speed can exceed the continuous
  // current limit. Sustained bumper contact is still limited to the latter.

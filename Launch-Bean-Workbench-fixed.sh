@@ -212,10 +212,6 @@ class Handler(SimpleHTTPRequestHandler):
         pass
     def log_error(self, fmt, *args):
         print(fmt % args, file=sys.stderr, flush=True)
-    def do_GET(self):
-        if urlsplit(self.path).path == "/":
-            self.server.visited.set()
-        super().do_GET()
 
 class LocalServer(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"
@@ -243,7 +239,6 @@ def start_server(root):
             if port == 0:
                 raise
             say("Port " + str(port) + " is busy. Trying another local port.")
-    server.visited = threading.Event()
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:

@@ -1,4 +1,0 @@
-Single 1.5875 mm flat 6061 sheet, Z 42.8625 to 44.45. Modeled mass 1169.27 g.
-40 independent lower-wall pan clamps, 16 sleeved bumper joints and 16 corner screws passed.
-Pan screw minimum projection 1.595 mm. Bumper screw projection 3.313 mm.
-Nominal CAD checks only. Verify thread engagement, nut locking and sheet stiffness under load.

@@ -1,7 +1,7 @@
 {
  "initial": {
   "drive": "0.00 m/s",
-  "head": "66.2°",
+  "head": "93.2°",
   "lead": "—",
   "rpm": "0 / 0",
   "delay": "—",
@@ -14,13 +14,13 @@
   {
    "test": "lead",
    "drive": "1.80 m/s",
-   "head": "18.9°",
+   "head": "18.6°",
    "lead": "19.2°",
-   "rpm": "1384 / 1751",
+   "rpm": "1380 / 1921",
    "delay": "237 ms",
-   "margin": "135 mm",
+   "margin": "137 mm",
    "msg": "Scored",
-   "flight": "Fed at 1.80 m/s · Flight 510 ms · 1.45 m high"
+   "flight": "Fed at 1.80 m/s · Flight 509 ms · 1.45 m high"
   },
   {
    "test": "direct",
@@ -28,7 +28,7 @@
    "head": "-0.6°",
    "lead": "0.0°",
    "rpm": "1382 / 1923",
-   "delay": "237 ms",
+   "delay": "238 ms",
    "margin": "-2 mm",
    "msg": "Miss",
    "flight": "Fed at 1.80 m/s · Flight 422 ms · 1.50 m high"

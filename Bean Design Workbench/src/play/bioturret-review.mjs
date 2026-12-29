@@ -132,15 +132,15 @@ function motionOverlay(T,scene,result){
  }
  for(const d of [-r-.028,r+.028]){
   const x=g.x-d*Math.sin(g.normal),y=g.y+d*Math.cos(g.normal)
-  line([new T.Vector3(x,y,0),new T.Vector3(x,y,g.z)],0x6b869f)
+  line([new T.Vector3(x,y,0),new T.Vector3(x,y,g.z)],0x8399ad)
  }
- line(frames.map(f=>new T.Vector3(f.x,f.y,.003)),0x316a94)
+ line(frames.map(f=>new T.Vector3(f.x,f.y,.003)),0x4d90c2)
  const points=[],counts=[]
  for(const f of frames){
   if(f.exits&&!f.resolved&&f.draw.length)points.push(new T.Vector3(...f.draw[0].pos))
   counts.push(points.length)
  }
- const trail=new T.InstancedMesh(new T.SphereGeometry(.013,8,6),new T.MeshBasicMaterial({color:0xb0560b}),Math.max(1,points.length))
+ const trail=new T.InstancedMesh(new T.SphereGeometry(.013,8,6),new T.MeshBasicMaterial({color:0xd9691e}),Math.max(1,points.length))
  points.forEach((p,i)=>trail.setMatrixAt(i,new T.Matrix4().setPosition(p)))
  trail.frustumCulled=false
  group.add(trail)

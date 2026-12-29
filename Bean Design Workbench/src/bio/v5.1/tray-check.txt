@@ -1,4 +1,0 @@
-Final tray top Z -18.26 mm. Retained bottom Z 0.05 mm.
-Tray and electrical, 40 parts against 1277 retained. No crossing in 126 samples, Z 0 to -125 mm.
-Ø4.6 mm key paths clear at 12 clamps, 16 backer bolts, 16 splice screws and 8 hopper screws.
-12 open-rail 4 × 15 mm holder paths and 16 inside Ø14 mm socket approaches clear.

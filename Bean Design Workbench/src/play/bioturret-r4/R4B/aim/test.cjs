@@ -5,12 +5,13 @@ const {spawn}=require('node:child_process')
 const {setTimeout:delay}=require('node:timers/promises')
 
 const dir=path.join(__dirname,'evidence')
+const site=path.join(__dirname,'../../../../../dist/play/bioturret-r4/moving')
 
 const sha=f=>require('node:crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 fs.mkdirSync(dir,{recursive:true})
 async function test(){
 
- const url=require('node:url').pathToFileURL(path.join(__dirname,'dist','index.html')).href
+ const url=require('node:url').pathToFileURL(path.join(site,'index.html')).href
  const exe=process.env.CHROME_PATH||path.join(process.env.ProgramFiles,'Google/Chrome/Application/chrome.exe')
  const profile=path.join(__dirname,'.review-profile')
  assert(fs.existsSync(exe),'Set CHROME_PATH to your Chrome executable')
@@ -88,7 +89,7 @@ async function test(){
   await wait("document.querySelector('#drive')?.textContent.includes('m/s')")
   const event=(code,type='keyDown')=>send('Input.dispatchKeyEvent',{type,code,key:code==='Space'?' ':code.slice(3).toLowerCase()})
   const stats=async()=>ev('Object.fromEntries(["drive","head","lead","rpm","delay","margin","msg","flight"].map(a=>[a,document.getElementById(a).innerText]))')
-  const evidence={initial:await stats(),bundle:sha(path.join(__dirname,'dist/trial.js')),cases:[]}
+  const evidence={initial:await stats(),bundle:sha(path.join(site,'trial.js')),cases:[]}
   for(const test of ['lead','direct']){
     await ev('(()=>{let s=document.querySelector("#assist");s.value="'+test+'";s.dispatchEvent(new Event("change"))})()')
     await wait('document.querySelector("#msg").textContent==="Press Z to prepare"')

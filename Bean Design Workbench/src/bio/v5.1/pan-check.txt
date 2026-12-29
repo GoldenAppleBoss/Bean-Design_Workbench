@@ -1,6 +1,0 @@
-Verified 212 x 226 mm battery/strap zone, 1.5875 mm sheet, 8 bores.
-Four pan/rail interfaces and 60 clamp/seat pairs below 0.0001 mm³ shared solid volume.
-Pan   1424.990 g to 1476.695 g   +51.705 g
-Eight spacers   236.559 g to 180.815 g   -55.744 g
-Independent clamp sets   20.800 g to 62.400 g   +41.600 g
-Estimated assembly change +37.561 g
