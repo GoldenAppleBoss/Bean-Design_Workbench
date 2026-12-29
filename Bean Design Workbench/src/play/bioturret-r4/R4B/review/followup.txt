@@ -1,0 +1,57 @@
+host/light/host.csv 6a46048c6d90d1e9433fed84ae6e5021bb071a0065b3936e63ca0919673f3988
+1713 37917.380626
+host channels [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+host/light/drive.csv 4601982995a82abe850cb6a5073451c39516864372a931d5c3b56f0199dad7bc
+33 2244.211882
+motor rows []
+cad/B-yaw.csv dac915bc36a6669c8c40f6a697cb4609b13225031e390534f91fa8a971971c89
+346 5210.92939
+motor rows ['Grip yaw REV UltraSpeed', 'Launch yaw REV UltraSpeed', 'East index REV UltraSpeed', 'West index REV UltraSpeed', 'Tip 1 REV servo', 'Tip -1 REV servo', 'Port turn REV UltraSpeed', 'Starboard turn REV UltraSpeed', 'Upper0 Kraken X44 shooter motor', 'Left0 Kraken X44 shooter motor', 'Right0 Kraken X44 shooter motor']
+Launch yaw 35A compliant wheel [-232.1, 158.1, 438.475, -155.9, 234.3, 463.875]
+Azimuth return [-209.875, 152.0, 314.2375, -178.125, 175.525, 322.175]
+Azimuth riser [-209.875, 166.0, 322.175, -178.125, 175.525, 426.88125]
+Port turn output axle [-303.19077, -80.84838, 480.72985, -284.33088, -9.73389, 504.06803]
+cad/B-fixed.csv 6ce674904b0b6233288736a9346c016e0376fc1eef2b7883856262d1f557ecb0
+273 4894.12127
+motor rows ['top0 Kraken X44 feed motor', 'outer0 Kraken X44 feed motor']
+panels/R4B-sponsors.csv c27f2c1d4cfa8dc97d8c4d158df98c8b7ba20d0897e6c2105dd936a213a81f69
+36 418.27454400000005
+motor rows []
+dry 50684.917711999995 g 111.74111617441888 lb margin 1478.204838000005 g
+aim/trace2/crossings.csv 72d275ff4a75467b95552a704bc6dd4111a3faa5a8be33d3fca80163d4f79d4b
+reported hits 1444
+heading_deg -170.3212 179.1406
+coast_s 0.05333333 0.06166667
+peak_A 9.25422 9.480045
+yaw_head_Nm 1.26 1.26
+ring_load_Nm 0.001806797 2.939235
+bore_mm 4.927411 7.201118
+min_upper_mm 5.277375 13.88496
+min_lower_mm 2.325103 13.17924
+transients above modeled cap [('-72', '200', '5', '2.810836'), ('-46', '170', '1', '2.939235'), ('-45', '170', '1', '2.938882'), ('-44', '170', '1', '2.938662'), ('-43', '170', '1', '2.938473'), ('-42', '170', '1', '2.938148'), ('-41', '170', '1', '2.93835'), ('-40', '170', '1', '2.937241'), ('-39', '170', '1', '2.937049'), ('-38', '170', '1', '2.936873'), ('73', '200', '5', '2.839537'), ('74', '200', '5', '2.839581'), ('174', '200', '1', '2.832566')]
+riser only, ideal root. Compliance in mm/N, deflection mm, rigid tire cap Nm
+3.175 0.12164512505682551 2.4329025011365104 0.46654664519838557
+9.525 0.004505375002104647 0.09010750004209295 12.596759420356413
+mass with 1300 + 88 g 52072.917711999995 114.80113237354497 90.20483800000511
+feed_drift_rad 1.196206e-05
+excess_impulse_Nms 0.0004970772
+longest_pulse_ms 0.4166667
+modified files since trial []
+2400 20 20 2.939235388206821
+4800 20 20 0.23378016165980334
+9600 20 20 0.23286601277210206
+estimated bending at 20N mm 0.09010750004209295 0.07267032189219684 0.04489029810451726 0.20766812003880705 remaining mm 0.442331879961193 minimum tire and servo stiffness N/mm 45.214918720655305
+return to upper belt straight mm 20.91427100579276
+sector bores from removed volume
+7257 9.400000000000004
+7624 9.400000000000007
+bearing sharp 13.962652570463682 0.0
+bearing relieved 0 0.009999965999999638
+wheel sharp 0 0.024999999999957407
+wheel relieved 0 0.024999999999959003
+race 0 0.0
+[154.7622, 152.4]
+27.74330088594142
+race 1 0.20582280672714112
+[158.75, 156.3878]
+0

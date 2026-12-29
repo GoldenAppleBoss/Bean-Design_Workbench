@@ -45,7 +45,7 @@
 .rg-summary>div+div{padding:clamp(19px,3vw,40px);align-self:center}
 .rg-summary h2{margin:8px 0;font-size:clamp(20px,2vw,32px)}
 .rg-summary p{white-space:pre-wrap;margin-bottom:16px}
-.rg-summary .hub-action{margin:4px 8px 0 0}
+.rg-summary .hub-action{margin:4px 8px 0 0;vertical-align:middle}
 .rg-heading{margin:28px 0 16px!important}
 .rg-heading small{padding-left:8px}
 .rg-version{display:grid;grid-template-columns:145px 1fr;gap:20px;padding:20px}

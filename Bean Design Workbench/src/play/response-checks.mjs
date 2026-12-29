@@ -21,6 +21,8 @@ function sample(model, load = 0) {
   for (const w of m.bots.slice(1)) w.body.setEnabled(false);
   m.bots = [b];
   m.pieces = [];
+  // BioTurret keeps its preload in its own list, and drives gently with it.
+  if (b.r2) b.r2.seeds = [];
   m.ticks = 2400;
   m.t = 37;
   const step = (...a) => {

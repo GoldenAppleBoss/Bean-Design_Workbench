@@ -1,14 +1,71 @@
 ;(()=>{
 const systems=['','Chassis','Swerve','Electrical','Guards','Elevator','Arm','Gripper','Climber','Intake','Transfer']
 const cache=new Map(),templates=new Map()
-async function load(url){
- if(!cache.has(url))cache.set(url,(async()=>{
-  const res=await fetch(url);if(!res.ok)throw Error('Onyx v27 asset '+res.status)
-  const bytes=await res.arrayBuffer()
-  const data=await new Response(new Uint8Array(bytes)[0]===31?new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')):bytes).json()
-  if(data.items.length!==3697)throw Error('Onyx assembly incomplete')
-  return data
- })().catch(e=>{cache.delete(url);throw e}))
+// The streaming launcher resolves URLs within one pinned build and has four
+// upstream slots. Leave one available for other resources while loading CAD.
+async function request(url,read,attempts=3){
+ for(let i=0;i<attempts;i++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000)
+  try{
+   const res=await fetch(url,{signal:controller.signal,cache:i?'reload':'default'})
+   if(!res.ok)throw Object.assign(Error('Onyx v27 asset '+res.status),{status:res.status})
+   return await read(res)
+  }catch(e){
+   if(i+1===attempts||e.status===404||e.status===403)throw e
+  }finally{clearTimeout(timer)}
+  await new Promise(resolve=>setTimeout(resolve,300*2**i))
+ }
+}
+async function assembled(url){
+ const dir=url.replace(/onyx-r9\.bin(?:\?.*)?$/,'onyx-r9-parts/')
+ const suffix=url.includes('?')?url.slice(url.indexOf('?')):''
+ const {size,parts}=await request(dir+'index.json'+suffix,r=>r.json(),2)
+ if(!Array.isArray(parts)||!parts.length||parts.length>64||
+    parts.some(p=>!Number.isInteger(p.size)||p.size<1||p.size>2097152||!/^[a-f0-9]{64}$/.test(p.sha256))||
+    size!==parts.reduce((n,p)=>n+p.size,0))throw Error('Invalid Onyx assembly manifest')
+ const buffers=new Array(parts.length)
+ let next=0,done=0,failed
+ const notice=globalThis.document?.getElementById('notice')
+ async function worker(){
+  while(!failed&&next<parts.length){
+   const index=next++,part=parts[index]
+   try{
+    buffers[index]=await request(dir+String(index).padStart(3,'0')+'.bin'+suffix,async res=>{
+     const data=await res.arrayBuffer()
+     if(data.byteLength!==part.size)throw Error('Truncated Onyx part')
+     if(globalThis.crypto?.subtle){
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data))
+      if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==part.sha256)
+       throw Error('Onyx part failed integrity check')
+     }
+     return data
+    })
+    done++
+    if(notice)notice.textContent='Loading Onyx v27 · '+done+' / '+parts.length
+   }catch(e){failed=e}
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(3,parts.length)},worker))
+ if(failed)throw failed
+ if(notice)notice.textContent='Opening Onyx v27…'
+ return new Blob(buffers)
+}
+async function decode(blob){
+ const compressed=new Uint8Array(await blob.slice(0,1).arrayBuffer())[0]===31
+ const data=await new Response(compressed?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob).json()
+ if(data.items.length!==3697)throw Error('Onyx assembly incomplete')
+ return data
+}
+async function download(url){
+ const full=/(?:^|\/)onyx-r9\.bin(?:\?.*)?$/.test(url)
+ if(full){
+  try{return await decode(await assembled(url))}
+  catch(error){console.warn('Onyx parts unavailable, trying the single file',error)}
+ }
+ return request(url,async res=>decode(await res.blob()),2)
+}
+function load(url){
+ if(!cache.has(url))cache.set(url,download(url).catch(e=>{cache.delete(url);throw e}))
  return cache.get(url)
 }
 function panelArt23(T,geo,side){

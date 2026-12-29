@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BioTurret R4B · Assembly review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<header>
+   <div class="brand"><h1>BioTurret R4B</h1></div>
+   <span class="context">Assembly review</span>
+   <a href="./moving/index.html" target="_blank" rel="noopener">Shoot on the move<i class="ic ic-out" aria-hidden="true"></i></a>
+</header>
+<main>
+  <section id="stage" aria-label="Interactive CAD model">
+    <canvas id="view" tabindex="0" aria-label="Drag to orbit, scroll to zoom and click to identify a part"></canvas>
+    <div id="loader" role="status"><span class="dot"></span><span id="progress">Opening assembly…</span></div>
+    <div class="actions">
+      <div class="mode" role="group" aria-label="Camera view">
+        <button data-look="iso" aria-pressed="true" title="Isometric view">3D</button>
+        <button data-look="side" aria-pressed="false" title="View along the Y axis">Side</button>
+        <button data-look="top" aria-pressed="false" title="View along the Z axis">Top</button>
+        <button data-look="front" aria-pressed="false" title="View from the intake">Front</button>
+      </div>
+      <button id="fit" title="Fit the current view (F)" aria-label="Fit the current view">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+      </button>
+    </div>
+    <div class="stamp"><span id="partCount">–</span> visible parts</div>
+    <div id="scale"><span id="distance"></span><i></i></div>
+    <div id="instructions">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan</div>
+  </section>
+  <aside aria-label="Assembly settings">
+    <section>
+      <div class="heading"><h2>Assembly</h2><span id="state">Parked</span></div>
+      <div class="switch" role="group" aria-label="Assembly focus">
+        <button data-focus="robot" aria-pressed="true">Whole robot</button>
+        <button data-focus="tower" aria-pressed="false">Tower only</button>
+      </div>
+      <label class="toggle benchMode" for="replay">Offline bench replay<input type="checkbox" id="replay"></label>
+      <div id="bench" hidden>
+        <div class="caption">170 g Seed · capture to release</div>
+        <p>Aligned, stationary fixture. Launcher −90° and receiver 0°. Recorded samples. Pauses between prefire and release. No live physics.</p>
+        <div id="commands"><button id="load">Load <kbd>Z / B</kbd></button><button id="fire" disabled>Feed <kbd>Space / RT</kbd></button></div>
+        <div class="range"><label id="step" for="sample">1 · Lower feed</label><output id="elapsed" for="sample">0 ms</output></div>
+        <input type="range" id="sample" value="0" min="0" max="100" step="1">
+        <div class="transport"><button id="pause">Play</button><button id="rate">0.5× speed</button></div>
+        <p id="notice" role="status">Load a Seed to begin.</p>
+        <p id="seam"></p>
+      </div>
+      <div id="axes">
+      <div class="range"><label for="head">Launcher yaw</label><output for="head" id="headValue">94.8°</output></div>
+      <input id="head" type="range" min="-180" max="180" value="94.8" step="0.1">
+      <div class="range"><label for="grip">Receiver yaw</label><output for="grip" id="gripValue">0.0°</output></div>
+      <input id="grip" type="range" min="-180" max="180" value="0" step="0.1">
+      <button id="park"><i class="ic ic-undo" aria-hidden="true"></i>Reset to parked pose</button>
+      </div>
+    </section>
+    <section>
+      <label class="toggle" for="cut">Section view<input type="checkbox" id="cut"></label>
+      <div id="plane" hidden>
+        <div class="range"><label for="offset">Y offset</label><output for="offset" id="offsetValue">0 mm</output></div>
+        <input id="offset" type="range" min="-280" max="280" value="0" step="1">
+        <button id="flip">Reverse cut</button>
+      </div>
+    </section>
+    <section id="info">
+      <div class="heading"><h2>Part details</h2><button id="clear" hidden>Clear</button></div>
+      <div id="selection" aria-live="polite"><p>Click a part to see its name and assembly.</p></div>
+    </section>
+    <footer><button id="stepFile" type="button">Download STEP · 210 MiB</button><p id="downloadStatus" role="status"></p><strong>Prototype · 114.8 lb dry estimate</strong><p>The intake is deployed. Yaw controls set static poses. They do not check for collisions or predict motion.</p></footer>
+  </aside>
+</main>
+<script type="module" src="./review.js"></script>
+</body>
+</html>

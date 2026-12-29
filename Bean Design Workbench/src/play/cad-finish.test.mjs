@@ -17,9 +17,9 @@ test("round stock gains real radius samples while preserving cap seams and mater
     swap(mesh, () => {
       const dg = mesh.geometry,
         attr = dg.attributes.position;
-      assert.ok(dg.index.count >= count * 5);
+      assert.ok(dg.index.count >= count * 8);
       assert.equal(attr.count, dg.attributes.uv.count);
-      // Four angular stations per original facet, shared at the cap seams.
+      // Six angular stations per original facet, shared at the cap seams.
       const stations = new Set();
       for (let i = 0; i < attr.count; i++)
         if (Math.hypot(attr.getX(i), attr.getZ(i)) > 0.1)
@@ -28,7 +28,7 @@ test("round stock gains real radius samples while preserving cap seams and mater
               .map((v) => Math.round(v * 1e5))
               .join("/"),
           );
-      assert.equal(stations.size, 80);
+      assert.equal(stations.size, 120);
       const edges = new Map();
       const point = (i) =>
         [attr.getX(i), attr.getY(i), attr.getZ(i)]

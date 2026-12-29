@@ -61,6 +61,7 @@ function projectLinks(v) {
       )
       .join("");
   }
+  if (v.id === "bioturret-fixed") return inspectLink(v.id);
   if (!v.project) return "";
   if (v.id === "summit")
     return inspectLink(v.id) + btn("tab/" + v.project, "Project");
@@ -203,6 +204,13 @@ export function families(Hub, Studio, lib, state) {
         src: projectCover("strata-d"),
       },
     );
+  data.bioturret?.builtin.push({
+    id: "bioturret-fixed",
+    label: "BioTurret R2 · Fixed",
+    description: "Rigid adapters in place of the turret · aims with the chassis",
+    count: 2245,
+    src: projectCover("bioturret-fixed"),
+  });
   data.biobean.builtin.push(
     {
       id: "biobean6.6",

@@ -7,6 +7,7 @@ const CadProjects=(()=>{
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3697],
   ['biobean','BioBean v6.7','beforeCore','Rigid 2910 intake with recessed guides, a fixed receiver and two metered Seed pockets.','biobean',2171],
+  ['bioturret','BioTurret R2','beforeCore','Track a Silo while driving, compare direct aim with lead, and test four consecutive Seeds. Includes the fixed fallback and Barn climber.','bioturret',2325],
   ['summit','Lowline Summit H','Hero Heist','R2 intake with a Kraken X44 divider, twin REV guide servos and a covered six-Bubble magazine.','summit',1237],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],
@@ -29,6 +30,10 @@ const CadProjects=(()=>{
   ['bio-score','BioBean v6.7','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=seed&auto=1'},'3.58 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
   ['bio-door','BioBean v6.7','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],
   ['bio-climb','BioBean v6.7','Barn climb','biobean-barn','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=climb&auto=1'},'6.25 s','Lower the four crawlers, drive over the toe and hold on the Barn slope.'],
+  ['bt-hood','BioTurret R2','Powered hood','bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run=hood'},'Shooter bench','Watch the cam cycle through three stops, then follow the Seed across the driven entry and exit rollers.'],
+  ['bt-motion','BioTurret R2','Shoot on the move','bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run=motion&mode=left&chassis=0'},'Moving shot','Switch between Strafe left and Strafe without lead to compare the same drive path. Dots mark the Seed’s flight.'],
+  ...[['series','Four Seeds',180,'Contact simulation'],['pair','Two Seeds',90,'Contact simulation'],['single','Single pickup',0,'Contact simulation'],['hold','Hold and queue',-90,'Contact simulation'],['stall','Power loss',0,'Fault test'],['fold','Intake fold',0,'Joint preview'],['climb','Barn climb',0,'Joint preview']].map(([mode,label,a,time])=>['bt-'+mode,'BioTurret R2',label,'bioturret-aim','bioturret',{url:'play/inspect.html?inspect=bioturret&run='+mode+'&angle='+a},time,'Inspect the '+label.toLowerCase()+' sequence with the full R2 assembly.']),
+  ['bt-fixed','BioTurret R2','Fixed fallback','bioturret','bioturret',{url:'play/inspect.html?inspect=bioturret-fixed&run=pair'},'Contact simulation','Retain the same intake and powered feed on rigid adapters.'],
 
   ['summit-climb','Lowline Summit H','High & medium climb','summit-lift','summit',{url:'assets/lowline/summit-h.html?run=high'},'Physics','Compare both heights, interrupt power or test a loss of grip.'],
   ['summit-shot','Lowline Summit H','Pickup & shot','summit','summit',{url:'assets/lowline/summit-h.html?run=feed'},'Physics','Test one to six Bubbles. Compare paired and alternating release through the 12 ft test opening.'],
@@ -54,7 +59,7 @@ const CadProjects=(()=>{
   ['c-shot','Lowline C','Pickup & shot','lowline','climb',CLIMB.files.Shot,'9.65 s','Explore launch speed and feed recovery.'],
   ['c-climb','Lowline C','Clamp & lift','clamp','climb',CLIMB.files.Climb,'12 s','Inspect the original climb sequence.']
  ]
- const cadFiles={summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
+ const cadFiles={bioturret:{url:'play/BioTurret-R2-yaw.step.json'},summit:{url:'assets/lowline/Lowline-Summit-H.step.gz'},biobean:{url:'play/BioBean-v6.7.step.json'},lowline:LOW.files.stowed,capture:SECURE.files['Stowed.step'],park:SECURE.files['Park.step'],climb:CLIMB.files.Stowed,relay:RELAY_DATA.files.stowed}
  const stepOf=id=>cadFiles[id]?.url||'assets/robots/'+id+'-Stowed.step.gz'
  return {dumperViewer,dumperStep,projects,clips,cadFiles,stepOf}
 })()

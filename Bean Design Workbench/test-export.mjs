@@ -53,6 +53,20 @@ for (const [id, name] of projects) {
     console.log(name, result.size);
     continue;
   }
+  if (id === "bioturret") {
+    const { assembly } = await import("./dist/step/biobean.mjs");
+    const exports = JSON.parse(read("dist/step/projects.json"));
+    assert.equal(cad[id].url, exports[id][1]);
+    for (const key of [id, id + "-fixed"]) {
+      const file = new URL("dist/" + exports[key][1], import.meta.url);
+      const digest = createHash("sha256");
+      const result = await assembly(file);
+      for await (const block of result.stream()) digest.update(block);
+      assert.equal(digest.digest("hex"), JSON.parse(read(file)).sha256);
+      console.log(exports[key][0], result.size);
+    }
+    continue;
+  }
   if (id === "reference") {
     const context = {
       Uint8Array,

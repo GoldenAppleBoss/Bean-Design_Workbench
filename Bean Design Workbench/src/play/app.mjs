@@ -3,6 +3,7 @@ import { touchDrive, caveHelp, caveReport, crystalHud } from "./cavern-ui.mjs";
 import { standing } from "./cavern.mjs";
 import { index, instance, populate, allowed } from "./registry.mjs";
 import { bioRules, bioControls, bioFiles, bioScore } from "./bio-ui.mjs";
+import { r2Controls, r2Summary, r2Files, saveR2 } from "./bioturret-ui.mjs";
 import {
   Match,
   games,
@@ -36,12 +37,18 @@ import { inspect } from "./inspect.mjs";
 import { Film, activeAt, every, flipY, keep, sideOf } from "./film.mjs";
 import { follow, live, steer } from "./ghost.mjs";
 import { coach, driverName, lesson } from "./coach.mjs";
+window.saveR2 = saveR2;
 if (document.getElementById("motions") && document.getElementById("tree")) {
   inspect().catch((e) => {
     console.error(e);
-    document.getElementById("notice").textContent =
+    const notice = document.getElementById("notice"),
+      retry = document.createElement("button");
+    notice.textContent =
       "Could not load this assembly. " +
       (e?.message || String(e || "Unknown loading error"));
+    retry.textContent = "Retry";
+    retry.onclick = () => location.reload();
+    notice.append(retry);
   });
 } else {
   const $ = (s) => document.querySelector(s),
@@ -1002,7 +1009,23 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             ? " · 1 panel held"
             : "");
     }
-    if (key === "beforecore" && !meters.hidden)
+    if (selected.r2 && !meters.hidden && !selected.engaged) {
+      const deg = (v) => Math.round((v * 180) / Math.PI) + "°";
+      const target = selected.fixed
+        ? "Fixed"
+        : (selected.r2Manual ? "Manual " : "Aim ") +
+          deg(selected.turretYaw) +
+          " · shuttle " +
+          deg(selected.shuttleYaw);
+      meters.textContent =
+        selected.load +
+        "/2 Seeds · " +
+        target +
+        " · " +
+        Math.round(selected.rpm) +
+        " rpm · " +
+        selected.r2.phase;
+    } else if (key === "beforecore" && !meters.hidden)
       meters.textContent = selected.engaged
         ? selected.action +
           " · " +
@@ -1017,6 +1040,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             : "Rear " + (4 + selected.deploy * 33).toFixed(0) + "°");
     if (
       key === "beforecore" &&
+      !selected.r2 &&
       !meters.hidden &&
       !selected.engaged &&
       selected.mouth === 1
@@ -1206,7 +1230,12 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           )
           .join("")}</table>`,
       );
-    if (key === "beforecore") return show("beforeCore controls", bioControls);
+    if (key === "beforecore") {
+      const active = sim.bots[player < 0 ? view.seat : player];
+      if (active?.r2)
+        return show("BioTurret R2 controls", r2Controls(active.fixed));
+      return show("beforeCore controls", bioControls);
+    }
     show(
       "Driver controls",
       `<p><b>${games[key].name}</b> · <span id="device">${esc(pad?.id || "No gamepad detected")}</span></p>
@@ -1410,7 +1439,10 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             "</p><p>Field dimensions and bumper contacts come from the supplied AP242 field assembly. Onyx v27 is an engineering preview. Match play shares the model and joint geometry. Open Inspect for the dedicated contact simulation. Verify against a prototype before fabrication. Low lifts four inches. High takes the next brown rung. Traversal moves again to the outermost rung. Try Three Onyx from Mechanism view to stage an alliance. Check the final measured mass and suspended height before release. The simulated score is 20 for either finish. Use Y for the top cone and A for center placement. Hold RT to align and execute. Both robots use estimated drive parameters. The ring contact model uses flat cylinders. Pickup, wrist timing and scoring assists are estimates. The two low rungs are closer together than two Sounder chassis widths. Automatic foul values are simulation estimates. Open Referee for the call history.</p><p>Complete matching stacks of four in every color, send two rings to the opposite Classifier and aim for 26 movement points. Classifier totals break the Gemstone tie first, then total score, then a seeded draw.</p>",
         )
       : key === "beforecore"
-        ? show("Rules & models", bioRules)
+        ? show(
+            "Rules & models",
+            (sim.bots.some((b) => b.r2) ? r2Summary : "") + bioRules,
+          )
         : show(
             "Rules & models",
             `<b>${games[key].name}</b> · ${sim.g.auto} s auto · 3 s disabled · ${sim.g.time - sim.g.auto} s teleop
@@ -1491,7 +1523,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
   $("#cad").onclick = () => {
     show(
       "Import CAD",
-      `<button id="persistent" class="primary">Save a robot &amp; set up motion</button> <h3>Temporary import</h3>${key === "beforecore" ? bioFiles : key === "crystal" ? "<p>Crystal Caverns · 1,036 STEP bodies</p>" : ""}<p>Use a single local STEP, IGES, STL, OBJ or GLB assembly for <b>${sim.g.name}</b>. Geometry stays in this tab. Importing resets the match.</p>
+      `<button id="persistent" class="primary">Save a robot &amp; set up motion</button> <h3>Temporary import</h3>${key === "beforecore" ? bioFiles + r2Files : key === "crystal" ? "<p>Crystal Caverns · 1,036 STEP bodies</p>" : ""}<p>Use a single local STEP, IGES, STL, OBJ or GLB assembly for <b>${sim.g.name}</b>. Geometry stays in this tab. Importing resets the match.</p>
  <div class="row"><label>Use as<select id="use"><option value="field">Field</option><option value="robot">Robot</option></select></label><label>Vertical axis<select id="axis"><option>Z</option><option>Y</option><option>X</option></select></label><label>Rotation<select id="angle">${[0, 90, 180, 270].map((a) => opt(a, a + "°")).join("")}</select></label></div>
  <input id="pick" type="file" aria-label="CAD file" accept=".glb,.obj,.stl,.stp,.step,.iges,.igs">
  <div class="row"><label>Fit scale (%)<input id="ratio" type="number" min="20" max="400" value="100"></label><label>Floor offset (m)<input id="height" type="number" min="-5" max="5" value="0" step=".01"></label></div>

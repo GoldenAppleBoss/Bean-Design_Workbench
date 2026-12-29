@@ -26,7 +26,7 @@ vm.runInNewContext(
   ctx,
 );
 const hub = ctx.hub;
-assert.equal(hub.clips.length, 32);
+assert.equal(hub.clips.length, 42);
 assert.deepEqual(
   Array.from(
     hub.clips.filter((c) => c[4] === "strata"),
@@ -41,7 +41,25 @@ assert.deepEqual(
   ),
   ["bio-intake", "bio-score", "bio-door", "bio-climb"],
 );
-assert.equal(hub.projects.length, 11);
+assert.deepEqual(
+  Array.from(
+    hub.clips.filter((c) => c[4] === "bioturret"),
+    (c) => c[0],
+  ),
+  [
+    "hood",
+    "motion",
+    "series",
+    "pair",
+    "single",
+    "hold",
+    "stall",
+    "fold",
+    "climb",
+    "fixed",
+  ].map((k) => "bt-" + k),
+);
+assert.equal(hub.projects.length, 12);
 for (const cover of fs
   .readdirSync("src/covers")
   .filter((path) => path.endsWith(".png"))) {
@@ -61,8 +79,8 @@ for (const [route, name] of hub.projects) {
         ? "play/Dumper-F3.html"
         : route === "strata"
           ? "play/Onyx-27.html"
-          : route === "biobean"
-            ? "play/inspect.html?inspect=biobean"
+          : route === "biobean" || route === "bioturret"
+            ? "play/inspect.html?inspect=" + route
             : "assets/robots/cad-" + route + ".html";
   const target =
     { capture: "secure", reference: "dumper", lowline: "low" }[route] || route;
@@ -97,6 +115,15 @@ for (const [route, name] of hub.projects) {
       3697,
     );
     assert.match(data, /<title>Onyx v27/);
+  } else if (route === "bioturret") {
+    const exports = JSON.parse(fs.readFileSync("dist/step/projects.json"));
+    for (const [id, file] of [
+      [route, "yaw"],
+      [route + "-fixed", "fixed"],
+    ]) {
+      assert.equal(exports[id][1], "play/BioTurret-R2-" + file + ".step.json");
+      assert(fs.existsSync("dist/" + exports[id][1]));
+    }
   } else if (route !== "biobean")
     // mounted-preview-checks.mjs counts the parts of the installed BioBean and Summit.
     assert.equal(
@@ -125,7 +152,7 @@ for (const [key, , , , target, file] of hub.clips) {
   hub.screens[key]();
   const inspectId =
     { capture: "secure", reference: "dumper", lowline: "low" }[target] ||
-    target;
+    (key === "bt-fixed" ? "bioturret-fixed" : target);
   assert(
     main.innerHTML.includes(
       'src="play/inspect.html?inspect=' + inspectId + "&",
@@ -136,7 +163,7 @@ for (const [key, , , , target, file] of hub.clips) {
     new URL(file.url, "https://local.invalid").searchParams.get("run") ||
     (key.endsWith("-climb") ? "lift" : "shot");
   assert(main.innerHTML.includes("&run=" + mode), key);
-  if (["biobean", "strata", "reference", "summit"].includes(target))
+  if (["biobean", "bioturret", "strata", "reference", "summit"].includes(target))
     assert(fs.existsSync("dist/" + file.url.split(/[?#]/)[0]));
   else assert.equal(fs.statSync("dist/" + file.url).size, file.size);
 }

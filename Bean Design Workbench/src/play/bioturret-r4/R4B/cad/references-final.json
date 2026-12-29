@@ -1,0 +1,9 @@
+{
+  "assembly": "BioTurret-R4B.step.gz",
+  "uncompressedSHA256": "4689f2af96697fa14b36a1575927d096a10321e43ba5acd6afdb9c924f0bca16",
+  "occurrencesIncludingAssemblyNodes": 2407,
+  "definitions": 12654376,
+  "duplicates": 0,
+  "unresolved": 0,
+  "shiftedModuleEntities": 5465272
+}

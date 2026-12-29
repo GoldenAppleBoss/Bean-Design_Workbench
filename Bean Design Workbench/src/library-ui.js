@@ -103,7 +103,16 @@ const LibraryUI=(()=>{
    fileInput.value='';
    try{
     if(file.size>12e6)throw Error('Task exceeds 12 MB.');
-    const {outcome,review:r,next}=AgentRoute.review(JSON.parse(await file.text()));
+    const data=JSON.parse(await file.text());
+    if(data?.schema===CADApplication.schema){
+     const {rows}=CADApplication.inspect(data);
+     holder.innerHTML='<b>Research checked · CAD verification pending</b>'+
+      rows.map(row=>'<p>'+esc(row.id)+' · '+esc(row.source)+' · '+esc(row.lesson)+' → '+esc(row.simulation)+'</p>').join('')+
+      '<p>Verify indexed STEP files locally with <code>node agent.mjs application application.json</code>. After independent review run <code>node agent.mjs verify-cad run.json</code>.</p>';
+     holder.hidden=false;
+     return
+    }
+    const {outcome,review:r,next}=AgentRoute.review(data);
     holder.innerHTML='<b>Evidence checked · '+esc(r.revision)+'</b><p>'+esc(outcome)+'<br>Target · '+esc(r.target)+'</p>'+
      AgentRoute.trail(r.evidence)+'<p>'+esc(r.evidence.practice_id)+' · '+esc(r.evidence.application)+'</p><p>Reconsider if · '+esc(r.evidence.flip_test)+'</p><p>'+esc(next)+'</p>'
    }catch(e){holder.textContent='Task needs review. '+e.message}
@@ -120,10 +129,14 @@ const LibraryUI=(()=>{
    const more=result.picks.length>limit;
    result.picks=result.picks.slice(0,limit);
    const open=[...answer.querySelectorAll('details[open]')].map(el=>el.closest('.pr-record')?.querySelector('[data-precedent]')?.dataset.precedent);
-   answer.innerHTML='<div class="route-summary"><b>'+result.decision_rules.length+' matrix '+(result.decision_rules.length===1?'rule':'rules')+' · '+new Set(result.picks.map(p=>p.robot.split('-')[1])).size+' teams</b><div class="actions"><button class="btn small" id="route-export" type="button">Download agent task</button><button class="btn small" id="route-check" type="button">Check completed task</button></div></div><div id="route-review" class="route-strip" role="status" hidden></div><div id="arch-results"></div>'+Evidence.show(result,true);
+   answer.innerHTML='<div class="route-summary"><b>'+result.decision_rules.length+' matrix '+(result.decision_rules.length===1?'rule':'rules')+' · '+new Set(result.picks.map(p=>p.robot.split('-')[1])).size+' teams</b><div class="actions"><button class="btn small" id="route-export" type="button">Download agent task</button><button class="btn small" id="route-proof" type="button">Download CAD template</button><button class="btn small" id="route-check" type="button">Check task or CAD plan</button></div></div><div id="route-review" class="route-strip" role="status" hidden></div><div id="arch-results"></div>'+Evidence.show(result,true);
    compare(result,year.value,lastQuery===outcome&&lastYear===year.value);
    lastQuery=outcome;lastYear=year.value;
    $('#route-check').onclick=()=>fileInput.click();
+   $('#route-proof').onclick=()=>{
+    const draft=CADApplication.draft(AgentRoute.assignment(result));
+    downloadBlob(new TextEncoder().encode(JSON.stringify(draft,null,2)),'application.json','application/json')
+   };
    $('#route-export').onclick=()=>{
     const task={...AgentRoute.assignment(result),comparison:previousPair.map(id=>ArchPlan.byId.get(id)),search:{year:year.value||null,like:like||null}};
     downloadBlob(new TextEncoder().encode(JSON.stringify(task,null,2)),'BEAN-research-task.json','application/json')

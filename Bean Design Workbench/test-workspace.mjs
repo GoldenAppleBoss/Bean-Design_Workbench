@@ -27,7 +27,14 @@ const driver = read("dist/play/simulation.html")
   .split("</select>")[0];
 const values = [...driver.matchAll(/value="([^"]+)"/g)].map((m) => m[1]);
 assert.deepEqual(values, [0.2, 0.5, 0.75, 0.95].map(String));
-const families = new Set(["lowline", "relay", "biobean", "dumper", "strata"]);
+const families = new Set([
+  "lowline",
+  "relay",
+  "biobean",
+  "bioturret",
+  "dumper",
+  "strata",
+]);
 for (const project of hub.projects) {
   const [id] = project;
   const links = new Map(ui.projectLinks(project, false));

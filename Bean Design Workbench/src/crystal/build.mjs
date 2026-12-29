@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {packOnyx} from './pack-onyx.mjs'
 import {gzipSync} from 'node:zlib'
 import {createRequire} from 'node:module'
 import {buildOnyxInspector} from './inspector.mjs'
@@ -12,6 +13,7 @@ fs.copyFileSync('src/strata-c.md',out+'strata-c.md')
 fs.copyFileSync('src/crystal/elements.gz',out+'strata-field.gz')
 fs.writeFileSync(out+'strata-parts.json.gz',gzipSync(JSON.stringify(model.make())))
 for(const f of ['onyx-r9.bin','r9-parts.csv','r9-power.csv','r9.js'])fs.copyFileSync('src/crystal/'+f,out+f)
+packOnyx(out)
 // Playground's stock packed CAD format. SI positions, signed millimetre triangle records and sRGB.
 const cad=createRequire(import.meta.url)('./step.js'),pose=model.base(),records=[]
 for(const part of model.make()){

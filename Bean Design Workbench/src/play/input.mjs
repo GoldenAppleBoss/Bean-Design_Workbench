@@ -67,6 +67,13 @@ export function inputs(game, keys, pad, heading = 0) {
           : 0
       : 0,
     choice: 0,
+    ...(game === "beforecore"
+      ? {
+          r2Yaw:
+            Number(button(14) || held("BracketLeft")) -
+            Number(button(15) || held("BracketRight")),
+        }
+      : {}),
     flip: button(11),
     next: !rf && held("KeyC"),
     low: !rf && !cc && (button(10) || held("KeyT")),

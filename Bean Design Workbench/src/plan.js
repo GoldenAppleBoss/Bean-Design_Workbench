@@ -264,6 +264,7 @@ ${k===3?'':DB.designWorkflow.stages[k].instructions.replace('Use the stage-1 res
 ${k?'Decision matrix · '+Matrix.gates[k].library:'Keep the library closed until the independent result is saved and human priorities are confirmed. Resolve conflicting prerequisites first. In each action outcome or target name the piece, relevant size, shape, mass class, orientation, possession cap and required function when specified. Keep unknowns explicit.'}
 ${Evidence.prompt(k,b.evidence_contract===1&&b.route_contract!==1)}
 ${k===1&&b.route_contract===1?AgentRoute.prompt:k>1&&b.route_contract===1?'Start each task with map/work-N.json. Verify the recorded source observations, conditions and decision against the current geometry, loads and prior approvals. Reopen the affected choice if its reversal condition holds.':''}
+${k>0&&b.route_contract===1?'Read map/cad-proof.json and map/application-template.json for CAD. Keep the design recommendation separate from STEP approval. Require a live node agent.mjs verify-cad run.json for any claim of verified CAD.':''}
 ${b.tree_contract===1?ArchPlan.guide(k+1):''}
 ${b.packaging_contract===1?Packaging.prompt(k):''}
 ${b.checkpoint_contract===1?Atlas.prompt(k):''}
@@ -319,7 +320,7 @@ If blocked, result may instead contain just questions with stable IDs. Otherwise
   const gates=['priorities','archetype','sketch','engineering'];
   const passes=PHASES.map((name,i)=>{
    const r=j.results?.[i],approval=j.decisions?.[gates[i]],checkpoint=Atlas.read(r);
-   const state=approval?'Approved':r?i===4&&j.status==='complete'?'Released':'Review pending':i===j.stage&&!j.gate?j.status==='needs_input'?'Question pending':'Awaiting reply':'Upcoming';
+   const state=approval?'Approved':r?i===4&&j.status==='complete'?'Recommendation ready · CAD requires local verification':'Review pending':i===j.stage&&!j.gate?j.status==='needs_input'?'Question pending':'Awaiting reply':'Upcoming';
    const metrics=r?[
     i===0&&r.manual_pages&&r.manual_pages.length+(r.manual_pages.length===1?' page':' pages'),
     i===0&&r.game_actions&&r.game_actions.length+(r.game_actions.length===1?' action':' actions'),

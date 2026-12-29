@@ -1,13 +1,18 @@
 // Run every playground check, several at a time. New *-checks.mjs and
 // *.test.mjs files are picked up by name. Pass text to run matching checks only.
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import { join } from "node:path";
 const cwd = import.meta.dirname,
-  only = process.argv.slice(2);
+  only = process.argv.slice(2),
+  out = join(tmpdir(), "bean-play-" + process.pid),
+  // The flight check reads what the four series shards write here.
+  flight = ["./bioturret-flight-checks.mjs", join(out, "series-flight")],
+  needsFolder = /^bioturret-(series|flight|motion)-checks/;
 const named = (dir) =>
   readdirSync(new URL(dir, import.meta.url))
-    .filter((f) => /(-checks|\.test)\.mjs$/.test(f))
+    .filter((f) => /(-checks|\.test)\.mjs$/.test(f) && !needsFolder.test(f))
     .map((f) => [dir + f]);
 const jobs = [
   ["check-import.mjs"],
@@ -29,12 +34,20 @@ const jobs = [
   ...Object.keys(
     JSON.parse(readFileSync(new URL("golden.json", import.meta.url), "utf8")),
   ).map((name) => ["golden.mjs", name]),
+  ["./bioturret-motion-checks.mjs", join(out, "motion"), "2"],
+  ...[0, 1, 2, 3].map((part) => [
+    "./bioturret-series-checks.mjs",
+    flight[1],
+    String(part),
+    "4",
+  ]),
   ...named("./"),
   ...named("../"),
 ].filter((job) => !only.length || only.some((s) => job.join(" ").includes(s)));
 if (!jobs.length) throw Error("No playground check matches " + only.join(" "));
 const failed = [],
-  total = jobs.length,
+  series = jobs.some((job) => job[1] === flight[1]),
+  total = jobs.length + (series ? 1 : 0),
   start = Date.now();
 function run(job) {
   return new Promise((done) => {
@@ -65,6 +78,8 @@ await Promise.all(
     while (jobs.length) await run(jobs.shift());
   }),
 );
+if (series) await run(flight);
+rmSync(out, { recursive: true, force: true });
 console.log(
   total -
     failed.length +

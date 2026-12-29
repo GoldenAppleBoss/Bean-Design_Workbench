@@ -1,0 +1,5932 @@
+{
+ "axes": {
+  "U2": [
+   -34.34638529338348,
+   329.632852234837
+  ],
+  "L2": [
+   -25.04311740735664,
+   174.8205273967209
+  ],
+  "U1": [
+   -69.09433473125424,
+   325.44
+  ],
+  "L1": [
+   -69.09433473125424,
+   165.62866946250844
+  ],
+  "U0": [
+   -114.09433473125424,
+   325.44
+  ],
+  "C0": [
+   -114.09433473125424,
+   165.62866946250844
+  ],
+  "C1": [
+   -163.47875176101113,
+   173.45039271452
+  ],
+  "C2": [
+   -208.0290779704295,
+   196.14991770149734
+  ],
+  "C3": [
+   -243.3844170297569,
+   231.50525676082472
+  ],
+  "C4": [
+   -266.0839420167342,
+   276.0555829702431
+  ],
+  "C5": [
+   -273.9056652687458,
+   325.44
+  ]
+ },
+ "parts": {
+  "BT001 Rail foot cap": {
+   "name": "BT001 Rail foot cap",
+   "source": "BT001",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 27.762,
+   "limits": [
+    -360.3625,
+    -152.0,
+    95.25,
+    -328.6125,
+    -101.0,
+    101.6
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT002 Foot groove weld": {
+   "name": "BT002 Foot groove weld",
+   "source": "BT002",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 0.799,
+   "limits": [
+    -360.3625,
+    -152.0,
+    91.25,
+    -356.3625,
+    -115.0,
+    95.25
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT007 Rail screw 10-32": {
+   "name": "BT007 Rail screw 10-32",
+   "source": "BT007",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    -131.7625,
+    52.3875,
+    -325.4375,
+    -122.2375,
+    61.9125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT008 Foot crush sleeve": {
+   "name": "BT008 Foot crush sleeve",
+   "source": "BT008",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    -131.7498,
+    52.4002,
+    -331.7875,
+    -122.2502,
+    61.8998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT009 Rail screw 10-32": {
+   "name": "BT009 Rail screw 10-32",
+   "source": "BT009",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    -144.4625,
+    52.3875,
+    -325.4375,
+    -134.9375,
+    61.9125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT010 Foot crush sleeve": {
+   "name": "BT010 Foot crush sleeve",
+   "source": "BT010",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    -144.4498,
+    52.4002,
+    -331.7875,
+    -134.9502,
+    61.8998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT011 Foot tapped strip": {
+   "name": "BT011 Foot tapped strip",
+   "source": "BT011",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 11.898,
+   "limits": [
+    -330.2,
+    -147.32,
+    50.8,
+    -325.4375,
+    -119.38,
+    63.5
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT012 Rail screw 10-32": {
+   "name": "BT012 Rail screw 10-32",
+   "source": "BT012",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    -131.7625,
+    77.7875,
+    -325.4375,
+    -122.2375,
+    87.3125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT013 Foot crush sleeve": {
+   "name": "BT013 Foot crush sleeve",
+   "source": "BT013",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    -131.7498,
+    77.8002,
+    -331.7875,
+    -122.2502,
+    87.2998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT014 Rail screw 10-32": {
+   "name": "BT014 Rail screw 10-32",
+   "source": "BT014",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    -144.4625,
+    77.7875,
+    -325.4375,
+    -134.9375,
+    87.3125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT015 Foot crush sleeve": {
+   "name": "BT015 Foot crush sleeve",
+   "source": "BT015",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    -144.4498,
+    77.8002,
+    -331.7875,
+    -134.9502,
+    87.2998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT016 Foot tapped strip": {
+   "name": "BT016 Foot tapped strip",
+   "source": "BT016",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 11.898,
+   "limits": [
+    -330.2,
+    -147.32,
+    76.2,
+    -325.4375,
+    -119.38,
+    88.9
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT017 Rail foot cheek": {
+   "name": "BT017 Rail foot cheek",
+   "source": "BT017",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 20.199,
+   "limits": [
+    -360.3625,
+    -152.0,
+    47.625,
+    -355.6,
+    -115.0,
+    95.25
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT018 Rail foot cap": {
+   "name": "BT018 Rail foot cap",
+   "source": "BT018",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 27.762,
+   "limits": [
+    -360.3625,
+    101.0,
+    95.25,
+    -328.6125,
+    152.0,
+    101.6
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT019 Foot groove weld": {
+   "name": "BT019 Foot groove weld",
+   "source": "BT019",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 0.799,
+   "limits": [
+    -360.3625,
+    115.0,
+    91.25,
+    -356.3625,
+    152.0,
+    95.25
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT024 Rail screw 10-32": {
+   "name": "BT024 Rail screw 10-32",
+   "source": "BT024",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    122.2375,
+    52.3875,
+    -325.4375,
+    131.7625,
+    61.9125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT025 Foot crush sleeve": {
+   "name": "BT025 Foot crush sleeve",
+   "source": "BT025",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    122.2502,
+    52.4002,
+    -331.7875,
+    131.7498,
+    61.8998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT026 Rail screw 10-32": {
+   "name": "BT026 Rail screw 10-32",
+   "source": "BT026",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    134.9375,
+    52.3875,
+    -325.4375,
+    144.4625,
+    61.9125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT027 Foot crush sleeve": {
+   "name": "BT027 Foot crush sleeve",
+   "source": "BT027",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    134.9502,
+    52.4002,
+    -331.7875,
+    144.4498,
+    61.8998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT028 Foot tapped strip": {
+   "name": "BT028 Foot tapped strip",
+   "source": "BT028",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 11.898,
+   "limits": [
+    -330.2,
+    119.38,
+    50.8,
+    -325.4375,
+    147.32,
+    63.5
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT029 Rail screw 10-32": {
+   "name": "BT029 Rail screw 10-32",
+   "source": "BT029",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    122.2375,
+    77.7875,
+    -325.4375,
+    131.7625,
+    87.3125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT030 Foot crush sleeve": {
+   "name": "BT030 Foot crush sleeve",
+   "source": "BT030",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    122.2502,
+    77.8002,
+    -331.7875,
+    131.7498,
+    87.2998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT031 Rail screw 10-32": {
+   "name": "BT031 Rail screw 10-32",
+   "source": "BT031",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 5.399,
+   "limits": [
+    -360.3625,
+    134.9375,
+    77.7875,
+    -325.4375,
+    144.4625,
+    87.3125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT032 Foot crush sleeve": {
+   "name": "BT032 Foot crush sleeve",
+   "source": "BT032",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 2.9787,
+   "limits": [
+    -354.0125,
+    134.9502,
+    77.8002,
+    -331.7875,
+    144.4498,
+    87.2998
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT033 Foot tapped strip": {
+   "name": "BT033 Foot tapped strip",
+   "source": "BT033",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 11.898,
+   "limits": [
+    -330.2,
+    119.38,
+    76.2,
+    -325.4375,
+    147.32,
+    88.9
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "BT034 Rail foot cheek": {
+   "name": "BT034 Rail foot cheek",
+   "source": "BT034",
+   "connection": "rear rail joint",
+   "kind": "retained R3 host foot",
+   "g": 20.199,
+   "limits": [
+    -360.3625,
+    115.0,
+    47.625,
+    -355.6,
+    152.0,
+    95.25
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Back flange -1": {
+   "name": "Back flange -1",
+   "source": "WCP-1317",
+   "connection": "butt to rail cap and vertical",
+   "kind": "cut/drilled stock",
+   "g": 82.51677,
+   "limits": [
+    -355.0,
+    -145.65,
+    101.6,
+    -348.65,
+    -114.0,
+    343.0
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Back flange 1": {
+   "name": "Back flange 1",
+   "source": "WCP-1317",
+   "connection": "butt to rail cap and vertical",
+   "kind": "cut/drilled stock",
+   "g": 82.51677,
+   "limits": [
+    -355.0,
+    114.0,
+    101.6,
+    -348.65,
+    145.65,
+    343.0
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Fixed race shoe (-1, -1)": {
+   "name": "Fixed race shoe (-1, -1)",
+   "source": "WCP-1317",
+   "connection": "weld on saddle, inner land bond",
+   "kind": "cut/drilled stock",
+   "g": 1.40443,
+   "limits": [
+    -229.9,
+    -152.0,
+    343.0,
+    -217.0,
+    -145.65,
+    349.35
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Fixed race shoe (-1, 1)": {
+   "name": "Fixed race shoe (-1, 1)",
+   "source": "WCP-1317",
+   "connection": "weld on saddle, inner land bond",
+   "kind": "cut/drilled stock",
+   "g": 1.40443,
+   "limits": [
+    -229.9,
+    145.65,
+    343.0,
+    -217.0,
+    152.0,
+    349.35
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Fixed race shoe (1, -1)": {
+   "name": "Fixed race shoe (1, -1)",
+   "source": "WCP-1317",
+   "connection": "weld on saddle, inner land bond",
+   "kind": "cut/drilled stock",
+   "g": 1.40443,
+   "limits": [
+    -171.0,
+    -152.0,
+    343.0,
+    -158.1,
+    -145.65,
+    349.35
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Fixed race shoe (1, 1)": {
+   "name": "Fixed race shoe (1, 1)",
+   "source": "WCP-1317",
+   "connection": "weld on saddle, inner land bond",
+   "kind": "cut/drilled stock",
+   "g": 1.40443,
+   "limits": [
+    -171.0,
+    145.65,
+    343.0,
+    -158.1,
+    152.0,
+    349.35
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw REV UltraSpeed": {
+   "name": "Grip yaw REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Grip yaw",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -204.07541,
+    -233.25259,
+    298.98125,
+    -183.92459,
+    -179.25259,
+    342.53125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear shim 0": {
+   "name": "Grip yaw Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Grip yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -202.15,
+    -234.15259,
+    324.03125,
+    -195.85,
+    -227.85259,
+    325.53391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear screw 0": {
+   "name": "Grip yaw Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Grip yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -201.75,
+    -233.75259,
+    321.03125,
+    -196.25,
+    -228.25259,
+    332.03125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear shim 1": {
+   "name": "Grip yaw Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Grip yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -192.15,
+    -234.15259,
+    324.03125,
+    -185.85,
+    -227.85259,
+    325.53391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear screw 1": {
+   "name": "Grip yaw Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Grip yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -191.75,
+    -233.75259,
+    321.03125,
+    -186.25,
+    -228.25259,
+    332.03125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear shim 2": {
+   "name": "Grip yaw Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Grip yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -202.15,
+    -184.65259,
+    324.03125,
+    -195.85,
+    -178.35259,
+    325.53391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear screw 2": {
+   "name": "Grip yaw Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Grip yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -201.75,
+    -184.25259,
+    321.03125,
+    -196.25,
+    -178.75259,
+    332.03125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear shim 3": {
+   "name": "Grip yaw Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Grip yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -192.15,
+    -184.65259,
+    324.03125,
+    -185.85,
+    -178.35259,
+    325.53391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Ear screw 3": {
+   "name": "Grip yaw Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Grip yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -191.75,
+    -184.25259,
+    321.03125,
+    -186.25,
+    -178.75259,
+    332.03125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Spline axle": {
+   "name": "Grip yaw Spline axle",
+   "source": "7075 3/4 round",
+   "connection": "Grip yaw",
+   "kind": "saw, six flats, drill and 25T broach",
+   "g": 9.7296,
+   "limits": [
+    -203.525,
+    -205.725,
+    339.03125,
+    -184.475,
+    -186.675,
+    365.225
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw 35A compliant wheel": {
+   "name": "Grip yaw 35A compliant wheel",
+   "source": "am-3945",
+   "connection": "Grip yaw",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -232.1,
+    -234.3,
+    339.825,
+    -155.9,
+    -158.1,
+    365.225
+   ],
+   "solids": 2,
+   "group": "fixed"
+  },
+  "Grip yaw Retainer washer": {
+   "name": "Grip yaw Retainer washer",
+   "source": "M3 x 18 x 1.2",
+   "connection": "Grip yaw",
+   "kind": "nominal steel",
+   "g": 2.31653,
+   "limits": [
+    -203.0,
+    -205.2,
+    365.225,
+    -185.0,
+    -187.2,
+    366.425
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw Spline screw": {
+   "name": "Grip yaw Spline screw",
+   "source": "M3 x 30 SHCS",
+   "connection": "Grip yaw",
+   "kind": "nominal steel, matched male thread",
+   "g": 2.1017,
+   "limits": [
+    -196.75,
+    -198.95,
+    336.425,
+    -191.25,
+    -193.45,
+    369.425
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Grip yaw motor rail": {
+   "name": "Grip yaw motor rail",
+   "source": "6061 1-1/4 x 1/8 flat",
+   "connection": "saddle to Grip yaw",
+   "kind": "saw and mill stock",
+   "g": 15.44135,
+   "limits": [
+    -209.875,
+    -237.2,
+    328.23125,
+    -178.125,
+    -152.0,
+    331.40625
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw REV UltraSpeed": {
+   "name": "Launch yaw REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Launch yaw",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -204.07541,
+    179.25259,
+    397.63125,
+    -183.92459,
+    233.25259,
+    441.18125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear shim 0": {
+   "name": "Launch yaw Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Launch yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -192.15,
+    227.85259,
+    422.68125,
+    -185.85,
+    234.15259,
+    424.18391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear screw 0": {
+   "name": "Launch yaw Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Launch yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -191.75,
+    228.25259,
+    419.68125,
+    -186.25,
+    233.75259,
+    430.68125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear shim 1": {
+   "name": "Launch yaw Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Launch yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -202.15,
+    227.85259,
+    422.68125,
+    -195.85,
+    234.15259,
+    424.18391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear screw 1": {
+   "name": "Launch yaw Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Launch yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -201.75,
+    228.25259,
+    419.68125,
+    -196.25,
+    233.75259,
+    430.68125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear shim 2": {
+   "name": "Launch yaw Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Launch yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -192.15,
+    178.35259,
+    422.68125,
+    -185.85,
+    184.65259,
+    424.18391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear screw 2": {
+   "name": "Launch yaw Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Launch yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -191.75,
+    178.75259,
+    419.68125,
+    -186.25,
+    184.25259,
+    430.68125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear shim 3": {
+   "name": "Launch yaw Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Launch yaw",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -202.15,
+    178.35259,
+    422.68125,
+    -195.85,
+    184.65259,
+    424.18391
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Ear screw 3": {
+   "name": "Launch yaw Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Launch yaw",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -201.75,
+    178.75259,
+    419.68125,
+    -196.25,
+    184.25259,
+    430.68125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Spline axle": {
+   "name": "Launch yaw Spline axle",
+   "source": "7075 3/4 round",
+   "connection": "Launch yaw",
+   "kind": "saw, six flats, drill and 25T broach",
+   "g": 9.7296,
+   "limits": [
+    -203.525,
+    186.675,
+    437.68125,
+    -184.475,
+    205.725,
+    463.875
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw 35A compliant wheel": {
+   "name": "Launch yaw 35A compliant wheel",
+   "source": "am-3945",
+   "connection": "Launch yaw",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -232.1,
+    158.1,
+    438.475,
+    -155.9,
+    234.3,
+    463.875
+   ],
+   "solids": 2,
+   "group": "fixed"
+  },
+  "Launch yaw Retainer washer": {
+   "name": "Launch yaw Retainer washer",
+   "source": "M3 x 18 x 1.2",
+   "connection": "Launch yaw",
+   "kind": "nominal steel",
+   "g": 2.31653,
+   "limits": [
+    -203.0,
+    187.2,
+    463.875,
+    -185.0,
+    205.2,
+    465.075
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw Spline screw": {
+   "name": "Launch yaw Spline screw",
+   "source": "M3 x 30 SHCS",
+   "connection": "Launch yaw",
+   "kind": "nominal steel, matched male thread",
+   "g": 2.1017,
+   "limits": [
+    -196.75,
+    193.45,
+    435.075,
+    -191.25,
+    198.95,
+    468.075
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Launch yaw motor rail": {
+   "name": "Launch yaw motor rail",
+   "source": "6061 1-1/4 x 1/8 flat",
+   "connection": "saddle to Launch yaw",
+   "kind": "saw and mill stock",
+   "g": 11.63087,
+   "limits": [
+    -209.875,
+    166.0,
+    426.88125,
+    -178.125,
+    237.2,
+    430.05625
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Azimuth return": {
+   "name": "Azimuth return",
+   "source": "6061 1-1/4 x 5/16 flat",
+   "connection": "saddle to Launch yaw",
+   "kind": "saw and mill stock",
+   "g": 16.0074,
+   "limits": [
+    -209.875,
+    152.0,
+    314.2375,
+    -178.125,
+    175.525,
+    322.175
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Azimuth riser": {
+   "name": "Azimuth riser",
+   "source": "6061 1-1/4 x 3/8 flat",
+   "connection": "saddle to Launch yaw",
+   "kind": "saw and mill stock",
+   "g": 85.49586,
+   "limits": [
+    -209.875,
+    166.0,
+    322.175,
+    -178.125,
+    175.525,
+    426.88125
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "East index Outboard shoe": {
+   "name": "East index Outboard shoe",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.38435,
+   "limits": [
+    -351.04904,
+    9.26431,
+    355.7,
+    -329.10183,
+    29.71693,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Inboard shoe": {
+   "name": "East index Inboard shoe",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.38435,
+   "limits": [
+    -351.04904,
+    -29.71693,
+    355.7,
+    -329.10183,
+    -9.26431,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Inboard bearing": {
+   "name": "East index Inboard bearing",
+   "source": "WCP-2057",
+   "connection": "Opposed grip shaft",
+   "kind": "shoulder seat",
+   "g": 9.979,
+   "limits": [
+    -307.2555,
+    -21.64248,
+    371.7445,
+    -282.7445,
+    -14.5,
+    396.2555
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Inboard hub shim": {
+   "name": "East index Inboard hub shim",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.22597,
+   "limits": [
+    -302.9,
+    -14.5,
+    376.1,
+    -287.1,
+    -12.7,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Inboard spacer": {
+   "name": "East index Inboard spacer",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.67257,
+   "limits": [
+    -302.9,
+    -27.0,
+    376.1,
+    -287.1,
+    -21.64248,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Inboard upright": {
+   "name": "East index Inboard upright",
+   "source": "6061 quarter-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "bore for flanged bearing, TIG to shoe",
+   "g": 37.14814,
+   "limits": [
+    -337.0,
+    -22.4375,
+    362.05,
+    -277.5,
+    -16.0875,
+    405.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Outboard bearing": {
+   "name": "East index Outboard bearing",
+   "source": "WCP-2057",
+   "connection": "Opposed grip shaft",
+   "kind": "shoulder seat",
+   "g": 9.979,
+   "limits": [
+    -307.2555,
+    14.5,
+    371.7445,
+    -282.7445,
+    21.64248,
+    396.2555
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Outboard hub shim": {
+   "name": "East index Outboard hub shim",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.22597,
+   "limits": [
+    -302.9,
+    12.7,
+    376.1,
+    -287.1,
+    14.5,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Outboard spacer": {
+   "name": "East index Outboard spacer",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.67257,
+   "limits": [
+    -302.9,
+    21.64248,
+    376.1,
+    -287.1,
+    27.0,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Outboard upright": {
+   "name": "East index Outboard upright",
+   "source": "6061 quarter-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "bore for flanged bearing, TIG to shoe",
+   "g": 37.14814,
+   "limits": [
+    -337.0,
+    16.0875,
+    362.05,
+    -277.5,
+    22.4375,
+    405.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Motor gusset": {
+   "name": "East index Motor gusset",
+   "source": "6061 eighth-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "TIG to upright and motor rail",
+   "g": 8.06919,
+   "limits": [
+    -314.05,
+    22.4375,
+    380.0,
+    -310.875,
+    57.3,
+    407.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index REV UltraSpeed": {
+   "name": "East index REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -305.07541,
+    43.0,
+    383.92759,
+    -284.92459,
+    86.55,
+    437.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear shim 0": {
+   "name": "East index Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -293.15,
+    59.99734,
+    432.52759,
+    -286.85,
+    61.5,
+    438.82759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear screw 0": {
+   "name": "East index Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -292.75,
+    53.5,
+    432.92759,
+    -287.25,
+    64.5,
+    438.42759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear shim 1": {
+   "name": "East index Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -303.15,
+    59.99734,
+    432.52759,
+    -296.85,
+    61.5,
+    438.82759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear screw 1": {
+   "name": "East index Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -302.75,
+    53.5,
+    432.92759,
+    -297.25,
+    64.5,
+    438.42759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear shim 2": {
+   "name": "East index Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -293.15,
+    59.99734,
+    383.02759,
+    -286.85,
+    61.5,
+    389.32759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear screw 2": {
+   "name": "East index Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -292.75,
+    53.5,
+    383.42759,
+    -287.25,
+    64.5,
+    388.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear shim 3": {
+   "name": "East index Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -303.15,
+    59.99734,
+    383.02759,
+    -296.85,
+    61.5,
+    389.32759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Ear screw 3": {
+   "name": "East index Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -302.75,
+    53.5,
+    383.42759,
+    -297.25,
+    64.5,
+    388.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Motor rail": {
+   "name": "East index Motor rail",
+   "source": "6061 1-1/4 x 1/8 flat",
+   "connection": "Opposed grip shaft",
+   "kind": "mill motor window and tap M3",
+   "g": 8.66415,
+   "limits": [
+    -310.875,
+    54.125,
+    381.075,
+    -279.125,
+    57.3,
+    441.375
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Servo arbor": {
+   "name": "East index Servo arbor",
+   "source": "7075 3/8 round",
+   "connection": "Opposed grip shaft",
+   "kind": "turn, 25T broach, machine six flats and drill",
+   "g": 1.13209,
+   "limits": [
+    -299.75,
+    27.0,
+    396.125,
+    -290.25,
+    46.5,
+    405.625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Servo washer": {
+   "name": "East index Servo washer",
+   "source": "M3x8x0.8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.26195,
+   "limits": [
+    -299.0,
+    26.2,
+    396.875,
+    -291.0,
+    27.0,
+    404.875
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Servo screw": {
+   "name": "East index Servo screw",
+   "source": "M3x22",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel, matched male thread",
+   "g": 1.70807,
+   "limits": [
+    -297.75,
+    23.2,
+    398.125,
+    -292.25,
+    49.10625,
+    403.625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Spindle": {
+   "name": "East index Spindle",
+   "source": "7075 round",
+   "connection": "Opposed grip shaft",
+   "kind": "turn bearing lands, six flats, tap M3 and M4",
+   "g": 20.99554,
+   "limits": [
+    -301.325,
+    -27.0,
+    377.13,
+    -288.675,
+    42.0,
+    390.87
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index 35A grip wheel": {
+   "name": "East index 35A grip wheel",
+   "source": "am-3945",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -333.1,
+    -12.7,
+    345.9,
+    -256.9,
+    12.7,
+    422.1
+   ],
+   "solids": 2,
+   "group": "grip"
+  },
+  "East index Spindle washer": {
+   "name": "East index Spindle washer",
+   "source": "M4x16x1",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 1.46434,
+   "limits": [
+    -303.0,
+    -28.0,
+    376.0,
+    -287.0,
+    -27.0,
+    392.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Spindle screw": {
+   "name": "East index Spindle screw",
+   "source": "M4x10",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 2.07862,
+   "limits": [
+    -298.5,
+    -32.0,
+    380.5,
+    -291.5,
+    -18.0,
+    387.5
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Pinion washer": {
+   "name": "East index Pinion washer",
+   "source": "M3x8x0.8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.26195,
+   "limits": [
+    -299.0,
+    42.0,
+    380.0,
+    -291.0,
+    42.8,
+    388.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index Pinion screw": {
+   "name": "East index Pinion screw",
+   "source": "M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -297.75,
+    34.8,
+    381.25,
+    -292.25,
+    45.8,
+    386.75
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index 15T": {
+   "name": "East index 15T",
+   "source": "REV-41-1331",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 1.37814,
+   "limits": [
+    -301.35902,
+    27.0,
+    377.72297,
+    -288.64098,
+    42.0,
+    390.375
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "East index 30T": {
+   "name": "East index 30T",
+   "source": "REV-41-1332",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 4.72183,
+   "limits": [
+    -307.0,
+    27.0,
+    388.91734,
+    -283.0,
+    42.0,
+    412.83266
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Outboard shoe": {
+   "name": "West index Outboard shoe",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.38435,
+   "limits": [
+    -58.89817,
+    -29.71693,
+    355.7,
+    -36.95096,
+    -9.26431,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Inboard shoe": {
+   "name": "West index Inboard shoe",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.38435,
+   "limits": [
+    -58.89817,
+    9.26431,
+    355.7,
+    -36.95096,
+    29.71693,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Inboard bearing": {
+   "name": "West index Inboard bearing",
+   "source": "WCP-2057",
+   "connection": "Opposed grip shaft",
+   "kind": "shoulder seat",
+   "g": 9.979,
+   "limits": [
+    -105.2555,
+    14.5,
+    371.7445,
+    -80.7445,
+    21.64248,
+    396.2555
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Inboard hub shim": {
+   "name": "West index Inboard hub shim",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.22597,
+   "limits": [
+    -100.9,
+    12.7,
+    376.1,
+    -85.1,
+    14.5,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Inboard spacer": {
+   "name": "West index Inboard spacer",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.67257,
+   "limits": [
+    -100.9,
+    21.64248,
+    376.1,
+    -85.1,
+    27.0,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Inboard upright": {
+   "name": "West index Inboard upright",
+   "source": "6061 quarter-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "bore for flanged bearing, TIG to shoe",
+   "g": 37.14814,
+   "limits": [
+    -110.5,
+    16.0875,
+    362.05,
+    -51.0,
+    22.4375,
+    405.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Outboard bearing": {
+   "name": "West index Outboard bearing",
+   "source": "WCP-2057",
+   "connection": "Opposed grip shaft",
+   "kind": "shoulder seat",
+   "g": 9.979,
+   "limits": [
+    -105.2555,
+    -21.64248,
+    371.7445,
+    -80.7445,
+    -14.5,
+    396.2555
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Outboard hub shim": {
+   "name": "West index Outboard hub shim",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.22597,
+   "limits": [
+    -100.9,
+    -14.5,
+    376.1,
+    -85.1,
+    -12.7,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Outboard spacer": {
+   "name": "West index Outboard spacer",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "face to length",
+   "g": 0.67257,
+   "limits": [
+    -100.9,
+    -27.0,
+    376.1,
+    -85.1,
+    -21.64248,
+    391.9
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Outboard upright": {
+   "name": "West index Outboard upright",
+   "source": "6061 quarter-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "bore for flanged bearing, TIG to shoe",
+   "g": 37.14814,
+   "limits": [
+    -110.5,
+    -22.4375,
+    362.05,
+    -51.0,
+    -16.0875,
+    405.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Motor gusset": {
+   "name": "West index Motor gusset",
+   "source": "6061 eighth-inch flat",
+   "connection": "Opposed grip shaft",
+   "kind": "TIG to upright and motor rail",
+   "g": 8.06919,
+   "limits": [
+    -77.125,
+    -57.3,
+    380.0,
+    -73.95,
+    -22.4375,
+    407.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index REV UltraSpeed": {
+   "name": "West index REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -103.07541,
+    -86.55,
+    383.92759,
+    -82.92459,
+    -43.0,
+    437.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear shim 0": {
+   "name": "West index Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -101.15,
+    -61.5,
+    432.52759,
+    -94.85,
+    -59.99734,
+    438.82759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear screw 0": {
+   "name": "West index Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -100.75,
+    -64.5,
+    432.92759,
+    -95.25,
+    -53.5,
+    438.42759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear shim 1": {
+   "name": "West index Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -91.15,
+    -61.5,
+    432.52759,
+    -84.85,
+    -59.99734,
+    438.82759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear screw 1": {
+   "name": "West index Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -90.75,
+    -64.5,
+    432.92759,
+    -85.25,
+    -53.5,
+    438.42759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear shim 2": {
+   "name": "West index Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -101.15,
+    -61.5,
+    383.02759,
+    -94.85,
+    -59.99734,
+    389.32759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear screw 2": {
+   "name": "West index Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -100.75,
+    -64.5,
+    383.42759,
+    -95.25,
+    -53.5,
+    388.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear shim 3": {
+   "name": "West index Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Opposed grip shaft",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -91.15,
+    -61.5,
+    383.02759,
+    -84.85,
+    -59.99734,
+    389.32759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Ear screw 3": {
+   "name": "West index Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -90.75,
+    -64.5,
+    383.42759,
+    -85.25,
+    -53.5,
+    388.92759
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Motor rail": {
+   "name": "West index Motor rail",
+   "source": "6061 1-1/4 x 1/8 flat",
+   "connection": "Opposed grip shaft",
+   "kind": "mill motor window and tap M3",
+   "g": 8.66415,
+   "limits": [
+    -108.875,
+    -57.3,
+    381.075,
+    -77.125,
+    -54.125,
+    441.375
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Servo arbor": {
+   "name": "West index Servo arbor",
+   "source": "7075 3/8 round",
+   "connection": "Opposed grip shaft",
+   "kind": "turn, 25T broach, machine six flats and drill",
+   "g": 1.13209,
+   "limits": [
+    -97.75,
+    -46.5,
+    396.125,
+    -88.25,
+    -27.0,
+    405.625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Servo washer": {
+   "name": "West index Servo washer",
+   "source": "M3x8x0.8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.26195,
+   "limits": [
+    -97.0,
+    -27.0,
+    396.875,
+    -89.0,
+    -26.2,
+    404.875
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Servo screw": {
+   "name": "West index Servo screw",
+   "source": "M3x22",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel, matched male thread",
+   "g": 1.70807,
+   "limits": [
+    -95.75,
+    -49.10625,
+    398.125,
+    -90.25,
+    -23.2,
+    403.625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Spindle": {
+   "name": "West index Spindle",
+   "source": "7075 round",
+   "connection": "Opposed grip shaft",
+   "kind": "turn bearing lands, six flats, tap M3 and M4",
+   "g": 20.99554,
+   "limits": [
+    -99.325,
+    -42.0,
+    377.13,
+    -86.675,
+    27.0,
+    390.87
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index 35A grip wheel": {
+   "name": "West index 35A grip wheel",
+   "source": "am-3945",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -131.1,
+    -12.7,
+    345.9,
+    -54.9,
+    12.7,
+    422.1
+   ],
+   "solids": 2,
+   "group": "grip"
+  },
+  "West index Spindle washer": {
+   "name": "West index Spindle washer",
+   "source": "M4x16x1",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 1.46434,
+   "limits": [
+    -101.0,
+    27.0,
+    376.0,
+    -85.0,
+    28.0,
+    392.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Spindle screw": {
+   "name": "West index Spindle screw",
+   "source": "M4x10",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 2.07862,
+   "limits": [
+    -96.5,
+    18.0,
+    380.5,
+    -89.5,
+    32.0,
+    387.5
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Pinion washer": {
+   "name": "West index Pinion washer",
+   "source": "M3x8x0.8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.26195,
+   "limits": [
+    -97.0,
+    -42.8,
+    380.0,
+    -89.0,
+    -42.0,
+    388.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index Pinion screw": {
+   "name": "West index Pinion screw",
+   "source": "M3x8",
+   "connection": "Opposed grip shaft",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -95.75,
+    -45.8,
+    381.25,
+    -90.25,
+    -34.8,
+    386.75
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index 15T": {
+   "name": "West index 15T",
+   "source": "REV-41-1331",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 1.37814,
+   "limits": [
+    -99.35902,
+    -42.0,
+    377.72297,
+    -86.64098,
+    -27.0,
+    390.375
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "West index 30T": {
+   "name": "West index 30T",
+   "source": "REV-41-1332",
+   "connection": "Opposed grip shaft",
+   "kind": "catalog",
+   "g": 4.72183,
+   "limits": [
+    -105.0,
+    -42.0,
+    388.91734,
+    -81.0,
+    -27.0,
+    412.83266
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 REV servo": {
+   "name": "Tip 1 REV servo",
+   "source": "REV-41-3334",
+   "connection": "register servo",
+   "kind": "catalog housing, output split for rotation",
+   "g": 61.07707,
+   "limits": [
+    -122.8,
+    54.44741,
+    415.04925,
+    -83.45,
+    108.44741,
+    435.20007
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 REV servo": {
+   "name": "Tip -1 REV servo",
+   "source": "REV-41-3334",
+   "connection": "register servo",
+   "kind": "catalog housing, output split for rotation",
+   "g": 61.07707,
+   "limits": [
+    -304.55,
+    -108.44741,
+    415.04925,
+    -265.2,
+    -54.44741,
+    435.20007
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 25T output": {
+   "name": "Tip 1 25T output",
+   "source": "REV-41-3334",
+   "connection": "integral output",
+   "kind": "catalog rotor, part of servo mass",
+   "g": 0.92293,
+   "limits": [
+    -127.0,
+    88.5,
+    422.12466,
+    -120.9,
+    94.5,
+    428.12466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 25T output": {
+   "name": "Tip -1 25T output",
+   "source": "REV-41-3334",
+   "connection": "integral output",
+   "kind": "catalog rotor, part of servo mass",
+   "g": 0.92293,
+   "limits": [
+    -267.1,
+    -94.5,
+    422.12466,
+    -261.0,
+    -88.5,
+    428.12466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear shim 0": {
+   "name": "Tip 1 Ear shim 0",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -110.00266,
+    53.54741,
+    416.97466,
+    -108.5,
+    59.84741,
+    423.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear shim 0": {
+   "name": "Tip -1 Ear shim 0",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -279.5,
+    -59.84741,
+    416.97466,
+    -277.99734,
+    -53.54741,
+    423.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear screw 0": {
+   "name": "Tip 1 Ear screw 0",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -114.5,
+    53.94741,
+    417.37466,
+    -105.5,
+    59.44741,
+    422.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear screw 0": {
+   "name": "Tip -1 Ear screw 0",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -282.5,
+    -59.44741,
+    417.37466,
+    -273.5,
+    -53.94741,
+    422.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear shim 1": {
+   "name": "Tip 1 Ear shim 1",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -110.00266,
+    53.54741,
+    426.97466,
+    -108.5,
+    59.84741,
+    433.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear shim 1": {
+   "name": "Tip -1 Ear shim 1",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -279.5,
+    -59.84741,
+    426.97466,
+    -277.99734,
+    -53.54741,
+    433.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear screw 1": {
+   "name": "Tip 1 Ear screw 1",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -114.5,
+    53.94741,
+    427.37466,
+    -105.5,
+    59.44741,
+    432.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear screw 1": {
+   "name": "Tip -1 Ear screw 1",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -282.5,
+    -59.44741,
+    427.37466,
+    -273.5,
+    -53.94741,
+    432.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear shim 2": {
+   "name": "Tip 1 Ear shim 2",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -110.00266,
+    103.04741,
+    416.97466,
+    -108.5,
+    109.34741,
+    423.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear shim 2": {
+   "name": "Tip -1 Ear shim 2",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -279.5,
+    -109.34741,
+    416.97466,
+    -277.99734,
+    -103.04741,
+    423.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear screw 2": {
+   "name": "Tip 1 Ear screw 2",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -114.5,
+    103.44741,
+    417.37466,
+    -105.5,
+    108.94741,
+    422.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear screw 2": {
+   "name": "Tip -1 Ear screw 2",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -282.5,
+    -108.94741,
+    417.37466,
+    -273.5,
+    -103.44741,
+    422.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear shim 3": {
+   "name": "Tip 1 Ear shim 3",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -110.00266,
+    103.04741,
+    426.97466,
+    -108.5,
+    109.34741,
+    433.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear shim 3": {
+   "name": "Tip -1 Ear shim 3",
+   "source": "6061 tube",
+   "connection": "register servo",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -279.5,
+    -109.34741,
+    426.97466,
+    -277.99734,
+    -103.04741,
+    433.27466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear screw 3": {
+   "name": "Tip 1 Ear screw 3",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -114.5,
+    103.44741,
+    427.37466,
+    -105.5,
+    108.94741,
+    432.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear screw 3": {
+   "name": "Tip -1 Ear screw 3",
+   "source": "ISO 4762 M3x6",
+   "connection": "register servo",
+   "kind": "nominal steel",
+   "g": 0.82658,
+   "limits": [
+    -282.5,
+    -108.94741,
+    427.37466,
+    -273.5,
+    -103.44741,
+    432.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Tapping bar 0": {
+   "name": "Tip 1 Tapping bar 0",
+   "source": "6061 2 mm flat, tap M3",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.76927,
+   "limits": [
+    -114.7,
+    52.78741,
+    415.59966,
+    -112.7,
+    60.60741,
+    435.62466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Tapping bar 0": {
+   "name": "Tip -1 Tapping bar 0",
+   "source": "6061 2 mm flat, tap M3",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.76927,
+   "limits": [
+    -275.3,
+    -60.60741,
+    415.59966,
+    -273.3,
+    -52.78741,
+    435.62466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Tapping bar 1": {
+   "name": "Tip 1 Tapping bar 1",
+   "source": "6061 2 mm flat, tap M3",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.76927,
+   "limits": [
+    -114.7,
+    102.28741,
+    415.59966,
+    -112.7,
+    110.10741,
+    435.62466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Tapping bar 1": {
+   "name": "Tip -1 Tapping bar 1",
+   "source": "6061 2 mm flat, tap M3",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.76927,
+   "limits": [
+    -275.3,
+    -110.10741,
+    415.59966,
+    -273.3,
+    -102.28741,
+    435.62466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ear tie": {
+   "name": "Tip 1 Ear tie",
+   "source": "6061 1/4 x 1/16 flat, TIG",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 1.56012,
+   "limits": [
+    -119.05,
+    52.78741,
+    435.62466,
+    -112.7,
+    110.10741,
+    437.21216
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ear tie": {
+   "name": "Tip -1 Ear tie",
+   "source": "6061 1/4 x 1/16 flat, TIG",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 1.56012,
+   "limits": [
+    -275.3,
+    -110.10741,
+    435.62466,
+    -268.95,
+    -52.78741,
+    437.21216
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Ground weld": {
+   "name": "Tip 1 Ground weld",
+   "source": "6061 1/16 flat, TIG",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.16528,
+   "limits": [
+    -120.4125,
+    102.75,
+    429.12466,
+    -114.7,
+    109.5,
+    430.71216
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Ground weld": {
+   "name": "Tip -1 Ground weld",
+   "source": "6061 1/16 flat, TIG",
+   "connection": "register servo",
+   "kind": "drill and saw",
+   "g": 0.16528,
+   "limits": [
+    -273.3,
+    -109.5,
+    429.12466,
+    -267.5875,
+    -102.75,
+    430.71216
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Horn": {
+   "name": "Tip 1 Horn",
+   "source": "7075 5/32 stock, face to 3.75",
+   "connection": "servo spline",
+   "kind": "saw, drill, 25T broach",
+   "g": 3.75156,
+   "limits": [
+    -127.25,
+    84.25733,
+    395.72856,
+    -123.5,
+    107.84367,
+    432.36734
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Horn": {
+   "name": "Tip -1 Horn",
+   "source": "7075 5/32 stock, face to 3.75",
+   "connection": "servo spline",
+   "kind": "saw, drill, 25T broach",
+   "g": 3.75156,
+   "limits": [
+    -264.5,
+    -107.84367,
+    395.72856,
+    -260.75,
+    -84.25733,
+    432.36734
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Spline retainer": {
+   "name": "Tip 1 Spline retainer",
+   "source": "M3 x 6 SHCS",
+   "connection": "spline and horn",
+   "kind": "male thread from female",
+   "g": 0.77344,
+   "limits": [
+    -130.25,
+    88.75,
+    422.37466,
+    -121.25,
+    94.25,
+    427.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Spline retainer": {
+   "name": "Tip -1 Spline retainer",
+   "source": "M3 x 6 SHCS",
+   "connection": "spline and horn",
+   "kind": "male thread from female",
+   "g": 0.77344,
+   "limits": [
+    -266.75,
+    -94.25,
+    422.37466,
+    -257.75,
+    -88.75,
+    427.87466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 hanger": {
+   "name": "Tip 1 -1 hanger",
+   "source": "6061 7/8 x 1/16 flat",
+   "connection": "TIG to riser cap and ear mount",
+   "kind": "drill and saw",
+   "g": 1.83266,
+   "limits": [
+    -122.0,
+    102.1,
+    419.425,
+    -120.4125,
+    121.7,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 hanger": {
+   "name": "Tip -1 -1 hanger",
+   "source": "6061 7/8 x 1/16 flat",
+   "connection": "TIG to riser cap and ear mount",
+   "kind": "drill and saw",
+   "g": 1.83266,
+   "limits": [
+    -267.5875,
+    -121.7,
+    419.425,
+    -266.0,
+    -102.1,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 106.0 stand-off": {
+   "name": "Tip 1 -1 106.0 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -125.05,
+    103.35,
+    422.47466,
+    -122.0,
+    108.65,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 106.0 stand-off": {
+   "name": "Tip -1 -1 106.0 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -266.0,
+    -108.65,
+    422.47466,
+    -262.95,
+    -103.35,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 106.0 crank pin": {
+   "name": "Tip 1 -1 106.0 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -128.25,
+    103.2,
+    422.32466,
+    -119.6125,
+    108.8,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 106.0 crank pin": {
+   "name": "Tip -1 -1 106.0 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -268.3875,
+    -108.8,
+    422.32466,
+    -259.75,
+    -103.2,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 106.0 swing": {
+   "name": "Tip 1 -1 106.0 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -127.25,
+    100.81705,
+    396.79525,
+    -125.25,
+    120.68295,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 106.0 swing": {
+   "name": "Tip -1 -1 106.0 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -262.75,
+    -120.68295,
+    396.79525,
+    -260.75,
+    -100.81705,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 hanger": {
+   "name": "Tip 1 1 hanger",
+   "source": "6061 7/8 x 1/16 flat",
+   "connection": "TIG to riser cap and ear mount",
+   "kind": "drill and saw",
+   "g": 3.17949,
+   "limits": [
+    -267.5875,
+    87.6,
+    419.425,
+    -266.0,
+    121.7,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 hanger": {
+   "name": "Tip -1 1 hanger",
+   "source": "6061 7/8 x 1/16 flat",
+   "connection": "TIG to riser cap and ear mount",
+   "kind": "drill and saw",
+   "g": 3.17949,
+   "limits": [
+    -122.0,
+    -121.7,
+    419.425,
+    -120.4125,
+    -87.6,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 91.5 stand-off": {
+   "name": "Tip 1 1 91.5 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -266.0,
+    88.85,
+    422.47466,
+    -262.95,
+    94.15,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 91.5 stand-off": {
+   "name": "Tip -1 1 91.5 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -125.05,
+    -94.15,
+    422.47466,
+    -122.0,
+    -88.85,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 91.5 crank pin": {
+   "name": "Tip 1 1 91.5 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -268.3875,
+    88.7,
+    422.32466,
+    -259.75,
+    94.3,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 91.5 crank pin": {
+   "name": "Tip -1 1 91.5 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -128.25,
+    -94.3,
+    422.32466,
+    -119.6125,
+    -88.7,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 91.5 swing": {
+   "name": "Tip 1 1 91.5 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -262.75,
+    86.31705,
+    396.79525,
+    -260.75,
+    106.18295,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 91.5 swing": {
+   "name": "Tip -1 1 91.5 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -127.25,
+    -106.18295,
+    396.79525,
+    -125.25,
+    -86.31705,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 106.0 stand-off": {
+   "name": "Tip 1 1 106.0 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -266.0,
+    103.35,
+    422.47466,
+    -262.95,
+    108.65,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 106.0 stand-off": {
+   "name": "Tip -1 1 106.0 stand-off",
+   "source": "6061 tube",
+   "connection": "upper pin",
+   "kind": "square cut",
+   "g": 0.11125,
+   "limits": [
+    -125.05,
+    -108.65,
+    422.47466,
+    -122.0,
+    -103.35,
+    427.77466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 106.0 crank pin": {
+   "name": "Tip 1 1 106.0 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -268.3875,
+    103.2,
+    422.32466,
+    -259.75,
+    108.8,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 106.0 crank pin": {
+   "name": "Tip -1 1 106.0 crank pin",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "hanger and crank",
+   "kind": "peened to shoulder",
+   "g": 0.25922,
+   "limits": [
+    -128.25,
+    -108.8,
+    422.32466,
+    -119.6125,
+    -103.2,
+    427.92466
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 106.0 swing": {
+   "name": "Tip 1 1 106.0 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -262.75,
+    100.81705,
+    396.79525,
+    -260.75,
+    120.68295,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 106.0 swing": {
+   "name": "Tip -1 1 106.0 swing",
+   "source": "7075 2 mm flat",
+   "connection": "free crank",
+   "kind": "drill and saw",
+   "g": 1.37271,
+   "limits": [
+    -127.25,
+    -120.68295,
+    396.79525,
+    -125.25,
+    -100.81705,
+    430.32941
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 Face": {
+   "name": "Tip 1 Face",
+   "source": "1.5 mm carbon laminate",
+   "connection": "bond each end to return",
+   "kind": "rectangular saw cut",
+   "g": 12.72,
+   "limits": [
+    -247.0,
+    146.0,
+    380.0,
+    -141.0,
+    147.5,
+    430.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 Face": {
+   "name": "Tip -1 Face",
+   "source": "1.5 mm carbon laminate",
+   "connection": "bond each end to return",
+   "kind": "rectangular saw cut",
+   "g": 12.72,
+   "limits": [
+    -247.0,
+    -147.5,
+    380.0,
+    -141.0,
+    -146.0,
+    430.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 return": {
+   "name": "Tip 1 -1 return",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.38887,
+   "limits": [
+    -150.525,
+    144.4125,
+    397.2375,
+    -141.0,
+    146.0,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 return": {
+   "name": "Tip -1 -1 return",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.38887,
+   "limits": [
+    -247.0,
+    -146.0,
+    397.2375,
+    -237.475,
+    -144.4125,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 run": {
+   "name": "Tip 1 -1 run",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 1.01709,
+   "limits": [
+    -142.5875,
+    119.5,
+    397.2375,
+    -141.0,
+    144.4125,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 run": {
+   "name": "Tip -1 -1 run",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 1.01709,
+   "limits": [
+    -247.0,
+    -144.4125,
+    397.2375,
+    -245.4125,
+    -119.5,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 elbow": {
+   "name": "Tip 1 -1 elbow",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.48839,
+   "limits": [
+    -141.0,
+    119.5,
+    397.2375,
+    -129.0375,
+    121.0875,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 elbow": {
+   "name": "Tip -1 -1 elbow",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.48839,
+   "limits": [
+    -258.9625,
+    -121.0875,
+    397.2375,
+    -247.0,
+    -119.5,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 wrist 91.5": {
+   "name": "Tip 1 -1 wrist 91.5",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.2299,
+   "limits": [
+    -129.8375,
+    98.2,
+    399.2,
+    -122.55,
+    103.8,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 wrist 91.5": {
+   "name": "Tip -1 -1 wrist 91.5",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.2299,
+   "limits": [
+    -265.45,
+    -103.8,
+    399.2,
+    -258.1625,
+    -98.2,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 wrist 106.0": {
+   "name": "Tip 1 -1 wrist 106.0",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -129.8375,
+    112.7,
+    399.2,
+    -124.3,
+    118.3,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 wrist 106.0": {
+   "name": "Tip -1 -1 wrist 106.0",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -263.7,
+    -118.3,
+    399.2,
+    -258.1625,
+    -112.7,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 -1 pivot bar": {
+   "name": "Tip 1 -1 pivot bar",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.91446,
+   "limits": [
+    -129.0375,
+    97.0,
+    397.2375,
+    -127.45,
+    121.0875,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 -1 pivot bar": {
+   "name": "Tip -1 -1 pivot bar",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.91446,
+   "limits": [
+    -260.55,
+    -121.0875,
+    397.2375,
+    -258.9625,
+    -97.0,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 return": {
+   "name": "Tip 1 1 return",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.38887,
+   "limits": [
+    -247.0,
+    144.4125,
+    397.2375,
+    -237.475,
+    146.0,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 return": {
+   "name": "Tip -1 1 return",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.38887,
+   "limits": [
+    -150.525,
+    -146.0,
+    397.2375,
+    -141.0,
+    -144.4125,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 run": {
+   "name": "Tip 1 1 run",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 1.01709,
+   "limits": [
+    -247.0,
+    119.5,
+    397.2375,
+    -245.4125,
+    144.4125,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 run": {
+   "name": "Tip -1 1 run",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 1.01709,
+   "limits": [
+    -142.5875,
+    -144.4125,
+    397.2375,
+    -141.0,
+    -119.5,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 elbow": {
+   "name": "Tip 1 1 elbow",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.48839,
+   "limits": [
+    -258.9625,
+    119.5,
+    397.2375,
+    -247.0,
+    121.0875,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 elbow": {
+   "name": "Tip -1 1 elbow",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.48839,
+   "limits": [
+    -141.0,
+    -121.0875,
+    397.2375,
+    -129.0375,
+    -119.5,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 wrist 91.5": {
+   "name": "Tip 1 1 wrist 91.5",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -263.7,
+    98.2,
+    399.2,
+    -258.1625,
+    103.8,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 wrist 91.5": {
+   "name": "Tip -1 1 wrist 91.5",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -129.8375,
+    -103.8,
+    399.2,
+    -124.3,
+    -98.2,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 wrist 106.0": {
+   "name": "Tip 1 1 wrist 106.0",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -263.7,
+    112.7,
+    399.2,
+    -258.1625,
+    118.3,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 wrist 106.0": {
+   "name": "Tip -1 1 wrist 106.0",
+   "source": "3.2 mm 2117 rivet",
+   "connection": "crank and carriage",
+   "kind": "peened to shoulder",
+   "g": 0.1919,
+   "limits": [
+    -129.8375,
+    -118.3,
+    399.2,
+    -124.3,
+    -112.7,
+    404.8
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip 1 1 pivot bar": {
+   "name": "Tip 1 1 pivot bar",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.91446,
+   "limits": [
+    -260.55,
+    97.0,
+    397.2375,
+    -258.9625,
+    121.0875,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Tip -1 1 pivot bar": {
+   "name": "Tip -1 1 pivot bar",
+   "source": "6061 3/8 x 1/16 flat",
+   "connection": "TIG to carriage strip",
+   "kind": "drill and saw",
+   "g": 0.91446,
+   "limits": [
+    -129.0375,
+    -121.0875,
+    397.2375,
+    -127.45,
+    -97.0,
+    406.7625
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 0 foot": {
+   "name": "Riser 0 foot",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.58087,
+   "limits": [
+    -275.18654,
+    117.5195,
+    355.7,
+    -246.62262,
+    145.09576,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 0 post": {
+   "name": "Riser 0 post",
+   "source": "WCP-1269",
+   "connection": "TIG both ends to horizontal shoes",
+   "kind": "cut stock",
+   "g": 18.55421,
+   "limits": [
+    -270.4759,
+    121.91116,
+    362.05,
+    -251.4513,
+    140.93576,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 0 cap": {
+   "name": "Riser 0 cap",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.48767,
+   "limits": [
+    -274.0334,
+    117.5195,
+    441.65,
+    -246.62262,
+    142.8326,
+    448.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 1 foot": {
+   "name": "Riser 1 foot",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.58087,
+   "limits": [
+    -141.37738,
+    117.5195,
+    355.7,
+    -112.81346,
+    145.09576,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 1 post": {
+   "name": "Riser 1 post",
+   "source": "WCP-1269",
+   "connection": "TIG both ends to horizontal shoes",
+   "kind": "cut stock",
+   "g": 18.55421,
+   "limits": [
+    -136.5487,
+    121.91116,
+    362.05,
+    -117.5241,
+    140.93576,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 1 cap": {
+   "name": "Riser 1 cap",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.48767,
+   "limits": [
+    -141.37738,
+    117.5195,
+    441.65,
+    -113.9666,
+    142.8326,
+    448.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 2 foot": {
+   "name": "Riser 2 foot",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.58087,
+   "limits": [
+    -275.18654,
+    -145.09576,
+    355.7,
+    -246.62262,
+    -117.5195,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 2 post": {
+   "name": "Riser 2 post",
+   "source": "WCP-1269",
+   "connection": "TIG both ends to horizontal shoes",
+   "kind": "cut stock",
+   "g": 18.55421,
+   "limits": [
+    -270.4759,
+    -140.93576,
+    362.05,
+    -251.4513,
+    -121.91116,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 2 cap": {
+   "name": "Riser 2 cap",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.48767,
+   "limits": [
+    -274.0334,
+    -142.8326,
+    441.65,
+    -246.62262,
+    -117.5195,
+    448.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 3 foot": {
+   "name": "Riser 3 foot",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.58087,
+   "limits": [
+    -141.37738,
+    -145.09576,
+    355.7,
+    -112.81346,
+    -117.5195,
+    362.05
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 3 post": {
+   "name": "Riser 3 post",
+   "source": "WCP-1269",
+   "connection": "TIG both ends to horizontal shoes",
+   "kind": "cut stock",
+   "g": 18.55421,
+   "limits": [
+    -136.5487,
+    -140.93576,
+    362.05,
+    -117.5241,
+    -121.91116,
+    441.65
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Riser 3 cap": {
+   "name": "Riser 3 cap",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 6.48767,
+   "limits": [
+    -141.37738,
+    -142.8326,
+    441.65,
+    -113.9666,
+    -117.5195,
+    448.0
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Port turn shoe 69": {
+   "name": "Port turn shoe 69",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.95449,
+   "limits": [
+    -340.35367,
+    -78.33924,
+    454.35,
+    -314.71689,
+    -50.76771,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn shoe 105": {
+   "name": "Port turn shoe 105",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.95449,
+   "limits": [
+    -350.70285,
+    13.85946,
+    454.35,
+    -329.24894,
+    38.67096,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn sill": {
+   "name": "Port turn sill",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 19.65417,
+   "limits": [
+    -344.93344,
+    -64.14756,
+    460.7,
+    -325.17178,
+    37.44796,
+    467.05
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn 15T output": {
+   "name": "Port turn 15T output",
+   "source": "REV-41-1331",
+   "connection": "Port turn transmission",
+   "kind": "catalog",
+   "g": 1.37814,
+   "limits": [
+    -302.6148,
+    -25.73933,
+    490.23776,
+    -289.08008,
+    -9.38364,
+    504.5147
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn 90T input": {
+   "name": "Port turn 90T input",
+   "source": "REV-41-1337",
+   "connection": "Port turn transmission",
+   "kind": "catalog",
+   "g": 33.18633,
+   "limits": [
+    -343.44144,
+    -35.96738,
+    499.0757,
+    -273.77055,
+    -12.93312,
+    568.94698
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn REV UltraSpeed": {
+   "name": "Port turn REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Port turn transmission",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -322.8925,
+    -16.7235,
+    520.808,
+    -299.93081,
+    28.39981,
+    574.58589
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear shim 0": {
+   "name": "Port turn Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Port turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -308.52214,
+    -4.9742,
+    569.23162,
+    -302.12598,
+    -2.52257,
+    575.68912
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear screw 0": {
+   "name": "Port turn Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Port turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -308.37145,
+    -11.21906,
+    569.84489,
+    -302.64233,
+    0.35934,
+    575.76335
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear shim 1": {
+   "name": "Port turn Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Port turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -318.48707,
+    -5.81098,
+    569.23162,
+    -312.09091,
+    -3.35935,
+    575.68912
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear screw 1": {
+   "name": "Port turn Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Port turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -318.33638,
+    -12.05584,
+    569.84489,
+    -312.60725,
+    -0.47744,
+    575.76335
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear shim 2": {
+   "name": "Port turn Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Port turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -309.1701,
+    2.60822,
+    520.36525,
+    -302.77377,
+    5.19378,
+    526.79855
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear screw 2": {
+   "name": "Port turn Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Port turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -309.01941,
+    -3.50271,
+    520.95432,
+    -303.29029,
+    8.07568,
+    526.87277
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear shim 3": {
+   "name": "Port turn Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Port turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -319.13503,
+    1.77144,
+    520.36525,
+    -312.7387,
+    4.357,
+    526.79855
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn Ear screw 3": {
+   "name": "Port turn Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Port turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -318.98434,
+    -4.33949,
+    520.95432,
+    -313.25521,
+    7.23891,
+    526.87277
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn stepped hub": {
+   "name": "Port turn stepped hub",
+   "source": "7075 spline to 5mm AF",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 2.09892,
+   "limits": [
+    -319.07365,
+    -32.28897,
+    526.32537,
+    -300.02322,
+    -11.1512,
+    545.265
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn gear washer": {
+   "name": "Port turn gear washer",
+   "source": "M3 fender washer",
+   "connection": "Port turn transmission",
+   "kind": "nominal",
+   "g": 0.5494,
+   "limits": [
+    -312.96903,
+    -33.70078,
+    527.74321,
+    -302.9206,
+    -30.94731,
+    537.77653
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn spline screw": {
+   "name": "Port turn spline screw",
+   "source": "M3 x 22",
+   "connection": "Port turn transmission",
+   "kind": "nominal steel threaded",
+   "g": 1.66667,
+   "limits": [
+    -311.19608,
+    -36.25538,
+    529.4962,
+    -304.91496,
+    -10.91292,
+    537.57774
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn 35A compliant wheel": {
+   "name": "Port turn 35A compliant wheel",
+   "source": "am-3945",
+   "connection": "Port turn transmission",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -332.03977,
+    -70.66756,
+    452.41896,
+    -254.04146,
+    -32.26846,
+    531.58104
+   ],
+   "solids": 2,
+   "group": "head"
+  },
+  "Port turn servo carrier": {
+   "name": "Port turn servo carrier",
+   "source": "6061 31.75 x 3.175",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 9.12685,
+   "limits": [
+    -326.56805,
+    -13.0514,
+    516.30863,
+    -293.85541,
+    2.39521,
+    578.04198
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn flanged bearing": {
+   "name": "Port turn flanged bearing",
+   "source": "WCP-2057",
+   "connection": "Port turn transmission",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -306.92361,
+    -34.81316,
+    482.94136,
+    -282.4377,
+    -23.79633,
+    507.26714
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn output axle": {
+   "name": "Port turn output axle",
+   "source": "7075 stepped hex stock",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 20.95263,
+   "limits": [
+    -303.19077,
+    -80.84838,
+    480.72985,
+    -284.33088,
+    -9.73389,
+    504.06803
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn pinion screw": {
+   "name": "Port turn pinion screw",
+   "source": "M2.5 x 10",
+   "connection": "Port turn transmission",
+   "kind": "nominal",
+   "g": 0.83849,
+   "limits": [
+    -300.11968,
+    -20.2432,
+    495.10552,
+    -293.01966,
+    -8.08422,
+    502.25399
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn inner spacer": {
+   "name": "Port turn inner spacer",
+   "source": "1/2 hex spacer",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.98673,
+   "limits": [
+    -302.53786,
+    -40.37491,
+    486.1346,
+    -286.16744,
+    -31.31198,
+    502.8322
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn balance ring": {
+   "name": "Port turn balance ring",
+   "source": "58mm steel round",
+   "connection": "Port turn transmission",
+   "kind": "turn, bore and broach",
+   "g": 183.04662,
+   "limits": [
+    -320.89178,
+    -86.72188,
+    458.56922,
+    -261.61033,
+    -58.83684,
+    518.65624
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn flywheel screw": {
+   "name": "Port turn flywheel screw",
+   "source": "M4 x 10",
+   "connection": "Port turn transmission",
+   "kind": "nominal flange",
+   "g": 5.24797,
+   "limits": [
+    -298.64126,
+    -83.78805,
+    479.18645,
+    -282.47285,
+    -69.51916,
+    495.41184
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn lug": {
+   "name": "Port turn lug",
+   "source": "6061 bar",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.78438,
+   "limits": [
+    -349.36385,
+    -5.91189,
+    516.23092,
+    -326.25431,
+    -0.2493,
+    520.67835
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn return": {
+   "name": "Port turn return",
+   "source": "6061 bar",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 1.16708,
+   "limits": [
+    -349.10145,
+    -36.29981,
+    511.40101,
+    -343.00961,
+    -4.99547,
+    520.18167
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn heel": {
+   "name": "Port turn heel",
+   "source": "6061 bar",
+   "connection": "Port turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.3402,
+   "limits": [
+    -343.30992,
+    -36.00694,
+    511.40101,
+    -332.54644,
+    -31.55211,
+    515.82106
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn motor rail": {
+   "name": "Port turn motor rail",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 40.17312,
+   "limits": [
+    -333.45717,
+    -39.07657,
+    467.05,
+    -279.40077,
+    -21.27029,
+    521.18489
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn stay": {
+   "name": "Port turn stay",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 56.20131,
+   "limits": [
+    -339.82909,
+    -64.14756,
+    467.05,
+    -330.15425,
+    -23.75649,
+    549.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn bridge": {
+   "name": "Port turn bridge",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 24.77367,
+   "limits": [
+    -339.82909,
+    -81.08794,
+    549.0,
+    -309.79836,
+    -22.16661,
+    555.35
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn pillar": {
+   "name": "Port turn pillar",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 39.56571,
+   "limits": [
+    -319.88013,
+    -79.62358,
+    555.35,
+    -311.2931,
+    -52.18691,
+    659.40193
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn shoe 69": {
+   "name": "Starboard turn shoe 69",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.95449,
+   "limits": [
+    -63.20396,
+    -54.43179,
+    454.35,
+    -39.93452,
+    -28.32813,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn shoe 105": {
+   "name": "Starboard turn shoe 105",
+   "source": "WCP-1317",
+   "connection": "bond face to matching land, qualify pull and runout",
+   "kind": "cut/drilled stock",
+   "g": 5.95449,
+   "limits": [
+    -66.56734,
+    36.87038,
+    454.35,
+    -42.32979,
+    63.61284,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn sill": {
+   "name": "Starboard turn sill",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 19.65417,
+   "limits": [
+    -62.57719,
+    -40.43744,
+    460.7,
+    -42.81553,
+    61.15808,
+    467.05
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn 15T output": {
+   "name": "Starboard turn 15T output",
+   "source": "REV-41-1331",
+   "connection": "Starboard turn transmission",
+   "kind": "catalog",
+   "g": 1.37814,
+   "limits": [
+    -97.41783,
+    -8.50169,
+    490.23776,
+    -83.85896,
+    7.854,
+    504.5147
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn 90T input": {
+   "name": "Starboard turn 90T input",
+   "source": "REV-41-1337",
+   "connection": "Starboard turn transmission",
+   "kind": "catalog",
+   "g": 33.18633,
+   "limits": [
+    -111.75128,
+    -16.51229,
+    499.0757,
+    -42.09153,
+    6.52198,
+    568.94698
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn REV UltraSpeed": {
+   "name": "Starboard turn REV UltraSpeed",
+   "source": "REV-41-3336",
+   "connection": "Starboard turn transmission",
+   "kind": "catalog exterior shell, rated mass",
+   "g": 60.0,
+   "limits": [
+    -91.20791,
+    2.7316,
+    520.808,
+    -68.24622,
+    47.85491,
+    574.58589
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear shim 0": {
+   "name": "Starboard turn Ear shim 0",
+   "source": "6061 tube",
+   "connection": "Starboard turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -76.83755,
+    14.4809,
+    569.23162,
+    -70.44139,
+    16.93253,
+    575.68912
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear screw 0": {
+   "name": "Starboard turn Ear screw 0",
+   "source": "ISO 4762 M3x8",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -76.68686,
+    8.23604,
+    569.84489,
+    -70.95774,
+    19.81443,
+    575.76335
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear shim 1": {
+   "name": "Starboard turn Ear shim 1",
+   "source": "6061 tube",
+   "connection": "Starboard turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -86.80248,
+    13.64412,
+    569.23162,
+    -80.40632,
+    16.09575,
+    575.68912
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear screw 1": {
+   "name": "Starboard turn Ear screw 1",
+   "source": "ISO 4762 M3x8",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -86.65179,
+    7.39926,
+    569.84489,
+    -80.92266,
+    18.97766,
+    575.76335
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear shim 2": {
+   "name": "Starboard turn Ear shim 2",
+   "source": "6061 tube",
+   "connection": "Starboard turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -77.48551,
+    22.06332,
+    520.36525,
+    -71.08918,
+    24.64888,
+    526.79855
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear screw 2": {
+   "name": "Starboard turn Ear screw 2",
+   "source": "ISO 4762 M3x8",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -77.33482,
+    15.95238,
+    520.95432,
+    -71.6057,
+    27.53078,
+    526.87277
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear shim 3": {
+   "name": "Starboard turn Ear shim 3",
+   "source": "6061 tube",
+   "connection": "Starboard turn transmission",
+   "kind": "angle cut",
+   "g": 0.08705,
+   "limits": [
+    -87.45044,
+    21.22654,
+    520.36525,
+    -81.05411,
+    23.8121,
+    526.79855
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn Ear screw 3": {
+   "name": "Starboard turn Ear screw 3",
+   "source": "ISO 4762 M3x8",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal steel",
+   "g": 0.93756,
+   "limits": [
+    -87.29975,
+    15.11561,
+    520.95432,
+    -81.57062,
+    26.694,
+    526.87277
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn stepped hub": {
+   "name": "Starboard turn stepped hub",
+   "source": "7075 spline to 5mm AF",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 2.09892,
+   "limits": [
+    -87.38906,
+    -12.8381,
+    526.32537,
+    -68.33863,
+    8.3039,
+    545.265
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn gear washer": {
+   "name": "Starboard turn gear washer",
+   "source": "M3 fender washer",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal",
+   "g": 0.5494,
+   "limits": [
+    -81.28444,
+    -14.24568,
+    527.74321,
+    -71.23601,
+    -11.49221,
+    537.77653
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn spline screw": {
+   "name": "Starboard turn spline screw",
+   "source": "M3 x 22",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal steel threaded",
+   "g": 1.66667,
+   "limits": [
+    -79.51149,
+    -16.80028,
+    529.4962,
+    -73.23037,
+    8.54218,
+    537.57774
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn 35A compliant wheel": {
+   "name": "Starboard turn 35A compliant wheel",
+   "source": "am-3945",
+   "connection": "Starboard turn transmission",
+   "kind": "catalog",
+   "g": 54.43108,
+   "limits": [
+    -126.76224,
+    -53.42993,
+    452.41896,
+    -48.76393,
+    -15.03082,
+    531.58104
+   ],
+   "solids": 2,
+   "group": "head"
+  },
+  "Starboard turn servo carrier": {
+   "name": "Starboard turn servo carrier",
+   "source": "6061 31.75 x 3.175",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 9.12685,
+   "limits": [
+    -94.88346,
+    6.4037,
+    516.30863,
+    -62.17082,
+    21.85031,
+    578.04198
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn flanged bearing": {
+   "name": "Starboard turn flanged bearing",
+   "source": "WCP-2057",
+   "connection": "Starboard turn transmission",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -101.64608,
+    -17.57552,
+    482.94136,
+    -77.16018,
+    -6.5587,
+    507.26714
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn output axle": {
+   "name": "Starboard turn output axle",
+   "source": "7075 stepped hex stock",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 20.95263,
+   "limits": [
+    -97.91324,
+    -63.61074,
+    480.72985,
+    -79.05335,
+    7.52223,
+    504.06803
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn pinion screw": {
+   "name": "Starboard turn pinion screw",
+   "source": "M2.5 x 10",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal",
+   "g": 0.83849,
+   "limits": [
+    -94.84215,
+    -3.00556,
+    495.10552,
+    -87.74213,
+    9.15341,
+    502.25399
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn inner spacer": {
+   "name": "Starboard turn inner spacer",
+   "source": "1/2 hex spacer",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.98673,
+   "limits": [
+    -97.26033,
+    -23.13728,
+    486.1346,
+    -80.88991,
+    -14.07435,
+    502.8322
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn balance ring": {
+   "name": "Starboard turn balance ring",
+   "source": "58mm steel round",
+   "connection": "Starboard turn transmission",
+   "kind": "turn, bore and broach",
+   "g": 183.04662,
+   "limits": [
+    -115.61425,
+    -69.48424,
+    458.56922,
+    -56.3328,
+    -41.59921,
+    518.65624
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn flywheel screw": {
+   "name": "Starboard turn flywheel screw",
+   "source": "M4 x 10",
+   "connection": "Starboard turn transmission",
+   "kind": "nominal flange",
+   "g": 5.24797,
+   "limits": [
+    -93.36373,
+    -66.55042,
+    479.18645,
+    -77.19532,
+    -52.28152,
+    495.41184
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn lug": {
+   "name": "Starboard turn lug",
+   "source": "6061 bar",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.78438,
+   "limits": [
+    -63.24584,
+    18.11411,
+    516.23092,
+    -40.1363,
+    23.7767,
+    520.67835
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn return": {
+   "name": "Starboard turn return",
+   "source": "6061 bar",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 1.16708,
+   "limits": [
+    -43.67638,
+    -10.65256,
+    511.40101,
+    -37.58455,
+    20.65179,
+    520.18167
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn heel": {
+   "name": "Starboard turn heel",
+   "source": "6061 bar",
+   "connection": "Starboard turn transmission",
+   "kind": "saw, drill and turn",
+   "g": 0.3402,
+   "limits": [
+    -51.83576,
+    -11.53117,
+    511.40101,
+    -41.07228,
+    -7.07634,
+    515.82106
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn motor rail": {
+   "name": "Starboard turn motor rail",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 40.17312,
+   "limits": [
+    -105.035,
+    -19.91434,
+    467.05,
+    -51.20391,
+    -0.68554,
+    521.18489
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn stay": {
+   "name": "Starboard turn stay",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 56.20131,
+   "limits": [
+    -52.49037,
+    -40.01905,
+    467.05,
+    -42.81553,
+    0.37202,
+    549.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn bridge": {
+   "name": "Starboard turn bridge",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 24.77367,
+   "limits": [
+    -71.42374,
+    -58.54931,
+    549.0,
+    -41.39301,
+    0.37202,
+    555.35
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn pillar": {
+   "name": "Starboard turn pillar",
+   "source": "WCP-1317",
+   "connection": "TIG stock joints",
+   "kind": "cut/drilled stock",
+   "g": 39.56571,
+   "limits": [
+    -67.41866,
+    -58.42379,
+    555.35,
+    -58.83163,
+    -30.98713,
+    659.40193
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper0 Kraken X44 shooter motor": {
+   "name": "Upper0 Kraken X44 shooter motor",
+   "source": "WCP-0941",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 340.19,
+   "limits": [
+    -201.06782,
+    -70.98415,
+    732.01521,
+    -87.43897,
+    -21.23775,
+    777.83877
+   ],
+   "solids": 2,
+   "group": "head"
+  },
+  "Upper1 #10 mounting washer 1": {
+   "name": "Upper1 #10 mounting washer 1",
+   "source": "WCP-0197",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -171.70853,
+    -47.36951,
+    735.12348,
+    -170.1143,
+    -37.81098,
+    744.64848
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper2 #10-32 x 1/2 BHCS 1": {
+   "name": "Upper2 #10-32 x 1/2 BHCS 1",
+   "source": "WCP-0253",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -174.06833,
+    -47.22454,
+    735.30128,
+    -158.50245,
+    -38.05509,
+    744.47068
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper3 #10 mounting washer 2": {
+   "name": "Upper3 #10 mounting washer 2",
+   "source": "WCP-0197",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -172.56741,
+    -37.14131,
+    749.25094,
+    -170.97319,
+    -27.58277,
+    758.77594
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper4 #10-32 x 1/2 BHCS 2": {
+   "name": "Upper4 #10-32 x 1/2 BHCS 2",
+   "source": "WCP-0253",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -174.92722,
+    -36.99633,
+    749.42874,
+    -159.36134,
+    -27.82689,
+    758.59814
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper5 #10 mounting washer 3": {
+   "name": "Upper5 #10 mounting washer 3",
+   "source": "WCP-0197",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -169.66098,
+    -71.75317,
+    752.90159,
+    -168.06675,
+    -62.19464,
+    762.42659
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper6 #10-32 x 1/2 BHCS 3": {
+   "name": "Upper6 #10-32 x 1/2 BHCS 3",
+   "source": "WCP-0253",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -172.02078,
+    -71.6082,
+    753.07939,
+    -156.4549,
+    -62.43875,
+    762.24879
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper7 #10 mounting washer 4": {
+   "name": "Upper7 #10 mounting washer 4",
+   "source": "WCP-0197",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -170.51986,
+    -61.52497,
+    767.02905,
+    -168.92564,
+    -51.96643,
+    776.55405
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper8 #10-32 x 1/2 BHCS 4": {
+   "name": "Upper8 #10-32 x 1/2 BHCS 4",
+   "source": "WCP-0253",
+   "connection": "Upper seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -172.87966,
+    -61.37999,
+    767.20685,
+    -157.31379,
+    -52.21055,
+    776.37625
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper9 1/4 SplineXS spacer": {
+   "name": "Upper9 1/4 SplineXS spacer",
+   "source": "WCP-1405",
+   "connection": "Upper output",
+   "kind": "catalog",
+   "g": 1.36078,
+   "limits": [
+    -176.11944,
+    -58.0091,
+    747.90126,
+    -168.46333,
+    -41.65842,
+    763.77626
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper10 1/16 SplineXS spacer": {
+   "name": "Upper10 1/16 SplineXS spacer",
+   "source": "WCP-1403",
+   "connection": "Upper output",
+   "kind": "catalog",
+   "g": 0.45359,
+   "limits": [
+    -177.70137,
+    -58.14194,
+    747.90126,
+    -174.79106,
+    -42.18977,
+    763.77626
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper11 Kraken to 1/2 hex adapter": {
+   "name": "Upper11 Kraken to 1/2 hex adapter",
+   "source": "TTB-0130",
+   "connection": "Upper output",
+   "kind": "catalog",
+   "g": 18.14728,
+   "limits": [
+    -202.8992,
+    -58.92057,
+    748.98076,
+    -176.48608,
+    -43.6694,
+    762.69677
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper12 Stealth 50A": {
+   "name": "Upper12 Stealth 50A",
+   "source": "7769 4in Stealth wheel 50A",
+   "connection": "Upper output",
+   "kind": "donor",
+   "g": 107.58735,
+   "limits": [
+    -206.56182,
+    -102.53759,
+    705.03876,
+    -172.82346,
+    -0.05238,
+    806.63876
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper13 5/8 OD #10 retainer washer": {
+   "name": "Upper13 5/8 OD #10 retainer washer",
+   "source": "WCP-0523",
+   "connection": "Upper output",
+   "kind": "catalog",
+   "g": 1.11202,
+   "limits": [
+    -203.80326,
+    -60.33377,
+    747.90126,
+    -201.68391,
+    -44.44803,
+    763.77626
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper14 #10-32 x 3/8 shaft retention BHCS": {
+   "name": "Upper14 #10-32 x 3/8 shaft retention BHCS",
+   "source": "WCP-0252",
+   "connection": "Upper output",
+   "kind": "catalog",
+   "g": 1.92997,
+   "limits": [
+    -205.89738,
+    -57.02493,
+    751.25406,
+    -193.49537,
+    -47.85549,
+    760.42347
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Upper motor rail": {
+   "name": "Upper motor rail",
+   "source": "WCP-1317",
+   "connection": "Upper seat",
+   "kind": "straight stock with five holes",
+   "g": 66.21814,
+   "limits": [
+    -175.09419,
+    -84.98885,
+    701.19819,
+    -160.62197,
+    12.53266,
+    791.31754
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left0 Kraken X44 shooter motor": {
+   "name": "Left0 Kraken X44 shooter motor",
+   "source": "WCP-0941",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 340.19,
+   "limits": [
+    -111.14168,
+    -164.97623,
+    592.07005,
+    -15.09623,
+    -89.88383,
+    676.5571
+   ],
+   "solids": 2,
+   "group": "head"
+  },
+  "Left1 #10 mounting washer 1": {
+   "name": "Left1 #10 mounting washer 1",
+   "source": "WCP-0197",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -86.7181,
+    -142.74488,
+    594.26206,
+    -79.10993,
+    -133.97582,
+    602.53221
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left2 #10-32 x 1/2 BHCS 1": {
+   "name": "Left2 #10-32 x 1/2 BHCS 1",
+   "source": "WCP-0253",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -87.00815,
+    -142.77077,
+    594.14561,
+    -73.2861,
+    -130.78468,
+    607.01749
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left3 #10 mounting washer 2": {
+   "name": "Left3 #10 mounting washer 2",
+   "source": "WCP-0197",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -99.62997,
+    -136.54569,
+    604.25168,
+    -92.0218,
+    -127.77663,
+    612.52184
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left4 #10-32 x 1/2 BHCS 2": {
+   "name": "Left4 #10-32 x 1/2 BHCS 2",
+   "source": "WCP-0253",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -99.92002,
+    -136.57158,
+    604.13523,
+    -86.19797,
+    -124.58549,
+    617.00711
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left5 #10 mounting washer 3": {
+   "name": "Left5 #10 mounting washer 3",
+   "source": "WCP-0197",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -84.67055,
+    -167.12854,
+    612.04017,
+    -77.06238,
+    -158.35948,
+    620.31033
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left6 #10-32 x 1/2 BHCS 3": {
+   "name": "Left6 #10-32 x 1/2 BHCS 3",
+   "source": "WCP-0253",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -84.9606,
+    -167.15443,
+    611.92373,
+    -71.23855,
+    -155.16834,
+    624.79561
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left7 #10 mounting washer 4": {
+   "name": "Left7 #10 mounting washer 4",
+   "source": "WCP-0197",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -97.58242,
+    -160.92935,
+    622.02979,
+    -89.97425,
+    -152.16029,
+    630.29995
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left8 #10-32 x 1/2 BHCS 4": {
+   "name": "Left8 #10-32 x 1/2 BHCS 4",
+   "source": "WCP-0253",
+   "connection": "Left seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -97.87247,
+    -160.95524,
+    621.91335,
+    -84.15042,
+    -148.96915,
+    634.78523
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left9 1/4 SplineXS spacer": {
+   "name": "Left9 1/4 SplineXS spacer",
+   "source": "WCP-1405",
+   "connection": "Left output",
+   "kind": "catalog",
+   "g": 1.36078,
+   "limits": [
+    -97.69366,
+    -156.88523,
+    602.82089,
+    -81.65297,
+    -139.89555,
+    619.47432
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left10 1/16 SplineXS spacer": {
+   "name": "Left10 1/16 SplineXS spacer",
+   "source": "WCP-1403",
+   "connection": "Left output",
+   "kind": "catalog",
+   "g": 0.45359,
+   "limits": [
+    -98.75704,
+    -157.63665,
+    601.91274,
+    -85.9065,
+    -142.90125,
+    615.84173
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left11 Kraken to 1/2 hex adapter": {
+   "name": "Left11 Kraken to 1/2 hex adapter",
+   "source": "TTB-0130",
+   "connection": "Left output",
+   "kind": "catalog",
+   "g": 18.14728,
+   "limits": [
+    -114.74819,
+    -168.47574,
+    588.32211,
+    -87.99288,
+    -144.83638,
+    613.99386
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left12 Stealth 50A": {
+   "name": "Left12 Stealth 50A",
+   "source": "7769 4in Stealth wheel 50A",
+   "connection": "Left output",
+   "kind": "donor",
+   "g": 107.58735,
+   "limits": [
+    -147.26722,
+    -207.02553,
+    552.58985,
+    -55.47385,
+    -106.28659,
+    649.72611
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left13 5/8 OD #10 retainer washer": {
+   "name": "Left13 5/8 OD #10 retainer washer",
+   "source": "WCP-0523",
+   "connection": "Left output",
+   "kind": "catalog",
+   "g": 1.11202,
+   "limits": [
+    -116.30288,
+    -170.03516,
+    586.92831,
+    -103.98403,
+    -155.67547,
+    600.40323
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left14 #10-32 x 3/8 shaft retention BHCS": {
+   "name": "Left14 #10-32 x 3/8 shaft retention BHCS",
+   "source": "WCP-0252",
+   "connection": "Left output",
+   "kind": "catalog",
+   "g": 1.92997,
+   "limits": [
+    -114.23549,
+    -167.26425,
+    589.41603,
+    -102.64021,
+    -156.78102,
+    600.47162
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Left motor rail": {
+   "name": "Left motor rail",
+   "source": "WCP-1317",
+   "connection": "Left seat",
+   "kind": "straight stock with five holes",
+   "g": 66.21814,
+   "limits": [
+    -110.78555,
+    -176.75722,
+    563.88792,
+    -63.3243,
+    -88.48213,
+    645.60252
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right0 Kraken X44 shooter motor": {
+   "name": "Right0 Kraken X44 shooter motor",
+   "source": "WCP-0941",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 340.19,
+   "limits": [
+    -345.12351,
+    -181.00073,
+    592.08934,
+    -248.93296,
+    -113.88185,
+    676.5571
+   ],
+   "solids": 2,
+   "group": "head"
+  },
+  "Right1 #10 mounting washer 1": {
+   "name": "Right1 #10 mounting washer 1",
+   "source": "WCP-0197",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -272.2611,
+    -151.27706,
+    604.25168,
+    -265.25677,
+    -142.08846,
+    612.52184
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right2 #10-32 x 1/2 BHCS 1": {
+   "name": "Right2 #10-32 x 1/2 BHCS 1",
+   "source": "WCP-0253",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -279.0774,
+    -151.24745,
+    604.13523,
+    -264.77675,
+    -140.35584,
+    617.06173
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right3 #10 mounting washer 2": {
+   "name": "Right3 #10 mounting washer 2",
+   "source": "WCP-0197",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -283.95832,
+    -159.54273,
+    594.26206,
+    -276.95399,
+    -150.35413,
+    602.53221
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right4 #10-32 x 1/2 BHCS 2": {
+   "name": "Right4 #10-32 x 1/2 BHCS 2",
+   "source": "WCP-0253",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -290.77462,
+    -159.51312,
+    594.14561,
+    -276.47397,
+    -148.62151,
+    607.0721
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right5 #10 mounting washer 3": {
+   "name": "Right5 #10 mounting washer 3",
+   "source": "WCP-0197",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -270.21355,
+    -175.66072,
+    622.02979,
+    -263.20922,
+    -166.47212,
+    630.29995
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right6 #10-32 x 1/2 BHCS 3": {
+   "name": "Right6 #10-32 x 1/2 BHCS 3",
+   "source": "WCP-0253",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -277.02985,
+    -175.63111,
+    621.91335,
+    -262.7292,
+    -164.7395,
+    634.83984
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right7 #10 mounting washer 4": {
+   "name": "Right7 #10 mounting washer 4",
+   "source": "WCP-0197",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -281.91077,
+    -183.92639,
+    612.04017,
+    -274.90644,
+    -174.73779,
+    620.31033
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right8 #10-32 x 1/2 BHCS 4": {
+   "name": "Right8 #10-32 x 1/2 BHCS 4",
+   "source": "WCP-0253",
+   "connection": "Right seat",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -288.72707,
+    -183.89678,
+    611.92373,
+    -274.42642,
+    -173.00517,
+    624.85022
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right9 1/4 SplineXS spacer": {
+   "name": "Right9 1/4 SplineXS spacer",
+   "source": "WCP-1405",
+   "connection": "Right output",
+   "kind": "catalog",
+   "g": 1.36078,
+   "limits": [
+    -279.81044,
+    -172.25839,
+    602.82089,
+    -264.42721,
+    -155.16314,
+    619.47432
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right10 1/16 SplineXS spacer": {
+   "name": "Right10 1/16 SplineXS spacer",
+   "source": "WCP-1403",
+   "connection": "Right output",
+   "kind": "catalog",
+   "g": 0.45359,
+   "limits": [
+    -275.11521,
+    -172.82196,
+    601.91274,
+    -263.2534,
+    -157.41739,
+    615.84173
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right11 Kraken to 1/2 hex adapter": {
+   "name": "Right11 Kraken to 1/2 hex adapter",
+   "source": "TTB-0130",
+   "connection": "Right output",
+   "kind": "catalog",
+   "g": 18.14728,
+   "limits": [
+    -273.02629,
+    -180.3724,
+    588.32211,
+    -245.38761,
+    -159.44751,
+    613.99386
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right12 Stealth 50A": {
+   "name": "Right12 Stealth 50A",
+   "source": "7769 4in Stealth wheel 50A",
+   "connection": "Right output",
+   "kind": "donor",
+   "g": 107.58735,
+   "limits": [
+    -302.50043,
+    -221.49506,
+    552.58985,
+    -215.91347,
+    -118.32486,
+    649.72611
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right13 5/8 OD #10 retainer washer": {
+   "name": "Right13 5/8 OD #10 retainer washer",
+   "source": "WCP-0523",
+   "connection": "Right output",
+   "kind": "catalog",
+   "g": 1.11202,
+   "limits": [
+    -255.1605,
+    -182.12074,
+    586.92831,
+    -243.88559,
+    -166.99796,
+    600.40323
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right14 #10-32 x 3/8 shaft retention BHCS": {
+   "name": "Right14 #10-32 x 3/8 shaft retention BHCS",
+   "source": "WCP-0252",
+   "connection": "Right output",
+   "kind": "catalog",
+   "g": 1.92997,
+   "limits": [
+    -257.49621,
+    -179.12293,
+    589.41603,
+    -245.54317,
+    -169.35844,
+    600.52623
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Right motor rail": {
+   "name": "Right motor rail",
+   "source": "WCP-1317",
+   "connection": "Right seat",
+   "kind": "straight stock with five holes",
+   "g": 66.21814,
+   "limits": [
+    -299.51531,
+    -195.36518,
+    563.88792,
+    -255.14589,
+    -101.82996,
+    645.60252
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 0": {
+   "name": "Miter 0",
+   "source": "WCP-1317",
+   "connection": "butt seam 1",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -252.01156,
+    -7.31641,
+    719.63282,
+    -138.155,
+    20.22241,
+    742.29625
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 1": {
+   "name": "Miter 1",
+   "source": "WCP-1317",
+   "connection": "butt seam 2",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -328.25761,
+    -52.01882,
+    665.60694,
+    -240.77216,
+    10.69771,
+    742.29625
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 2": {
+   "name": "Miter 2",
+   "source": "WCP-1317",
+   "connection": "butt seam 3",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -328.25761,
+    -114.97023,
+    581.36134,
+    -299.38805,
+    -43.18046,
+    677.18086
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 3": {
+   "name": "Miter 3",
+   "source": "WCP-1317",
+   "connection": "butt seam 4",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -322.65913,
+    -155.37843,
+    516.24595,
+    -229.55807,
+    -102.21574,
+    592.93525
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 4": {
+   "name": "Miter 4",
+   "source": "WCP-1317",
+   "connection": "butt seam 5",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -238.49563,
+    -155.37843,
+    516.24595,
+    -124.63907,
+    -127.83961,
+    538.90938
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 5": {
+   "name": "Miter 5",
+   "source": "WCP-1317",
+   "connection": "butt seam 6",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -135.87847,
+    -145.85373,
+    516.24595,
+    -48.39302,
+    -83.1372,
+    592.93525
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 6": {
+   "name": "Miter 6",
+   "source": "WCP-1317",
+   "connection": "butt seam 7",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -77.26258,
+    -91.97556,
+    581.36134,
+    -48.39302,
+    -20.18579,
+    677.18086
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Miter 7": {
+   "name": "Miter 7",
+   "source": "WCP-1317",
+   "connection": "butt seam 0",
+   "kind": "mitered straight stock",
+   "g": 29.1535,
+   "limits": [
+    -147.09256,
+    -32.94028,
+    665.60694,
+    -53.9915,
+    20.22241,
+    742.29625
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Index LYDL inner": {
+   "name": "Index LYDL inner",
+   "source": "LYDL-A120",
+   "connection": "Index LYDL",
+   "kind": "vendor assembly",
+   "g": 108.12032,
+   "limits": [
+    -348.7622,
+    -154.7622,
+    349.35,
+    -39.2378,
+    154.7622,
+    355.7
+   ],
+   "solids": 1,
+   "group": "fixed"
+  },
+  "Index LYDL outer": {
+   "name": "Index LYDL outer",
+   "source": "LYDL-A120",
+   "connection": "Index LYDL",
+   "kind": "vendor assembly",
+   "g": 111.08527,
+   "limits": [
+    -352.75,
+    -158.75,
+    349.35,
+    -35.25,
+    158.75,
+    355.7
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Index LYDL balls": {
+   "name": "Index LYDL balls",
+   "source": "LYDL-A120",
+   "connection": "Index LYDL",
+   "kind": "vendor assembly",
+   "g": 15.33374,
+   "limits": [
+    -351.09668,
+    -157.09668,
+    350.9375,
+    -36.90332,
+    157.09668,
+    354.1125
+   ],
+   "solids": 108,
+   "group": "Index LYDL rolling"
+  },
+  "Index LYDL cage": {
+   "name": "Index LYDL cage",
+   "source": "LYDL-A120",
+   "connection": "Index LYDL",
+   "kind": "vendor assembly",
+   "g": 19.46066,
+   "limits": [
+    -349.98775,
+    -155.98775,
+    350.62,
+    -38.01225,
+    155.98775,
+    354.43
+   ],
+   "solids": 1,
+   "group": "Index LYDL rolling"
+  },
+  "Aim LYDL inner": {
+   "name": "Aim LYDL inner",
+   "source": "LYDL-A120",
+   "connection": "Aim LYDL",
+   "kind": "vendor assembly",
+   "g": 108.12032,
+   "limits": [
+    -348.7622,
+    -154.7622,
+    448.0,
+    -39.2378,
+    154.7622,
+    454.35
+   ],
+   "solids": 1,
+   "group": "grip"
+  },
+  "Aim LYDL outer": {
+   "name": "Aim LYDL outer",
+   "source": "LYDL-A120",
+   "connection": "Aim LYDL",
+   "kind": "vendor assembly",
+   "g": 111.08527,
+   "limits": [
+    -352.75,
+    -158.75,
+    448.0,
+    -35.25,
+    158.75,
+    454.35
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Aim LYDL balls": {
+   "name": "Aim LYDL balls",
+   "source": "LYDL-A120",
+   "connection": "Aim LYDL",
+   "kind": "vendor assembly",
+   "g": 15.33374,
+   "limits": [
+    -351.09668,
+    -157.09668,
+    449.5875,
+    -36.90332,
+    157.09668,
+    452.7625
+   ],
+   "solids": 108,
+   "group": "Aim LYDL rolling"
+  },
+  "Aim LYDL cage": {
+   "name": "Aim LYDL cage",
+   "source": "LYDL-A120",
+   "connection": "Aim LYDL",
+   "kind": "vendor assembly",
+   "g": 19.46066,
+   "limits": [
+    -349.98775,
+    -155.98775,
+    449.27,
+    -38.01225,
+    155.98775,
+    453.08
+   ],
+   "solids": 1,
+   "group": "Aim LYDL rolling"
+  }
+ }
+}

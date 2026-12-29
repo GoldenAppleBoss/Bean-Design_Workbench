@@ -23,6 +23,8 @@ function trial(model, load = 0) {
     b.body.collider(n).setCollisionGroups(0);
   m.bots = [b];
   m.pieces = [];
+  // BioTurret keeps its preload in its own list, and drives gently with it.
+  if (b.r2) b.r2.seeds = [];
   m.ticks = 2400;
   m.t = 37;
   function step(x = 0, y = 0, turn = 0) {

@@ -95,7 +95,7 @@ for (const id of Object.keys(library)) {
 const projectCovers = versions.filter((v) =>
   v.src?.startsWith("assets/robots/covers/"),
 );
-assert.equal(projectCovers.length, 45);
+assert.equal(projectCovers.length, 47);
 assert.equal(
   new Set(projectCovers.map((v) => v.src)).size,
   projectCovers.length,
@@ -119,7 +119,13 @@ console.log(
   "distinct project and archive covers checked.",
 );
 const clips = versions.flatMap((v) => v.clips || []);
-for (const [key] of clips) {
+for (const [key, , , cover, project] of clips) {
+  // BioTurret's clips share its two project pictures.
+  if (project === "bioturret") {
+    assert(/^bioturret(-aim)?$/.test(cover), key);
+    assert(coverRevisions[cover], key);
+    continue;
+  }
   const name = key + ".png";
   const png = read("../covers/" + name);
   const digest = createHash("sha256").update(png).digest("hex").slice(0, 12);
@@ -168,7 +174,7 @@ assert.equal(withOld.current.studio, undefined);
 assert.equal(withOld.builtin.filter((v) => v.legacyF).length, 1);
 assert.equal(withOld.builtin.find((v) => v.legacyF).studio, 0);
 assert.equal(withOld.builtin.find((v) => v.legacyF).concept, old);
-assert.equal(versions.filter((v) => v.project).length, 11);
+assert.equal(versions.filter((v) => v.project).length, 12);
 for (const v of versions.filter((v) => v.history)) {
   const html = gunzipSync(read("../../dist/assets/robots/" + v.id + ".gz"));
   assert.equal(createHash("sha256").update(html).digest("hex"), v.sha256);
@@ -184,7 +190,7 @@ for (const v of versions.filter((v) => v.history)) {
     assert(text.includes(clip + ":'"));
 }
 console.log(
-  "All 11 project CAD entries,",
+  "All 12 project CAD entries,",
   clips.length,
   "current animations, archived Dumper F and BioBean history through v6.7 checked.",
 );

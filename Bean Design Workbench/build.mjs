@@ -236,6 +236,14 @@ const { projects, stepOf } = createRequire(import.meta.url)(
 const exportsById = {};
 for (const [key, name] of projects) {
   if (key === "strata") continue;
+  if (key === "bioturret") {
+    exportsById[key] = [name, stepOf(key)];
+    exportsById["bioturret-fixed"] = [
+      "BioTurret R2 fixed",
+      "play/BioTurret-R2-fixed.step.json",
+    ];
+    continue;
+  }
   exportsById[key] = [
     key === "reference" ? "Dumper F (archive)" : name,
     key === "reference" ? files.assembly : stepOf(key),

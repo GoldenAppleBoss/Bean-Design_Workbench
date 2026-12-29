@@ -1,4 +1,5 @@
 import { clamp } from "./math.mjs";
+import { isR2, turretReview } from "./bioturret-review.mjs";
 import { simulation } from "./simulation.mjs";
 import {
   workspace,
@@ -48,6 +49,7 @@ export const frameTime = (n, length) =>
   clamp(Math.round(n) / reviewHz, 0, length);
 export function profile(b) {
   if (b.m.upload || b.m.id === "op25") return null;
+  if (isR2(b)) return turretReview(b);
   return b.chop
     ? chopReview(b)
     : b.m.game === "reef"
@@ -59,6 +61,28 @@ export function profile(b) {
 export function manualPose(b, p, spin = {}) {
   const d = p.drive * rad,
     f = p.intake / 100;
+  if (isR2(b)) {
+    const fixed = b.m.id === "bioturret-fixed",
+      meter = d + (spin.meter || 0);
+    Object.assign(b, {
+      fixed,
+      hang: null,
+      mouth: f,
+      leg: (p.leg || 0) / 100,
+      trackTravel: (p.tread || 0) / 1000,
+      turretYaw: fixed ? 0 : p.turret * rad,
+      shuttleYaw: fixed ? 0 : p.shuttle * rad,
+      rollerAngle: d + (spin.roller || 0),
+      indexAngle: d + (spin.index || 0),
+      flyAngle: d + (spin.rotor || 0),
+      shuttleAngle: meter,
+      shuttleAngleA: meter,
+      shuttleAngleB: meter,
+      hoodTrim: 0,
+      followerAngle: d,
+    });
+    return [];
+  }
   let pieces = [];
   if (b.chop) pieces = chopManual(b, p);
   else {
@@ -311,7 +335,21 @@ export function installReview({
     ref = interviews[id];
   const drawPieces = playerPieces(scene, id === "dumper"),
     traces = stageParts(parts);
+  const caseValue = (key, list, fallback) =>
+    params.has(key) && list.includes(+params.get(key))
+      ? +params.get(key)
+      : fallback;
+  const heading = (value) => clamp(Math.round(Number(value) || 0), -180, 180);
+  const masses = [170, 200],
+    hoods = [-4, 0, 4],
+    offsets = [-18, -10, -5, 0, 5, 10, 18],
+    spacings = [1680, 2480];
   const options = {
+    massG: caseValue("massG", masses, 170),
+    hoodIndex: caseValue("hoodIndex", hoods, 0),
+    offsetMm: caseValue("offsetMm", offsets, 0),
+    gapMm: caseValue("gapMm", spacings, 2480),
+    angle: heading(params.get("angle") ?? 90),
     level: 4,
     entry: 0.7,
     count: id === "note" ? 1 : 3,
@@ -386,6 +424,13 @@ export function installReview({
       primer: b.primer,
       pods: b.pods,
     });
+  if (id === "bioturret") {
+    before.pods = b.pods;
+    const modes = data.runs.find((r) => r.motionModes)?.motionModes || [];
+    options.mode =
+      modes.find(([key]) => key === params.get("mode"))?.[0] || "left";
+    options.chassis = heading(params.get("chassis"));
+  }
   const homeMA = b.ma ? { ...b.ma } : null,
     homeHopper = b.hopper ? { ...b.hopper } : null;
   const query = (s) => host.querySelector(s);
@@ -745,6 +790,7 @@ export function installReview({
       applyPose(root, b);
       traces(b, trace);
     }
+    active.run.overlay?.(T, scene);
     drawPieces(pieces);
     const held = pieces.filter((p) => p.held).length;
     const metric =
@@ -836,6 +882,10 @@ export function installReview({
       turret: b.turretYaw / rad,
       hood: (b.remy ? 74 : 90) - b.hoodAngle / rad,
     };
+    if (isR2(b)) {
+      current.shuttle = b.shuttleYaw / rad;
+      current.drive = (b.rollerAngle / rad) % 360;
+    }
     if (id === "dumper")
       Object.assign(current, {
         hood: 60 - b.hoodAngle / rad,
@@ -986,6 +1036,7 @@ export function installReview({
     const u = new URL(location.href);
     u.searchParams.delete("run");
     if (!window.BIO_LOCAL) history.replaceState(null, "", u);
+    active.run.clearOverlay?.();
     setPlay(false);
     active = null;
     index = -1;
@@ -1080,18 +1131,61 @@ export function installReview({
       box.textContent = label;
       const sel = document.createElement("select");
       sel.setAttribute("aria-label", label);
+      if (run.seedTest)
+        sel.dataset.bioTurret = key === "angle" ? "heading" : key;
       for (const [v, title] of arr)
         sel.add(new Option(title, v, false, v === options[key]));
       sel.onchange = () => {
         const t = time,
           on = playing;
-        options[key] = +sel.value;
-        prepareRun(run, on);
-        frame(t);
-        fit(run, data);
+        const newPath = !!run.motionModes && key === "mode";
+        options[key] = newPath ? sel.value : +sel.value;
+        if (run.seedTest) {
+          const u = new URL(location.href);
+          u.searchParams.set(key, options[key]);
+          history.replaceState(null, "", u);
+        }
+        prepareRun(run, on || (newPath && prefs.auto && t >= active.length));
+        frame(newPath ? 0 : Math.min(t, active.length));
+        if (!run.seedTest || (newPath && prefs.fit)) fit(run, data);
       };
       box.append(sel);
       fields.append(box);
+    }
+    const headings = Array.from({ length: 361 }, (_, i) => [
+      i - 180,
+      i - 180 + "°",
+    ]);
+    const seedMass = () =>
+      option(
+        "massG",
+        "Seed mass",
+        masses.map((g) => [g, g + " g"]),
+      );
+    if (run.azimuth) option("angle", "Shooter heading", headings);
+    if (run.motionModes) {
+      option("mode", "Drive path", run.motionModes);
+      option("chassis", "Chassis heading", headings);
+      seedMass();
+    } else if (run.seedTest) {
+      seedMass();
+      option("hoodIndex", "Hood index", [
+        [-4, "High (−4°)"],
+        [0, "Center (0°)"],
+        [4, "Low (+4°)"],
+      ]);
+      if (run.id !== "series")
+        option(
+          "offsetMm",
+          "First Seed offset",
+          offsets.map((x) => [x, x + " mm"]),
+        );
+      if (!["single", "series"].includes(run.id))
+        option(
+          "gapMm",
+          "Seed spacing",
+          spacings.map((x) => [x, (x / 1000).toFixed(2) + " m"]),
+        );
     }
     if (run.id === "coral")
       option("entry", "Arrival", [

@@ -1,0 +1,1714 @@
+ID,Name,g,Kind,Modes,Role,Channel,SKU,Basis
+3001,Battery • MK ES17-12 rear exchange,5847.0,battery,aim fixed,passive,,,frame/coverage.csv 3001
+3002,Battery sling,11.104,robot,aim fixed,passive,,,frame/coverage.csv 3002
+3003,Battery pull loop,4.663,robot,aim fixed,passive,,,frame/coverage.csv 3003
+3073,Battery pad rear upright,0.682,robot,aim fixed,passive,,,frame/coverage.csv 3073
+3074,Battery pad rear lip,0.324,robot,aim fixed,passive,,,frame/coverage.csv 3074
+3010,Keeper return spring left,2.328,robot,aim fixed,passive,,,frame/coverage.csv 3010
+3078,Battery pad rear upright,0.682,robot,aim fixed,passive,,,frame/coverage.csv 3078
+3079,Battery pad rear lip,0.324,robot,aim fixed,passive,,,frame/coverage.csv 3079
+3017,Keeper return spring right,2.328,robot,aim fixed,passive,,,frame/coverage.csv 3017
+1001,Drilled 2 × 1 rail,292.282,robot,aim fixed,passive,,,frame/coverage.csv 1001
+1002,Drilled 2 × 1 rail,292.282,robot,aim fixed,passive,,,frame/coverage.csv 1002
+1003,Drilled 2 × 1 rail,292.107,robot,aim fixed,passive,,,frame/coverage.csv 1003
+1004,Drilled 2 × 1 rail,292.107,robot,aim fixed,passive,,,frame/coverage.csv 1004
+1005,Energy absorber,259.78,bumper,aim fixed,passive,,,frame/coverage.csv 1005
+1006,Bumper backer,857.515,bumper,aim fixed,passive,,,frame/coverage.csv 1006
+1007,Bumper cover,46.715,bumper,aim fixed,passive,,,frame/coverage.csv 1007
+1008,Upper welt,28.337,bumper,aim fixed,passive,,,frame/coverage.csv 1008
+1009,Lower welt,28.337,bumper,aim fixed,passive,,,frame/coverage.csv 1009
+1010,BEAN 1833 numeral 1,0.478,bumper,aim fixed,passive,,,frame/coverage.csv 1010
+1011,BEAN 1833 numeral 8,0.873,bumper,aim fixed,passive,,,frame/coverage.csv 1011
+1012,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1012
+1013,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1013
+1014,Energy absorber,227.916,bumper,aim fixed,passive,,,frame/coverage.csv 1014
+1015,Bumper backer,821.578,bumper,aim fixed,passive,,,frame/coverage.csv 1015
+1016,Bumper cover,40.984,bumper,aim fixed,passive,,,frame/coverage.csv 1016
+1017,Upper welt,24.86,bumper,aim fixed,passive,,,frame/coverage.csv 1017
+1018,Lower welt,24.86,bumper,aim fixed,passive,,,frame/coverage.csv 1018
+1019,BEAN 1833 numeral 1,0.478,bumper,aim fixed,passive,,,frame/coverage.csv 1019
+1020,BEAN 1833 numeral 8,0.873,bumper,aim fixed,passive,,,frame/coverage.csv 1020
+1021,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1021
+1022,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1022
+1023,Energy absorber,259.78,bumper,aim fixed,passive,,,frame/coverage.csv 1023
+1024,Bumper backer,857.515,bumper,aim fixed,passive,,,frame/coverage.csv 1024
+1025,Bumper cover,46.715,bumper,aim fixed,passive,,,frame/coverage.csv 1025
+1026,Upper welt,28.337,bumper,aim fixed,passive,,,frame/coverage.csv 1026
+1027,Lower welt,28.337,bumper,aim fixed,passive,,,frame/coverage.csv 1027
+1028,BEAN 1833 numeral 1,0.478,bumper,aim fixed,passive,,,frame/coverage.csv 1028
+1029,BEAN 1833 numeral 8,0.873,bumper,aim fixed,passive,,,frame/coverage.csv 1029
+1030,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1030
+1031,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1031
+1032,Energy absorber,227.916,bumper,aim fixed,passive,,,frame/coverage.csv 1032
+1033,Bumper backer,821.578,bumper,aim fixed,passive,,,frame/coverage.csv 1033
+1034,Bumper cover,40.984,bumper,aim fixed,passive,,,frame/coverage.csv 1034
+1035,Upper welt,24.86,bumper,aim fixed,passive,,,frame/coverage.csv 1035
+1036,Lower welt,24.86,bumper,aim fixed,passive,,,frame/coverage.csv 1036
+1037,BEAN 1833 numeral 1,0.478,bumper,aim fixed,passive,,,frame/coverage.csv 1037
+1038,BEAN 1833 numeral 8,0.873,bumper,aim fixed,passive,,,frame/coverage.csv 1038
+1039,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1039
+1040,BEAN 1833 numeral 3,0.679,bumper,aim fixed,passive,,,frame/coverage.csv 1040
+1041,Flat bellypan,692.901926,robot,aim fixed,passive,,,frame/coverage.csv 1041
+1042,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1042
+1043,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1043
+1044,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1044
+1045,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1045
+1046,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1046
+1047,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1047
+1048,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1048
+1049,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1049
+1050,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1050
+1051,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1051
+1052,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1052
+1053,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1053
+1054,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1054
+1055,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1055
+1056,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1056
+1057,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1057
+1058,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1058
+1059,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1059
+1060,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1060
+1061,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1061
+1062,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1062
+1063,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1063
+1064,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1064
+1065,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1065
+1066,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1066
+1067,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1067
+1068,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1068
+1069,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1069
+1070,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1070
+1071,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1071
+1072,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1072
+1073,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1073
+1074,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1074
+1075,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1075
+1076,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1076
+1077,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1077
+1078,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1078
+1079,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1079
+1080,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1080
+1081,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1081
+1082,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1082
+1083,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1083
+1084,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1084
+1085,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1085
+1086,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1086
+1087,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1087
+1088,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1088
+1089,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1089
+1090,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1090
+1091,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1091
+1092,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1092
+1093,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1093
+1094,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1094
+1095,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1095
+1096,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1096
+1097,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1097
+1098,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1098
+1099,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1099
+1100,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1100
+1101,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1101
+1102,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1102
+1103,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1103
+1104,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1104
+1105,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1105
+1106,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1106
+1107,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1107
+1108,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1108
+1109,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1109
+1110,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1110
+1111,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1111
+1112,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1112
+1113,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1113
+1114,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1114
+1115,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1115
+1116,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1116
+1117,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1117
+1118,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1118
+1119,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1119
+1120,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1120
+1121,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1121
+1122,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1122
+1123,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1123
+1124,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1124
+1125,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1125
+1126,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1126
+1127,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1127
+1128,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1128
+1129,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1129
+1130,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1130
+1131,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1131
+1132,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1132
+1133,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1133
+1134,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1134
+1135,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1135
+1136,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1136
+1137,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1137
+1138,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1138
+1139,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1139
+1140,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1140
+1141,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1141
+1142,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1142
+1143,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1143
+1144,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1144
+1145,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1145
+1146,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1146
+1147,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1147
+1148,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1148
+1149,Backer load spreader,22.602,bumper,aim fixed,passive,,,frame/coverage.csv 1149
+1150,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1150
+1151,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1151
+1152,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1152
+1153,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1153
+1154,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1154
+1155,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1155
+1156,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1156
+1157,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1157
+1158,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1158
+1159,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1159
+1160,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1160
+1161,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1161
+1162,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1162
+1163,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1163
+1164,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1164
+1165,Rail crush tube,3.085,robot,aim fixed,passive,,,frame/coverage.csv 1165
+1166,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1166
+1167,Backer captive through bolt,6.35,bumper,aim fixed,passive,,,frame/coverage.csv 1167
+1168,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1168
+1169,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1169
+1170,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1170
+1171,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1171
+1172,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1172
+1173,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1173
+1174,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1174
+1175,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1175
+1176,Frame washer,0.32,bumper,aim fixed,passive,,,frame/coverage.csv 1176
+1177,Corner splice SHCS,3.2,bumper,aim fixed,passive,,,frame/coverage.csv 1177
+1178,Bumper corner splice • tapped,133.653,bumper,aim fixed,passive,,,frame/coverage.csv 1178
+1179,Bumper corner splice • tapped,133.653,bumper,aim fixed,passive,,,frame/coverage.csv 1179
+1180,Bumper corner splice • tapped,133.653,bumper,aim fixed,passive,,,frame/coverage.csv 1180
+1181,Bumper corner splice • tapped,133.653,bumper,aim fixed,passive,,,frame/coverage.csv 1181
+1182,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1182
+1183,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1183
+1184,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1184
+1185,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1185
+1186,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1186
+1187,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1187
+1188,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1188
+1189,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1189
+1190,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1190
+1191,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1191
+1192,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1192
+1193,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1193
+1194,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1194
+1195,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1195
+1196,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1196
+1197,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1197
+1198,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1198
+1199,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1199
+1200,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1200
+1201,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1201
+1202,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1202
+1203,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1203
+1204,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1204
+1205,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1205
+1206,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1206
+1207,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1207
+1208,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1208
+1209,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1209
+1210,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1210
+1211,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1211
+1212,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1212
+1213,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1213
+1214,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1214
+1215,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1215
+1216,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1216
+1217,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1217
+1218,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1218
+1219,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1219
+1220,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1220
+1221,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1221
+1222,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1222
+1223,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1223
+1224,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1224
+1225,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1225
+1226,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1226
+1227,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1227
+1228,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1228
+1229,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1229
+1230,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1230
+1231,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1231
+1232,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1232
+1233,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1233
+1234,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1234
+1235,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1235
+1236,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1236
+1237,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1237
+1238,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1238
+1239,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1239
+1240,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1240
+1241,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1241
+1242,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1242
+1243,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1243
+1244,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1244
+1245,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1245
+1246,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1246
+1247,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1247
+1248,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1248
+1249,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1249
+1250,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1250
+1251,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1251
+1252,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1252
+1253,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1253
+1254,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1254
+1255,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1255
+1256,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1256
+1257,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1257
+1258,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1258
+1259,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1259
+1260,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1260
+1261,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1261
+1262,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1262
+1263,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1263
+1264,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1264
+1265,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1265
+1266,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1266
+1267,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1267
+1268,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1268
+1269,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1269
+1270,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1270
+1271,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1271
+1272,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1272
+1273,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1273
+1274,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1274
+1275,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1275
+1276,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1276
+1277,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1277
+1278,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1278
+1279,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1279
+1280,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1280
+1281,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1281
+1282,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1282
+1283,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1283
+1284,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1284
+1285,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1285
+1286,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1286
+1287,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1287
+1288,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1288
+1289,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1289
+1290,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1290
+1291,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1291
+1292,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1292
+1293,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1293
+1294,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1294
+1295,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1295
+1296,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1296
+1297,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1297
+1298,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1298
+1299,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1299
+1300,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1300
+1301,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1301
+1302,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1302
+1303,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1303
+1304,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1304
+1305,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1305
+1306,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1306
+1307,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1307
+1308,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1308
+1309,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1309
+1310,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1310
+1311,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1311
+1312,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1312
+1313,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1313
+1314,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1314
+1315,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1315
+1316,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1316
+1317,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1317
+1318,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1318
+1319,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1319
+1320,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1320
+1321,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1321
+1322,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1322
+1323,Permanent deck clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 1323
+1324,Frame washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 1324
+1325,Frame thin lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 1325
+2001,"Front L • MK5nA gearbox, plates and mounts",1102.0,robot,aim fixed,passive,,,frame/coverage.csv 2001
+2002,Front L • MK5nA steering fork,389.0,robot,aim fixed,passive,,,frame/coverage.csv 2002
+2003,Front L • MK5nA wheel and tread,278.0,robot,aim fixed,passive,,,frame/coverage.csv 2003
+2004,Front L • Kraken X60 drive,544.31,robot,aim fixed,drive,0,Kraken X60,frame/coverage.csv 2004
+2005,Front L • Kraken X44 steer,340.19,robot,aim fixed,steer,4,Kraken X44,frame/coverage.csv 2005
+2006,"Front R • MK5nB gearbox, plates and mounts",1102.0,robot,aim fixed,passive,,,frame/coverage.csv 2006
+2007,Front R • MK5nB steering fork,389.0,robot,aim fixed,passive,,,frame/coverage.csv 2007
+2008,Front R • MK5nB wheel and tread,278.0,robot,aim fixed,passive,,,frame/coverage.csv 2008
+2009,Front R • Kraken X60 drive,544.31,robot,aim fixed,drive,1,Kraken X60,frame/coverage.csv 2009
+2010,Front R • Kraken X44 steer,340.19,robot,aim fixed,steer,5,Kraken X44,frame/coverage.csv 2010
+2011,"Rear R • MK5nA gearbox, plates and mounts",1102.0,robot,aim fixed,passive,,,frame/coverage.csv 2011
+2012,Rear R • MK5nA steering fork,389.0,robot,aim fixed,passive,,,frame/coverage.csv 2012
+2013,Rear R • MK5nA wheel and tread,278.0,robot,aim fixed,passive,,,frame/coverage.csv 2013
+2014,Rear R • Kraken X60 drive,544.31,robot,aim fixed,drive,2,Kraken X60,frame/coverage.csv 2014
+2015,Rear R • Kraken X44 steer,340.19,robot,aim fixed,steer,6,Kraken X44,frame/coverage.csv 2015
+2016,"Rear L • MK5nB gearbox, plates and mounts",1102.0,robot,aim fixed,passive,,,frame/coverage.csv 2016
+2017,Rear L • MK5nB steering fork,389.0,robot,aim fixed,passive,,,frame/coverage.csv 2017
+2018,Rear L • MK5nB wheel and tread,278.0,robot,aim fixed,passive,,,frame/coverage.csv 2018
+2019,Rear L • Kraken X60 drive,544.31,robot,aim fixed,drive,3,Kraken X60,frame/coverage.csv 2019
+2020,Rear L • Kraken X44 steer,340.19,robot,aim fixed,steer,7,Kraken X44,frame/coverage.csv 2020
+3004,Battery wear strip,20.696,robot,aim fixed,passive,,,frame/coverage.csv 3004
+3006,Battery side guide,37.542,robot,aim fixed,passive,,,frame/coverage.csv 3006
+3008,Keeper shoulder screw,22.626,robot,aim fixed,passive,,,frame/coverage.csv 3008
+3011,Battery wear strip,20.696,robot,aim fixed,passive,,,frame/coverage.csv 3011
+3013,Battery side guide,37.542,robot,aim fixed,passive,,,frame/coverage.csv 3013
+3015,Keeper shoulder screw,22.626,robot,aim fixed,passive,,,frame/coverage.csv 3015
+3018,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3018
+3019,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3019
+3020,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3020
+3021,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3021
+3022,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3022
+3023,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3023
+3024,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3024
+3025,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3025
+3026,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3026
+3027,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3027
+3028,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3028
+3029,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3029
+3030,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3030
+3031,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3031
+3032,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3032
+3033,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3033
+3034,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3034
+3035,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3035
+3036,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3036
+3037,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3037
+3038,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3038
+3039,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3039
+3040,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3040
+3041,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3041
+3042,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3042
+3043,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3043
+3044,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3044
+3045,Battery bay mount,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3045
+3046,"PDH • REV-11-1850 enclosure, board and display",580.0,robot,aim fixed,passive,,,frame/coverage.csv 3046
+3047,roboRIO • NI 2.0,390.0,robot,aim fixed,low,,,frame/coverage.csv 3047
+3048,Radio • VH-109 V2,200.0,robot,aim fixed,low,,,frame/coverage.csv 3048
+3049,Main breaker • Eaton Bussmann 120 A,250.0,robot,aim fixed,passive,,,frame/coverage.csv 3049
+3050,CAN bridge • CTRE CANivore,55.0,robot,aim fixed,low,,,frame/coverage.csv 3050
+3051,Chassis IMU,33.0,robot,aim fixed,passive,,,frame/coverage.csv 3051
+3054,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3054
+3055,Stringer clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3055
+3056,Stringer washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3056
+3057,Stringer lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 3057
+3058,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3058
+3059,Stringer clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3059
+3060,Stringer washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3060
+3061,Stringer lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 3061
+3062,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3062
+3063,Stringer clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3063
+3064,Stringer washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3064
+3065,Stringer lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 3065
+3066,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3066
+3067,Stringer clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 3067
+3068,Stringer washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 3068
+3069,Stringer lock nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 3069
+3070,Battery pad front lower,0.283,robot,aim fixed,passive,,,frame/coverage.csv 3070
+3071,Battery pad front upper,0.202,robot,aim fixed,passive,,,frame/coverage.csv 3071
+3072,Battery pad front lip,0.324,robot,aim fixed,passive,,,frame/coverage.csv 3072
+3075,Battery pad front lower,0.283,robot,aim fixed,passive,,,frame/coverage.csv 3075
+3076,Battery pad front upper,0.202,robot,aim fixed,passive,,,frame/coverage.csv 3076
+3077,Battery pad front lip,0.324,robot,aim fixed,passive,,,frame/coverage.csv 3077
+5008,Upper index • 36T HTD,29.074,robot,aim fixed,passive,,,frame/coverage.csv 5008
+5012,Upper index • 36T HTD,29.074,robot,aim fixed,passive,,,frame/coverage.csv 5012
+5031,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5031
+5087,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5087
+5020,Lower index • 36T HTD,29.074,robot,aim fixed,passive,,,frame/coverage.csv 5020
+5023,Lower index • 36T HTD,29.074,robot,aim fixed,passive,,,frame/coverage.csv 5023
+5026,Lower index • 36T HTD,29.074,robot,aim fixed,passive,,,frame/coverage.csv 5026
+5033,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5033
+5089,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5089
+5021,Lower index • 15T HTD,22.0,robot,aim fixed,passive,,,frame/coverage.csv 5021
+5024,Lower index • 15T HTD,22.0,robot,aim fixed,passive,,,frame/coverage.csv 5024
+5027,Lower index • 15T HTD,22.0,robot,aim fixed,passive,,,frame/coverage.csv 5027
+5035,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5035
+5091,Shaft collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5091
+5022,Lower index belt,77.56,robot,aim fixed,passive,,,frame/coverage.csv 5022
+5025,Lower index belt,77.56,robot,aim fixed,passive,,,frame/coverage.csv 5025
+5028,Lower index belt,77.56,robot,aim fixed,passive,,,frame/coverage.csv 5028
+5030,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5030
+5032,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5032
+5034,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5034
+5037,Front pocket ToF,20.0,robot,aim fixed,passive,,,frame/coverage.csv 5037
+5038,Polycarbonate spacer,0.252,robot,aim fixed,passive,,,frame/coverage.csv 5038
+5039,ToF stand,2.79,robot,aim fixed,passive,,,frame/coverage.csv 5039
+5040,Polycarbonate spacer,0.252,robot,aim fixed,passive,,,frame/coverage.csv 5040
+5041,ToF stand,2.79,robot,aim fixed,passive,,,frame/coverage.csv 5041
+5042,ToF locating pin,3.949,robot,aim fixed,passive,,,frame/coverage.csv 5042
+5043,ToF locating pin,3.949,robot,aim fixed,passive,,,frame/coverage.csv 5043
+5044,ToF backplate,15.326,robot,aim fixed,passive,,,frame/coverage.csv 5044
+5045,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5045
+5046,Barn gearbox anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5046
+5047,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5047
+5048,Barn gearbox anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5048
+5049,Common tower,122.41363,robot,aim fixed,passive,,,frame/coverage.csv 5049
+5050,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5050
+5051,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5051
+5052,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5052
+5053,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5053
+5054,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5054
+5055,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5055
+5056,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5056
+5057,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5057
+5058,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5058
+5059,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5059
+5060,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5060
+5061,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5061
+5063,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5063
+5064,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5064
+5065,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5065
+5066,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5066
+5067,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5067
+5068,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5068
+5069,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5069
+5070,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5070
+5071,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5071
+5072,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5072
+5073,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5073
+5074,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5074
+5075,Bridge pedestal,27.934,robot,aim fixed,passive,,,frame/coverage.csv 5075
+5076,Wear pad socket,3.787,robot,aim fixed,passive,,,frame/coverage.csv 5076
+5086,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5086
+5088,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5088
+5090,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 5090
+5092,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5092
+5093,10-32 SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 5093
+5094,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5094
+5095,10-32 SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 5095
+5097,Polycarbonate spacer,0.252,robot,aim fixed,passive,,,frame/coverage.csv 5097
+5098,Polycarbonate spacer,0.252,robot,aim fixed,passive,,,frame/coverage.csv 5098
+5099,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5099
+5100,Barn gearbox anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5100
+5101,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5101
+5102,Barn gearbox anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5102
+5103,Common tower,115.914074,robot,aim fixed,passive,,,frame/coverage.csv 5103
+5104,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5104
+5105,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5105
+5106,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5106
+5107,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5107
+5108,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5108
+5109,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5109
+5110,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5110
+5111,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5111
+5112,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5112
+5113,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5113
+5114,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5114
+5115,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5115
+5117,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5117
+5118,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5118
+5119,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5119
+5120,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5120
+5121,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5121
+5122,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5122
+5123,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5123
+5124,Hopper rail anchor,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5124
+5125,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5125
+5126,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5126
+5127,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5127
+5128,Magazine locating collar,8.62,robot,aim fixed,passive,,,frame/coverage.csv 5128
+5129,Bridge pedestal,27.934,robot,aim fixed,passive,,,frame/coverage.csv 5129
+5130,Wear pad socket,3.787,robot,aim fixed,passive,,,frame/coverage.csv 5130
+5131,Hopper through tie,104.012037,robot,aim fixed,passive,,,frame/coverage.csv 5131
+5132,Hopper through tie,104.012037,robot,aim fixed,passive,,,frame/coverage.csv 5132
+5133,Bridge wear pad,20.811,robot,aim fixed,passive,,,frame/coverage.csv 5133
+7001,Barn traction loop,67.0,robot,aim fixed,passive,,,frame/coverage.csv 7001
+7002,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7002
+7003,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7003
+7005,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7005
+7007,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7007
+7004,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7004
+7006,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7006
+7008,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7008
+7009,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7009
+7011,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7011
+7013,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7013
+7010,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7010
+7012,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7012
+7014,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7014
+7015,Tandem output,20.797,robot,aim fixed,passive,,,frame/coverage.csv 7015
+7016,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7016
+7017,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7017
+7129,Barn relay • 24T HTD,31.75,robot,aim fixed,passive,,,frame/coverage.csv 7129
+7018,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7018
+7019,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7019
+7020,Crawler cheek,53.518222,robot,aim fixed,passive,,,frame/coverage.csv 7020
+7021,Crawler cheek,60.37037,robot,aim fixed,passive,,,frame/coverage.csv 7021
+7022,Barn shield tread return,17.203,robot,aim fixed,passive,,,frame/coverage.csv 7022
+7023,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7023
+7024,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7024
+7025,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7025
+7026,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7026
+7027,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7027
+7028,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7028
+7029,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7029
+7030,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7030
+7031,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7031
+7032,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7032
+7033,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7033
+7034,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7034
+7035,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7035
+7036,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7036
+7037,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7037
+7038,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7038
+7039,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7039
+7040,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7040
+7041,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7041
+7042,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7042
+7043,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7043
+7044,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7044
+7045,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7045
+7046,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7046
+7047,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7047
+7048,Barn traction loop,67.0,robot,aim fixed,passive,,,frame/coverage.csv 7048
+7049,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7049
+7050,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7050
+7052,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7052
+7054,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7054
+7051,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7051
+7053,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7053
+7055,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7055
+7056,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7056
+7058,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7058
+7060,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7060
+7057,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7057
+7059,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7059
+7061,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7061
+7062,Tandem output,32.554,robot,aim fixed,passive,,,frame/coverage.csv 7062
+7063,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7063
+7064,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7064
+7065,Pod keeper,8.62,robot,aim fixed,passive,,,frame/coverage.csv 7065
+7169,Barn relay • 24T HTD,45.36,robot,aim fixed,passive,,,frame/coverage.csv 7169
+7280,Barn tread lock wheel,53.86,robot,aim fixed,passive,,,frame/coverage.csv 7280
+7066,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7066
+7067,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7067
+7068,Crawler cheek,53.510519,robot,aim fixed,passive,,,frame/coverage.csv 7068
+7069,Crawler cheek,60.370963,robot,aim fixed,passive,,,frame/coverage.csv 7069
+7070,Barn shield tread return,17.203,robot,aim fixed,passive,,,frame/coverage.csv 7070
+7071,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7071
+7072,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7072
+7073,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7073
+7074,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7074
+7075,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7075
+7076,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7076
+7077,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7077
+7078,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7078
+7079,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7079
+7080,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7080
+7081,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7081
+7082,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7082
+7083,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7083
+7084,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7084
+7085,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7085
+7086,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7086
+7087,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7087
+7088,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7088
+7089,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7089
+7090,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7090
+7091,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7091
+7092,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7092
+7093,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7093
+7094,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7094
+7095,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7095
+7096,Barn traction PlanetaryX output plate,129.0,robot,aim fixed,passive,,,frame/coverage.csv 7096
+7097,Barn traction PlanetaryX hex socket,37.0,robot,aim fixed,passive,,,frame/coverage.csv 7097
+7219,Tandem input axle,15.872,robot,aim fixed,passive,,,frame/coverage.csv 7219
+7226,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7226
+7227,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7227
+7228,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7228
+7098,Barn traction PlanetaryX 5 to 1 stage 1,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7098
+7099,Barn traction PlanetaryX 5 to 1 stage 2,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7099
+7100,Barn traction PlanetaryX input plate,48.0,robot,aim fixed,passive,,,frame/coverage.csv 7100
+7101,Barn traction PlanetaryX SplineXS coupler,15.518,robot,aim fixed,passive,,,frame/coverage.csv 7101
+7102,Barn traction Kraken X44,340.19,robot,aim fixed,mechanism,8,Kraken X44,frame/coverage.csv 7102
+7103,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7103
+7104,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7104
+7105,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7105
+7106,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7106
+7107,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7107
+7108,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7108
+7109,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7109
+7110,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7110
+7111,Barn traction motor mount,37.83,robot,aim fixed,passive,,,frame/coverage.csv 7111
+7112,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7112
+7113,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7113
+7114,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7114
+7115,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7115
+7116,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7116
+7117,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7117
+7118,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7118
+7119,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7119
+7120,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7120
+7121,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7121
+7122,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7122
+7123,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7123
+7124,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7124
+7125,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7125
+7126,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7126
+7127,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7127
+7128,Barn relay • 24T HTD,31.75,robot,aim fixed,passive,,,frame/coverage.csv 7128
+7131,Barn relay shaft,18.196,robot,aim fixed,passive,,,frame/coverage.csv 7131
+7132,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7132
+7133,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7133
+7220,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7220
+7221,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7221
+7222,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7222
+7130,Barn relay belt,6.244,robot,aim fixed,passive,,,frame/coverage.csv 7130
+7134,Barn shield rear bridge,31.357037,robot,aim fixed,passive,,,frame/coverage.csv 7134
+7135,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7135
+7136,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7136
+7137,Barn shield rear seal,19.863111,robot,aim fixed,passive,,,frame/coverage.csv 7137
+7138,Barn shield rear return,15.316,robot,aim fixed,passive,,,frame/coverage.csv 7138
+7139,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7139
+7140,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7140
+7141,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7141
+7142,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7142
+7143,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7143
+7144,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7144
+7145,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7145
+7146,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7146
+7147,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7147
+7148,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7148
+7149,Barn rear shim,0.244,robot,aim fixed,passive,,,frame/coverage.csv 7149
+7150,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7150
+7151,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7151
+7152,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7152
+7153,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7153
+7154,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7154
+7155,Barn rear shim,0.244,robot,aim fixed,passive,,,frame/coverage.csv 7155
+7156,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7156
+7157,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7157
+7158,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7158
+7159,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7159
+7160,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7160
+7161,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7161
+7162,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7162
+7163,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7163
+7164,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7164
+7165,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7165
+7166,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7166
+7167,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7167
+7168,Barn relay • 24T HTD,45.36,robot,aim fixed,passive,,,frame/coverage.csv 7168
+7171,Barn relay shaft,26.003,robot,aim fixed,passive,,,frame/coverage.csv 7171
+7172,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7172
+7173,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7173
+7223,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7223
+7224,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7224
+7225,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7225
+7170,Barn relay belt,10.406,robot,aim fixed,passive,,,frame/coverage.csv 7170
+7174,Barn shield relay cheek,35.244444,robot,aim fixed,passive,,,frame/coverage.csv 7174
+7175,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7175
+7176,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7176
+7177,Barn shield relay cheek,32.42963,robot,aim fixed,passive,,,frame/coverage.csv 7177
+7178,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7178
+7179,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7179
+7180,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7180
+7181,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7181
+7182,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7182
+7183,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7183
+7184,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7184
+7185,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7185
+7186,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7186
+7187,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7187
+7188,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7188
+7189,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7189
+7190,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7190
+7191,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7191
+7192,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7192
+7193,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7193
+7194,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7194
+7195,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7195
+7196,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7196
+7197,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7197
+7198,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7198
+7199,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7199
+7200,Barn shield relay return,24.506,robot,aim fixed,passive,,,frame/coverage.csv 7200
+7201,Barn link spacer,2.479,robot,aim fixed,passive,,,frame/coverage.csv 7201
+7202,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7202
+7203,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7203
+7204,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7204
+7205,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7205
+7206,Barn link spacer,2.479,robot,aim fixed,passive,,,frame/coverage.csv 7206
+7207,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7207
+7208,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7208
+7209,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7209
+7210,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7210
+7211,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7211
+7212,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7212
+7213,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7213
+7214,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7214
+7215,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7215
+7216,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7216
+7217,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7217
+7218,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7218
+7229,Tandem belt,31.163,robot,aim fixed,passive,,,frame/coverage.csv 7229
+7230,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7230
+7231,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7231
+7232,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7232
+7233,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7233
+7234,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7234
+7235,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7235
+7236,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7236
+7237,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7237
+7238,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7238
+7239,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7239
+7240,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7240
+7241,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7241
+7242,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7242
+7243,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7243
+7244,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7244
+7245,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7245
+7246,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7246
+7247,Barn shield carrier web,134.325333,robot,aim fixed,passive,,,frame/coverage.csv 7247
+7248,Barn shield removable face,66.807111,robot,aim fixed,passive,,,frame/coverage.csv 7248
+7249,Barn shield perimeter,25.291,robot,aim fixed,passive,,,frame/coverage.csv 7249
+7250,Barn shield perimeter,15.523,robot,aim fixed,passive,,,frame/coverage.csv 7250
+7251,Barn shield perimeter,22.597,robot,aim fixed,passive,,,frame/coverage.csv 7251
+7252,Barn shield perimeter,13.045,robot,aim fixed,passive,,,frame/coverage.csv 7252
+7253,Barn shield perimeter,29.691,robot,aim fixed,passive,,,frame/coverage.csv 7253
+7254,Barn shield perimeter,18.128,robot,aim fixed,passive,,,frame/coverage.csv 7254
+7255,Barn shield perimeter,8.244,robot,aim fixed,passive,,,frame/coverage.csv 7255
+7256,Barn shield perimeter,2.711,robot,aim fixed,passive,,,frame/coverage.csv 7256
+7281,Barn tread lock inner cheek,15.199,robot,aim fixed,passive,,,frame/coverage.csv 7281
+7282,Barn tread lock outer cheek,9.885,robot,aim fixed,passive,,,frame/coverage.csv 7282
+7284,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7284
+7285,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7285
+7286,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7286
+7287,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7287
+7290,Barn carrier,88.315,robot,aim fixed,passive,,,frame/coverage.csv 7290
+7291,Carrier strut,54.126815,robot,aim fixed,passive,,,frame/coverage.csv 7291
+7292,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7292
+7293,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7293
+7294,Walking yoke,49.736889,robot,aim fixed,passive,,,frame/coverage.csv 7294
+7301,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7301
+7309,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7309
+7316,Carrier strut,49.210074,robot,aim fixed,passive,,,frame/coverage.csv 7316
+7317,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7317
+7318,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7318
+7319,Walking yoke,49.736889,robot,aim fixed,passive,,,frame/coverage.csv 7319
+7326,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7326
+7334,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7334
+8001,Beam shim,0.805,robot,aim fixed,passive,,,frame/coverage.csv 8001
+8002,Beam shim,0.805,robot,aim fixed,passive,,,frame/coverage.csv 8002
+7258,Barn lift lock stop dowel,18.261,robot,aim fixed,passive,,,frame/coverage.csv 7258
+7295,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7295
+7296,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7296
+7297,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7297
+7298,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7298
+7299,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7299
+7300,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7300
+7320,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7320
+7321,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7321
+7322,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7322
+7323,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7323
+7324,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7324
+7325,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7325
+7341,Synchronizer,91.638,robot,aim fixed,passive,,,frame/coverage.csv 7341
+7353,Barn 68T final gear,161.932,robot,aim fixed,passive,,,frame/coverage.csv 7353
+7259,Barn lift lock stop cheek,94.333,robot,aim fixed,passive,,,frame/coverage.csv 7259
+7260,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7260
+7261,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7261
+7262,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7262
+7263,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7263
+7264,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7264
+7265,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7265
+7266,Barn lift lock stop cheek,94.333,robot,aim fixed,passive,,,frame/coverage.csv 7266
+7267,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7267
+7268,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7268
+7269,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7269
+7270,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7270
+7271,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7271
+7272,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7272
+7274,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7274
+7275,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7275
+7276,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7276
+7277,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7277
+7278,Barn lift lock sliding dog,22.318,robot,aim fixed,passive,,,frame/coverage.csv 7278
+7279,Barn lift lock return spring,0.693,robot,aim fixed,passive,,,frame/coverage.csv 7279
+7288,Barn tread lock sliding dog,7.452,robot,aim fixed,passive,,,frame/coverage.csv 7288
+7289,Barn tread lock return spring,0.693,robot,aim fixed,passive,,,frame/coverage.csv 7289
+7302,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7302
+7303,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7303
+7304,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7304
+7305,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7305
+7306,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7306
+7307,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7307
+7308,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7308
+7328,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7328
+7329,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7329
+7330,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7330
+7331,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7331
+7332,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7332
+7333,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7333
+7342,Follower pivot,15.39,robot,aim fixed,passive,,,frame/coverage.csv 7342
+7343,Follower pivot,15.39,robot,aim fixed,passive,,,frame/coverage.csv 7343
+7310,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7310
+7311,Barn root,86.77,robot,aim fixed,passive,,,frame/coverage.csv 7311
+7312,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7312
+7313,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7313
+7314,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7314
+7315,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7315
+7327,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7327
+7335,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7335
+7336,Barn root,86.77,robot,aim fixed,passive,,,frame/coverage.csv 7336
+7337,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7337
+7338,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7338
+7339,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7339
+7340,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7340
+7344,Four bar drive PlanetaryX output plate,129.0,robot,aim fixed,passive,,,frame/coverage.csv 7344
+7345,Four bar drive PlanetaryX hex socket,37.0,robot,aim fixed,passive,,,frame/coverage.csv 7345
+7352,Barn 28T pinion,65.771,robot,aim fixed,passive,,,frame/coverage.csv 7352
+7354,Reduction stub,15.669,robot,aim fixed,passive,,,frame/coverage.csv 7354
+7346,Four bar drive PlanetaryX 4 to 1 stage 1,163.293,robot,aim fixed,passive,,,frame/coverage.csv 7346
+7347,Four bar drive PlanetaryX 4 to 1 stage 2,163.293,robot,aim fixed,passive,,,frame/coverage.csv 7347
+7348,Four bar drive PlanetaryX 5 to 1 stage 3,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7348
+7349,Four bar drive PlanetaryX input plate,48.0,robot,aim fixed,passive,,,frame/coverage.csv 7349
+7350,Four bar drive PlanetaryX SplineXS coupler,15.518,robot,aim fixed,passive,,,frame/coverage.csv 7350
+7351,Four bar drive Kraken X44,340.19,robot,aim fixed,mechanism,10,Kraken X44,frame/coverage.csv 7351
+7355,Barn anchor block,13.105,robot,aim fixed,passive,,,frame/coverage.csv 7355
+7356,Barn drive plate,50.757,robot,aim fixed,passive,,,frame/coverage.csv 7356
+7357,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7357
+7358,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7358
+7359,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7359
+7360,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7360
+7361,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7361
+7362,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7362
+7363,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7363
+7364,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7364
+7365,Reduction side plate,25.419,robot,aim fixed,passive,,,frame/coverage.csv 7365
+7366,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7366
+7367,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7367
+7368,Barn traction loop,67.0,robot,aim fixed,passive,,,frame/coverage.csv 7368
+7369,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7369
+7370,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7370
+7372,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7372
+7374,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7374
+7371,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7371
+7373,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7373
+7375,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7375
+7376,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7376
+7378,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7378
+7380,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7380
+7377,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7377
+7379,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7379
+7381,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7381
+7382,Tandem output,20.797,robot,aim fixed,passive,,,frame/coverage.csv 7382
+7383,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7383
+7384,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7384
+7496,Barn relay • 24T HTD,31.75,robot,aim fixed,passive,,,frame/coverage.csv 7496
+7385,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7385
+7386,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7386
+7387,Crawler cheek,53.518222,robot,aim fixed,passive,,,frame/coverage.csv 7387
+7388,Crawler cheek,60.37037,robot,aim fixed,passive,,,frame/coverage.csv 7388
+7389,Barn shield tread return,17.203,robot,aim fixed,passive,,,frame/coverage.csv 7389
+7390,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7390
+7391,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7391
+7392,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7392
+7393,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7393
+7394,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7394
+7395,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7395
+7396,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7396
+7397,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7397
+7398,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7398
+7399,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7399
+7400,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7400
+7401,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7401
+7402,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7402
+7403,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7403
+7404,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7404
+7405,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7405
+7406,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7406
+7407,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7407
+7408,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7408
+7409,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7409
+7410,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7410
+7411,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7411
+7412,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7412
+7413,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7413
+7414,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7414
+7415,Barn traction loop,67.0,robot,aim fixed,passive,,,frame/coverage.csv 7415
+7416,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7416
+7417,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7417
+7419,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7419
+7421,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7421
+7418,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7418
+7420,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7420
+7422,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7422
+7423,Tractor axle,15.04,robot,aim fixed,passive,,,frame/coverage.csv 7423
+7425,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7425
+7427,Idler spacer,0.652,robot,aim fixed,passive,,,frame/coverage.csv 7427
+7424,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7424
+7426,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7426
+7428,Barn traction 30T HTD,53.98,robot,aim fixed,passive,,,frame/coverage.csv 7428
+7429,Tandem output,32.554,robot,aim fixed,passive,,,frame/coverage.csv 7429
+7430,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7430
+7431,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7431
+7432,Pod keeper,8.62,robot,aim fixed,passive,,,frame/coverage.csv 7432
+7536,Barn relay • 24T HTD,45.36,robot,aim fixed,passive,,,frame/coverage.csv 7536
+7647,Barn tread lock wheel,53.86,robot,aim fixed,passive,,,frame/coverage.csv 7647
+7433,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7433
+7434,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7434
+7435,Crawler cheek,53.510519,robot,aim fixed,passive,,,frame/coverage.csv 7435
+7436,Crawler cheek,60.370963,robot,aim fixed,passive,,,frame/coverage.csv 7436
+7437,Barn shield tread return,17.203,robot,aim fixed,passive,,,frame/coverage.csv 7437
+7438,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7438
+7439,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7439
+7440,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7440
+7441,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7441
+7442,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7442
+7443,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7443
+7444,Pod BHCS,6.35,robot,aim fixed,passive,,,frame/coverage.csv 7444
+7445,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7445
+7446,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7446
+7447,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7447
+7448,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7448
+7449,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7449
+7450,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7450
+7451,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7451
+7452,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7452
+7453,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7453
+7454,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7454
+7455,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7455
+7456,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7456
+7457,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7457
+7458,Pod cross spacer,4.08,robot,aim fixed,passive,,,frame/coverage.csv 7458
+7459,Pod BHCS,5.44,robot,aim fixed,passive,,,frame/coverage.csv 7459
+7460,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7460
+7461,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7461
+7462,Pod locking nut,1.36,robot,aim fixed,passive,,,frame/coverage.csv 7462
+7463,Barn traction PlanetaryX output plate,129.0,robot,aim fixed,passive,,,frame/coverage.csv 7463
+7464,Barn traction PlanetaryX hex socket,37.0,robot,aim fixed,passive,,,frame/coverage.csv 7464
+7586,Tandem input axle,15.872,robot,aim fixed,passive,,,frame/coverage.csv 7586
+7593,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7593
+7594,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7594
+7595,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7595
+7465,Barn traction PlanetaryX 5 to 1 stage 1,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7465
+7466,Barn traction PlanetaryX 5 to 1 stage 2,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7466
+7467,Barn traction PlanetaryX input plate,48.0,robot,aim fixed,passive,,,frame/coverage.csv 7467
+7468,Barn traction PlanetaryX SplineXS coupler,15.518,robot,aim fixed,passive,,,frame/coverage.csv 7468
+7469,Barn traction Kraken X44,340.19,robot,aim fixed,mechanism,9,Kraken X44,frame/coverage.csv 7469
+7470,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7470
+7471,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7471
+7472,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7472
+7473,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7473
+7474,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7474
+7475,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7475
+7476,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7476
+7477,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7477
+7478,Barn traction motor mount,37.83,robot,aim fixed,passive,,,frame/coverage.csv 7478
+7479,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7479
+7480,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7480
+7481,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7481
+7482,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7482
+7483,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7483
+7484,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7484
+7485,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7485
+7486,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7486
+7487,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7487
+7488,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7488
+7489,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7489
+7490,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7490
+7491,Barn motor boss,1.002,robot,aim fixed,passive,,,frame/coverage.csv 7491
+7492,Barn motor nut,3.264,robot,aim fixed,passive,,,frame/coverage.csv 7492
+7493,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7493
+7494,Barn motor mount screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7494
+7495,Barn relay • 24T HTD,31.75,robot,aim fixed,passive,,,frame/coverage.csv 7495
+7498,Barn relay shaft,18.196,robot,aim fixed,passive,,,frame/coverage.csv 7498
+7499,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7499
+7500,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7500
+7587,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7587
+7588,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7588
+7589,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7589
+7497,Barn relay belt,6.244,robot,aim fixed,passive,,,frame/coverage.csv 7497
+7501,Barn shield rear bridge,31.357037,robot,aim fixed,passive,,,frame/coverage.csv 7501
+7502,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7502
+7503,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7503
+7504,Barn shield rear seal,19.863111,robot,aim fixed,passive,,,frame/coverage.csv 7504
+7505,Barn shield rear return,15.316,robot,aim fixed,passive,,,frame/coverage.csv 7505
+7506,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7506
+7507,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7507
+7508,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7508
+7509,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7509
+7510,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7510
+7511,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7511
+7512,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7512
+7513,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7513
+7514,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7514
+7515,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7515
+7516,Barn rear shim,0.244,robot,aim fixed,passive,,,frame/coverage.csv 7516
+7517,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7517
+7518,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7518
+7519,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7519
+7520,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7520
+7521,Barn rear pillar,3.71,robot,aim fixed,passive,,,frame/coverage.csv 7521
+7522,Barn rear shim,0.244,robot,aim fixed,passive,,,frame/coverage.csv 7522
+7523,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7523
+7524,Barn rear screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7524
+7525,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7525
+7526,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7526
+7527,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7527
+7528,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7528
+7529,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7529
+7530,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7530
+7531,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7531
+7532,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7532
+7533,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7533
+7534,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7534
+7535,Barn relay • 24T HTD,45.36,robot,aim fixed,passive,,,frame/coverage.csv 7535
+7538,Barn relay shaft,26.003,robot,aim fixed,passive,,,frame/coverage.csv 7538
+7539,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7539
+7540,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7540
+7590,Tandem • 36T HTD,73.94,robot,aim fixed,passive,,,frame/coverage.csv 7590
+7591,Barn shaft end disk,1.642,robot,aim fixed,passive,,,frame/coverage.csv 7591
+7592,Barn shaft end SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7592
+7537,Barn relay belt,10.406,robot,aim fixed,passive,,,frame/coverage.csv 7537
+7541,Barn shield relay cheek,35.244444,robot,aim fixed,passive,,,frame/coverage.csv 7541
+7542,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7542
+7543,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7543
+7544,Barn shield relay cheek,32.42963,robot,aim fixed,passive,,,frame/coverage.csv 7544
+7545,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7545
+7546,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7546
+7547,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7547
+7548,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7548
+7549,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7549
+7550,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7550
+7551,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7551
+7552,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7552
+7553,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7553
+7554,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7554
+7555,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7555
+7556,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7556
+7557,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7557
+7558,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7558
+7559,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7559
+7560,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7560
+7561,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7561
+7562,Barn relay barrel,5.99,robot,aim fixed,passive,,,frame/coverage.csv 7562
+7563,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7563
+7564,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7564
+7565,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7565
+7566,Barn relay cheek screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7566
+7567,Barn shield relay return,24.506,robot,aim fixed,passive,,,frame/coverage.csv 7567
+7568,Barn link spacer,2.479,robot,aim fixed,passive,,,frame/coverage.csv 7568
+7569,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7569
+7570,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7570
+7571,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7571
+7572,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7572
+7573,Barn link spacer,2.479,robot,aim fixed,passive,,,frame/coverage.csv 7573
+7574,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7574
+7575,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7575
+7576,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7576
+7577,Barn link screw,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7577
+7578,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7578
+7579,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7579
+7580,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7580
+7581,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7581
+7582,Barn carrier seat,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7582
+7583,Barn clamp boss,1.81,robot,aim fixed,passive,,,frame/coverage.csv 7583
+7584,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7584
+7585,Barn carrier clamp,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7585
+7596,Tandem belt,31.163,robot,aim fixed,passive,,,frame/coverage.csv 7596
+7597,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7597
+7598,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7598
+7599,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7599
+7600,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7600
+7601,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7601
+7602,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7602
+7603,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7603
+7604,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7604
+7605,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7605
+7606,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7606
+7607,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7607
+7608,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7608
+7609,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7609
+7610,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7610
+7611,Barn shield standoff,6.12,robot,aim fixed,passive,,,frame/coverage.csv 7611
+7612,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7612
+7613,Barn shield screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7613
+7614,Barn shield carrier web,134.325333,robot,aim fixed,passive,,,frame/coverage.csv 7614
+7615,Barn shield removable face,66.807111,robot,aim fixed,passive,,,frame/coverage.csv 7615
+7616,Barn shield perimeter,25.291,robot,aim fixed,passive,,,frame/coverage.csv 7616
+7617,Barn shield perimeter,15.523,robot,aim fixed,passive,,,frame/coverage.csv 7617
+7618,Barn shield perimeter,22.597,robot,aim fixed,passive,,,frame/coverage.csv 7618
+7619,Barn shield perimeter,13.045,robot,aim fixed,passive,,,frame/coverage.csv 7619
+7620,Barn shield perimeter,29.691,robot,aim fixed,passive,,,frame/coverage.csv 7620
+7621,Barn shield perimeter,18.128,robot,aim fixed,passive,,,frame/coverage.csv 7621
+7622,Barn shield perimeter,8.244,robot,aim fixed,passive,,,frame/coverage.csv 7622
+7623,Barn shield perimeter,2.711,robot,aim fixed,passive,,,frame/coverage.csv 7623
+7648,Barn tread lock inner cheek,15.199,robot,aim fixed,passive,,,frame/coverage.csv 7648
+7649,Barn tread lock outer cheek,9.885,robot,aim fixed,passive,,,frame/coverage.csv 7649
+7651,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7651
+7652,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7652
+7653,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7653
+7654,Barn tread lock guide pin,2.077,robot,aim fixed,passive,,,frame/coverage.csv 7654
+7657,Barn carrier,88.315,robot,aim fixed,passive,,,frame/coverage.csv 7657
+7658,Carrier strut,54.126815,robot,aim fixed,passive,,,frame/coverage.csv 7658
+7659,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7659
+7660,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7660
+7661,Walking yoke,49.735704,robot,aim fixed,passive,,,frame/coverage.csv 7661
+7668,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7668
+7676,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7676
+7683,Carrier strut,49.210074,robot,aim fixed,passive,,,frame/coverage.csv 7683
+7684,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7684
+7685,10-32 SHCS,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7685
+7686,Walking yoke,49.735704,robot,aim fixed,passive,,,frame/coverage.csv 7686
+7693,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7693
+7701,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7701
+8006,Beam shim,0.805,robot,aim fixed,passive,,,frame/coverage.csv 8006
+8007,Beam shim,0.805,robot,aim fixed,passive,,,frame/coverage.csv 8007
+7625,Barn lift lock stop dowel,18.261,robot,aim fixed,passive,,,frame/coverage.csv 7625
+7662,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7662
+7663,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7663
+7664,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7664
+7665,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7665
+7666,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7666
+7667,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7667
+7687,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7687
+7688,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7688
+7689,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7689
+7690,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7690
+7691,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7691
+7692,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7692
+7708,Synchronizer,91.638,robot,aim fixed,passive,,,frame/coverage.csv 7708
+7720,Barn 68T final gear,161.932,robot,aim fixed,passive,,,frame/coverage.csv 7720
+7626,Barn lift lock stop cheek,94.333,robot,aim fixed,passive,,,frame/coverage.csv 7626
+7627,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7627
+7628,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7628
+7629,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7629
+7630,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7630
+7631,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7631
+7632,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7632
+7633,Barn lift lock stop cheek,94.333,robot,aim fixed,passive,,,frame/coverage.csv 7633
+7634,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7634
+7635,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7635
+7636,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7636
+7637,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7637
+7638,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7638
+7639,Barn lift lock tower screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7639
+7641,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7641
+7642,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7642
+7643,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7643
+7644,Barn lift lock guide pin,3.979,robot,aim fixed,passive,,,frame/coverage.csv 7644
+7645,Barn lift lock sliding dog,22.318,robot,aim fixed,passive,,,frame/coverage.csv 7645
+7646,Barn lift lock return spring,0.693,robot,aim fixed,passive,,,frame/coverage.csv 7646
+7655,Barn tread lock sliding dog,7.452,robot,aim fixed,passive,,,frame/coverage.csv 7655
+7656,Barn tread lock return spring,0.693,robot,aim fixed,passive,,,frame/coverage.csv 7656
+7669,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7669
+7670,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7670
+7671,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7671
+7672,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7672
+7673,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7673
+7674,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7674
+7675,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7675
+7695,Parallel lift arm,50.06637,robot,aim fixed,passive,,,frame/coverage.csv 7695
+7696,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7696
+7697,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7697
+7698,Arm boss,12.81,robot,aim fixed,passive,,,frame/coverage.csv 7698
+7699,Upper knee,13.291,robot,aim fixed,passive,,,frame/coverage.csv 7699
+7700,Arm thrust spacer,1.304,robot,aim fixed,passive,,,frame/coverage.csv 7700
+7709,Follower pivot,15.39,robot,aim fixed,passive,,,frame/coverage.csv 7709
+7710,Follower pivot,15.39,robot,aim fixed,passive,,,frame/coverage.csv 7710
+7677,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7677
+7678,Barn root,86.771,robot,aim fixed,passive,,,frame/coverage.csv 7678
+7679,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7679
+7680,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7680
+7681,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7681
+7682,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7682
+7694,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7694
+7702,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7702
+7703,Barn root,86.771,robot,aim fixed,passive,,,frame/coverage.csv 7703
+7704,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7704
+7705,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7705
+7706,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7706
+7707,Barn root screw,3.2,robot,aim fixed,passive,,,frame/coverage.csv 7707
+7711,Four bar drive PlanetaryX output plate,129.0,robot,aim fixed,passive,,,frame/coverage.csv 7711
+7712,Four bar drive PlanetaryX hex socket,37.0,robot,aim fixed,passive,,,frame/coverage.csv 7712
+7719,Barn 28T pinion,65.771,robot,aim fixed,passive,,,frame/coverage.csv 7719
+7721,Reduction stub,15.669,robot,aim fixed,passive,,,frame/coverage.csv 7721
+7713,Four bar drive PlanetaryX 4 to 1 stage 1,163.293,robot,aim fixed,passive,,,frame/coverage.csv 7713
+7714,Four bar drive PlanetaryX 4 to 1 stage 2,163.293,robot,aim fixed,passive,,,frame/coverage.csv 7714
+7715,Four bar drive PlanetaryX 5 to 1 stage 3,170.097,robot,aim fixed,passive,,,frame/coverage.csv 7715
+7716,Four bar drive PlanetaryX input plate,48.0,robot,aim fixed,passive,,,frame/coverage.csv 7716
+7717,Four bar drive PlanetaryX SplineXS coupler,15.518,robot,aim fixed,passive,,,frame/coverage.csv 7717
+7718,Four bar drive Kraken X44,340.19,robot,aim fixed,mechanism,11,Kraken X44,frame/coverage.csv 7718
+7722,Barn anchor block,13.105,robot,aim fixed,passive,,,frame/coverage.csv 7722
+7723,Barn drive plate,50.757,robot,aim fixed,passive,,,frame/coverage.csv 7723
+7724,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7724
+7725,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7725
+7726,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7726
+7727,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7727
+7728,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7728
+7729,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7729
+7730,No. 10 washer,0.32,robot,aim fixed,passive,,,frame/coverage.csv 7730
+7731,PlanetaryX output SHCS,2.8,robot,aim fixed,passive,,,frame/coverage.csv 7731
+7732,Reduction side plate,25.419,robot,aim fixed,passive,,,frame/coverage.csv 7732
+7733,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7733
+7734,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7734
+5011,Receiver belt envelope,85.73,robot,aim fixed,passive,,,frame/coverage.csv 5011
+5015,Receiver belt envelope,85.73,robot,aim fixed,passive,,,frame/coverage.csv 5015
+5029,Magazine web,107.86485,robot,aim fixed,passive,,,frame/coverage.csv 5029
+5036,Magazine polycarbonate,45.162778,robot,aim fixed,passive,,,frame/coverage.csv 5036
+5077,Entry ToF,20.0,robot,aim fixed,passive,,,frame/coverage.csv 5077
+5078,Entry sensor backplate,13.339,robot,aim fixed,passive,,,frame/coverage.csv 5078
+5079,Entry post 10-32 tapped,2.83,robot,aim fixed,passive,,,frame/coverage.csv 5079
+5080,Entry countersunk shim,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5080
+5081,Entry 10-32 flat head,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5081
+5082,Entry post 10-32 tapped,2.83,robot,aim fixed,passive,,,frame/coverage.csv 5082
+5083,Entry countersunk shim,0.32,robot,aim fixed,passive,,,frame/coverage.csv 5083
+5084,Entry 10-32 flat head,3.2,robot,aim fixed,passive,,,frame/coverage.csv 5084
+5085,Magazine web,107.710764,robot,aim fixed,passive,,,frame/coverage.csv 5085
+5096,Magazine polycarbonate,45.162778,robot,aim fixed,passive,,,frame/coverage.csv 5096
+ToF-post0,Entry post 10-32 flat head 0,3.2,robot,aim fixed,passive,,,frame/coverage.csv ToF-post0
+ToF-post1,Entry post 10-32 flat head 1,3.2,robot,aim fixed,passive,,,frame/coverage.csv ToF-post1
+ToF-screw201.3,Entry ToF M2.5 x 17 trimmed SHCS envelope 201.3,0.748305,robot,aim fixed,passive,,,frame/coverage.csv ToF-screw201.3
+ToF-screw226.7,Entry ToF M2.5 x 17 trimmed SHCS envelope 226.7,0.748305,robot,aim fixed,passive,,,frame/coverage.csv ToF-screw226.7
+rigid-1,L Rigid upper bearing rail,75.374992,robot,aim fixed,passive,,,frame/coverage.csv rigid-1
+rigid-2,L E 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-2
+rigid-3,L E inner race spacer,0.731598,robot,aim fixed,passive,,,frame/coverage.csv rigid-3
+rigid-4,L C 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-4
+rigid-5,L C inner race spacer,0.292639,robot,aim fixed,passive,,,frame/coverage.csv rigid-5
+rigid-6,L H 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-6
+rigid-7,L H inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-7
+rigid-8,L W 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-8
+rigid-9,L W inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-9
+rigid-10,L W outer bearing spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-10
+rigid-11,L Receiver bulkhead,43.043558,robot,aim fixed,passive,,,frame/coverage.csv rigid-11
+rigid-12,L Receiver 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-12
+rigid-13,R Rigid upper bearing rail,73.383892,robot,aim fixed,passive,,,frame/coverage.csv rigid-13
+rigid-14,R E 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-14
+rigid-15,R E inner race spacer,0.731598,robot,aim fixed,passive,,,frame/coverage.csv rigid-15
+rigid-16,R C 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-16
+rigid-17,R C inner race spacer,0.292639,robot,aim fixed,passive,,,frame/coverage.csv rigid-17
+rigid-18,R H 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-18
+rigid-19,R H inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-19
+rigid-20,R W 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-20
+rigid-21,R W inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-21
+rigid-22,R W outer bearing spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-22
+rigid-23,R Receiver bulkhead,43.043558,robot,aim fixed,passive,,,frame/coverage.csv rigid-23
+rigid-24,R Receiver 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-24
+rigid-25,Return idler W,42.375687,robot,aim fixed,passive,,,frame/coverage.csv rigid-25
+rigid-26,E M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-26
+rigid-27,E M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-27
+rigid-28,E tapped axle,36.775394,robot,aim fixed,passive,,,frame/coverage.csv rigid-28
+rigid-29,C M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-29
+rigid-30,C M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-30
+rigid-31,C tapped axle,36.775394,robot,aim fixed,passive,,,frame/coverage.csv rigid-31
+rigid-32,Corner C,65.713322,robot,aim fixed,passive,,,frame/coverage.csv rigid-32
+rigid-33,L R shaft spacer,0.378602,robot,aim fixed,passive,,,frame/coverage.csv rigid-33
+rigid-34,R R shaft spacer,0.378602,robot,aim fixed,passive,,,frame/coverage.csv rigid-34
+rigid-35,Pickup belt -154,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-35
+rigid-36,Pickup belt -116,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-36
+rigid-37,Pickup belt -72,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-37
+rigid-38,Pickup belt -28,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-38
+rigid-39,Pickup belt 58,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-39
+rigid-40,Pickup belt 102,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-40
+rigid-41,Pickup belt 146,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-41
+rigid-42,Transfer belt -94,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-42
+rigid-43,Transfer belt -50,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-43
+rigid-44,Transfer belt 0,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-44
+rigid-45,Transfer belt 34,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-45
+rigid-46,Transfer belt 80,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-46
+rigid-47,Transfer belt 124,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-47
+rigid-48,Inboard return barrel,63.722809,robot,aim fixed,passive,,,frame/coverage.csv rigid-48
+rigid-49,Receiver traction roll,102.221349,robot,aim fixed,passive,,,frame/coverage.csv rigid-49
+rigid-50,Receiver D shaft,54.575088,robot,aim fixed,passive,,,frame/coverage.csv rigid-50
+rigid-51,Receiver 14T 3M pitch sheave,0.623325,robot,aim fixed,passive,,,frame/coverage.csv rigid-51
+rigid-52,Receiver shoulder shim,0.131794,robot,aim fixed,passive,,,frame/coverage.csv rigid-52
+rigid-53,Receiver retainer washer,0.271277,robot,aim fixed,passive,,,frame/coverage.csv rigid-53
+rigid-54,Receiver L M4 axle retainer,3.070357,robot,aim fixed,passive,,,frame/coverage.csv rigid-54
+rigid-55,Receiver R M4 axle retainer,3.070357,robot,aim fixed,passive,,,frame/coverage.csv rigid-55
+rigid-56,Index positive drive drum -23,18.223436,robot,aim fixed,passive,,,frame/coverage.csv rigid-56
+rigid-57,Index positive drive drum 19,18.223436,robot,aim fixed,passive,,,frame/coverage.csv rigid-57
+rigid-58,Index D shaft,54.575088,robot,aim fixed,passive,,,frame/coverage.csv rigid-58
+rigid-59,Index 24T 3M pitch sheave,5.886272,robot,aim fixed,passive,,,frame/coverage.csv rigid-59
+rigid-60,Index shoulder shim,0.131794,robot,aim fixed,passive,,,frame/coverage.csv rigid-60
+rigid-61,Index retainer washer,0.271277,robot,aim fixed,passive,,,frame/coverage.csv rigid-61
+rigid-62,Index L M4 axle retainer,3.070357,robot,aim fixed,passive,,,frame/coverage.csv rigid-62
+rigid-63,Index R M4 axle retainer,3.070357,robot,aim fixed,passive,,,frame/coverage.csv rigid-63
+rigid-64,55T 3M pickup to magazine timing belt,2.319016,robot,aim fixed,passive,,,frame/coverage.csv rigid-64
+rigid-65,2910 · 5,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-65
+rigid-66,2910 · 12,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-66
+rigid-67,2910 · 15,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-67
+rigid-68,2910 · 21,544.31,robot,aim fixed,mechanism,12,Kraken X60,frame/coverage.csv rigid-68
+rigid-69,2910 · 23,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-69
+rigid-70,2910 · 24,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-70
+rigid-71,2910 · 26,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-71
+rigid-72,2910 · 32,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-72
+rigid-73,2910 · 40,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-73
+rigid-74,2910 · 43,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-74
+rigid-75,2910 · 48,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-75
+rigid-76,2910 · 49,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-76
+rigid-77,2910 · 50,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-77
+rigid-78,2910 · 51,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-78
+rigid-79,2910 · 52,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-79
+rigid-80,2910 · 53,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-80
+rigid-81,2910 · 54,1.007729,robot,aim fixed,passive,,,frame/coverage.csv rigid-81
+rigid-82,2910 · 55,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-82
+rigid-83,2910 · 56,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-83
+rigid-84,2910 · 57,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-84
+rigid-85,2910 · 58,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-85
+rigid-86,2910 · 59,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-86
+rigid-87,2910 · 60,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-87
+rigid-88,2910 · 61,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-88
+rigid-89,2910 · 62,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-89
+rigid-90,2910 · 63,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-90
+rigid-91,2910 · 64,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-91
+rigid-92,2910 · 65,9.004878,robot,aim fixed,passive,,,frame/coverage.csv rigid-92
+rigid-93,2910 · 66,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-93
+rigid-94,2910 · 67,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-94
+rigid-95,2910 · 68,11.216048,robot,aim fixed,passive,,,frame/coverage.csv rigid-95
+rigid-96,2910 · 69,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-96
+rigid-97,2910 · 70,1.007729,robot,aim fixed,passive,,,frame/coverage.csv rigid-97
+rigid-98,2910 · 82,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-98
+rigid-99,2910 · 83,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-99
+rigid-100,2910 · 84,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-100
+rigid-101,2910 · 85,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-101
+rigid-102,2910 · 86,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-102
+rigid-103,2910 · 87,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-103
+rigid-104,2910 · 88,1.007729,robot,aim fixed,passive,,,frame/coverage.csv rigid-104
+rigid-105,2910 · 89,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-105
+rigid-106,2910 · 90,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-106
+rigid-107,2910 · 91,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-107
+rigid-108,2910 · 92,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-108
+rigid-109,2910 · 93,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-109
+rigid-110,2910 · 94,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-110
+rigid-111,2910 · 95,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-111
+rigid-112,2910 · 96,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-112
+rigid-113,2910 · 97,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-113
+rigid-114,2910 · 98,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-114
+rigid-115,2910 · 99,9.004878,robot,aim fixed,passive,,,frame/coverage.csv rigid-115
+rigid-116,2910 · 100,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-116
+rigid-117,2910 · 101,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-117
+rigid-118,2910 · 102,11.216048,robot,aim fixed,passive,,,frame/coverage.csv rigid-118
+rigid-119,2910 · 103,0.28278,robot,aim fixed,passive,,,frame/coverage.csv rigid-119
+rigid-120,2910 · 104,1.007729,robot,aim fixed,passive,,,frame/coverage.csv rigid-120
+rigid-121,2910 · 121,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-121
+rigid-122,2910 · 125,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-122
+rigid-123,2910 · 132,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-123
+rigid-124,2910 · 141,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-124
+rigid-125,2910 · 150,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-125
+rigid-126,2910 · 156,544.31,robot,aim fixed,mechanism,13,Kraken X60,frame/coverage.csv rigid-126
+rigid-127,2910 · 184,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-127
+rigid-128,2910 · 242,3.553844,robot,aim fixed,passive,,,frame/coverage.csv rigid-128
+rigid-129,L one-piece offset pivot cheek,243.242569,robot,aim fixed,passive,,,frame/coverage.csv rigid-129
+rigid-130,L pivot pedestal,80.931356,robot,aim fixed,passive,,,frame/coverage.csv rigid-130
+rigid-131,R one-piece offset pivot cheek,250.447934,robot,aim fixed,passive,,,frame/coverage.csv rigid-131
+rigid-132,R pivot pedestal,88.225998,robot,aim fixed,passive,,,frame/coverage.csv rigid-132
+rigid-133,J splined drive -1,60.793205,robot,aim fixed,passive,,,frame/coverage.csv rigid-133
+rigid-134,J axial screw -1,4.190285,robot,aim fixed,passive,,,frame/coverage.csv rigid-134
+rigid-135,J splined drive 1,41.501921,robot,aim fixed,passive,,,frame/coverage.csv rigid-135
+rigid-136,J axial screw 1,4.190285,robot,aim fixed,passive,,,frame/coverage.csv rigid-136
+rigid-137,45T pivot wheel,35.837584,robot,aim fixed,passive,,,frame/coverage.csv rigid-137
+rigid-138,Pivot shim 0,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-138
+rigid-139,Pivot shim 1,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-139
+rigid-140,Pivot shim 2,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-140
+rigid-141,Pivot shim 3,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-141
+rigid-142,Pivot endpoint stop sector,77.907914,robot,aim fixed,passive,,,frame/coverage.csv rigid-142
+rigid-143,Endpoint shoulder stud M6,5.835895,robot,aim fixed,passive,,,frame/coverage.csv rigid-143
+rigid-144,Endpoint flange locknut M6,3.705608,robot,aim fixed,passive,,,frame/coverage.csv rigid-144
+rigid-145,L J flat 10-32 screw 0,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-145
+rigid-146,L J flat 10-32 screw 1,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-146
+rigid-147,L J flat 10-32 screw 2,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-147
+rigid-148,L J flat 10-32 screw 3,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-148
+rigid-149,R J flat 10-32 screw 0,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-149
+rigid-150,R J flat 10-32 screw 1,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-150
+rigid-151,R J flat 10-32 screw 2,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-151
+rigid-152,R J flat 10-32 screw 3,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-152
+rigid-153,Upper side drive belt,16.861471,robot,aim fixed,passive,,,frame/coverage.csv rigid-153
+rigid-154,Lower side drive belt,11.434968,robot,aim fixed,passive,,,frame/coverage.csv rigid-154
+rigid-155,Actuator plate,74.98437,robot,aim fixed,passive,,,frame/coverage.csv rigid-155
+rigid-156,Tower sleeve 0,9.614642,robot,aim fixed,passive,,,frame/coverage.csv rigid-156
+rigid-157,Tower cap screw 0,9.089796,robot,aim fixed,passive,,,frame/coverage.csv rigid-157
+rigid-158,Tower nut 0,1.846933,robot,aim fixed,passive,,,frame/coverage.csv rigid-158
+rigid-159,Tower sleeve 1,9.614642,robot,aim fixed,passive,,,frame/coverage.csv rigid-159
+rigid-160,Tower cap screw 1,9.089796,robot,aim fixed,passive,,,frame/coverage.csv rigid-160
+rigid-161,Tower nut 1,1.846933,robot,aim fixed,passive,,,frame/coverage.csv rigid-161
+rigid-162,Tower sleeve 2,9.614642,robot,aim fixed,passive,,,frame/coverage.csv rigid-162
+rigid-163,Tower cap screw 2,9.089796,robot,aim fixed,passive,,,frame/coverage.csv rigid-163
+rigid-164,Tower nut 2,1.846933,robot,aim fixed,passive,,,frame/coverage.csv rigid-164
+rigid-165,Tower sleeve 3,9.614642,robot,aim fixed,passive,,,frame/coverage.csv rigid-165
+rigid-166,Tower cap screw 3,9.089796,robot,aim fixed,passive,,,frame/coverage.csv rigid-166
+rigid-167,Tower nut 3,1.846933,robot,aim fixed,passive,,,frame/coverage.csv rigid-167
+rigid-168,Gearbox face bolt 0,2.768008,robot,aim fixed,passive,,,frame/coverage.csv rigid-168
+rigid-169,Gearbox face bolt 1,2.768008,robot,aim fixed,passive,,,frame/coverage.csv rigid-169
+rigid-170,Gearbox face bolt 2,2.768008,robot,aim fixed,passive,,,frame/coverage.csv rigid-170
+rigid-171,Gearbox face bolt 3,2.768008,robot,aim fixed,passive,,,frame/coverage.csv rigid-171
+rigid-172,PlanetaryX output shaft,16.404461,robot,aim fixed,passive,,,frame/coverage.csv rigid-172
+rigid-173,Output axial 10-32 screw,1.438682,robot,aim fixed,passive,,,frame/coverage.csv rigid-173
+rigid-174,Output keeper,2.237571,robot,aim fixed,passive,,,frame/coverage.csv rigid-174
+rigid-175,PlanetaryX inboard 10-32 screw,2.453672,robot,aim fixed,passive,,,frame/coverage.csv rigid-175
+rigid-176,15T driver,4.471328,robot,aim fixed,passive,,,frame/coverage.csv rigid-176
+rigid-177,4199 body 0,98.31313,robot,aim fixed,passive,,,frame/coverage.csv rigid-177
+rigid-178,4199 body 2,1.063693,robot,aim fixed,passive,,,frame/coverage.csv rigid-178
+rigid-179,4199 body 3,14.811588,robot,aim fixed,passive,,,frame/coverage.csv rigid-179
+rigid-180,4199 body 4,14.811588,robot,aim fixed,passive,,,frame/coverage.csv rigid-180
+rigid-181,4200,37.0,robot,aim fixed,passive,,,frame/coverage.csv rigid-181
+rigid-182,4201,170.097,robot,aim fixed,passive,,,frame/coverage.csv rigid-182
+rigid-183,4202,170.097,robot,aim fixed,passive,,,frame/coverage.csv rigid-183
+rigid-184,4203,48.0,robot,aim fixed,passive,,,frame/coverage.csv rigid-184
+rigid-185,4204,15.518,robot,aim fixed,passive,,,frame/coverage.csv rigid-185
+rigid-186,4205 rotor,5.575838,robot,aim fixed,passive,,,frame/coverage.csv rigid-186
+rigid-187,4205 part 0,327.146587,robot,aim fixed,mechanism,14,Kraken X44,frame/coverage.csv rigid-187
+rigid-188,4205 part 1,7.467575,robot,aim fixed,passive,,,frame/coverage.csv rigid-188
+rigid-189,Tower welded doubler,22.22036,robot,aim fixed,passive,,,frame/coverage.csv rigid-189
+rigid-190,142 link deployment chain pitch envelope,180.051775,robot,aim fixed,passive,,,frame/coverage.csv rigid-190
+rigid-191,Pivot shim 4,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-191
+rigid-192,Pivot shim 5,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-192
+rigid-193,Pivot shim 6,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-193
+rigid-194,Pivot shim 7,0.251752,robot,aim fixed,passive,,,frame/coverage.csv rigid-194
+rigid-195,L tie shoulder,7.803445,robot,aim fixed,passive,,,frame/coverage.csv rigid-195
+rigid-196,L tie socket bolt,13.066342,robot,aim fixed,passive,,,frame/coverage.csv rigid-196
+rigid-197,R tie shoulder,1.94427,robot,aim fixed,passive,,,frame/coverage.csv rigid-197
+rigid-198,R tie socket bolt,13.066342,robot,aim fixed,passive,,,frame/coverage.csv rigid-198
+rigid-199,Right bearing support with through bore,33.341573,robot,aim fixed,passive,,,frame/coverage.csv rigid-199
+rigid-200,R tie distance tube,5.80989,robot,aim fixed,passive,,,frame/coverage.csv rigid-200
+rigid-201,Continuous transfer tie tube,75.424613,robot,aim fixed,passive,,,frame/coverage.csv rigid-201
+rigid-202,Tie tapped insert -1,3.053628,robot,aim fixed,passive,,,frame/coverage.csv rigid-202
+rigid-203,Tie tapped insert 1,3.053628,robot,aim fixed,passive,,,frame/coverage.csv rigid-203
+rigid-204,L Lower tapped cheek 254,321.293341,robot,aim fixed,passive,,,frame/coverage.csv rigid-204
+rigid-205,L Rigid fixed lower bearing plate,25.071641,robot,aim fixed,passive,,,frame/coverage.csv rigid-205
+rigid-206,L I bronze sleeve bearing,18.050454,robot,aim fixed,passive,,,frame/coverage.csv rigid-206
+rigid-207,L I sleeve 0,10.474594,robot,aim fixed,passive,,,frame/coverage.csv rigid-207
+rigid-208,L I sleeve 1,6.833425,robot,aim fixed,passive,,,frame/coverage.csv rigid-208
+rigid-209,L fixed lower standoff 0,10.695773,robot,aim fixed,passive,,,frame/coverage.csv rigid-209
+rigid-210,L fixed lower M5x85 flat head 0,13.135834,robot,aim fixed,passive,,,frame/coverage.csv rigid-210
+rigid-211,L fixed lower standoff 1,10.695773,robot,aim fixed,passive,,,frame/coverage.csv rigid-211
+rigid-212,L fixed lower M5x85 flat head 1,13.135834,robot,aim fixed,passive,,,frame/coverage.csv rigid-212
+rigid-213,R Lower tapped cheek 258,262.995125,robot,aim fixed,passive,,,frame/coverage.csv rigid-213
+rigid-214,R Rigid fixed lower bearing plate,25.071641,robot,aim fixed,passive,,,frame/coverage.csv rigid-214
+rigid-215,R I bronze sleeve bearing,18.050454,robot,aim fixed,passive,,,frame/coverage.csv rigid-215
+rigid-216,R I sleeve 0,10.474594,robot,aim fixed,passive,,,frame/coverage.csv rigid-216
+rigid-217,R I sleeve 1,6.504224,robot,aim fixed,passive,,,frame/coverage.csv rigid-217
+rigid-218,R fixed lower standoff 0,10.695773,robot,aim fixed,passive,,,frame/coverage.csv rigid-218
+rigid-219,R fixed lower M5x85 flat head 0,13.135834,robot,aim fixed,passive,,,frame/coverage.csv rigid-219
+rigid-220,R fixed lower standoff 1,10.695773,robot,aim fixed,passive,,,frame/coverage.csv rigid-220
+rigid-221,R fixed lower M5x85 flat head 1,13.135834,robot,aim fixed,passive,,,frame/coverage.csv rigid-221
+rigid-222,L Internal transfer cheek,109.168624,robot,aim fixed,passive,,,frame/coverage.csv rigid-222
+rigid-223,L Internal tube saddle,6.894852,robot,aim fixed,passive,,,frame/coverage.csv rigid-223
+rigid-224,R Internal transfer cheek,109.168624,robot,aim fixed,passive,,,frame/coverage.csv rigid-224
+rigid-225,R Internal tube saddle,6.894852,robot,aim fixed,passive,,,frame/coverage.csv rigid-225
+rigid-226,L P 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-226
+rigid-227,L P shaft spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-227
+rigid-228,R P 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-228
+rigid-229,R P shaft spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-229
+rigid-230,Lower P,34.363843,robot,aim fixed,passive,,,frame/coverage.csv rigid-230
+rigid-231,Lower P M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-231
+rigid-232,Lower P M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-232
+rigid-233,Lower P tapped axle,32.878837,robot,aim fixed,passive,,,frame/coverage.csv rigid-233
+rigid-234,Lower transfer belt -92,6.56948,robot,aim fixed,passive,,,frame/coverage.csv rigid-234
+rigid-235,Lower transfer belt 0,6.56948,robot,aim fixed,passive,,,frame/coverage.csv rigid-235
+rigid-236,Lower transfer belt 92,6.56948,robot,aim fixed,passive,,,frame/coverage.csv rigid-236
+rigid-237,N 228 inboard flanged bearing,31.468932,robot,aim fixed,passive,,,frame/coverage.csv rigid-237
+rigid-238,N tread,88.722875,robot,aim fixed,passive,,,frame/coverage.csv rigid-238
+rigid-239,N M3x5 flat head top,0.265374,robot,aim fixed,passive,,,frame/coverage.csv rigid-239
+rigid-240,N M3x5 flat head bottom,0.265374,robot,aim fixed,passive,,,frame/coverage.csv rigid-240
+rigid-241,N tube,90.19822,robot,aim fixed,passive,,,frame/coverage.csv rigid-241
+rigid-242,N journal and sheave 1,111.334868,robot,aim fixed,passive,,,frame/coverage.csv rigid-242
+rigid-243,A donor 255 D extension,22.264682,robot,aim fixed,passive,,,frame/coverage.csv rigid-243
+rigid-244,A race spacer 0.95,0.317472,robot,aim fixed,passive,,,frame/coverage.csv rigid-244
+rigid-245,A D sheave,47.931599,robot,aim fixed,passive,,,frame/coverage.csv rigid-245
+rigid-246,A retainer washer,2.908479,robot,aim fixed,passive,,,frame/coverage.csv rigid-246
+rigid-247,A M5x12 SHCS,3.260397,robot,aim fixed,passive,,,frame/coverage.csv rigid-247
+rigid-248,L tread sleeve,78.890419,robot,aim fixed,passive,,,frame/coverage.csv rigid-248
+rigid-249,2910 · 0,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-249
+rigid-250,2910 · 1,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-250
+rigid-251,2910 · 3,5.205651,robot,aim fixed,passive,,,frame/coverage.csv rigid-251
+rigid-252,2910 · 6,0.658127,robot,aim fixed,passive,,,frame/coverage.csv rigid-252
+rigid-253,2910 · 7,3.2456,robot,aim fixed,passive,,,frame/coverage.csv rigid-253
+rigid-254,2910 · 8,32.223812,robot,aim fixed,passive,,,frame/coverage.csv rigid-254
+rigid-255,2910 · 14,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-255
+rigid-256,2910 · 16,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-256
+rigid-257,2910 · 17,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-257
+rigid-258,2910 · 18,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-258
+rigid-259,2910 · 19,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-259
+rigid-260,2910 · 20,0.610937,robot,aim fixed,passive,,,frame/coverage.csv rigid-260
+rigid-261,2910 · 22,1.084891,robot,aim fixed,passive,,,frame/coverage.csv rigid-261
+rigid-262,2910 · 25,2.642026,robot,aim fixed,passive,,,frame/coverage.csv rigid-262
+rigid-263,2910 · 27,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-263
+rigid-264,2910 · 28,33.856196,robot,aim fixed,passive,,,frame/coverage.csv rigid-264
+rigid-265,2910 · 31,5.069235,robot,aim fixed,passive,,,frame/coverage.csv rigid-265
+rigid-266,2910 · 33,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-266
+rigid-267,2910 · 35,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-267
+rigid-268,2910 · 36,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-268
+rigid-269,2910 · 37,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-269
+rigid-270,2910 · 38,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-270
+rigid-271,2910 · 39,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-271
+rigid-272,2910 · 41,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-272
+rigid-273,2910 · 44,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-273
+rigid-274,2910 · 46,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-274
+rigid-275,2910 · 71,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-275
+rigid-276,2910 · 72,0.658127,robot,aim fixed,passive,,,frame/coverage.csv rigid-276
+rigid-277,2910 · 73,9.024748,robot,aim fixed,passive,,,frame/coverage.csv rigid-277
+rigid-278,2910 · 74,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-278
+rigid-279,2910 · 75,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-279
+rigid-280,2910 · 76,33.856196,robot,aim fixed,passive,,,frame/coverage.csv rigid-280
+rigid-281,2910 · 77,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-281
+rigid-282,2910 · 78,5.205651,robot,aim fixed,passive,,,frame/coverage.csv rigid-282
+rigid-283,2910 · 81,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-283
+rigid-284,2910 · 106,0.783115,robot,aim fixed,passive,,,frame/coverage.csv rigid-284
+rigid-285,2910 · 109,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-285
+rigid-286,2910 · 110,5.327644,robot,aim fixed,passive,,,frame/coverage.csv rigid-286
+rigid-287,2910 · 111,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-287
+rigid-288,2910 · 112,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-288
+rigid-289,2910 · 113,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-289
+rigid-290,2910 · 114,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-290
+rigid-291,2910 · 115,2.642026,robot,aim fixed,passive,,,frame/coverage.csv rigid-291
+rigid-292,2910 · 116,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-292
+rigid-293,2910 · 118,0.783115,robot,aim fixed,passive,,,frame/coverage.csv rigid-293
+rigid-294,2910 · 120,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-294
+rigid-295,2910 · 123,1.084891,robot,aim fixed,passive,,,frame/coverage.csv rigid-295
+rigid-296,2910 · 124,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-296
+rigid-297,2910 · 128,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-297
+rigid-298,2910 · 129,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-298
+rigid-299,2910 · 131,3.2456,robot,aim fixed,passive,,,frame/coverage.csv rigid-299
+rigid-300,2910 · 133,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-300
+rigid-301,2910 · 134,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-301
+rigid-302,2910 · 135,5.205651,robot,aim fixed,passive,,,frame/coverage.csv rigid-302
+rigid-303,2910 · 136,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-303
+rigid-304,2910 · 137,11.644173,robot,aim fixed,passive,,,frame/coverage.csv rigid-304
+rigid-305,2910 · 138,32.223812,robot,aim fixed,passive,,,frame/coverage.csv rigid-305
+rigid-306,2910 · 140,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-306
+rigid-307,2910 · 142,1.801274,robot,aim fixed,passive,,,frame/coverage.csv rigid-307
+rigid-308,2910 · 143,6.117469,robot,aim fixed,passive,,,frame/coverage.csv rigid-308
+rigid-309,2910 · 145,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-309
+rigid-310,2910 · 147,3.2456,robot,aim fixed,passive,,,frame/coverage.csv rigid-310
+rigid-311,2910 · 148,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-311
+rigid-312,2910 · 149,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-312
+rigid-313,2910 · 151,5.327644,robot,aim fixed,passive,,,frame/coverage.csv rigid-313
+rigid-314,2910 · 152,5.205651,robot,aim fixed,passive,,,frame/coverage.csv rigid-314
+rigid-315,2910 · 155,2.642026,robot,aim fixed,passive,,,frame/coverage.csv rigid-315
+rigid-316,2910 · 157,0.610937,robot,aim fixed,passive,,,frame/coverage.csv rigid-316
+rigid-317,2910 · 158,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-317
+rigid-318,2910 · 160,6.289296,robot,aim fixed,passive,,,frame/coverage.csv rigid-318
+rigid-319,2910 · 161,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-319
+rigid-320,2910 · 163,4.293834,robot,aim fixed,passive,,,frame/coverage.csv rigid-320
+rigid-321,2910 · 164,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-321
+rigid-322,2910 · 165,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-322
+rigid-323,2910 · 166,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-323
+rigid-324,2910 · 167,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-324
+rigid-325,2910 · 169,1.529816,robot,aim fixed,passive,,,frame/coverage.csv rigid-325
+rigid-326,2910 · 170,0.399247,robot,aim fixed,passive,,,frame/coverage.csv rigid-326
+rigid-327,2910 · 171,20.702006,robot,aim fixed,passive,,,frame/coverage.csv rigid-327
+rigid-328,2910 · 172,16.531028,robot,aim fixed,passive,,,frame/coverage.csv rigid-328
+rigid-329,2910 · 173,1.529816,robot,aim fixed,passive,,,frame/coverage.csv rigid-329
+rigid-330,2910 · 174,20.702006,robot,aim fixed,passive,,,frame/coverage.csv rigid-330
+rigid-331,2910 · 175,0.399247,robot,aim fixed,passive,,,frame/coverage.csv rigid-331
+rigid-332,2910 · 176,16.531028,robot,aim fixed,passive,,,frame/coverage.csv rigid-332
+rigid-333,2910 · 177,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-333
+rigid-334,2910 · 178,83.001117,robot,aim fixed,passive,,,frame/coverage.csv rigid-334
+rigid-335,2910 · 179,46.488439,robot,aim fixed,passive,,,frame/coverage.csv rigid-335
+rigid-336,2910 · 180,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-336
+rigid-337,2910 · 181,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-337
+rigid-338,2910 · 182,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-338
+rigid-339,2910 · 183,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-339
+rigid-340,2910 · 185,33.856196,robot,aim fixed,passive,,,frame/coverage.csv rigid-340
+rigid-341,2910 · 186,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-341
+rigid-342,2910 · 187,83.001117,robot,aim fixed,passive,,,frame/coverage.csv rigid-342
+rigid-343,2910 · 188,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-343
+rigid-344,2910 · 189,1.529816,robot,aim fixed,passive,,,frame/coverage.csv rigid-344
+rigid-345,2910 · 190,16.531028,robot,aim fixed,passive,,,frame/coverage.csv rigid-345
+rigid-346,2910 · 191,0.399247,robot,aim fixed,passive,,,frame/coverage.csv rigid-346
+rigid-347,2910 · 192,20.702006,robot,aim fixed,passive,,,frame/coverage.csv rigid-347
+rigid-348,2910 · 193,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-348
+rigid-349,2910 · 195,46.488439,robot,aim fixed,passive,,,frame/coverage.csv rigid-349
+rigid-350,2910 · 196,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-350
+rigid-351,2910 · 197,0.399247,robot,aim fixed,passive,,,frame/coverage.csv rigid-351
+rigid-352,2910 · 198,20.702006,robot,aim fixed,passive,,,frame/coverage.csv rigid-352
+rigid-353,2910 · 199,16.531028,robot,aim fixed,passive,,,frame/coverage.csv rigid-353
+rigid-354,2910 · 200,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-354
+rigid-355,2910 · 201,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-355
+rigid-356,2910 · 202,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-356
+rigid-357,2910 · 203,1.529816,robot,aim fixed,passive,,,frame/coverage.csv rigid-357
+rigid-358,2910 · 204,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-358
+rigid-359,2910 · 207,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-359
+rigid-360,2910 · 208,1.37395,robot,aim fixed,passive,,,frame/coverage.csv rigid-360
+rigid-361,2910 · 209,33.856196,robot,aim fixed,passive,,,frame/coverage.csv rigid-361
+rigid-362,2910 · 210,9.024748,robot,aim fixed,passive,,,frame/coverage.csv rigid-362
+rigid-363,2910 · 211,2.642026,robot,aim fixed,passive,,,frame/coverage.csv rigid-363
+rigid-364,2910 · 212,3.2456,robot,aim fixed,passive,,,frame/coverage.csv rigid-364
+rigid-365,2910 · 214,1.730209,robot,aim fixed,passive,,,frame/coverage.csv rigid-365
+rigid-366,2910 · 217,2.63885,robot,aim fixed,passive,,,frame/coverage.csv rigid-366
+rigid-367,2910 · 218,2.63885,robot,aim fixed,passive,,,frame/coverage.csv rigid-367
+rigid-368,2910 · 220,31.468932,robot,aim fixed,passive,,,frame/coverage.csv rigid-368
+rigid-369,2910 · 231,31.468932,robot,aim fixed,passive,,,frame/coverage.csv rigid-369
+rigid-370,2910 · 234,31.468932,robot,aim fixed,passive,,,frame/coverage.csv rigid-370
+rigid-371,2910 · 237,108.218811,robot,aim fixed,passive,,,frame/coverage.csv rigid-371
+rigid-372,2910 · 247,19.591597,robot,aim fixed,passive,,,frame/coverage.csv rigid-372
+rigid-373,2910 · 248,19.591597,robot,aim fixed,passive,,,frame/coverage.csv rigid-373
+rigid-374,2910 · 252,2.63251,robot,aim fixed,passive,,,frame/coverage.csv rigid-374
+rigid-375,2910 · 261,1.316255,robot,aim fixed,passive,,,frame/coverage.csv rigid-375
+rigid-376,L Cross tube keyed cheek,90.409693,robot,aim fixed,passive,,,frame/coverage.csv rigid-376
+rigid-377,L H 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-377
+rigid-378,L H shaft spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-378
+rigid-379,L W 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-379
+rigid-380,L Magazine return guide,7.222042,robot,aim fixed,passive,,,frame/coverage.csv rigid-380
+rigid-381,L J leg,50.09445,robot,aim fixed,passive,,,frame/coverage.csv rigid-381
+rigid-382,L J bridge,17.982,robot,aim fixed,passive,,,frame/coverage.csv rigid-382
+rigid-383,L M5 web screw 0,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-383
+rigid-384,L M5 web head 0,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-384
+rigid-385,L M5 web nut 0,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-385
+rigid-386,L M5 web screw 1,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-386
+rigid-387,L M5 web head 1,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-387
+rigid-388,L M5 web nut 1,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-388
+rigid-389,L M5 web screw 2,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-389
+rigid-390,L M5 web head 2,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-390
+rigid-391,L M5 web nut 2,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-391
+rigid-392,L D 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-392
+rigid-393,R Cross tube keyed cheek,90.409693,robot,aim fixed,passive,,,frame/coverage.csv rigid-393
+rigid-394,R H 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-394
+rigid-395,R H shaft spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-395
+rigid-396,R W 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-396
+rigid-397,R Magazine return guide,7.222042,robot,aim fixed,passive,,,frame/coverage.csv rigid-397
+rigid-398,R J leg,50.09445,robot,aim fixed,passive,,,frame/coverage.csv rigid-398
+rigid-399,R J bridge,17.982,robot,aim fixed,passive,,,frame/coverage.csv rigid-399
+rigid-400,R M5 web screw 0,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-400
+rigid-401,R M5 web head 0,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-401
+rigid-402,R M5 web nut 0,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-402
+rigid-403,R M5 web screw 1,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-403
+rigid-404,R M5 web head 1,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-404
+rigid-405,R M5 web nut 1,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-405
+rigid-406,R M5 web screw 2,2.615275,robot,aim fixed,passive,,,frame/coverage.csv rigid-406
+rigid-407,R M5 web head 2,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-407
+rigid-408,R M5 web nut 2,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-408
+rigid-409,R D 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-409
+rigid-410,Transfer H,104.047211,robot,aim fixed,passive,,,frame/coverage.csv rigid-410
+rigid-411,H M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-411
+rigid-412,H M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-412
+rigid-413,H tapped axle,42.341904,robot,aim fixed,passive,,,frame/coverage.csv rigid-413
+rigid-414,W M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-414
+rigid-415,W M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-415
+rigid-416,W tapped axle,42.341904,robot,aim fixed,passive,,,frame/coverage.csv rigid-416
+rigid-417,I sleeve 1,15.163221,robot,aim fixed,passive,,,frame/coverage.csv rigid-417
+rigid-418,I sleeve 2,15.163221,robot,aim fixed,passive,,,frame/coverage.csv rigid-418
+rigid-419,N offset,8.826682,robot,aim fixed,passive,,,frame/coverage.csv rigid-419
+rigid-420,N journal and sheave -1,64.958643,robot,aim fixed,passive,,,frame/coverage.csv rigid-420
+rigid-421,Roller chain pitch envelope 246,47.540171,robot,aim fixed,passive,,,frame/coverage.csv rigid-421
+rigid-422,Roller chain pitch envelope 251,67.061914,robot,aim fixed,passive,,,frame/coverage.csv rigid-422
+rigid-423,Brace square end 1,43.149457,robot,aim fixed,passive,,,frame/coverage.csv rigid-423
+rigid-424,Brace transition 1,24.150279,robot,aim fixed,passive,,,frame/coverage.csv rigid-424
+rigid-425,Brace square end -1,43.149456,robot,aim fixed,passive,,,frame/coverage.csv rigid-425
+rigid-426,Brace transition -1,24.150279,robot,aim fixed,passive,,,frame/coverage.csv rigid-426
+rigid-427,Brace tube,80.922416,robot,aim fixed,passive,,,frame/coverage.csv rigid-427
+rigid-428,L upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-428
+rigid-429,L upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-429
+rigid-430,L upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-430
+rigid-431,L upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-431
+rigid-432,L upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-432
+rigid-433,L upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-433
+rigid-434,L upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-434
+rigid-435,L upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-435
+rigid-436,R upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-436
+rigid-437,R upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-437
+rigid-438,R upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-438
+rigid-439,R upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-439
+rigid-440,R upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-440
+rigid-441,R upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-441
+rigid-442,R upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-442
+rigid-443,R upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-443
+rigid-444,L H interference hub,29.528965,robot,aim fixed,passive,,,frame/coverage.csv rigid-444
+rigid-445,R H interference hub,29.528965,robot,aim fixed,passive,,,frame/coverage.csv rigid-445

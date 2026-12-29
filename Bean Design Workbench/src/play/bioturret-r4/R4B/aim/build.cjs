@@ -1,0 +1,8 @@
+const fs=require('node:fs'),path=require('node:path')
+const out=path.join(__dirname,'../../../../../dist/play/bioturret-r4/moving')
+fs.mkdirSync(out,{recursive:true})
+const esbuild=require(require.resolve('esbuild',{paths:[path.resolve(__dirname,'../../R4/play'),__dirname]}))
+esbuild.buildSync({entryPoints:[path.join(__dirname,'view.mjs')],bundle:true,format:'iife',outfile:path.join(out,'trial.js'),target:'chrome110'})
+const tokens=fs.readFileSync(path.join(__dirname,'../../../../tokens.css'),'utf8')
+fs.writeFileSync(path.join(out,'index.html'),fs.readFileSync(path.join(__dirname,'trial.html'),'utf8').replace('/* tokens */\n',()=>tokens))
+console.log(out,fs.statSync(path.join(out,'trial.js')).size)

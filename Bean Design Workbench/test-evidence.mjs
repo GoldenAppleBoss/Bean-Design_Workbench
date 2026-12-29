@@ -159,7 +159,7 @@ assert.equal(
   JSON.parse(text(bundle["map/current.json"])).tasks[0].rules[0],
   "bulk",
 );
-assert.equal(next.counts.packets, 144);
+assert.equal(next.counts.packets, DB.robots.length);
 assert.equal(next.counts.tasks, 2);
 for (const f of next.read) assert.ok(bundle[f], f);
 for (const row of text(bundle["map/queue.jsonl"])

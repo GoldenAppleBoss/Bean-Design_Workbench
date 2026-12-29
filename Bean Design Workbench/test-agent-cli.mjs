@@ -18,8 +18,8 @@ const DB = JSON.parse(
 const code = ["matrix", "library", "precedents", "evidence"]
   .map((name) => read(name + ".js"))
   .join("\n");
-const { E, A, R } = vm.runInNewContext(
-  code + "\n;({E:Evidence,A:Atlas,R:AgentRoute})",
+const { E, A, R, C } = vm.runInNewContext(
+  code + "\n;({E:Evidence,A:Atlas,R:AgentRoute,C:CADApplication})",
   { DB, BEAN_GUIDE: read("FRC_BEST_PRACTICES.md"), TextEncoder },
 );
 const dir = fs.mkdtempSync(join(tmpdir(), "BEAN agent "));
@@ -181,6 +181,9 @@ try {
   review.target = "Maintain 12 balls per second through a loaded primer";
   review.evidence = { ...good.evidence_checks[0], task_id: "request" };
   inspect(/Knowledge tree/);
+  delete direct.tree_contract;
+  inspect(/Knowledge tree/);
+  direct.tree_contract = 1;
   review.evidence.tree = {
     decision: "buffer",
     source_id: source.id,
@@ -189,6 +192,93 @@ try {
     effect: "Test if the same priority holds with our schedule.",
   };
   assert.equal(inspect().review.revision, review.revision);
+  // Removing a tree flag, inventing a fact, or selecting another robot cannot verify a transfer.
+  const app = C.draft(direct);
+  const donor = {
+    id: "step-" + "a".repeat(64),
+    robot: source.robot,
+    solids: 4,
+    revision: "fixture",
+    sha256: "b".repeat(64),
+  };
+  Object.assign(app.decisions[0], {
+    id: "feed",
+    system: "indexers",
+    actions: ["feed"],
+    asset: donor.id,
+    interface: "Retain the feeder discharge axis at the primer entrance.",
+    simulation: "IDX-16",
+    analogy: "Transfer the driven roller contact geometry to the loaded feeder.",
+    features: ["diameter", "span_x"].map((metric, i) => ({
+      metric,
+      solids: ["1"],
+      delta: i ? -20 : 0,
+      tolerance: 0.01,
+      basis: i
+        ? "Shorten the tube for our frame width"
+        : "Preserve the diameter for the same surface travel",
+    })),
+  });
+  const inspectCAD = (a = app, assets = [donor], review) =>
+    C.inspect(a, assets, review);
+  assert.equal(inspectCAD().rows[0].sha256, donor.sha256);
+  assert.equal(inspectCAD().rows[0].lesson, lesson.node.id);
+  assert.throws(() => inspectCAD(app, []), /donor missing/);
+  assert.throws(
+    () => inspectCAD(app, [{ ...donor, robot: rival.robot }]),
+    /wrong robot/,
+  );
+  assert.throws(() => inspectCAD(app, [donor], {}), /challenge every/);
+  const challenge = {
+    record: rival.id,
+    observation: rival.feature.split(/\s+/).slice(0, 6).join(" "),
+    search: "Rechecked the opposing team under partial fill",
+    objection: "A shorter roller can leave the corner unsupported",
+    resolution: "Measured both unsupported ends with the hopper loaded",
+  };
+  assert.equal(
+    inspectCAD(app, [donor], { feed: challenge }).rows[0].challenge,
+    rival.id,
+  );
+  assert.throws(
+    () =>
+      inspectCAD(app, [donor], {
+        feed: { ...challenge, observation: review.evidence.rival_fact },
+      }),
+    /investigate/,
+  );
+  for (const mutate of [
+    (d) => delete d.review.evidence.tree,
+    (d) => d.features.pop(),
+    (d) => (d.features[1].delta = 0.005),
+    (d) => (d.features[0].tolerance = 900),
+    (d) => (d.simulation = "DRV-10"),
+    (d) => (d.review.evidence.source_fact = "not a real library fact"),
+  ]) {
+    const bad = structuredClone(app);
+    mutate(bad.decisions[0]);
+    assert.throws(() => inspectCAD(bad));
+  }
+  const handoff = {};
+  R.write(
+    handoff,
+    [E.rank({ id: "request", priority: "must", outcome })],
+    5,
+    false,
+  );
+  const packed = (file, from = handoff) =>
+    JSON.parse(new TextDecoder().decode(from[file]));
+  const instructions = packed("map/cad-proof.json");
+  assert.equal(instructions.releaseGoals.length, 7);
+  assert.equal(instructions.regressions.rules.length, 20);
+  assert.equal(packed("map/application-template.json").schema, C.schema);
+  assert.deepEqual(
+    packed("map/application-template.json", entries).decisions[0].actions,
+    ["feed"],
+  );
+  const manual = {};
+  R.write(manual, [], 0, false);
+  assert.deepEqual(manual, {});
   direct.matrix = [];
   review.evidence.matrix = [];
   inspect(/matrix rule/);

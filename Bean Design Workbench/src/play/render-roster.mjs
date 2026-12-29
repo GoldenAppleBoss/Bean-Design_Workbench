@@ -237,11 +237,11 @@ function render(model, id, park) {
       const sun = Math.max(0, -0.48 * nx - 0.72 * ny + 0.5 * nz);
       const rim = Math.max(0, 0.85 * nx - 0.49 * ny + 0.18 * nz);
       const sky = Math.max(0, 0.45 * nz - 0.89 * ny);
-      const light = 0.39 + 0.52 * sun + 0.235 * rim + 0.205 * sky;
+      const light = 0.3 + 0.676 * sun + 0.26 * rim + 0.195 * sky;
       const glint =
-        64 * rim ** 20 +
-        44 * sun ** 28 +
-        22 * (1 - nz) ** 4 +
+        83 * rim ** 20 +
+        57 * sun ** 28 +
+        26 * (1 - nz) ** 4 +
         18 * sky ** 10 +
         2;
       const col = [

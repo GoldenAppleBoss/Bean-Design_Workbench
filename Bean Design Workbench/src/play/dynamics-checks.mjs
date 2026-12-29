@@ -42,13 +42,14 @@ for (const model of Object.values(library)) {
   syncPayload(b);
   if (b.type === "seed") {
     assert(Math.abs(b.body.angvel().z - 2.1) < 0.0001);
-    b.deploy = 1;
+    // BioTurret turns its launcher. BioBean tilts it.
+    b[b.r2 ? "turretYaw" : "deploy"] = 1;
     syncPayload(b);
     // Tilting may raise or lower inertia as the mass table changes.
     assert(
       Math.abs(L - b.body.angvel().z * b.inertia) < 0.0001 &&
         Math.abs(b.body.angvel().z - 2.1) > 0.0001,
-      "rear launcher swings aft about the upper idler",
+      model.id + " launcher motion conserves spin",
     );
   }
   b.deploy = 0;

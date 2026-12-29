@@ -838,7 +838,25 @@ export class Arena {
               : [0, 0, stow(0), 0]),
         );
       }
-      if (b.type === "seed") {
+      if (b.r2) {
+        for (const p of b.r2.seeds) {
+          vec
+            .set(p.x, p.y, p.z)
+            .applyQuaternion(body.quaternion)
+            .add(body.position);
+          this.item(
+            "seed",
+            b.team,
+            vec.x,
+            vec.y,
+            vec.z,
+            1,
+            b.a + p.yaw,
+            0,
+            p.theta + pose.pitch,
+          );
+        }
+      } else if (b.type === "seed") {
         for (let i = 0; i < b.load; i++) {
           const mounted = b.m.id === "biobean";
           vec.fromArray(

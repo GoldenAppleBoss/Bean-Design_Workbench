@@ -7,6 +7,7 @@ import { dispense } from "./reef-play.mjs";
 import { instance } from "./registry.mjs";
 import { shareLanes, driverLane } from "./traffic.mjs";
 import { BeforeCore } from "./beforecore.mjs";
+import { TurretMatch, isBioTurret } from "./bioturret-match.mjs";
 import { officials, tally } from "./referee.mjs";
 import { syncPayload, transfer } from "./drive.mjs";
 import { fuelIntake, hasSpace, recordPickup, sweep } from "./pickup.mjs";
@@ -53,8 +54,9 @@ export class Match {
     custom = [],
     selection = "random",
   ) {
-    if (key === "beforecore")
-      return new BeforeCore(
+    if (key === "beforecore") {
+      const turret = ({ id }) => isBioTurret(library[id]?.mechanism || id);
+      return new (slots.some(turret) ? TurretMatch : BeforeCore)(
         games[key],
         slots,
         library,
@@ -62,6 +64,7 @@ export class Match {
         custom,
         selection,
       );
+    }
     Object.assign(this, {
       key,
       g: games[key],

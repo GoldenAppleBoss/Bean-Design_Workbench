@@ -108,7 +108,8 @@ export async function inspect() {
     op = id === "op25" || id === "op26",
     light = id === "op25",
     year = light ? 25 : 26;
-  const bio = id === "biobean";
+  const bio = id === "biobean",
+    r2 = id === "bioturret" || id === "bioturret-fixed";
   // The original self-contained package embeds only the v3 asset.
   const revision =
     window.BIO_LOCAL === true
@@ -340,6 +341,16 @@ export async function inspect() {
         "</p>" +
         links;
   }
+  if (r2) {
+    $("#sources").innerHTML =
+      "<p>BioTurret R2 · " +
+      (id === "bioturret"
+        ? "Independent shooter and shuttle. Choose Shoot on the move to compare field-relative lead with direct aim"
+        : "Rigid adapters · chassis aim") +
+      ". The two-Seed simulation starts on carpet and computes exit velocity. Foam response and sensing need bench tests.</p>" +
+      link("bioturret-inspection.csv", "Component provenance");
+    $("#find").placeholder = "Find a part or assembly";
+  }
   if (light)
     $("#sources").innerHTML += link(
       "lightning/index.html",
@@ -372,6 +383,8 @@ export async function inspect() {
   } else if (!op)
     for (const i of [1, 2, 4, 5, 6]) $("#filter").options[i].disabled = true;
   const projectKey = {
+    bioturret: id,
+    "bioturret-fixed": id,
     strata: "strata",
     dumper: "reference",
     biobean: archive ? "biobean" + bioRevision : "biobean",
@@ -613,11 +626,13 @@ export async function inspect() {
             : r.box
               ? "Block"
               : "Profile";
-      const bought = summit
-        ? !!r.review?.[2]
-        : /^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(
-            obj.name,
-          ) && !code;
+      const bought = r2
+        ? r.origin?.startsWith("supplier")
+        : summit
+          ? !!r.review?.[2]
+          : /^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(
+              obj.name,
+            ) && !code;
       const dims =
         r.size && !r.holes && !r.profile
           ? r.size.map(Math.abs)
@@ -682,7 +697,7 @@ export async function inspect() {
       }
       p.label = summit
         ? name
-        : dumper && r.studyId
+        : (dumper || r2) && r.studyId
           ? name + " · " + r.studyId
           : (code ? code + " · " : "") +
             name +
@@ -703,7 +718,7 @@ export async function inspect() {
     }
   }
   if (!parts.length) throw Error("No visible solids in this revision.");
-  if (id === "biobean") {
+  if (id === "biobean" || r2) {
     const ramp = (root.userData.ramp = new T.Group());
     const deck = new T.Mesh(
       new T.BoxGeometry(1.27, 1.35, 0.016),
@@ -743,6 +758,13 @@ export async function inspect() {
     Object.assign(defaults, { intake: 100, hood: 60, steer: 0, wheel: 0 });
   if (id === "biobean") Object.assign(defaults, { leg: 0, pitch: 0 });
   if (bio && bioRevision >= 5.3) defaults.tread = 0;
+  if (r2)
+    Object.assign(defaults, {
+      leg: 0,
+      tread: 0,
+      intake: 100,
+      ...(id === "bioturret" ? { turret: 0, shuttle: 0 } : {}),
+    });
   if (id === "strata" || id === "sounder")
     Object.assign(defaults, { sequence: 0, traverse: 0 });
   const program = file || summit ? null : profile(b);
@@ -975,7 +997,9 @@ export async function inspect() {
         for (const piece of pieces) {
           if (
             piece.type === "plate" ||
-            (!piece.held && Math.hypot(...piece.pos.slice(0, 2)) > 1.06)
+            (!envelope.fixture &&
+              !piece.held &&
+              Math.hypot(...piece.pos.slice(0, 2)) > 1.06)
           )
             continue;
           include(
@@ -997,6 +1021,8 @@ export async function inspect() {
             .filter((o) => o.name.startsWith("Review ") && o.visible)
             .map((o) => ({ pos: o.position.toArray(), type: o.name.slice(7) })),
         );
+      for (const p of envelope.fixture || [])
+        include(point.fromArray(p.pos).sub(center), p.radius);
       if (Number.isFinite(r + l + top + bottom)) {
         scale =
           Math.max(0.02, (r + l) * 0.5, ((top + bottom) * 0.5) / (1 - pad)) *
@@ -1191,6 +1217,11 @@ export async function inspect() {
     Object.assign(config, {
       arm: ["Wrist", -78, 88, 1, "°"],
       elevator: ["Lift travel", 0, 62.36, 0.01, "″"],
+    });
+  if (r2)
+    Object.assign(config, {
+      turret: ["Shooter heading", -180, 180, 1, "°"],
+      shuttle: ["Transfer heading", -180, 180, 1, "°"],
     });
   if (program && b.m.game === "rebuilt" && !b.turret)
     config.hood = ["Launch angle", 35, b.remy ? 74 : 90, 0.5, "°"];
@@ -1629,6 +1660,13 @@ export async function inspect() {
       if (p.supplier) html += link(p.supplier, "Supplier");
       if (p.native) html += link(p.native, "FRCDesign");
     }
+    if (r2 && p)
+      html +=
+        "<p>" +
+        esc(p.r.origin) +
+        " · " +
+        esc(p.r.supplier || p.r.mat || "Material unspecified") +
+        "</p>";
     if (dumper && p?.r.material) html += "<p>" + esc(p.r.material) + "</p>";
     $("#selected").innerHTML = html + '<div class="actions"></div>';
     if (p)
@@ -1878,7 +1916,10 @@ export async function inspect() {
     function fitReview(run, data, close = false) {
       if (!run && !close) return fit();
       const box = extent();
-      if (!close) box.inspectPath = data.sampleEnvelope;
+      if (!close) {
+        box.inspectPath = data.sampleEnvelope;
+        box.fixture = run?.fixture;
+      }
       fit(run?.view || null, visible(), box);
     }
     const jointReview = !program;

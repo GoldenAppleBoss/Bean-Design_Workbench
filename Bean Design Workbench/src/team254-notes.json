@@ -1,0 +1,811 @@
+[
+  {
+    "id": "254-2023-rack",
+    "robot_id": "2023-254",
+    "year": 2023,
+    "subsystem": "intake",
+    "title": "Keep both sides of the intake rack engaged under impact",
+    "version_label": "BREAKDOWN competition and service reports",
+    "binder_id": "1b0b189d42a421199e",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/68",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/150",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/180",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/158",
+      "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf"
+    ],
+    "construction": "Separate Falcon drives move the roller and deploy the rack. A 3/8 in hex shaft synchronizes 10T 10 DP pinions. Each side stacks two 1/4 in polycarbonate plates with teeth on the inner one. The 1.25 in OD traction tube runs on a dead axle through a 12:18 timing drive.",
+    "team_stated_reason": "The team allowed some corner compliance. The builders suspect plate lift at the pinion during impacts allowed a tooth jump.",
+    "engineering_analysis": "A moving intake can remain out of phase. Track tooth overlap, effective rack width, guide lift and skew rather than relying on a single motor encoder.",
+    "recommended_validation": "Strike either corner during partial travel in simulation. Measure both rack positions, current, roller alignment and ability to retract. Demonstrate access to release the retainer, square both sides and reengage.",
+    "limitations": "The longer guide and teeth on both plates were proposed improvements. Verify rack phasing independently after any repair.",
+    "pdf_pages": [
+      16
+    ],
+    "page_references": [
+      {
+        "pdf_page": 16,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=16"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2023-station",
+    "robot_id": "2023-254",
+    "year": 2023,
+    "subsystem": "transfer",
+    "title": "Coordinate bumper and claw contact at the loading station",
+    "version_label": "BREAKDOWN competition and service reports",
+    "binder_id": "1b0b189d42a421199e",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-breakdown/431344/97",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/8",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/37",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/56",
+      "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf"
+    ],
+    "construction": "The two reach axes let the bumper reach the lower wall while the claw contacted the upper transparent surface. The team used a low-current hold on the horizontal extension at the station.",
+    "team_stated_reason": "The team wanted to limit pitching and tolerate approach impact while preserving an internal handoff corridor.",
+    "engineering_analysis": "Model two different contact elevations, structural compliance and motor response. Horizontal reach, handoff space and forward overhang compete for the same frame length.",
+    "recommended_validation": "Vary pitch, approach speed, bumper deflection and level error. Log contact order, reaction forces, peak extension and recovery. Recheck after fast lateral stops.",
+    "limitations": "The reply describes a control strategy without a certified impact load or transferable hold current.",
+    "pdf_pages": [
+      12,
+      13
+    ],
+    "page_references": [
+      {
+        "pdf_page": 12,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=12"
+      },
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=13"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2023-claw",
+    "robot_id": "2023-254",
+    "year": 2023,
+    "subsystem": "scoring",
+    "title": "Check the failed over-center grip against piece variability",
+    "version_label": "BREAKDOWN claw prototype sequence",
+    "binder_id": "1b0b189d42a421199e",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/31",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/8",
+      "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf"
+    ],
+    "construction": "Early roller concepts struggled with retention and handoff. A pinch concept flexed instead of reliably crossing center on overinflated cubes. The later articulated roller claw handled both cubes and cones.",
+    "team_stated_reason": "The development team sought one centered scoring grip with enough retention and a repeatable release.",
+    "engineering_analysis": "Treat piece stiffness, inflation and asymmetric deformation as part of the geometry. One-sided actuation can change both attitude and grip timing.",
+    "recommended_validation": "Compare maximum and minimum piece states, stiff cones and corner pickups. Log linkage travel beyond center where applicable, loaded grip, clearance and reverse ejection.",
+    "limitations": "Keep rejected prototypes separate from the final roller claw. No shooter specification follows from a placement mechanism.",
+    "pdf_pages": [
+      15
+    ],
+    "page_references": [
+      {
+        "pdf_page": 15,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=15"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2023-pan",
+    "robot_id": "2023-254",
+    "year": 2023,
+    "subsystem": "drivetrain",
+    "title": "Separate rail size, bumper opening and low ballast",
+    "version_label": "BREAKDOWN competition and service reports",
+    "binder_id": "1b0b189d42a421199e",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/105",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/41",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/28",
+      "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/36",
+      "https://github.com/Team254/FRC-2023-Public/blob/main/src/main/java/com/team254/frc2023/Constants.java",
+      "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf"
+    ],
+    "construction": "The binder lists modified Mk4i L3 modules, four-inch tires, a central battery, a pocketed 1/8 in pan and two 15.5 lb steel ballast pans. The Q&A distinguishes 26 in square rails, 26.5 in actual outer frame and a 26.75 in bumper backing opening.",
+    "team_stated_reason": "Low ballast improved stability. Repeated station impacts prompted a stronger front rail. Added load changed the fork pull requirement.",
+    "engineering_analysis": "The 0.25 in difference between opening and frame is total width. Check the per-side clearance with manufacturing tolerance and actual fasteners. Keep the kinematic wheelbase separate.",
+    "recommended_validation": "Measure loaded low points, pan fastener grip and support reactions. Recheck fork line take-up and force after switching to a moving pulley. Recompute weight before copying ballast.",
+    "limitations": "The historical ballast consumes real weight. Code coordinates are not frame dimensions or proof of the effective tire radius.",
+    "pdf_pages": [
+      11,
+      17
+    ],
+    "page_references": [
+      {
+        "pdf_page": 11,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=11"
+      },
+      {
+        "pdf_page": 17,
+        "url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf#page=17"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2023-power",
+    "robot_id": "2023-254",
+    "year": 2023,
+    "subsystem": "controls",
+    "title": "Retain the battery and connector through a second fault",
+    "version_label": "BREAKDOWN Chezy incident",
+    "binder_id": null,
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167/85",
+    "additional_sources": [],
+    "construction": "The team reports a worn strap breaking with a connector thumbscrew missing. The battery moved and disconnected. Its compact cage used through-pan straps, a gripping surface and a separate connector restraint.",
+    "team_stated_reason": "The installation sought to keep the battery secured in a confined space. The failure account highlights the separate function of plug retention.",
+    "engineering_analysis": "Route reaction loads into structural hard points. Battery movement must not put the lead or connector in tension before the cage engages.",
+    "recommended_validation": "Model restraint loss and braking with the installed battery. Measure release travel, cable slack and service access. Inspect strap wear and positive connector lock before use.",
+    "limitations": "The incident concerns a specific offseason configuration. A cage outline alone gives no dynamic retention rating.",
+    "pdf_pages": [],
+    "page_references": [],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2024-mouth",
+    "robot_id": "2024-254",
+    "year": 2024,
+    "subsystem": "intake",
+    "title": "Protect an under-bumper mouth and keep the sides active",
+    "version_label": "VORTEX competition discussion",
+    "binder_id": "a2221ee1dc5a83c0f2",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/21",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/turrets-in-2024/462385/19",
+      "https://www.chiefdelphi.com/t/team-254-presents-vortex/458449/105",
+      "https://www.chiefdelphi.com/t/team-254-presents-vortex/458449/107",
+      "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf"
+    ],
+    "construction": "The front 2 in mecanum wheels sit on a 1/2 in hex shaft. Silicone-covered 1.125 in aluminum tubes lift the ring. Angled guides and a 3 in redirect tube bring it toward the transfer. A quarter-inch front plate and solid 1 × 1 in 7075 bar stiffen the bumper.",
+    "team_stated_reason": "The team sought corner acquisition under contact and enough torque to carry a compressed ring around the bends.",
+    "engineering_analysis": "Check the actual opening behind the bumper including fastener intrusions. The independently spinning redirect roller shares an axis with the shaft synchronizing the amplifier lift.",
+    "recommended_validation": "Drive each axis separately and stall the other. Replay oblique pickups with bumper compression on either end. Record yaw, protective bar motion and first uncontrolled contact.",
+    "limitations": "About 15 ft/s was the team's surface-speed choice. Do not transfer a rolling-ball speed multiplier directly to a sliding ring.",
+    "pdf_pages": [
+      11
+    ],
+    "page_references": [
+      {
+        "pdf_page": 11,
+        "url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf#page=11"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2024-transfer",
+    "robot_id": "2024-254",
+    "year": 2024,
+    "subsystem": "transfer",
+    "title": "Prevent tearing while changing feeder direction",
+    "version_label": "VORTEX competition discussion",
+    "binder_id": "a2221ee1dc5a83c0f2",
+    "source_url": "https://www.chiefdelphi.com/t/turrets-in-2024/462385/19",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/turrets-in-2024/462385/26",
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/62",
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/10",
+      "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf"
+    ],
+    "construction": "The team reported torn Notes at the intake and feeder, followed by software speed matching. Stage one parked the ring clear of the flywheels. Reversing several stages redirected it through a one-way flap to the amplifier.",
+    "team_stated_reason": "The team wanted to avoid sustained distortion before launch and reuse the transfer route for more than one destination.",
+    "engineering_analysis": "Check the projected surface speed at each loaded contact. Bending during transit and holding a bent ring for a long time have different effects. Measure guide overlap through the hood sweep.",
+    "recommended_validation": "Trace differential travel and rim shape through entry, dwell, regrip, reversal and release. Include dusty wheels, one feeder stalled, delayed flap closure and a second piece arriving.",
+    "limitations": "The roughly eight-inch feeder dimension describes wheel edge to wall. It is not an eight-inch compression target. Keep BEAN launch yaw fixed.",
+    "pdf_pages": [
+      13
+    ],
+    "page_references": [
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf#page=13"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2024-launcher",
+    "robot_id": "2024-254",
+    "year": 2024,
+    "subsystem": "scoring",
+    "title": "Separate stage-one hold from independent top and bottom launch drives",
+    "version_label": "VORTEX second launcher revision",
+    "binder_id": "a2221ee1dc5a83c0f2",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/25",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/62",
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/10",
+      "https://github.com/Team254/FRC-2024-Public/blob/main/src/main/java/com/team254/frc2024/Constants.java",
+      "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf"
+    ],
+    "construction": "The 2.8 in nitrile staging rollers use one Kraken through 12:30 then 15:30. Separate top and bottom launch motors run 32:18 belts. A fourth motor drives the hood through 14:48, 15:36 and a 10:160 sector. The figure places drives below the upper wheel envelope.",
+    "team_stated_reason": "The asymmetric wheel stack deliberately creates spin. The team describes remote motor placement as a way to reduce moving inertia and keep the piece path free.",
+    "engineering_analysis": "Stage one turns 0.2 revolution per motor turn. Each launch shaft turns about 1.778. Keep the motor bodies and connector bends inboard while protecting the outer belt planes. Retain chassis aiming.",
+    "recommended_validation": "Section both ends at +10 and +50 degrees and throughout travel. Measure engagement, stage-one stop distance, spin, ramp overlap, full wrap and tool paths. Check the low camera view with every guard installed.",
+    "limitations": "These ratios and angles describe one revision. No mount coordinates, loaded speed or license to adopt a turret follows from the release.",
+    "pdf_pages": [
+      14
+    ],
+    "page_references": [
+      {
+        "pdf_page": 14,
+        "url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf#page=14"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2024-inertia",
+    "robot_id": "2024-254",
+    "year": 2024,
+    "subsystem": "scoring",
+    "title": "Size inertia for repeat shots and the moving assembly",
+    "version_label": "VORTEX second launcher revision",
+    "binder_id": "a2221ee1dc5a83c0f2",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/91",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/58",
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/25",
+      "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf"
+    ],
+    "construction": "Torrance describes moving from heavy rubber contacts to lightweight treaded prints and rim-weighted aluminum inertia wheels. The team considered an additional faster shaft.",
+    "team_stated_reason": "Back-to-back shots had to recover quickly without making the moving launcher too heavy.",
+    "engineering_analysis": "Measure inertia from the real cross section and shaft ratio. Added inertia can reduce transient droop while increasing startup demand and bearing load.",
+    "recommended_validation": "Compare equivalent-mass arrangements with real grip and losses. Log loaded surface speeds, sag, recovery, spin and dispersion on isolated and rapid shots. Demonstrate containment and service.",
+    "limitations": "The proposed extra speed-up shaft was not the basis for the installed design. Other teams' motor counts are not comparative proof.",
+    "pdf_pages": [
+      14
+    ],
+    "page_references": [
+      {
+        "pdf_page": 14,
+        "url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf#page=14"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2024-base",
+    "robot_id": "2024-254",
+    "year": 2024,
+    "subsystem": "drivetrain",
+    "title": "Use rail depth and loaded inserts to package a low frame",
+    "version_label": "VORTEX competition discussion",
+    "binder_id": "a2221ee1dc5a83c0f2",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/42",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576/73",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/182",
+      "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf"
+    ],
+    "construction": "The 27 in square Mk4i L3 chassis used 3 × 1 × 1/8 in rails, a pocketed 1/8 in pan about 1/2 in above the floor and a battery opposite the intake and amplifier. A tapped internal plate also resists crushing at module bolts.",
+    "team_stated_reason": "The team used rail depth to reduce mass height and provided transverse support at a concentrated launcher load.",
+    "engineering_analysis": "Compare a structural crossmember with the bare sheet under the actual reactions. Preserve underside fastener clearance, connector extraction and a path to remove the battery.",
+    "recommended_validation": "Measure standoff compression, bolt engagement, steering and pan clearance. Apply asymmetric intake loads and remeasure alignment after module service.",
+    "limitations": "The rail section and clearance refer to Vortex. The launcher support lesson transfers to fixed-yaw builds.",
+    "pdf_pages": [
+      10
+    ],
+    "page_references": [
+      {
+        "pdf_page": 10,
+        "url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf#page=10"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-roller",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "intake",
+    "title": "Track finished roller shape through wear and stow",
+    "version_label": "UNDERTOW East Bay and championship revisions",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/55",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-undertow/495497/72",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/89",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/148",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "The pickup used nominal 3 in front, 2 in kicker and 2.125 in top rollers. The team describes EPDM under the front tread, Buna-N/PVC at the kicker, counter-wrapped reinforcement, silicone sleeves and added belts. Before East Bay the intake tilted upward about 3.5 degrees.",
+    "team_stated_reason": "A steep ramp kicked pieces away. Earlier contact materials wore or took a set. More continuous grip and gentler approach improved control.",
+    "engineering_analysis": "Use actual cured and loaded diameters. The stated 1.25 in ID foam with a 1 in wall starts at 3.25 in OD before installation. Dwell under compression can change the leading edge.",
+    "recommended_validation": "Map both orientations, off-axis capture, low friction and belt loss. Measure permanent set after stow and repeat with worn material. Retain the late championship jam as a regression case.",
+    "limitations": "The binder calls the front core polycarbonate while the reveal reply describes an aluminum base. Resolve by revision and physical measurement. No universal squeeze is established.",
+    "pdf_pages": [
+      13
+    ],
+    "page_references": [
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=13"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-pivot",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "intake",
+    "title": "Distinguish the floating leading roller from remote deploy links",
+    "version_label": "UNDERTOW competition and Q&A",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/102",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/146",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/103",
+      "https://github.com/Team254/FRC-2025-Public/blob/main/src/main/java/com/team254/frc2025/Constants.java",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "The floating front roller opens for a lengthwise piece and collapses on contact. Gears and four-bar drive links transmit deploy motion through a 1.25 in OD, 0.030 in wall aluminum tube behind the modules. The drive stages are 10:36, 14:42 and 14:56.",
+    "team_stated_reason": "The remote 43.2:1 drive let the intake pivot remain near the front. The team wanted stiff side-to-side coupling with little moving mass.",
+    "engineering_analysis": "A 0.260 in standoff around a 0.250 in plate leaves 0.010 in nominal axial difference. Check the 0.500 in OD against the 0.505 in hole separately. Tolerance and clamp distortion consume both clearances.",
+    "recommended_validation": "Measure both stable states and transition forces, side lag, hub slip, pivot friction and backlash. Demonstrate tube removal and tool access without forcing the plates apart.",
+    "limitations": "The linkage driving deployment and the path of the collector are different questions. The nominal 0.15 s deployment is not a measured guarantee on another load.",
+    "pdf_pages": [
+      13
+    ],
+    "page_references": [
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=13"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-datum",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "transfer",
+    "title": "Use a mechanical datum when sensor stopping distance varies",
+    "version_label": "UNDERTOW competition and Q&A",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/30",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/34",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/27",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/44",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "Sensor-only control let coral overshoot. A cam-operated stop located the piece while rollers ran and a Banner confirmed arrival. Wrist motion released the stop. A reversed route supported L1.",
+    "team_stated_reason": "The team wanted continuous intake and indexing without inconsistent handoff position.",
+    "engineering_analysis": "Separate presence, pose and controlled ownership. A hard stop can improve location but can increase slip, motor heating and damage while waiting.",
+    "recommended_validation": "Inject early and late sensor edges, one blocked channel, a lagging wrist and reverse commands. Measure pose dispersion, stop force, scuffing and pull-away clearance at each route.",
+    "limitations": "Active positioning does not remove the need for a safe timeout. Measure speed and friction before reusing the stop geometry.",
+    "pdf_pages": [
+      14
+    ],
+    "page_references": [
+      {
+        "pdf_page": 14,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=14"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-wrist",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "scoring",
+    "title": "Qualify the final wrist and retreat from a missed peg",
+    "version_label": "UNDERTOW East Bay and championship revisions",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/129",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/25",
+      "https://www.chiefdelphi.com/t/team-254-presents-undertow/495497/66",
+      "https://github.com/Team254/FRC-2025-Public/blob/main/src/main/java/com/team254/frc2025/Constants.java#L550",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "The team replaced the wrist before East Bay. A welded tube and plug assembly carried a replaceable distal mechanism. The inner-face carriage attachment later split under impact. The final guide needed a straight approach after lateral and heading alignment.",
+    "team_stated_reason": "The team used an accessible bolted joint for quick replacement. The guide helped local alignment but limited sideways correction once engaged.",
+    "engineering_analysis": "The binder gives a 40T sector. The later team account and released code support 50T. That difference changes angle per motor rotation and available torque.",
+    "recommended_validation": "Count actual teeth and measure angular output over a known input turn. Check plug engagement and wall bearing load. Replay skewed entry, contact, withdrawal, realignment and a second attempt.",
+    "limitations": "Crush sleeves and boxed attachment are candidate fixes. The code and post do not establish event-specific hardware for every earlier configuration.",
+    "pdf_pages": [
+      18,
+      19
+    ],
+    "page_references": [
+      {
+        "pdf_page": 18,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=18"
+      },
+      {
+        "pdf_page": 19,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=19"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-ratios",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "endgame",
+    "title": "Separate gearbox, drum and cable travel in the climbing model",
+    "version_label": "UNDERTOW competition and Q&A",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/112",
+    "additional_sources": [
+      "https://github.com/Team254/FRC-2025-Public/blob/main/src/main/java/com/team254/frc2025/Constants.java#L336",
+      "https://github.com/Team254/FRC-2025-Public/blob/main/src/main/java/com/team254/frc2025/Constants.java#L627",
+      "https://github.com/Team254/FRC-2025-Public/blob/main/src/main/java/com/team254/frc2025/Constants.java#L663",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/50",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "The team qualifies the binder's 224:1 label with a roughly 11:1 two-stage spur estimate and a separate 0.5 in input to 5.5 in effective drum diameter. The released simulator instead uses 11/54, 14/58 and 0.27/2.74 factors.",
+    "team_stated_reason": "The clarification distinguishes mechanical gear reduction from the larger overall travel conversion.",
+    "engineering_analysis": "Do not merge estimates, simulation factors and installed hardware. Similar conflicts occur at the intake roller and indexer. The binder gives 13:28 then 18:22 and 8:48 respectively. Released constants use 12:24 and 12:48.",
+    "recommended_validation": "Record shaft identities, tooth counts, line radius, wraps and reeving. Measure travel per motor revolution at both load extremes. Recompute engagement time and clear the space of an unclimbed partner.",
+    "limitations": "An exact installed reduction remains unresolved without a matched assembly and run. A software constant can describe a different shaft or revision.",
+    "pdf_pages": [
+      13,
+      14,
+      17
+    ],
+    "page_references": [
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=13"
+      },
+      {
+        "pdf_page": 14,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=14"
+      },
+      {
+        "pdf_page": 17,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=17"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2025-base",
+    "robot_id": "2025-254",
+    "year": 2025,
+    "subsystem": "drivetrain",
+    "title": "Check the short-cycle base and protect the disconnect",
+    "version_label": "UNDERTOW competition and Q&A",
+    "binder_id": "ffe1c28c7bdb167b96",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/4",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-undertow/495497/60",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/60",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/12",
+      "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115/150",
+      "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf"
+    ],
+    "construction": "The 29.5 in square base used WCP X2i, 10T X1, roughly 13.2 ft/s free, wider molded tires and geared steering. A 1/8 in pan sat about 5/8 in above the floor. The team describes shielding a breaker after a deflected piece operated it.",
+    "team_stated_reason": "The team favored acceleration for short cycles and put heavy components low. The protection change addressed accidental loss of power.",
+    "engineering_analysis": "Measure tire radius by physical travel versus odometry. Use actual wheel contact and CG locations when limiting lateral acceleration. Guard both the moving piece and the wiring near module edges.",
+    "recommended_validation": "Measure time to target and wheel loading at full reach. Launch offset piece trajectories into the guard in simulation and demonstrate deliberate breaker access with the intake in all states.",
+    "limitations": "Nominal gearing and the shield incident supply no allowable switch force or envelope. Confirm hardware, calibration and service access.",
+    "pdf_pages": [
+      12
+    ],
+    "page_references": [
+      {
+        "pdf_page": 12,
+        "url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf#page=12"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-base",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "drivetrain",
+    "title": "Orient front modules for a continuous powered floor",
+    "version_label": "OVERLOAD published hardware",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/90",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/105",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/182",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/179",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "Overload used a 25 × 29 in base, enclosed MK5n modules with 11T R1, four-inch spike wheels and about 12.5 ft/s free. The rails were 2 × 1 × 1/8 in aluminum. A 1/16 in UHMW skid sat below the 1/8 in pocketed aluminum pan.",
+    "team_stated_reason": "The narrower modules and front orientation cleared a continuous floor. The forward battery countered the rear tower. The pivoting floor opened electronics access.",
+    "engineering_analysis": "Trade powered width against steering clearance, ground clearance and battery service. Keep the skid distinct from the structure. Mount concentrated loads through supported rail joints.",
+    "recommended_validation": "Measure the entire steering envelope, bump approach and breakover, trapped-ball clearance, pan attachment, battery extraction and rear-right breaker access. Test before and after unloading.",
+    "limitations": "Alpha used a quick solid pan and fixed intake. Its clearances and loading differ from the competition assembly.",
+    "pdf_pages": [
+      12,
+      20,
+      21
+    ],
+    "page_references": [
+      {
+        "pdf_page": 12,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=12"
+      },
+      {
+        "pdf_page": 20,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=20"
+      },
+      {
+        "pdf_page": 21,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=21"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-rack",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "intake",
+    "title": "Protect the roller and belt slot when an L bar bends",
+    "version_label": "OVERLOAD published hardware",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/173",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/65",
+      "https://www.chiefdelphi.com/t/most-common-issues-seen-2026/520595/1",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/179",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "The figure shows inward-facing drives near the ends of the welded 3 × 2 in L bar. The main 3 in tube carries 1/16 in 45A silicone. A 2 in upper roller retains fuel. The sprung kicker lifts on the bumper. The reinforced rack runs on guides and a lower support pinion.",
+    "team_stated_reason": "The team added impact strength after an early failure. The bar allowed belt passage through a slot, but the outer vertical plate could still bend into the roller.",
+    "engineering_analysis": "Measure impact deflection and residual set at the slot and corners. Keep the exposed side plane, full belt return, motor leads and the opposing roller in the loaded section.",
+    "recommended_validation": "Rebuild the corner thickness in a copy. Replay oblique contact during stow, check roller freedom and belt tracking and verify kicker clearance over the compressed bumper.",
+    "limitations": "The binder describes a belt in deployment. The CheesyCare mentor reports a midseason move to gear-only deploy after belt tooth failures. Keep the versions separate.",
+    "pdf_pages": [
+      13,
+      14
+    ],
+    "page_references": [
+      {
+        "pdf_page": 13,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=13"
+      },
+      {
+        "pdf_page": 14,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=14"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-capture",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "transfer",
+    "title": "Capture the cam laterally and vertically through pushback",
+    "version_label": "OVERLOAD development and field changes",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/91",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/98",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/105",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/113",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "The intake rack carried a 5/8 in Delrin follower. A shaped track raised the floor as the intake retracted. At Worlds a washer and fully bounded track kept the follower engaged. Fixed centers, bonded pulleys and welded triangular plates stiffened the floor.",
+    "team_stated_reason": "The first restraint let the floor lift during retraction. A longer track still allowed lateral escape. Balls underneath stopped normal feeding.",
+    "engineering_analysis": "Derive the slot from actual relative motion and follower radius. A four-point spline and nominal quarter-inch target at selected poses leave intermediate positions and sideways deflection to verify.",
+    "recommended_validation": "Sweep every position under uneven load and forced retraction. Measure washer overlap, wall clearance, side deflection, binding and pullout. Isolate any maintenance release from match motion.",
+    "limitations": "The team described a service opening separately. Do not combine that detail with a fully restrained competition path without checking the revision.",
+    "pdf_pages": [
+      15
+    ],
+    "page_references": [
+      {
+        "pdf_page": 15,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=15"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-timing",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "transfer",
+    "title": "Compare even belt spacing and partial compaction",
+    "version_label": "OVERLOAD development and field changes",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/105",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/113",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/57",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/145",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "The binder shows eight 190T HTD 5M backed belts and 20T pulleys. The team preferred even spacing to paired lanes after slow-motion comparison. Shooting used a position roughly 3 in short of full stow.",
+    "team_stated_reason": "Full retraction compressed the load too much. The team found limited benefit from extra tilt and observed demand moving from the floor to the feeder.",
+    "engineering_analysis": "Use fill-dependent torque and individual belt tension. Compare matched configurations for early surge, last-piece travel and independent jam recovery. Protect tensile cords when modifying backing.",
+    "recommended_validation": "Measure center-span deflection, edge walk and motor load throughout discharge. Compare equal spacing and paired lanes across identical fill states. Replay a forced full retract and interrupted restart.",
+    "limitations": "Posts describe different backing-cut spacing. Measure actual pitch and remaining backing. Neither spacing nor the compaction distance is a universal target.",
+    "pdf_pages": [
+      15
+    ],
+    "page_references": [
+      {
+        "pdf_page": 15,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=15"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-tower",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "scoring",
+    "title": "Nest the motor bodies behind the guide and guard the side drives",
+    "version_label": "OVERLOAD published hardware",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/179",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/176",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "The front and rear binder views show inward motor stacks on the tower sides and outboard transmission planes. Quarter-inch side plates connect to side and rear rails. Three 1.25 in feeder tubes use dead, stub-live and through-shaft supports around a hood jackshaft.",
+    "team_stated_reason": "The team selected the support schemes to fit the pitch and feeder drives while maintaining smooth, low-compression delivery to the four-wide launcher.",
+    "engineering_analysis": "Trace each rotating tube separately from any shaft through it. Reserve the whole crosswise piece corridor, connector bend and harness space behind the guide. A contained motor does not enclose a belt.",
+    "recommended_validation": "Section each bearing, belt wrap, guard and camera mount. Measure lane width and compression under off-center and simultaneous shots. Remove each motor without disturbing the protected piece path.",
+    "limitations": "The figures establish arrangement. Derive shaft coordinates, wire lengths, gaps and motor-to-shaft assignments from the selected CAD before fabrication.",
+    "pdf_pages": [
+      16,
+      17
+    ],
+    "page_references": [
+      {
+        "pdf_page": 16,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=16"
+      },
+      {
+        "pdf_page": 17,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=17"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-energy",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "scoring",
+    "title": "Check the flywheel speed-up and hood load path",
+    "version_label": "OVERLOAD published hardware",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/176",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/85",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/87",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/179",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "Four X60s drive a 3 in front roller through 16:24. A double-sided belt couples 24:20 to the back roller. The 5.125 in steel flywheel uses 52:14 from the front roller. One X44 drives both hood sectors at 141:1 across 48.5 degrees.",
+    "team_stated_reason": "The team sought rapid recovery and low drag, with enough peak speed for a long pass. Aggressive gearing and simultaneous loads led to power-management problems.",
+    "engineering_analysis": "Flywheel speed magnitude is motor speed times (16/24)(52/14), about 2.476. Reflect actual inertia with the squared speed ratio. Follow each belt flank for direction. Check disk containment and unloaded overspeed independently.",
+    "recommended_validation": "Measure both hood edges against the encoder through reversal. Replay cold spin-up, repeated volleys, mixed lanes and voltage sag. Log shaft speeds, temperatures, bus voltage, launch distribution and recovery.",
+    "limitations": "The far-shot operating point is specific to Overload. No material strength, operating speed limit or universal launch setpoint follows from the diameter.",
+    "pdf_pages": [
+      17
+    ],
+    "page_references": [
+      {
+        "pdf_page": 17,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=17"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  },
+  {
+    "id": "254-2026-power",
+    "robot_id": "2026-254",
+    "year": 2026,
+    "subsystem": "controls",
+    "title": "Stress the simultaneous loads over an entire match",
+    "version_label": "OVERLOAD published hardware",
+    "binder_id": "d79faa432de8a934fa",
+    "source_url": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/85",
+    "additional_sources": [
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/87",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/104",
+      "https://www.chiefdelphi.com/t/team-254-presents-overload/516252/176",
+      "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf"
+    ],
+    "construction": "The binder lists twenty motors and four USB cameras. The controls team reported early brownouts when spinning the shooter together with the floor and feeder. Current spikes were traced in logs and limits were iterated in practice.",
+    "team_stated_reason": "The team needed enough spin-up and sustained feeding to finish repeated cycles without power loss. Autonomous stages also needed to recover from traffic and bump-induced odometry error.",
+    "engineering_analysis": "Resolve every motor against its channel and time-varying current. Distinguish supply from stator measurements. Include compute, cooling, cameras and LED loads and use actual voltage under load.",
+    "recommended_validation": "Synchronize full hopper acceleration, hood correction, shooter recovery and a drive reversal on aged battery cases. Record low voltage, resets, missed detections and delivered scores after recovery.",
+    "limitations": "Recent charger voltage and isolated motor estimates cannot certify full-match operation. A historical count cannot override the target game's rules or BEAN caps.",
+    "pdf_pages": [
+      12,
+      16,
+      17,
+      22,
+      25
+    ],
+    "page_references": [
+      {
+        "pdf_page": 12,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=12"
+      },
+      {
+        "pdf_page": 16,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=16"
+      },
+      {
+        "pdf_page": 17,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=17"
+      },
+      {
+        "pdf_page": 22,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=22"
+      },
+      {
+        "pdf_page": 25,
+        "url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf#page=25"
+      }
+    ],
+    "image_ids": [],
+    "evidence_type": "team_publication_with_separate_analyst_inference",
+    "performance_status": "Historical source review. Proposed tests require independent execution on the target design."
+  }
+]

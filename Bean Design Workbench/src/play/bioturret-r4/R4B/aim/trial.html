@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioTurret · Moving shot</title>
+<style>
+/* tokens */
+@font-face{font-family:Inter;src:url(../../../inter-7607354f1c7c.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1360px;margin:0 auto;padding:0 24px 24px}
+header,nav,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:16px 0}
+header strong{font-size:18px}
+header small{font-size:13px;color:var(--muted)}
+button,select{font:500 13px Inter,system-ui,sans-serif;color:inherit;background:var(--paper);border:1px solid var(--strong-line);padding:8px 12px;border-radius:8px;cursor:pointer;touch-action:manipulation;transition:background-color .14s var(--ease)}
+button:hover,select:hover{background:var(--hover)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+label select{color:var(--ink)}
+header button{margin-left:auto}
+.console{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.status{padding:12px 20px;border-bottom:1px solid var(--line)}
+.status b{font-size:16px}
+.status i{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px}
+#led{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+#led.ready{background:var(--aqua)}
+#map{display:block;width:100%;aspect-ratio:2.23;max-height:54vh;min-height:215px}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.metrics div{padding:12px 20px 16px}
+.metrics strong{font-size:clamp(16px,1.45vw,20px);display:block}
+.metrics span{color:var(--muted);font-size:12px}
+nav{margin:12px 0}
+.action{padding:12px 16px;user-select:none}
+.action.on{background:var(--action);border-color:transparent;color:var(--on-action)}
+button:disabled{opacity:.55;cursor:default}
+nav label:first-of-type{margin-left:auto}
+kbd{border:1px solid currentColor;opacity:.7;padding:0 4px;border-radius:4px;font:12px Inter,system-ui,sans-serif;margin-left:4px}
+p{margin:8px 0;max-width:110ch}
+.note{color:var(--muted);font-size:12px}
+@media(max-width:830px){main{padding:0 12px 16px}.metrics{grid-template-columns:repeat(3,1fr)}.metrics div{padding:8px 12px}.status{padding:12px}nav label:first-of-type{margin-left:0}header{gap:8px}header small{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>BioTurret R4 · Moving shot</strong><small>beforeCore · Single-Seed field trial</small><button id="reset">Reset <kbd>R</kbd></button></header>
+<section class="console">
+<div class="status" role="status"><div id="led"></div><b id="msg">Preparing bench…</b><i id="flight"></i></div>
+<canvas id="map" aria-label="Before Core field viewed from above. The selected Silo is amber, the aim line mint, and the direct line dashed."></canvas>
+<div class="metrics">
+ <div><span>Drive</span><strong id="drive"></strong></div><div><span>Head yaw</span><strong id="head"></strong></div>
+ <div><span>Lead</span><strong id="lead"></strong></div><div><span>Lower / top rpm</span><strong id="rpm"></strong></div>
+ <div><span>RT to exit</span><strong id="delay"></strong></div><div><span>Rim margin</span><strong id="margin"></strong></div>
+</div>
+</section>
+<nav>
+<button class="action" id="arm">Prefire <kbd>Z / B</kbd></button><button class="action" id="feed">Hold to feed <kbd>Space / RT</kbd></button>
+<label>Red Silo<select id="goal"><option value="3">North</option><option value="1">South</option></select></label>
+<label>Seed<select id="mass"><option value="0.17">170 g</option><option value="0.20">200 g</option></select></label>
+<label>Aim<select id="assist"><option value="lead">Lead</option><option value="direct">Direct control</option></select></label>
+</nav>
+<p><strong>Try a crossing shot.</strong> Hold D to drive east, tap Z to spin up, then hold Space through release. Keep driving. Switch to direct control to compare the same run without lead.</p>
+<p>Move with WASD or left stick. Turn with J/L or right stick. Shift increases speed. Xbox B arms, RT requests feed and Y resets. Silo, Seed and aim changes restart the trial.</p>
+<p class="note">The receiver seats a single Seed for 0.50 s before driver control. Its simulated state continues through acceleration and release. This interactive model uses the measured field ports, simulated motor limits, contact, drag and spin. The white dashed line points at the Silo. Mint shows the actual barrel axis. A hot trigger can queue until the shot window. The chassis obeys driver input. Rim margin records the smallest modeled clearance during passage. Field and robot are schematic. No opponents or automatic pickup.</p>
+</main>
+<script src="trial.js"></script>
+</body></html>

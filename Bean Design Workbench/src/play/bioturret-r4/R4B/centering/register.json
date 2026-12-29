@@ -1,0 +1,209 @@
+{
+ "contacts": [
+  [
+   "-1 106.0 crank pin",
+   "-1 106.0 stand-off"
+  ],
+  [
+   "-1 106.0 crank pin",
+   "-1 hanger"
+  ],
+  [
+   "-1 106.0 stand-off",
+   "-1 hanger"
+  ],
+  [
+   "-1 106.0 swing",
+   "-1 106.0 crank pin"
+  ],
+  [
+   "-1 elbow",
+   "-1 run"
+  ],
+  [
+   "-1 hanger",
+   "-1 cap"
+  ],
+  [
+   "-1 hanger",
+   "Ground weld"
+  ],
+  [
+   "-1 pivot bar",
+   "-1 elbow"
+  ],
+  [
+   "-1 pivot bar",
+   "-1 wrist 106.0"
+  ],
+  [
+   "-1 pivot bar",
+   "-1 wrist 91.5"
+  ],
+  [
+   "-1 return",
+   "Face"
+  ],
+  [
+   "-1 run",
+   "-1 return"
+  ],
+  [
+   "-1 wrist 106.0",
+   "-1 106.0 swing"
+  ],
+  [
+   "-1 wrist 91.5",
+   "Horn"
+  ],
+  [
+   "1 106.0 crank pin",
+   "1 106.0 stand-off"
+  ],
+  [
+   "1 106.0 crank pin",
+   "1 hanger"
+  ],
+  [
+   "1 106.0 stand-off",
+   "1 hanger"
+  ],
+  [
+   "1 106.0 swing",
+   "1 106.0 crank pin"
+  ],
+  [
+   "1 91.5 crank pin",
+   "1 91.5 stand-off"
+  ],
+  [
+   "1 91.5 crank pin",
+   "1 hanger"
+  ],
+  [
+   "1 91.5 stand-off",
+   "1 hanger"
+  ],
+  [
+   "1 91.5 swing",
+   "1 91.5 crank pin"
+  ],
+  [
+   "1 elbow",
+   "1 run"
+  ],
+  [
+   "1 hanger",
+   "1 cap"
+  ],
+  [
+   "1 pivot bar",
+   "1 elbow"
+  ],
+  [
+   "1 pivot bar",
+   "1 wrist 106.0"
+  ],
+  [
+   "1 pivot bar",
+   "1 wrist 91.5"
+  ],
+  [
+   "1 return",
+   "Face"
+  ],
+  [
+   "1 run",
+   "1 return"
+  ],
+  [
+   "1 wrist 106.0",
+   "1 106.0 swing"
+  ],
+  [
+   "1 wrist 91.5",
+   "1 91.5 swing"
+  ],
+  [
+   "Ear screw 0",
+   "Ear shim 0"
+  ],
+  [
+   "Ear screw 1",
+   "Ear shim 1"
+  ],
+  [
+   "Ear screw 2",
+   "Ear shim 2"
+  ],
+  [
+   "Ear screw 3",
+   "Ear shim 3"
+  ],
+  [
+   "Ear shim 0",
+   "REV servo"
+  ],
+  [
+   "Ear shim 1",
+   "REV servo"
+  ],
+  [
+   "Ear shim 2",
+   "REV servo"
+  ],
+  [
+   "Ear shim 3",
+   "REV servo"
+  ],
+  [
+   "Ear tie",
+   "Tapping bar 0"
+  ],
+  [
+   "Ear tie",
+   "Tapping bar 1"
+  ],
+  [
+   "Ground weld",
+   "Tapping bar 1"
+  ],
+  [
+   "Horn",
+   "25T output"
+  ],
+  [
+   "Spline retainer",
+   "Horn"
+  ],
+  [
+   "Tapping bar 0",
+   "Ear screw 0"
+  ],
+  [
+   "Tapping bar 0",
+   "Ear screw 1"
+  ],
+  [
+   "Tapping bar 0",
+   "REV servo"
+  ],
+  [
+   "Tapping bar 1",
+   "Ear screw 2"
+  ],
+  [
+   "Tapping bar 1",
+   "Ear screw 3"
+  ],
+  [
+   "Tapping bar 1",
+   "REV servo"
+  ]
+ ],
+ "massG": 205.6567229531738,
+ "samples": 9,
+ "maxVertexR": 156.7330533103978,
+ "hits": [],
+ "loose": []
+}

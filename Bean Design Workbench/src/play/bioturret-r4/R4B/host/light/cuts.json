@@ -1,0 +1,322 @@
+{
+ "5062": {
+  "name": "Rail saddle and nut bar",
+  "link": "Base",
+  "basis": "6061 relieved saddle, all root and frame attachment bores retained",
+  "rho": 2.7,
+  "g": 364.53901267519694,
+  "old": 471.1818774114912,
+  "oldV": 174511.80644870043,
+  "v": 135014.44913896182,
+  "save": 106.64286473629426,
+  "bbox": [
+   -126.5,
+   -330.2,
+   75.25,
+   138.0,
+   -222.0,
+   126.0
+  ],
+  "sha256": "6f1020f02dea43d525c92efaeb714a2e01e61035aeba67973f3e2ad1d06ce67e"
+ },
+ "5116": {
+  "name": "Rail saddle and nut bar",
+  "link": "Base",
+  "basis": "6061 relieved saddle, all root and frame attachment bores retained",
+  "rho": 2.7,
+  "g": 364.53901267599366,
+  "old": 471.18187741149023,
+  "oldV": 174511.80644870008,
+  "v": 135014.4491392569,
+  "save": 106.64286473549657,
+  "bbox": [
+   -126.5,
+   222.0,
+   75.25,
+   138.0,
+   330.2,
+   126.0
+  ],
+  "sha256": "7f621299806bdb2e04c6f757b4ed4bb4f60edcd37f0be24ff42a2935fed5a9f7"
+ },
+ "3007": {
+  "name": "Keeper index block",
+  "link": "Base",
+  "basis": "6061 battery block milled outside mounting holes, locating pockets and lock pivot",
+  "rho": 2.7,
+  "g": 36.30405008257772,
+  "old": 108.295,
+  "oldV": 40109.42767093806,
+  "v": 13445.944475028784,
+  "save": 71.99094991742228,
+  "bbox": [
+   -238.0,
+   85.0,
+   44.45,
+   -193.0,
+   121.0,
+   70.0
+  ],
+  "sha256": "244abedd2e53bf527c870b7cf4531d10fbaebbca001992038628f733c6a0e3a1"
+ },
+ "3014": {
+  "name": "Keeper index block",
+  "link": "Base",
+  "basis": "6061 battery block milled outside mounting holes, locating pockets and lock pivot",
+  "rho": 2.7,
+  "g": 36.30405008257966,
+  "old": 108.295,
+  "oldV": 40109.42767093806,
+  "v": 13445.9444750295,
+  "save": 71.99094991742035,
+  "bbox": [
+   -238.0,
+   -121.0,
+   44.45,
+   -193.0,
+   -85.0,
+   70.0
+  ],
+  "sha256": "7e8e62a4936542a61d731ecd881e75ab4157c152c3d119d4b9322761ee6b02cf"
+ },
+ "7257": {
+  "name": "Barn lift lock sector",
+  "link": "Link0R",
+  "basis": "steel lift lock, five 9.40 diameter holes outside tooth quadrant at r15.8",
+  "rho": 7.8,
+  "g": 201.03245878148374,
+  "old": 251.374,
+  "oldV": 32227.385851227544,
+  "v": 25773.392151472275,
+  "save": 50.341541218516255,
+  "bbox": [
+   -9.3,
+   -291.194722,
+   215.800144,
+   9.3,
+   -239.163207,
+   268.0
+  ],
+  "sha256": "55d99308fe4c9e977c1cd133c48c6ea212d42ed966d18a5232e81973565a322d"
+ },
+ "7624": {
+  "name": "Barn lift lock sector",
+  "link": "Link0L",
+  "basis": "steel lift lock, five 9.40 diameter holes outside tooth quadrant at r15.8",
+  "rho": 7.8,
+  "g": 201.03245878148027,
+  "old": 251.374,
+  "oldV": 32227.385851227104,
+  "v": 25773.39215147183,
+  "save": 50.34154121851972,
+  "bbox": [
+   -9.3,
+   239.163207,
+   215.800144,
+   9.3,
+   291.194722,
+   268.0
+  ],
+  "sha256": "2c75c1ff07b3ac3e77c0b66bdfa966b0021e3d07d59ce5f2c34a10fad391a6f6"
+ },
+ "3005": {
+  "name": "Battery front hook",
+  "link": "Base",
+  "basis": "6061 battery hook. Retain contact lip and 4.5mm side ribs, radiused enlarged window.",
+  "rho": 2.7,
+  "g": 55.22242230287106,
+  "old": 70.928,
+  "oldV": 26269.723837805366,
+  "v": 20452.749001063356,
+  "save": 15.705577697128938,
+  "bbox": [
+   -42.0,
+   39.0,
+   44.45,
+   -8.449,
+   69.0,
+   129.2
+  ],
+  "sha256": "f7574a64ab701366b283901630361833b38e3065c34d4ae50decbe90886541e7"
+ },
+ "3012": {
+  "name": "Battery front hook",
+  "link": "Base",
+  "basis": "6061 battery hook. Retain contact lip and 4.5mm side ribs, radiused enlarged window.",
+  "rho": 2.7,
+  "g": 55.22242230287106,
+  "old": 70.928,
+  "oldV": 26269.723837805366,
+  "v": 20452.749001063356,
+  "save": 15.705577697128938,
+  "bbox": [
+   -42.0,
+   -69.0,
+   44.45,
+   -8.449,
+   -39.0,
+   129.2
+  ],
+  "sha256": "edac09956904a50ee70e9553eb7dca987343e1c5b56315edff00607a6788be39"
+ },
+ "3009": {
+  "name": "Battery swing keeper left",
+  "link": "Base",
+  "basis": "6061 swing keeper, milled window with 4 mm side ribs",
+  "rho": 2.7,
+  "g": 50.05114807337606,
+  "old": 63.268,
+  "oldV": 23432.762522474422,
+  "v": 18537.46224939854,
+  "save": 13.216851926623939,
+  "bbox": [
+   -224.0,
+   43.0,
+   64.5,
+   -184.0,
+   113.0,
+   129.2
+  ],
+  "sha256": "7ef1abdcdbbd26f1201509594dde4cc12c3aa9563afb2821e8cb43e4aa22e699"
+ },
+ "3016": {
+  "name": "Battery swing keeper right",
+  "link": "Base",
+  "basis": "6061 swing keeper, milled window with 4 mm side ribs",
+  "rho": 2.7,
+  "g": 50.05114807337724,
+  "old": 63.268,
+  "oldV": 23432.762522474623,
+  "v": 18537.462249398977,
+  "save": 13.216851926622759,
+  "bbox": [
+   -224.0,
+   -113.0,
+   64.5,
+   -184.0,
+   -43.0,
+   129.2
+  ],
+  "sha256": "2c638a2a4491625d7e32bc278a3b3599ec286c4b11ee94885bb00868378f6add"
+ },
+ "3052": {
+  "name": "Battery support angle",
+  "link": "Base",
+  "basis": "6061 support angle. Staggered drills with continuous bend and lands.",
+  "rho": 2.7,
+  "g": 115.11374091747487,
+  "old": 147.887,
+  "oldV": 54772.88155826951,
+  "v": 42634.71885832403,
+  "save": 32.77325908252513,
+  "bbox": [
+   -352.0,
+   -98.425,
+   23.8125,
+   352.0,
+   -66.675,
+   42.8625
+  ],
+  "sha256": "4dc9f828bf1649a6dd2e6ddcd5b75472076b37335a37fbf4e8846207e44771f3"
+ },
+ "3053": {
+  "name": "Battery support angle",
+  "link": "Base",
+  "basis": "6061 support angle. Staggered drills with continuous bend and lands.",
+  "rho": 2.7,
+  "g": 115.11374091747476,
+  "old": 147.887,
+  "oldV": 54772.88155826946,
+  "v": 42634.718858323984,
+  "save": 32.77325908252524,
+  "bbox": [
+   -352.0,
+   66.675,
+   23.8125,
+   352.0,
+   98.425,
+   42.8625
+  ],
+  "sha256": "ceb40ef0f6cd60d3cddbffbd854c1cee66c90e2fe481fd2064669ae73e2afc5e"
+ },
+ "7273": {
+  "name": "Barn lift lock guide",
+  "link": "Base",
+  "basis": "7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",
+  "rho": 2.81,
+  "g": 39.135206655486115,
+  "old": 108.632,
+  "oldV": 13927.119806222816,
+  "v": 13927.119806222816,
+  "save": 69.49679334451389,
+  "bbox": [
+   -9.5,
+   -277.0,
+   269.2,
+   9.5,
+   -248.5,
+   308.0
+  ],
+  "sha256": "91f0cdcd5701aebb2e18294132672e26a0cbc13c6d0f89eea6a476fabfd76dbc"
+ },
+ "7283": {
+  "name": "Barn tread lock guide",
+  "link": "TruckR",
+  "basis": "7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",
+  "rho": 2.81,
+  "g": 16.402486556904254,
+  "old": 45.53,
+  "oldV": 5837.183828079805,
+  "v": 5837.183828079805,
+  "save": 29.127513443095747,
+  "bbox": [
+   247.5,
+   -267.3875,
+   344.473401,
+   276.0,
+   -258.7875,
+   380.473401
+  ],
+  "sha256": "67bd110fd2769382842fd09e00783f6b50d2567e2d15c5a2350ddbfaed1c07cf"
+ },
+ "7640": {
+  "name": "Barn lift lock guide",
+  "link": "Base",
+  "basis": "7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",
+  "rho": 2.81,
+  "g": 39.1352066554861,
+  "old": 108.632,
+  "oldV": 13927.11980622281,
+  "v": 13927.11980622281,
+  "save": 69.4967933445139,
+  "bbox": [
+   -9.5,
+   248.5,
+   269.2,
+   9.5,
+   277.0,
+   308.0
+  ],
+  "sha256": "0d65e34389786f2b723c9c939074dc4e641451912511bc4b67aa68f6da74ba8c"
+ },
+ "7650": {
+  "name": "Barn tread lock guide",
+  "link": "TruckL",
+  "basis": "7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",
+  "rho": 2.81,
+  "g": 16.402486556904254,
+  "old": 45.53,
+  "oldV": 5837.183828079805,
+  "v": 5837.183828079805,
+  "save": 29.127513443095747,
+  "bbox": [
+   247.5,
+   258.7875,
+   344.473401,
+   276.0,
+   267.3875,
+   380.473401
+  ],
+  "sha256": "6b97f515d53a46098b9917af1a81f5dcfbffe9da740c6954a5b4530668930d3e"
+ }
+}
