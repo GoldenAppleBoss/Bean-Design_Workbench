@@ -1,5 +1,4 @@
 import { coverRevisions, bioSolids } from "./src/cover-index.mjs";
-import { currentBio } from "./src/play/bio-version.mjs";
 import { readAsset } from "./read-step-asset.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -86,11 +85,6 @@ for (const [route, name] of hub.projects) {
       JSON.parse(fs.readFileSync("dist/play/catalog.json")).summit.name,
       "Lowline Summit H",
     );
-    assert.equal(
-      JSON.parse(fs.readFileSync("dist/assets/lowline/summit-h.json")).parts
-        .length,
-      hub.projects.find((p) => p[0] === route)[5],
-    );
     assert.deepEqual(
       JSON.parse(fs.readFileSync("dist/step/projects.json")).summit,
       ["Lowline Summit H", "assets/lowline/Lowline-Summit-H.step.gz"],
@@ -103,16 +97,11 @@ for (const [route, name] of hub.projects) {
       3697,
     );
     assert.match(data, /<title>Onyx v27/);
-  } else
+  } else if (route !== "biobean")
+    // mounted-preview-checks.mjs counts the parts of the installed BioBean and Summit.
     assert.equal(
-      route === "biobean"
-        ? JSON.parse(
-            gunzipSync(
-              fs.readFileSync("dist/play/biobean" + currentBio + ".bin"),
-            ),
-          ).solids
-        : JSON.parse(data.split("const master=")[1].split(",hinges=")[0]).parts
-            .length,
+      JSON.parse(data.split("const master=")[1].split(",hinges=")[0]).parts
+        .length,
       hub.projects.find((p) => p[0] === route)[5],
     );
   for (let s of data.matchAll(/<script>([\s\S]*?)<\/script>/g))

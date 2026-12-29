@@ -2,6 +2,7 @@
 // Generate the cover set from checked-in CAD. Run before build.mjs, which
 // copies src/covers. No network, display server or graphics driver required.
 require("./cad-finish.js");
+require("./intake-2910.js");
 const fs = require("node:fs");
 const path = require("node:path");
 const z = require("node:zlib");
@@ -37,7 +38,44 @@ const variants = [
   ...bioVersions.slice(1).map((v) => "biobean-v" + v),
   ..."ABCDEFG".split("").map((x) => "bio-" + x),
 ];
-const models = [...projects, ...variants];
+// Use the same intake installation and occurrence transforms as Inspect CAD.
+// Keep the earlier bare hosts available only through the revision archives.
+const stills = {
+  "summit-shot": { robot: "summit", arm: 1, angle: [-30, 33] },
+  "summit-climb": { robot: "summit", arm: 1, angle: [-54, 16] },
+  "bio-intake": { robot: "biobean", arm: 1, angle: [-35, 28] },
+  "bio-score": { robot: "biobean", arm: 0, deploy: 1, angle: [-134, 24] },
+  "bio-door": { robot: "biobean", arm: 1, angle: [42, 16] },
+  "bio-climb": { robot: "biobean", arm: 0, leg: 1, angle: [-56, 17] },
+  "strata-intake": { robot: "strata", at: 0.39, angle: [-140, 27] },
+  "strata-low": { robot: "strata", at: 0.5, angle: [-65, 24] },
+  "strata-high": { robot: "strata", at: 0.5, angle: [-48, 17] },
+  "strata-slot": { robot: "strata", at: 0.47, angle: [40, 30] },
+  "strata-gem": { robot: "strata", at: 0.55, angle: [-77, 18] },
+  "strata-climb": { robot: "strata", at: 0.54, angle: [-135, 23] },
+  "strata-summit": { robot: "strata", at: 0.42, angle: [126, 15] },
+  "dumper-pickup": { robot: "reference", angle: [-29, 20] },
+  "dumper-burst": { robot: "reference", angle: [-142, 29] },
+  "dumper-full": { robot: "reference", angle: [128, 38] },
+  "dumper-pass": { robot: "reference", pitch: 10, angle: [-109, 18] },
+  "dumper-close": { robot: "reference", angle: [153, 21] },
+  "dumper-drop": { robot: "reference", angle: [-137, 47] },
+  dumper: { robot: "reference", fold: 48, angle: [-60, 26] },
+  "dumper-return": { robot: "reference", fold: 91, angle: [53, 26] },
+  "dumper-load": { robot: "reference", angle: [40, 48] },
+  // The early studies below use separate archived CAD and camera viewpoints.
+  "h2-climb": { robot: "h2", angle: [-120, 18] },
+  "h2-shot": { robot: "h2", angle: [-35, 34] },
+  "c2-shot": { robot: "capture", angle: [48, 33] },
+  "h-shot": { robot: "hopper", angle: [38, 33] },
+  "c2-climb": { robot: "capture", angle: [-114, 18] },
+  retention: { robot: "capture", angle: [-50, 51] },
+  "relay-shot": { robot: "relay", angle: [39, 31] },
+  "low-shot": { robot: "lowline", angle: [34, 29] },
+  "c-shot": { robot: "climb", angle: [51, 32] },
+  "c-climb": { robot: "climb", angle: [-121, 17] },
+};
+const models = [...projects, ...variants, ...Object.keys(stills)];
 const vector = (...args) => new T.Vector3(...args);
 const transform = (p, a, scale = 1, order = "ZYX") =>
   new T.Matrix4()
@@ -87,13 +125,115 @@ function accessories(root, add) {
   });
 }
 
-function assembly(id, add) {
+function drawInstalled(robot, add) {
+  robot.updateMatrixWorld(true);
+  accessories(robot, add);
+  robot.traverseVisible((o) => {
+    if (
+      !o.isMesh ||
+      o.userData.accessory ||
+      o.userData.decal ||
+      o.userData.serviceTool
+    )
+      return;
+    const g = o.geometry,
+      attr = g.attributes;
+    const idx =
+      g.index?.array ??
+      Uint32Array.from({ length: attr.position.count }, (_, i) => i);
+    const colors = attr.color && new Uint32Array(attr.color.count);
+    if (colors) {
+      const c = new T.Color();
+      for (let i = 0; i < colors.length; i++)
+        colors[i] = c.fromBufferAttribute(attr.color, i).getHex();
+    }
+    add(
+      attr.position.array,
+      idx,
+      o.matrixWorld.clone(),
+      "#" + o.material.color.getHexString(),
+      o.material.opacity,
+      false,
+      colors,
+    );
+  });
+}
+function raiseSummit(robot, mass) {
+  // Sample the actual climb rather than drawing a second mast model.
+  require("./lowline/transport-2910.js");
+  const { run } = require("./lowline/climb.js"),
+    model = robot.userData.summit;
+  const parts = model.parts
+    .filter((p) => !mass.removed.includes(p.id))
+    .map((p) => {
+      const dx = mass.shifted.find((r) => p.id === r.id)?.shift || 0;
+      const [x, y, z] = p.work_center || p.center;
+      return { ...p, work_center: [x + dx, y, z] };
+    })
+    .concat(mass.added);
+  const { frames, metrics } = run({
+    level: "high",
+    parts,
+    deployment: LowFeed.mounted(model.deployment),
+  });
+  if (!metrics.success) throw Error("Summit climb did not reach hold");
+  const f = frames.reduce((a, b) => (a.extension > b.extension ? a : b)),
+    inch = 0.0254;
+  const lookup = new Map(parts.map((p) => [p.id, p]));
+  for (const o of robot.children) {
+    const b = lookup.get(o.userData.records?.[0].studyId);
+    if (!b) continue;
+    if (b.hinge) {
+      const pivot = vector(b.hinge[0] * inch, 0, b.hinge[1] * inch);
+      const q = new T.Quaternion().setFromAxisAngle(
+        vector(0, 1, 0),
+        (b.face * f.unfold * Math.PI) / 2,
+      );
+      o.position.sub(pivot).applyQuaternion(q).add(pivot);
+      o.quaternion.premultiply(q);
+    }
+    if (b.face) o.position.x += b.face * f.jaw * inch;
+    if (b.stage) o.position.z += (f.extension * inch * b.stage) / 7;
+    if (b.line || b.tape) {
+      o.position.z += (f.extension * inch) / 2;
+      o.scale.z = 1 + (f.extension * 25.4) / b.size[2];
+    }
+    if (b.spool) o.rotation.y = f.drumRad || 0;
+    if (b.screw) o.rotation.x = f.screwRad || 0;
+  }
+}
+async function installed(robot, bio, arm, add, climb = false) {
+  const file = "../dist/play/2910/" + (bio ? "biobean" : "lowline") + ".bin";
+  const { set, mass } = await globalThis.BeanIntake.mount(
+    T,
+    robot,
+    bio,
+    file,
+    inputs(file),
+  );
+  set(arm);
+  if (climb) raiseSummit(robot, mass);
+  drawInstalled(robot, add);
+}
+async function assembly(key, add) {
+  const {
+    robot: id,
+    arm,
+    deploy = 0,
+    leg = 0,
+  } = stills[key] || { robot: key, arm: key === "strata" ? 0 : 1 };
   if (id === "strata") {
     const model = gzipJson("crystal/onyx-r9.bin");
     // Render the actual travel lock, including both intake pivots and chains.
     require("./crystal/r9.js");
     const robot = globalThis.BeanR9.rig(T, model);
-    robot.updatePose({ deploy: 0 });
+    const mode = key.slice("strata-".length);
+    const motion = require("./crystal/motion.js");
+    robot.updatePose(
+      stills[key]
+        ? motion.sample(mode, stills[key].at * motion.length[mode])
+        : model.home,
+    );
     robot.updateMatrixWorld(true);
     const rows = new Map(model.items.map((r) => [r[0], r]));
     robot.traverse((o) => {
@@ -135,31 +275,7 @@ function assembly(id, add) {
       globalThis.LowFabricated,
       globalThis.LowVendor,
     );
-    robot.updateMatrixWorld(true);
-    accessories(robot, add);
-    for (const o of robot.children) {
-      if (o.userData.accessory) continue;
-      const g = o.geometry,
-        attr = g.attributes;
-      const idx =
-        g.index?.array ??
-        Uint32Array.from({ length: attr.position.count }, (_, i) => i);
-      const colors = attr.color && new Uint32Array(attr.color.count);
-      if (colors) {
-        const c = new T.Color();
-        for (let i = 0; i < colors.length; i++)
-          colors[i] = c.fromBufferAttribute(attr.color, i).getHex();
-      }
-      add(
-        attr.position.array,
-        idx,
-        o.matrixWorld.clone(),
-        "#" + o.material.color.getHexString(),
-        o.material.opacity,
-        false,
-        colors,
-      );
-    }
+    await installed(robot, false, arm, add, key === "summit-climb");
     // 1833 is a decal in the simulator, not a separate solid.
     const numbers = new T.ShapeGeometry(
       typography().generateShapes("1833", 1),
@@ -194,7 +310,10 @@ function assembly(id, add) {
   } else if (id === "reference") {
     const model = gzipJson("dumper-f3/model.json.gz");
     globalThis.BeanPanels.blacken(model.parts);
-    const mounted = pose(model, { fold: 0 });
+    const mounted = pose(model, {
+      fold: stills[key]?.fold || 0,
+      pitch: stills[key]?.pitch || 0,
+    });
     const group = new T.Group();
     for (const p of globalThis.BeanDumperPanels) {
       const i = model.parts.findIndex((q) => q.id === p.mountId),
@@ -214,10 +333,18 @@ function assembly(id, add) {
     });
   } else if (id.startsWith("biobean")) {
     if (id === "biobean" && currentBio === 6.7) {
-      const group = new T.Group();
-      for (const p of globalThis.BeanBioPanels)
-        globalThis.BeanPanels.install(T, group, p, 1);
-      accessories(group, add);
+      const { beanRobot } = play("./bio-model.mjs");
+      const readModel = async (name) =>
+        z.gunzipSync(inputs("../dist/play/" + name + ".bin"));
+      const skin = new T.MeshStandardMaterial({ vertexColors: true });
+      const robot = await beanRobot(
+        { team: 1, bioRevision: currentBio, mouth: arm, deploy, leg },
+        readModel,
+        skin,
+        [],
+        true,
+      );
+      return installed(robot, true, arm, add);
     }
     // Use the full occurrence meshes, including bearings and hardware. The
     // optional play LOD is for six-robot matches only.
@@ -304,19 +431,20 @@ function assembly(id, add) {
 
 // Transparent cutouts fit both light library cards and dark full-size reels.
 // Orthographic framing uses all projected vertices instead of model extents.
-function render(id) {
-  const [azimuth, elevation] = {
-    strata: [-122, 23],
-    biobean: [-65, 18],
-    reference: [-57, 25],
-    relay: [-54, 29],
-    climb: [-38, 26],
-    park: [-52, 31],
-    summit: [-67, 18],
-    capture: [-43, 28],
-    h2: [-53, 26],
-    hopper: [-40, 28],
-  }[id] || [-46, 25];
+async function render(id) {
+  const [azimuth, elevation] = stills[id]?.angle ||
+    {
+      strata: [-122, 23],
+      biobean: [-65, 18],
+      reference: [-57, 25],
+      relay: [-54, 29],
+      climb: [-38, 26],
+      park: [-52, 31],
+      summit: [-67, 18],
+      capture: [-43, 28],
+      h2: [-53, 26],
+      hopper: [-40, 28],
+    }[id] || [-46, 25];
   const az = azimuth * rad,
     el = elevation * rad;
   const eye = vector(
@@ -331,7 +459,7 @@ function render(id) {
   const items = [],
     bounds = new T.Box3();
   let occurrences = 0;
-  assembly(
+  await assembly(
     id,
     (vertices, triangles, matrix, color, alpha = 1, decal = false, colors) => {
       if (!decal) occurrences++;
@@ -614,7 +742,19 @@ function encode(w, h, pixels) {
   ]);
 }
 
-for (const key of process.argv.length > 2 ? process.argv.slice(2) : models) {
-  if (!models.includes(key)) throw Error("Unknown project ID " + key);
-  render(key);
+async function main() {
+  const selected = new Set(
+    process.argv.length > 2 ? process.argv.slice(2) : models,
+  );
+  // A project refresh must also replace its per-animation thumbnails.
+  for (const [key, view] of Object.entries(stills))
+    if (selected.has(view.robot)) selected.add(key);
+  for (const key of selected) {
+    if (!models.includes(key)) throw Error("Unknown project ID " + key);
+    await render(key);
+  }
 }
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

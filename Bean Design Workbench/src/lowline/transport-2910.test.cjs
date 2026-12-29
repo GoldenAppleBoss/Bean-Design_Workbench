@@ -23,7 +23,7 @@ for(const [id,row] of [['nose',0],['toe',1],['mid',2],['capture',5]]){
  near(z*25.4,intake.poses[0][row][1],1e-5)
 }
 assert.equal(intake.poses.length,201)
-assert.equal(intake.parts.length,384)
+assert.equal(intake.parts.length,388)
 const removed=new Set(mass.removed)
 const parts=model.parts.filter(p=>!removed.has(p.id)).map(p=>{
  const delta=mass.shifted.find(s=>s.id===p.id)
@@ -67,6 +67,15 @@ for(const count of [1,2,3,4,5,6]){
   assert.equal(rows.length,paths[lane].length)
   rows.forEach((r,i)=>r.forEach((v,k)=>near(v,paths[lane][i][k])))
  }
+}
+for(const count of [1,6]){
+ const normal=test({count,stowAt:3})
+ assert(normal.metrics.stowedAt&&!normal.metrics.guideFault)
+ for(const frame of normal.frames)if(frame.folding&&frame.arm<.345)
+  assert(frame.guidePhi.every(phi=>Math.abs(phi*180/Math.PI-56)<.5))
+ const jammed=test({count,stowAt:3,fault:'guide'})
+ assert.equal(jammed.metrics.guideFault,'right')
+ assert(jammed.frames.at(-1).arm>.7&&!jammed.metrics.stowedAt)
 }
 for(const fault of ['intake','sensor','launcher']){
  const {metrics:m}=test({fault})

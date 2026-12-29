@@ -12,15 +12,15 @@ footer{flex-direction:column;background:white;border-top:1px solid var(--line);p
 @media(max-width:810px){#side{width:249px}nav button{padding:4px 7px;font-size:12px}header{padding:6px 9px}header strong{font-size:14px}.tools{gap:4px;top:8px;left:8px}.tools>*{padding:4px 7px}#tip{display:none}footer{padding:6px 9px}#graph{height:20px}}
 @media(max-width:690px),(max-height:460px){main{position:relative}#side{position:absolute;right:0;top:0;bottom:0;z-index:2;box-shadow:-5px 0 22px #14274316}#side.collapse{display:none}.tools #settings{display:inline-block}#measure{display:none}#notice{bottom:7px;left:7px;padding:5px 8px}#notice small,.brand .meta{display:none}#side section{padding:10px}header{gap:3px}.line{gap:3px}#clock{font-size:11px}}
 </style>
-</head>
+<style>#pick{width:100%;max-width:100%}#focus button{margin:4px 4px 0 0}dialog::backdrop{background:#13283b77}dialog p{line-height:1.5}#dimensions{font-variant-numeric:tabular-nums;white-space:pre-wrap;font-weight:600}</style></head>
 <body>
-<header><div class="brand"><strong><span>1833</span>Lowline Summit H</strong><div class="meta">Hero Heist · engineering study</div></div>
+<header><div class="brand"><strong><span>1833</span>Lowline Summit H</strong><div class="meta">Intake R2 · engineering study</div></div>
 <nav aria-label="Experiment"><button data-mode="cad">Inspect</button><button data-mode="feed">Pickup &amp; shot</button><button data-mode="high">High</button><button data-mode="medium">Medium</button></nav></header>
 <main><div id="stage">
-<div class="tools"><button id="home">Fit</button><button id="sideView">Side</button><button id="front">Front</button><select id="filter" aria-label="Subsystem"><option value="all">All systems</option><option value="flow">Ball path</option><option value="stock">Supplier CAD</option></select><button id="guards" aria-pressed="false">Open drivetrains</button><button id="cut">Cutaway</button><button id="field">Field</button><button id="settings">Controls</button></div>
+<div class="tools"><button id="home">Fit</button><button id="sideView">Side</button><button id="front">Front</button><select id="filter" aria-label="Subsystem"><option value="all">All systems</option><option value="r2">Intake R2</option><option value="candidate">Intake · catalog references</option><option value="flow">Ball path</option><option value="stock">Supplier CAD</option></select><button id="guards" aria-pressed="false">Open drivetrains</button><button id="cut">Cutaway</button><button id="field">Field</button><button id="settings">Controls</button></div>
 <div id="notice"><b id="phase">Loading CAD…</b><small id="tip">Drag to orbit · Right-drag to pan · Scroll to zoom · Click a part</small></div></div>
 <aside id="side" class="collapse"><section id="setup"></section><section id="readout"></section><section id="focus"></section>
-<section><div class="meta">Review files</div><p>Prototype. The STEP download includes only the deployed intake subassembly.</p><p><a id="bom" download="Lowline-H-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="../../play/2910/REVIEW.md" download>Integration review</a> &nbsp; <a id="step" href="../../play/2910/lowline.step.gz" download>Intake STEP.gz</a></p></section></aside></main>
+<section><div class="meta">Review files</div><p>Intake R2 · 392 solids. STEP includes the deployed intake only. See review for gearbox and fit limits.</p><p><a id="bom" download="Lowline-H-BOM.csv">Part register</a> &nbsp; <a id="trace">Motion CSV</a></p><p><a id="audit" href="../../play/2910/REVIEW.md" download>Integration review</a> &nbsp; <a id="step" href="../../play/2910/lowline.step.gz" download>Intake STEP.gz</a></p></section></aside></main>
 <footer id="transport"><canvas id="graph"></canvas><input type="range" id="track" value="0" min="0" max="1" step="1" aria-label="Frame">
 <div class="line"><button id="first" title="Restart">Reset</button><button id="prev" aria-label="Previous frame">−1f</button><button id="play" class="primary">Play</button><button id="next" aria-label="Next frame">+1f</button>
 <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><button id="loop">Loop</button><span class="grow"></span><span id="measure"></span><span id="clock"></span></div></footer>
@@ -46,13 +46,13 @@ const arch={check,index,wheels,guard:[25.225,26.475,6.36,7.36],nose:[23.89,7.38,
  slope:[-6.5601,10.21136,-8.1601,11.13536],plate:[12.39,8.94,15.31,7.58],target:[-157.18,46,10]}
 // The CAD Y axis runs across the robot. Inertia about J from mounted meshes.
 function mounted(original){
- const [kg,mx,mz,J]=[7.625407618530355,1.8777086990843843,-0.17941558986338085,0.5990086215927914],th=124.8*rad
+ const [kg,mx,mz,J]=[7.552388159282284,1.8543216465472674,-0.1748483372913563,0.5911570587841115],th=124.8*rad
  const [pivot,nose,toe,mid,tie,box]=[[273.6227915988823, 216.91417608642226], [610.0802856388875, 191.79002248821675], [475.7842751633217, 35.22320857401182], [435.43417614701, 84.06061236837667], [353.5809309100526, 199.75218743359602], [613.6470532744783, 248.8352300236884], [434.32822421499304, 217.25602096163135]]
  const p=([x,z],r)=>[x/25.4,z/25.4,r/25.4]
  const contact={...original.contact,nose:p(nose,26.9875),toe:p(toe,17.4625),mid:p(mid,17.4625),
   tie:p(tie,6.875),capture:p([556,326.32746228],26.9875),meter:p([199.96,447],22.606),
   foldPivot:[pivot[0]/25.4,pivot[1]/25.4,124.8],bands:{},
-  roof:[153/25.4,175/25.4,...original.contact.roof.slice(2)],
+  roof:[153/25.4,175/25.4,-169/25.4,...original.contact.roof.slice(3)],rearRoof:[-68.58/25.4,26/25.4,...original.contact.roof.slice(2)],
   guard:[box[0]/25.4-1,box[0]/25.4+1,box[1]/25.4-1,box[1]/25.4+1]}
  const table=Array.from({length:201},(_,i)=>{
    const t=(1-i/200)*th
@@ -87,6 +87,7 @@ function run(opts={}){
  let lastExit=-Infinity,travel=0,clearFor=0,folding=false,stowLocked=false
  let now=0,bus=o.pack,supply=o.other,rollK=0,arm=0,armW=0,armAmps=0,stage='Deploy',aborted=false,
   gate=0,flap=[0,0],slideW=[0,0],slideLoad=[0,0],servoA=0,open=[0,0],release=false,ready=false,armedAt=null,settled=0,stop=0,trip=false
+ stats.escapes=[]
  const log=(type,id=null,x=null)=>events.push({t:+now.toFixed(5),type,id,x})
  function motor(a){
   const speed=a.w*a.ratio, ef=12*speed/a.free, c=(12/a.st),
@@ -115,7 +116,7 @@ function run(opts={}){
  // blade and horn has the following mass properties about the 590,152 mm
  // hinge. Estimate both servos with the existing 7.4 V gate actuator data.
  // The shaft angle is measured CCW in the X,Z plane relative to the arm.
- const guideStroke=56*rad,blade={kg:.0413567021,x:-.0564146964,z:-.00207025754,J:.000253036198}
+ const outline=[[6.13140191,9.978],[6.13140191,5.71631976],[6.13201517,5.6954819],[6.13385282,5.67471618],[6.1369085,5.65409446],[6.14117164,5.63368813],[6.14662748,5.61356784],[6.15325713,5.59380322],[6.16103765,5.57446269],[6.1699421,5.5556132],[6.17993966,5.53731999],[6.19099572,5.5196464],[6.20307201,5.50265359],[6.21612674,5.48640038],[6.2301147,5.47094305],[6.24498749,5.45633508],[6.26069362,5.44262705],[6.27717872,5.42986641],[10.42529086,2.40981115],[10.46652462,2.38392779],[10.51091709,2.36394081],[10.55763023,2.35022752],[10.60578216,2.34304681],[10.65446387,2.34253424],[10.70275632,2.34869948],[10.74974785,2.36142615],[10.79455132,2.38047399],[10.83632093,2.4054834],[10.87426814,2.43598226],[10.90767658,2.4713948],[10.93591554,2.51105249],[10.95845193,2.55420666],[10.9748603,2.60004264],[10.98483089,2.64769512],[10.98817546,2.6962645],[10.98817546,6]],guideStroke=56*rad,blade={"kg":0.041438855791853135,"x":-0.056268614595472485,"z":-0.0015912594976198722,"J":0.00025106343631597016}
  const guides=[-1,1].map(()=>({phi:guideStroke,w:0,relative:0,demand:0,A:0,Nm:0}))
  const gx=.590-px*inch,gz=.152-pz*inch
  let hx=0,hz=0,hvx=0,hvz=0
@@ -128,6 +129,11 @@ function run(opts={}){
   const desired=guideStroke*clamp((1-arm)/.62,0,1)
   let amps=0
   for(const u of guides){
+   // Single jammed horn on return. Its angle stays fixed relative to the head.
+   if(folding&&f==='guide'&&u===guides[0]){
+    u.relative=0;u.w=-armW;u.A=0;u.Nm=0
+    continue
+   }
    const theta=(1-lastArm)*fold.th+u.phi
    const ct=Math.cos(theta),st=Math.sin(theta)
    const x=ct*blade.x-st*blade.z,z=st*blade.x+ct*blade.z
@@ -168,6 +174,10 @@ function run(opts={}){
   const rx=b.vx-ux+R*(b.wz*ny-b.wy*nz), ry=b.vy-uy+R*(b.wx*nz-b.wz*nx), rz=b.vz-uz+R*(b.wy*nx-b.wx*ny),
    vn=rx*nx+ry*ny+rz*nz, normal=Math.max(0,inch*(stiff*depth-damp*vn))
   if(!normal)return
+  if(id==='rear roof'||id==='roof'){
+   stats.peakKeeperN=Math.max(stats.peakKeeperN||0,normal)
+   stats.peakKeeperMm=Math.max(stats.peakKeeperMm||0,depth*25.4)
+  }
   if(a===head||a===counter&&id!=='tie')stats.firstRollerAt??=now
   const tx=rx-nx*vn,ty=ry-ny*vn,tz=rz-nz*vn, speed=Math.sqrt(tx*tx+ty*ty+tz*tz)
   // Regularised Coulomb friction, bounded by effective tangential mass.
@@ -230,6 +240,12 @@ function run(opts={}){
   contact(b,id,A/d,0,B/d,R+t-d,ux+(a?a.w*sx:0),0,uz+(a?a.w*sz:0),mu,7900,29,a,sx,sz)
  }
  function wall(b,id,y,x,X){
+   if(b.held && id!=='splitter'){
+    const dx=b.x-clamp(b.x,-171.958/25.4,258.826/25.4),dy=b.y-Math.sign(y)*204.978/25.4,
+          dz=b.z-clamp(b.z,268.478/25.4,390.398/25.4),d=Math.hypot(dx,dy,dz)||.001
+    if(d<R+1.3335/25.4)contact(b,id,dx/d,dy/d,dz/d,R+1.3335/25.4-d,0,0,0,.12,6900,23)
+    return
+   }
    const dx=b.x-clamp(b.x,x,X),dy=b.y-y,d=Math.sqrt(dx*dx+dy*dy)||.001
    if(d<R+.05)contact(b,id,dx/d,dy/d,0,R+.05-d,0,0,0,.12,6900,23)
  }
@@ -238,20 +254,26 @@ function run(opts={}){
  const roof=arch.roof
  if(!Array.isArray(roof)||roof.length!==6||!roof.every(Number.isFinite)||
     [0,2,4].some(i=>roof[i]>=roof[i+1]))throw Error('Hopper roof CAD bounds required')
- function keeper(b){
-   const [x,X,y,Y,z,Z]=roof
-   const dx=b.x-clamp(b.x,x,X),dy=b.y-clamp(b.y,y,Y),dz=b.z-clamp(b.z,z,Z)
+ function keeper(b,box,id){
+   const [x,X,y,Y,z,Z]=box
+   let dx=b.x-clamp(b.x,x,X),dy=b.y-clamp(b.y,y,Y),dz=b.z-clamp(b.z,z,Z)
+   if(id==='rear roof' && b.x>-17/25.4 && Math.abs(b.y)>142/25.4 && Math.abs(b.y)<182/25.4){
+    // Closest point in the relief. Ignore the small R3 root fill conservatively.
+    const edge=Math.abs(b.y)<162/25.4?142/25.4:182/25.4
+    const offset=b.y-Math.sign(b.y)*edge,back=b.x+17/25.4
+    if(back*back<dx*dx+offset*offset)dx=back;else dy=offset
+   }
    const d2=dx*dx+dy*dy+dz*dz
    if(d2>=R*R)return
    if(d2>1e-16){
      const d=Math.sqrt(d2)
-     contact(b,'roof',dx/d,dy/d,dz/d,R-d,0,0,0,.13,7900,29)
+     contact(b,id,dx/d,dy/d,dz/d,R-d,0,0,0,.13,7900,29)
    }else{
      // A penetrated center in an adverse test must be ejected through
      // its nearest face, not treated as a zero-force contact.
      const gaps=[b.x-x,X-b.x,b.y-y,Y-b.y,b.z-z,Z-b.z]
      const i=gaps.indexOf(Math.min(...gaps))
-     contact(b,'roof',+(i===1)-(i===0),+(i===3)-(i===2),+(i===5)-(i===4),R+gaps[i],0,0,0,.13,7900,29)
+     contact(b,id,+(i===1)-(i===0),+(i===3)-(i===2),+(i===5)-(i===4),R+gaps[i],0,0,0,.13,7900,29)
    }
  }
  function colliders(b,drive){
@@ -275,9 +297,23 @@ function run(opts={}){
      const localX=hx+ct*(Xhead-hx)+st*(Zhead-hz),localZ=hz-st*(Xhead-hx)+ct*(Zhead-hz)
      const speed=-(guide?.relative||0)
      const x0=12.6,y0=8.07,dx=10.7,dy=2.5
-     const u=clamp(((localX-x0)*dx+(sign*b.y-y0)*dy)/(dx*dx+dy*dy),front?.558:.3,front?1:.500)
-     const Z=clamp(localZ,front?10-8*u:9.1,front?15-9*u:16-10*u)
-     const x=localX-x0-u*dx,y=b.y-sign*(y0+u*dy),z=localZ-Z
+     let u=clamp(((localX-x0)*dx+(sign*b.y-y0)*dy)/(dx*dx+dy*dy),front?.558:.3,front?1:.500)
+     let Z=clamp(localZ,front?10-8*u:9.1,front?15-9*u:16-10*u)
+            // Closest point on the rounded guide center plane, in inches.
+       if(front && (u<.592 || u>.935) && localZ<10-8*u+.82){
+        const span=Math.hypot(dx,dy),U=((localX-x0)*dx+(sign*b.y-y0)*dy)/span
+        let best=Infinity,inside=true,cu,cz
+        for(let i=0;i<outline.length;i++){
+         const [px,pz]=outline[i],[qx,qz]=outline[(i+1)%outline.length]
+         const vx=qx-px,vz=qz-pz,rx=U-px,rz=localZ-pz
+         if(vx*rz-vz*rx<0)inside=false
+         const t=clamp((vx*rx+vz*rz)/(vx*vx+vz*vz),0,1)
+         const dd=(rx-vx*t)**2+(rz-vz*t)**2
+         if(dd<best){best=dd;cu=px+t*vx;cz=pz+t*vz}
+        }
+        if(!inside){u=cu/span;Z=cz}else{u=U/span;Z=localZ}
+       }
+       const x=localX-x0-u*dx,y=b.y-sign*(y0+u*dy),z=localZ-Z
      const dist=Math.hypot(x,y,z)||1e-6
      const a=ct*x-st*z,q=st*x+ct*z
      const dxh=Xhead-hx-a,dzh=Zhead-hz-q
@@ -302,13 +338,8 @@ function run(opts={}){
    seg(b,'belt',9.52,10.29975,-6.89,10.29975,.03525,.87,a,.65975)
    seg(b,'idler',9.52,10.29975,10.16,9.65,.03525,.65,a,-.65975)
    seg(b,'pressure leaf',122/25.4,434/25.4,166/25.4,439/25.4,1.4/25.4,.52)
-   keeper(b)
-   // Rear roof remnant after the front cutback.
-   if(b.x< -17/25.4+R){
-     const dx=b.x-clamp(b.x,-2.7,-17/25.4),dz=b.z-clamp(b.z,roof[4],roof[5])
-     const d=Math.hypot(dx,dz)||1e-6
-     if(d<R)contact(b,'rear roof',dx/d,0,dz/d,R-d,0,0,0,.13,7900,29)
-   }
+   keeper(b,roof,'roof')
+   keeper(b,arch.rearRoof,'rear roof')
    seg(b,'leaf',-5.62,o.ceiling||17.23,-1.7,o.ceiling||17.23,.055,.52)
    if(b.z>8){wall(b,'fence R',-8.07,-6.8,12.6);wall(b,'fence L',8.07,-6.8,12.6);wall(b,'splitter',0,-6.77,-2.4)
     const dx=b.x+1.84,dy=b.y,d=Math.hypot(dx,dy)||.001,r=.53
@@ -360,6 +391,18 @@ function run(opts={}){
   if(now>=o.stowAt&&!folding){
    if(clearFor>=.080){folding=true;stowLocked=false;stats.foldStart=now;log('Stow permitted')}
    else if(!stowLocked){stowLocked=true;stats.lockAt=now;log('Stow inhibited')}
+  }
+  // Each blade must track before entering the chassis. Stop the study on
+  // loss of clearance permissive. This is not a model of a physical brake.
+  if(folding){
+   const target=guideStroke*clamp((1-arm)/.62,0,1)
+   const fault=guides.findIndex(u=>!Number.isFinite(u.phi)||Math.abs(target-u.phi)>5*rad||
+    (arm<.345&&Math.abs(guideStroke-u.phi)>.5*rad))
+   if(fault>=0){
+    stowLocked=true;stats.lockAt=now;stats.guideFault=fault===0?'right':'left'
+    stage='Guide tracking fault';log('Return inhibited · '+stats.guideFault+' guide')
+    sample();break
+   }
   }
   const n=fold.table.length-1,i=Math.min(n-1,Math.floor(n*arm)),t=n*arm-i
   const [j0,t0]=fold.table[i],[j1,t1]=fold.table[i+1]
@@ -471,6 +514,10 @@ function run(opts={}){
     Object.assign(stats.shots.find(x=>x.id===b.id),{hit,height,y})
     log(hit?'Through opening':'Miss',b.id,height)
    }else if(b.shot&&b.z<R){b.done=true;stats.misses++;log('Short',b.id,b.x)}
+   if(b.held&&!b.shot&&!b.escaped){
+    const path=b.x>10.2?'reverse':b.z>17.755?'over roof':Math.abs(b.y)>8.07?'side':!release&&b.x< -9.36?'rear gate':b.z<9?'under floor':null
+    if(path){b.escaped=true;stats.escapes.push({id:b.id,t:now,path,x:b.x,y:b.y,z:b.z});log('Escape '+path,b.id,b.x)}
+   }
    if(o.trace)o.trace(h,now,b,arm,armW)
   }
   stats.peakServoA=Math.max(stats.peakServoA||0,servoA)
@@ -488,7 +535,7 @@ function run(opts={}){
   if(rollK)sample()
   if(balls.every(b=>b.done)&&(o.stowAt==null||stats.stowedAt))break
  }
- stats.duration=now;stats.status=trip?'Brownout':stats.hits===o.count?'All through':stats.exits===o.count?'Miss':stats.taken<o.count?'Pickup incomplete':!release?'Hold':'Feed incomplete'
+ stats.duration=now;stats.status=stats.guideFault?'Guide tracking fault':trip?'Brownout':stats.hits===o.count?'All through':stats.exits===o.count?'Miss':stats.taken<o.count?'Pickup incomplete':!release?'Hold':'Feed incomplete'
  if(frames.at(-1).t!==now)sample()
  return {frames,metrics:stats,events,options:o}
 }
@@ -1482,12 +1529,17 @@ return shared.viewer};
 ;(()=>{
 'use strict'
 const packs=new Map()
-async function load(T,url){
- const embed=document.getElementById('intake-data')?.textContent.trim()
+async function load(T,url,bytes){
  const read=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
- const res=embed?new Response(read(embed,Uint8Array)):await fetch(url)
- if(!res.ok)throw Error('Intake geometry unavailable ('+res.status+')')
- const bytes=new Uint8Array(await res.arrayBuffer())
+ if(bytes==null){
+  const embed=globalThis.document?.getElementById('intake-data')?.textContent.trim()
+  if(embed)bytes=read(embed,Uint8Array)
+  else{
+   const res=await fetch(url)
+   if(!res.ok)throw Error('Intake geometry unavailable ('+res.status+')')
+   bytes=new Uint8Array(await res.arrayBuffer())
+  }
+ }
  const stream=new Response(bytes).body
  const data=await new Response(bytes[0]===31&&bytes[1]===139?stream.pipeThrough(new DecompressionStream('gzip')):stream).json()
  for(const part of data.parts){
@@ -1500,9 +1552,20 @@ async function load(T,url){
  }
  return data
 }
-async function mount(T,root,bio,url){
- if(!packs.has(url))packs.set(url,load(T,url).catch(e=>{packs.delete(url);throw e}))
- const spec=await packs.get(url)
+function lowlineFinish(name,stock){
+ const [color,metalness,roughness]=/Kraken/.test(stock)?[0x283440,.45,.32]:
+  /servo estimate/.test(stock)?(/spline/.test(name)?[0x9f885e,.71,.35]:[0x33383d,.14,.53]):
+  /bearing/.test(stock)?[0x8795a6,.72,.23]:
+  /belt|tread|traction sleeve/i.test(name)?[0x25292c,.01,.89]:
+  stock==='polycarbonate'?[0x70bbca,.04,.27]:stock==='polymer'?[0x282f36,.04,.82]:
+  stock==='steel'?[0x778799,.52,.37]:[0xc4cbd1,.41,.36]
+ return {color,metalness,roughness,side:2}
+}
+// Offline renders pass the exact .bin bytes. A supplied pack must never
+// replace or be shadowed by another revision in the browser URL cache.
+async function mount(T,root,bio,url,bytes){
+ if(bytes==null&&!packs.has(url))packs.set(url,load(T,url).catch(e=>{packs.delete(url);throw e}))
+ const spec=await (bytes==null?packs.get(url):load(T,url,bytes))
  const moving=[],old=[],replaced=[],obsolete=new Set()
  if(!bio)for(const part of root.userData.summit.parts){
   const id=part.id
@@ -1522,7 +1585,14 @@ async function mount(T,root,bio,url){
   const right=id==='Q1',ys=[-192.405,192.405]
   const profile=(x0,x1,y0,y1,holes)=>{
     const shape=new T.Shape()
-    shape.moveTo(x0,y0);shape.lineTo(x1,y0);shape.lineTo(x1,y1);shape.lineTo(x0,y1);shape.closePath()
+    shape.moveTo(x0,y0);shape.lineTo(x1,y0)
+    if(id==='H-roof' && x1===26)for(const y of [-182,142]){
+     shape.lineTo(26,y);shape.lineTo(-14,y)
+     shape.absarc(-14,y+3,3,-Math.PI/2,-Math.PI,true)
+     shape.lineTo(-17,y+37);shape.absarc(-14,y+37,3,Math.PI,Math.PI/2,true)
+     shape.lineTo(26,y+40)
+    }
+    shape.lineTo(x1,y1);shape.lineTo(x0,y1);shape.closePath()
     for(const [x,y,d] of holes){
      if(Math.min(x-x0,x1-x,y-y0,y1-y)<d/2)throw Error('Keeper fastener outside stock')
      const bore=new T.Path()
@@ -1532,9 +1602,9 @@ async function mount(T,root,bio,url){
     return shape
   }
   const rail=id==='Q1'||id==='Q64'
-  const stock=rail?[profile(-70.104,245,right?-201.676:184.15,right?-184.15:201.676,[-30.48,166.55].map(x=>[x,right?ys[0]:ys[1],5.159375]))]:[
-    profile(-68.58,-17,-200.025,200.025,[...ys.map(y=>[-30.48,y,6.35]),[-46.736,0,6.9]]),
-    profile(153,175,-200.025,200.025,ys.map(y=>[166.55,y,6.35]))
+  const stock=rail?[profile(-70.104,245,right?-201.676:184.15,right?-184.15:201.676,[-30.48,right?143:166.55].map(x=>[x,right?ys[0]:ys[1],5.159375]))]:[
+    profile(-68.58,26,-200.025,200.025,[...ys.map(y=>[-30.48,y,6.35]),[-46.736,0,6.9]]),
+    profile(153,175,-169,200.025,[[166.55,ys[1],6.35]])
   ]
   return new T.ExtrudeGeometry(stock,{depth:rail?2.794:3.175,bevelEnabled:false,curveSegments:32}).translate(0,0,rail?413.258:447.802).scale(.001,.001,.001)
  }
@@ -1643,9 +1713,15 @@ async function mount(T,root,bio,url){
   g.translate(offset*.001,0,0)
   if(bio&&+id>=5077&&+id<=5084)g=entrySensor(id,g)
   const a=o.userData.records[0]
-  const item=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,color:0xbfc6ce}))
+  const item=new T.Mesh(g,new T.MeshStandardMaterial(!bio&&id==='H-roof'?{color:0x81bfce,transparent:true,opacity:.47,depthWrite:false,metalness:.02,roughness:.24,side:T.DoubleSide}:{side:T.DoubleSide,color:0xbfc6ce}))
   item.userData.records=[{...a,label:'Revised · '+a.label}]
   item.name=o.name
+  if(!bio&&['Q1','Q64','H-roof'].includes(id)){
+   const weight=spec.mass.added.find(p=>p.id===id)
+   const label=id==='H-roof'?'R2 rear and front keeper sheets':id==='Q1'?'R2 right keeper rail':'R2 left keeper rail'
+   Object.assign(item.userData.records[0],{label,installedIntake:true,mat:weight.material,g:weight.kg*1000,
+    review:['Keeper geometry in the deployed R2 intake STEP.','','']})
+  }
   if(bio&&+id>=5079&&+id<=5084){
     item.name=[5079,5082].includes(+id)?'Entry post 10-32 tapped':[5080,5083].includes(+id)?'Entry countersunk shim':'Entry 10-32 flat head'
     item.userData.records[0].label=item.name
@@ -1702,7 +1778,8 @@ async function mount(T,root,bio,url){
    }
 
    if(/^H-(cross1|1[LR])/.test(id))old.push(o)
-   if(/^H-(cross2|2[LR])/.test(id))fixed(o,-43)
+   if(id==='H-cross2')old.push(o)
+   if(/^H-2[LR]/.test(id))fixed(o,id.startsWith('H-2R')?-66.55:-43)
   }
  })
  // 5085 has an uninterrupted opening at the ToF beam centre. Clamp each
@@ -1732,11 +1809,22 @@ async function mount(T,root,bio,url){
   const color=!custom?(/belt|sleeve/.test(label)?0x27292b:0xbcc3c7):
    (bio?/belt|tread|sleeve|pitch envelope/i:/belt/i).test(label)?(bio?0x29292a:0x24272c):
    /bearing|axle|collar|head/i.test(label)?0x777f89:0xbcc3c7
-  const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color,side:custom?T.DoubleSide:T.FrontSide}))
   const p=weights.get(key)
+  const finish=bio?{color,side:custom?T.DoubleSide:T.FrontSide}:lowlineFinish(label,p?.material)
+  const o=new T.Mesh(geometry,new T.MeshStandardMaterial(finish))
   o.name=label;o.userData.mount=!!custom
-  o.userData.records=[{start:0,studyId:key,label,assembly:custom?'Transfer and drives':'Intake linkage',
+  o.userData.records=[{start:0,studyId:key,label,installedIntake:true,assembly:custom?'Transfer and drives':'Intake linkage',
    link:group,joint:group==='fixed'?null:'intake',mat:p?.material,g:p?.kg!=null?p.kg*1000:undefined}]
+  // Only the native supplier bodies share the catalog reference. The
+  // cartridge, carriers, horns and fasteners remain engineered parts.
+  if(!bio&&key.startsWith('R2-')){
+   const ref=label.includes('WCP-0941')?'X44':label.includes('REV-41-3336')?'gateServo':null
+   const v=ref&&globalThis.LowVendor?.spec?.[ref]
+   if(v)Object.assign(o.userData.records[0],{
+    source:'Supplier CAD',sku:v.sku,sha256:v.sha256,
+    review:[ref==='X44'?'Original motor CAD, mounted without scaling.':'Original servo exterior split at the output neck for motion.',v.sku+' · '+v.name,v.source]
+   })
+  }
   root.add(o);moving.push({o,group,spin})
  }
  const a=spec.poses?.[0],angle=([x,z],[u,w])=>Math.atan2(w-z,u-x)
@@ -1917,9 +2005,37 @@ for(const {o,b,pos} of entries){
  inchEntries.add(o);o.position.copy(pos)
  o.traverse(m=>{if(m.isMesh)m.userData.records=[{studyId:b.id,label:b.label,assembly:b.role}]})
 }
-const {set:drivePose,mass:mountedMass}=await globalThis.BeanIntake.mount(T,mountRoot,false,'../../play/2910/lowline.bin')
+const {set:drivePose,mass:mountedMass}=await globalThis.BeanIntake.mount(T,mountRoot,false,'../../play/2910/lowline.bin?v=lowline-r2')
 // Replace removed mass and shift the retained centers. Keep the original
 // mass for trimmed parts as a conservative estimate for the lift solver.
+// One register row per STEP solid. The host displays both keeper sheets in one mesh.
+const installedWeights=new Map(mountedMass.added.map(p=>[p.id,p.material]))
+const register=mountedMass.register.map(([key,name],i)=>{
+ const material=installedWeights.get(key)
+ let route=/^2910/.test(name)?'Adapted donor part':'Fabricated or adapted',sku='',source='',sha256='',note='Confirm dimensions, stock and drawing before ordering.'
+ let product=/WCP-0941/.test(name)?'X44':/REV-41-3336/.test(name)?'gateServo':material==='Kraken X60'?'X60':''
+ if(product){
+  const v=LowVendor.spec[product]
+  ;({sku,source,sha256}=v)
+  route=product==='X60'?'Motor family · confirm variant':'Installed supplier CAD'
+  note=product==='X44'?'Factory body and terminal. Internal gearing and wiring are unresolved.':product==='gateServo'?'Unscaled REV case and moving output. Qualify horn retention and wire clearance.':'Envelope only. Confirm mating geometry.'
+ }else if(/6900| W bearing [12]|6803|T takeup bearing/.test(name)){
+  sku=name.includes('6803')?'6803':name.includes('takeup')?'6705':'6900'
+  route='Bearing size · supplier pending'
+  note=({6900:'10 × 22 × 6',6803:'17 × 26 × 5',6705:'25 × 32 × 4'})[sku]+' mm bore, OD, width. Confirm seals, tolerance and rating.'
+ }else if(name.includes('forward blade')){
+  route='Polycarbonate guide';note='9 mm lower corner radii. Verify bond pads and normal thickness.'
+ }else if(/screw|nut|washer|bolt|fastener/i.test(name)){
+  route='Fastener candidate';note='Verify mating thread, grip length, engagement and head clearance.'
+ }else if(/belt|chain|pulley/i.test(name)){
+  route='Transmission candidate';note='Confirm pitch, width, tension and hub fit.'
+ }else if(/envelope|allowance/i.test(name)){
+  route='Packaging estimate';note='Requires detailed design and fit verification.'
+ }
+ return {key,name,order:i+1,material,route,sku,source,sha256,note}
+})
+const intakeParts=new Map(register.map(row=>[row.key,row]))
+
 const discarded=new Set(mountedMass.removed)
 const loaded=model.parts.filter(p=>!discarded.has(p.id)).map(p=>{
  const dx=mountedMass.shifted.find(q=>q.id===p.id)?.shift
@@ -1944,7 +2060,7 @@ for(const o of mountRoot.children){
  const prev=installed.get(id)
  if(!prev)throw Error('Unregistered part '+id)
  const size=new T.Box3().setFromBufferAttribute(o.geometry.attributes.position).getSize(new V()).multiplyScalar(1000).toArray()
- const b={...prev,label:rec.label,role:prev.role||'intake',size,material:prev.material||'Modified plate'}
+ o.userData.assembly=id;const b={...prev,intake:intakeParts.get(id),label:rec.label,role:prev.role||'intake',size,material:prev.material||'Modified plate'}
  const e={o,b,pos:unit(prev.center),mounted:true}
  entries.push(e);byId.set(id,e)
 }
@@ -2021,7 +2137,7 @@ function apply(){
  for(const {mount} of guards)mount.visible=filter==='all'&&$('guards')?.getAttribute('aria-pressed')!=='true'
  for(let e of entries){
   let {o,b,pos,u,base,wheel}=e
-  o.visible=(!cut||!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter===b.role||filter==='stock'&&b.vendor||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
+  o.visible=(!cut||!['H-roof','Q13'].includes(b.id))&&(filter==='all'||filter==='r2'&&b.intake||filter==='candidate'&&b.intake?.sku||filter===b.role||filter==='stock'&&(b.vendor||b.intake?.route==='Installed supplier CAD')||filter==='flow'&&['intake','transfer','score','hopper','capture'].includes(b.role))
   if($('guards')?.getAttribute('aria-pressed')==='true'&&(b.shield||['cheekL','cheekR','i188','Hinge-L-root','Hinge-R-root'].includes(b.id)))o.visible=false
   if(e.mounted)continue
   o.position.copy(pos);o.quaternion.identity();o.scale.set(1,1,1)
@@ -2086,10 +2202,94 @@ function graph(){
 }
 const metric=(label,x)=>'<div><small>'+label+'</small><strong>'+x+'</strong></div>'
 const row=(label,x)=>'<div class="row"><span>'+label+'</span><b>'+x+'</b></div>'
+// Compare one sourcing candidate at a time. Both meshes use inches.
+const candidates=new Map(),partsByOrder=register
+const overlay=document.createElement('dialog')
+overlay.style.cssText='border:1px solid #b9c9d6;border-radius:14px;padding:18px;width:min(720px,90vw);max-height:89vh;color:#123456'
+overlay.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between"><strong>Catalog comparison · same scale</strong><button id="dismiss">Close</button></div><p id="current"></p><select aria-label="Catalog item" id="vendorChoice" style="width:100%;max-width:100%"></select><canvas id="compareCanvas" style="width:100%;touch-action:none;cursor:grab"></canvas><div id="dimensions"></div><p>Drag to rotate. Bounds use each model’s original axes. Confirm shaft, mounts, clearance and load before substitution.</p><button id="assign">Record candidate</button> <button id="unset">Clear candidate</button> <button id="exportCandidates">Save choices CSV</button><p id="status" role="status"></p>'
+document.body.append(overlay)
+const ui=id=>overlay.querySelector('#'+id)
+const choices=ui('vendorChoice')
+for(const [id,s] of Object.entries(LowVendor.spec))choices.add(new Option(s.sku+' · '+s.name,id))
+let renderer,redraw
+ui('dismiss').onclick=()=>overlay.close()
+ui('exportCandidates').onclick=()=>{
+ const rows=[['STEP order','component','candidate','vendor CAD SHA256','review'],...partsByOrder.map(a=>{
+  const picked=LowVendor.spec[candidates.get(a.order)]
+  return [a.order,a.name,picked?.sku||a.sku,picked?.sha256||a.sha256,picked?'Proposed only, fit unverified':a.route]
+ })]
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
+ a.download='Lowline-R2-candidates.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function compare(e,part){
+ const cv=ui('compareCanvas')
+ let geometry=e.o.geometry
+ if(part.key==='H-roof'){
+  // The host renders the two sheets as one non-indexed extrusion.
+  const pos=geometry.attributes.position,vertices=[]
+  for(let i=0;i<pos.count;i+=3){
+   if((pos.getX(i)<.1)!==(part.order===214))continue
+   for(let j=i;j<i+3;j++)vertices.push(pos.getX(j),pos.getY(j),pos.getZ(j))
+  }
+  geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geometry.computeVertexNormals()
+ }
+ if(!renderer){
+  renderer=new T.WebGLRenderer({canvas:cv,antialias:true})
+  renderer.setSize(1200,538,false)
+ }
+ choices.value=candidates.get(part.order)||Object.keys(LowVendor.spec).find(k=>LowVendor.spec[k].sku===part.sku)||'bearing'
+ ui('current').textContent='STEP '+part.order+' · '+part.name+'   /   '+part.route
+ function status(){const v=LowVendor.spec[candidates.get(part.order)];ui('status').textContent=v?v.sku+' recorded for this session. Export before closing the page.':'No manual choice. Selections do not change the installed CAD.'}
+ status()
+ ui('assign').onclick=()=>{candidates.set(part.order,choices.value);status()}
+ ui('unset').onclick=()=>{candidates.delete(part.order);status()}
+ let yaw=.6,tilt=.36
+ const dim=v=>v.toArray().map(x=>(x*25.4).toFixed(1)).join(' × ')
+ let prior=[]
+ function display(){
+  for(const m of prior)m.dispose()
+  prior=[]
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,1000)
+  scene.background=new T.Color(0xf2f6fa)
+  scene.add(new T.HemisphereLight(0xffffff,0xa3acbc,2))
+  const lamp=new T.DirectionalLight(0xffffff,2.3);lamp.position.set(2,4,5);scene.add(lamp)
+  const installed=new T.Mesh(geometry,e.o.material.clone())
+  installed.scale.setScalar(1/.0254)
+  const vendor=LowVendor.make(T,choices.value)
+  const sizes=[],pairs=[installed,vendor].map(obj=>{
+   obj.traverse(o=>{if(o.isMesh)prior.push(o.material)})
+   const bounds=new T.Box3().setFromObject(obj)
+   sizes.push(bounds.getSize(new T.Vector3()))
+   obj.position.sub(bounds.getCenter(new T.Vector3()))
+   const pivot=new T.Group();pivot.add(obj);scene.add(pivot);return pivot
+  })
+  const span=Math.max(...sizes.map(s=>s.length()))*1.06
+  camera.top=span/2;camera.bottom=-span/2;camera.right=span*600/538;camera.left=-camera.right
+  camera.position.z=220;camera.updateProjectionMatrix()
+  ui('dimensions').textContent='Left · '+dim(sizes[0])+' mm     /     Right · '+dim(sizes[1])+' mm'
+  redraw=()=>{pairs.forEach((p,i)=>{p.position.x=(i-.5)*span*1.08;p.rotation.set(tilt,yaw,0)});renderer.render(scene,camera)}
+  redraw()
+ }
+ cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId)
+ cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.009;tilt+=e.movementY*.009;redraw()}}
+ choices.onchange=display
+ overlay.onclose=()=>{for(const m of prior)m.dispose();if(geometry!==e.o.geometry)geometry.dispose()}
+ overlay.showModal();display()
+}
+
 function select(e){
  focus=e
- const b=e?.b,v=b&&stock(b)
- $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(v?(v.source.startsWith('https:')?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a>':'<strong>'+v.sku+'</strong>')+'<p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ const b=e?.b,v=b&&stock(b),part=b?.intake
+ $('focus').innerHTML=b?'<div class="meta">'+b.role+' / '+b.id+'</div><h2>'+b.label+'</h2>'+(part?'<p><strong>'+part.route+'</strong></p><p>'+(part.sku?part.sku+' · ':'')+part.note+'</p><p>'+part.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm</p>':v?(v.source.startsWith('https:')?'<a href="'+v.source+'" target="_blank" rel="noopener">'+v.sku+' ↗</a>':'<strong>'+v.sku+'</strong>')+'<p>'+v.name+'</p><p>'+v.geometry+'</p>':'<p>'+b.material+' · '+b.size.map(t=>fmt(t)).join(' × ')+' mm envelope</p>')+row('Mass estimate',fmt(b.kg*1000,0)+' g')+'<button id="clear">Deselect</button>':'<div class="meta">Part inspection</div><p>Click a part to see its source, stock number and mass allowance.</p>'
+ if(part)for(const row of register.filter(a=>a.key===b.id)){
+  const btn=document.createElement('button')
+  btn.textContent='Compare vendor CAD · '+row.order
+  btn.onclick=()=>compare(e,row)
+  $('focus').append(btn)
+ }
  if(b)$('clear').onclick=()=>select(null)
  apply()
 }
@@ -2124,7 +2324,7 @@ function result(c){
  $('track').max=c.frames.length-1
  $('readout').innerHTML='<div class="meta">Live telemetry</div><div class="metrics" id="live"></div><div class="meta">Run summary</div>'+
  (climb()?row('Result',s.outcome)+row('Settled hold',s.holdS?fmt(s.holdS,2)+' s':'—')+row('Peak line pull',fmt(s.peakTensionN,0)+' N')+row('Maximum drop',fmt(s.maxDropIn,2)+' in')+row('Test load',fmt(s.massKg)+' kg'):
- row('Result',s.status)+(c.options.stowAt?row('Return',s.stowedAt?'Stowed at '+fmt(s.stowedAt,2)+' s':s.lockAt?'Locked open':'No request reached'):'')+(s.alternate?row('Sensor fallback','Alternating'):'')+row('Through opening',s.hits+' / '+c.options.count)+row('Last exit',s.shots.length?fmt(s.shots.at(-1).t,2)+' s':'—')+row('Contact deflection',fmt(s.peakCompressionMm)+' mm'))+
+ row('Result',s.status)+(c.options.stowAt?row('Return',s.stowedAt?'Stowed at '+fmt(s.stowedAt,2)+' s':s.guideFault?'Return halted':s.lockAt?'Locked open':'No request reached'):'')+(s.alternate?row('Sensor fallback','Alternating'):'')+row('Through opening',s.hits+' / '+c.options.count)+row('Last exit',s.shots.length?fmt(s.shots.at(-1).t,2)+' s':'—')+row('Contact deflection',fmt(s.peakCompressionMm)+' mm'))+
  row('Lowest bus',fmt(s.minV,2)+' V')+'<p><small>'+(climb()?'Coupled lift model · Assumed 13 in pad, 15% mass margin. Backstop capacity requires a bench test.':'Contact model · 7 in nominal bubble. Friction and stiffness require bench measurements. Fixed 30° banks, 12 ft test station.')+'</small></p>'
  $('solve').disabled=false;$('transport').hidden=false;$('trace').hidden=false
  csv('trace',climb()?[['seconds','phase','lift_in','extension_in','rpm','current_A','bus_V','line_N','normal_N','brake_Nm'],...c.frames.map(f=>[f.t,f.phase,f.up,f.extension,f.rpm,f.amps,f.volts,f.tensionN,f.normalN,f.brakeNm])]:
@@ -2155,7 +2355,7 @@ function open(next){
  choose('Diameter','diameter',[7,6.9,7.1].map(t=>[t,t+' in']))+choose('Grip μ','grip',[.92,.83,.69].map(t=>[t,t]))+
  choose('Lateral offset','offset',[0,.4,-.4,.75,-.75].map(t=>[t,t+' in']))+
  choose('Drum rpm','rpm',[[0,'Automatic'],[2200,2200],[2400,2400],[2750,2750],[3000,3000]])+
- choose('Condition','fault',[['none','Nominal'],['intake','Intake off'],['meter','Meter off'],['belt','Belts off'],['sensor','Lost sensor'],['launcher','Drums off']]))+
+ choose('Condition','fault',[['none','Nominal'],['intake','Intake off'],['meter','Meter off'],['belt','Belts off'],['sensor','Lost sensor'],['launcher','Drums off'],['guide','Right guide jam on return']]))+
  '<button class="primary" id="solve">Run again</button>'+(climb()?'':' <button id="flight">Shot view</button>'))
  $('hide').onclick=()=>$('side').classList.add('collapse')
  $('hide').hidden=!matchMedia('(max-width:690px),(max-height:460px)').matches
@@ -2163,7 +2363,7 @@ function open(next){
  if(mode==='cad'){
   let fill=()=>{const q=$('find').value.toLowerCase()
    $('pick').replaceChildren(new Option('Select component…',''))
-   for(const {b} of entries)if([b.label,b.id,stock(b)?.sku].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
+   for(const {b} of entries)if([b.label,b.id,stock(b)?.sku,b.intake?.sku,b.intake?.route].join(' ').toLowerCase().includes(q))$('pick').add(new Option(b.label+' · '+b.id,b.id))
   };fill();$('find').oninput=fill;$('pick').onchange=()=>select(byId.get($('pick').value))
   $('arm').oninput=apply
   // Inspect the working linkage and its two hinge supports.
@@ -2230,9 +2430,16 @@ document.onkeydown=e=>{if(!clip||/INPUT|SELECT|BUTTON/.test(e.target.tagName))re
 }
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode)
-csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,stock(b)?.sku,stock(b)?.geometry||b.material,stock(b)?.source,stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
+csv('bom',[['id','system','description','stock','origin','source','source_sha256','estimate_kg','cut_mm','procurement_note'],...entries.map(({b})=>[b.id,b.role,b.label,b.intake?.sku||stock(b)?.sku,b.intake?.route||stock(b)?.geometry||b.material,b.intake?.source||stock(b)?.source,b.intake?.sha256||stock(b)?.sha256,b.kg,['rail','hex','tube'].includes(b.vendor)?Math.max(...b.size):'',b.intake?b.intake.note:b.vendor?.startsWith('mk5')?'Includes an X60 drive motor and an X44 steering motor. Account for both motors separately when purchasing.':''])])
 const modeArg=new URLSearchParams(location.search).get('run')
 open(['feed','high','medium'].includes(modeArg)?modeArg:'cad')
+if(!modeArg){
+ $('detail').value='slap';$('detail').onchange()
+ cad.look({yaw:-.84,pitch:.44,span:Math.max(35,51*stage.clientHeight/stage.clientWidth),center:new V(12,0,11)})
+ apply();paint()
+ const row=register.find(r=>r.order===Number(new URLSearchParams(location.search).get('compare')))
+ if(row){const e=byId.get(row.key);select(e);compare(e,row)}
+}
 })().catch(error=>{document.getElementById('phase').textContent='Cannot load Lowline · '+error.message})
 </script>
 </body></html>

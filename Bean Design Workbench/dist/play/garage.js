@@ -3731,12 +3731,13 @@ void main() {
    ${fn[I.game]?Wt("rosters/"+I.game,"Edit roster"):""}</div></section>
    ${lu(W.id,"",je)}${O}<h2 class="rg-heading">Version history <small>${I.all.length}</small></h2><div class="rg-history">${I.all.map((C,H)=>{let V=m[C.id],le=!!C.created;return`<div class="rg-version">${L(C)}<div class="rg-record">
      <div class="rg-line"><h3>${je(C.label)}</h3>${C===I.current?"<em>Current</em>":ct("active/"+H,"Make current","rg-quiet")}</div>
-     <small>${[le?new Date(C.created).toLocaleDateString():null,C.count?C.count.toLocaleString()+" bodies":null,le?C.joints+" joints":null,V?V.hidden?"Hidden in Playground":"In Playground":null].filter(Boolean).join("  \xB7  ")}</small>
+     <small>${[le?new Date(C.created).toLocaleDateString():null,C.count?C.count.toLocaleString()+(["summit","biobean"].includes(C.id)?" installed components":" bodies"):null,le?C.joints+" joints":null,V?V.hidden?"Hidden in Playground":"In Playground":null].filter(Boolean).join("  \xB7  ")}</small>
      <p>${je(C.description)}</p>
      <div class="rg-actions">${Bp(C)}
      ${(C.clips||[]).map(J=>ct("tab/"+J[0],i("play")+je(J[2]))).join("")}
      ${C.legacyD?["cad","intake","handoff","low","high","slot","gem","jewel",...C.legacyD.startsWith("onyx-")?["grip","linkage"]:[],"climb",...C.legacyD==="onyx-v2"?["traverse","summit"]:[]].map(J=>`<a class="hub-action" href="assets/robots/cad-${C.legacyD}.html#${J}">${J.toUpperCase()}</a>`).join("")+'<a class="hub-action" href="assets/robots/'+C.legacyD+'.md">Design record</a>':""}
-    ${C.id==="biobean"||Qh.get(C.id)>=3?["","-custom"].map(J=>`<a class="hub-action" href="play/biobean${C.id==="biobean"?xa:C.id.slice(7)}${J}.csv" download>${J?"Custom parts":"Download BOM"}</a>`).join(""):""}
+    ${["biobean","summit"].includes(C.id)?'<a class="hub-action" href="play/2910/'+(C.id==="summit"?"lowline":"biobean")+'.csv" download>Installed intake register</a>':""}
+    ${C.id==="biobean"||Qh.get(C.id)>=3?["","-custom"].map(J=>`<a class="hub-action" href="play/biobean${C.id==="biobean"?xa:C.id.slice(7)}${J}.csv" download>${C.id==="biobean"?"Archived host \xB7 ":""}${J?"Custom parts":"Download BOM"}</a>`).join(""):""}
     ${C.bioG?["cad","intake","score","door","climb"].map(J=>`<a class="hub-action" target="_blank" href="assets/robots/cad-biobean.html#${J}">${J==="cad"?"View CAD":J}</a>`).join(""):""}
     ${C.history?Wt("archive/"+C.history+"/cad","View CAD")+["intake","score","door","climb"].map((J,ge)=>Wt("archive/"+C.history+"/"+J,i("play")+["Intake","Scoring","Door","Climb"][ge])).join(""):""}
      ${C.archive?ct("archive","Open CAD in Studio"):""}${C.studio!=null?ct("studio/"+C.studio,"Open Studio"):C.legacyF?ct("archive-f","Open in Studio"):""}

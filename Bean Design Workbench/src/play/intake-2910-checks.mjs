@@ -18,7 +18,7 @@ function assembly(name,count){
  const lines=get('csv').toString('utf8').trimEnd().split(/\r?\n/).slice(1)
  assert.equal(lines.length,count)
  const key=(label,group)=>group+' / '+label.replace(/^2910 solid /,'2910 · ')
- const labels=[],keepers=[]
+ const labels=[],keepers=[],supplier=new Map()
  for(const [i,line] of lines.entries()){
   // Only the family field may contain quoted commas in these inventories.
   const fields=line.split(',')
@@ -31,13 +31,40 @@ function assembly(name,count){
   }
   if(name==='lowline'&&fields[2]==='receiver keeper')keepers.push(fields[1])
   else labels.push(key(fields[1],fields.at(-3)))
+  if(name==='lowline'&&fields[2]==='supplier CAD'){
+   assert(!supplier.has(fields[1]))
+   supplier.set(fields[1],{group:fields.at(-3),volume:+fields.at(-2)})
+  }
  }
- if(name==='lowline')assert.deepEqual(keepers,['Keeper R rail','Keeper L rail','Keeper Rear sheet','Keeper Front sheet'])
+ if(name==='lowline'){
+  assert.deepEqual(keepers,['Keeper R rail','Keeper L rail','Keeper Rear sheet','Keeper Front sheet'])
+  // The two original X44 solids are rigid. Each guide spline rotates
+  // independently of its case. Check volume in mm³ after the STEP round trip.
+  const volume=(label,group)=>{
+   const row=supplier.get(label)
+   assert(row,label+' absent from supplier CAD')
+   assert.equal(row.group,group,label+' motion')
+   return row.volume
+  }
+  assert.equal(supplier.size,6)
+  assert(Math.abs(volume('Divider WCP-0941 X44 body and shaft','fixed')-112107.30835)<.1)
+  // STEP export/import shifts the terminal by about 0.1664 mm³.
+  // Bound that drift to 0.01 percent of the original supplier volume.
+  assert(Math.abs(volume('Divider WCP-0941 X44 terminal','fixed')-2515.77115)<2515.77115*1e-4)
+  for(const side of ['L','R']){
+   const prefix=side+' Guide REV-41-3336 '
+   const rotor=volume(prefix+'output spline','guide')
+   assert(rotor<100)
+   assert(Math.abs(volume(prefix+'housing','input')+rotor-25755.75704)<.1)
+  }
+  assert(!pack.parts.some(p=>/X44 motor envelope|Guide servo housing envelope/.test(p.label)))
+  assert.equal(new Set(pack.parts.map(p=>p.key)).size,pack.parts.length)
+ }
  assert.deepEqual(pack.parts.map(p=>key(p.label,p.group)).sort(),labels.sort())
  return pack
 }
 const installed=assembly('biobean',445)
-assert.equal(assembly('lowline',388).parts.length,384)
+assert.equal(assembly('lowline',392).parts.length,388)
 assert.equal(installed.parts.length,445)
 assert.deepEqual(new Set(installed.parts.map(p=>p.group)),new Set(['fixed','input']))
 assert.equal(new Set(installed.parts.map(p=>p.key)).size,installed.parts.length)

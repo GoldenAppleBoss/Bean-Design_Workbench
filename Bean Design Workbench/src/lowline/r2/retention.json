@@ -1,0 +1,16 @@
+{
+  "units": "mm, N, s, m/s",
+  "assumptions": "Nominal solids. Center escape after inlet beam crossing. No shell tearing or panel flex.",
+  "slot": 127,
+  "minimumDiameter": 175.26,
+  "minimumTopRadialBlock": 14.645984736382175,
+  "testCount": 58,
+  "escapes": [],
+  "incomplete": [],
+  "peakKeeperN": 86.2726845211976,
+  "peakKeeperMm": 6.7348177423001685,
+  "peakQueueHeight": 353.5016659773621,
+  "peakProbeHeight": 372.7513386759368,
+  "peakNormalRearwardTravel": 155.65480110302482,
+  "peakSideCenter": 120.06801716807414
+}

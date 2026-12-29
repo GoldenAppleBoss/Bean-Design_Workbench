@@ -4,14 +4,14 @@ import {loadSummit} from './summit-c.mjs'
 import {robot,colors as matchColors} from './models.mjs'
 
 export async function mountIntake(root,bio){
- const id=bio?'biobean':'lowline'
- const {set}=await globalThis.BeanIntake.mount(T,root,bio,'2910/'+id+'.bin')
+ const file=bio?'2910/biobean.bin':'2910/lowline.bin?v=lowline-r2'
+ const {set}=await globalThis.BeanIntake.mount(T,root,bio,file)
  return set
 }
 
-export async function mountedMatch(b){
+export async function mountedMatch(b,baseURI){
  const bio=b.m.id==='biobean'
- const body=bio?await robot({...b,fullCAD:true}):await loadSummit()
+ const body=bio?await robot({...b,fullCAD:true}):await loadSummit(baseURI)
  const mount=await mountIntake(body,bio)
  // Use the same alliance bumper paint as the normal match viewport.
  const tint=new T.Color(matchColors[b.team])

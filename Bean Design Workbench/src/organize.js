@@ -46,7 +46,7 @@ const Hub=(()=>{
   <div class="hub-reels" id="motion-grid"></div></div>`
   const sel=$('#motion-filter')
   sel.value=motionFilter
-  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
+  sel.onchange=()=>{motionFilter=sel.value;$('#motion-grid').innerHTML=clips.filter(c=>!sel.value||c[1]===sel.value).map(([key,robot,title,,id,f,duration])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(key)}<i>${icon('play')}</i><small>${duration}</small></span><span class="hub-reel-title"><small>${robot}</small><b>${title}</b></span></button>`).join('')}
   sel.onchange()
  }
  function motion(key){
@@ -80,7 +80,7 @@ const Hub=(()=>{
   if(local)Plan.saved()
   else refreshRuns(false).then(()=>{if(state.tab==='runs')$('#plan-runs').innerHTML=runList(WB.runs)})
  }
- // The original project counts and whole-robot files describe the archived host.
+ // For mounted intakes, project counts describe rendered components. Whole-robot STEP files describe the archived host.
  const intakes={biobean:'biobean',summit:'lowline'}
  function archiveStep(id,name){
   return `<button class="hub-action" aria-label="Archived full robot STEP for ${name} before the 2910 intake" onclick="Hub.exportStep(this,'${id}')">Archived full robot STEP</button>`
@@ -107,7 +107,7 @@ const Hub=(()=>{
   const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
-  <div class="hub-foot"><p>${game} · ${intakes[id]?'2910 STEP includes the deployed intake only':count?count+' bodies':'STEP + BOM'} · Concept geometry</p><div class="cad-links">${intakes[id]?archiveStep(id,name):''}<a class="hub-action" href="${src}" target="_blank" rel="noopener">Full window</a></div></div></div>`
+  <div class="hub-foot"><p>${game} · ${intakes[id]?'The intake STEP covers the deployed subassembly. Use Faceted STEP in the inspector for the visible robot.':count?count+' bodies':'STEP + BOM'} · Concept geometry</p><div class="cad-links">${intakes[id]?archiveStep(id,name):''}<a class="hub-action" href="${src}" target="_blank" rel="noopener">Full window</a></div></div></div>`
  }
  function hopper(){
   const file=(id,title)=>id.endsWith(".step")?h2Step(id,title,"","hopper"):`<a class="hub-action" href="assets/robots/hopper-${id}" download="Lowline H ${id}">${title}</a>`
@@ -158,11 +158,11 @@ const Hub=(()=>{
   const model='assets/lowline/summit-h.json'
   $('#view').innerHTML=`<div class="hub hopper-study summit-study">
   ${head('Lowline Summit H',jump('cad-summit','View CAD','','primary')+jump('summit-climb','Climb','play')+jump('summit-shot','Shoot','play'))}
-  <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Hero Heist <span></span> Mystic</div><h2>Lowline Summit H</h2><p>Two inboard motors drive the intake around Team 2910’s pivot and linkage. A powered divider feeds the two magazine lanes. Open CAD to inspect the assembly alongside the climber. The STEP download covers the deployed intake only.</p></div><button class="hf-stage" aria-label="Inspect Summit CAD" onclick="tab('cad-summit')">${pic('summit')}</button></section>
+  <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Hero Heist <span></span> Mystic</div><h2>Lowline Summit H</h2><p>Intake R2 uses a Kraken X44 to drive the divider and two REV servos to fold the guides. The revised polycarbonate roof narrows the opening to 127 mm. Inspect the complete assembly in CAD or download the deployed intake as a STEP file.</p></div><button class="hf-stage" aria-label="Inspect Summit CAD" onclick="tab('cad-summit')">${pic('summit')}</button></section>
   <div class="cad-links">${exportLink("summit","Lowline Summit H")}<a class="hub-action" href="play/inspect.html?inspect=summit" target="_blank" rel="noopener">CAD Inspector ↗</a></div>
   <div class="hop-grid">
-  <article><h2>Two lanes, one shooter</h2><p>Counter-rollers lift the 177.8 mm ball over the bumper. Eccentric take-ups adjust the side drives, and a slotted idler tensions the fold belt.</p><p>The nominal CAD Inspector run scored six of six in 4.635 s. Approach timing varies with the simulation step. Verify belt loads, tracking and grip on hardware.</p></article>
-  <article><h2>High or medium</h2><p>The simulated high climb took 10.865 s and the medium climb took 10.254 s. Both finished in a hold.</p><p>The winch uses the WCP PlanetaryX. Check the custom clamp drive under load. Verify the restraint, mast, screws and grip before a suspended test.</p></article>
+  <article><h2>Two lanes, one shooter</h2><p>Counter-rollers lift the 177.8 mm ball over the bumper. Eccentric take-ups adjust the side drives, and a slotted idler tensions the fold belt.</p><p>All six Bubbles scored in the nominal R2 simulation. The keeper held in 58 simulated retention tests. Verify belt tracking and retention under impact on hardware.</p></article>
+  <article><h2>High or medium</h2><p>The high and medium climb simulations both finished in a hold. Before stowing the intake, check that both guides fold clear of the chassis.</p><p>The winch uses the WCP PlanetaryX. Check the custom clamp drive under load. Verify the restraint, mast, screws and grip before a suspended test.</p></article>
   </div>
   <section class="summit-fit"><div><h2>How tight is high?</h2><p>Screen a nominal 13 × 24 in pad with a 65.5 in underside. Width and exposed side height are assumptions. Roll is about the robot’s length. Offset is toward either pad face.</p>
   <label>Body roll <output id="sum-roll-val"></output><input type="range" id="sum-roll" min="0" max="6" value="0" step=".25"></label>
@@ -213,7 +213,7 @@ const Hub=(()=>{
   update()
  }
  function strata(){
-  const cards=clips.filter(c=>c[4]==='strata').map(([k,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${k}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx v27</small><b>${title}</b></span></button>`).join('')
+  const cards=clips.filter(c=>c[4]==='strata').map(([key,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(key)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BEAN Onyx v27</small><b>${title}</b></span></button>`).join('')
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head('BEAN Onyx v27',jump('cad-strata','View CAD')+exportLink('strata','BEAN Onyx v27')+'<a class="hub-action primary" href="#playground/crystal/strata">Playground</a>')}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">Crystal Caverns <span></span> Team 1833 · Onyx v27</div>
@@ -275,7 +275,7 @@ const Hub=(()=>{
  function reference(){
   const [,name,,,,count]=projects.find(p=>p[0]==='reference')
   const cards=clips.filter(c=>c[4]==='reference').map(([key,,title,,id,,,desc])=>
-   `<button class="hub-reel" onclick="tab('${key}')" title="${esc(desc)}"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i></span><span class="hub-reel-title"><small>${name}</small><b>${title}</b></span></button>`)
+   `<button class="hub-reel" onclick="tab('${key}')" title="${esc(desc)}"><span class="hub-scene">${pic(key)}<i>${icon('play')}</i></span><span class="hub-reel-title"><small>${name}</small><b>${title}</b></span></button>`)
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head(name,jump('cad-reference','View CAD')+exportLink('reference',name)+'<a class="hub-action primary" href="#playground/rebuilt/dumper">Play REBUILT</a>')}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">REBUILT <span></span> BEAN 1833</div>
@@ -291,16 +291,16 @@ const Hub=(()=>{
  }
  function biobean(){
   const link=(href,label)=>`<a class="hub-action" href="${href}" download>${label}</a>`
-  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(id)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v6.7</small><b>${title}</b></span></button>`)
+  const cards=clips.filter(c=>c[4]==='biobean').map(([key,,title,,id,,time])=>`<button class="hub-reel" onclick="tab('${key}')"><span class="hub-scene">${pic(key)}<i>${icon('play')}</i><small>${time}</small></span><span class="hub-reel-title"><small>BioBean v6.7</small><b>${title}</b></span></button>`)
   $('#view').innerHTML=`<div class="hub bio-project">
    ${head('BioBean v6.7',jump('cad-biobean','View CAD')+jump('beforecore','Play beforeCore','play','primary'))}
    <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> v6.7</div>
-    <h2>2910 intake and powered transfer</h2><p>Seven pickup tracks feed a powered upper roller and a synchronized lower rocker. Together they guide the football-shaped Seed into the two pockets while keeping the reverse path clear.</p><p>Inspect the complete installation in CAD. The STEP download includes the deployed intake and transfer only.</p>
+    <h2>2910 intake and powered transfer</h2><p>Seven pickup tracks and recessed guides feed a powered upper roller and a synchronized lower rocker. Together they guide the football-shaped Seed into the two pockets while keeping the reverse path clear.</p><p>Inspect the complete installation in CAD. The STEP download includes the deployed intake and transfer only.</p>
     <div class="hf-actions"><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.7&amp;run=battery&amp;auto=1" target="_blank" rel="noopener">Battery swap ↗</a>${jump('bio-intake','Watch intake','play','primary')}</div></div>
     <button class="hf-stage" aria-label="Inspect BioBean v6.7" onclick="tab('cad-biobean')">${pic('biobean')}</button></section>
    <dl class="bio-metrics"><div><dt>Intake travel</dt><dd>122.9°</dd></div><div><dt>Possession</dt><dd>2 Seeds</dd></div><div><dt>Intake files</dt><dd>STEP + CSV</dd></div><div><dt>Climb from alignment</dt><dd>6.25 s</dd></div></dl>
    <div class="hub-reels">${cards.join('')}</div>
-   <section class="bio-notes"><div><h2>Keep moving</h2><p>Hold F or LT to deploy and run the intake. Sweep the roller across the Seed. The beams tell you when each seat fills. The nominal CAD Inspector run filled both pockets in 3.193 s. Check chain tension, belt tracking and foam compression on hardware.</p></div><div><h2>Back onto the Barn</h2><p>Hold G or Y in the final 20 seconds. Two linked lifts lower four tracks. The intake and launcher must be stowed before the tracks can descend. Spring-loaded dogs catch both lifts and both track drives. At the crest the tracks ease into the next tooth and the motors switch off.</p></div></section>
+   <section class="bio-notes"><div><h2>Keep moving</h2><p>Hold F or LT to deploy and run the intake. Sweep the roller across the Seed. The beams tell you when each seat fills. The recessed guides clear the kicker. Both pockets filled in the two-Seed simulation. Check chain tension, belt tracking and foam compression on hardware.</p></div><div><h2>Back onto the Barn</h2><p>Hold G or Y in the final 20 seconds. Two linked lifts lower four tracks. The intake and launcher must be stowed before the tracks can descend. Spring-loaded dogs catch both lifts and both track drives. At the crest the tracks ease into the next tooth and the motors switch off.</p></div></section>
    <details><summary>BioBean v6.7 archive · before the 2910 intake</summary><div class="cad-links">${archiveStep('biobean','BioBean v6.7')}${link('play/biobean6.7.csv','Archived BOM')}${link('play/biobean6.7-custom.csv','Archived custom parts')}</div></details>
    <div class="cad-links"><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.7" target="_blank" rel="noopener">Inspect v6.7 ↗</a>${exportLink('biobean','BioBean v6.7')}<a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.6" target="_blank" rel="noopener">v6.6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.5" target="_blank" rel="noopener">v6.5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.4" target="_blank" rel="noopener">v6.4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.3" target="_blank" rel="noopener">v6.3 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.2" target="_blank" rel="noopener">v6.2 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6.1" target="_blank" rel="noopener">v6.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=6" target="_blank" rel="noopener">v6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.9" target="_blank" rel="noopener">v5.9 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.8" target="_blank" rel="noopener">v5.8 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.7" target="_blank" rel="noopener">v5.7 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.6" target="_blank" rel="noopener">v5.6 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.5" target="_blank" rel="noopener">v5.5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.4" target="_blank" rel="noopener">v5.4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.3" target="_blank" rel="noopener">v5.3 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.2" target="_blank" rel="noopener">v5.2 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5.1" target="_blank" rel="noopener">v5.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=5" target="_blank" rel="noopener">v5 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=4" target="_blank" rel="noopener">v4 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=3" target="_blank" rel="noopener">v3.1 archive ↗</a><a class="hub-action" href="play/inspect.html?inspect=biobean&amp;rev=2" target="_blank" rel="noopener">v2 archive ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html#orient" target="_blank" rel="noopener">Rev G pickup study ↗</a><a class="hub-action" href="assets/robots/cad-biobean.html" target="_blank">Rev G viewer ↗</a><a class="hub-action" href="assets/robots/BioBean-RevG.zip" download>Rev G files</a></div>
    <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Verify foam grip, ratchet seating and ramp traction under load. The 6.25 s climb is a simulated target from alignment.</p></div>`

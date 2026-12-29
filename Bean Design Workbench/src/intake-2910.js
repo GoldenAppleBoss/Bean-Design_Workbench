@@ -4,12 +4,17 @@
 ;(()=>{
 'use strict'
 const packs=new Map()
-async function load(T,url){
- const embed=document.getElementById('intake-data')?.textContent.trim()
+async function load(T,url,bytes){
  const read=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
- const res=embed?new Response(read(embed,Uint8Array)):await fetch(url)
- if(!res.ok)throw Error('Intake geometry unavailable ('+res.status+')')
- const bytes=new Uint8Array(await res.arrayBuffer())
+ if(bytes==null){
+  const embed=globalThis.document?.getElementById('intake-data')?.textContent.trim()
+  if(embed)bytes=read(embed,Uint8Array)
+  else{
+   const res=await fetch(url)
+   if(!res.ok)throw Error('Intake geometry unavailable ('+res.status+')')
+   bytes=new Uint8Array(await res.arrayBuffer())
+  }
+ }
  const stream=new Response(bytes).body
  const data=await new Response(bytes[0]===31&&bytes[1]===139?stream.pipeThrough(new DecompressionStream('gzip')):stream).json()
  for(const part of data.parts){
@@ -22,9 +27,20 @@ async function load(T,url){
  }
  return data
 }
-async function mount(T,root,bio,url){
- if(!packs.has(url))packs.set(url,load(T,url).catch(e=>{packs.delete(url);throw e}))
- const spec=await packs.get(url)
+function lowlineFinish(name,stock){
+ const [color,metalness,roughness]=/Kraken/.test(stock)?[0x283440,.45,.32]:
+  /servo estimate/.test(stock)?(/spline/.test(name)?[0x9f885e,.71,.35]:[0x33383d,.14,.53]):
+  /bearing/.test(stock)?[0x8795a6,.72,.23]:
+  /belt|tread|traction sleeve/i.test(name)?[0x25292c,.01,.89]:
+  stock==='polycarbonate'?[0x70bbca,.04,.27]:stock==='polymer'?[0x282f36,.04,.82]:
+  stock==='steel'?[0x778799,.52,.37]:[0xc4cbd1,.41,.36]
+ return {color,metalness,roughness,side:2}
+}
+// Offline renders pass the exact .bin bytes. A supplied pack must never
+// replace or be shadowed by another revision in the browser URL cache.
+async function mount(T,root,bio,url,bytes){
+ if(bytes==null&&!packs.has(url))packs.set(url,load(T,url).catch(e=>{packs.delete(url);throw e}))
+ const spec=await (bytes==null?packs.get(url):load(T,url,bytes))
  const moving=[],old=[],replaced=[],obsolete=new Set()
  if(!bio)for(const part of root.userData.summit.parts){
   const id=part.id
@@ -44,7 +60,14 @@ async function mount(T,root,bio,url){
   const right=id==='Q1',ys=[-192.405,192.405]
   const profile=(x0,x1,y0,y1,holes)=>{
     const shape=new T.Shape()
-    shape.moveTo(x0,y0);shape.lineTo(x1,y0);shape.lineTo(x1,y1);shape.lineTo(x0,y1);shape.closePath()
+    shape.moveTo(x0,y0);shape.lineTo(x1,y0)
+    if(id==='H-roof' && x1===26)for(const y of [-182,142]){
+     shape.lineTo(26,y);shape.lineTo(-14,y)
+     shape.absarc(-14,y+3,3,-Math.PI/2,-Math.PI,true)
+     shape.lineTo(-17,y+37);shape.absarc(-14,y+37,3,Math.PI,Math.PI/2,true)
+     shape.lineTo(26,y+40)
+    }
+    shape.lineTo(x1,y1);shape.lineTo(x0,y1);shape.closePath()
     for(const [x,y,d] of holes){
      if(Math.min(x-x0,x1-x,y-y0,y1-y)<d/2)throw Error('Keeper fastener outside stock')
      const bore=new T.Path()
@@ -54,9 +77,9 @@ async function mount(T,root,bio,url){
     return shape
   }
   const rail=id==='Q1'||id==='Q64'
-  const stock=rail?[profile(-70.104,245,right?-201.676:184.15,right?-184.15:201.676,[-30.48,166.55].map(x=>[x,right?ys[0]:ys[1],5.159375]))]:[
-    profile(-68.58,-17,-200.025,200.025,[...ys.map(y=>[-30.48,y,6.35]),[-46.736,0,6.9]]),
-    profile(153,175,-200.025,200.025,ys.map(y=>[166.55,y,6.35]))
+  const stock=rail?[profile(-70.104,245,right?-201.676:184.15,right?-184.15:201.676,[-30.48,right?143:166.55].map(x=>[x,right?ys[0]:ys[1],5.159375]))]:[
+    profile(-68.58,26,-200.025,200.025,[...ys.map(y=>[-30.48,y,6.35]),[-46.736,0,6.9]]),
+    profile(153,175,-169,200.025,[[166.55,ys[1],6.35]])
   ]
   return new T.ExtrudeGeometry(stock,{depth:rail?2.794:3.175,bevelEnabled:false,curveSegments:32}).translate(0,0,rail?413.258:447.802).scale(.001,.001,.001)
  }
@@ -165,9 +188,15 @@ async function mount(T,root,bio,url){
   g.translate(offset*.001,0,0)
   if(bio&&+id>=5077&&+id<=5084)g=entrySensor(id,g)
   const a=o.userData.records[0]
-  const item=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,color:0xbfc6ce}))
+  const item=new T.Mesh(g,new T.MeshStandardMaterial(!bio&&id==='H-roof'?{color:0x81bfce,transparent:true,opacity:.47,depthWrite:false,metalness:.02,roughness:.24,side:T.DoubleSide}:{side:T.DoubleSide,color:0xbfc6ce}))
   item.userData.records=[{...a,label:'Revised · '+a.label}]
   item.name=o.name
+  if(!bio&&['Q1','Q64','H-roof'].includes(id)){
+   const weight=spec.mass.added.find(p=>p.id===id)
+   const label=id==='H-roof'?'R2 rear and front keeper sheets':id==='Q1'?'R2 right keeper rail':'R2 left keeper rail'
+   Object.assign(item.userData.records[0],{label,installedIntake:true,mat:weight.material,g:weight.kg*1000,
+    review:['Keeper geometry in the deployed R2 intake STEP.','','']})
+  }
   if(bio&&+id>=5079&&+id<=5084){
     item.name=[5079,5082].includes(+id)?'Entry post 10-32 tapped':[5080,5083].includes(+id)?'Entry countersunk shim':'Entry 10-32 flat head'
     item.userData.records[0].label=item.name
@@ -224,7 +253,8 @@ async function mount(T,root,bio,url){
    }
 
    if(/^H-(cross1|1[LR])/.test(id))old.push(o)
-   if(/^H-(cross2|2[LR])/.test(id))fixed(o,-43)
+   if(id==='H-cross2')old.push(o)
+   if(/^H-2[LR]/.test(id))fixed(o,id.startsWith('H-2R')?-66.55:-43)
   }
  })
  // 5085 has an uninterrupted opening at the ToF beam centre. Clamp each
@@ -254,11 +284,22 @@ async function mount(T,root,bio,url){
   const color=!custom?(/belt|sleeve/.test(label)?0x27292b:0xbcc3c7):
    (bio?/belt|tread|sleeve|pitch envelope/i:/belt/i).test(label)?(bio?0x29292a:0x24272c):
    /bearing|axle|collar|head/i.test(label)?0x777f89:0xbcc3c7
-  const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color,side:custom?T.DoubleSide:T.FrontSide}))
   const p=weights.get(key)
+  const finish=bio?{color,side:custom?T.DoubleSide:T.FrontSide}:lowlineFinish(label,p?.material)
+  const o=new T.Mesh(geometry,new T.MeshStandardMaterial(finish))
   o.name=label;o.userData.mount=!!custom
-  o.userData.records=[{start:0,studyId:key,label,assembly:custom?'Transfer and drives':'Intake linkage',
+  o.userData.records=[{start:0,studyId:key,label,installedIntake:true,assembly:custom?'Transfer and drives':'Intake linkage',
    link:group,joint:group==='fixed'?null:'intake',mat:p?.material,g:p?.kg!=null?p.kg*1000:undefined}]
+  // Only the native supplier bodies share the catalog reference. The
+  // cartridge, carriers, horns and fasteners remain engineered parts.
+  if(!bio&&key.startsWith('R2-')){
+   const ref=label.includes('WCP-0941')?'X44':label.includes('REV-41-3336')?'gateServo':null
+   const v=ref&&globalThis.LowVendor?.spec?.[ref]
+   if(v)Object.assign(o.userData.records[0],{
+    source:'Supplier CAD',sku:v.sku,sha256:v.sha256,
+    review:[ref==='X44'?'Original motor CAD, mounted without scaling.':'Original servo exterior split at the output neck for motion.',v.sku+' · '+v.name,v.source]
+   })
+  }
   root.add(o);moving.push({o,group,spin})
  }
  const a=spec.poses?.[0],angle=([x,z],[u,w])=>Math.atan2(w-z,u-x)
