@@ -69,6 +69,63 @@ function dispose(root) {
     if (o.isInstancedMesh) o.dispose();
   });
 }
+// A faded copy of a robot's model. It shares the geometry and the live position
+// of every part, so intakes and lifts move with the original.
+function phantom(node) {
+  const root = new T.Group(),
+    // Depth is drawn first, or every hidden part inside the robot shows through.
+    solid = new T.MeshBasicMaterial({ colorWrite: false, transparent: true }),
+    made = new Map();
+  const clear = (m) => {
+    if (!made.has(m)) {
+      const c = (m === node.cut ? skin : m).clone();
+      c.transparent = true;
+      c.depthWrite = false;
+      // Dark parts would vanish against the carpet.
+      c.emissive?.set(0x4a6266);
+      made.set(m, c);
+    }
+    return made.get(m);
+  };
+  const each = (m, f) => (Array.isArray(m) ? m.map(f) : f(m));
+  const copy = (src) => {
+    const o = new T.Group();
+    o.matrixAutoUpdate = false;
+    o.matrix = src.matrix;
+    Object.defineProperty(o, "visible", { get: () => src.visible });
+    if (src.isMesh)
+      for (const [material, order] of [
+        [each(src.material, () => solid), 8],
+        [each(src.material, clear), 9],
+      ]) {
+        const m = src.isInstancedMesh
+          ? new T.InstancedMesh(src.geometry, material, 0)
+          : new T.Mesh(src.geometry, material);
+        if (src.isInstancedMesh) {
+          m.instanceMatrix = src.instanceMatrix;
+          m.instanceColor = src.instanceColor;
+          Object.defineProperty(m, "count", { get: () => src.count });
+        }
+        m.renderOrder = order;
+        m.frustumCulled = false;
+        o.add(m);
+      }
+    for (const child of src.children) o.add(copy(child));
+    return o;
+  };
+  root.add(copy(node.mesh));
+  const base = [...made].map(([m, c]) => [c, m.opacity]);
+  return {
+    root,
+    source: node.mesh,
+    fade: (k) => base.forEach(([c, full]) => (c.opacity = full * k)),
+    // Geometry belongs to the real robot, so only the materials go.
+    remove() {
+      root.removeFromParent();
+      for (const m of [solid, ...made.values()]) m.dispose();
+    },
+  };
+}
 export class Arena {
   constructor(el, notify) {
     this.el = el;
@@ -414,6 +471,49 @@ export class Arena {
     sph.updateMatrix();
     m.setMatrixAt(m.count++, sph.matrix);
   }
+  // The driver's own robot, see-through. It never touches the match.
+  drawGhost(sim, width, height) {
+    const g = this.ghost,
+      node = g && this.robots[g.i];
+    // The full model can finish loading after the ghost first appears.
+    if (g && (this.phantom?.source !== node.mesh || this.phantom.root.parent !== this.scene)) {
+      this.phantom?.remove();
+      this.ghostSpot?.removeFromParent();
+      this.ghostTag?.remove();
+      this.phantom = phantom(node);
+      this.scene.add(this.phantom.root);
+      this.ghostSpot = add(
+        this.phantom.root.parent,
+        new T.Mesh(ring, new T.MeshBasicMaterial({ color: 0x1f9e86, transparent: true, opacity: 0.6 })),
+      );
+      this.ghostTag = document.createElement("div");
+      this.ghostTag.className = "tag ghost";
+      $("#markers").append(this.ghostTag);
+    }
+    if (!this.phantom) return;
+    const { root, fade } = this.phantom;
+    root.visible = this.ghostSpot.visible = !!g;
+    this.ghostTag.hidden = !g;
+    if (!g) return;
+    const u = Math.min(1, (sim.ticks - g.tick) / 12),
+      x = g.from.x + (g.to.x - g.from.x) * u,
+      y = g.from.y + (g.to.y - g.from.y) * u,
+      turn = Math.atan2(Math.sin(g.to.a - g.from.a), Math.cos(g.to.a - g.from.a)),
+      b = sim.bots[g.i],
+      // It starts each action inside the driver's robot, so fade in with distance.
+      apart = clamp((Math.hypot(x - b.x, y - b.y) - 0.15) / 0.9);
+    root.position.set(x, y, node.body.position.z);
+    root.rotation.set(0, 0, g.from.a + turn * u, "ZYX");
+    root.visible = apart > 0;
+    fade(0.36 * apart);
+    this.ghostSpot.visible = !!g.spot;
+    if (g.spot) this.ghostSpot.position.set(g.spot.x, g.spot.y, 0.03);
+    vec.set(x, y, node.h + 0.15).project(this.camera);
+    this.ghostTag.hidden =
+      !apart || Math.abs(vec.x) > 1 || Math.abs(vec.y) > 1 || Math.abs(vec.z) > 1;
+    this.ghostTag.textContent = g.label;
+    this.ghostTag.style.transform = `translate(${Math.round((vec.x + 1) * width * 0.5)}px,${Math.round((1 - vec.y) * height * 0.5)}px) translate(-50%,-100%)`;
+  }
   render(player, low, elapsed, phase) {
     let sim = this.sim;
     if (!sim) return;
@@ -585,6 +685,7 @@ export class Arena {
     this.rangeMark.visible = this.target.visible = false;
     let width = this.el.clientWidth,
       height = this.el.clientHeight;
+    this.drawGhost(sim, width, height);
     for (let b of this.shown) {
       let node = this.robots[b.i],
         { body, pad, marker, tag, h, lift, paths } = node;

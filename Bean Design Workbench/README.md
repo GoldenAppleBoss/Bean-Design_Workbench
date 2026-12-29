@@ -54,6 +54,7 @@ Run node test-motion.mjs after changing the reference or flow code. It checks th
 | A game: rules, scoring, field, starting marks, bot planner | `src/play/fields/<game>.mjs` | The engine and physics call these hooks. Keep new game rules here. Some older game checks remain in the bot, view and mechanism files, and one in the engine. BeforeCore keeps its own match loop in `beforecore.mjs`, Crystal's drive and plans are in `cavern.mjs`, autonomous routines in `auto.mjs` and penalties in `referee.mjs` and `season-rules.mjs`. |
 | A robot: size, drive, intake, hopper, climb, rates | `src/play/robots/<game>.mjs` | `robots/index.mjs` explains every value and sets the menu order. A robot that lacks a value it needs stops the load. |
 | Match physics | `src/play/physics.mjs`, `flow.mjs` | One Rapier world for every game. The Dumper fuel, Lowline transport and Seed feed solvers use other units and time steps and stay separate. |
+| Match films, the ghost and Coach | `src/play/film.mjs`, `ghost.mjs`, `coach.mjs` | `film.mjs` records matches and computes driver numbers. `ghost.mjs` learns from films, searches for a plan and plays it. `coach.mjs` is the window. |
 | CAD projects, clips and STEP downloads | `src/cad-projects.js`, `src/step/` | The hub, the build and the checks share this list. `src/play/inspect.mjs` is the CAD inspector. |
 | CAD viewing: camera, zoom, fit, picking, sections, measuring | `src/play/viewer.mjs` | Used by the inspector and the joint editor. The standalone Lowline, Dumper F3 and Onyx 27 pages bundle it through `src/viewer-bundle.cjs`, so rebuild them after a change: `node build.mjs` for Lowline and Onyx, `node src/dumper-f3/bundle.cjs --viewer-only` for Dumper. Older pages are frozen. |
 
@@ -137,6 +138,19 @@ The robot page publishes Rev G. Source archives for revisions B through F are at
 ### Playground referee
 
 All five games use automatic calls. Select **Referee** or the score to review them. See the [referee audit](src/play/referee.md) for 2026 scoring windows, pin resets, blockades and simulation limits. The [other games](src/play/season-rules.md) have their own penalties and protected areas. The [2025 climb audit](src/play/reef-cage.md) lists every robot, its cage approach and the sources for its mechanism.
+
+### Coach and the ghost
+
+Playground saves every match you drive in this browser. After an AI match, open the score report and press **Save for the ghost** to add it too. Set the driver name in **Coach** so each driver gets their own numbers and plan.
+
+- **What to change** lists the costliest habits of a match with the time of each, and replays it from above beside the ghost.
+- **Plan** gives an open-field route, a defended route, what to ask of partners, the load to leave with and when to climb. **Test in full physics** plays both plans on the same seeds.
+- **Balls** in REBUILT are counted live. The ghost and the AI bots go to the pile that gives the most fuel for the time, counting the way back to the hub. While their hub is off they fill up, ferry that load into their own zone and fill up again. Defense goes to one robot: a bot set to **Flex**, or the ghost when it has the smallest hopper and no partner is defending. Bots set to **Cycle** never defend, and Rookie bots do not ferry. Season simulations keep their calibrated drivers.
+- **Ghost** on the field bar shows a see-through copy of your robot from the start of teleop. It plays one action at a time: collecting, scoring, ferrying, defending or climbing. When you switch, it restarts from your robot with your load. If it finishes first, it waits. The text under the clock says what to do, and starts with **Better:** when that differs from what you are doing. The ghost avoids your real partners and is chased by the real defenders, but it never touches the match.
+
+The search uses a fast model without collisions or running out of pieces, so its points are estimates. Coach shows how far the model is from your real scores. In REBUILT that model ranks loads wrongly, so the load and sharing rules come from full-physics matches instead (`proven` in `ghost.mjs`). Spots, pace, shooting and the climb time still come from the driver's films. The ghost can run beside you in every game. It cannot drive a robot itself in Crystal Caverns or beforeCore.
+
+FRSim's terms do not allow tools to collect its data. Type FRSim results into Coach by hand. They are listed but do not teach the ghost.
 
 ### Playground contact tests
 

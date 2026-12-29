@@ -1,7 +1,7 @@
 import { pairedEstimate } from "./summit-fire.mjs";
 import { touchDrive, caveHelp, caveReport, crystalHud } from "./cavern-ui.mjs";
 import { standing } from "./cavern.mjs";
-import { index, populate, allowed } from "./registry.mjs";
+import { index, instance, populate, allowed } from "./registry.mjs";
 import { bioRules, bioControls, bioFiles, bioScore } from "./bio-ui.mjs";
 import {
   Match,
@@ -33,6 +33,9 @@ import { Arena } from "./view.mjs";
 import { inputs, help } from "./input.mjs";
 import { readCAD, fitCAD, barriers } from "./importer.mjs";
 import { inspect } from "./inspect.mjs";
+import { Film, activeAt, every, flipY, keep, sideOf } from "./film.mjs";
+import { follow, live, steer } from "./ghost.mjs";
+import { coach, driverName, lesson } from "./coach.mjs";
 if (document.getElementById("motions") && document.getElementById("tree")) {
   inspect().catch((e) => {
     console.error(e);
@@ -100,7 +103,12 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     timer,
     lastHUD = 0,
     loadId = 0,
-    mode = "Broadcast";
+    mode = "Broadcast",
+    film, // the match being recorded
+    race = false,
+    taught, // the lesson for the driver's robot
+    racer, // the ghost beside the driver
+    coached; // a seat the ghost drives itself
   function toast(msg) {
     let el = $("#toast");
     el.hidden = false;
@@ -292,6 +300,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       if (cycle) sim.previewMechanisms(view.seat);
       else if (preview) sim.previewClimb(view.seat, high);
     }
+    if (!sim.ticks && !sim.demo) film = new Film();
     playing = true;
     prevTime = performance.now();
     field.focus({ preventScroll: true });
@@ -347,7 +356,16 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
   function reset(load = true) {
     $("#stat").hidden = true;
     sim?.dispose();
-    sim = new Match(key, slots, seed, custom[key]?.bars, selection);
+    sim = new Match(
+      key,
+      slots.map((v, i) =>
+        coached?.seat === i ? { ...v, coach: coached.lesson } : v,
+      ),
+      seed,
+      custom[key]?.bars,
+      selection,
+    );
+    film = racer = view.ghost = null;
     playing = false;
     acc = 0;
     gear = 1;
@@ -367,6 +385,114 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     }
     refresh();
   }
+  // Teach the ghost before it is needed. Matches never wait for it.
+  async function learn() {
+    const id = slots[player]?.id;
+    taught = null;
+    if (!race || !id) return;
+    try {
+      const found = await lesson(
+        key,
+        instance(library[id]).id,
+        driverName.get(),
+      );
+      if (id !== slots[player]?.id) return;
+      taught = found;
+      if (!found)
+        toast("The ghost needs one saved match with this robot. Drive one first.");
+    } catch (e) {
+      toast(e.message);
+    }
+  }
+  $("#ghost").onclick = () => {
+    race = !race;
+    $("#ghost").setAttribute("aria-pressed", race);
+    racer = view.ghost = null;
+    view.dirty = true;
+    if (race && player < 0) toast("Pick a station to drive. The ghost joins at teleop.");
+    learn();
+  };
+  $("#coach").onclick = () =>
+    sim &&
+    coach({
+      sim,
+      seed,
+      slots,
+      selection,
+      custom: custom[key]?.bars || [],
+      modal,
+      show,
+      esc,
+      toast,
+      canPilot: !["crystal", "beforecore"].includes(key),
+      renamed: learn,
+      watch(seat, id, plan) {
+        // Keep an imported model whose mechanism is the recorded robot.
+        if (instance(library[slots[seat].id]).id !== id) slots[seat].id = id;
+        coached = { seat, lesson: plan };
+        player = -1;
+        view.seat = seat;
+        camera("Follow");
+        reset();
+        lineupOpen(false);
+        toggle();
+        toast("The ghost is driving " + station(seat));
+      },
+    });
+  // One fifth of a second of ghost, plus the choice it would make from the
+  // driver's own position.
+  function runGhost() {
+    const b = sim.bots[player];
+    if (!race || !taught || !b || sim.disabled || sim.t < sim.g.auto) return;
+    const { M, plan } = taught,
+      fy = flipY(key, b.s),
+      // The same formula turns a heading into the robot's frame and back.
+      turn = (a) => Math.atan2(Math.sin(a) * fy, Math.cos(a) * b.s),
+      field = (g) => ({ x: g.x * b.s, y: g.y * fy, a: turn(g.a) }),
+      w = live(sim, player),
+      me = { x: b.x * b.s, y: b.y * fy, a: turn(b.a), load: b.load };
+    racer ??= {};
+    const from = racer.ghost && field(racer.ghost);
+    follow(racer, me, w, M, plan, every / 60);
+    const to = field(racer.ghost),
+      next = (racer.tip = steer(racer.tip, me, w, M, plan)),
+      // Agree with the ghost when it is on the same kind of action.
+      agree = next.kind === racer.kind,
+      spot = (agree && racer.spot) || next.spot,
+      doing = {
+        collect: "collecting",
+        score: "scoring",
+        ferry: "ferrying",
+        guard: "defending",
+        climb: "climbing",
+      };
+    view.ghost = {
+      i: player,
+      from: racer.synced ? to : from,
+      to,
+      tick: sim.ticks,
+      spot: racer.spot && { x: racer.spot.x * b.s, y: racer.spot.y * fy },
+      label: racer.waited
+        ? `Ghost waiting ${racer.waited.toFixed(1)} s`
+        : `Ghost ${doing[racer.ghost.goal?.kind || racer.kind]}`,
+      advice:
+        next.kind === "climb"
+          ? "Go climb"
+          : // The ghost plays the driver's action, which may not be the best one.
+            (agree ? "" : "Better: ") +
+            (next.kind === "ferry"
+              ? "Ferry to your zone"
+              : next.kind === "guard"
+                ? "Defend " + short(spot.foe)
+                : (next.kind === "collect"
+                    ? "Collect"
+                    : activeAt(key, sim.first, b.team, sim.t)
+                      ? "Score"
+                      : "Wait to score") +
+                  " · " +
+                  sideOf(spot.y * fy, b.s)),
+    };
+  }
   let inspectID = new URLSearchParams(location.search).get("robot");
   function change() {
     const next = $("#game").value;
@@ -380,6 +506,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
               ? 1
               : "random";
     key = next;
+    coached = null;
     slots = lineup(key);
     document.body.dataset.game = key;
     try {
@@ -438,11 +565,19 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       slots[i].level = +t.value;
       delete slots[i].driver;
     }
+    coached = null;
     save();
     reset();
+    learn();
   };
   $("#player").onchange = (e) => {
     player = +e.target.value;
+    if (coached) {
+      coached = null;
+      reset(false);
+    }
+    racer = view.ghost = null;
+    learn();
     acc = 0;
     if (player !== -1) {
       $("#rate").value = "1";
@@ -648,6 +783,9 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
                     : b.fold
                       ? " · Folded"
                       : "");
+    const tip = $("#advice");
+    tip.hidden = !view.ghost || !playing || sim.done;
+    if (!tip.hidden) tip.textContent = view.ghost.advice;
     const seat = sim.bots[player < 0 ? view.seat : player];
     $("#section").hidden =
       mode !== "Mechanism" ||
@@ -1085,6 +1223,17 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     );
   }
   $("#controls").onclick = controls;
+  async function saveFilm() {
+    const rec = film.finish(sim, driverName.get());
+    film = null;
+    try {
+      await keep(rec);
+      toast("Match saved. Open Coach to see what to change.");
+      learn();
+    } catch (e) {
+      toast(e.message);
+    }
+  }
   function signedPoints(n) {
     return n > 0 ? "+" + n : n < 0 ? String(n) : "";
   }
@@ -1106,7 +1255,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
  ${key === "crystal" ? caveReport(sim) : key === "beforecore" ? bioScore(sim) : ""}${calls(sim)}
  <table><tr><th>Station</th><th>Model</th><th>Hits</th>${key === "rebuilt" ? "<th>Peak BPS in / out</th>" : ""}<th>Contact</th><th>End</th><th>Pts</th></tr>${sim.bots.map((b) => `<tr><td>${short(b.i)}</td><td>${esc(b.m.name)}</td><td>${b.hits}/${b.tries}</td>${b.inlet ? `<td>${b.inlet.peakConfirmed ?? b.inlet.peak} / ${b.peakOutput || 0}</td>` : ""}<td>${b.contact.toFixed(1)} s</td><td>${b.end}</td><td>${b.earned}</td></tr>`).join("")}</table>
  <p class="note">${key === "rebuilt" ? "Peak BPS shows pickups and releases, each in its busiest one-second window. " : ""}Contact measures time against opposing bumpers. The JSON export includes travel, impact counts and time spent contesting a marked opponent.</p>
- <div class="row"><button id="download">Export JSON</button><button id="runagain" class="primary">New match</button></div><p class="note">New match changes the random seed. Reset on the field uses the current seed.</p><h3>Recent events</h3>
+ <div class="row"><button id="download">Export JSON</button>${sim.done && film ? '<button id="saveFilm" title="Let the ghost learn from this AI match">Save for the ghost</button>' : ""}<button id="runagain" class="primary">New match</button></div><p class="note">New match changes the random seed. Reset on the field uses the current seed.</p><h3>Recent events</h3>
  ${
    sim.events
      .slice(0, 12)
@@ -1123,6 +1272,11 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       reset(false);
       toggle();
     };
+    if ($("#saveFilm"))
+      $("#saveFilm").onclick = (e) => {
+        e.target.disabled = true;
+        saveFilm();
+      };
     $("#download").onclick = () => {
       let data = {
         game: key,
@@ -1273,7 +1427,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
  <h3>Referee</h3>${guide(sim)}
  <p>Open Referee or click the score to see every call. The same rules apply in matches and series. Export JSON for the full record.</p>
  <h3>Defense</h3>
- <p><b>Cycle</b> focuses on scoring. <b>Flex</b> switches to interception during inactive hub shifts or selected reloads. <b>Defend</b> shadows an opponent during teleop and backs off after sustained contact. Everyone runs auto and returns for endgame. DEF labels mark defenders. An amber ring indicates bumper contact.</p>
+ <p><b>Cycle</b> focuses on scoring.${key === "rebuilt" ? " Bots drive to the best pile of fuel. With their hub off they ferry fuel to their zone, and <b>Flex</b> defends once it has a load aboard." : " <b>Flex</b> switches to interception during selected reloads."} <b>Defend</b> shadows an opponent during teleop and backs off after sustained contact. Everyone runs auto and returns for endgame. DEF labels mark defenders. An amber ring indicates bumper contact.</p>
  <h3>Autonomous routes</h3>
  ${key === "rebuilt" ? '<p><b>Split openings</b> send two leads toward midfield from opposite sides. The third robot takes depot fuel or waits for a lead to clear the outside bank. These routes use <a href="https://www.chiefdelphi.com/t/middle-auto-meta-strategy/518735" target="_blank" rel="noopener">2026 two-pass strategies</a> and <a href="https://www.chiefdelphi.com/t/triple-neutral-zone-autos-an-update/519765" target="_blank" rel="noopener">117’s follow-up sweeps</a>. Set assignments, travel speed, pickup speed and start delay independently for both alliances in Autos.</p><p><b>Trench–bump double sweep</b> sends a low robot through the trench to gather neutral fuel, then back over the bump. Turrets can fire while returning to the trench. Two low robots are needed per alliance. Adapted from <a href="https://www.chiefdelphi.com/t/frc-3061-huskie-robotics-2026-build-thread/509957/36" target="_blank" rel="noopener">3061’s account of 2056’s route</a>. Waypoints are simulated.</p>' : ""}
  <p>Autos runs a physics preview of all six routes. Scrub the timeline to check intake, turning, placement and shooting. Solid lines show driven paths and dashed lines show planned routes. Choose an opening or shuffle the two alliances independently. The match seed reproduces the choices. Hero Heist starts inside the Tower Zone. Both FIRST games start with bumper overlap on the starting line. The routes stay on their own half of the field.</p>
@@ -1514,6 +1668,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         let steps = 0;
         while (acc >= dt && !sim.done) {
           sim.step(player, action);
+          film?.tick(sim, player);
+          if (race && sim.ticks % every === 0) runGhost();
           acc -= dt;
           if (!steps && consumed && acc >= dt)
             action = {
@@ -1533,6 +1689,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           pause();
           view.dirty = true;
           if (!sim.demo) pendingReport = sim;
+          if (film?.held.some(Boolean)) saveFilm();
         }
       }
     }

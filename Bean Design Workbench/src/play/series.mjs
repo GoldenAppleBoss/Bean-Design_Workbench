@@ -1,5 +1,17 @@
 import { Match, library } from "./engine.mjs";
+import { teach } from "./ghost.mjs";
 self.onmessage = async ({ data }) => {
+  if (data.teach) {
+    try {
+      const taught = await teach(data.teach, (fraction) =>
+        self.postMessage({ fraction }),
+      );
+      self.postMessage({ taught });
+    } catch (e) {
+      self.postMessage({ error: e.message });
+    }
+    return;
+  }
   const { game, slots, models, seed, custom, count } = data;
   Object.assign(library, models);
   for (let i = 0; i < count; i++) {

@@ -21,6 +21,7 @@
     <span class="blue block"><b id="blue">0</b><small>Blue</small></span>
    </button>
    <div id="live" role="status" aria-live="polite"></div>
+   <div id="advice" hidden></div>
    <div id="penalty-popup" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
   <div id="upper"><select id="cam" aria-label="Camera"><option>Broadcast</option><option>Top</option><option>Orbit</option><option>Mechanism</option><option>Follow</option><option>Chase</option><option>Driver</option></select>
@@ -38,6 +39,8 @@
   <button id="reset" data-icon="reset" aria-label="Reset match" title="Reset match"></button>
   <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
   <div class="spacer"></div>
+  <button id="coach" title="See what to change after a match">Coach</button>
+  <button id="ghost" aria-pressed="false" title="Show a ghost that plays each action beside you">Ghost</button>
   <select id="player" aria-label="Control a station"></select>
   <button id="lineup" aria-expanded="true" title="Edit lineups" aria-label="Lineups" data-icon="list"><span>Lineups</span></button>
  </div>

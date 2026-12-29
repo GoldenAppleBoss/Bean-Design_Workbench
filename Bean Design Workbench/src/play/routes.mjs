@@ -6,15 +6,17 @@ const $ = (s) => document.querySelector(s);
 const ink = ["#ff6870", "#5bbaff"];
 const x = (v) => +(300 + v * 31.8).toFixed(1),
   y = (v) => +(148 - v * 31.8).toFixed(1);
-const pt = (a, b) => x(a) + "," + y(b);
-function map(m) {
+export const pt = (a, b) => x(a) + "," + y(b);
+// One robot with its number and a nose that shows its heading.
+export const car = (i, team, a, b, angle) =>
+  `<g id="car${i}" transform="translate(${pt(a, b)})"><rect x="-13.5" y="-12" width="27" height="24" rx="5" fill="${ink[team]}" stroke="#111b26" stroke-width="2"/><path id="nose${i}" d="M14 -4L19 0L14 4Z" fill="white" transform="rotate(${(-angle * 180) / Math.PI})"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#061221">${short(i)}</text></g>`;
+// The field from above, without pieces or robots.
+export function backdrop(m) {
   const rect = (a, b, w, h, c) =>
     `<rect x="${x(a - w / 2)}" y="${y(b + h / 2)}" width="${w * 31.8}" height="${h * 31.8}" rx="2" fill="${c}"/>`;
   let bg =
-      rect(0, 0, m.g.x * 2, m.g.y * 2, "#1d2b3c") +
-      rect(0, 0, 0.04, 2 * m.g.y, "#677a94"),
-    routes = "",
-    cars = "";
+    rect(0, 0, m.g.x * 2, m.g.y * 2, "#1d2b3c") +
+    rect(0, 0, 0.04, 2 * m.g.y, "#677a94");
   for (let i of [-1, 1]) {
     const c = ink[m.bots[0].s === i ? 0 : 1];
     if (m.key === "heist") bg += rect(i * 4.14, 0, 0.94, 8.23, c + "24");
@@ -69,6 +71,12 @@ function map(m) {
         m.key === "heist" ? 0.46 : 0.17,
         "#adbed0",
       );
+  return bg;
+}
+function map(m) {
+  let bg = backdrop(m),
+    routes = "",
+    cars = "";
   for (let q of m.pieces)
     bg += `<circle cx="${x(q.x)}" cy="${y(q.y)}" r="${q.type === "fuel" ? 1.48 : 2.8}" fill="${q.type === "crystal" ? "#" + dyes[q.color].toString(16) : q.type === "fuel" ? "#f3c456" : "#bad9df"}" opacity=".50"/>`;
   for (let b of m.bots) {
@@ -79,7 +87,7 @@ function map(m) {
     for (let p of b.plan)
       if (p.cmd === "score")
         routes += `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="4.4" stroke="#0e1928" stroke-width="1.6" fill="${c}"/>`;
-    cars += `<g id="car${b.i}" transform="translate(${pt(a.x, a.y)})"><rect x="-13.5" y="-12" width="27" height="24" rx="5" fill="${c}" stroke="#111b26" stroke-width="2"/><path id="nose${b.i}" d="M14 -4L19 0L14 4Z" fill="white" transform="rotate(${(-b.a * 180) / Math.PI})"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#061221">${short(b.i)}</text></g>`;
+    cars += car(b.i, b.team, a.x, a.y, b.a);
   }
   return `<svg class="routes" viewBox="0 0 600 296" aria-label="Six autonomous routes. Dashed lines show plans. Solid lines follow the simulation." role="img">${bg}${routes}${cars}</svg>`;
 }

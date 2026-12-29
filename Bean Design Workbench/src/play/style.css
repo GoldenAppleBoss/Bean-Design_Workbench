@@ -237,8 +237,8 @@ article a{color:#93d7fe}
 }
 @media(max-width:445px){header{padding-inline:5px;gap:4px}header h1{display:none}#upper select{width:104px}}
 
-#routeView .routes{height:auto;aspect-ratio:600/296;max-height:36vh;stroke:none;fill:initial}
-#routeView .routes text{stroke:none}
+#routeView .routes,.coach .routes{height:auto;aspect-ratio:600/296;max-height:36vh;stroke:none;fill:initial}
+#routeView .routes text,.coach .routes text{stroke:none}
 #routeView .scrubber{display:flex;align-items:center;gap:12px;margin:8px 0;color:#c1d1e1;font-size:12px;font-variant-numeric:tabular-nums}
 #routeView #scrub{width:0;flex:1;min-width:54px;accent-color:#ff8750;cursor:pointer;height:20px;padding:0}
 #scrubTime{width:46px;text-align:right}
@@ -250,7 +250,7 @@ article a{color:#93d7fe}
 .row.prep{margin-top:0}
 @media(max-width:480px){#motions{grid-template-columns:repeat(2,minmax(0,1fr))}#routeView .brief{display:block}}
 
-#routeView .routes rect,#routeView .routes circle,#routeView .routes polyline{vector-effect:non-scaling-stroke}
+#routeView .routes rect,#routeView .routes circle,#routeView .routes polyline,.coach .routes rect{vector-effect:non-scaling-stroke}
 #feed.judgement{color:#ffda92;border-color:#a97833}
 #stat{font-variant-numeric:tabular-nums;max-width:calc(100% - 26px);max-height:54%;overflow:auto;background:#09131af2;font-size:11.5px}
 #browse{width:100%;font-size:15px;height:38px;font-weight:600}
@@ -353,3 +353,29 @@ dialog:has(.routeDesk){width:min(1050px,96vw)}
 #caveTouch .caveKeys button:nth-last-child(-n+2){grid-column:span 2;background:#1d4563e8}
 #caveTouch .caveKeys button:last-child{background:#ae4522ed}
 #caveTouch button.held,#caveTouch .caveKeys button.held{background:#f7faff;color:#0d253a}
+/* Coach and the ghost */
+.tag.ghost{background:#146b5b}
+#advice{margin:5px auto 0;width:max-content;padding:6px 12px;border-radius:7px;background:#146b5b;color:#fff;font-size:14px;font-weight:650}
+#ghost[aria-pressed=true]{background:#146b5b;border-color:#1f9e86}
+dialog:has(.coach){width:min(900px,96vw)}
+.coach table{margin:8px 0}
+.coach td:not(:first-child),.coach th:not(:first-child){text-align:right}
+.routeTabs [data-tab][aria-pressed=true]{color:var(--light);border-color:var(--line);background:#1d2b3c}
+.coachBar label{font-size:12px}
+#frs{align-items:end}
+.coachBar :is(input,select){display:block;width:100%;margin-top:4px}
+.fixes{list-style:none;margin:8px 0 0;padding:0}
+.fixes li{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.fixes b,.fixes span{display:block}.fixes span{color:var(--dim)}
+.fixes b{font-size:14px}
+.fixes .again{margin-top:5px}
+.fixes .again button{min-height:0;padding:2px 7px;margin-left:5px;font-size:12px}
+.fixes em{font-style:normal;color:var(--light);font-variant-numeric:tabular-nums}
+.coach .scrubber{display:flex;gap:10px;align-items:center}
+.coach .scrubber output{min-width:210px;color:var(--light);font-variant-numeric:tabular-nums}
+.coach .scrubber input{flex:1}
+.plan{display:grid;grid-template-columns:90px 1fr;gap:8px 14px;margin:8px 0 0}
+.plan dt{color:var(--dim);font-weight:650}.plan dd{margin:0}
+.trend{width:100px;height:28px}
+.coachEnd{justify-content:flex-end}.coachEnd button{flex:none}
+@media(max-width:600px){.fixes li{grid-template-columns:56px 1fr}.fixes em{grid-column:2}.coach .scrubber,#frs{flex-wrap:wrap}#frs>*{flex:1 1 28%}.coach #coachPage{overflow-x:auto}.coach td:first-child{white-space:nowrap}}
