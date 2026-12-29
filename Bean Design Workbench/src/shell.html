@@ -10,7 +10,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')
 <body>
 <aside class="bean-sidebar" id="rail">
 <a class="bean-brand" href="#projects" aria-label="BEAN Design Workbench" onclick="tab('projects');return false"><img src="TEAM_MARK" alt=""><span><b>BEAN</b><small>Team 1833</small></span></a>
-<button type="button" id="rail-close" aria-label="Close navigation" onclick="Workbench.menu()">×</button>
+<button type="button" id="rail-close" aria-label="Close navigation" onclick="Workbench.menu()"><i class="ic ic-close" aria-hidden="true"></i></button>
 <nav id="tabs" aria-label="Main navigation"></nav>
 <div class="rail-foot"><button id="runner-badge" class="runner-badge" onclick="showSetup()">ChatGPT handoff</button><button id="wb-help" onclick="Workbench.help()">Quick guide</button></div>
 </aside>
@@ -30,8 +30,8 @@ try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')
 <dialog id="wb-palette" aria-label="Search workbench"></dialog>
 <dialog id="wb-guide" aria-labelledby="wb-guide-title"></dialog>
 <div id="toast" role="status"></div>
-<dialog id="setup-dialog" class="setup-dialog" aria-labelledby="setup-title"><button class="setup-close" onclick="closeSetup()" aria-label="Close">×</button>
-<div class="eyebrow">BEAN 1833 &nbsp; / &nbsp; DESIGN ASSISTANT</div><h2 id="setup-title">Use your ChatGPT plan</h2>
+<dialog id="setup-dialog" class="setup-dialog" aria-labelledby="setup-title"><button class="setup-close" onclick="closeSetup()" aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
+<div class="eyebrow">Design assistant</div><h2 id="setup-title">Use your ChatGPT plan</h2>
 <p id="setup-status" class="callout"></p>
 <h3>Work in this browser</h3><p>Start a game brief. Download the task, attach it in ChatGPT, then import the reply here. Each review prepares the next task. Python runs in this tab. Your manual stays here until you share it. Boards and runs stay in this browser. Bring a previous board into Studio with Import, or open Saved runs to restore a run backup. Only import backups you trust.</p>
 <div class="actions"><button class="btn primary" onclick="closeSetup();if(state.tab!=='create')tab('create')">Game brief</button><button class="btn" onclick="closeSetup();tab('runs')">Saved runs</button></div>
