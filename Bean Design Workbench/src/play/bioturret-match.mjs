@@ -191,10 +191,14 @@ export class TurretMatch extends BeforeCore{
   }
   // While loaded, rate-limit the requested velocity vector. Measured
   // chassis acceleration (including collisions) still enters the solver.
+  // Step from the last request, since the wheels close only part of each
+  // step. Restart from the measured speed when a hit leaves them far apart.
   if(b.load){
-   const dx=b.requestX-b.vx,dy=b.requestY-b.vy,v=hypot(dx,dy),step=dt*2.5
-   if(v>step){b.requestX=b.vx+step*dx/v;b.requestY=b.vy+step*dy/v}
-  }
+   const last=b.r2Ramp,from=last&&hypot(last.x-b.vx,last.y-b.vy)<.14?last:{x:b.vx,y:b.vy}
+   const dx=b.requestX-from.x,dy=b.requestY-from.y,v=hypot(dx,dy),step=dt*2.5
+   if(v>step){b.requestX=from.x+step*dx/v;b.requestY=from.y+step*dy/v}
+   b.r2Ramp={x:b.requestX,y:b.requestY}
+  }else b.r2Ramp=null
   const next=travel(b.r2Intake,b.mouthTo,dt/intakeTravel)
   // Avoid deploying through a loose Seed directly below the moving truss.
   const blocked=next>b.r2Intake&&this.pieces.some(p=>{
