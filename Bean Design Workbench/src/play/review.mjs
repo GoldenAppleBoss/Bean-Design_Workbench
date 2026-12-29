@@ -537,7 +537,7 @@ export function installReview({
         esc(url) +
         '" target="_blank" rel="noopener">' +
         esc(label) +
-        " ↗</a>",
+        '<i class="ic ic-out" aria-hidden="true"></i></a>',
     )
     .join("");
   const sourceKind = b.chop

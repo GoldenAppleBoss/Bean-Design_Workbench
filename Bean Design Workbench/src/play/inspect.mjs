@@ -516,7 +516,6 @@ export async function inspect() {
     canvas = render.domElement;
   render.setPixelRatio(Math.min(2.5, Math.max(1.5, devicePixelRatio)));
   stage.append(canvas);
-  stage.style.background = "linear-gradient(#fff,#f5f7fa)";
   const scene = new T.Scene(),
     sky = new T.HemisphereLight(0xffffff, 0xbdcfe5, light ? 1.23 : 1.88);
   sky.position.set(0, 0, 1);
@@ -1407,12 +1406,12 @@ export async function inspect() {
     }
     add(
       h,
-      (fold.has(title) ? "▸ " : "▾ ") + title + " · " + items.length,
+      title + " · " + items.length,
       () => {
         fold.has(title) ? fold.delete(title) : fold.add(title);
         list();
       },
-    );
+    ).setAttribute("aria-expanded", String(!fold.has(title)));
     if (model) {
       add(h, "Only", () => act("Only", ids));
       add(h, all ? "Show" : "Hide", () => act(all ? "Show" : "Hide", ids));
