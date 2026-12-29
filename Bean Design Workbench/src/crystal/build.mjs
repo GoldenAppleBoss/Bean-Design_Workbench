@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {packOnyx} from './pack-onyx.mjs'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {Script} from 'node:vm'
@@ -30,6 +31,7 @@ fs.copyFileSync('src/strata-c.md',out+'strata-c.md')
 fs.copyFileSync('src/crystal/elements.gz',out+'strata-field.gz')
 fs.writeFileSync(out+'strata-parts.json.gz',gzipSync(JSON.stringify(model.make())))
 for(const f of ['onyx-r9.bin','r9-parts.csv','r9-power.csv','r9.js'])fs.copyFileSync('src/crystal/'+f,out+f)
+packOnyx(out)
 let html=read('view.html')
 for(const n of ['model','motion','step','view']){
  const f='strata-'+n+'.js',src=transformSync(read(n+'.js'),{minify:true,target:'es2020'}).code

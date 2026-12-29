@@ -18,7 +18,15 @@ import {inputs,help} from './input.mjs'
 import {readCAD,fitCAD,barriers} from './importer.mjs'
 import {inspect} from './inspect.mjs'
 if(document.getElementById('motions')&&document.getElementById('tree')){
- inspect().catch(e=>{console.error(e);document.getElementById('notice').textContent='Could not load this assembly. '+(e?.message||String(e||'Unknown loading error'))})
+ inspect().catch(e=>{
+  console.error(e)
+  const notice=document.getElementById('notice'),retry=document.createElement('button')
+  notice.textContent='Could not load this assembly. '+(e?.message||String(e||'Unknown loading error'))+' '
+  notice.style.pointerEvents='auto'
+  retry.textContent='Retry'
+  retry.onclick=()=>location.reload()
+  notice.append(retry)
+ })
 }else{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const icons={play:'M6 4v16l13-8Z',pause:'M8 5v14M16 5v14',field:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',pad:'M8 6h8q4 0 5 6l1 5q-1 4-5 0l-2-2H9l-2 2q-4 4-5 0l1-5q1-6 5-6ZM6 11h4M8 9v4M15 11h.2M18 10h.2',upload:'M4 15v5h16v-5M12 16V3M7 8l5-5 5 5',expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',tag:'M4 6h16v12H4zM8 10h8M8 14h4',focus:'M3 12h4M17 12h4M12 3v4M12 17v4M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0',reset:'M4 5v6h6M4 11A8 8 0 1 1 6 18',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',close:'M6 6l12 12M6 18 18 6'}
