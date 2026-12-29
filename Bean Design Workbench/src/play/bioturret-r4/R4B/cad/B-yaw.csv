@@ -1,0 +1,347 @@
+name,source,connection,kind,g,limits,solids,group
+BT001 Rail foot cap,BT001,rear rail joint,retained R3 host foot,27.762,"[-360.3625, -152.0, 95.25, -328.6125, -101.0, 101.6]",1,fixed
+BT002 Foot groove weld,BT002,rear rail joint,retained R3 host foot,0.799,"[-360.3625, -152.0, 91.25, -356.3625, -115.0, 95.25]",1,fixed
+BT007 Rail screw 10-32,BT007,rear rail joint,retained R3 host foot,5.399,"[-360.3625, -131.7625, 52.3875, -325.4375, -122.2375, 61.9125]",1,fixed
+BT008 Foot crush sleeve,BT008,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, -131.7498, 52.4002, -331.7875, -122.2502, 61.8998]",1,fixed
+BT009 Rail screw 10-32,BT009,rear rail joint,retained R3 host foot,5.399,"[-360.3625, -144.4625, 52.3875, -325.4375, -134.9375, 61.9125]",1,fixed
+BT010 Foot crush sleeve,BT010,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, -144.4498, 52.4002, -331.7875, -134.9502, 61.8998]",1,fixed
+BT011 Foot tapped strip,BT011,rear rail joint,retained R3 host foot,11.898,"[-330.2, -147.32, 50.8, -325.4375, -119.38, 63.5]",1,fixed
+BT012 Rail screw 10-32,BT012,rear rail joint,retained R3 host foot,5.399,"[-360.3625, -131.7625, 77.7875, -325.4375, -122.2375, 87.3125]",1,fixed
+BT013 Foot crush sleeve,BT013,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, -131.7498, 77.8002, -331.7875, -122.2502, 87.2998]",1,fixed
+BT014 Rail screw 10-32,BT014,rear rail joint,retained R3 host foot,5.399,"[-360.3625, -144.4625, 77.7875, -325.4375, -134.9375, 87.3125]",1,fixed
+BT015 Foot crush sleeve,BT015,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, -144.4498, 77.8002, -331.7875, -134.9502, 87.2998]",1,fixed
+BT016 Foot tapped strip,BT016,rear rail joint,retained R3 host foot,11.898,"[-330.2, -147.32, 76.2, -325.4375, -119.38, 88.9]",1,fixed
+BT017 Rail foot cheek,BT017,rear rail joint,retained R3 host foot,20.199,"[-360.3625, -152.0, 47.625, -355.6, -115.0, 95.25]",1,fixed
+BT018 Rail foot cap,BT018,rear rail joint,retained R3 host foot,27.762,"[-360.3625, 101.0, 95.25, -328.6125, 152.0, 101.6]",1,fixed
+BT019 Foot groove weld,BT019,rear rail joint,retained R3 host foot,0.799,"[-360.3625, 115.0, 91.25, -356.3625, 152.0, 95.25]",1,fixed
+BT024 Rail screw 10-32,BT024,rear rail joint,retained R3 host foot,5.399,"[-360.3625, 122.2375, 52.3875, -325.4375, 131.7625, 61.9125]",1,fixed
+BT025 Foot crush sleeve,BT025,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, 122.2502, 52.4002, -331.7875, 131.7498, 61.8998]",1,fixed
+BT026 Rail screw 10-32,BT026,rear rail joint,retained R3 host foot,5.399,"[-360.3625, 134.9375, 52.3875, -325.4375, 144.4625, 61.9125]",1,fixed
+BT027 Foot crush sleeve,BT027,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, 134.9502, 52.4002, -331.7875, 144.4498, 61.8998]",1,fixed
+BT028 Foot tapped strip,BT028,rear rail joint,retained R3 host foot,11.898,"[-330.2, 119.38, 50.8, -325.4375, 147.32, 63.5]",1,fixed
+BT029 Rail screw 10-32,BT029,rear rail joint,retained R3 host foot,5.399,"[-360.3625, 122.2375, 77.7875, -325.4375, 131.7625, 87.3125]",1,fixed
+BT030 Foot crush sleeve,BT030,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, 122.2502, 77.8002, -331.7875, 131.7498, 87.2998]",1,fixed
+BT031 Rail screw 10-32,BT031,rear rail joint,retained R3 host foot,5.399,"[-360.3625, 134.9375, 77.7875, -325.4375, 144.4625, 87.3125]",1,fixed
+BT032 Foot crush sleeve,BT032,rear rail joint,retained R3 host foot,2.9787,"[-354.0125, 134.9502, 77.8002, -331.7875, 144.4498, 87.2998]",1,fixed
+BT033 Foot tapped strip,BT033,rear rail joint,retained R3 host foot,11.898,"[-330.2, 119.38, 76.2, -325.4375, 147.32, 88.9]",1,fixed
+BT034 Rail foot cheek,BT034,rear rail joint,retained R3 host foot,20.199,"[-360.3625, 115.0, 47.625, -355.6, 152.0, 95.25]",1,fixed
+Back flange -1,WCP-1317,butt to rail cap and vertical,cut/drilled stock,82.51677,"[-355.0, -145.65, 101.6, -348.65, -114.0, 343.0]",1,fixed
+Back flange 1,WCP-1317,butt to rail cap and vertical,cut/drilled stock,82.51677,"[-355.0, 114.0, 101.6, -348.65, 145.65, 343.0]",1,fixed
+"Fixed race shoe (-1, -1)",WCP-1317,"weld on saddle, inner land bond",cut/drilled stock,1.40443,"[-229.9, -152.0, 343.0, -217.0, -145.65, 349.35]",1,fixed
+"Fixed race shoe (-1, 1)",WCP-1317,"weld on saddle, inner land bond",cut/drilled stock,1.40443,"[-229.9, 145.65, 343.0, -217.0, 152.0, 349.35]",1,fixed
+"Fixed race shoe (1, -1)",WCP-1317,"weld on saddle, inner land bond",cut/drilled stock,1.40443,"[-171.0, -152.0, 343.0, -158.1, -145.65, 349.35]",1,fixed
+"Fixed race shoe (1, 1)",WCP-1317,"weld on saddle, inner land bond",cut/drilled stock,1.40443,"[-171.0, 145.65, 343.0, -158.1, 152.0, 349.35]",1,fixed
+Grip yaw REV UltraSpeed,REV-41-3336,Grip yaw,"catalog exterior shell, rated mass",60.0,"[-204.07541, -233.25259, 298.98125, -183.92459, -179.25259, 342.53125]",1,fixed
+Grip yaw Ear shim 0,6061 tube,Grip yaw,angle cut,0.08705,"[-202.15, -234.15259, 324.03125, -195.85, -227.85259, 325.53391]",1,fixed
+Grip yaw Ear screw 0,ISO 4762 M3x8,Grip yaw,nominal steel,0.93756,"[-201.75, -233.75259, 321.03125, -196.25, -228.25259, 332.03125]",1,fixed
+Grip yaw Ear shim 1,6061 tube,Grip yaw,angle cut,0.08705,"[-192.15, -234.15259, 324.03125, -185.85, -227.85259, 325.53391]",1,fixed
+Grip yaw Ear screw 1,ISO 4762 M3x8,Grip yaw,nominal steel,0.93756,"[-191.75, -233.75259, 321.03125, -186.25, -228.25259, 332.03125]",1,fixed
+Grip yaw Ear shim 2,6061 tube,Grip yaw,angle cut,0.08705,"[-202.15, -184.65259, 324.03125, -195.85, -178.35259, 325.53391]",1,fixed
+Grip yaw Ear screw 2,ISO 4762 M3x8,Grip yaw,nominal steel,0.93756,"[-201.75, -184.25259, 321.03125, -196.25, -178.75259, 332.03125]",1,fixed
+Grip yaw Ear shim 3,6061 tube,Grip yaw,angle cut,0.08705,"[-192.15, -184.65259, 324.03125, -185.85, -178.35259, 325.53391]",1,fixed
+Grip yaw Ear screw 3,ISO 4762 M3x8,Grip yaw,nominal steel,0.93756,"[-191.75, -184.25259, 321.03125, -186.25, -178.75259, 332.03125]",1,fixed
+Grip yaw Spline axle,7075 3/4 round,Grip yaw,"saw, six flats, drill and 25T broach",9.7296,"[-203.525, -205.725, 339.03125, -184.475, -186.675, 365.225]",1,fixed
+Grip yaw 35A compliant wheel,am-3945,Grip yaw,catalog,54.43108,"[-232.1, -234.3, 339.825, -155.9, -158.1, 365.225]",2,fixed
+Grip yaw Retainer washer,M3 x 18 x 1.2,Grip yaw,nominal steel,2.31653,"[-203.0, -205.2, 365.225, -185.0, -187.2, 366.425]",1,fixed
+Grip yaw Spline screw,M3 x 30 SHCS,Grip yaw,"nominal steel, matched male thread",2.1017,"[-196.75, -198.95, 336.425, -191.25, -193.45, 369.425]",1,fixed
+Grip yaw motor rail,6061 1-1/4 x 1/8 flat,saddle to Grip yaw,saw and mill stock,15.44135,"[-209.875, -237.2, 328.23125, -178.125, -152.0, 331.40625]",1,fixed
+Launch yaw REV UltraSpeed,REV-41-3336,Launch yaw,"catalog exterior shell, rated mass",60.0,"[-204.07541, 179.25259, 397.63125, -183.92459, 233.25259, 441.18125]",1,fixed
+Launch yaw Ear shim 0,6061 tube,Launch yaw,angle cut,0.08705,"[-192.15, 227.85259, 422.68125, -185.85, 234.15259, 424.18391]",1,fixed
+Launch yaw Ear screw 0,ISO 4762 M3x8,Launch yaw,nominal steel,0.93756,"[-191.75, 228.25259, 419.68125, -186.25, 233.75259, 430.68125]",1,fixed
+Launch yaw Ear shim 1,6061 tube,Launch yaw,angle cut,0.08705,"[-202.15, 227.85259, 422.68125, -195.85, 234.15259, 424.18391]",1,fixed
+Launch yaw Ear screw 1,ISO 4762 M3x8,Launch yaw,nominal steel,0.93756,"[-201.75, 228.25259, 419.68125, -196.25, 233.75259, 430.68125]",1,fixed
+Launch yaw Ear shim 2,6061 tube,Launch yaw,angle cut,0.08705,"[-192.15, 178.35259, 422.68125, -185.85, 184.65259, 424.18391]",1,fixed
+Launch yaw Ear screw 2,ISO 4762 M3x8,Launch yaw,nominal steel,0.93756,"[-191.75, 178.75259, 419.68125, -186.25, 184.25259, 430.68125]",1,fixed
+Launch yaw Ear shim 3,6061 tube,Launch yaw,angle cut,0.08705,"[-202.15, 178.35259, 422.68125, -195.85, 184.65259, 424.18391]",1,fixed
+Launch yaw Ear screw 3,ISO 4762 M3x8,Launch yaw,nominal steel,0.93756,"[-201.75, 178.75259, 419.68125, -196.25, 184.25259, 430.68125]",1,fixed
+Launch yaw Spline axle,7075 3/4 round,Launch yaw,"saw, six flats, drill and 25T broach",9.7296,"[-203.525, 186.675, 437.68125, -184.475, 205.725, 463.875]",1,fixed
+Launch yaw 35A compliant wheel,am-3945,Launch yaw,catalog,54.43108,"[-232.1, 158.1, 438.475, -155.9, 234.3, 463.875]",2,fixed
+Launch yaw Retainer washer,M3 x 18 x 1.2,Launch yaw,nominal steel,2.31653,"[-203.0, 187.2, 463.875, -185.0, 205.2, 465.075]",1,fixed
+Launch yaw Spline screw,M3 x 30 SHCS,Launch yaw,"nominal steel, matched male thread",2.1017,"[-196.75, 193.45, 435.075, -191.25, 198.95, 468.075]",1,fixed
+Launch yaw motor rail,6061 1-1/4 x 1/8 flat,saddle to Launch yaw,saw and mill stock,11.63087,"[-209.875, 166.0, 426.88125, -178.125, 237.2, 430.05625]",1,fixed
+Azimuth return,6061 1-1/4 x 5/16 flat,saddle to Launch yaw,saw and mill stock,16.0074,"[-209.875, 152.0, 314.2375, -178.125, 175.525, 322.175]",1,fixed
+Azimuth riser,6061 1-1/4 x 3/8 flat,saddle to Launch yaw,saw and mill stock,85.49586,"[-209.875, 166.0, 322.175, -178.125, 175.525, 426.88125]",1,fixed
+East index Outboard shoe,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.38435,"[-351.04904, 9.26431, 355.7, -329.10183, 29.71693, 362.05]",1,grip
+East index Inboard shoe,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.38435,"[-351.04904, -29.71693, 355.7, -329.10183, -9.26431, 362.05]",1,grip
+East index Inboard bearing,WCP-2057,Opposed grip shaft,shoulder seat,9.979,"[-307.2555, -21.64248, 371.7445, -282.7445, -14.5, 396.2555]",1,grip
+East index Inboard hub shim,6061 tube,Opposed grip shaft,face to length,0.22597,"[-302.9, -14.5, 376.1, -287.1, -12.7, 391.9]",1,grip
+East index Inboard spacer,6061 tube,Opposed grip shaft,face to length,0.67257,"[-302.9, -27.0, 376.1, -287.1, -21.64248, 391.9]",1,grip
+East index Inboard upright,6061 quarter-inch flat,Opposed grip shaft,"bore for flanged bearing, TIG to shoe",37.14814,"[-337.0, -22.4375, 362.05, -277.5, -16.0875, 405.0]",1,grip
+East index Outboard bearing,WCP-2057,Opposed grip shaft,shoulder seat,9.979,"[-307.2555, 14.5, 371.7445, -282.7445, 21.64248, 396.2555]",1,grip
+East index Outboard hub shim,6061 tube,Opposed grip shaft,face to length,0.22597,"[-302.9, 12.7, 376.1, -287.1, 14.5, 391.9]",1,grip
+East index Outboard spacer,6061 tube,Opposed grip shaft,face to length,0.67257,"[-302.9, 21.64248, 376.1, -287.1, 27.0, 391.9]",1,grip
+East index Outboard upright,6061 quarter-inch flat,Opposed grip shaft,"bore for flanged bearing, TIG to shoe",37.14814,"[-337.0, 16.0875, 362.05, -277.5, 22.4375, 405.0]",1,grip
+East index Motor gusset,6061 eighth-inch flat,Opposed grip shaft,TIG to upright and motor rail,8.06919,"[-314.05, 22.4375, 380.0, -310.875, 57.3, 407.0]",1,grip
+East index REV UltraSpeed,REV-41-3336,Opposed grip shaft,"catalog exterior shell, rated mass",60.0,"[-305.07541, 43.0, 383.92759, -284.92459, 86.55, 437.92759]",1,grip
+East index Ear shim 0,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-293.15, 59.99734, 432.52759, -286.85, 61.5, 438.82759]",1,grip
+East index Ear screw 0,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-292.75, 53.5, 432.92759, -287.25, 64.5, 438.42759]",1,grip
+East index Ear shim 1,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-303.15, 59.99734, 432.52759, -296.85, 61.5, 438.82759]",1,grip
+East index Ear screw 1,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-302.75, 53.5, 432.92759, -297.25, 64.5, 438.42759]",1,grip
+East index Ear shim 2,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-293.15, 59.99734, 383.02759, -286.85, 61.5, 389.32759]",1,grip
+East index Ear screw 2,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-292.75, 53.5, 383.42759, -287.25, 64.5, 388.92759]",1,grip
+East index Ear shim 3,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-303.15, 59.99734, 383.02759, -296.85, 61.5, 389.32759]",1,grip
+East index Ear screw 3,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-302.75, 53.5, 383.42759, -297.25, 64.5, 388.92759]",1,grip
+East index Motor rail,6061 1-1/4 x 1/8 flat,Opposed grip shaft,mill motor window and tap M3,8.66415,"[-310.875, 54.125, 381.075, -279.125, 57.3, 441.375]",1,grip
+East index Servo arbor,7075 3/8 round,Opposed grip shaft,"turn, 25T broach, machine six flats and drill",1.13209,"[-299.75, 27.0, 396.125, -290.25, 46.5, 405.625]",1,grip
+East index Servo washer,M3x8x0.8,Opposed grip shaft,nominal steel,0.26195,"[-299.0, 26.2, 396.875, -291.0, 27.0, 404.875]",1,grip
+East index Servo screw,M3x22,Opposed grip shaft,"nominal steel, matched male thread",1.70807,"[-297.75, 23.2, 398.125, -292.25, 49.10625, 403.625]",1,grip
+East index Spindle,7075 round,Opposed grip shaft,"turn bearing lands, six flats, tap M3 and M4",20.99554,"[-301.325, -27.0, 377.13, -288.675, 42.0, 390.87]",1,grip
+East index 35A grip wheel,am-3945,Opposed grip shaft,catalog,54.43108,"[-333.1, -12.7, 345.9, -256.9, 12.7, 422.1]",2,grip
+East index Spindle washer,M4x16x1,Opposed grip shaft,nominal steel,1.46434,"[-303.0, -28.0, 376.0, -287.0, -27.0, 392.0]",1,grip
+East index Spindle screw,M4x10,Opposed grip shaft,nominal steel,2.07862,"[-298.5, -32.0, 380.5, -291.5, -18.0, 387.5]",1,grip
+East index Pinion washer,M3x8x0.8,Opposed grip shaft,nominal steel,0.26195,"[-299.0, 42.0, 380.0, -291.0, 42.8, 388.0]",1,grip
+East index Pinion screw,M3x8,Opposed grip shaft,nominal steel,0.93756,"[-297.75, 34.8, 381.25, -292.25, 45.8, 386.75]",1,grip
+East index 15T,REV-41-1331,Opposed grip shaft,catalog,1.37814,"[-301.35902, 27.0, 377.72297, -288.64098, 42.0, 390.375]",1,grip
+East index 30T,REV-41-1332,Opposed grip shaft,catalog,4.72183,"[-307.0, 27.0, 388.91734, -283.0, 42.0, 412.83266]",1,grip
+West index Outboard shoe,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.38435,"[-58.89817, -29.71693, 355.7, -36.95096, -9.26431, 362.05]",1,grip
+West index Inboard shoe,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.38435,"[-58.89817, 9.26431, 355.7, -36.95096, 29.71693, 362.05]",1,grip
+West index Inboard bearing,WCP-2057,Opposed grip shaft,shoulder seat,9.979,"[-105.2555, 14.5, 371.7445, -80.7445, 21.64248, 396.2555]",1,grip
+West index Inboard hub shim,6061 tube,Opposed grip shaft,face to length,0.22597,"[-100.9, 12.7, 376.1, -85.1, 14.5, 391.9]",1,grip
+West index Inboard spacer,6061 tube,Opposed grip shaft,face to length,0.67257,"[-100.9, 21.64248, 376.1, -85.1, 27.0, 391.9]",1,grip
+West index Inboard upright,6061 quarter-inch flat,Opposed grip shaft,"bore for flanged bearing, TIG to shoe",37.14814,"[-110.5, 16.0875, 362.05, -51.0, 22.4375, 405.0]",1,grip
+West index Outboard bearing,WCP-2057,Opposed grip shaft,shoulder seat,9.979,"[-105.2555, -21.64248, 371.7445, -80.7445, -14.5, 396.2555]",1,grip
+West index Outboard hub shim,6061 tube,Opposed grip shaft,face to length,0.22597,"[-100.9, -14.5, 376.1, -85.1, -12.7, 391.9]",1,grip
+West index Outboard spacer,6061 tube,Opposed grip shaft,face to length,0.67257,"[-100.9, -27.0, 376.1, -85.1, -21.64248, 391.9]",1,grip
+West index Outboard upright,6061 quarter-inch flat,Opposed grip shaft,"bore for flanged bearing, TIG to shoe",37.14814,"[-110.5, -22.4375, 362.05, -51.0, -16.0875, 405.0]",1,grip
+West index Motor gusset,6061 eighth-inch flat,Opposed grip shaft,TIG to upright and motor rail,8.06919,"[-77.125, -57.3, 380.0, -73.95, -22.4375, 407.0]",1,grip
+West index REV UltraSpeed,REV-41-3336,Opposed grip shaft,"catalog exterior shell, rated mass",60.0,"[-103.07541, -86.55, 383.92759, -82.92459, -43.0, 437.92759]",1,grip
+West index Ear shim 0,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-101.15, -61.5, 432.52759, -94.85, -59.99734, 438.82759]",1,grip
+West index Ear screw 0,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-100.75, -64.5, 432.92759, -95.25, -53.5, 438.42759]",1,grip
+West index Ear shim 1,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-91.15, -61.5, 432.52759, -84.85, -59.99734, 438.82759]",1,grip
+West index Ear screw 1,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-90.75, -64.5, 432.92759, -85.25, -53.5, 438.42759]",1,grip
+West index Ear shim 2,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-101.15, -61.5, 383.02759, -94.85, -59.99734, 389.32759]",1,grip
+West index Ear screw 2,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-100.75, -64.5, 383.42759, -95.25, -53.5, 388.92759]",1,grip
+West index Ear shim 3,6061 tube,Opposed grip shaft,angle cut,0.08705,"[-91.15, -61.5, 383.02759, -84.85, -59.99734, 389.32759]",1,grip
+West index Ear screw 3,ISO 4762 M3x8,Opposed grip shaft,nominal steel,0.93756,"[-90.75, -64.5, 383.42759, -85.25, -53.5, 388.92759]",1,grip
+West index Motor rail,6061 1-1/4 x 1/8 flat,Opposed grip shaft,mill motor window and tap M3,8.66415,"[-108.875, -57.3, 381.075, -77.125, -54.125, 441.375]",1,grip
+West index Servo arbor,7075 3/8 round,Opposed grip shaft,"turn, 25T broach, machine six flats and drill",1.13209,"[-97.75, -46.5, 396.125, -88.25, -27.0, 405.625]",1,grip
+West index Servo washer,M3x8x0.8,Opposed grip shaft,nominal steel,0.26195,"[-97.0, -27.0, 396.875, -89.0, -26.2, 404.875]",1,grip
+West index Servo screw,M3x22,Opposed grip shaft,"nominal steel, matched male thread",1.70807,"[-95.75, -49.10625, 398.125, -90.25, -23.2, 403.625]",1,grip
+West index Spindle,7075 round,Opposed grip shaft,"turn bearing lands, six flats, tap M3 and M4",20.99554,"[-99.325, -42.0, 377.13, -86.675, 27.0, 390.87]",1,grip
+West index 35A grip wheel,am-3945,Opposed grip shaft,catalog,54.43108,"[-131.1, -12.7, 345.9, -54.9, 12.7, 422.1]",2,grip
+West index Spindle washer,M4x16x1,Opposed grip shaft,nominal steel,1.46434,"[-101.0, 27.0, 376.0, -85.0, 28.0, 392.0]",1,grip
+West index Spindle screw,M4x10,Opposed grip shaft,nominal steel,2.07862,"[-96.5, 18.0, 380.5, -89.5, 32.0, 387.5]",1,grip
+West index Pinion washer,M3x8x0.8,Opposed grip shaft,nominal steel,0.26195,"[-97.0, -42.8, 380.0, -89.0, -42.0, 388.0]",1,grip
+West index Pinion screw,M3x8,Opposed grip shaft,nominal steel,0.93756,"[-95.75, -45.8, 381.25, -90.25, -34.8, 386.75]",1,grip
+West index 15T,REV-41-1331,Opposed grip shaft,catalog,1.37814,"[-99.35902, -42.0, 377.72297, -86.64098, -27.0, 390.375]",1,grip
+West index 30T,REV-41-1332,Opposed grip shaft,catalog,4.72183,"[-105.0, -42.0, 388.91734, -81.0, -27.0, 412.83266]",1,grip
+Tip 1 REV servo,REV-41-3334,register servo,"catalog housing, output split for rotation",61.07707,"[-122.8, 54.44741, 415.04925, -83.45, 108.44741, 435.20007]",1,grip
+Tip -1 REV servo,REV-41-3334,register servo,"catalog housing, output split for rotation",61.07707,"[-304.55, -108.44741, 415.04925, -265.2, -54.44741, 435.20007]",1,grip
+Tip 1 25T output,REV-41-3334,integral output,"catalog rotor, part of servo mass",0.92293,"[-127.0, 88.5, 422.12466, -120.9, 94.5, 428.12466]",1,grip
+Tip -1 25T output,REV-41-3334,integral output,"catalog rotor, part of servo mass",0.92293,"[-267.1, -94.5, 422.12466, -261.0, -88.5, 428.12466]",1,grip
+Tip 1 Ear shim 0,6061 tube,register servo,angle cut,0.08705,"[-110.00266, 53.54741, 416.97466, -108.5, 59.84741, 423.27466]",1,grip
+Tip -1 Ear shim 0,6061 tube,register servo,angle cut,0.08705,"[-279.5, -59.84741, 416.97466, -277.99734, -53.54741, 423.27466]",1,grip
+Tip 1 Ear screw 0,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-114.5, 53.94741, 417.37466, -105.5, 59.44741, 422.87466]",1,grip
+Tip -1 Ear screw 0,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-282.5, -59.44741, 417.37466, -273.5, -53.94741, 422.87466]",1,grip
+Tip 1 Ear shim 1,6061 tube,register servo,angle cut,0.08705,"[-110.00266, 53.54741, 426.97466, -108.5, 59.84741, 433.27466]",1,grip
+Tip -1 Ear shim 1,6061 tube,register servo,angle cut,0.08705,"[-279.5, -59.84741, 426.97466, -277.99734, -53.54741, 433.27466]",1,grip
+Tip 1 Ear screw 1,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-114.5, 53.94741, 427.37466, -105.5, 59.44741, 432.87466]",1,grip
+Tip -1 Ear screw 1,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-282.5, -59.44741, 427.37466, -273.5, -53.94741, 432.87466]",1,grip
+Tip 1 Ear shim 2,6061 tube,register servo,angle cut,0.08705,"[-110.00266, 103.04741, 416.97466, -108.5, 109.34741, 423.27466]",1,grip
+Tip -1 Ear shim 2,6061 tube,register servo,angle cut,0.08705,"[-279.5, -109.34741, 416.97466, -277.99734, -103.04741, 423.27466]",1,grip
+Tip 1 Ear screw 2,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-114.5, 103.44741, 417.37466, -105.5, 108.94741, 422.87466]",1,grip
+Tip -1 Ear screw 2,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-282.5, -108.94741, 417.37466, -273.5, -103.44741, 422.87466]",1,grip
+Tip 1 Ear shim 3,6061 tube,register servo,angle cut,0.08705,"[-110.00266, 103.04741, 426.97466, -108.5, 109.34741, 433.27466]",1,grip
+Tip -1 Ear shim 3,6061 tube,register servo,angle cut,0.08705,"[-279.5, -109.34741, 426.97466, -277.99734, -103.04741, 433.27466]",1,grip
+Tip 1 Ear screw 3,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-114.5, 103.44741, 427.37466, -105.5, 108.94741, 432.87466]",1,grip
+Tip -1 Ear screw 3,ISO 4762 M3x6,register servo,nominal steel,0.82658,"[-282.5, -108.94741, 427.37466, -273.5, -103.44741, 432.87466]",1,grip
+Tip 1 Tapping bar 0,"6061 2 mm flat, tap M3",register servo,drill and saw,0.76927,"[-114.7, 52.78741, 415.59966, -112.7, 60.60741, 435.62466]",1,grip
+Tip -1 Tapping bar 0,"6061 2 mm flat, tap M3",register servo,drill and saw,0.76927,"[-275.3, -60.60741, 415.59966, -273.3, -52.78741, 435.62466]",1,grip
+Tip 1 Tapping bar 1,"6061 2 mm flat, tap M3",register servo,drill and saw,0.76927,"[-114.7, 102.28741, 415.59966, -112.7, 110.10741, 435.62466]",1,grip
+Tip -1 Tapping bar 1,"6061 2 mm flat, tap M3",register servo,drill and saw,0.76927,"[-275.3, -110.10741, 415.59966, -273.3, -102.28741, 435.62466]",1,grip
+Tip 1 Ear tie,"6061 1/4 x 1/16 flat, TIG",register servo,drill and saw,1.56012,"[-119.05, 52.78741, 435.62466, -112.7, 110.10741, 437.21216]",1,grip
+Tip -1 Ear tie,"6061 1/4 x 1/16 flat, TIG",register servo,drill and saw,1.56012,"[-275.3, -110.10741, 435.62466, -268.95, -52.78741, 437.21216]",1,grip
+Tip 1 Ground weld,"6061 1/16 flat, TIG",register servo,drill and saw,0.16528,"[-120.4125, 102.75, 429.12466, -114.7, 109.5, 430.71216]",1,grip
+Tip -1 Ground weld,"6061 1/16 flat, TIG",register servo,drill and saw,0.16528,"[-273.3, -109.5, 429.12466, -267.5875, -102.75, 430.71216]",1,grip
+Tip 1 Horn,"7075 5/32 stock, face to 3.75",servo spline,"saw, drill, 25T broach",3.75156,"[-127.25, 84.25733, 395.72856, -123.5, 107.84367, 432.36734]",1,grip
+Tip -1 Horn,"7075 5/32 stock, face to 3.75",servo spline,"saw, drill, 25T broach",3.75156,"[-264.5, -107.84367, 395.72856, -260.75, -84.25733, 432.36734]",1,grip
+Tip 1 Spline retainer,M3 x 6 SHCS,spline and horn,male thread from female,0.77344,"[-130.25, 88.75, 422.37466, -121.25, 94.25, 427.87466]",1,grip
+Tip -1 Spline retainer,M3 x 6 SHCS,spline and horn,male thread from female,0.77344,"[-266.75, -94.25, 422.37466, -257.75, -88.75, 427.87466]",1,grip
+Tip 1 -1 hanger,6061 7/8 x 1/16 flat,TIG to riser cap and ear mount,drill and saw,1.83266,"[-122.0, 102.1, 419.425, -120.4125, 121.7, 441.65]",1,grip
+Tip -1 -1 hanger,6061 7/8 x 1/16 flat,TIG to riser cap and ear mount,drill and saw,1.83266,"[-267.5875, -121.7, 419.425, -266.0, -102.1, 441.65]",1,grip
+Tip 1 -1 106.0 stand-off,6061 tube,upper pin,square cut,0.11125,"[-125.05, 103.35, 422.47466, -122.0, 108.65, 427.77466]",1,grip
+Tip -1 -1 106.0 stand-off,6061 tube,upper pin,square cut,0.11125,"[-266.0, -108.65, 422.47466, -262.95, -103.35, 427.77466]",1,grip
+Tip 1 -1 106.0 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-128.25, 103.2, 422.32466, -119.6125, 108.8, 427.92466]",1,grip
+Tip -1 -1 106.0 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-268.3875, -108.8, 422.32466, -259.75, -103.2, 427.92466]",1,grip
+Tip 1 -1 106.0 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-127.25, 100.81705, 396.79525, -125.25, 120.68295, 430.32941]",1,grip
+Tip -1 -1 106.0 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-262.75, -120.68295, 396.79525, -260.75, -100.81705, 430.32941]",1,grip
+Tip 1 1 hanger,6061 7/8 x 1/16 flat,TIG to riser cap and ear mount,drill and saw,3.17949,"[-267.5875, 87.6, 419.425, -266.0, 121.7, 441.65]",1,grip
+Tip -1 1 hanger,6061 7/8 x 1/16 flat,TIG to riser cap and ear mount,drill and saw,3.17949,"[-122.0, -121.7, 419.425, -120.4125, -87.6, 441.65]",1,grip
+Tip 1 1 91.5 stand-off,6061 tube,upper pin,square cut,0.11125,"[-266.0, 88.85, 422.47466, -262.95, 94.15, 427.77466]",1,grip
+Tip -1 1 91.5 stand-off,6061 tube,upper pin,square cut,0.11125,"[-125.05, -94.15, 422.47466, -122.0, -88.85, 427.77466]",1,grip
+Tip 1 1 91.5 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-268.3875, 88.7, 422.32466, -259.75, 94.3, 427.92466]",1,grip
+Tip -1 1 91.5 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-128.25, -94.3, 422.32466, -119.6125, -88.7, 427.92466]",1,grip
+Tip 1 1 91.5 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-262.75, 86.31705, 396.79525, -260.75, 106.18295, 430.32941]",1,grip
+Tip -1 1 91.5 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-127.25, -106.18295, 396.79525, -125.25, -86.31705, 430.32941]",1,grip
+Tip 1 1 106.0 stand-off,6061 tube,upper pin,square cut,0.11125,"[-266.0, 103.35, 422.47466, -262.95, 108.65, 427.77466]",1,grip
+Tip -1 1 106.0 stand-off,6061 tube,upper pin,square cut,0.11125,"[-125.05, -108.65, 422.47466, -122.0, -103.35, 427.77466]",1,grip
+Tip 1 1 106.0 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-268.3875, 103.2, 422.32466, -259.75, 108.8, 427.92466]",1,grip
+Tip -1 1 106.0 crank pin,3.2 mm 2117 rivet,hanger and crank,peened to shoulder,0.25922,"[-128.25, -108.8, 422.32466, -119.6125, -103.2, 427.92466]",1,grip
+Tip 1 1 106.0 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-262.75, 100.81705, 396.79525, -260.75, 120.68295, 430.32941]",1,grip
+Tip -1 1 106.0 swing,7075 2 mm flat,free crank,drill and saw,1.37271,"[-127.25, -120.68295, 396.79525, -125.25, -100.81705, 430.32941]",1,grip
+Tip 1 Face,1.5 mm carbon laminate,bond each end to return,rectangular saw cut,12.72,"[-247.0, 146.0, 380.0, -141.0, 147.5, 430.0]",1,grip
+Tip -1 Face,1.5 mm carbon laminate,bond each end to return,rectangular saw cut,12.72,"[-247.0, -147.5, 380.0, -141.0, -146.0, 430.0]",1,grip
+Tip 1 -1 return,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.38887,"[-150.525, 144.4125, 397.2375, -141.0, 146.0, 406.7625]",1,grip
+Tip -1 -1 return,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.38887,"[-247.0, -146.0, 397.2375, -237.475, -144.4125, 406.7625]",1,grip
+Tip 1 -1 run,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,1.01709,"[-142.5875, 119.5, 397.2375, -141.0, 144.4125, 406.7625]",1,grip
+Tip -1 -1 run,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,1.01709,"[-247.0, -144.4125, 397.2375, -245.4125, -119.5, 406.7625]",1,grip
+Tip 1 -1 elbow,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.48839,"[-141.0, 119.5, 397.2375, -129.0375, 121.0875, 406.7625]",1,grip
+Tip -1 -1 elbow,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.48839,"[-258.9625, -121.0875, 397.2375, -247.0, -119.5, 406.7625]",1,grip
+Tip 1 -1 wrist 91.5,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.2299,"[-129.8375, 98.2, 399.2, -122.55, 103.8, 404.8]",1,grip
+Tip -1 -1 wrist 91.5,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.2299,"[-265.45, -103.8, 399.2, -258.1625, -98.2, 404.8]",1,grip
+Tip 1 -1 wrist 106.0,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-129.8375, 112.7, 399.2, -124.3, 118.3, 404.8]",1,grip
+Tip -1 -1 wrist 106.0,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-263.7, -118.3, 399.2, -258.1625, -112.7, 404.8]",1,grip
+Tip 1 -1 pivot bar,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.91446,"[-129.0375, 97.0, 397.2375, -127.45, 121.0875, 406.7625]",1,grip
+Tip -1 -1 pivot bar,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.91446,"[-260.55, -121.0875, 397.2375, -258.9625, -97.0, 406.7625]",1,grip
+Tip 1 1 return,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.38887,"[-247.0, 144.4125, 397.2375, -237.475, 146.0, 406.7625]",1,grip
+Tip -1 1 return,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.38887,"[-150.525, -146.0, 397.2375, -141.0, -144.4125, 406.7625]",1,grip
+Tip 1 1 run,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,1.01709,"[-247.0, 119.5, 397.2375, -245.4125, 144.4125, 406.7625]",1,grip
+Tip -1 1 run,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,1.01709,"[-142.5875, -144.4125, 397.2375, -141.0, -119.5, 406.7625]",1,grip
+Tip 1 1 elbow,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.48839,"[-258.9625, 119.5, 397.2375, -247.0, 121.0875, 406.7625]",1,grip
+Tip -1 1 elbow,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.48839,"[-141.0, -121.0875, 397.2375, -129.0375, -119.5, 406.7625]",1,grip
+Tip 1 1 wrist 91.5,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-263.7, 98.2, 399.2, -258.1625, 103.8, 404.8]",1,grip
+Tip -1 1 wrist 91.5,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-129.8375, -103.8, 399.2, -124.3, -98.2, 404.8]",1,grip
+Tip 1 1 wrist 106.0,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-263.7, 112.7, 399.2, -258.1625, 118.3, 404.8]",1,grip
+Tip -1 1 wrist 106.0,3.2 mm 2117 rivet,crank and carriage,peened to shoulder,0.1919,"[-129.8375, -118.3, 399.2, -124.3, -112.7, 404.8]",1,grip
+Tip 1 1 pivot bar,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.91446,"[-260.55, 97.0, 397.2375, -258.9625, 121.0875, 406.7625]",1,grip
+Tip -1 1 pivot bar,6061 3/8 x 1/16 flat,TIG to carriage strip,drill and saw,0.91446,"[-129.0375, -121.0875, 397.2375, -127.45, -97.0, 406.7625]",1,grip
+Riser 0 foot,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.58087,"[-275.18654, 117.5195, 355.7, -246.62262, 145.09576, 362.05]",1,grip
+Riser 0 post,WCP-1269,TIG both ends to horizontal shoes,cut stock,18.55421,"[-270.4759, 121.91116, 362.05, -251.4513, 140.93576, 441.65]",1,grip
+Riser 0 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.48767,"[-274.0334, 117.5195, 441.65, -246.62262, 142.8326, 448.0]",1,grip
+Riser 1 foot,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.58087,"[-141.37738, 117.5195, 355.7, -112.81346, 145.09576, 362.05]",1,grip
+Riser 1 post,WCP-1269,TIG both ends to horizontal shoes,cut stock,18.55421,"[-136.5487, 121.91116, 362.05, -117.5241, 140.93576, 441.65]",1,grip
+Riser 1 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.48767,"[-141.37738, 117.5195, 441.65, -113.9666, 142.8326, 448.0]",1,grip
+Riser 2 foot,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.58087,"[-275.18654, -145.09576, 355.7, -246.62262, -117.5195, 362.05]",1,grip
+Riser 2 post,WCP-1269,TIG both ends to horizontal shoes,cut stock,18.55421,"[-270.4759, -140.93576, 362.05, -251.4513, -121.91116, 441.65]",1,grip
+Riser 2 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.48767,"[-274.0334, -142.8326, 441.65, -246.62262, -117.5195, 448.0]",1,grip
+Riser 3 foot,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.58087,"[-141.37738, -145.09576, 355.7, -112.81346, -117.5195, 362.05]",1,grip
+Riser 3 post,WCP-1269,TIG both ends to horizontal shoes,cut stock,18.55421,"[-136.5487, -140.93576, 362.05, -117.5241, -121.91116, 441.65]",1,grip
+Riser 3 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.48767,"[-141.37738, -142.8326, 441.65, -113.9666, -117.5195, 448.0]",1,grip
+Port turn shoe 69,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-340.35367, -78.33924, 454.35, -314.71689, -50.76771, 460.7]",1,head
+Port turn shoe 105,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-350.70285, 13.85946, 454.35, -329.24894, 38.67096, 460.7]",1,head
+Port turn sill,WCP-1317,TIG stock joints,cut/drilled stock,19.65417,"[-344.93344, -64.14756, 460.7, -325.17178, 37.44796, 467.05]",1,head
+Port turn 15T output,REV-41-1331,Port turn transmission,catalog,1.37814,"[-302.6148, -25.73933, 490.23776, -289.08008, -9.38364, 504.5147]",1,head
+Port turn 90T input,REV-41-1337,Port turn transmission,catalog,33.18633,"[-343.44144, -35.96738, 499.0757, -273.77055, -12.93312, 568.94698]",1,head
+Port turn REV UltraSpeed,REV-41-3336,Port turn transmission,"catalog exterior shell, rated mass",60.0,"[-322.8925, -16.7235, 520.808, -299.93081, 28.39981, 574.58589]",1,head
+Port turn Ear shim 0,6061 tube,Port turn transmission,angle cut,0.08705,"[-308.52214, -4.9742, 569.23162, -302.12598, -2.52257, 575.68912]",1,head
+Port turn Ear screw 0,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-308.37145, -11.21906, 569.84489, -302.64233, 0.35934, 575.76335]",1,head
+Port turn Ear shim 1,6061 tube,Port turn transmission,angle cut,0.08705,"[-318.48707, -5.81098, 569.23162, -312.09091, -3.35935, 575.68912]",1,head
+Port turn Ear screw 1,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-318.33638, -12.05584, 569.84489, -312.60725, -0.47744, 575.76335]",1,head
+Port turn Ear shim 2,6061 tube,Port turn transmission,angle cut,0.08705,"[-309.1701, 2.60822, 520.36525, -302.77377, 5.19378, 526.79855]",1,head
+Port turn Ear screw 2,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-309.01941, -3.50271, 520.95432, -303.29029, 8.07568, 526.87277]",1,head
+Port turn Ear shim 3,6061 tube,Port turn transmission,angle cut,0.08705,"[-319.13503, 1.77144, 520.36525, -312.7387, 4.357, 526.79855]",1,head
+Port turn Ear screw 3,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-318.98434, -4.33949, 520.95432, -313.25521, 7.23891, 526.87277]",1,head
+Port turn stepped hub,7075 spline to 5mm AF,Port turn transmission,"saw, drill and turn",2.09892,"[-319.07365, -32.28897, 526.32537, -300.02322, -11.1512, 545.265]",1,head
+Port turn gear washer,M3 fender washer,Port turn transmission,nominal,0.5494,"[-312.96903, -33.70078, 527.74321, -302.9206, -30.94731, 537.77653]",1,head
+Port turn spline screw,M3 x 22,Port turn transmission,nominal steel threaded,1.66667,"[-311.19608, -36.25538, 529.4962, -304.91496, -10.91292, 537.57774]",1,head
+Port turn 35A compliant wheel,am-3945,Port turn transmission,catalog,54.43108,"[-332.03977, -70.66756, 452.41896, -254.04146, -32.26846, 531.58104]",2,head
+Port turn servo carrier,6061 31.75 x 3.175,Port turn transmission,"saw, drill and turn",9.12685,"[-326.56805, -13.0514, 516.30863, -293.85541, 2.39521, 578.04198]",1,head
+Port turn flanged bearing,WCP-2057,Port turn transmission,catalog,9.979,"[-306.92361, -34.81316, 482.94136, -282.4377, -23.79633, 507.26714]",1,head
+Port turn output axle,7075 stepped hex stock,Port turn transmission,"saw, drill and turn",20.95263,"[-303.19077, -80.84838, 480.72985, -284.33088, -9.73389, 504.06803]",1,head
+Port turn pinion screw,M2.5 x 10,Port turn transmission,nominal,0.83849,"[-300.11968, -20.2432, 495.10552, -293.01966, -8.08422, 502.25399]",1,head
+Port turn inner spacer,1/2 hex spacer,Port turn transmission,"saw, drill and turn",0.98673,"[-302.53786, -40.37491, 486.1346, -286.16744, -31.31198, 502.8322]",1,head
+Port turn balance ring,58mm steel round,Port turn transmission,"turn, bore and broach",183.04662,"[-320.89178, -86.72188, 458.56922, -261.61033, -58.83684, 518.65624]",1,head
+Port turn flywheel screw,M4 x 10,Port turn transmission,nominal flange,5.24797,"[-298.64126, -83.78805, 479.18645, -282.47285, -69.51916, 495.41184]",1,head
+Port turn lug,6061 bar,Port turn transmission,"saw, drill and turn",0.78438,"[-349.36385, -5.91189, 516.23092, -326.25431, -0.2493, 520.67835]",1,head
+Port turn return,6061 bar,Port turn transmission,"saw, drill and turn",1.16708,"[-349.10145, -36.29981, 511.40101, -343.00961, -4.99547, 520.18167]",1,head
+Port turn heel,6061 bar,Port turn transmission,"saw, drill and turn",0.3402,"[-343.30992, -36.00694, 511.40101, -332.54644, -31.55211, 515.82106]",1,head
+Port turn motor rail,WCP-1317,TIG stock joints,cut/drilled stock,40.17312,"[-333.45717, -39.07657, 467.05, -279.40077, -21.27029, 521.18489]",1,head
+Port turn stay,WCP-1317,TIG stock joints,cut/drilled stock,56.20131,"[-339.82909, -64.14756, 467.05, -330.15425, -23.75649, 549.0]",1,head
+Port turn bridge,WCP-1317,TIG stock joints,cut/drilled stock,24.77367,"[-339.82909, -81.08794, 549.0, -309.79836, -22.16661, 555.35]",1,head
+Port turn pillar,WCP-1317,TIG stock joints,cut/drilled stock,39.56571,"[-319.88013, -79.62358, 555.35, -311.2931, -52.18691, 659.40193]",1,head
+Starboard turn shoe 69,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-63.20396, -54.43179, 454.35, -39.93452, -28.32813, 460.7]",1,head
+Starboard turn shoe 105,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-66.56734, 36.87038, 454.35, -42.32979, 63.61284, 460.7]",1,head
+Starboard turn sill,WCP-1317,TIG stock joints,cut/drilled stock,19.65417,"[-62.57719, -40.43744, 460.7, -42.81553, 61.15808, 467.05]",1,head
+Starboard turn 15T output,REV-41-1331,Starboard turn transmission,catalog,1.37814,"[-97.41783, -8.50169, 490.23776, -83.85896, 7.854, 504.5147]",1,head
+Starboard turn 90T input,REV-41-1337,Starboard turn transmission,catalog,33.18633,"[-111.75128, -16.51229, 499.0757, -42.09153, 6.52198, 568.94698]",1,head
+Starboard turn REV UltraSpeed,REV-41-3336,Starboard turn transmission,"catalog exterior shell, rated mass",60.0,"[-91.20791, 2.7316, 520.808, -68.24622, 47.85491, 574.58589]",1,head
+Starboard turn Ear shim 0,6061 tube,Starboard turn transmission,angle cut,0.08705,"[-76.83755, 14.4809, 569.23162, -70.44139, 16.93253, 575.68912]",1,head
+Starboard turn Ear screw 0,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-76.68686, 8.23604, 569.84489, -70.95774, 19.81443, 575.76335]",1,head
+Starboard turn Ear shim 1,6061 tube,Starboard turn transmission,angle cut,0.08705,"[-86.80248, 13.64412, 569.23162, -80.40632, 16.09575, 575.68912]",1,head
+Starboard turn Ear screw 1,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-86.65179, 7.39926, 569.84489, -80.92266, 18.97766, 575.76335]",1,head
+Starboard turn Ear shim 2,6061 tube,Starboard turn transmission,angle cut,0.08705,"[-77.48551, 22.06332, 520.36525, -71.08918, 24.64888, 526.79855]",1,head
+Starboard turn Ear screw 2,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-77.33482, 15.95238, 520.95432, -71.6057, 27.53078, 526.87277]",1,head
+Starboard turn Ear shim 3,6061 tube,Starboard turn transmission,angle cut,0.08705,"[-87.45044, 21.22654, 520.36525, -81.05411, 23.8121, 526.79855]",1,head
+Starboard turn Ear screw 3,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-87.29975, 15.11561, 520.95432, -81.57062, 26.694, 526.87277]",1,head
+Starboard turn stepped hub,7075 spline to 5mm AF,Starboard turn transmission,"saw, drill and turn",2.09892,"[-87.38906, -12.8381, 526.32537, -68.33863, 8.3039, 545.265]",1,head
+Starboard turn gear washer,M3 fender washer,Starboard turn transmission,nominal,0.5494,"[-81.28444, -14.24568, 527.74321, -71.23601, -11.49221, 537.77653]",1,head
+Starboard turn spline screw,M3 x 22,Starboard turn transmission,nominal steel threaded,1.66667,"[-79.51149, -16.80028, 529.4962, -73.23037, 8.54218, 537.57774]",1,head
+Starboard turn 35A compliant wheel,am-3945,Starboard turn transmission,catalog,54.43108,"[-126.76224, -53.42993, 452.41896, -48.76393, -15.03082, 531.58104]",2,head
+Starboard turn servo carrier,6061 31.75 x 3.175,Starboard turn transmission,"saw, drill and turn",9.12685,"[-94.88346, 6.4037, 516.30863, -62.17082, 21.85031, 578.04198]",1,head
+Starboard turn flanged bearing,WCP-2057,Starboard turn transmission,catalog,9.979,"[-101.64608, -17.57552, 482.94136, -77.16018, -6.5587, 507.26714]",1,head
+Starboard turn output axle,7075 stepped hex stock,Starboard turn transmission,"saw, drill and turn",20.95263,"[-97.91324, -63.61074, 480.72985, -79.05335, 7.52223, 504.06803]",1,head
+Starboard turn pinion screw,M2.5 x 10,Starboard turn transmission,nominal,0.83849,"[-94.84215, -3.00556, 495.10552, -87.74213, 9.15341, 502.25399]",1,head
+Starboard turn inner spacer,1/2 hex spacer,Starboard turn transmission,"saw, drill and turn",0.98673,"[-97.26033, -23.13728, 486.1346, -80.88991, -14.07435, 502.8322]",1,head
+Starboard turn balance ring,58mm steel round,Starboard turn transmission,"turn, bore and broach",183.04662,"[-115.61425, -69.48424, 458.56922, -56.3328, -41.59921, 518.65624]",1,head
+Starboard turn flywheel screw,M4 x 10,Starboard turn transmission,nominal flange,5.24797,"[-93.36373, -66.55042, 479.18645, -77.19532, -52.28152, 495.41184]",1,head
+Starboard turn lug,6061 bar,Starboard turn transmission,"saw, drill and turn",0.78438,"[-63.24584, 18.11411, 516.23092, -40.1363, 23.7767, 520.67835]",1,head
+Starboard turn return,6061 bar,Starboard turn transmission,"saw, drill and turn",1.16708,"[-43.67638, -10.65256, 511.40101, -37.58455, 20.65179, 520.18167]",1,head
+Starboard turn heel,6061 bar,Starboard turn transmission,"saw, drill and turn",0.3402,"[-51.83576, -11.53117, 511.40101, -41.07228, -7.07634, 515.82106]",1,head
+Starboard turn motor rail,WCP-1317,TIG stock joints,cut/drilled stock,40.17312,"[-105.035, -19.91434, 467.05, -51.20391, -0.68554, 521.18489]",1,head
+Starboard turn stay,WCP-1317,TIG stock joints,cut/drilled stock,56.20131,"[-52.49037, -40.01905, 467.05, -42.81553, 0.37202, 549.0]",1,head
+Starboard turn bridge,WCP-1317,TIG stock joints,cut/drilled stock,24.77367,"[-71.42374, -58.54931, 549.0, -41.39301, 0.37202, 555.35]",1,head
+Starboard turn pillar,WCP-1317,TIG stock joints,cut/drilled stock,39.56571,"[-67.41866, -58.42379, 555.35, -58.83163, -30.98713, 659.40193]",1,head
+Upper0 Kraken X44 shooter motor,WCP-0941,Upper seat,catalog,340.19,"[-201.06782, -70.98415, 732.01521, -87.43897, -21.23775, 777.83877]",2,head
+Upper1 #10 mounting washer 1,WCP-0197,Upper seat,catalog,0.32524,"[-171.70853, -47.36951, 735.12348, -170.1143, -37.81098, 744.64848]",1,head
+Upper2 #10-32 x 1/2 BHCS 1,WCP-0253,Upper seat,catalog,2.29838,"[-174.06833, -47.22454, 735.30128, -158.50245, -38.05509, 744.47068]",1,head
+Upper3 #10 mounting washer 2,WCP-0197,Upper seat,catalog,0.32524,"[-172.56741, -37.14131, 749.25094, -170.97319, -27.58277, 758.77594]",1,head
+Upper4 #10-32 x 1/2 BHCS 2,WCP-0253,Upper seat,catalog,2.29838,"[-174.92722, -36.99633, 749.42874, -159.36134, -27.82689, 758.59814]",1,head
+Upper5 #10 mounting washer 3,WCP-0197,Upper seat,catalog,0.32524,"[-169.66098, -71.75317, 752.90159, -168.06675, -62.19464, 762.42659]",1,head
+Upper6 #10-32 x 1/2 BHCS 3,WCP-0253,Upper seat,catalog,2.29838,"[-172.02078, -71.6082, 753.07939, -156.4549, -62.43875, 762.24879]",1,head
+Upper7 #10 mounting washer 4,WCP-0197,Upper seat,catalog,0.32524,"[-170.51986, -61.52497, 767.02905, -168.92564, -51.96643, 776.55405]",1,head
+Upper8 #10-32 x 1/2 BHCS 4,WCP-0253,Upper seat,catalog,2.29838,"[-172.87966, -61.37999, 767.20685, -157.31379, -52.21055, 776.37625]",1,head
+Upper9 1/4 SplineXS spacer,WCP-1405,Upper output,catalog,1.36078,"[-176.11944, -58.0091, 747.90126, -168.46333, -41.65842, 763.77626]",1,head
+Upper10 1/16 SplineXS spacer,WCP-1403,Upper output,catalog,0.45359,"[-177.70137, -58.14194, 747.90126, -174.79106, -42.18977, 763.77626]",1,head
+Upper11 Kraken to 1/2 hex adapter,TTB-0130,Upper output,catalog,18.14728,"[-202.8992, -58.92057, 748.98076, -176.48608, -43.6694, 762.69677]",1,head
+Upper12 Stealth 50A,7769 4in Stealth wheel 50A,Upper output,donor,107.58735,"[-206.56182, -102.53759, 705.03876, -172.82346, -0.05238, 806.63876]",1,head
+Upper13 5/8 OD #10 retainer washer,WCP-0523,Upper output,catalog,1.11202,"[-203.80326, -60.33377, 747.90126, -201.68391, -44.44803, 763.77626]",1,head
+Upper14 #10-32 x 3/8 shaft retention BHCS,WCP-0252,Upper output,catalog,1.92997,"[-205.89738, -57.02493, 751.25406, -193.49537, -47.85549, 760.42347]",1,head
+Upper motor rail,WCP-1317,Upper seat,straight stock with five holes,66.21814,"[-175.09419, -84.98885, 701.19819, -160.62197, 12.53266, 791.31754]",1,head
+Left0 Kraken X44 shooter motor,WCP-0941,Left seat,catalog,340.19,"[-111.14168, -164.97623, 592.07005, -15.09623, -89.88383, 676.5571]",2,head
+Left1 #10 mounting washer 1,WCP-0197,Left seat,catalog,0.32524,"[-86.7181, -142.74488, 594.26206, -79.10993, -133.97582, 602.53221]",1,head
+Left2 #10-32 x 1/2 BHCS 1,WCP-0253,Left seat,catalog,2.29838,"[-87.00815, -142.77077, 594.14561, -73.2861, -130.78468, 607.01749]",1,head
+Left3 #10 mounting washer 2,WCP-0197,Left seat,catalog,0.32524,"[-99.62997, -136.54569, 604.25168, -92.0218, -127.77663, 612.52184]",1,head
+Left4 #10-32 x 1/2 BHCS 2,WCP-0253,Left seat,catalog,2.29838,"[-99.92002, -136.57158, 604.13523, -86.19797, -124.58549, 617.00711]",1,head
+Left5 #10 mounting washer 3,WCP-0197,Left seat,catalog,0.32524,"[-84.67055, -167.12854, 612.04017, -77.06238, -158.35948, 620.31033]",1,head
+Left6 #10-32 x 1/2 BHCS 3,WCP-0253,Left seat,catalog,2.29838,"[-84.9606, -167.15443, 611.92373, -71.23855, -155.16834, 624.79561]",1,head
+Left7 #10 mounting washer 4,WCP-0197,Left seat,catalog,0.32524,"[-97.58242, -160.92935, 622.02979, -89.97425, -152.16029, 630.29995]",1,head
+Left8 #10-32 x 1/2 BHCS 4,WCP-0253,Left seat,catalog,2.29838,"[-97.87247, -160.95524, 621.91335, -84.15042, -148.96915, 634.78523]",1,head
+Left9 1/4 SplineXS spacer,WCP-1405,Left output,catalog,1.36078,"[-97.69366, -156.88523, 602.82089, -81.65297, -139.89555, 619.47432]",1,head
+Left10 1/16 SplineXS spacer,WCP-1403,Left output,catalog,0.45359,"[-98.75704, -157.63665, 601.91274, -85.9065, -142.90125, 615.84173]",1,head
+Left11 Kraken to 1/2 hex adapter,TTB-0130,Left output,catalog,18.14728,"[-114.74819, -168.47574, 588.32211, -87.99288, -144.83638, 613.99386]",1,head
+Left12 Stealth 50A,7769 4in Stealth wheel 50A,Left output,donor,107.58735,"[-147.26722, -207.02553, 552.58985, -55.47385, -106.28659, 649.72611]",1,head
+Left13 5/8 OD #10 retainer washer,WCP-0523,Left output,catalog,1.11202,"[-116.30288, -170.03516, 586.92831, -103.98403, -155.67547, 600.40323]",1,head
+Left14 #10-32 x 3/8 shaft retention BHCS,WCP-0252,Left output,catalog,1.92997,"[-114.23549, -167.26425, 589.41603, -102.64021, -156.78102, 600.47162]",1,head
+Left motor rail,WCP-1317,Left seat,straight stock with five holes,66.21814,"[-110.78555, -176.75722, 563.88792, -63.3243, -88.48213, 645.60252]",1,head
+Right0 Kraken X44 shooter motor,WCP-0941,Right seat,catalog,340.19,"[-345.12351, -181.00073, 592.08934, -248.93296, -113.88185, 676.5571]",2,head
+Right1 #10 mounting washer 1,WCP-0197,Right seat,catalog,0.32524,"[-272.2611, -151.27706, 604.25168, -265.25677, -142.08846, 612.52184]",1,head
+Right2 #10-32 x 1/2 BHCS 1,WCP-0253,Right seat,catalog,2.29838,"[-279.0774, -151.24745, 604.13523, -264.77675, -140.35584, 617.06173]",1,head
+Right3 #10 mounting washer 2,WCP-0197,Right seat,catalog,0.32524,"[-283.95832, -159.54273, 594.26206, -276.95399, -150.35413, 602.53221]",1,head
+Right4 #10-32 x 1/2 BHCS 2,WCP-0253,Right seat,catalog,2.29838,"[-290.77462, -159.51312, 594.14561, -276.47397, -148.62151, 607.0721]",1,head
+Right5 #10 mounting washer 3,WCP-0197,Right seat,catalog,0.32524,"[-270.21355, -175.66072, 622.02979, -263.20922, -166.47212, 630.29995]",1,head
+Right6 #10-32 x 1/2 BHCS 3,WCP-0253,Right seat,catalog,2.29838,"[-277.02985, -175.63111, 621.91335, -262.7292, -164.7395, 634.83984]",1,head
+Right7 #10 mounting washer 4,WCP-0197,Right seat,catalog,0.32524,"[-281.91077, -183.92639, 612.04017, -274.90644, -174.73779, 620.31033]",1,head
+Right8 #10-32 x 1/2 BHCS 4,WCP-0253,Right seat,catalog,2.29838,"[-288.72707, -183.89678, 611.92373, -274.42642, -173.00517, 624.85022]",1,head
+Right9 1/4 SplineXS spacer,WCP-1405,Right output,catalog,1.36078,"[-279.81044, -172.25839, 602.82089, -264.42721, -155.16314, 619.47432]",1,head
+Right10 1/16 SplineXS spacer,WCP-1403,Right output,catalog,0.45359,"[-275.11521, -172.82196, 601.91274, -263.2534, -157.41739, 615.84173]",1,head
+Right11 Kraken to 1/2 hex adapter,TTB-0130,Right output,catalog,18.14728,"[-273.02629, -180.3724, 588.32211, -245.38761, -159.44751, 613.99386]",1,head
+Right12 Stealth 50A,7769 4in Stealth wheel 50A,Right output,donor,107.58735,"[-302.50043, -221.49506, 552.58985, -215.91347, -118.32486, 649.72611]",1,head
+Right13 5/8 OD #10 retainer washer,WCP-0523,Right output,catalog,1.11202,"[-255.1605, -182.12074, 586.92831, -243.88559, -166.99796, 600.40323]",1,head
+Right14 #10-32 x 3/8 shaft retention BHCS,WCP-0252,Right output,catalog,1.92997,"[-257.49621, -179.12293, 589.41603, -245.54317, -169.35844, 600.52623]",1,head
+Right motor rail,WCP-1317,Right seat,straight stock with five holes,66.21814,"[-299.51531, -195.36518, 563.88792, -255.14589, -101.82996, 645.60252]",1,head
+Miter 0,WCP-1317,butt seam 1,mitered straight stock,29.1535,"[-252.01156, -7.31641, 719.63282, -138.155, 20.22241, 742.29625]",1,head
+Miter 1,WCP-1317,butt seam 2,mitered straight stock,29.1535,"[-328.25761, -52.01882, 665.60694, -240.77216, 10.69771, 742.29625]",1,head
+Miter 2,WCP-1317,butt seam 3,mitered straight stock,29.1535,"[-328.25761, -114.97023, 581.36134, -299.38805, -43.18046, 677.18086]",1,head
+Miter 3,WCP-1317,butt seam 4,mitered straight stock,29.1535,"[-322.65913, -155.37843, 516.24595, -229.55807, -102.21574, 592.93525]",1,head
+Miter 4,WCP-1317,butt seam 5,mitered straight stock,29.1535,"[-238.49563, -155.37843, 516.24595, -124.63907, -127.83961, 538.90938]",1,head
+Miter 5,WCP-1317,butt seam 6,mitered straight stock,29.1535,"[-135.87847, -145.85373, 516.24595, -48.39302, -83.1372, 592.93525]",1,head
+Miter 6,WCP-1317,butt seam 7,mitered straight stock,29.1535,"[-77.26258, -91.97556, 581.36134, -48.39302, -20.18579, 677.18086]",1,head
+Miter 7,WCP-1317,butt seam 0,mitered straight stock,29.1535,"[-147.09256, -32.94028, 665.60694, -53.9915, 20.22241, 742.29625]",1,head
+Index LYDL inner,LYDL-A120,Index LYDL,vendor assembly,108.12032,"[-348.7622, -154.7622, 349.35, -39.2378, 154.7622, 355.7]",1,fixed
+Index LYDL outer,LYDL-A120,Index LYDL,vendor assembly,111.08527,"[-352.75, -158.75, 349.35, -35.25, 158.75, 355.7]",1,grip
+Index LYDL balls,LYDL-A120,Index LYDL,vendor assembly,15.33374,"[-351.09668, -157.09668, 350.9375, -36.90332, 157.09668, 354.1125]",108,Index LYDL rolling
+Index LYDL cage,LYDL-A120,Index LYDL,vendor assembly,19.46066,"[-349.98775, -155.98775, 350.62, -38.01225, 155.98775, 354.43]",1,Index LYDL rolling
+Aim LYDL inner,LYDL-A120,Aim LYDL,vendor assembly,108.12032,"[-348.7622, -154.7622, 448.0, -39.2378, 154.7622, 454.35]",1,grip
+Aim LYDL outer,LYDL-A120,Aim LYDL,vendor assembly,111.08527,"[-352.75, -158.75, 448.0, -35.25, 158.75, 454.35]",1,head
+Aim LYDL balls,LYDL-A120,Aim LYDL,vendor assembly,15.33374,"[-351.09668, -157.09668, 449.5875, -36.90332, 157.09668, 452.7625]",108,Aim LYDL rolling
+Aim LYDL cage,LYDL-A120,Aim LYDL,vendor assembly,19.46066,"[-349.98775, -155.98775, 449.27, -38.01225, 155.98775, 453.08]",1,Aim LYDL rolling

@@ -1,0 +1,629 @@
+{
+ "axes": {},
+ "parts": {
+  "SP-R-01 Sponsor sheet": {
+   "name": "SP-R-01 Sponsor sheet",
+   "source": "Black PC 1/16 in",
+   "connection": "7248 via 17 pads",
+   "kind": "cut sheet and print",
+   "g": 203.751672,
+   "limits": [
+    -210.0,
+    -357.6875,
+    235.0,
+    210.0,
+    -356.1,
+    503.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-02 Land bond": {
+   "name": "SP-R-02 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -166.0,
+    -356.1,
+    258.0,
+    -150.0,
+    -355.0,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-03 Land bond": {
+   "name": "SP-R-03 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -87.0,
+    -356.1,
+    258.0,
+    -71.0,
+    -355.0,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-04 Land bond": {
+   "name": "SP-R-04 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -8.0,
+    -356.1,
+    258.0,
+    8.0,
+    -355.0,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-05 Land bond": {
+   "name": "SP-R-05 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    71.0,
+    -356.1,
+    258.0,
+    87.0,
+    -355.0,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-06 Land bond": {
+   "name": "SP-R-06 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    150.0,
+    -356.1,
+    258.0,
+    166.0,
+    -355.0,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-07 Land bond": {
+   "name": "SP-R-07 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -158.0,
+    -356.1,
+    311.0,
+    -142.0,
+    -355.0,
+    329.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-08 Land bond": {
+   "name": "SP-R-08 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -146.0,
+    -356.1,
+    371.0,
+    -130.0,
+    -355.0,
+    389.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-09 Land bond": {
+   "name": "SP-R-09 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -127.0,
+    -356.1,
+    434.0,
+    -111.0,
+    -355.0,
+    452.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-10 Land bond": {
+   "name": "SP-R-10 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -116.0,
+    -356.1,
+    479.0,
+    -100.0,
+    -355.0,
+    497.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-11 Land bond": {
+   "name": "SP-R-11 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    137.0,
+    -356.1,
+    311.0,
+    153.0,
+    -355.0,
+    329.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-12 Land bond": {
+   "name": "SP-R-12 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    73.0,
+    -356.1,
+    371.0,
+    89.0,
+    -355.0,
+    389.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-13 Land bond": {
+   "name": "SP-R-13 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    24.0,
+    -356.1,
+    421.0,
+    40.0,
+    -355.0,
+    439.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-14 Land bond": {
+   "name": "SP-R-14 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -20.0,
+    -356.1,
+    466.0,
+    -4.0,
+    -355.0,
+    484.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-15 Land bond": {
+   "name": "SP-R-15 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -135.0,
+    -356.1,
+    408.0,
+    -119.0,
+    -355.0,
+    426.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-16 Land bond": {
+   "name": "SP-R-16 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -153.0,
+    -356.1,
+    341.0,
+    -137.0,
+    -355.0,
+    359.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-17 Land bond": {
+   "name": "SP-R-17 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    102.0,
+    -356.1,
+    341.0,
+    118.0,
+    -355.0,
+    359.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-R-18 Land bond": {
+   "name": "SP-R-18 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7248 / SP-R-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -4.0,
+    -356.1,
+    449.0,
+    12.0,
+    -355.0,
+    467.0
+   ],
+   "solids": 1,
+   "group": "TruckR"
+  },
+  "SP-L-01 Sponsor sheet": {
+   "name": "SP-L-01 Sponsor sheet",
+   "source": "Black PC 1/16 in",
+   "connection": "7615 via 17 pads",
+   "kind": "cut sheet and print",
+   "g": 203.751672,
+   "limits": [
+    -210.0,
+    356.1,
+    235.0,
+    210.0,
+    357.6875,
+    503.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-02 Land bond": {
+   "name": "SP-L-02 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -166.0,
+    355.0,
+    258.0,
+    -150.0,
+    356.1,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-03 Land bond": {
+   "name": "SP-L-03 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -87.0,
+    355.0,
+    258.0,
+    -71.0,
+    356.1,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-04 Land bond": {
+   "name": "SP-L-04 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -8.0,
+    355.0,
+    258.0,
+    8.0,
+    356.1,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-05 Land bond": {
+   "name": "SP-L-05 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    71.0,
+    355.0,
+    258.0,
+    87.0,
+    356.1,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-06 Land bond": {
+   "name": "SP-L-06 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    150.0,
+    355.0,
+    258.0,
+    166.0,
+    356.1,
+    276.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-07 Land bond": {
+   "name": "SP-L-07 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -158.0,
+    355.0,
+    311.0,
+    -142.0,
+    356.1,
+    329.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-08 Land bond": {
+   "name": "SP-L-08 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -146.0,
+    355.0,
+    371.0,
+    -130.0,
+    356.1,
+    389.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-09 Land bond": {
+   "name": "SP-L-09 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -127.0,
+    355.0,
+    434.0,
+    -111.0,
+    356.1,
+    452.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-10 Land bond": {
+   "name": "SP-L-10 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -116.0,
+    355.0,
+    479.0,
+    -100.0,
+    356.1,
+    497.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-11 Land bond": {
+   "name": "SP-L-11 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    137.0,
+    355.0,
+    311.0,
+    153.0,
+    356.1,
+    329.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-12 Land bond": {
+   "name": "SP-L-12 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    73.0,
+    355.0,
+    371.0,
+    89.0,
+    356.1,
+    389.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-13 Land bond": {
+   "name": "SP-L-13 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    24.0,
+    355.0,
+    421.0,
+    40.0,
+    356.1,
+    439.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-14 Land bond": {
+   "name": "SP-L-14 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -20.0,
+    355.0,
+    466.0,
+    -4.0,
+    356.1,
+    484.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-15 Land bond": {
+   "name": "SP-L-15 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -135.0,
+    355.0,
+    408.0,
+    -119.0,
+    356.1,
+    426.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-16 Land bond": {
+   "name": "SP-L-16 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -153.0,
+    355.0,
+    341.0,
+    -137.0,
+    356.1,
+    359.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-17 Land bond": {
+   "name": "SP-L-17 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    102.0,
+    355.0,
+    341.0,
+    118.0,
+    356.1,
+    359.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  },
+  "SP-L-18 Land bond": {
+   "name": "SP-L-18 Land bond",
+   "source": "Acrylic foam 1.1 mm",
+   "connection": "7615 / SP-L-01",
+   "kind": "cut film",
+   "g": 0.3168,
+   "limits": [
+    -4.0,
+    355.0,
+    449.0,
+    12.0,
+    356.1,
+    467.0
+   ],
+   "solids": 1,
+   "group": "TruckL"
+  }
+ },
+ "prints": {
+  "R": {
+   "artSHA": "89f91a9e5f2237a94b4b41fd9881433142f7db62cbdd87a87d7fa54e8f564cf6",
+   "printAllowanceG": 5.616431999999974,
+   "areaMm2": 104007.99999999952
+  },
+  "L": {
+   "artSHA": "f1e4d9a321475b9f995b6c519f02715432c59322b4ba21cc2671de1ea89c7eb3",
+   "printAllowanceG": 5.616431999999974,
+   "areaMm2": 104007.99999999952
+  }
+ }
+}

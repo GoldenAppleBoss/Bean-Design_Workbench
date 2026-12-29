@@ -1,0 +1,4426 @@
+{
+ "axes": {
+  "U2": [
+   -34.34638529338348,
+   329.632852234837
+  ],
+  "L2": [
+   -25.04311740735664,
+   174.8205273967209
+  ],
+  "U1": [
+   -69.09433473125424,
+   325.44
+  ],
+  "L1": [
+   -69.09433473125424,
+   165.62866946250844
+  ],
+  "U0": [
+   -114.09433473125424,
+   325.44
+  ],
+  "C0": [
+   -114.09433473125424,
+   165.62866946250844
+  ],
+  "C1": [
+   -163.47875176101113,
+   173.45039271452
+  ],
+  "C2": [
+   -208.0290779704295,
+   196.14991770149734
+  ],
+  "C3": [
+   -243.3844170297569,
+   231.50525676082472
+  ],
+  "C4": [
+   -266.0839420167342,
+   276.0555829702431
+  ],
+  "C5": [
+   -273.9056652687458,
+   325.44
+  ],
+  "top": [
+   -288.5653936493453,
+   164.3
+  ],
+  "outer": [
+   -310,
+   210.00260330747957
+  ]
+ },
+ "parts": {
+  "U2 axle": {
+   "name": "U2 axle",
+   "source": "WCP-0914",
+   "connection": "U2",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -40.69639,
+    -160.85,
+    322.76285,
+    -27.99639,
+    160.85,
+    336.50285
+   ],
+   "solids": 1
+  },
+  "U2 tread -3": {
+   "name": "U2 tread -3",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    -88.9,
+    316.93285,
+    -21.64639,
+    -63.5,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread -2": {
+   "name": "U2 tread -2",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    -63.5,
+    316.93285,
+    -21.64639,
+    -38.1,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread -1": {
+   "name": "U2 tread -1",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    -38.1,
+    316.93285,
+    -21.64639,
+    -12.7,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread 0": {
+   "name": "U2 tread 0",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    -12.7,
+    316.93285,
+    -21.64639,
+    12.7,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread 1": {
+   "name": "U2 tread 1",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    12.7,
+    316.93285,
+    -21.64639,
+    38.1,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread 2": {
+   "name": "U2 tread 2",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    38.1,
+    316.93285,
+    -21.64639,
+    63.5,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 tread 3": {
+   "name": "U2 tread 3",
+   "source": "6800-wheel25",
+   "connection": "U2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -47.04639,
+    63.5,
+    316.93285,
+    -21.64639,
+    88.9,
+    342.33285
+   ],
+   "solids": 1
+  },
+  "U2 R tire keeper": {
+   "name": "U2 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    -95.25,
+    316.9427,
+    -21.64639,
+    -88.9,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U2 R bearing": {
+   "name": "U2 R bearing",
+   "source": "WCP-2057",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -46.60189,
+    -153.5875,
+    317.37735,
+    -22.09089,
+    -146.44502,
+    341.88835
+   ],
+   "solids": 1
+  },
+  "U2 R shaft keeper": {
+   "name": "U2 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    -159.9375,
+    316.9427,
+    -21.64639,
+    -153.5875,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U2 L tire keeper": {
+   "name": "U2 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    88.9,
+    316.9427,
+    -21.64639,
+    95.25,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U2 L bearing": {
+   "name": "U2 L bearing",
+   "source": "WCP-2057",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -46.60189,
+    146.44502,
+    317.37735,
+    -22.09089,
+    153.5875,
+    341.88835
+   ],
+   "solids": 1
+  },
+  "U2 L shaft keeper": {
+   "name": "U2 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    153.5875,
+    316.9427,
+    -21.64639,
+    159.9375,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U1 axle": {
+   "name": "U1 axle",
+   "source": "WCP-0914",
+   "connection": "U1",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -75.44433,
+    -160.85,
+    318.57,
+    -62.74433,
+    160.85,
+    332.31
+   ],
+   "solids": 1
+  },
+  "U1 tread -3": {
+   "name": "U1 tread -3",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -88.9,
+    312.74,
+    -56.39433,
+    -63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread -2": {
+   "name": "U1 tread -2",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -63.5,
+    312.74,
+    -56.39433,
+    -38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread -1": {
+   "name": "U1 tread -1",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -38.1,
+    312.74,
+    -56.39433,
+    -12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread 0": {
+   "name": "U1 tread 0",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -12.7,
+    312.74,
+    -56.39433,
+    12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread 1": {
+   "name": "U1 tread 1",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    12.7,
+    312.74,
+    -56.39433,
+    38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread 2": {
+   "name": "U1 tread 2",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    38.1,
+    312.74,
+    -56.39433,
+    63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 tread 3": {
+   "name": "U1 tread 3",
+   "source": "6800-wheel25",
+   "connection": "U1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    63.5,
+    312.74,
+    -56.39433,
+    88.9,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U1 R tire keeper": {
+   "name": "U1 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -95.25,
+    312.74985,
+    -56.39433,
+    -88.9,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1 R bearing": {
+   "name": "U1 R bearing",
+   "source": "WCP-2057",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -81.34983,
+    -153.5875,
+    313.1845,
+    -56.83883,
+    -146.44502,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "U1 R shaft keeper": {
+   "name": "U1 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -159.9375,
+    312.74985,
+    -56.39433,
+    -153.5875,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1 L tire keeper": {
+   "name": "U1 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    88.9,
+    312.74985,
+    -56.39433,
+    95.25,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1 L bearing": {
+   "name": "U1 L bearing",
+   "source": "WCP-2057",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -81.34983,
+    146.44502,
+    313.1845,
+    -56.83883,
+    153.5875,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "U1 L shaft keeper": {
+   "name": "U1 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    153.5875,
+    312.74985,
+    -56.39433,
+    159.9375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U0 axle": {
+   "name": "U0 axle",
+   "source": "WCP-0914",
+   "connection": "U0",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 83.74588,
+   "limits": [
+    -120.44433,
+    -160.85,
+    318.57,
+    -107.74433,
+    181.65,
+    332.31
+   ],
+   "solids": 1
+  },
+  "U0 tread -3": {
+   "name": "U0 tread -3",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -88.9,
+    312.74,
+    -101.39433,
+    -63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread -2": {
+   "name": "U0 tread -2",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -63.5,
+    312.74,
+    -101.39433,
+    -38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread -1": {
+   "name": "U0 tread -1",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -38.1,
+    312.74,
+    -101.39433,
+    -12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread 0": {
+   "name": "U0 tread 0",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -12.7,
+    312.74,
+    -101.39433,
+    12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread 1": {
+   "name": "U0 tread 1",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    12.7,
+    312.74,
+    -101.39433,
+    38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread 2": {
+   "name": "U0 tread 2",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    38.1,
+    312.74,
+    -101.39433,
+    63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 tread 3": {
+   "name": "U0 tread 3",
+   "source": "6800-wheel25",
+   "connection": "U0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    63.5,
+    312.74,
+    -101.39433,
+    88.9,
+    338.14
+   ],
+   "solids": 1
+  },
+  "U0 R tire keeper": {
+   "name": "U0 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -95.25,
+    312.74985,
+    -101.39433,
+    -88.9,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U0 R bearing": {
+   "name": "U0 R bearing",
+   "source": "WCP-2057",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -126.34983,
+    -153.5875,
+    313.1845,
+    -101.83883,
+    -146.44502,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "U0 R shaft keeper": {
+   "name": "U0 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -159.9375,
+    312.74985,
+    -101.39433,
+    -153.5875,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U0 L tire keeper": {
+   "name": "U0 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    88.9,
+    312.74985,
+    -101.39433,
+    95.25,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U0 L bearing": {
+   "name": "U0 L bearing",
+   "source": "WCP-2057",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -126.34983,
+    145.65127,
+    313.1845,
+    -101.83883,
+    152.79375,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "U0 L shaft keeper": {
+   "name": "U0 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    152.79375,
+    312.74985,
+    -101.39433,
+    159.14375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "L2 axle": {
+   "name": "L2 axle",
+   "source": "WCP-0914",
+   "connection": "L2",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -31.39312,
+    -160.85,
+    167.95053,
+    -18.69312,
+    160.85,
+    181.69053
+   ],
+   "solids": 1
+  },
+  "L2 tread -3": {
+   "name": "L2 tread -3",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    -88.9,
+    162.12053,
+    -12.34312,
+    -63.5,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread -2": {
+   "name": "L2 tread -2",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    -63.5,
+    162.12053,
+    -12.34312,
+    -38.1,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread -1": {
+   "name": "L2 tread -1",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    -38.1,
+    162.12053,
+    -12.34312,
+    -12.7,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread 0": {
+   "name": "L2 tread 0",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    -12.7,
+    162.12053,
+    -12.34312,
+    12.7,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread 1": {
+   "name": "L2 tread 1",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    12.7,
+    162.12053,
+    -12.34312,
+    38.1,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread 2": {
+   "name": "L2 tread 2",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    38.1,
+    162.12053,
+    -12.34312,
+    63.5,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 tread 3": {
+   "name": "L2 tread 3",
+   "source": "6800-wheel25",
+   "connection": "L2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -37.74312,
+    63.5,
+    162.12053,
+    -12.34312,
+    88.9,
+    187.52053
+   ],
+   "solids": 1
+  },
+  "L2 R tire keeper": {
+   "name": "L2 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    -95.25,
+    162.13037,
+    -12.34312,
+    -88.9,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L2 R bearing": {
+   "name": "L2 R bearing",
+   "source": "WCP-2057",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -37.29862,
+    -153.5875,
+    162.56503,
+    -12.78762,
+    -146.44502,
+    187.07603
+   ],
+   "solids": 1
+  },
+  "L2 R shaft keeper": {
+   "name": "L2 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    -159.9375,
+    162.13037,
+    -12.34312,
+    -153.5875,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L2 L tire keeper": {
+   "name": "L2 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    88.9,
+    162.13037,
+    -12.34312,
+    95.25,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L2 L bearing": {
+   "name": "L2 L bearing",
+   "source": "WCP-2057",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -37.29862,
+    146.44502,
+    162.56503,
+    -12.78762,
+    153.5875,
+    187.07603
+   ],
+   "solids": 1
+  },
+  "L2 L shaft keeper": {
+   "name": "L2 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    153.5875,
+    162.13037,
+    -12.34312,
+    159.9375,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L1 axle": {
+   "name": "L1 axle",
+   "source": "WCP-0914",
+   "connection": "L1",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -75.44433,
+    -160.85,
+    158.75867,
+    -62.74433,
+    160.85,
+    172.49867
+   ],
+   "solids": 1
+  },
+  "L1 tread -3": {
+   "name": "L1 tread -3",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -88.9,
+    152.92867,
+    -56.39433,
+    -63.5,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread -2": {
+   "name": "L1 tread -2",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -63.5,
+    152.92867,
+    -56.39433,
+    -38.1,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread -1": {
+   "name": "L1 tread -1",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -38.1,
+    152.92867,
+    -56.39433,
+    -12.7,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread 0": {
+   "name": "L1 tread 0",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    -12.7,
+    152.92867,
+    -56.39433,
+    12.7,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread 1": {
+   "name": "L1 tread 1",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    12.7,
+    152.92867,
+    -56.39433,
+    38.1,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread 2": {
+   "name": "L1 tread 2",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    38.1,
+    152.92867,
+    -56.39433,
+    63.5,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 tread 3": {
+   "name": "L1 tread 3",
+   "source": "6800-wheel25",
+   "connection": "L1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -81.79433,
+    63.5,
+    152.92867,
+    -56.39433,
+    88.9,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "L1 R tire keeper": {
+   "name": "L1 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -95.25,
+    152.93852,
+    -56.39433,
+    -88.9,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1 R bearing": {
+   "name": "L1 R bearing",
+   "source": "WCP-2057",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -81.34983,
+    -153.5875,
+    153.37317,
+    -56.83883,
+    -146.44502,
+    177.88417
+   ],
+   "solids": 1
+  },
+  "L1 R shaft keeper": {
+   "name": "L1 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -159.9375,
+    152.93852,
+    -56.39433,
+    -153.5875,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1 L tire keeper": {
+   "name": "L1 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    88.9,
+    152.93852,
+    -56.39433,
+    95.25,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1 L bearing": {
+   "name": "L1 L bearing",
+   "source": "WCP-2057",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -81.34983,
+    146.44502,
+    153.37317,
+    -56.83883,
+    153.5875,
+    177.88417
+   ],
+   "solids": 1
+  },
+  "L1 L shaft keeper": {
+   "name": "L1 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    153.5875,
+    152.93852,
+    -56.39433,
+    159.9375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0 axle": {
+   "name": "C0 axle",
+   "source": "WCP-0914",
+   "connection": "C0",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -120.44433,
+    -160.85,
+    158.75867,
+    -107.74433,
+    160.85,
+    172.49867
+   ],
+   "solids": 1
+  },
+  "C0 tread -3": {
+   "name": "C0 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -88.9,
+    152.92867,
+    -101.39433,
+    -63.5,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread -2": {
+   "name": "C0 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -63.5,
+    152.92867,
+    -101.39433,
+    -38.1,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread -1": {
+   "name": "C0 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -38.1,
+    152.92867,
+    -101.39433,
+    -12.7,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread 0": {
+   "name": "C0 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    -12.7,
+    152.92867,
+    -101.39433,
+    12.7,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread 1": {
+   "name": "C0 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    12.7,
+    152.92867,
+    -101.39433,
+    38.1,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread 2": {
+   "name": "C0 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    38.1,
+    152.92867,
+    -101.39433,
+    63.5,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 tread 3": {
+   "name": "C0 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C0",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -126.79433,
+    63.5,
+    152.92867,
+    -101.39433,
+    88.9,
+    178.32867
+   ],
+   "solids": 1
+  },
+  "C0 R tire keeper": {
+   "name": "C0 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -95.25,
+    152.93852,
+    -101.39433,
+    -88.9,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0 R bearing": {
+   "name": "C0 R bearing",
+   "source": "WCP-2057",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -126.34983,
+    -153.5875,
+    153.37317,
+    -101.83883,
+    -146.44502,
+    177.88417
+   ],
+   "solids": 1
+  },
+  "C0 R shaft keeper": {
+   "name": "C0 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -159.9375,
+    152.93852,
+    -101.39433,
+    -153.5875,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0 L tire keeper": {
+   "name": "C0 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    88.9,
+    152.93852,
+    -101.39433,
+    95.25,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0 L bearing": {
+   "name": "C0 L bearing",
+   "source": "WCP-2057",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -126.34983,
+    146.44502,
+    153.37317,
+    -101.83883,
+    153.5875,
+    177.88417
+   ],
+   "solids": 1
+  },
+  "C0 L shaft keeper": {
+   "name": "C0 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    153.5875,
+    152.93852,
+    -101.39433,
+    159.9375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C1 axle": {
+   "name": "C1 axle",
+   "source": "WCP-0914",
+   "connection": "C1",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -169.82875,
+    -160.85,
+    166.58039,
+    -157.12875,
+    160.85,
+    180.32039
+   ],
+   "solids": 1
+  },
+  "C1 tread -3": {
+   "name": "C1 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    -88.9,
+    160.75039,
+    -150.77875,
+    -63.5,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread -2": {
+   "name": "C1 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    -63.5,
+    160.75039,
+    -150.77875,
+    -38.1,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread -1": {
+   "name": "C1 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    -38.1,
+    160.75039,
+    -150.77875,
+    -12.7,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread 0": {
+   "name": "C1 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    -12.7,
+    160.75039,
+    -150.77875,
+    12.7,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread 1": {
+   "name": "C1 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    12.7,
+    160.75039,
+    -150.77875,
+    38.1,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread 2": {
+   "name": "C1 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    38.1,
+    160.75039,
+    -150.77875,
+    63.5,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 tread 3": {
+   "name": "C1 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C1",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -176.17875,
+    63.5,
+    160.75039,
+    -150.77875,
+    88.9,
+    186.15039
+   ],
+   "solids": 1
+  },
+  "C1 R tire keeper": {
+   "name": "C1 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    -95.25,
+    160.76024,
+    -150.77875,
+    -88.9,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C1 R bearing": {
+   "name": "C1 R bearing",
+   "source": "WCP-2057",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -175.73425,
+    -153.5875,
+    161.19489,
+    -151.22325,
+    -146.44502,
+    185.70589
+   ],
+   "solids": 1
+  },
+  "C1 R shaft keeper": {
+   "name": "C1 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    -159.9375,
+    160.76024,
+    -150.77875,
+    -153.5875,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C1 L tire keeper": {
+   "name": "C1 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    88.9,
+    160.76024,
+    -150.77875,
+    95.25,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C1 L bearing": {
+   "name": "C1 L bearing",
+   "source": "WCP-2057",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -175.73425,
+    146.44502,
+    161.19489,
+    -151.22325,
+    153.5875,
+    185.70589
+   ],
+   "solids": 1
+  },
+  "C1 L shaft keeper": {
+   "name": "C1 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    153.5875,
+    160.76024,
+    -150.77875,
+    159.9375,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C2 axle": {
+   "name": "C2 axle",
+   "source": "WCP-0914",
+   "connection": "C2",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -214.37908,
+    -160.85,
+    189.27992,
+    -201.67908,
+    160.85,
+    203.01992
+   ],
+   "solids": 1
+  },
+  "C2 tread -3": {
+   "name": "C2 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    -88.9,
+    183.44992,
+    -195.32908,
+    -63.5,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread -2": {
+   "name": "C2 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    -63.5,
+    183.44992,
+    -195.32908,
+    -38.1,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread -1": {
+   "name": "C2 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    -38.1,
+    183.44992,
+    -195.32908,
+    -12.7,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread 0": {
+   "name": "C2 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    -12.7,
+    183.44992,
+    -195.32908,
+    12.7,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread 1": {
+   "name": "C2 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    12.7,
+    183.44992,
+    -195.32908,
+    38.1,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread 2": {
+   "name": "C2 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    38.1,
+    183.44992,
+    -195.32908,
+    63.5,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 tread 3": {
+   "name": "C2 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C2",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -220.72908,
+    63.5,
+    183.44992,
+    -195.32908,
+    88.9,
+    208.84992
+   ],
+   "solids": 1
+  },
+  "C2 R tire keeper": {
+   "name": "C2 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    -95.25,
+    183.45976,
+    -195.32908,
+    -88.9,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C2 R bearing": {
+   "name": "C2 R bearing",
+   "source": "WCP-2057",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -220.28458,
+    -153.5875,
+    183.89442,
+    -195.77358,
+    -146.44502,
+    208.40542
+   ],
+   "solids": 1
+  },
+  "C2 R shaft keeper": {
+   "name": "C2 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    -159.9375,
+    183.45976,
+    -195.32908,
+    -153.5875,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C2 L tire keeper": {
+   "name": "C2 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    88.9,
+    183.45976,
+    -195.32908,
+    95.25,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C2 L bearing": {
+   "name": "C2 L bearing",
+   "source": "WCP-2057",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -220.28458,
+    146.44502,
+    183.89442,
+    -195.77358,
+    153.5875,
+    208.40542
+   ],
+   "solids": 1
+  },
+  "C2 L shaft keeper": {
+   "name": "C2 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    153.5875,
+    183.45976,
+    -195.32908,
+    159.9375,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C3 axle": {
+   "name": "C3 axle",
+   "source": "WCP-0914",
+   "connection": "C3",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 83.74588,
+   "limits": [
+    -249.73442,
+    -181.65,
+    224.63526,
+    -237.03442,
+    160.85,
+    238.37526
+   ],
+   "solids": 1
+  },
+  "C3 tread -3": {
+   "name": "C3 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    -88.9,
+    218.80526,
+    -230.68442,
+    -63.5,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread -2": {
+   "name": "C3 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    -63.5,
+    218.80526,
+    -230.68442,
+    -38.1,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread -1": {
+   "name": "C3 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    -38.1,
+    218.80526,
+    -230.68442,
+    -12.7,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread 0": {
+   "name": "C3 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    -12.7,
+    218.80526,
+    -230.68442,
+    12.7,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread 1": {
+   "name": "C3 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    12.7,
+    218.80526,
+    -230.68442,
+    38.1,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread 2": {
+   "name": "C3 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    38.1,
+    218.80526,
+    -230.68442,
+    63.5,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 tread 3": {
+   "name": "C3 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C3",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -256.08442,
+    63.5,
+    218.80526,
+    -230.68442,
+    88.9,
+    244.20526
+   ],
+   "solids": 1
+  },
+  "C3 R tire keeper": {
+   "name": "C3 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    -95.25,
+    218.8151,
+    -230.68442,
+    -88.9,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3 R bearing": {
+   "name": "C3 R bearing",
+   "source": "WCP-2057",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -255.63992,
+    -152.79375,
+    219.24976,
+    -231.12892,
+    -145.65127,
+    243.76076
+   ],
+   "solids": 1
+  },
+  "C3 R shaft keeper": {
+   "name": "C3 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    -159.14375,
+    218.8151,
+    -230.68442,
+    -152.79375,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3 L tire keeper": {
+   "name": "C3 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    88.9,
+    218.8151,
+    -230.68442,
+    95.25,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3 L bearing": {
+   "name": "C3 L bearing",
+   "source": "WCP-2057",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -255.63992,
+    146.44502,
+    219.24976,
+    -231.12892,
+    153.5875,
+    243.76076
+   ],
+   "solids": 1
+  },
+  "C3 L shaft keeper": {
+   "name": "C3 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    153.5875,
+    218.8151,
+    -230.68442,
+    159.9375,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C4 axle": {
+   "name": "C4 axle",
+   "source": "WCP-0914",
+   "connection": "C4",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -272.43394,
+    -160.85,
+    269.18558,
+    -259.73394,
+    160.85,
+    282.92558
+   ],
+   "solids": 1
+  },
+  "C4 tread -3": {
+   "name": "C4 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    -88.9,
+    263.35558,
+    -253.38394,
+    -63.5,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread -2": {
+   "name": "C4 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    -63.5,
+    263.35558,
+    -253.38394,
+    -38.1,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread -1": {
+   "name": "C4 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    -38.1,
+    263.35558,
+    -253.38394,
+    -12.7,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread 0": {
+   "name": "C4 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    -12.7,
+    263.35558,
+    -253.38394,
+    12.7,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread 1": {
+   "name": "C4 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    12.7,
+    263.35558,
+    -253.38394,
+    38.1,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread 2": {
+   "name": "C4 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    38.1,
+    263.35558,
+    -253.38394,
+    63.5,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 tread 3": {
+   "name": "C4 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C4",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -278.78394,
+    63.5,
+    263.35558,
+    -253.38394,
+    88.9,
+    288.75558
+   ],
+   "solids": 1
+  },
+  "C4 R tire keeper": {
+   "name": "C4 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    -95.25,
+    263.36543,
+    -253.38394,
+    -88.9,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C4 R bearing": {
+   "name": "C4 R bearing",
+   "source": "WCP-2057",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -278.33944,
+    -153.5875,
+    263.80008,
+    -253.82844,
+    -146.44502,
+    288.31108
+   ],
+   "solids": 1
+  },
+  "C4 R shaft keeper": {
+   "name": "C4 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    -159.9375,
+    263.36543,
+    -253.38394,
+    -153.5875,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C4 L tire keeper": {
+   "name": "C4 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    88.9,
+    263.36543,
+    -253.38394,
+    95.25,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C4 L bearing": {
+   "name": "C4 L bearing",
+   "source": "WCP-2057",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -278.33944,
+    146.44502,
+    263.80008,
+    -253.82844,
+    153.5875,
+    288.31108
+   ],
+   "solids": 1
+  },
+  "C4 L shaft keeper": {
+   "name": "C4 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    153.5875,
+    263.36543,
+    -253.38394,
+    159.9375,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C5 axle": {
+   "name": "C5 axle",
+   "source": "WCP-0914",
+   "connection": "C5",
+   "kind": "saw cut and through-bored 8 mm",
+   "g": 78.66,
+   "limits": [
+    -280.25567,
+    -160.85,
+    318.57,
+    -267.55567,
+    160.85,
+    332.31
+   ],
+   "solids": 1
+  },
+  "C5 tread -3": {
+   "name": "C5 tread -3",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    -88.9,
+    312.74,
+    -261.20567,
+    -63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread -2": {
+   "name": "C5 tread -2",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    -63.5,
+    312.74,
+    -261.20567,
+    -38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread -1": {
+   "name": "C5 tread -1",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    -38.1,
+    312.74,
+    -261.20567,
+    -12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread 0": {
+   "name": "C5 tread 0",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    -12.7,
+    312.74,
+    -261.20567,
+    12.7,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread 1": {
+   "name": "C5 tread 1",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    12.7,
+    312.74,
+    -261.20567,
+    38.1,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread 2": {
+   "name": "C5 tread 2",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    38.1,
+    312.74,
+    -261.20567,
+    63.5,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 tread 3": {
+   "name": "C5 tread 3",
+   "source": "6800-wheel25",
+   "connection": "C5",
+   "kind": "6800 donor",
+   "g": 10.69802,
+   "limits": [
+    -286.60567,
+    63.5,
+    312.74,
+    -261.20567,
+    88.9,
+    338.14
+   ],
+   "solids": 1
+  },
+  "C5 R tire keeper": {
+   "name": "C5 R tire keeper",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    -95.25,
+    312.74985,
+    -261.20567,
+    -88.9,
+    338.14
+   ],
+   "solids": 2
+  },
+  "C5 R bearing": {
+   "name": "C5 R bearing",
+   "source": "WCP-2057",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -286.16117,
+    -153.5875,
+    313.1845,
+    -261.65017,
+    -146.44502,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "C5 R shaft keeper": {
+   "name": "C5 R shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    -159.9375,
+    312.74985,
+    -261.20567,
+    -153.5875,
+    338.14
+   ],
+   "solids": 2
+  },
+  "C5 L tire keeper": {
+   "name": "C5 L tire keeper",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    88.9,
+    312.74985,
+    -261.20567,
+    95.25,
+    338.14
+   ],
+   "solids": 2
+  },
+  "C5 L bearing": {
+   "name": "C5 L bearing",
+   "source": "WCP-2057",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -286.16117,
+    146.44502,
+    313.1845,
+    -261.65017,
+    153.5875,
+    337.6955
+   ],
+   "solids": 1
+  },
+  "C5 L shaft keeper": {
+   "name": "C5 L shaft keeper",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    153.5875,
+    312.74985,
+    -261.20567,
+    159.9375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U2-U1 U2 15T": {
+   "name": "U2-U1 U2 15T",
+   "source": "WCP-1420",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -48.34639,
+    103.85625,
+    315.63285,
+    -20.34639,
+    118.14375,
+    343.63285
+   ],
+   "solids": 3
+  },
+  "U2-U1 U2 in lock": {
+   "name": "U2-U1 U2 in lock",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    97.50625,
+    316.9427,
+    -21.64639,
+    103.85625,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U2-U1 U2 out lock": {
+   "name": "U2-U1 U2 out lock",
+   "source": "WCP-0799",
+   "connection": "U2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -47.04639,
+    118.14375,
+    316.9427,
+    -21.64639,
+    124.49375,
+    342.33285
+   ],
+   "solids": 2
+  },
+  "U2-U1 U1 15T": {
+   "name": "U2-U1 U1 15T",
+   "source": "WCP-1420",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -83.09433,
+    103.85625,
+    311.44,
+    -55.09433,
+    118.14375,
+    339.44
+   ],
+   "solids": 3
+  },
+  "U2-U1 U1 in lock": {
+   "name": "U2-U1 U1 in lock",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    97.50625,
+    312.74985,
+    -56.39433,
+    103.85625,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U2-U1 U1 out lock": {
+   "name": "U2-U1 U1 out lock",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    118.14375,
+    312.74985,
+    -56.39433,
+    124.49375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U2-U1 timing loop": {
+   "name": "U2-U1 timing loop",
+   "source": "29T 5M 9 mm",
+   "connection": "U2 to U1",
+   "kind": "installed envelope",
+   "g": 4.61802,
+   "limits": [
+    -83.39433,
+    106.5,
+    311.14,
+    -20.04639,
+    115.5,
+    343.93285
+   ],
+   "solids": 1
+  },
+  "U1-U0 U1 15T": {
+   "name": "U1-U0 U1 15T",
+   "source": "WCP-1420",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -83.09433,
+    -118.14375,
+    311.44,
+    -55.09433,
+    -103.85625,
+    339.44
+   ],
+   "solids": 3
+  },
+  "U1-U0 U1 in lock": {
+   "name": "U1-U0 U1 in lock",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -124.49375,
+    312.74985,
+    -56.39433,
+    -118.14375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1-U0 U1 out lock": {
+   "name": "U1-U0 U1 out lock",
+   "source": "WCP-0799",
+   "connection": "U1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -103.85625,
+    312.74985,
+    -56.39433,
+    -97.50625,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1-U0 U0 15T": {
+   "name": "U1-U0 U0 15T",
+   "source": "WCP-1420",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -128.09433,
+    -118.14375,
+    311.44,
+    -100.09433,
+    -103.85625,
+    339.44
+   ],
+   "solids": 3
+  },
+  "U1-U0 U0 in lock": {
+   "name": "U1-U0 U0 in lock",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -124.49375,
+    312.74985,
+    -101.39433,
+    -118.14375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1-U0 U0 out lock": {
+   "name": "U1-U0 U0 out lock",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -103.85625,
+    312.74985,
+    -101.39433,
+    -97.50625,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U1-U0 timing loop": {
+   "name": "U1-U0 timing loop",
+   "source": "33T 5M 9 mm",
+   "connection": "U1 to U0",
+   "kind": "installed envelope",
+   "g": 5.23087,
+   "limits": [
+    -128.39433,
+    -115.5,
+    311.14,
+    -54.79433,
+    -106.5,
+    339.74
+   ],
+   "solids": 1
+  },
+  "L2-L1 L2 15T": {
+   "name": "L2-L1 L2 15T",
+   "source": "WCP-1420",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -39.04312,
+    103.85625,
+    160.82053,
+    -11.04312,
+    118.14375,
+    188.82053
+   ],
+   "solids": 3
+  },
+  "L2-L1 L2 in lock": {
+   "name": "L2-L1 L2 in lock",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    97.50625,
+    162.13037,
+    -12.34312,
+    103.85625,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L2-L1 L2 out lock": {
+   "name": "L2-L1 L2 out lock",
+   "source": "WCP-0799",
+   "connection": "L2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -37.74312,
+    118.14375,
+    162.13037,
+    -12.34312,
+    124.49375,
+    187.52053
+   ],
+   "solids": 2
+  },
+  "L2-L1 L1 15T": {
+   "name": "L2-L1 L1 15T",
+   "source": "WCP-1420",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -83.09433,
+    103.85625,
+    151.62867,
+    -55.09433,
+    118.14375,
+    179.62867
+   ],
+   "solids": 3
+  },
+  "L2-L1 L1 in lock": {
+   "name": "L2-L1 L1 in lock",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    97.50625,
+    152.93852,
+    -56.39433,
+    103.85625,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L2-L1 L1 out lock": {
+   "name": "L2-L1 L1 out lock",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    118.14375,
+    152.93852,
+    -56.39433,
+    124.49375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L2-L1 timing loop": {
+   "name": "L2-L1 timing loop",
+   "source": "33T 5M 9 mm",
+   "connection": "L2 to L1",
+   "kind": "installed envelope",
+   "g": 5.23087,
+   "limits": [
+    -83.39433,
+    106.5,
+    151.32867,
+    -10.74312,
+    115.5,
+    189.12053
+   ],
+   "solids": 1
+  },
+  "L1-C0 L1 15T": {
+   "name": "L1-C0 L1 15T",
+   "source": "WCP-1420",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -83.09433,
+    -118.14375,
+    151.62867,
+    -55.09433,
+    -103.85625,
+    179.62867
+   ],
+   "solids": 3
+  },
+  "L1-C0 L1 in lock": {
+   "name": "L1-C0 L1 in lock",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -124.49375,
+    152.93852,
+    -56.39433,
+    -118.14375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1-C0 L1 out lock": {
+   "name": "L1-C0 L1 out lock",
+   "source": "WCP-0799",
+   "connection": "L1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -81.79433,
+    -103.85625,
+    152.93852,
+    -56.39433,
+    -97.50625,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1-C0 C0 15T": {
+   "name": "L1-C0 C0 15T",
+   "source": "WCP-1420",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -128.09433,
+    -118.14375,
+    151.62867,
+    -100.09433,
+    -103.85625,
+    179.62867
+   ],
+   "solids": 3
+  },
+  "L1-C0 C0 in lock": {
+   "name": "L1-C0 C0 in lock",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -124.49375,
+    152.93852,
+    -101.39433,
+    -118.14375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1-C0 C0 out lock": {
+   "name": "L1-C0 C0 out lock",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    -103.85625,
+    152.93852,
+    -101.39433,
+    -97.50625,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "L1-C0 timing loop": {
+   "name": "L1-C0 timing loop",
+   "source": "33T 5M 9 mm",
+   "connection": "L1 to C0",
+   "kind": "installed envelope",
+   "g": 5.23087,
+   "limits": [
+    -128.39433,
+    -115.5,
+    151.32867,
+    -54.79433,
+    -106.5,
+    179.92867
+   ],
+   "solids": 1
+  },
+  "C0-C1 C0 15T": {
+   "name": "C0-C1 C0 15T",
+   "source": "WCP-1420",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -128.09433,
+    103.85625,
+    151.62867,
+    -100.09433,
+    118.14375,
+    179.62867
+   ],
+   "solids": 3
+  },
+  "C0-C1 C0 in lock": {
+   "name": "C0-C1 C0 in lock",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    97.50625,
+    152.93852,
+    -101.39433,
+    103.85625,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0-C1 C0 out lock": {
+   "name": "C0-C1 C0 out lock",
+   "source": "WCP-0799",
+   "connection": "C0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    118.14375,
+    152.93852,
+    -101.39433,
+    124.49375,
+    178.32867
+   ],
+   "solids": 2
+  },
+  "C0-C1 C1 15T": {
+   "name": "C0-C1 C1 15T",
+   "source": "WCP-1420",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -177.47875,
+    103.85625,
+    159.45039,
+    -149.47875,
+    118.14375,
+    187.45039
+   ],
+   "solids": 3
+  },
+  "C0-C1 C1 in lock": {
+   "name": "C0-C1 C1 in lock",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    97.50625,
+    160.76024,
+    -150.77875,
+    103.85625,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C0-C1 C1 out lock": {
+   "name": "C0-C1 C1 out lock",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    118.14375,
+    160.76024,
+    -150.77875,
+    124.49375,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C0-C1 timing loop": {
+   "name": "C0-C1 timing loop",
+   "source": "35T 5M 9 mm",
+   "connection": "C0 to C1",
+   "kind": "installed envelope",
+   "g": 5.53729,
+   "limits": [
+    -177.77875,
+    106.5,
+    151.32867,
+    -99.79433,
+    115.5,
+    187.75039
+   ],
+   "solids": 1
+  },
+  "C1-C2 C1 15T": {
+   "name": "C1-C2 C1 15T",
+   "source": "WCP-1420",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -177.47875,
+    -118.14375,
+    159.45039,
+    -149.47875,
+    -103.85625,
+    187.45039
+   ],
+   "solids": 3
+  },
+  "C1-C2 C1 in lock": {
+   "name": "C1-C2 C1 in lock",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    -124.49375,
+    160.76024,
+    -150.77875,
+    -118.14375,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C1-C2 C1 out lock": {
+   "name": "C1-C2 C1 out lock",
+   "source": "WCP-0799",
+   "connection": "C1",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -176.17875,
+    -103.85625,
+    160.76024,
+    -150.77875,
+    -97.50625,
+    186.15039
+   ],
+   "solids": 2
+  },
+  "C1-C2 C2 15T": {
+   "name": "C1-C2 C2 15T",
+   "source": "WCP-1420",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -222.02908,
+    -118.14375,
+    182.14992,
+    -194.02908,
+    -103.85625,
+    210.14992
+   ],
+   "solids": 3
+  },
+  "C1-C2 C2 in lock": {
+   "name": "C1-C2 C2 in lock",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    -124.49375,
+    183.45976,
+    -195.32908,
+    -118.14375,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C1-C2 C2 out lock": {
+   "name": "C1-C2 C2 out lock",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    -103.85625,
+    183.45976,
+    -195.32908,
+    -97.50625,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C1-C2 timing loop": {
+   "name": "C1-C2 timing loop",
+   "source": "35T 5M 9 mm",
+   "connection": "C1 to C2",
+   "kind": "installed envelope",
+   "g": 5.53729,
+   "limits": [
+    -222.32908,
+    -115.5,
+    159.15039,
+    -149.17875,
+    -106.5,
+    210.44992
+   ],
+   "solids": 1
+  },
+  "C2-C3 C2 15T": {
+   "name": "C2-C3 C2 15T",
+   "source": "WCP-1420",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -222.02908,
+    103.85625,
+    182.14992,
+    -194.02908,
+    118.14375,
+    210.14992
+   ],
+   "solids": 3
+  },
+  "C2-C3 C2 in lock": {
+   "name": "C2-C3 C2 in lock",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    97.50625,
+    183.45976,
+    -195.32908,
+    103.85625,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C2-C3 C2 out lock": {
+   "name": "C2-C3 C2 out lock",
+   "source": "WCP-0799",
+   "connection": "C2",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -220.72908,
+    118.14375,
+    183.45976,
+    -195.32908,
+    124.49375,
+    208.84992
+   ],
+   "solids": 2
+  },
+  "C2-C3 C3 15T": {
+   "name": "C2-C3 C3 15T",
+   "source": "WCP-1420",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -257.38442,
+    103.85625,
+    217.50526,
+    -229.38442,
+    118.14375,
+    245.50526
+   ],
+   "solids": 3
+  },
+  "C2-C3 C3 in lock": {
+   "name": "C2-C3 C3 in lock",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    97.50625,
+    218.8151,
+    -230.68442,
+    103.85625,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C2-C3 C3 out lock": {
+   "name": "C2-C3 C3 out lock",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    118.14375,
+    218.8151,
+    -230.68442,
+    124.49375,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C2-C3 timing loop": {
+   "name": "C2-C3 timing loop",
+   "source": "35T 5M 9 mm",
+   "connection": "C2 to C3",
+   "kind": "installed envelope",
+   "g": 5.53729,
+   "limits": [
+    -257.68442,
+    106.5,
+    181.84992,
+    -193.72908,
+    115.5,
+    245.80526
+   ],
+   "solids": 1
+  },
+  "C3-C4 C3 15T": {
+   "name": "C3-C4 C3 15T",
+   "source": "WCP-1420",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -257.38442,
+    -118.14375,
+    217.50526,
+    -229.38442,
+    -103.85625,
+    245.50526
+   ],
+   "solids": 3
+  },
+  "C3-C4 C3 in lock": {
+   "name": "C3-C4 C3 in lock",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    -124.49375,
+    218.8151,
+    -230.68442,
+    -118.14375,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3-C4 C3 out lock": {
+   "name": "C3-C4 C3 out lock",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    -103.85625,
+    218.8151,
+    -230.68442,
+    -97.50625,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3-C4 C4 15T": {
+   "name": "C3-C4 C4 15T",
+   "source": "WCP-1420",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -280.08394,
+    -118.14375,
+    262.05558,
+    -252.08394,
+    -103.85625,
+    290.05558
+   ],
+   "solids": 3
+  },
+  "C3-C4 C4 in lock": {
+   "name": "C3-C4 C4 in lock",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    -124.49375,
+    263.36543,
+    -253.38394,
+    -118.14375,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C3-C4 C4 out lock": {
+   "name": "C3-C4 C4 out lock",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    -103.85625,
+    263.36543,
+    -253.38394,
+    -97.50625,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C3-C4 timing loop": {
+   "name": "C3-C4 timing loop",
+   "source": "35T 5M 9 mm",
+   "connection": "C3 to C4",
+   "kind": "installed envelope",
+   "g": 5.53729,
+   "limits": [
+    -280.38394,
+    -115.5,
+    217.20526,
+    -229.08442,
+    -106.5,
+    290.35558
+   ],
+   "solids": 1
+  },
+  "C4-C5 C4 15T": {
+   "name": "C4-C5 C4 15T",
+   "source": "WCP-1420",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -280.08394,
+    103.85625,
+    262.05558,
+    -252.08394,
+    118.14375,
+    290.05558
+   ],
+   "solids": 3
+  },
+  "C4-C5 C4 in lock": {
+   "name": "C4-C5 C4 in lock",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    97.50625,
+    263.36543,
+    -253.38394,
+    103.85625,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C4-C5 C4 out lock": {
+   "name": "C4-C5 C4 out lock",
+   "source": "WCP-0799",
+   "connection": "C4",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -278.78394,
+    118.14375,
+    263.36543,
+    -253.38394,
+    124.49375,
+    288.75558
+   ],
+   "solids": 2
+  },
+  "C4-C5 C5 15T": {
+   "name": "C4-C5 C5 15T",
+   "source": "WCP-1420",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -287.90567,
+    103.85625,
+    311.44,
+    -259.90567,
+    118.14375,
+    339.44
+   ],
+   "solids": 3
+  },
+  "C4-C5 C5 in lock": {
+   "name": "C4-C5 C5 in lock",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    97.50625,
+    312.74985,
+    -261.20567,
+    103.85625,
+    338.14
+   ],
+   "solids": 2
+  },
+  "C4-C5 C5 out lock": {
+   "name": "C4-C5 C5 out lock",
+   "source": "WCP-0799",
+   "connection": "C5",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -286.60567,
+    118.14375,
+    312.74985,
+    -261.20567,
+    124.49375,
+    338.14
+   ],
+   "solids": 2
+  },
+  "C4-C5 timing loop": {
+   "name": "C4-C5 timing loop",
+   "source": "35T 5M 9 mm",
+   "connection": "C4 to C5",
+   "kind": "installed envelope",
+   "g": 5.53729,
+   "limits": [
+    -288.20567,
+    106.5,
+    261.75558,
+    -251.78394,
+    115.5,
+    339.74
+   ],
+   "solids": 1
+  },
+  "R vertical": {
+   "name": "R vertical",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats ",
+   "kind": "cut stock",
+   "g": 84.64434,
+   "limits": [
+    -355.0,
+    -152.0,
+    101.6,
+    -329.6,
+    -145.65,
+    343.0
+   ],
+   "solids": 1
+  },
+  "R saddle": {
+   "name": "R saddle",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C5,U0,U1,U2",
+   "kind": "cut stock",
+   "g": 149.76368,
+   "limits": [
+    -329.6,
+    -152.0,
+    307.88,
+    -6.0,
+    -145.65,
+    343.0
+   ],
+   "solids": 1
+  },
+  "R lift": {
+   "name": "R lift",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C4",
+   "kind": "cut stock",
+   "g": 69.47476,
+   "limits": [
+    -329.6,
+    -152.0,
+    251.0,
+    -246.0,
+    -145.65,
+    307.88
+   ],
+   "solids": 1
+  },
+  "R oblique": {
+   "name": "R oblique",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C2,C3",
+   "kind": "cut stock",
+   "g": 73.19299,
+   "limits": [
+    -262.2,
+    -152.0,
+    177.0,
+    -186.0,
+    -145.65,
+    251.0
+   ],
+   "solids": 1
+  },
+  "R bottom strut": {
+   "name": "R bottom strut",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats ",
+   "kind": "cut stock",
+   "g": 25.266,
+   "limits": [
+    -262.2,
+    -152.0,
+    151.6,
+    -186.0,
+    -145.65,
+    177.0
+   ],
+   "solids": 1
+  },
+  "R floor": {
+   "name": "R floor",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats L2,L1,C0,C1",
+   "kind": "cut stock",
+   "g": 106.70449,
+   "limits": [
+    -186.0,
+    -152.0,
+    146.0,
+    -6.0,
+    -145.65,
+    190.45
+   ],
+   "solids": 1
+  },
+  "L vertical": {
+   "name": "L vertical",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats ",
+   "kind": "cut stock",
+   "g": 84.64434,
+   "limits": [
+    -355.0,
+    145.65,
+    101.6,
+    -329.6,
+    152.0,
+    343.0
+   ],
+   "solids": 1
+  },
+  "L saddle": {
+   "name": "L saddle",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C5,U0,U1,U2",
+   "kind": "cut stock",
+   "g": 149.5767,
+   "limits": [
+    -329.6,
+    145.65,
+    307.88,
+    -6.0,
+    152.0,
+    343.0
+   ],
+   "solids": 1
+  },
+  "L lift": {
+   "name": "L lift",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C4",
+   "kind": "cut stock",
+   "g": 69.47476,
+   "limits": [
+    -329.6,
+    145.65,
+    251.0,
+    -246.0,
+    152.0,
+    307.88
+   ],
+   "solids": 1
+  },
+  "L oblique": {
+   "name": "L oblique",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats C2,C3",
+   "kind": "cut stock",
+   "g": 73.37997,
+   "limits": [
+    -262.2,
+    145.65,
+    177.0,
+    -186.0,
+    152.0,
+    251.0
+   ],
+   "solids": 1
+  },
+  "L bottom strut": {
+   "name": "L bottom strut",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats ",
+   "kind": "cut stock",
+   "g": 25.266,
+   "limits": [
+    -262.2,
+    145.65,
+    151.6,
+    -186.0,
+    152.0,
+    177.0
+   ],
+   "solids": 1
+  },
+  "L floor": {
+   "name": "L floor",
+   "source": "WCP-1317",
+   "connection": "TIG butt seams to adjacent bars, 22.25 mm bearing seats L2,L1,C0,C1",
+   "kind": "cut stock",
+   "g": 106.70449,
+   "limits": [
+    -186.0,
+    145.65,
+    146.0,
+    -6.0,
+    152.0,
+    190.45
+   ],
+   "solids": 1
+  },
+  "top0 Kraken X44 feed motor": {
+   "name": "top0 Kraken X44 feed motor",
+   "source": "WCP-0941",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 340.19,
+   "limits": [
+    -310.56539,
+    71.0375,
+    142.3,
+    -266.56539,
+    183.00705,
+    189.7
+   ],
+   "solids": 2
+  },
+  "top1 #10 mounting washer 1": {
+   "name": "top1 #10 mounting washer 1",
+   "source": "WCP-0197",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -308.45086,
+    152.0,
+    168.26875,
+    -298.92586,
+    152.8,
+    177.79375
+   ],
+   "solids": 1
+  },
+  "top2 #10-32 x 1/2 BHCS 1": {
+   "name": "top2 #10-32 x 1/2 BHCS 1",
+   "source": "WCP-0253",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -308.27306,
+    140.1,
+    168.44655,
+    -299.10366,
+    155.3654,
+    177.61595
+   ],
+   "solids": 1
+  },
+  "top3 #10 mounting washer 2": {
+   "name": "top3 #10 mounting washer 2",
+   "source": "WCP-0197",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -308.45086,
+    152.0,
+    150.80625,
+    -298.92586,
+    152.8,
+    160.33125
+   ],
+   "solids": 1
+  },
+  "top4 #10-32 x 1/2 BHCS 2": {
+   "name": "top4 #10-32 x 1/2 BHCS 2",
+   "source": "WCP-0253",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -308.27306,
+    140.1,
+    150.98405,
+    -299.10366,
+    155.3654,
+    160.15345
+   ],
+   "solids": 1
+  },
+  "top5 #10 mounting washer 3": {
+   "name": "top5 #10 mounting washer 3",
+   "source": "WCP-0197",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -278.20493,
+    152.0,
+    168.26875,
+    -268.67993,
+    152.8,
+    177.79375
+   ],
+   "solids": 1
+  },
+  "top6 #10-32 x 1/2 BHCS 3": {
+   "name": "top6 #10-32 x 1/2 BHCS 3",
+   "source": "WCP-0253",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -278.02713,
+    140.1,
+    168.44655,
+    -268.85772,
+    155.3654,
+    177.61595
+   ],
+   "solids": 1
+  },
+  "top7 #10 mounting washer 4": {
+   "name": "top7 #10 mounting washer 4",
+   "source": "WCP-0197",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -278.20493,
+    152.0,
+    150.80625,
+    -268.67993,
+    152.8,
+    160.33125
+   ],
+   "solids": 1
+  },
+  "top8 #10-32 x 1/2 BHCS 4": {
+   "name": "top8 #10-32 x 1/2 BHCS 4",
+   "source": "WCP-0253",
+   "connection": "top mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -278.02713,
+    140.1,
+    150.98405,
+    -268.85772,
+    155.3654,
+    160.15345
+   ],
+   "solids": 1
+  },
+  "top9 1/4 SplineXS spacer": {
+   "name": "top9 1/4 SplineXS spacer",
+   "source": "WCP-1405",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 1.36078,
+   "limits": [
+    -296.50289,
+    151.20625,
+    156.3625,
+    -280.62789,
+    157.55625,
+    172.2375
+   ],
+   "solids": 1
+  },
+  "top10 1/16 SplineXS spacer": {
+   "name": "top10 1/16 SplineXS spacer",
+   "source": "WCP-1403",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 0.45359,
+   "limits": [
+    -296.50289,
+    157.55625,
+    156.3625,
+    -280.62789,
+    159.14375,
+    172.2375
+   ],
+   "solids": 1
+  },
+  "top11 Kraken to 1/2 hex adapter": {
+   "name": "top11 Kraken to 1/2 hex adapter",
+   "source": "TTB-0130",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 18.14728,
+   "limits": [
+    -295.42339,
+    159.14375,
+    157.95,
+    -281.70739,
+    184.54375,
+    170.65
+   ],
+   "solids": 1
+  },
+  "top12 15T 5M 9 mm drive pulley": {
+   "name": "top12 15T 5M 9 mm drive pulley",
+   "source": "WCP-1420",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 9.07185,
+   "limits": [
+    -302.56539,
+    159.14375,
+    150.3,
+    -274.56539,
+    173.43125,
+    178.3
+   ],
+   "solids": 3
+  },
+  "top13 1/4 hex spacer": {
+   "name": "top13 1/4 hex spacer",
+   "source": "217-3259",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 1.37278,
+   "limits": [
+    -298.31539,
+    173.43125,
+    154.55,
+    -278.81539,
+    179.78125,
+    174.05
+   ],
+   "solids": 1
+  },
+  "top14 1/8 hex spacer": {
+   "name": "top14 1/8 hex spacer",
+   "source": "217-2758",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 0.6254,
+   "limits": [
+    -298.09039,
+    179.78125,
+    154.775,
+    -279.04039,
+    182.95625,
+    173.825
+   ],
+   "solids": 1
+  },
+  "top15 1/16 hex spacer": {
+   "name": "top15 1/16 hex spacer",
+   "source": "217-3257",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 0.3432,
+   "limits": [
+    -298.31539,
+    182.95625,
+    154.55,
+    -278.81539,
+    184.54375,
+    174.05
+   ],
+   "solids": 1
+  },
+  "top16 5/8 OD #10 retainer washer": {
+   "name": "top16 5/8 OD #10 retainer washer",
+   "source": "WCP-0523",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 1.11202,
+   "limits": [
+    -296.50289,
+    184.54375,
+    156.3625,
+    -280.62789,
+    185.3375,
+    172.2375
+   ],
+   "solids": 1
+  },
+  "top17 #10-32 x 3/8 shaft retention BHCS": {
+   "name": "top17 #10-32 x 3/8 shaft retention BHCS",
+   "source": "WCP-0252",
+   "connection": "top rotor",
+   "kind": "catalog",
+   "g": 1.92997,
+   "limits": [
+    -293.15009,
+    175.8125,
+    159.7153,
+    -283.98069,
+    187.9029,
+    168.8847
+   ],
+   "solids": 1
+  },
+  "U0 input 15T": {
+   "name": "U0 input 15T",
+   "source": "WCP-1420",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -128.09433,
+    159.14375,
+    311.44,
+    -100.09433,
+    173.43125,
+    339.44
+   ],
+   "solids": 3
+  },
+  "U0 input outer lock": {
+   "name": "U0 input outer lock",
+   "source": "WCP-0799",
+   "connection": "U0",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -126.79433,
+    173.43125,
+    312.74985,
+    -101.39433,
+    179.78125,
+    338.14
+   ],
+   "solids": 2
+  },
+  "U0 drive timing loop": {
+   "name": "U0 drive timing loop",
+   "source": "110T 5M 9 mm",
+   "connection": "U0 to top",
+   "kind": "installed envelope",
+   "g": 17.02816,
+   "limits": [
+    -302.86539,
+    161.7875,
+    150.0,
+    -99.79433,
+    170.7875,
+    339.74
+   ],
+   "solids": 1
+  },
+  "top motor bar": {
+   "name": "top motor bar",
+   "source": "WCP-1317",
+   "connection": "TIG to upright and bottom rails",
+   "kind": "cut stock",
+   "g": 113.60226,
+   "limits": [
+    -329.6,
+    145.65,
+    138.0,
+    -262.2,
+    152.0,
+    251.0
+   ],
+   "solids": 1
+  },
+  "outer0 Kraken X44 feed motor": {
+   "name": "outer0 Kraken X44 feed motor",
+   "source": "WCP-0941",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 340.19,
+   "limits": [
+    -332.0,
+    -183.00705,
+    184.6026,
+    -288.0,
+    -71.0375,
+    232.0026
+   ],
+   "solids": 2
+  },
+  "outer1 #10 mounting washer 1": {
+   "name": "outer1 #10 mounting washer 1",
+   "source": "WCP-0197",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -329.88547,
+    -152.8,
+    196.50885,
+    -320.36047,
+    -152.0,
+    206.03385
+   ],
+   "solids": 1
+  },
+  "outer2 #10-32 x 1/2 BHCS 1": {
+   "name": "outer2 #10-32 x 1/2 BHCS 1",
+   "source": "WCP-0253",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -329.70767,
+    -155.3654,
+    196.68665,
+    -320.53827,
+    -140.1,
+    205.85605
+   ],
+   "solids": 1
+  },
+  "outer3 #10 mounting washer 2": {
+   "name": "outer3 #10 mounting washer 2",
+   "source": "WCP-0197",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -329.88547,
+    -152.8,
+    213.97135,
+    -320.36047,
+    -152.0,
+    223.49635
+   ],
+   "solids": 1
+  },
+  "outer4 #10-32 x 1/2 BHCS 2": {
+   "name": "outer4 #10-32 x 1/2 BHCS 2",
+   "source": "WCP-0253",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -329.70767,
+    -155.3654,
+    214.14915,
+    -320.53827,
+    -140.1,
+    223.31855
+   ],
+   "solids": 1
+  },
+  "outer5 #10 mounting washer 3": {
+   "name": "outer5 #10 mounting washer 3",
+   "source": "WCP-0197",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -299.63953,
+    -152.8,
+    196.50885,
+    -290.11453,
+    -152.0,
+    206.03385
+   ],
+   "solids": 1
+  },
+  "outer6 #10-32 x 1/2 BHCS 3": {
+   "name": "outer6 #10-32 x 1/2 BHCS 3",
+   "source": "WCP-0253",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -299.46173,
+    -155.3654,
+    196.68665,
+    -290.29233,
+    -140.1,
+    205.85605
+   ],
+   "solids": 1
+  },
+  "outer7 #10 mounting washer 4": {
+   "name": "outer7 #10 mounting washer 4",
+   "source": "WCP-0197",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 0.32524,
+   "limits": [
+    -299.63953,
+    -152.8,
+    213.97135,
+    -290.11453,
+    -152.0,
+    223.49635
+   ],
+   "solids": 1
+  },
+  "outer8 #10-32 x 1/2 BHCS 4": {
+   "name": "outer8 #10-32 x 1/2 BHCS 4",
+   "source": "WCP-0253",
+   "connection": "outer mount",
+   "kind": "catalog",
+   "g": 2.29838,
+   "limits": [
+    -299.46173,
+    -155.3654,
+    214.14915,
+    -290.29233,
+    -140.1,
+    223.31855
+   ],
+   "solids": 1
+  },
+  "outer9 1/4 SplineXS spacer": {
+   "name": "outer9 1/4 SplineXS spacer",
+   "source": "WCP-1405",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 1.36078,
+   "limits": [
+    -317.9375,
+    -157.55625,
+    202.0651,
+    -302.0625,
+    -151.20625,
+    217.9401
+   ],
+   "solids": 1
+  },
+  "outer10 1/16 SplineXS spacer": {
+   "name": "outer10 1/16 SplineXS spacer",
+   "source": "WCP-1403",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 0.45359,
+   "limits": [
+    -317.9375,
+    -159.14375,
+    202.0651,
+    -302.0625,
+    -157.55625,
+    217.9401
+   ],
+   "solids": 1
+  },
+  "outer11 Kraken to 1/2 hex adapter": {
+   "name": "outer11 Kraken to 1/2 hex adapter",
+   "source": "TTB-0130",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 18.14728,
+   "limits": [
+    -316.858,
+    -184.54375,
+    203.6526,
+    -303.142,
+    -159.14375,
+    216.3526
+   ],
+   "solids": 1
+  },
+  "outer12 15T 5M 9 mm drive pulley": {
+   "name": "outer12 15T 5M 9 mm drive pulley",
+   "source": "WCP-1420",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 9.07185,
+   "limits": [
+    -324.0,
+    -173.43125,
+    196.0026,
+    -296.0,
+    -159.14375,
+    224.0026
+   ],
+   "solids": 3
+  },
+  "outer13 1/4 hex spacer": {
+   "name": "outer13 1/4 hex spacer",
+   "source": "217-3259",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 1.37278,
+   "limits": [
+    -319.75,
+    -179.78125,
+    200.2526,
+    -300.25,
+    -173.43125,
+    219.7526
+   ],
+   "solids": 1
+  },
+  "outer14 1/8 hex spacer": {
+   "name": "outer14 1/8 hex spacer",
+   "source": "217-2758",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 0.6254,
+   "limits": [
+    -319.525,
+    -182.95625,
+    200.4776,
+    -300.475,
+    -179.78125,
+    219.5276
+   ],
+   "solids": 1
+  },
+  "outer15 1/16 hex spacer": {
+   "name": "outer15 1/16 hex spacer",
+   "source": "217-3257",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 0.3432,
+   "limits": [
+    -319.75,
+    -184.54375,
+    200.2526,
+    -300.25,
+    -182.95625,
+    219.7526
+   ],
+   "solids": 1
+  },
+  "outer16 5/8 OD #10 retainer washer": {
+   "name": "outer16 5/8 OD #10 retainer washer",
+   "source": "WCP-0523",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 1.11202,
+   "limits": [
+    -317.9375,
+    -185.3375,
+    202.0651,
+    -302.0625,
+    -184.54375,
+    217.9401
+   ],
+   "solids": 1
+  },
+  "outer17 #10-32 x 3/8 shaft retention BHCS": {
+   "name": "outer17 #10-32 x 3/8 shaft retention BHCS",
+   "source": "WCP-0252",
+   "connection": "outer rotor",
+   "kind": "catalog",
+   "g": 1.92997,
+   "limits": [
+    -314.5847,
+    -187.9029,
+    205.4179,
+    -305.4153,
+    -175.8125,
+    214.5873
+   ],
+   "solids": 1
+  },
+  "C3 input 15T": {
+   "name": "C3 input 15T",
+   "source": "WCP-1420",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 9.072,
+   "limits": [
+    -257.38442,
+    -173.43125,
+    217.50526,
+    -229.38442,
+    -159.14375,
+    245.50526
+   ],
+   "solids": 3
+  },
+  "C3 input outer lock": {
+   "name": "C3 input outer lock",
+   "source": "WCP-0799",
+   "connection": "C3",
+   "kind": "catalog",
+   "g": 8.618,
+   "limits": [
+    -256.08442,
+    -179.78125,
+    218.8151,
+    -230.68442,
+    -173.43125,
+    244.20526
+   ],
+   "solids": 2
+  },
+  "C3 drive timing loop": {
+   "name": "C3 drive timing loop",
+   "source": "43T 5M 9 mm",
+   "connection": "C3 to outer",
+   "kind": "installed envelope",
+   "g": 6.76299,
+   "limits": [
+    -324.3,
+    -170.7875,
+    195.7026,
+    -229.08442,
+    -161.7875,
+    245.80526
+   ],
+   "solids": 1
+  },
+  "outer motor bar": {
+   "name": "outer motor bar",
+   "source": "WCP-1317",
+   "connection": "TIG to upright and bottom rails",
+   "kind": "cut stock",
+   "g": 113.60226,
+   "limits": [
+    -329.6,
+    -152.0,
+    138.0,
+    -262.2,
+    -145.65,
+    251.0
+   ],
+   "solids": 1
+  }
+ }
+}

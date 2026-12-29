@@ -1,0 +1,429 @@
+{
+ "sourceHash": "a153068571f7888f26a4181ea3468a060b82adff88b11512e91448c27a323883",
+ "frame": "e2ac5f797a79cfedf4c9e6b496717b2f93832aeb52af82c423e11d111e9691b0",
+ "drive": "0f4ef7aa6566de6a43bf441e6f21b08839d29f4cb87bdd63ab0e2a901927845e",
+ "profileHash": "24e762a4202ab747f315fd1d14712661724bba0d08e1fa9c11a1964657eb3295",
+ "dryHostG": 40161.592508,
+ "channels": {
+  "0": "2004",
+  "4": "2005",
+  "1": "2009",
+  "5": "2010",
+  "2": "2014",
+  "6": "2015",
+  "3": "2019",
+  "7": "2020",
+  "8": "7102",
+  "10": "7351",
+  "9": "7469",
+  "11": "7718",
+  "12": "rigid-68",
+  "13": "rigid-126",
+  "14": "rigid-187"
+ },
+ "items": {
+  "5001 Upper index hex": {
+   "label": "5001 Upper index hex",
+   "bound_delta": 3.000000106112566e-07,
+   "g": 78.733353
+  },
+  "5002 Lower index hex": {
+   "label": "5002 Lower index hex",
+   "bound_delta": 9.947598300641403e-14,
+   "g": 78.733353
+  },
+  "5003 Lower return hex": {
+   "label": "5003 Lower return hex",
+   "bound_delta": 4.000000330961484e-07,
+   "g": 78.733353
+  },
+  "U2 index U2 pulley": {
+   "label": "U2 index U2 pulley",
+   "bound_delta": 2.933800047344448e-07,
+   "g": 9.071847
+  },
+  "U2 index U2 outboard collar": {
+   "label": "U2 index U2 outboard collar",
+   "bound_delta": 4.7145772441581357e-07,
+   "g": 8.618255
+  },
+  "U2 index U2 inboard collar": {
+   "label": "U2 index U2 inboard collar",
+   "bound_delta": 4.7145772441581357e-07,
+   "g": 8.618255
+  },
+  "U2 index 5001 pulley": {
+   "label": "U2 index 5001 pulley",
+   "bound_delta": 3.000000106112566e-07,
+   "g": 73.935556
+  },
+  "U2 index 5001 outboard collar": {
+   "label": "U2 index 5001 outboard collar",
+   "bound_delta": 2.0000000233721948e-07,
+   "g": 8.618255
+  },
+  "U2 index 5001 inboard collar": {
+   "label": "U2 index 5001 inboard collar",
+   "bound_delta": 2.0000000233721948e-07,
+   "g": 8.618255
+  },
+  "U2 index timing loop": {
+   "label": "U2 index timing loop",
+   "bound_delta": 4.970619897903816e-07,
+   "g": 9.946442
+  },
+  "L2 index L2 pulley": {
+   "label": "L2 index L2 pulley",
+   "bound_delta": 4.073500008416886e-07,
+   "g": 9.071847
+  },
+  "L2 index L2 outboard collar": {
+   "label": "L2 index L2 outboard collar",
+   "bound_delta": 4.96720019782515e-07,
+   "g": 8.618255
+  },
+  "L2 index L2 inboard collar": {
+   "label": "L2 index L2 inboard collar",
+   "bound_delta": 4.96720019782515e-07,
+   "g": 8.618255
+  },
+  "L2 index 5002 pulley": {
+   "label": "L2 index 5002 pulley",
+   "bound_delta": 9.93383153513605e-12,
+   "g": 73.935556
+  },
+  "L2 index 5002 outboard collar": {
+   "label": "L2 index 5002 outboard collar",
+   "bound_delta": 2.3661999648538767e-07,
+   "g": 8.618255
+  },
+  "L2 index 5002 inboard collar": {
+   "label": "L2 index 5002 inboard collar",
+   "bound_delta": 2.3661999648538767e-07,
+   "g": 8.618255
+  },
+  "L2 index timing loop": {
+   "label": "L2 index timing loop",
+   "bound_delta": 2.4345899873878807e-07,
+   "g": 7.503481
+  },
+  "5062 Rail saddle and nut bar relieved": {
+   "label": "5062 Rail saddle and nut bar relieved",
+   "bound_delta": 0.0,
+   "g": 364.539013,
+   "old_volume": 174511.80644870043,
+   "new_volume": 135014.44920746546,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 14,
+   "retained": 14
+  },
+  "5116 Rail saddle and nut bar relieved": {
+   "label": "5116 Rail saddle and nut bar relieved",
+   "bound_delta": 0.0,
+   "g": 364.539013,
+   "old_volume": 174511.80644870008,
+   "new_volume": 135014.44921312403,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 14,
+   "retained": 14
+  },
+  "3007 Keeper index block relieved": {
+   "label": "3007 Keeper index block relieved",
+   "bound_delta": 1.0000002248489182e-07,
+   "g": 36.30405,
+   "old_volume": 40109.42767093806,
+   "new_volume": 13445.944455247725,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 5,
+   "retained": 5
+  },
+  "3014 Keeper index block relieved": {
+   "label": "3014 Keeper index block relieved",
+   "bound_delta": 1.0000061934078985e-07,
+   "g": 36.30405,
+   "old_volume": 40109.42767093806,
+   "new_volume": 13445.944483312915,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 5,
+   "retained": 5
+  },
+  "7257 Barn lift lock sector relieved": {
+   "label": "7257 Barn lift lock sector relieved",
+   "bound_delta": 4.751099993427488e-07,
+   "g": 201.032459,
+   "old_volume": 32227.385851227544,
+   "new_volume": 25773.39215146285,
+   "valid": true,
+   "density": 7.8,
+   "boreArcs": 1,
+   "retained": 1
+  },
+  "7624 Barn lift lock sector relieved": {
+   "label": "7624 Barn lift lock sector relieved",
+   "bound_delta": 4.7511221623608435e-07,
+   "g": 201.032459,
+   "old_volume": 32227.385851227104,
+   "new_volume": 25773.392151462525,
+   "valid": true,
+   "density": 7.8,
+   "boreArcs": 1,
+   "retained": 1
+  },
+  "3005 Battery front hook relieved": {
+   "label": "3005 Battery front hook relieved",
+   "bound_delta": 1.7763568394002505e-15,
+   "g": 55.222422,
+   "old_volume": 26269.723837805366,
+   "new_volume": 20452.74900106308,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 2,
+   "retained": 2
+  },
+  "3012 Battery front hook relieved": {
+   "label": "3012 Battery front hook relieved",
+   "bound_delta": 1.7763568394002505e-15,
+   "g": 55.222422,
+   "old_volume": 26269.723837805366,
+   "new_volume": 20452.74900106308,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 2,
+   "retained": 2
+  },
+  "3009 Battery swing keeper left relieved": {
+   "label": "3009 Battery swing keeper left relieved",
+   "bound_delta": 0.0,
+   "g": 50.051148,
+   "old_volume": 23432.762522474422,
+   "new_volume": 18537.462249398315,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 2,
+   "retained": 2
+  },
+  "3016 Battery swing keeper right relieved": {
+   "label": "3016 Battery swing keeper right relieved",
+   "bound_delta": 0.0,
+   "g": 50.051148,
+   "old_volume": 23432.762522474623,
+   "new_volume": 18537.462249398857,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 2,
+   "retained": 2
+  },
+  "3052 Battery support angle relieved": {
+   "label": "3052 Battery support angle relieved",
+   "bound_delta": 0.0,
+   "g": 115.113741,
+   "old_volume": 54772.88155826951,
+   "new_volume": 42634.71885832381,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 7,
+   "retained": 7
+  },
+  "3053 Battery support angle relieved": {
+   "label": "3053 Battery support angle relieved",
+   "bound_delta": 0.0,
+   "g": 115.113741,
+   "old_volume": 54772.88155826946,
+   "new_volume": 42634.71885832381,
+   "valid": true,
+   "density": 2.7,
+   "boreArcs": 7,
+   "retained": 7
+  },
+  "7273 Barn lift lock guide 7075": {
+   "label": "7273 Barn lift lock guide 7075",
+   "bound_delta": 0.0,
+   "g": 39.135207,
+   "old_volume": 13927.119806222816,
+   "new_volume": 13927.119806222905,
+   "valid": true,
+   "density": 2.81,
+   "boreArcs": 4,
+   "retained": 4
+  },
+  "7283 Barn tread lock guide 7075": {
+   "label": "7283 Barn tread lock guide 7075",
+   "bound_delta": 1.9999998812636477e-07,
+   "g": 16.402487,
+   "old_volume": 5837.183828079805,
+   "new_volume": 5837.183828079844,
+   "valid": true,
+   "density": 2.81,
+   "boreArcs": 4,
+   "retained": 4
+  },
+  "7640 Barn lift lock guide 7075": {
+   "label": "7640 Barn lift lock guide 7075",
+   "bound_delta": 0.0,
+   "g": 39.135207,
+   "old_volume": 13927.11980622281,
+   "new_volume": 13927.119806222909,
+   "valid": true,
+   "density": 2.81,
+   "boreArcs": 4,
+   "retained": 4
+  },
+  "7650 Barn tread lock guide 7075": {
+   "label": "7650 Barn tread lock guide 7075",
+   "bound_delta": 1.9999998812636477e-07,
+   "g": 16.402487,
+   "old_volume": 5837.183828079805,
+   "new_volume": 5837.183828079843,
+   "valid": true,
+   "density": 2.81,
+   "boreArcs": 4,
+   "retained": 4
+  }
+ },
+ "totalOriginalBoreArcs": 78,
+ "guideCases": [
+  {
+   "g": 1.0,
+   "share": 0.5,
+   "torqueNm": 68.43384150548017,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 2827.844690309098,
+     "guidePinBearingMPa": 17.718325127249987,
+     "guideEdgeShearMPa": 16.177601203141293,
+     "pinDoubleShearMPa": 51.02783001801167,
+     "singlePinWorstEdgeMPa": 32.35520240628259
+    },
+    {
+     "item": "tread",
+     "loadN": 555.1266131684242,
+     "guidePinBearingMPa": 7.684476926473204,
+     "guideEdgeShearMPa": 7.016261541562491,
+     "pinDoubleShearMPa": 10.017136567757047,
+     "singlePinWorstEdgeMPa": 14.032523083124982
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "share": 0.75,
+   "torqueNm": 102.65076225822025,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 4241.767035463647,
+     "guidePinBearingMPa": 26.577487690874978,
+     "guideEdgeShearMPa": 24.26640180471194,
+     "pinDoubleShearMPa": 76.5417450270175,
+     "singlePinWorstEdgeMPa": 48.53280360942388
+    },
+    {
+     "item": "tread",
+     "loadN": 832.6899197526363,
+     "guidePinBearingMPa": 11.526715389709807,
+     "guideEdgeShearMPa": 10.524392312343737,
+     "pinDoubleShearMPa": 15.025704851635572,
+     "singlePinWorstEdgeMPa": 21.048784624687475
+    }
+   ]
+  },
+  {
+   "g": 1.0,
+   "share": 1.0,
+   "torqueNm": 136.86768301096035,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 5655.689380618196,
+     "guidePinBearingMPa": 35.43665025449997,
+     "guideEdgeShearMPa": 32.35520240628259,
+     "pinDoubleShearMPa": 102.05566003602334,
+     "singlePinWorstEdgeMPa": 64.71040481256517
+    },
+    {
+     "item": "tread",
+     "loadN": 1110.2532263368485,
+     "guidePinBearingMPa": 15.368953852946408,
+     "guideEdgeShearMPa": 14.032523083124982,
+     "pinDoubleShearMPa": 20.034273135514095,
+     "singlePinWorstEdgeMPa": 28.065046166249964
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "share": 0.5,
+   "torqueNm": 102.65076225822025,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 4241.767035463647,
+     "guidePinBearingMPa": 26.577487690874978,
+     "guideEdgeShearMPa": 24.26640180471194,
+     "pinDoubleShearMPa": 76.5417450270175,
+     "singlePinWorstEdgeMPa": 48.53280360942388
+    },
+    {
+     "item": "tread",
+     "loadN": 832.6899197526363,
+     "guidePinBearingMPa": 11.526715389709807,
+     "guideEdgeShearMPa": 10.524392312343737,
+     "pinDoubleShearMPa": 15.025704851635572,
+     "singlePinWorstEdgeMPa": 21.048784624687475
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "share": 0.75,
+   "torqueNm": 153.9761433873304,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 6362.650553195472,
+     "guidePinBearingMPa": 39.86623153631248,
+     "guideEdgeShearMPa": 36.39960270706792,
+     "pinDoubleShearMPa": 114.81261754052628,
+     "singlePinWorstEdgeMPa": 72.79920541413584
+    },
+    {
+     "item": "tread",
+     "loadN": 1249.0348796289545,
+     "guidePinBearingMPa": 17.29007308456471,
+     "guideEdgeShearMPa": 15.786588468515605,
+     "pinDoubleShearMPa": 22.538557277453357,
+     "singlePinWorstEdgeMPa": 31.57317693703121
+    }
+   ]
+  },
+  {
+   "g": 1.5,
+   "share": 1.0,
+   "torqueNm": 205.3015245164405,
+   "screen": [
+    {
+     "item": "lift",
+     "loadN": 8483.534070927293,
+     "guidePinBearingMPa": 53.154975381749956,
+     "guideEdgeShearMPa": 48.53280360942388,
+     "pinDoubleShearMPa": 153.083490054035,
+     "singlePinWorstEdgeMPa": 97.06560721884776
+    },
+    {
+     "item": "tread",
+     "loadN": 1665.3798395052727,
+     "guidePinBearingMPa": 23.053430779419614,
+     "guideEdgeShearMPa": 21.048784624687475,
+     "pinDoubleShearMPa": 30.051409703271144,
+     "singlePinWorstEdgeMPa": 42.09756924937495
+    }
+   ]
+  }
+ ],
+ "notes": "Use 7075-T6 hardcoat and preserve finished slot and pin bore size. Dog guides only. Original sliding dogs, contact teeth, pins and shafts retain steel or their prior material. Nominal static stress screen excluding tooth entry impact, wear, local stress concentration, thread pull-out, yield and inactive interfaces. Requires shop and bench validation."
+}

@@ -1,0 +1,34 @@
+name,source,connection,kind,g,limits,solids,group
+5001 Upper index hex,WCP-0914,paired bearings and two retained collars on 5001,"cut 322 mm both ends, 8 mm through bore",78.733353,"[49.092719, -161.0, 353.09107, 61.792719, 161.0, 366.83107]",1,fixed
+5002 Lower index hex,WCP-0914,paired bearings and two retained collars on 5002,"cut 322 mm both ends, 8 mm through bore",78.733353,"[21.55, -161.0, 159.43, 34.25, 161.0, 173.17]",1,fixed
+5003 Lower return hex,WCP-0914,paired bearings and two retained collars on 5003,"cut 322 mm both ends, 8 mm through bore",78.733353,"[282.248007, -161.0, 156.520951, 294.948007, 161.0, 170.260951]",1,fixed
+U2 index U2 pulley,WCP-1420,U2,catalog,9.071847,"[-48.346385, -132.14375, 315.632852, -20.346385, -117.85625, 343.632852]",3,fixed
+U2 index U2 outboard collar,WCP-0799,U2,catalog,8.618255,"[-47.046385, -138.49375, 316.942698, -21.646385, -132.14375, 342.332852]",2,fixed
+U2 index U2 inboard collar,WCP-0799,U2,catalog,8.618255,"[-47.046385, -117.85625, 316.942698, -21.646385, -111.50625, 342.332852]",2,fixed
+U2 index 5001 pulley,WCP-0994,5001,catalog,73.935556,"[25.442719, -136.1125, 329.96107, 85.442719, -113.8875, 389.96107]",3,fixed
+U2 index 5001 outboard collar,WCP-0799,5001,catalog,8.618255,"[42.742719, -142.4625, 347.270916, 68.142719, -136.1125, 372.66107]",2,fixed
+U2 index 5001 inboard collar,WCP-0799,5001,catalog,8.618255,"[42.742719, -113.8875, 347.270916, 68.142719, -107.5375, 372.66107]",2,fixed
+U2 index timing loop,64T HTD5M 9 mm,U2 to 5001,installed envelope,9.946442,"[-48.643006, -129.5, 315.336232, 86.450609, -120.5, 390.968959]",1,fixed
+L2 index L2 pulley,WCP-1420,L2,catalog,9.071847,"[-39.043117, -132.14375, 160.820527, -11.043117, -117.85625, 188.820527]",3,fixed
+L2 index L2 outboard collar,WCP-0799,L2,catalog,8.618255,"[-37.743118, -138.49375, 162.130374, -12.343117, -132.14375, 187.520527]",2,fixed
+L2 index L2 inboard collar,WCP-0799,L2,catalog,8.618255,"[-37.743118, -117.85625, 162.130374, -12.343117, -111.50625, 187.520527]",2,fixed
+L2 index 5002 pulley,WCP-0994,5002,catalog,73.935556,"[-2.1, -136.1125, 136.3, 57.9, -113.8875, 196.3]",3,fixed
+L2 index 5002 outboard collar,WCP-0799,5002,catalog,8.618255,"[15.2, -142.4625, 153.609846, 40.6, -136.1125, 179.0]",2,fixed
+L2 index 5002 inboard collar,WCP-0799,5002,catalog,8.618255,"[15.2, -113.8875, 153.609846, 40.6, -107.5375, 179.0]",2,fixed
+L2 index timing loop,48T HTD5M 9 mm,L2 to 5002,installed envelope,7.503481,"[-39.339738, -129.5, 135.29211, 58.90789, -120.5, 197.30789]",1,fixed
+5062 Rail saddle and nut bar relieved,BEAN 5062,reuse mounts 5062,"6061 relieved saddle, all root and frame attachment bores retained",364.539013,"[-126.5, -330.2, 75.25, 138.0, -222.0, 126.0]",1,fixed
+5116 Rail saddle and nut bar relieved,BEAN 5116,reuse mounts 5116,"6061 relieved saddle, all root and frame attachment bores retained",364.539013,"[-126.5, 222.0, 75.25, 138.0, 330.2, 126.0]",1,fixed
+3007 Keeper index block relieved,BEAN 3007,reuse mounts 3007,"6061 battery block milled outside mounting holes, locating pockets and lock pivot",36.30405,"[-238.0, 85.0, 44.45, -193.0, 121.0, 70.0]",1,fixed
+3014 Keeper index block relieved,BEAN 3014,reuse mounts 3014,"6061 battery block milled outside mounting holes, locating pockets and lock pivot",36.30405,"[-238.0, -121.0, 44.45, -193.0, -85.0, 70.0]",1,fixed
+7257 Barn lift lock sector relieved,BEAN 7257,reuse mounts 7257,"steel lift lock, five 9.40 diameter holes outside tooth quadrant at r15.8",201.032459,"[-9.3, -291.194722, 215.800144, 9.3, -239.163207, 268.0]",1,Link0R
+7624 Barn lift lock sector relieved,BEAN 7624,reuse mounts 7624,"steel lift lock, five 9.40 diameter holes outside tooth quadrant at r15.8",201.032459,"[-9.3, 239.163207, 215.800144, 9.3, 291.194722, 268.0]",1,Link0L
+3005 Battery front hook relieved,BEAN 3005,reuse mounts 3005,"6061 battery hook. Retain contact lip and 4.5mm side ribs, radiused enlarged window.",55.222422,"[-42.0, 39.0, 44.45, -8.449, 69.0, 129.2]",1,fixed
+3012 Battery front hook relieved,BEAN 3012,reuse mounts 3012,"6061 battery hook. Retain contact lip and 4.5mm side ribs, radiused enlarged window.",55.222422,"[-42.0, -69.0, 44.45, -8.449, -39.0, 129.2]",1,fixed
+3009 Battery swing keeper left relieved,BEAN 3009,reuse mounts 3009,"6061 swing keeper, milled window with 4 mm side ribs",50.051148,"[-224.0, 43.0, 64.5, -184.0, 113.0, 129.2]",1,fixed
+3016 Battery swing keeper right relieved,BEAN 3016,reuse mounts 3016,"6061 swing keeper, milled window with 4 mm side ribs",50.051148,"[-224.0, -113.0, 64.5, -184.0, -43.0, 129.2]",1,fixed
+3052 Battery support angle relieved,BEAN 3052,reuse mounts 3052,6061 support angle. Staggered drills with continuous bend and lands.,115.113741,"[-352.0, -98.425, 23.8125, 352.0, -66.675, 42.8625]",1,fixed
+3053 Battery support angle relieved,BEAN 3053,reuse mounts 3053,6061 support angle. Staggered drills with continuous bend and lands.,115.113741,"[-352.0, 66.675, 23.8125, 352.0, 98.425, 42.8625]",1,fixed
+7273 Barn lift lock guide 7075,BEAN 7273,reuse mounts 7273,"7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",39.135207,"[-9.5, -277.0, 269.2, 9.5, -248.5, 308.0]",1,fixed
+7283 Barn tread lock guide 7075,BEAN 7283,reuse mounts 7283,"7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",16.402487,"[247.5, -267.3875, 344.473401, 276.0, -258.7875, 380.473401]",1,TruckR
+7640 Barn lift lock guide 7075,BEAN 7640,reuse mounts 7640,"7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",39.135207,"[-9.5, 248.5, 269.2, 9.5, 277.0, 308.0]",1,fixed
+7650 Barn tread lock guide 7075,BEAN 7650,reuse mounts 7650,"7075-T6 hardcoat slot guide. Keep dog, tooth contact and slide pins steel. Mask bores and hold finished slot size.",16.402487,"[247.5, 258.7875, 344.473401, 276.0, 267.3875, 380.473401]",1,TruckL

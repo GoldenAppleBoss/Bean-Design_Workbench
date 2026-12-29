@@ -1,0 +1,77 @@
+{
+  "name": "BioTurret-R4B.step.gz",
+  "bytes": 220089890,
+  "sha256": "1313ff23f3f5da3460944b39215f06982ebee8454966bf5bb41decedd61e7b34",
+  "files": [
+    {
+      "name": "ec3a0c161b7c5a01940102b0.bin",
+      "bytes": 16777216,
+      "sha256": "ec3a0c161b7c5a01940102b019f5fdcf3075d76f095bfc55be133c417d93cc03"
+    },
+    {
+      "name": "54791137f1096838162b9a7e.bin",
+      "bytes": 16777216,
+      "sha256": "54791137f1096838162b9a7e0b34bafa722399db3f3efd72f218a6d3683ceeb1"
+    },
+    {
+      "name": "44a5f09cd440eb82bca969fa.bin",
+      "bytes": 16777216,
+      "sha256": "44a5f09cd440eb82bca969fa3c3012427863064799d63dce61d36c45051ec0b2"
+    },
+    {
+      "name": "c1d37501fd86a5b82ab2537d.bin",
+      "bytes": 16777216,
+      "sha256": "c1d37501fd86a5b82ab2537dccef4850199819aa7345b7e86703a84f98245714"
+    },
+    {
+      "name": "dd758d6661ff9e89f7f79906.bin",
+      "bytes": 16777216,
+      "sha256": "dd758d6661ff9e89f7f799068fe0654d57ebb8c5d9f1a40935a1cd7494b24b2f"
+    },
+    {
+      "name": "eaa96a0eceaaa30789961277.bin",
+      "bytes": 16777216,
+      "sha256": "eaa96a0eceaaa307899612779584c1ae38c70c0d5870d967b7ab53c954d4bbdd"
+    },
+    {
+      "name": "f299b44506a0787aadf62fd8.bin",
+      "bytes": 16777216,
+      "sha256": "f299b44506a0787aadf62fd85927e231616f1b242e734cdc68ba15110ad2a04b"
+    },
+    {
+      "name": "8dc17d36afe9d902004142cb.bin",
+      "bytes": 16777216,
+      "sha256": "8dc17d36afe9d902004142cb170b9e16c9c7a3d1d5fea46a46058ff0166473a9"
+    },
+    {
+      "name": "32a04127a96d6b593a9b4bda.bin",
+      "bytes": 16777216,
+      "sha256": "32a04127a96d6b593a9b4bda202739c2fc26ef13527a77c32c1b8c5ad4faa1b6"
+    },
+    {
+      "name": "9716d40e1b8bb75d488ca21a.bin",
+      "bytes": 16777216,
+      "sha256": "9716d40e1b8bb75d488ca21ae88f9214e47f43cc40f2b35007d481365283f753"
+    },
+    {
+      "name": "2ac85d8d822b0cc54718622a.bin",
+      "bytes": 16777216,
+      "sha256": "2ac85d8d822b0cc54718622a087880103d04af86e572ed6555d5df48f3d9a393"
+    },
+    {
+      "name": "0a8ad17fa30c6b0371b7f145.bin",
+      "bytes": 16777216,
+      "sha256": "0a8ad17fa30c6b0371b7f1455f249f69ea643ae5b5bcb14eea9601a4f954acef"
+    },
+    {
+      "name": "20913db56da17f8a0a940e57.bin",
+      "bytes": 16777216,
+      "sha256": "20913db56da17f8a0a940e574f4bf27f7651e06b5ba6752a378add0c4b77fe62"
+    },
+    {
+      "name": "851b4d200d8e9a00b6044fe3.bin",
+      "bytes": 1986082,
+      "sha256": "851b4d200d8e9a00b6044fe3ba91c5bb7853703d43b2348ed05d6f1d7a2aee38"
+    }
+  ]
+}

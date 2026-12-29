@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=250432416b15"></head>
+<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=250432416b15"><style>
+header .r4b{display:none;padding:6px 10px;border:1px solid #87a8c5;border-radius:7px;text-decoration:none;font:600 12px system-ui;white-space:nowrap;color:inherit}
+header:has(#game option[value=beforecore]:checked) .r4b{display:inline-flex}
+header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
+@media(max-width:900px){header .r4b{position:absolute;right:12px;top:64px;z-index:5;background:#fff;color:#132e48}}
+</style></head>
 <body>
 <header>
  <div class="title"><span class="mark" data-icon="field"></span><h1>Playground</h1></div>
  <select id="game" aria-label="Game"><option value="heist">Hero Heist</option><option value="crystal">Crystal Caverns</option><option value="beforecore">beforeCore · 7691</option><option value="reef">2025 · REEFSCAPE</option><option value="rebuilt">2026 · REBUILT</option></select>
  <div class="spacer"></div>
+ <a class="r4b" href="./bioturret-r4/index.html" target="_blank" rel="noopener" title="Open BioTurret R4B CAD and moving shot trial">BioTurret R4B</a>
  <button id="autons" aria-label="Autonomous routes" title="Autonomous routes">Autos</button>
  <button id="cad" title="Import field or robot CAD" aria-label="Import CAD" data-icon="upload"><span>Import CAD</span></button>
  <button id="controls" title="Controls" aria-label="Controls" data-icon="pad"><span>Controls</span></button>

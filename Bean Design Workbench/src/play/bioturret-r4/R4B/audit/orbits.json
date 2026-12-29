@@ -1,0 +1,10 @@
+{
+  "azimuth": "full circular mesh bands, deployed host, jaws open",
+  "excluded": "rolling interfaces and contacts within one rigid group",
+  "bands": 570,
+  "motor_clearance_lower_bound_mm": {
+    "Miter 3": 5.077714499721878,
+    "Miter 5": 5.080452828582594
+  },
+  "pending": []
+}

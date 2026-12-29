@@ -1,0 +1,43 @@
+drive 232
+corner 128 / 128 open 0 0.0 ms
+delay 8 / 8 open 0 0.0 ms
+disturb 7 / 8 open 0 0.0 ms
+halfstep 4 / 4 open 0 0.0 ms
+long 4 / 4 open 0 0.0 ms
+no_feedback 0 / 4 open 0 0.0 ms
+nominal 4 / 4 open 0 0.0 ms
+offset 8 / 8 open 0 0.0 ms
+power_loss 0 / 4 open 4 70.42 ms
+quant 0 / 8 open 0 0.0 ms
+recvCap 9 / 12 open 0 0.0 ms
+recvI 8 / 8 open 0 0.0 ms
+recvK 8 / 8 open 0 0.0 ms
+recvMu 8 / 12 open 0 0.0 ms
+sensePeriod 8 / 8 open 0 0.0 ms
+unpowered 0 / 4 open 0 0.0 ms
+nominal
+firstBoth 0.3542 0.3625
+stableAfter 0.5308 0.5425
+holdMin 0.4046 0.4051
+holdMax 0.4053 0.4056
+holdMaxRate 0.0138 0.0153
+holdWorstX 0.0 0.0
+springMm 10.76 10.761
+loadN 18.3331 18.3811
+outputNm 0.1735 0.1799
+treadNm 0.2898 0.3219
+holdNm 0.0911 0.0988
+shaftJ 0.5804 0.606
+corner
+firstBoth 0.3471 0.3946
+stableAfter 0.4725 0.6454
+holdMin 0.4015 0.4112
+holdMax 0.4018 0.4114
+holdMaxRate 0.009 0.0227
+holdWorstX 0.0 0.0
+springMm 8.6975 12.702
+loadN 11.1822 27.0392
+outputNm 0.1309 0.2347
+treadNm 0.1262 0.7417
+holdNm 0.0324 0.2165
+shaftJ 0.3906 1.1108

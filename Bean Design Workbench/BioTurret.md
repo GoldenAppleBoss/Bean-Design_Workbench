@@ -1,3 +1,11 @@
+# BioTurret R4B
+
+Select **beforeCore** in Playground, then open **BioTurret R4B** in the header. The [assembly viewer](dist/play/bioturret-r4/index.html) includes the sponsor kit, native STEP download and a recorded transfer. **Shoot on the move** opens a [single-Seed driving trial](dist/play/bioturret-r4/moving/index.html). Use the running Workbench server for both pages.
+
+See [R4B design, tests and limits](src/play/bioturret-r4/R4B/README.md). The existing match and fixed-shooter configurations remain available below.
+
+---
+
 # BioTurret R2E
 
 Open **BioTurret R2 → Shoot on the move** to compare a 2 m/s crossing with and without lead. **Powered hood** shows the actuator, the three settings and the measured exit from a staged Seed. **Four Seeds** tests continuous loading at a held shooter angle. The two STEP downloads contain the complete rotating and fixed robots. BioBean remains a separate design.

@@ -1,0 +1,7 @@
+const fs=require('node:fs'),path=require('node:path')
+const out=path.join(__dirname,'dist')
+fs.mkdirSync(out,{recursive:true})
+const esbuild=require(require.resolve('esbuild',{paths:[path.resolve(__dirname,'../../R4/play'),__dirname]}))
+esbuild.buildSync({entryPoints:[path.join(__dirname,'view.mjs')],bundle:true,format:'iife',outfile:path.join(out,'trial.js'),target:'chrome110'})
+fs.copyFileSync(path.join(__dirname,'trial.html'),path.join(out,'index.html'))
+console.log(out,fs.statSync(path.join(out,'trial.js')).size)

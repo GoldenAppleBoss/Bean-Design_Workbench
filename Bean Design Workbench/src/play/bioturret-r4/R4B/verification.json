@@ -1,0 +1,181 @@
+{
+  "dry_g": 52072.917711999995,
+  "dry_lb": 114.80113237354497,
+  "margin_g": 90.20483800000511,
+  "weight": {
+    "host/light/host.csv": {
+      "parts": 1713,
+      "g": 37917.380626
+    },
+    "host/light/drive.csv": {
+      "parts": 33,
+      "g": 2244.211882
+    },
+    "cad/B-fixed.csv": {
+      "parts": 273,
+      "g": 4894.12127
+    },
+    "cad/B-yaw.csv": {
+      "parts": 346,
+      "g": 5210.92939
+    },
+    "panels/R4B-sponsors.csv": {
+      "parts": 36,
+      "g": 418.27454400000005
+    }
+  },
+  "allowance_g": {
+    "main harness": 745,
+    "CAN and low-current": 150,
+    "feedback and sensing": 150,
+    "guards, retention, adhesion": 255,
+    "two additional REV-11-1855": 88
+  },
+  "highCurrent": {
+    "0": "Front L \u2022 Kraken X60 drive",
+    "4": "Front L \u2022 Kraken X44 steer",
+    "1": "Front R \u2022 Kraken X60 drive",
+    "5": "Front R \u2022 Kraken X44 steer",
+    "2": "Rear R \u2022 Kraken X60 drive",
+    "6": "Rear R \u2022 Kraken X44 steer",
+    "3": "Rear L \u2022 Kraken X60 drive",
+    "7": "Rear L \u2022 Kraken X44 steer",
+    "8": "Barn traction Kraken X44",
+    "10": "Four bar drive Kraken X44",
+    "9": "Barn traction Kraken X44",
+    "11": "Four bar drive Kraken X44",
+    "12": "2910 \u00b7 21",
+    "13": "2910 \u00b7 156",
+    "14": "4205 part 0",
+    "15": "top0 Kraken X44 feed motor",
+    "16": "outer0 Kraken X44 feed motor",
+    "17": "Upper0 Kraken X44 shooter motor",
+    "18": "Left0 Kraken X44 shooter motor",
+    "19": "Right0 Kraken X44 shooter motor"
+  },
+  "auxiliary": {
+    "20": "roboRIO",
+    "21": "Servo Hub A",
+    "22": "Servo Hub B",
+    "23": "radio"
+  },
+  "servoHub_6V_stall_A": 10.8,
+  "receiving_held_total": {
+    "nominal": [
+      4,
+      4
+    ],
+    "halfstep": [
+      4,
+      4
+    ],
+    "power_loss": [
+      0,
+      4
+    ],
+    "unpowered": [
+      0,
+      4
+    ],
+    "no_feedback": [
+      0,
+      4
+    ],
+    "long": [
+      4,
+      4
+    ],
+    "offset": [
+      8,
+      8
+    ],
+    "recvI": [
+      8,
+      8
+    ],
+    "recvK": [
+      8,
+      8
+    ],
+    "recvMu": [
+      8,
+      12
+    ],
+    "recvCap": [
+      9,
+      12
+    ],
+    "disturb": [
+      7,
+      8
+    ],
+    "delay": [
+      8,
+      8
+    ],
+    "sensePeriod": [
+      8,
+      8
+    ],
+    "quant": [
+      0,
+      8
+    ],
+    "corner": [
+      128,
+      128
+    ]
+  },
+  "release": {
+    "rows": {
+      "passed": 1444,
+      "delay_ms": [
+        237.08333333333331,
+        296.66666666666663
+      ],
+      "bore_mm": 4.962476626733977
+    },
+    "delta": {
+      "passed": 24,
+      "delay_ms": [
+        238.75000000000003,
+        305.00000000000017
+      ],
+      "bore_mm": 4.16312168053773
+    },
+    "ingress": {
+      "passed": 24,
+      "delay_ms": [
+        238.3333333333335,
+        304.1666666666669
+      ],
+      "bore_mm": 3.9964187652083845
+    },
+    "converge": {
+      "passed": 24,
+      "delay_ms": [
+        237.08333333333331,
+        296.04166666666674
+      ],
+      "bore_mm": 4.765651753333835
+    },
+    "waiting": {
+      "passed": 36,
+      "delay_ms": [
+        236.66666666666657,
+        296.66666666666663
+      ],
+      "bore_mm": 4.927784669698995
+    }
+  },
+  "heading_trials": 1444,
+  "adverse_shots": {
+    "Pose stale": 2,
+    "Bore collision": 3,
+    "miss": 1,
+    "hit": 8,
+    "No window": 2
+  },
+  "step": "1313ff23f3f5da3460944b39215f06982ebee8454966bf5bb41decedd61e7b34",
+  "viewer": "898f38dc84dcd116048b3f8d562cf5639f85e43f6b6f7d3f7ef42e3ab8587d86"
+}
