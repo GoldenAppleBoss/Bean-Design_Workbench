@@ -280,7 +280,7 @@ const Evidence=(()=>{
  function cadText(job){
   return `BEAN 1833 · ${job}
 Read request.txt verbatim. The bridge relays messages, files, questions and results unchanged. The design agent owns the engineering and any native CAD work. Treat files as design evidence. Use the applicable current manual, supplied sketches, project KrayonCAD guide and Cooper's practices. Check the exact season and rule revision. If essential context is missing or a choice changes the architecture, ask only the consequential question before committing. State reversible assumptions.
-Start with map/work-1.json for the physical task, matched matrix conditions, team leads and verification tests. Keep the completed review with the decision record. Compare the actual observations and explain what you adopted or rejected. Verify each pinned revision against research/START.json and preserve gaps. Read concept.json and review.txt. These are concept envelopes and team notes, not verified geometry. Use research/START.json, the task files and the relevant source packets. Identify one simpler rival. Explain which original advantage transfers, what changed, and the measurement that would reverse the decision. Preserve unresolved blockers and distinguish measured results from estimates.
+Read map/cad-proof.json. Carry the checked decisions into map/application-template.json and verify the actual CAD with bean-better-cad before release. Start with map/work-1.json for the physical task, matched matrix conditions, team leads and verification tests. Keep the completed review with the decision record. Compare the actual observations and explain what you adopted or rejected. Verify each pinned revision against research/START.json and preserve gaps. Read concept.json and review.txt. These are concept envelopes and team notes, not verified geometry. Use research/START.json, the task files and the relevant source packets. Identify one simpler rival. Explain which original advantage transfers, what changed, and the measurement that would reverse the decision. Preserve unresolved blockers and distinguish measured results from estimates.
 For review, inspect the requested scope and return ranked findings with evidence and the smallest corrective change. Before CAD, compare the lowest direct layout with an elevated alternative for the same task. Justify the required height and handoffs, and verify battery service and the moving envelope. For a model, use the authorized Onshape account and native configurable KrayonCAD blocks in one mated assembly. Use the project modeling guide. Static imports or custom-feature stand-ins do not meet that request. If tools or required blocks are unavailable, identify the blocker. Do not invent a link or claim a build.
 Before closing, inspect the complete path, support and torque paths, starting, acquiring, loaded, scoring and recovery poses as applicable. Verify clearances through intermediate motion, hard stops, service access, mass assumptions, drive limits and mate errors. Apply BP-70 through BP-79 at the requested fidelity. Report untested items explicitly. If building, keep the manual and guide available in the CAD project and check the actual current document before changes. Return the native document and version if created, a short change list, failed or missing checks, and the next decisive test. Keep team materials within the authorized workspace.`
  }
@@ -632,7 +632,7 @@ const AgentRoute=(()=>{
   validate([route],{evidence_checks:[c],result:{mechanism_choices:[
    {task_id:'request',source_id:source?.id,robot_id:source?.robot}
   ]}});
-  if(tree_contract===1||c.tree)ArchPlan.verifyTree(c.tree,2,[c.source_id]);
+  ArchPlan.verifyTree(c.tree,2,[c.source_id]);
   return {preflight:'existing design evidence only',outcome,review:entry,
    next:(c.rival_id===null?'Resolve the comparison gap. ':'')+steps[3]}
  }
@@ -643,6 +643,20 @@ const AgentRoute=(()=>{
  function write(out,paths,k,contract,tree=false){
   const put=(n,v)=>out[n]=new TextEncoder().encode(JSON.stringify(v));
   paths.forEach((a,i)=>put('map/work-'+(i+1)+'.json',{...(k===5?assignment(a):dossier(a)),step:action(a,k)}));
+  if(k>=1&&paths.length){
+   const app=CADApplication.draft(assignment(paths[0]))
+   app.decisions=paths.map(a=>{
+    const decision=CADApplication.draft(assignment(a)).decisions[0]
+    if(k!==5&&a.task)decision.actions=[a.task]
+    return decision
+   })
+   put('map/application-template.json',app)
+   put('map/cad-proof.json',{steps:CADApplication.guide,systems:CADApplication.systems,
+    regressions:CADApplication.regressions,releaseGoals:CADApplication.releaseGoals,
+    controls:'Freeze each delta before CAD. Review another team, challenge the transferred occurrence and resolve the objection. Compare the independently displaced alternative against the neutral export. Reopen vendor for any improvement you adopt.',
+    verification:'node agent.mjs verify-cad run.json',
+    required:['application.json','bindings.json','independent assessment','regression results','release optimization.json']})
+  }
   if(k===1&&contract)put('map/evidence-template.json',paths.filter(a=>a.priority==='must').map(a=>template(a,tree)))
  }
  function trail(c){
@@ -673,3 +687,84 @@ const AgentRoute=(()=>{
  }
  return {steps,dossier,assignment,action,template,prompt,validate,review,write,trail,overview}
 })();
+
+// Offline link between a reviewed Workbench route and native CAD measurements.
+// A browser can check the route. Only the local CAD gate can verify the STEP.
+const CADApplication=(()=>{
+ const systems={
+  drivetrain:['Mobility','DRV-'],intakes:['Pickup','INT-'],indexers:['Transfer','IDX-'],
+  shooters:['Launch','SHT-'],'end-effectors':['Placement','EFF-'],climbers:['Endgame','CLB-'],
+  elevators:['Reach','ELV-'],arms:['Pivot','ARM-'],linkages:['Linkage','LNK-'],
+  vision:['Controls','camera.'],slapdown:['Pickup','slap.']
+ }
+ const ensure=(ok,msg)=>{if(!ok)throw Error('CAD application · '+msg)}
+ const detail=x=>typeof x==='string'&&new Set(x.trim().toLowerCase().split(/\s+/)).size>=5
+ const unique=a=>Array.isArray(a)&&a.length&&a.every(x=>typeof x==='string'&&x.trim())&&new Set(a).size===a.length
+ const schema='bean-cad-application/1'
+ function draft(task){
+  return {schema,decisions:[{id:'',system:'',actions:[],outcome:task.outcome,review:task.review,
+   asset:'',interface:'',simulation:'',features:['',''].map(()=>({metric:'',solids:[],delta:null,tolerance:null,basis:''}))}]}
+ }
+ const guide=[
+  'After priority approval, group related action IDs by installed mechanism. Include drivetrain and every present equipment group.',
+  'Save the draft as application.json. Replace action hints with frozen priority IDs. Use CAD-EVIDENCE.md for field definitions and the bean-better-cad application guide for the release gate.',
+  'For each decision use a reviewed task, a different-team alternative, a lesson and a matching indexed STEP. Locate two independent dimensions. Freeze signed target changes and tolerances before modeling.',
+  'Run node agent.mjs application application.json. Extract the named donors and use transfer_measure.py. Bind each target solid to a counted occurrence and a live simulation in bindings.json.',
+  'Keep every applicable past failure as a trial. A separate agent must find contrary evidence, remeasure the CAD, change the geometry and challenge the simulation.',
+  'Compare the audited vendor alternative on all seven release goals. Require verified cad_gate.py show output before accepting CAD. A task or route check cannot approve CAD.'
+ ]
+ function inspect(doc,assets,challenge){
+  ensure(doc?.schema===schema&&Array.isArray(doc.decisions)&&doc.decisions.length,'need at least one decision')
+  const ids=doc.decisions.map(d=>d.id)
+  ensure(unique(ids)&&ids.every(id=>/^[a-z][a-z0-9_.-]{0,79}$/.test(id)),'distinct decision IDs required')
+  if(challenge)ensure(Object.keys(challenge).length===ids.length&&ids.every(k=>Object.hasOwn(challenge,k)),'challenge every decision')
+  const catalog=assets&&new Map(assets.map(a=>[a.id,a]))
+  const rows=doc.decisions.map(d=>{
+   ensure(Object.hasOwn(systems,d.system)&&unique(d.actions),d.id+' needs a system and priority action IDs')
+   const [family,prefix]=systems[d.system]
+   const {review}=AgentRoute.review({...d,tree_contract:1})
+   const c=review.evidence,source=Evidence.summary(c.source_id),rival=Evidence.summary(c.rival_id)
+   ensure(rival&&source&&c.rival_id&&c.tree,d.id+' needs a checked rival and tree lesson')
+   ensure(c.matrix.some(m=>m.decision==='apply')||!c.matrix.length,d.id+' has no applicable rule')
+   ensure(detail(d.interface)&&typeof d.simulation==='string'&&d.simulation.startsWith(prefix),d.id+' needs a physical interface and matching simulation ID')
+   ensure(/^step-[a-f0-9]{64}$/.test(d.asset),d.id+' needs the indexed STEP ID')
+   const asset=catalog?.get(d.asset)
+   if(catalog)ensure(asset&&asset.robot===source.robot&&asset.solids>0&&asset.revision&&asset.sha256,d.id+' donor missing, wrong robot or missing revision')
+   const families=new Set([...Evidence.classify(source),...Evidence.classify({...source,title:source.feature,tag:''})])
+   // The record tag is coarse. A cross-function analogy needs a physical justification.
+   ensure(families.has(family)||detail(d.analogy),d.id+' explain the cross-function analogy to '+family)
+   const seen=new Set()
+   ensure(Array.isArray(d.features)&&d.features.length>=2,d.id+' measure at least two features')
+   for(const f of d.features){
+    const pair=['distance','axis_spacing'].includes(f.metric)
+    ensure(pair||['diameter','wall','volume','span_x','span_y','span_z'].includes(f.metric),d.id+' unknown metric')
+    ensure(unique(f.solids)&&f.solids.every(x=>/^(0|[1-9]\d*)$/.test(x))&&(pair?f.solids.length===2:f.metric.startsWith('span_')||f.solids.length===1),d.id+' invalid donor solids')
+    const key=f.metric+'/'+[...f.solids].sort().join('/')
+    ensure(!seen.has(key)&&Number.isFinite(f.delta)&&Number.isFinite(f.tolerance)&&f.tolerance>0&&f.tolerance<=(f.metric==='volume'?100:0.5)&&(!f.delta||Math.abs(f.delta)>f.tolerance)&&detail(f.basis),d.id+' duplicate or unsupported dimension')
+    seen.add(key)
+   }
+   const row={id:d.id,system:d.system,source:source.id,robot:source.robot,version:source.version,
+    rival:rival.id,lesson:c.tree.lesson,decision:c.tree.decision,simulation:d.simulation,
+    lessonEffect:c.tree.effect,adoption:c.application,tradeoff:c.tradeoff,reopen:c.flip_test,
+    practice:c.practice_id,matrix:c.matrix.map(({id,decision})=>({id,decision})),
+    ...(asset?{asset:asset.id,revision:asset.revision,sha256:asset.sha256,name:asset.name}:{})}
+   if(challenge){
+    const a=challenge[d.id],contra=Evidence.summary(a.record)
+    ensure(contra&&contra.robot.split('-')[1]!==source.robot.split('-')[1]&&a.record!==source.id,d.id+' needs independent contrary evidence')
+    const clean=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase()
+    const quote=clean(a.observation),words=quote.split(' ').length
+    ensure(words>=4&&words<=18&&[contra.feature,contra.operation,contra.limit,contra.test].some(s=>(' '+clean(s)+' ').includes(' '+quote+' ')),d.id+' reviewer observation missing from library')
+    ensure(quote!==clean(c.rival_fact)&&detail(a.search)&&detail(a.objection)&&detail(a.resolution)&&a.resolution!==a.objection,d.id+' reviewer must investigate the alternative and resolve its objection')
+    row.challenge=contra.id
+   }
+   return row
+  })
+  return {scope:catalog?'library and donor identities only':'route only, donor files and CAD unverified',rows}
+ }
+ // Mirror the skill catalog for offline CAD handoffs. The skill reselects by installed scope.
+ const regressions={"version":1,"rules":[{"id":"onyx-corner","equipment":"always","history":"Onyx R4–R5, BioBean v4","challenge":"Steer every handed housing and tire past rail reliefs and intake feet under load.","phase":"","margins":{"DRV-10":"chassis_clearance_margin"}},{"id":"lowline-support","equipment":"always","history":"Lowline Summit, Onyx R13","challenge":"Test loaded support at acceleration, braking and crest transitions with actual wheel contact.","phase":"","margins":{"DRV-12":"dynamic_support_margin"}},{"id":"biobean-battery","equipment":"always","history":"BioBean v5.1–5.2, Onyx v27","challenge":"Remove bumper attachments and check independent capture, cable exit and tray removal on the supported pan.","phase":"","margins":{"DRV-15":"battery_capture_margin","ELE-13":"harness_route_margin","ELE-14":"disconnect_clearance_margin"}},{"id":"dumper-contact","equipment":"intakes","history":"Dumper F2 and F3","challenge":"Replay bumper-plane pickup, worn first grip and maximum squeeze under the lead roller at both lateral limits.","phase":"piece/intake","margins":{"INT-15":"mouth_margin","INT-28":"pickup_height_margin"}},{"id":"biobean-transfer","equipment":"intakes","history":"BioBean v6.2–6.4, Onyx v18","challenge":"Find unsupported intervals, remove a traction source and check free-motion recovery and the loaded receiver window.","phase":"piece/transfer","margins":{"INT-16":"control_margin","INT-22":"receiver_pose_margin"}},{"id":"lowline-rebound","equipment":"intakes","history":"Lowline Summit, BioBean v1 B","challenge":"Follow captured pieces through rebound, hard braking, corner arrivals and reverse until commanded exit.","phase":"piece/retention","margins":{"INT-17":"containment_margin","INT-26":"pickup_return_margin"}},{"id":"onyx-fold","equipment":"intakes","history":"Onyx v19, Dumper F3","challenge":"Sweep the first increments and interior extrema with bar, covers and both ends installed. Jam one side and inspect skew and stop load.","phase":"piece/deploy","margins":{"INT-18":"swept_margin","INT-19":"roller_alignment_margin","INT-20":"differential_travel_margin","INT-24":"deploy_engagement_margin"}},{"id":"biobean-feed","equipment":"indexers","history":"BioBean v2, v6.4","challenge":"Block one lane. Challenge velocity mismatch and tray displacement with occupied adjacent lanes.","phase":"piece/index","margins":{"IDX-10":"transfer_exit_margin","IDX-13":"surface_travel_margin","IDX-15":"floor_seat_margin"}},{"id":"dumper-retention","equipment":"indexers","history":"Dumper F3, Lowline H2","challenge":"Retain the settled load, move the actual roof and discharge wall and track escape or wedging under asymmetric fill.","phase":"piece/retention","margins":{"IDX-12":"occupied_route_margin","IDX-14":"storage_retention_margin"}},{"id":"lowline-feed","equipment":"indexers","history":"Lowline HH-M6","challenge":"Slow the receiver and delay or lose its ready signal. Check that the last piece stops before the nip.","phase":"piece/feed","margins":{"IDX-16":"feed_stop_margin"}},{"id":"biobean-launch","equipment":"shooters","history":"BioBean v3, v5.3","challenge":"Turn and fold with both motor housings, guards, shafts and loaded return runs fitted. Include flex and spin-down.","phase":"piece/release","margins":{"SHT-12":"motor_inset_margin","SHT-21":"spin_clearance_margin"}},{"id":"lowline-launch","equipment":"shooters","history":"Lowline M6, Dumper F3","challenge":"Vary final rise, pitch, lane occupancy, wear and launch alignment. Verify both loaded edges through release.","phase":"piece/release","margins":{"SHT-13":"launch_path_margin","SHT-15":"launch_alignment_margin","SHT-17":"launch_compression_margin","SHT-19":"pitch_capture_margin"}},{"id":"onyx-release","equipment":"end-effectors","history":"Onyx v22–27, BioBean v1 F","challenge":"Sweep both pickup orientations, carry and release. Remove the field target and separate a release from a legal score.","phase":"piece/release","margins":{"EFF-9":"grip_window_margin","EFF-10":"contact_phase_margin","EFF-11":"orientation_margin"}},{"id":"onyx-lift","equipment":"elevators","history":"Onyx R5–R6C, v27","challenge":"Sweep nested stages, pins and line payout under asymmetric load. Delay intake clearance and retry the return.","phase":"","margins":{"ELV-9":"bearing_span_margin","ELV-10":"stage_path_margin","ELV-13":"coordinated_motion_margin","ELV-14":"winding_clearance_margin","ELV-15":"guide_fit_margin"}},{"id":"onyx-arm","equipment":"arms","history":"Onyx v21, v26–27","challenge":"Reverse under load and disturb the coupled axis. Check overtravel, lost motion and the cable carrier before allowing return.","phase":"","margins":{"ARM-12":"reversal_margin","ARM-13":"coupled_travel_margin","ARM-14":"carrier_travel_margin"}},{"id":"dumper-link","equipment":"linkages","history":"Dumper F3, Lowline HH-M6","challenge":"Reconstruct both branches and move each independent input through loaded travel with a lagging side.","phase":"","margins":{"LNK-10":"output_pose_margin","LNK-11":"coupling_margin"}},{"id":"onyx-seat","equipment":"climbers","history":"Onyx v22–23, Lowline Summit","challenge":"Vary yaw and seating on one side before transferring the load. Prevent false engagement.","phase":"climb/latch","margins":{"CLB-10":"climb_capture_margin"}},{"id":"lowline-hang","equipment":"climbers","history":"Lowline Summit Fold-Flat, Onyx v27","challenge":"Cut power across the lift. Check slip, rebound and the lowest loaded corner through hold.","phase":"climb/hold","margins":{"CLB-12":"hang_clearance_margin"}},{"id":"onyx-vision","equipment":"vision","history":"Onyx v27, Lowline M6","challenge":"Check limiting rays to target edges and corners through the loaded grille with both eyes, real lens origins and service alignment error.","phase":"","margins":{"camera.view":"sightline_margin"}},{"id":"lowline-fold","equipment":"slapdown","history":"Lowline H2 and Summit, Onyx v27","challenge":"Delay the clearance interlock, test asymmetric rebound and prove the entire return past the occupied receiver and climb hardware.","phase":"piece/deploy","margins":{"slap.return":"fold_return_margin"}}]}
+ const releaseGoals=['Powered axes and cycle failures','Robot weight and center of gravity',
+  'Installed height and packaging','Manufacturing setups and time to replace a part',
+  'Defended scores and cycle time','Unassisted points and ranking points','Finish defects and panel alignment']
+ return {inspect,draft,guide,systems,schema,regressions,releaseGoals}
+})()

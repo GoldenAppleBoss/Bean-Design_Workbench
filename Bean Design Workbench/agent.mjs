@@ -2,6 +2,7 @@
 // Offline companion to Workbench. The repository supplies the search, matrix,
 // evidence gate and ZIP reader. Input files are data and are never executed.
 import fs from 'node:fs'
+import {spawnSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import vm from 'node:vm'
 import {gunzipSync} from 'node:zlib'
@@ -15,6 +16,9 @@ const help=`BEAN design agent  |  Node 22+
   node agent.mjs check task.zip reply.json   Preflight pass 2 route evidence
   node agent.mjs task "design question"   Research an existing design
   node agent.mjs review task.json         Check an existing design decision
+  node agent.mjs verify-cad run.json       Reopen and verify the independently audited CAD chain
+  node agent.mjs application file.json [review.json]   Validate decisions and indexed donors
+  node agent.mjs application-template task.json        Start a CAD decision from a reviewed task
   node agent.mjs matrix [pass]            Read the decision sequence and prerequisites
   node agent.mjs path fromId toId         Trace the connection between two records
   node agent.mjs tree nodeId              Read a tree node with typed relations
@@ -33,11 +37,11 @@ const assets=JSON.parse(read('assets.json'))
 const parse=text=>JSON.parse(text.replace(/^\uFEFF/,''))
 const lines=text=>text.split(/\r?\n/).filter(x=>x.trim()).map(parse)
 const requireValue=(ok,msg)=>{if(!ok)throw Error(msg)}
-const geoRoot=fileURLToPath(local('dist/geometry'))
+const geoRoot=process.env.BEAN_GEOMETRY?path.resolve(process.env.BEAN_GEOMETRY):fileURLToPath(local('dist/geometry'))
 
 // Discovery checks the local object and its recorded size. Full decompression
 // and SHA-256 verification happen on explicit extraction, never for a search.
-function localAssets(){
+function localAssets(allow){
  const file=path.join(geoRoot,'manifest.json')
  if(!fs.existsSync(file))return []
  requireValue(fs.statSync(file).size<=64*1024*1024,'Oversized STEP index.')
@@ -45,6 +49,7 @@ function localAssets(){
  requireValue(index.version===1&&Array.isArray(index.assets),'Invalid STEP index.')
  const root=fs.realpathSync(geoRoot)
  return index.assets.filter(a=>{
+  if(allow&&!allow.has(a.id))return false
   if(!/^step-[a-f0-9]{64}$/.test(a?.id)||!/^[a-f0-9]{64}$/.test(a.sha256)||
     a.path!=='objects/'+a.sha256+'.step.gz'||!Number.isSafeInteger(a.compressedBytes)||a.compressedBytes<1)return false
   const p=path.join(root,a.path)
@@ -86,13 +91,13 @@ function withGeometry(result,Library,robots){
 }
 
 // Load the full database only for direct retrieval or pass 2 validation.
-function library(blind=false){
+function library(blind=false,allow=null){
  const DB=JSON.parse(gunzipSync(fs.readFileSync(local('dist/'+assets.database))))
  const code=['matrix','library','precedents','evidence'].map(n=>read(n+'.js')).join('\n')
  const ctx={DB,BEAN_GUIDE:read('FRC_BEST_PRACTICES.md'),TextEncoder,
   CAD_ANNOTATIONS:blind?{}:parse(fs.readFileSync(local('CAD-annotations.json'),'utf8')),
-  ONSHAPE_LINKS:blind?[]:inventory(DB),GEOMETRY_ASSETS:blind?[]:localAssets()}
- return vm.runInNewContext(code+'\n;({Evidence,Atlas,AgentRoute,Library,ArchPlan,Matrix})',ctx)
+  ONSHAPE_LINKS:blind?[]:inventory(DB),GEOMETRY_ASSETS:blind?[]:localAssets(allow)}
+ return vm.runInNewContext(code+'\n;({Evidence,Atlas,AgentRoute,Library,ArchPlan,Matrix,CADApplication})',ctx)
 }
 
 function packet(path){
@@ -185,6 +190,35 @@ function run([command,...args]){
   const ranked=Evidence.rank({id:'request',priority:'must',outcome})
   const result=AgentRoute.assignment(ranked)
   return withGeometry(result,Library,[...result.leads,...ranked.picks].map(p=>p.robot))
+ }
+ if(command==='verify-cad'&&args.length===1){
+  const root=process.env.BEAN_CAD_SKILL,python=process.env.BEAN_CAD_PYTHON
+  requireValue(root&&path.isAbsolute(root)&&python&&path.isAbsolute(python),
+   'Set BEAN_CAD_SKILL and BEAN_CAD_PYTHON to trusted absolute local paths.')
+  const script=path.join(root,'scripts','cad_gate.py'),file=path.resolve(args[0])
+  requireValue(fs.statSync(script).isFile()&&fs.statSync(file).isFile(),'Missing gate or run.')
+  const result=spawnSync(python,['-B','-E','-s','-X','utf8',script,'show',file],{
+   cwd:root,encoding:'utf8',maxBuffer:64*1024*1024,timeout:1800000,
+   env:{...process.env,BEAN_WORKBENCH:fileURLToPath(local('.')),BEAN_GEOMETRY:geoRoot}})
+  if(result.error)throw result.error
+  requireValue(result.status===0,result.stderr||'Unverified CAD run.')
+  requireValue(/^## (archetype|geometry|vendor|release) \|/m.test(result.stdout)&&
+   /^application /m.test(result.stdout)&&/^regressions /m.test(result.stdout)&&
+   /^Independent review:/m.test(result.stdout),'Need a CAD stage with measured transfer and peer review.')
+  return result.stdout.trim()
+ }
+ if(command==='application-template'&&args.length===1){
+  const {CADApplication}=library(false,new Set())
+  return CADApplication.draft(parse(fs.readFileSync(args[0],'utf8')))
+ }
+ if(command==='application'&&(args.length===1||args.length===2)){
+  const input=args.map(file=>{
+   requireValue(fs.statSync(file).size<=12e6,'Application exceeds 12 MB.')
+   return parse(fs.readFileSync(file,'utf8'))
+  })
+  if(args.length===2)requireValue(input[1]?.application,'Missing independent challenges.')
+  const {CADApplication,Library}=library(false,new Set(input[0].decisions.map(d=>d.asset)))
+  return CADApplication.inspect(input[0],Library.geometry().assets,input[1]?.application)
  }
  if(command==='review'&&args.length===1){
   requireValue(fs.statSync(args[0]).size<=12e6,'Task exceeds 12 MB.')

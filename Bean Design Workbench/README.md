@@ -1,5 +1,7 @@
 ## Agent workflow
 
+For design work after the blind strategy pass, follow [CAD evidence and independent verification](CAD-EVIDENCE.md). The browser checks the research plan. The local CAD verifier reopens the actual geometry and review chain.
+
 For a new game, open **Agent → New brief**. The manual and independent baseline come first. After priorities are approved, Workbench builds a task queue from the deterministic matrix, robot library and BEAN practices. New runs check each required task's evidence on import and carry accepted decisions into layout, engineering and release. Older saved runs retain their original format.
 
 For a change to an existing robot, open **Agent → Decision matrix**, search for a physical task and choose **Download agent task**. Alternatively, from this directory with Node 22 or later, run the following offline.
