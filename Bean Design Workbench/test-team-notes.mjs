@@ -22,7 +22,8 @@ const byId = (zip,key)=>new Map(rows(zip,key).map(r=>[r.id,r]))
 const tide = JSON.parse(read('src/hightide-notes.json'))
 const mad = JSON.parse(read('src/madtown-notes.json'))
 const poofs = JSON.parse(read('src/team254-notes.json'))
-const notes = [...tide,...mad,...poofs]
+const citrus = JSON.parse(read('src/citrus-notes.json'))
+const notes = [...tide,...mad,...poofs,...citrus]
 const claims = byId(archive,'agent/claims.jsonl'), units = byId(archive,'agent/retrieval_units.jsonl')
 const groups = byId(archive,'agent/publication_versions.jsonl')
 const source = byId(archive,'data/technical_mechanisms.jsonl')
@@ -45,6 +46,22 @@ const official = db.binderSources.find(x=>x.robot_id==='2026-254'&&x.format==='p
 assert(official && official.pages===28 && official.sha256.startsWith(official.id))
 assert(db.binderSources.some(x=>x.id==='discussion-2542026'))
 assert.equal(db.robots.find(x=>x.id==='2026-254').robot,'OVERLOAD')
+const names=['Tangerine Tumbler','Nik','SubLime','Limestone']
+for(const [i,name] of names.entries()){
+  const id=(2023+i)+'-1678'
+  const r=db.robots.find(x=>x.id===id)
+  assert.equal(r.robot,name)
+  for(const key of ['intake','transfer','scoring','drivetrain']){
+    const entries=citrus.filter(n=>n.robot_id===id&&n.subsystem===key)
+    assert(entries.length,id+' '+key)
+    const urls=units.get(id+':dossier:'+key).source_urls
+    for(const n of entries)assert(urls.includes(n.source_url),n.id)
+  }
+  if(i===1)assert.match(r.subsystems.scoring,/CAD error/)
+  if(i===2)assert.match(r.subsystems.endgame,/36:1 competition/)
+  if(i===3)assert.match(r.subsystems.scoring,/aluminum.*steel-drum/)
+}
+assert(citrus.some(n=>n.id==='1678-2026-power'&&n.engineering_analysis.includes('21-motor')))
 const references = rows(archive,'data/sources.jsonl')
 assert.deepEqual(references,db.sources)
 const more = db.robots.filter(r=>r.id==='2026-1323')
@@ -80,7 +97,7 @@ for(const n of notes) {
       assert.equal(ref.url,pub.url+'#page='+ref.pdf_page)
     }
   }
-  if(mad.includes(n)||poofs.includes(n)){
+  if(mad.includes(n)||poofs.includes(n)||citrus.includes(n)){
     assert.deepEqual(packet.dossier,db.robots.find(r=>r.id===n.robot_id))
     for(const [sub,text] of Object.entries(packet.dossier.subsystems))
       assert.equal(units.get(n.robot_id+':dossier:'+sub).text,text)

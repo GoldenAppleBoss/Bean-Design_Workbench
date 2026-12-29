@@ -92,7 +92,7 @@ Every elite team checked ran COTS swerve from 2022 to 2026, and free speed fell 
 | 254 (champion 2022) | 2025 | WCP X2i, 10T X1 | ~7.67:1 | ~13.2 ft/s | 29.5 x 29.5 in | binder, code |
 | 1323 (champion 2023, 2025, 2026) | 2025 | WCP X2 | Not published | 16.1 ft/s | 28 x 28 in | binder |
 | 2910 | 2025 | SDS (model not stated) | 7.03:1 | ~14.4 ft/s | 22.75 x 20.75 in wheelbase | code |
-| 1678 (champion 2015) | 2025 | Not named | 6.48:1 | ~19.4 ft/s | Not published | code |
+| 1678 (champion 2015) | 2025 | WCP X2t | 6.48:1 | ~15.2 ft/s computed, code sets 19.4 | Not published | team page for module (1678-2025-base), code for ratio |
 | 6328 | 2025 | SDS MK4i L3 | 6.12:1 | ~15.4 ft/s | 28 in wide | code |
 | 254 | 2024 | SDS MK4i L3, Kraken FOC | L3 | 18 ft/s | 27 x 27 in | binder |
 | 254 | 2022 | SDS MK4i L3, Falcon 500 | L3 | 18 ft/s | 2x1x1/16 in tube | binder |
