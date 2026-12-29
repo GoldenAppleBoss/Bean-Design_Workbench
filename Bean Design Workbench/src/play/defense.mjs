@@ -1,4 +1,5 @@
 // Station strategy is a driving policy. Defenders use exactly the same motors as scorers.
+import { best } from "./math.mjs";
 import { protectedZone } from "./referee.mjs";
 export const roles = ["Cycle", "Flex", "Defend"];
 const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
@@ -74,17 +75,45 @@ function target(m, b) {
   }
   return choice;
 }
+// Back away from this opponent long enough to end a pin.
+function release(m, b, w) {
+  b.cooldown = 4.22;
+  b.pin = 0;
+  b.guard = null;
+  b.think = 0;
+  b.action = "Release";
+  b.backX = clamp(b.x + 2.36 * (b.x - w.x), -m.g.x + 0.7, m.g.x - 0.7);
+  b.backY = clamp(b.y + 2.36 * (b.y - w.y), -m.g.y + 0.7, m.g.y - 0.7);
+  return { x: b.backX, y: b.backY, release: true };
+}
 export function defend(m, b) {
   const active =
     m.t >= m.g.auto &&
     m.left > m.g.end &&
     b.role !== "Cycle" &&
     b.cooldown <= 0;
+  // A robot with a plan weighs defense against its other jobs.
+  const brain = b.pilot || b.house;
+  // Traffic can jam an opponent too. Yield before that becomes a pinning call.
+  if (
+    brain &&
+    b.guard == null &&
+    b.cooldown <= 0 &&
+    b.pinClock > 1.65 &&
+    m.left > m.g.end
+  )
+    return release(
+      m,
+      b,
+      best(m.bots, (w) => (w.team === b.team ? Infinity : d(b, w))),
+    );
   const opportunistic =
     b.role === "Flex" &&
-    (m.key === "rebuilt"
-      ? !m.active(b.team)
-      : !b.load && Math.floor((m.t - m.g.auto) / 14) % 3 === 0);
+    (brain
+      ? brain.guards(m, b)
+      : m.key === "rebuilt"
+        ? !m.active(b.team)
+        : !b.load && Math.floor((m.t - m.g.auto) / 14) % 3 === 0);
   const enabled = active && (b.role === "Defend" || opportunistic);
   if (!enabled) {
     if (b.guard != null) {
@@ -117,16 +146,7 @@ export function defend(m, b) {
   }
   let w = m.bots[b.guard],
     range = d(w, b);
-  if (b.pin > 1.32 || b.pinClock > 1.65) {
-    b.cooldown = 4.22;
-    b.pin = 0;
-    b.guard = null;
-    b.think = 0;
-    b.action = "Release";
-    b.backX = clamp(b.x + 2.36 * (b.x - w.x), -m.g.x + 0.7, m.g.x - 0.7);
-    b.backY = clamp(b.y + 2.36 * (b.y - w.y), -m.g.y + 0.7, m.g.y - 0.7);
-    return { x: b.backX, y: b.backY, release: true };
-  }
+  if (b.pin > 1.32 || b.pinClock > 1.65) return release(m, b, w);
   let lead = Math.min(0.8, range / (b.speed + 1)) * (0.32 + b.level * 0.23);
   let dx = (w.seek?.x ?? w.x) - w.x,
     dy = (w.seek?.y ?? w.y) - w.y,

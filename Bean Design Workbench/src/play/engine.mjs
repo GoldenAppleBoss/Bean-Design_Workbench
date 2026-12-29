@@ -24,6 +24,7 @@ import { room, setup, fuelPos } from "./flow.mjs";
 import { plans, autonomous } from "./auto.mjs";
 import { Physics, dimensions } from "./physics.mjs";
 import { defend } from "./defense.mjs";
+import { house, pilot } from "./ghost.mjs";
 // Z up. All dimensions in metres. Red starts on +X in Heist.
 import { fields, games } from "./fields/index.mjs";
 import { library, robotSpec } from "./robots/index.mjs";
@@ -87,7 +88,7 @@ export class Match {
     this.finishTick = this.buzzerTick + (field.assessment || 0) * 60;
     this.supply = Array(2).fill(field.supply);
     field.begin?.(this);
-    this.bots = slots.map(({ id, level, role, driver }, i) => {
+    this.bots = slots.map(({ id, level, role, driver, coach }, i) => {
       let m = instance(library[id]),
         team = +(i > 2),
         s = sign(team) * field.side,
@@ -109,7 +110,9 @@ export class Match {
             : driver
               ? m.speed * (0.47 + 0.53 * driver.auto)
               : null,
-        role: role || "Cycle",
+        role: coach ? "Flex" : role || "Cycle",
+        // A taught plan from ghost.mjs replaces botPlan for this robot.
+        pilot: coach && pilot(coach),
         pin: 0,
         cooldown: 0,
         guard: null,
@@ -166,7 +169,11 @@ export class Match {
       docks(this);
       plans(this, selection, custom);
     }
-    for (const b of this.bots) b.stationY = b.y;
+    for (const b of this.bots) {
+      b.stationY = b.y;
+      if (field.tactics && !b.driver && !b.pilot)
+        b.house = house(b, b.role === "Flex" ? 0.6 : 0);
+    }
     this.physics = new Physics(this, custom);
   }
   dispose() {
@@ -784,6 +791,7 @@ export class Match {
       : p;
   }
   botPlan(b) {
+    if (b.pilot) return b.pilot(this, b);
     let l = b.level,
       climbing = this.left < (b.m.climb ? 11 : 6.65) + 0.8 * l;
     b.think = [0.45, 0.26, 0.155, 0.095][l];
@@ -800,6 +808,7 @@ export class Match {
       this.field.cycle(this, b);
       return;
     }
+    if (b.house) return b.house(this, b);
     if (b.goal && b.type === "coral" && b.set > 1 && b.goal.slots?.[b.set])
       b.goal = null;
     if (!this.active(b.team) && b.load < b.m.cap) {
@@ -1187,6 +1196,7 @@ export class Match {
           y = (p.y - b.y) * 0.93;
           b.action = "Square to slot";
         }
+        const ferry = !!b.goal.ferry;
         const fireHere =
           b.driver?.design &&
           this.field.cycle &&
@@ -1194,7 +1204,7 @@ export class Match {
           dist(b, b.goal) > 2.15 &&
           dist(b, b.goal) < 3.4;
         if (
-          this.canScore(b, b.goal) &&
+          (ferry || this.canScore(b, b.goal)) &&
           (fireHere ||
             d <
               (b.manta && b.type === "coral"
@@ -1205,14 +1215,18 @@ export class Match {
         ) {
           x = y = 0;
           a = this.aim(b, b.goal);
-          b.action = this.active(b.team) ? "Score" : "Wait for hub";
+          b.action = ferry
+            ? "Ferry"
+            : this.active(b.team)
+              ? "Score"
+              : "Wait for hub";
           b.settle = (b.settle || 0) + dt;
           if (
-            this.active(b.team) &&
+            (ferry || this.active(b.team)) &&
             hyp(b.vx, b.vy) < 0.35 &&
             (!this.field.settleTime || b.settle > this.field.settleTime(b))
           )
-            this.fire(b, b.goal);
+            this.fire(b, b.goal, false, ferry);
         }
       } else if (p !== b.dock) {
         if (

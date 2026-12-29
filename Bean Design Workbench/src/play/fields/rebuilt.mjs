@@ -41,7 +41,8 @@ export const fullAt = 0.66,
   fireWithin = 0.78,
   sourceReach = 0.8,
   driveAndShoot = true,
-  holdsPosition = true;
+  holdsPosition = true,
+  tactics = true; // bots choose between scoring, ferrying and defense
 // Physics settings. Dense fuel piles bound the solver work.
 export const solver = [3, 2],
   slickWalls = true,
@@ -146,10 +147,15 @@ export function cycle(m, b) {
     b.seek = { x: s * 1.95, y: lane * 1.78 };
     return;
   }
+  b.seek =
+    sweep(m, b, (p) => Math.abs(p.x) <= 2.78 && Math.abs(p.y) <= 3.76) ||
+    m.collectGoal(b);
+}
+// The next place to drive through for the most fuel, among pieces that pass.
+export function sweep(m, b, pass) {
   const cells = new Map();
   for (const p of m.pieces) {
-    if (Math.abs(p.x) > 2.78 || Math.abs(p.y) > 3.76 || !m.eligible(p, b))
-      continue;
+    if (!pass(p) || !m.eligible(p, b)) continue;
     const k = Math.floor(p.x * 1.4) * 20 + Math.floor(p.y * 1.4);
     const cell = cells.get(k) || { x: 0, y: 0, n: 0 };
     cell.x += p.x;
@@ -173,7 +179,7 @@ export function cycle(m, b) {
       pick = { x, y };
     }
   }
-  b.seek = pick || m.collectGoal(b);
+  return pick;
 }
 export function controls(m, b, u) {
   if (u.special) b.boost = 1.4;
@@ -183,8 +189,14 @@ export function controls(m, b, u) {
 export function aimPoint(m, b, u) {
   if (m.zone(b) || u.hood) return m.goals[b.team];
   if (!b.goal?.ferry) b.ferrySide = b.y < 0 ? -1 : 1;
-  return { x: b.s * 5.92, y: b.ferrySide * 2.26, z: 0.16, ferry: true };
+  return landing(b, b.ferrySide);
 }
+export const landing = (b, side) => ({
+  x: b.s * 5.92,
+  y: side * 2.26,
+  z: 0.16,
+  ferry: true,
+});
 export function collect(m, b) {
   if (b.take <= 0 && b.load < b.m.cap) {
     let q = m.pieces.find(
