@@ -46,7 +46,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('bean.theme.v2')
 
 <script src="assets/fflate-c3b34f2e9f5e.js"></script>
 <script>
-const beanFiles={"assembly":"assets/dumper-f-f629f1df82ef.zip","local-python":"assets/local-python-81d219b35693.zip","local-pdf":"assets/local-pdf-2e4d829c6b54.zip","local-worker":"assets/local-worker-95f31386f850.js","licenses":"assets/licenses-a575cececc99.txt","corpus":"assets/research-09aea8c39cfd.zip","database":"assets/library-9628b25cebdd.bin","fflate":"assets/fflate-c3b34f2e9f5e.js","vault":"vault-e0dd57f7fb59.zip","agentMap":"agent-map-be4955933053.md","study":"experiments-cf0ae79ca079.js","examples":"studies-5a0cb8345eee.gz"};
+const beanFiles={"assembly":"assets/dumper-f-f629f1df82ef.zip","local-python":"assets/local-python-81d219b35693.zip","local-pdf":"assets/local-pdf-2e4d829c6b54.zip","local-worker":"assets/local-worker-95f31386f850.js","licenses":"assets/licenses-a575cececc99.txt","corpus":"assets/research-00336820472d.zip","database":"assets/library-da3b6ed93f9b.bin","fflate":"assets/fflate-c3b34f2e9f5e.js","vault":"vault-add708b38cde.zip","agentMap":"agent-map-be4955933053.md","study":"experiments-cf0ae79ca079.js","examples":"studies-5a0cb8345eee.gz"};
 window.__beanAppReady=(async()=>{
  try{
   // The public bundle carries only source links. Load optional local CAD metadata in parallel.
@@ -60,7 +60,7 @@ window.__beanAppReady=(async()=>{
   window.GEOMETRY_ASSETS=await localCAD;
   await new Promise((resolve,reject)=>{
    const s=document.createElement('script');
-   s.src="studio-0efbe0c66500.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
+   s.src="studio-5e1a594a8737.js";s.onload=()=>document.body.dataset.page?resolve():reject(Error("Workbench startup failed."));s.onerror=()=>reject(Error('Could not load Studio.'));
    document.body.append(s)
   });
  }catch(e){

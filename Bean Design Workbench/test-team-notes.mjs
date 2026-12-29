@@ -23,7 +23,8 @@ const tide = JSON.parse(read('src/hightide-notes.json'))
 const mad = JSON.parse(read('src/madtown-notes.json'))
 const poofs = JSON.parse(read('src/team254-notes.json'))
 const citrus = JSON.parse(read('src/citrus-notes.json'))
-const notes = [...tide,...mad,...poofs,...citrus]
+const jack = JSON.parse(read('src/jack-notes.json'))
+const notes = [...tide,...mad,...poofs,...citrus,...jack]
 const claims = byId(archive,'agent/claims.jsonl'), units = byId(archive,'agent/retrieval_units.jsonl')
 const groups = byId(archive,'agent/publication_versions.jsonl')
 const source = byId(archive,'data/technical_mechanisms.jsonl')
@@ -62,6 +63,30 @@ for(const [i,name] of names.entries()){
   if(i===3)assert.match(r.subsystems.scoring,/aluminum.*steel-drum/)
 }
 assert(citrus.some(n=>n.id==='1678-2026-power'&&n.engineering_analysis.includes('21-motor')))
+const jackNames=['Phantom','Typhoon','Spectre','Blitz / ReBlitz']
+for(const [i,name] of jackNames.entries()){
+  const id=(2023+i)+'-2910'
+  const r=db.robots.find(x=>x.id===id)
+  assert.equal(r.robot,name)
+  for(const key of ['intake','transfer','scoring','drivetrain']){
+    const entries=jack.filter(n=>n.robot_id===id&&n.subsystem===key)
+    assert(entries.length,id+' '+key)
+    const urls=units.get(id+':dossier:'+key).source_urls
+    for(const n of entries)assert(urls.includes(n.source_url),n.id)
+  }
+  if(i===1)assert.match(r.subsystems.scoring,/118T.*98T/)
+  if(i===2)assert.match(r.subsystems.drivetrain,/MK4i.*prototype MK5/)
+  if(i===3)assert.match(r.subsystems.drivetrain,/R2 on Blitz.*R1 on ReBlitz/)
+}
+const hood=jack.find(n=>n.id==='2910-2026-hood')
+assert.match(hood.engineering_analysis,/75 percent/)
+assert.notEqual(hood.version_label,jack.find(n=>n.id==='2910-2026-rebuild').version_label)
+for(const [note,family] of [['2023-cascade','Slide'],['2024-belt','Launch'],
+  ['2025-carrier','Controls'],['2025-carrier','Slide'],['2025-orientation','Placement'],
+  ['2026-flywheel','Launch'],['2026-drive','Mobility'],['2026-slapdown','Pickup'],
+  ['2026-rebuild','Linkage'],['2026-tower','Transfer']]){
+  assert(edges.some(([a,r,b])=>a==='function/'+family&&r==='candidate'&&b==='2910-'+note+':construction'),note+' '+family)
+}
 const references = rows(archive,'data/sources.jsonl')
 assert.deepEqual(references,db.sources)
 const more = db.robots.filter(r=>r.id==='2026-1323')
@@ -97,7 +122,7 @@ for(const n of notes) {
       assert.equal(ref.url,pub.url+'#page='+ref.pdf_page)
     }
   }
-  if(mad.includes(n)||poofs.includes(n)||citrus.includes(n)){
+  if(mad.includes(n)||poofs.includes(n)||citrus.includes(n)||jack.includes(n)){
     assert.deepEqual(packet.dossier,db.robots.find(r=>r.id===n.robot_id))
     for(const [sub,text] of Object.entries(packet.dossier.subsystems))
       assert.equal(units.get(n.robot_id+':dossier:'+sub).text,text)
@@ -117,7 +142,7 @@ for(const n of notes) {
   for(const rel of ['shares reviewed URL','subsystem review scope','source'])
     assert(edges.some(([a,r])=>a===id&&r===rel),id+' '+rel)
   assert(edges.some(([a,r,b])=>a===n.robot_id&&r==='mechanism'&&b===id))
-  assert(edges.some(([a,r,b])=>a.startsWith('function/')&&r==='candidate'&&b===id))
+  assert(edges.some(([a,r,b])=>a.startsWith('function/')&&r==='candidate'&&b===id),id+' has no function link')
   for(const field of ['construction','team_stated_reason','engineering_analysis','recommended_validation','limitations']) {
     const key = n.id+':'+field
     assert(packet.claim_ids.includes(key))

@@ -87,11 +87,11 @@ Every elite team checked ran COTS swerve from 2022 to 2026, and free speed fell 
 | Team (credential) | Year | Module | Drive ratio | Free or configured speed | Frame | Source |
 |---|---|---|---|---|---|---|
 | 6328 (division winner 2022–24, no title) | 2026 | SDS MK5i / MK5n R1 | 7.03:1 | 14.5 ft/s, capped at 13.8 | 26.5 x 27.5 in | code |
-| 2910 (champion 2025) | 2026 | Unconfirmed | 7.03:1 | ~16.3 ft/s | 22.25 x 21.75 in wheelbase | code |
+| 2910 (champion 2025) | 2026 | MK5n R1 (ReBlitz) | 7.03:1 | ~16.3 ft/s | 22.25 x 21.75 in module centers | rebuild binder, 2910 #184 and code |
 | 4414 (champion 2023, 2026) | 2026 | Not published | 7.67:1 | Not published | Not published | 4414 binder |
 | 254 (champion 2022) | 2025 | WCP X2i, 10T X1 | ~7.67:1 | ~13.2 ft/s | 29.5 x 29.5 in | binder, code |
 | 1323 (champion 2023, 2025, 2026) | 2025 | WCP X2 | Not published | 16.1 ft/s | 28 x 28 in | binder |
-| 2910 | 2025 | SDS (model not stated) | 7.03:1 | ~14.4 ft/s | 22.75 x 20.75 in wheelbase | code |
+| 2910 | 2025 | MK4i through district championship, prototype MK5 at Worlds | 7.03:1 | ~14.4 ft/s | 22.75 x 20.75 in module centers | 2910 #140 and binder for revisions, code for values |
 | 1678 (champion 2015) | 2025 | WCP X2t | 6.48:1 | ~15.2 ft/s computed, code sets 19.4 | Not published | team page for module (1678-2025-base), code for ratio |
 | 6328 | 2025 | SDS MK4i L3 | 6.12:1 | ~15.4 ft/s | 28 in wide | code |
 | 254 | 2024 | SDS MK4i L3, Kraken FOC | L3 | 18 ft/s | 27 x 27 in | binder |
@@ -111,7 +111,7 @@ Every elite team checked ran COTS swerve from 2022 to 2026, and free speed fell 
 - Gear for your sprint distance. 604 (division winner 2017, 2022, 2024; no title) geared its 2025 WCP X2i swerve 5.9:1 for an average sprint of about 18 ft. It chose a 29 in frame for stability when reaching high (604 2025 release). Its 2026 code runs 6.48:1 with a 40 A drive supply limit and a 20 A reduced mode (604 2026 code).
 - Size the frame to the mechanism. 604 shrank to a 27 in square frame in 2026 so its round serializer bucket fit without custom modules or chamfered corners. Internal crossbars made separate battery and swerve compartments (604 2026 release).
 
-Watch out: Rigid camera mounts on 6328's module tops broke about once per practice in 2024; flexible mounts fixed it (6328 #414). A loose gear-change bolt cost 6328 a module for a whole 2026 match, so Loctite every module bolt (6328 #573). Disagreement: 1678's ~19.4 ft/s in 2025 bucks the low-gearing trend. Static stator limits near slip (254, 2910) compete with battery-aware budgets (6328). 2910's 2026 code comment says MK4i L3, but its ratios match MK5n R1, so that module is unconfirmed.
+Watch out: Rigid camera mounts on 6328's module tops broke about once per practice in 2024; flexible mounts fixed it (6328 #414). A loose gear-change bolt cost 6328 a module for a whole 2026 match, so Loctite every module bolt (6328 #573). Disagreement: 1678's ~19.4 ft/s in 2025 bucks the low-gearing trend. Static stator limits near slip (254, 2910) compete with battery-aware budgets (6328). 2910 used MK5n R2 on Blitz and R1 on ReBlitz. The 2026 code comment conflicts with the team publications. Verify the installed module and rollout for each event.
 
 ## Intakes
 
