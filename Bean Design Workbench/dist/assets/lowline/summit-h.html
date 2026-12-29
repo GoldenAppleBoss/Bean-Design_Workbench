@@ -860,7 +860,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=root.LowClimb
  // Recover circular strips from three consecutive rectangular facets. Match
  // both rails, require equal chord length and equal, signed turning angle.
  // Split the end caps and diagonal at the same station to keep seams closed.
- function arcs(p,t,limit=30000){
+ const steps=6 // Even so that three curved edges share exact midpoints.
+ function arcs(p,t,limit=36000){
   const n=p.length/3,m=t?t.length:n
   if(m<24||m>limit||m%3)return
   const key=(a,b)=>a<b?a*n+b:b*n+a
@@ -912,10 +913,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=root.LowClimb
    if(Math.abs(dot(delta,delta)/v2-4*(1-cos*cos))>.008)continue
    const half=Math.sqrt((1+cos)*.5)
    const offset=delta.map(x=>x/(8*half*(1+half)))
-   // At each quarter-chord use the circle sagitta, not a linear
-   // subdivision. Reuse on both rails, the shared diagonal and end caps.
-   const quarter=.75*(1+half)/(Math.sqrt(.75+.25*half*half)+half)
-   const arc={offset,quarter}
+   // Exact circular sagitta along the chord, rationalized for small angles.
+   const arc={offset,half}
    for(const k of [key(a,c),key(b,d),diag])split.set(k,arc)
   }
   if(!split.size)return
@@ -928,31 +927,35 @@ if(typeof module!=='undefined'&&module.exports)module.exports=root.LowClimb
    if(first==null){
     const u=Math.min(a,b),v=Math.max(a,b)
     first=positions.length/3;samples.set(raw,first)
-    for(let j=1;j<=3;j++){
-     const f=j*.25,sag=j===2?1:arc.quarter
+    for(let j=1;j<steps;j++){
+     const f=j/steps,w=4*f*(1-f),h=arc.half
+     const sag=w*(1+h)/(Math.sqrt(h*h+w*(1-h*h))+h)
      for(let l=0;l<3;l++)positions.push(p[3*u+l]*(1-f)+p[3*v+l]*f+arc.offset[l]*sag)
      parents.push(u,v,f)
     }
    }
-   return a<b?[first,first+1,first+2]:[first+2,first+1,first]
+   return Array.from({length:steps-1},(_,j)=>first+(a<b?j:steps-2-j))
   }
   // Stitch adjacent chord stations. Never span the old flat diagonal.
-  function strip(a,b,c,x,y){
-   let u=x[2],v=y[0]
+  function strip(a,b,c,x,y,count=steps){
+   let u=x[steps-2],v=y[0]
    indices.push(b,v,u)
-   for(let k=1;k<4;k++){
-    const f=k===3?a:x[2-k],g=k===3?c:y[k]
+   for(let k=1;k<count;k++){
+    const f=k===steps-1?a:x[steps-2-k],g=k===steps-1?c:y[k]
     indices.push(u,v,g,u,g,f);u=f;v=g
    }
   }
-  function fan(a,b,c,x){indices.push(a,x[0],c,x[0],x[1],c,x[1],x[2],c,x[2],b,c)}
-  function corner(a,x,y){indices.push(a,x[0],y[2],x[0],x[1],y[1],x[0],y[1],y[2])}
+  function fan(a,b,c,x){
+   for(const p of x){indices.push(a,p,c);a=p}
+   indices.push(a,b,c)
+  }
   for(let i=0;i<m;i+=3){
    const a=t?t[i]:i,b=t?t[i+1]:i+1,c=t?t[i+2]:i+2
    const x=edge(a,b),y=edge(b,c),z=edge(c,a)
    if(x&&y&&z){
-    corner(a,x,z);corner(b,y,x);corner(c,z,y)
-    indices.push(x[1],y[1],z[1])
+    const half=steps/2,k=half-1
+    strip(c,a,b,z,x,half);strip(a,b,c,x,y,half);strip(b,c,a,y,z,half)
+    indices.push(x[k],y[k],z[k])
    }else if(x&&y)strip(a,b,c,x,y)
    else if(y&&z)strip(b,c,a,y,z)
    else if(z&&x)strip(c,a,b,z,x)
@@ -1018,7 +1021,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=root.LowClimb
   // normal attribute at all and must retain derivative shading.
   const line={value:+edges},prior=mat.onBeforeCompile,cache=mat.customProgramCacheKey()
   installed.set(mat,line)
-  mat.customProgramCacheKey=()=>cache+'/bean-cad-2'
+  mat.customProgramCacheKey=()=>cache+'/bean-cad-3'
   mat.onBeforeCompile=function(shader,...args){
    prior.call(this,shader,...args)
    shader.uniforms.beanInk=line
@@ -1029,18 +1032,18 @@ if(typeof module!=='undefined'&&module.exports)module.exports=root.LowClimb
     'if(dot(beanNormal,beanNormal)>.000001){ vec3 smoothCAD=normalize(beanNormal)*(gl_FrontFacing?1.:-1.); if(dot(smoothCAD,nCAD)>.967)nCAD=smoothCAD; }',
     'float keyCAD = max(0.,dot(nCAD,normalize(vec3(-.46,.74,.58))));',
     'float fillCAD = max(0.,dot(nCAD,normalize(vec3(.78,.34,.41))));',
-    'float specCAD = .164*pow(max(0.,dot(nCAD,normalize(vec3(-.32,.52,.84)))),40.) + .077*pow(fillCAD,20.);',
+    'float specCAD = .214*pow(max(0.,dot(nCAD,normalize(vec3(-.32,.52,.84)))),40.) + .094*pow(fillCAD,24.);',
     'float rimCAD=pow(1.-clamp(abs(nCAD.z),0.,1.),3.);',
     'float stripCAD=pow(max(0.,dot(nCAD,normalize(vec3(.62,.21,.76)))),72.);',
-    'vec3 stockCAD = diffuseColor.rgb*(.19 + .78*keyCAD + .36*fillCAD + .105*abs(nCAD.z)) + vec3(specCAD) + vec3(.81,.9,1.)*(.082*rimCAD+.084*stripCAD);',
+    'vec3 stockCAD = diffuseColor.rgb*(.135 + .99*keyCAD + .31*fillCAD + .09*abs(nCAD.z)) + vec3(specCAD) + vec3(.81,.9,1.)*(.106*rimCAD+.115*stripCAD);',
     'float contourCAD = smoothstep(.02,.19,abs(nCAD.z));',
-    'outgoingLight = mix(outgoingLight,stockCAD,.81)*mix(1.,.18+.82*contourCAD,beanInk);',
+    'outgoingLight = mix(outgoingLight,stockCAD,.87)*mix(1.,.18+.82*contourCAD,beanInk);',
     '#include <opaque_fragment>'
    ].join('\n'))
   }
   mat.needsUpdate=true
  }
- function apply(root,{edges=true,limit=27000}={}){
+ function apply(root,{edges=true,limit=33000}={}){
   root.traverse(o=>{
    if(!o.isMesh)return
    // A static part may have a non-zero version after conversion to SI.
