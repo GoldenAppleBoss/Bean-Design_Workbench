@@ -298,7 +298,7 @@ architectures = function () {
     .join("");
   $("#view").innerHTML =
     heading(
-      "Design lessons.",
+      "Design lessons",
       "Compare decisions across teams and see when each one stops paying off.",
     ) +
     `<form id="lesson-filters" class="toolbar"><select id="lesson-year" aria-label="Lesson season">${years()}</select><input id="lesson-query" aria-label="Find a design lesson" placeholder="Try transfer, service access, or defense" value="${esc(WB.lessonQuery)}"><button class="btn">Apply</button></form>
@@ -379,7 +379,7 @@ bench = function () {
   const view = rows.slice(30 * WB.benchmarkPage, 30 * (WB.benchmarkPage + 1));
   $("#view").innerHTML =
     heading(
-      "Performance benchmarks.",
+      "Performance benchmarks",
       "Compare alliance output by event stage and individual EPA in separate columns.",
     ) +
     `<form id="benchmark-filters" class="toolbar"><select id="benchmark-year" aria-label="Season">${years()}</select><select id="benchmark-type" aria-label="Event type"><option value="">All event types</option>${[
@@ -425,5 +425,5 @@ agent = function () {
       "Agent entry point.",
       "Retrieve full robot packets and carry their source limits into the recommendation.",
     ) +
-    `<section class="panel"><h2>Run the design investigation.</h2><p>Use the local launcher to restore the embedded corpus. Give it the actual manual and a design brief. It runs four research stages and produces recommendation.md.</p><div class="actions"><button class="btn primary" onclick="showSetup()">Set up the local workspace</button><button class="btn" onclick="tab('create')">Prepare the design brief</button></div></section><div class="entry-cards"><section class="panel"><h2>Read the full packet.</h2><pre>python scripts/query_agent.py packet 2018-254\npython scripts/query_agent.py search Lockdown --kind dossier_review\npython scripts/query_agent.py images --robot 2026-4414</pre><p>Read AGENTS.md, the game chapter and the team design doctrine first. Open source images at the correct robot version and compare complete architectures.</p></section><section class="panel"><h2>Research coverage</h2><p>${m.counts.robot_packets} robot packets · ${m.counts.deep_dossier_reviews || 0} expanded reviews · ${DB.benchmarks.length} event benchmarks.</p><details><summary>Machine-readable manifest</summary><pre style="overflow:auto;max-height:420px">${esc(JSON.stringify(m, null, 2))}</pre></details></section></div>`;
+    `<section class="panel"><h2>Run the design investigation</h2><p>Use the local launcher to restore the embedded corpus. Give it the actual manual and a design brief. It runs four research stages and produces recommendation.md.</p><div class="actions"><button class="btn primary" onclick="showSetup()">Set up the local workspace</button><button class="btn" onclick="tab('create')">Prepare the design brief</button></div></section><div class="entry-cards"><section class="panel"><h2>Read the full packet</h2><pre>python scripts/query_agent.py packet 2018-254\npython scripts/query_agent.py search Lockdown --kind dossier_review\npython scripts/query_agent.py images --robot 2026-4414</pre><p>Read AGENTS.md, the game chapter and the team design doctrine first. Open source images at the correct robot version and compare complete architectures.</p></section><section class="panel"><h2>Research coverage</h2><p>${m.counts.robot_packets} robot packets · ${m.counts.deep_dossier_reviews || 0} expanded reviews · ${DB.benchmarks.length} event benchmarks.</p><details><summary>Machine-readable manifest</summary><pre style="overflow:auto;max-height:420px">${esc(JSON.stringify(m, null, 2))}</pre></details></section></div>`;
 };

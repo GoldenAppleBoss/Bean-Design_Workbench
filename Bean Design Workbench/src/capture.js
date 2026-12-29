@@ -86,7 +86,7 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
  function viewer(k){
   const shot=k==='Shot',url=files[k+'.html'].url
   return `<iframe title="Lowline C2 ${k} cycle" src="${url}" allowfullscreen></iframe>
-  <div class="rl-row"><p>${shot?'Choose Gate detail and ¼× to watch the orange rollers meter the last pair. Red stops close before the robot brakes.':'Press Play for a 4.45 s target after alignment. Try Lost grip signal to see the controller withhold the lift.'}</p><a class="btn" target="_blank" rel="noopener" href="${url}">Expand ↗</a></div>
+  <div class="rl-row"><p>${shot?'Choose Gate detail and ¼× to watch the orange rollers meter the last pair. Red stops close before the robot brakes.':'Press Play for a 4.45 s target after alignment. Try Lost grip signal to see the controller withhold the lift.'}</p><a class="btn" target="_blank" rel="noopener" href="${url}">Expand<i class="ic ic-out" aria-hidden="true"></i></a></div>
   ${shot?`<p>Scripted pickup and indexing. Select <button class="btn" onclick="CaptureStudy.show(1)">Compare loads</button> to compare stopping distance and gate loads under different conditions.</p>`:climbInfo()}`
  }
  function climbInfo(){return `<div class="rl-grid"><article><h3>Where the time went</h3>
@@ -106,7 +106,7 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
  <label><input id="q-free" type="checkbox" checked> Free rolling during carry</label>
  </div><div id="cap-results" aria-live="polite"></div></article>
  <article><h3>Open lane vs. closed stops</h3><p>Overhead view of braking after capture. The belt runs from the inlet on the right to the shooter on the left. Load a single ball to see the longest run-up.</p>
- <svg id="cap-svg" viewBox="0 0 460 295" role="img" aria-label="Open and retained ball positions" style="display:block;width:100%;border-radius:12px;background:#eef4f6"></svg>
+ <svg id="cap-svg" viewBox="0 0 460 295" role="img" aria-label="Open and retained ball positions" style="display:block;width:100%;border-radius:12px;background:var(--stage)"></svg>
  <div class="rl-row"><button class="btn" id="q-play">Replay at ¼×</button><input type="range" min="0" max="1000" value="1000" aria-label="Braking time" style="flex:1;min-width:65px" id="q-t"><b id="q-clock"></b></div><p id="cap-impact"></p><h3>Bounce in a 1.5 m radius turn</h3>
  <label>Upward speed <input type="range" min="0" max="2" step=".1" id="q-k" value="1.5"> <strong id="q-up"></strong></label>
  <p id="cap-up"></p></article></div>
@@ -129,7 +129,7 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
    const v=num('v'),a=num('a'),mu=num('mu'),pre=num('pre'),c=captureDemand(v,pre,mu),run=closed=>carryCase(v,a,num('n'),num('d'),closed,q('free').checked?0:.8)
    open=run(false);closed=run(true);T=closed.history[closed.history.length-1].t
    for(let [k,r] of Object.entries({v:v.toFixed(1)+' m/s',a:a+' m/s²',mu:mu.toFixed(2),pre:pre+' N'}))$('#val-'+k).textContent=r
-   $('#cap-results').innerHTML=`<strong style="font-size:21px;color:${c.usable?'var(--aqua)':'#dc6943'}">${c.usable?'Inside force budget':'Reduce entry speed'}</strong><p>${c.mm.toFixed(1)} mm to stop · 75 mm available<br>${c.N.toFixed(1)} N required · ${c.grip.toFixed(1)} N available<br>Calculated ceiling ${c.ceiling.toFixed(2)} m/s</p>`
+   $('#cap-results').innerHTML=`<strong style="font-size:20px;color:${c.usable?'var(--aqua)':'var(--amber)'}">${c.usable?'Inside force budget':'Reduce entry speed'}</strong><p>${c.mm.toFixed(1)} mm to stop · 75 mm available<br>${c.N.toFixed(1)} N required · ${c.grip.toFixed(1)} N available<br>Calculated ceiling ${c.ceiling.toFixed(2)} m/s</p>`
    $('#cap-impact').textContent='Closed gate peak '+closed.maxLoad.toFixed(1)+' N · modeled compression '+closed.mm.toFixed(1)+' mm. '+(open.escaped?'The open lane crossed its boundary.':'The open lane stayed inside its boundaries.')
    const bounce=bounceCase(v,num('k')),free=bounceCase(v,num('k'),1.5,false)
    q('up').textContent=num('k').toFixed(1)+' m/s'

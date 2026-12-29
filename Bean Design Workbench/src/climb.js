@@ -25,7 +25,7 @@ const ClimbStudy = (() => {
   const viewer = (
     k,
   ) => `<iframe title="Lowline C ${k} cycle" src="${files[k].url}" allowfullscreen></iframe>
- <div class="rl-row"><p>${k === "Climb" ? "Play the 12 s sequence. Select Grip, then Jaws for a close look. The blue pad is a fit assumption." : "Try Worn at 2,310 rpm, compare 2,400 rpm or stop the feed. Choose Feed cutaway to see the handoff."}</p><a class="btn" target="_blank" rel="noopener" href="${files[k].url}">Expand ↗</a></div>`;
+ <div class="rl-row"><p>${k === "Climb" ? "Play the 12 s sequence. Select Grip, then Jaws for a close look. The blue pad is a fit assumption." : "Try Worn at 2,310 rpm, compare 2,400 rpm or stop the feed. Choose Feed cutaway to see the handoff."}</p><a class="btn" target="_blank" rel="noopener" href="${files[k].url}">Expand<i class="ic ic-out" aria-hidden="true"></i></a></div>`;
   function engineering() {
     return `<div class="rl-grid">
  <article><h3>Where the ball goes</h3><p>Each reversible belt holds three 7″ bubbles at 13.8″ center height. A 2.26″ kicker feeds the rear bubble into the gap between the drums. Only the last 3.75″ of travel inclines at 30°, raising the center 1.88″. The other five stay low.</p><p>One X60 drives each full-width shaft directly. The two shafts counter-rotate so both tire surfaces carry the ball up and back. Matching surface speed aims to reduce added spin. The chassis shifts 8.5″ to aim the other lane. A shared shaft makes recovery after each shot important.</p>
