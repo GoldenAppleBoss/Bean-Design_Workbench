@@ -42,7 +42,7 @@ assert.ok(text(bundle['START-HERE.txt']).includes('evidence_checks'));
 const next=JSON.parse(text(bundle['map/NEXT.json']));
 assert.equal(JSON.parse(text(bundle['map/matrix.json'])).pass,2);
 assert.equal(JSON.parse(text(bundle['map/current.json'])).tasks[0].rules[0],'bulk');
-assert.equal(next.counts.packets,144);assert.equal(next.counts.tasks,2);
+assert.equal(next.counts.packets,DB.robots.length);assert.equal(next.counts.tasks,2);
 for(const f of next.read)assert.ok(bundle[f],f);
 for(const row of text(bundle['map/queue.jsonl']).split('\n').map(x=>JSON.parse(x))){
  assert.equal(row.bytes,bundle[row.file].length);assert.ok(row.bytes<=4608);
