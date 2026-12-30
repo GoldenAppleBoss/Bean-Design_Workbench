@@ -183,7 +183,7 @@ export class TurretMatch extends BeforeCore{
   if(retry)b.action=retry==='back'?'Regrip Seed':retry==='pull'?'Intake retry':
    retry==='meter'?'Meter transfer':'Intake stalled · Q / LB'
   if(b.r2.seeds.some(p=>p.x>.28))b.mouthTo=1
-  if(b.mouthTo){
+  if(!b.live&&b.mouthTo){
    // With a Seed in the shared lift, meter the head and keep the
    // deployed approach available at 1 m/s. Retain the folding limit.
    const slow=retry==='back'||retry==='pull'||b.r2Reverse
@@ -194,7 +194,7 @@ export class TurretMatch extends BeforeCore{
   // chassis acceleration (including collisions) still enters the solver.
   // Step from the last request, since the wheels close only part of each
   // step. Restart from the measured speed when a hit leaves them far apart.
-  if(b.load){
+  if(!b.live&&b.load){
    const last=b.r2Ramp,from=last&&hypot(last.x-b.vx,last.y-b.vy)<.14?last:{x:b.vx,y:b.vy}
    const dx=b.requestX-from.x,dy=b.requestY-from.y,v=hypot(dx,dy),step=dt*2.5
    if(v>step){b.requestX=from.x+step*dx/v;b.requestY=from.y+step*dy/v}

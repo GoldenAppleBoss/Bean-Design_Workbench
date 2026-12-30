@@ -1,0 +1,13 @@
+┌─────────┬────────────────┬──────────────────────┬───────┬────────┬────────┬───────┬───────┬──────┬───────┬──────────┬──────────┬───────────┐
+│ (index) │ kind           │ name                 │ ticks │ sprint │ loaded │ yaw   │ shots │ hits │ fault │ maxAccel │ captures │ phase     │
+├─────────┼────────────────┼──────────────────────┼───────┼────────┼────────┼───────┼───────┼──────┼───────┼──────────┼──────────┼───────────┤
+│ 0       │ 'six-robot'    │ 'keyboard teleop'    │ 118   │ 4.35   │ 0      │ 2.736 │ 0     │ 0    │ null  │          │          │           │
+│ 1       │ 'control'      │ 'steady moving pair' │ 358   │ 0.864  │ 0.864  │ 0.002 │ 2     │ 2    │ null  │          │          │           │
+│ 2       │ 'pickup'       │ 'full drive'         │ 104   │ 4.35   │ 4.35   │ 0     │ 0     │ 0    │ null  │ 11.315   │ 2        │           │
+│ 3       │ 'inputs'       │ 'mixed controls'     │ 15    │ 0.327  │ 0      │ 1.383 │ 0     │ 0    │ null  │          │          │           │
+│ 4       │ 'stress'       │ 'loaded cut'         │ 363   │ 4.349  │ 4.349  │ 2.206 │ 0     │ 0    │ null  │          │          │           │
+│ 5       │ 'disturb feed' │ 'positive yaw'       │ 357   │ 3.283  │ 3.283  │ 2.732 │ 0     │ 0    │ null  │          │          │ 'Holding' │
+│ 6       │ 'disturb feed' │ 'negative yaw'       │ 357   │ 3.283  │ 3.283  │ 2.732 │ 0     │ 0    │ null  │          │          │ 'Holding' │
+│ 7       │ 'disturb feed' │ 'brake and reverse'  │ 357   │ 3.584  │ 3.584  │ 0     │ 0     │ 0    │ null  │          │          │ 'Feeding' │
+└─────────┴────────────────┴──────────────────────┴───────┴────────┴────────┴───────┴───────┴──────┴───────┴──────────┴──────────┴───────────┘
+Full-stick disturbances test command routing only. Faults and misses are not successful shots.

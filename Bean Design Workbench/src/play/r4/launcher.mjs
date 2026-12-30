@@ -1,7 +1,14 @@
-// BioTurret R4B live shooter. Only the calibration table is precomputed.
+// BioTurret R4F live shooter. Only the calibration table is precomputed.
 // Actual cargo comes from the lower rollers. Keep turret state across field pieces.
 export { goals, advance, hub, pivot } from "./trajectory.mjs";
 export { stepShot, rotationFor } from "./bioturret-flight.mjs";
+// Additional 178 g endpoint from the same motor-limited contact bench.
+// Keep the 170 g endpoint. Heavy or uncertain reads retain the entire band.
+import endpoint from "./turn-calibration.json" with { type: "json" };
+const lightRows = C.rows.map((row, i) => ({
+  ...row,
+  ks: [row.ks[0], endpoint[i]],
+}));
 export const parkYaw = (94.8 * Math.PI) / 180;
 import { axial } from "./contact.mjs";
 import { feed, yaw, ratio as yawRatio, amps, rev, gear } from "./hardware.mjs";
@@ -216,6 +223,14 @@ export function accept(h, b, seed) {
   )
     throw Error("Invalid Seed handoff");
   h.ctrl = { prev, next, vobs, I, req };
+  // Horizontal receivers support vertical load through normal and
+  // tangential contact. This estimates that load only in a measured,
+  // centered hold. Calibrate height, wheel feedback and slip on hardware.
+  const w = seed.weigh;
+  const est = w ? w.sum / w.n : NaN;
+  const std = w ? sqrt(max(0, w.sq / w.n - est * est)) : NaN;
+  h.light = w?.n >= 10 && est > 0.16 && est <= 0.171 && std < 0.02;
+  h.reactionEstimate = w ? { samples: w.n, mass: est, scatter: std } : null;
   // Keep the same power limit when the guide must push a full-width offset.
   h.lowHandoff = abs(seed.y) > 0.003;
   s.dur = h.lowHandoff ? 0.625 : C.setup.dur;
@@ -248,6 +263,7 @@ export function accept(h, b, seed) {
   h.attempt = 0;
   h.since = 0;
   h.upperGap = h.lowerGap = 1;
+  h.floor = 0;
   h.free = 0;
   h.coast = 0;
   h.worstError = 0;
@@ -290,6 +306,7 @@ export function recommend(h, b, g, command) {
     h.attempt = t;
     invalidate(h, "Preparing");
   }
+  const rows = h.light && abs(b.omega) > 0.045 ? lightRows : C.rows;
   const interrupted = blocked(b, g);
   // Keep a reserve for changing pose during feed in addition to the
   // ballistic margins for both masses. These are planner assumptions.
@@ -359,11 +376,11 @@ export function recommend(h, b, g, command) {
     passive();
     return invalidate(h, interrupted);
   }
-  if (h.plan?.g !== g) h.plan = null;
+  if (h.plan?.g !== g || h.headTarget !== h.plan?.heading) h.plan = null;
   if (!h.plan && t + 1e-7 >= h.attempt) {
     h.attempt = t + 0.05;
     // With dual contact confirmed before guide closure the axes have
-    // already been accelerating together. Reserve 120 ms to settle.
+    // already been accelerating together. Reserve 100 ms to settle.
     // Only the search time changes. All measured release gates still apply.
     // Only spend the extra compute when a coarse search interval
     // moves the robot by more than a Seed radius.
@@ -386,21 +403,31 @@ export function recommend(h, b, g, command) {
           ? s.dur +
             (preferExtraSettle && abs(sin(gripFinal)) > 0.95 ? 1.55 : 1.2)
           : 0;
-      return d + 1e-7 >= max(delay + (concurrent ? 0.12 : 0.15), settle - t);
+      return d + 1e-7 >= max(delay + (concurrent ? 0.1 : 0.15), settle - t);
     };
+    // Schedule on controller ticks for the shorter turning window. Leave
+    // an additional 10 mm of predicted clearance when using the load band.
+    // The live confirmation still uses measured chassis state and both
+    // calibration endpoints.
     // Reject short-lived grazing opportunities at the high error bound.
     const cfg = {
-      start: max(0.16, s.dur + (concurrent ? 0.12 : 0.16) - t),
+      start:
+        rows === lightRows
+          ? Math.ceil(60 * max(0.12, s.dur + 0.12 - t) - 1e-7) / 60
+          : max(0.16, s.dur + (concurrent ? 0.1 : 0.16) - t),
       end: 2.15,
-      step: concurrent ? 1 / 60 : 0.05,
-      reserve: max(0.06, touchdown + dynamicGuard),
+      step: concurrent || rows === lightRows ? 1 / 60 : 0.05,
+      reserve: max(
+        0.06,
+        touchdown + dynamicGuard + (rows === lightRows ? 0.01 : 0),
+      ),
     };
-    let k = search(b, g, C.rows, feasible, cfg);
+    let k = search(b, g, rows, feasible, cfg);
     if (!k && t < s.dur + 1.55) {
       // A closing window may still be usable with the normal dwell. Keep all
       // same live clearance checks and torque caps on this second search.
       preferExtraSettle = false;
-      k = search(b, g, C.rows, feasible, cfg);
+      k = search(b, g, rows, feasible, cfg);
     }
     if (k) {
       if (h.manual) {
@@ -421,16 +448,25 @@ export function recommend(h, b, g, command) {
   if (
     !h.manual &&
     abs(b.omega) > 0.045 &&
-    remain > 0.24 &&
+    remain > (rows === lightRows ? 0.15 : 0.24) &&
     remain < 0.6 &&
     t >= (h.trimAfter ?? 0)
   ) {
-    h.trimAfter = t + 0.1;
+    h.trimAfter = t + (rows === lightRows ? 0.033 : 0.1);
     const pose = advance(b, remain);
-    const better = solve(pose, g, C.rows, {
+    // The IMU angular acceleration typically changes during a slew.
+    // Project only a short continuation for the final bearing trim.
+    if (rows === lightRows && abs(b.alpha) > 0.08) {
+      const hold = min(0.09, remain);
+      const dw = hold * b.alpha;
+      pose.a += dw * (remain - hold / 2);
+      pose.omega += dw;
+    }
+    const better = solve(pose, g, rows, {
       reserve: max(
         touchdown + dynamicGuard,
-        confirm(pose, g, h.row, h.plan.heading) + 0.014,
+        confirm(pose, g, h.row, h.plan.heading) +
+          (rows === lightRows ? 0.006 : 0.014),
       ),
     });
     if (better && nearest(better, b, h)) {
@@ -441,7 +477,7 @@ export function recommend(h, b, g, command) {
           travelTime(grip, next),
           capSpeed(s, better) / 13000,
         ) +
-          0.15 <=
+          (rows === lightRows ? 0.065 : 0.15) <=
         remain
       ) {
         h.plan = { ...better, g, at: h.plan.at };
@@ -560,6 +596,11 @@ function envelope(h, b) {
     );
   const dx = p.x - pivot,
     dy = p.y;
+  // While reacquiring during a large azimuth change, a tilted Seed's
+  // low tip can approach the fixed index shaft before the head clears.
+  // Maintain a 2 mm buffer there instead of blindly lowering for the
+  // upper tires. Use the same conservative support as the safety check.
+  h.floor = 0;
   for (const side of [-1, 1]) {
     const x = lr * side * cos(b.a),
       y = lr * side * sin(b.a);
@@ -589,6 +630,7 @@ function envelope(h, b) {
         innerGap = max(innerGap, g);
       }
     }
+    h.floor = max(h.floor, p.z + (0.002 - innerGap) / 0.92);
     if (h.lowerGap > innerGap) {
       h.lowWhen = h.t;
       h.lowZ = h.p.z;
@@ -651,6 +693,10 @@ function tick(h, b, dt) {
   // When the cable stop precludes co-turning, let the upper cross first.
   // Draw down for upper clearance, then lift over the final fixed shaft.
   const crossing = h.headTarget < -PI / 2 + 0.015;
+  // Follow measured head acceleration only during torque clipping or
+  // recapture. The lower servo still sees the complete shaft load,
+  // inertia, traction ceiling and available torque at its own speed.
+  const priorVelocity = head.v;
   const common = bridge(h, b.alpha ?? 0);
   servo(head, h.headTarget, dt, b.alpha ?? 0, h.disabled, common);
   servo(
@@ -661,17 +707,64 @@ function tick(h, b, dt) {
     dt,
     b.alpha ?? 0,
     h.disabled,
-    common,
+    common !== null || h.fire?.brakeAt != null
+      ? (head.v - priorVelocity) / dt +
+          (b.alpha ?? 0) +
+          (head.q - head.v * dt - grip.q + h.gripGoal - h.headTarget) * 3600 +
+          (priorVelocity - grip.v) * 120
+      : common,
   );
   h.twist[0] = max(h.twist[0], abs(head.q));
   h.twist[1] = max(h.twist[1], abs(grip.q));
   h.twist[2] = max(h.twist[2], abs(head.q - grip.q));
   if (max(...h.twist) > PI + 1e-6) return fail(h, "Cable stop");
+  // The first roll of the lower grips is still reversible. Under an IMU
+  // transient brake both drives while the Seed remains on the lower pair.
+  // Never retract across the upper wheels or reseat by assignment.
+  if (
+    h.fire &&
+    !h.disabled &&
+    p.mask & 8 &&
+    !p.entry &&
+    !p.contactBits &&
+    t - h.fire.feed < 0.025 &&
+    (hypot(b.ax, b.ay) > 1.5 || abs(b.alpha) > 8)
+  ) {
+    h.fire.brakeAt ??= t;
+    h.reason = "Braking receiver";
+  }
+  if (h.fire?.brakeAt != null && !h.disabled && !(h.n % 12)) {
+    const quiet =
+      hypot(b.ax, b.ay) < 1 && abs(b.alpha) < 1 && abs(b.omega) < 0.95;
+    const seated =
+      p.mask & 8 &&
+      !p.entry &&
+      !p.contactBits &&
+      abs(p.vz) < 0.04 &&
+      abs(p.z - 0.4) < 0.003 &&
+      abs(p.pitch) < 0.07;
+    ctrl.req = cap((0.395 - p.z) * 40 - 0.25 * p.vz, 1);
+    if (seated && t - h.fire.brakeAt > (abs(b.omega) > 0.95 ? 0.22 : 0.45)) {
+      // A prolonged turn or full-stick reversal needs a fresh solution.
+      // Keep the same gripped Seed, all motor states and the live chassis.
+      h.fire = null;
+      h.phase = "Holding";
+      h.attempt = t + 0.05;
+      invalidate(h, "Reacquiring");
+    } else if (seated && quiet) {
+      delete h.fire.brakeAt;
+      h.reason = "Feeding";
+    }
+  }
   const held = !h.fire;
   const a = b.a + (held ? grip.q + PI / 2 : head.q + PI);
   s.time = t;
   s.turretYaw = a - PI;
   s.headRate = b.omega + (held ? grip.v : head.v);
+  // Until the Seed clears the receiving tires and tip fences, retain
+  // the actual lower axis even if its symmetric orientation differs by π.
+  s.gripYaw = held ? undefined : b.a + grip.q + PI / 2;
+  s.gripRate = b.omega + grip.v;
   s.gripOnly = held;
   s.state = held ? "hold" : "fire";
   s.reaction = 0;
@@ -693,16 +786,20 @@ function tick(h, b, dt) {
     // Lower the gripped Seed only while its tilted end can approach an upper tire.
     const prior =
       C.setup.ref -
-      (C.setup.ref - 0.395) * low +
+      (C.setup.ref - 0.395 + min(0.002, max(0, h.peakOff - 0.012) * 0.4)) *
+        low +
       raise -
       (draw ? C.setup.draw : 0);
     const upperRisk =
       (h.lowHandoff || (!draw && abs(p.pitch) > 0.075)) &&
       abs(sin(head.q - grip.q)) < 0.86;
     const err =
-      (upperRisk
-        ? max(0.391, prior - 0.09 * max(0, abs(p.pitch) - 0.075))
-        : prior) - z;
+      max(
+        crossing && head.q - grip.q > -0.58 ? h.floor : 0,
+        upperRisk
+          ? max(0.391, prior - 0.09 * max(0, abs(p.pitch) - 0.075))
+          : prior,
+      ) - z;
     ctrl.vobs += (z - ctrl.prev - 0.005 * ctrl.vobs) / 0.017;
     ctrl.prev = z;
     if (abs(err) < 0.009) ctrl.I = cap(ctrl.I + 20 * err * 0.005, 0.04);
@@ -823,7 +920,7 @@ function drive(h, dt, held, empty = false, cmd = {}) {
             ? C.setup.high
             : 0
         : i < 2
-          ? held
+          ? held || h.fire?.brakeAt != null
             ? ctrl.req
             : C.setup.low
           : C.setup.high;

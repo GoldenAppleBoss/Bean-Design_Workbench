@@ -46,8 +46,37 @@
   const label=button.textContent
   button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Preparing...'
   try{
-   if(id==='bioturret'||id==='bioturret-fixed'){
-    const name='BioTurret-R2-'+(id==='bioturret'?'yaw':'fixed')+'.step'
+   if(id==='bioturret'){
+    const base=new URL('../play/bioturret-r4/step/',root)
+    const read=async name=>{
+     const r=await fetch(new URL(name,base))
+     if(!r.ok)throw Error(name+' is unavailable')
+     return r
+    }
+    const manifest=await (await read('manifest.json')).json()
+    if(!/^BioTurret-R[0-9A-Z]+\.step\.gz$/.test(manifest.name))throw Error('Unexpected BioTurret export')
+    const parts=[]
+    for(const file of manifest.files){
+     if(!/^[a-f0-9]+\.bin$/.test(file.name))throw Error('Invalid STEP part')
+     button.textContent='Downloading '+(parts.length+1)+' / '+manifest.files.length
+     const data=await (await read(file.name)).arrayBuffer()
+     if(data.byteLength!==file.bytes)throw Error('Incomplete STEP part')
+     if(globalThis.crypto?.subtle){
+      const digest=await crypto.subtle.digest('SHA-256',data)
+      if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==file.sha256)throw Error('STEP part failed verification')
+     }
+     parts.push(data)
+    }
+    const blob=new Blob(parts,{type:'application/gzip'})
+    if(blob.size!==manifest.bytes)throw Error('Incomplete STEP file')
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob);a.download=manifest.name
+    document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    return
+   }
+   if(id==='bioturret-r2'||id==='bioturret-fixed'){
+    const name='BioTurret-R2-'+(id==='bioturret-r2'?'yaw':'fixed')+'.step'
     const {assembly}=await import(new URL('biobean.mjs?v=67',root).href)
     const output=await assembly(new URL('../play/'+name+'.json',root),button)
     const a=document.createElement('a')

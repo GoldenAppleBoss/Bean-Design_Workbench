@@ -1,12 +1,16 @@
-# BioTurret R4B
+# BioTurret R4F
 
-**Simulation prototype.** The model comes to **114.939 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 28 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
+**Simulation prototype.** The model comes to **114.689 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 141 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
 
 ![BioTurret assembly with printed Barn panels](viewer/evidence/full-assembly.png)
 
 ## Match play
 
-Open the [live R4B](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** collects two floor Seeds and fires at 2.175 m/s. Replay the [half-speed crossing](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=crossing) to see both exits. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) also offers the 0.62 m/s sweep for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
+Open the [live R4F](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** collects two floor Seeds and fires at 2.175 m/s. Replay the [half-speed crossing](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=crossing) to see both exits. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) also offers the 0.62 m/s sweep for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
+
+## Roller intake
+
+Select **Full-speed pickup** to test the two-Seed queue at 4.35 m/s. See [the five roller axes and vendor parts](host/light/revision/README.md), [fit review](host/light/revision/ty.md) and [live results and limits](playground.md). The R4B directory name stays stable for existing links. Late abrupt reversals can still foul the bore once feed is committed.
 
 ## Transfer drive
 
@@ -16,7 +20,7 @@ Read the [independent fit review](audit/FINAL.md) and [installation notes](cad/r
 
 ## Engineering viewer
 
-Start the Workbench server and select **Playground → beforeCore → BioTurret R4B**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,431 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 15 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
+Start the Workbench server and select **Playground → beforeCore → BioTurret R4F**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,472 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 15 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
 
 In the assembly viewer, open **Shoot on the move** for a separate calibration trial. Drive east with D, press Z to prefire, then hold Space and keep moving. On an Xbox controller use the left stick, B and RT. Try the direct-aim control on the same crossing. R resets the trial. The [moving-shot model](aim/README.md) starts with one seated Seed. The separate replay shows a stationary transfer. The existing match robot and fixed-shooter fallback retain their earlier physics and geometry. The isolated calibration trial omits the match intake and Barn sequence.
 
@@ -24,11 +28,13 @@ In the assembly viewer, open **Shoot on the move** for a separate calibration tr
 
 The projected Seed profile is 254 × 147.32 mm. A 7-inch bore cannot take it broadside. Turning it vertical below the bore competes with the battery and index shafts. Team 254's 2022 Sideways through-bearing arrangement motivated the 12-inch opening. The lower register can turn independently, so the launcher can stay on target while receiving a Seed. A real cable loop still has finite travel.
 
-The Robot Library examples from 6800 and 6329 separate transport and release. R4B drives the two index shafts mechanically from the powered bend with 15-to-36 gearing. This removes two independently powered branches. The contact model reflects the separate tread speeds and reaction loads. The upper stage keeps the 604-inspired three-wheel geometry. Paired driven rollers replace the passive ramp. Two 25 mm parallel links at each tip carry flat fences from a 292 mm opening to 254 mm over 0.50 s. [Register dimensions](centering/README.md) and [the contact integrator](feed/barrel-test.mjs) show the actual motion. The guides exert forces on the Seed. The simulation does not move it to the center by assigning a new position.
+The Robot Library examples from 6800 and 6329 separate transport and release. R4F drives the two index shafts mechanically from the powered bend with 15-to-36 gearing. This removes two independently powered branches. The contact model reflects the separate tread speeds and reaction loads. The upper stage keeps the 604-inspired three-wheel geometry. Paired driven rollers replace the passive ramp. Two 25 mm parallel links at each tip carry flat fences from a 292 mm opening to 254 mm over 0.50 s. [Register dimensions](centering/README.md) and [the contact integrator](feed/barrel-test.mjs) show the actual motion. The guides exert forces on the Seed. The simulation does not move it to the center by assigning a new position.
 
 The angular lead calculation uses the offset pivot, robot velocity, estimated release delay and a predicted Silo crossing. The 4414 Hightide precedent informed the launch table and clearance checks. The [controls and experiments](aim/README.md) describe the differences and limits. The flight model includes drag, lift and changing orientation. Foam properties, friction and aerodynamic coefficients remain estimates.
 
-## Verification
+## Earlier component verification
+
+These fixtures exercise the original component benches. Use [the R4F report](playground.md) for the current intake, match and driver tests.
 
 | Check | Result |
 |---|---|
@@ -49,7 +55,7 @@ The full travel of the viewer slider is separate from the set of actual firing a
 
 ## Mass and power
 
-The [verification ledger](verification.json) totals 50,684.918 g of modeled dry hardware, including 418.275 g of 1/16-inch polycarbonate sponsor panels and attachment allowances. Battery and bumpers are excluded. An additional 745 g covers power leads, 150 g covers CAN and low-current harnesses, 150 g covers feedback, 255 g covers security and finishing hardware, and 88 g covers two [REV Servo Hubs](https://www.revrobotics.com/rev-11-1855/). Hubs, wiring, sensing and strain relief are budgeted. Their installation and cable sweep still need physical layout.
+The [verification ledger](verification.json) totals 50,634.192 g of modeled dry hardware, including 418.275 g of 1/16-inch polycarbonate sponsor panels and attachment allowances. Battery and bumpers are excluded. An additional 745 g covers power leads, 150 g covers CAN and low-current harnesses, 150 g covers feedback, 255 g covers security and finishing hardware, and 88 g covers two [REV Servo Hubs](https://www.revrobotics.com/rev-11-1855/). Hubs, wiring, sensing and strain relief are budgeted. Their installation and cable sweep still need physical layout.
 
 | [REV PDH](https://www.revrobotics.com/rev-11-1850/) outputs | Proposed loads |
 |---|---|

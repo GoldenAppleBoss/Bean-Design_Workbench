@@ -1249,8 +1249,8 @@ ID,Name,g,Kind,Modes,Role,Channel,SKU,Basis
 7732,Reduction side plate,25.419,robot,aim fixed,passive,,,frame/coverage.csv 7732
 7733,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7733
 7734,Flanged bearing,9.98,robot,aim fixed,passive,,,frame/coverage.csv 7734
-5011,Receiver belt envelope,85.73,robot,aim fixed,passive,,,frame/coverage.csv 5011
-5015,Receiver belt envelope,85.73,robot,aim fixed,passive,,,frame/coverage.csv 5015
+5011,Receiver belt envelope,85.73,robot,aim fixed,passive,,,"Installed receiver belt, 229.81 mm centers, 36T and 24T nominal. 122T HTD 5 mm pitch estimate. Confirm measured wrap, actual stock and tension."
+5015,Receiver belt envelope,85.73,robot,aim fixed,passive,,,"Installed receiver belt, 229.81 mm centers, 36T and 24T nominal. 122T HTD 5 mm pitch estimate. Confirm measured wrap, actual stock and tension."
 5029,Magazine web,107.86485,robot,aim fixed,passive,,,frame/coverage.csv 5029
 5036,Magazine polycarbonate,45.162778,robot,aim fixed,passive,,,frame/coverage.csv 5036
 5077,Entry ToF,20.0,robot,aim fixed,passive,,,frame/coverage.csv 5077
@@ -1267,54 +1267,14 @@ ToF-post0,Entry post 10-32 flat head 0,3.2,robot,aim fixed,passive,,,frame/cover
 ToF-post1,Entry post 10-32 flat head 1,3.2,robot,aim fixed,passive,,,frame/coverage.csv ToF-post1
 ToF-screw201.3,Entry ToF M2.5 x 17 trimmed SHCS envelope 201.3,0.748305,robot,aim fixed,passive,,,frame/coverage.csv ToF-screw201.3
 ToF-screw226.7,Entry ToF M2.5 x 17 trimmed SHCS envelope 226.7,0.748305,robot,aim fixed,passive,,,frame/coverage.csv ToF-screw226.7
-rigid-1,L Rigid upper bearing rail,75.374992,robot,aim fixed,passive,,,frame/coverage.csv rigid-1
-rigid-2,L E 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-2
-rigid-3,L E inner race spacer,0.731598,robot,aim fixed,passive,,,frame/coverage.csv rigid-3
-rigid-4,L C 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-4
-rigid-5,L C inner race spacer,0.292639,robot,aim fixed,passive,,,frame/coverage.csv rigid-5
-rigid-6,L H 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-6
-rigid-7,L H inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-7
-rigid-8,L W 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-8
-rigid-9,L W inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-9
-rigid-10,L W outer bearing spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-10
+rigid-1,L Drive bearing rail,83.77288,robot,aim fixed,passive,,,"R4F roller head, 6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace."
 rigid-11,L Receiver bulkhead,43.043558,robot,aim fixed,passive,,,frame/coverage.csv rigid-11
 rigid-12,L Receiver 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-12
-rigid-13,R Rigid upper bearing rail,73.383892,robot,aim fixed,passive,,,frame/coverage.csv rigid-13
-rigid-14,R E 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-14
-rigid-15,R E inner race spacer,0.731598,robot,aim fixed,passive,,,frame/coverage.csv rigid-15
-rigid-16,R C 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-16
-rigid-17,R C inner race spacer,0.292639,robot,aim fixed,passive,,,frame/coverage.csv rigid-17
-rigid-18,R H 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-18
-rigid-19,R H inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-19
-rigid-20,R W 6900 bearing seat 10x22x6,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-20
-rigid-21,R W inner race spacer,0.14632,robot,aim fixed,passive,,,frame/coverage.csv rigid-21
-rigid-22,R W outer bearing spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-22
+rigid-13,R Drive bearing rail,83.77288,robot,aim fixed,passive,,,"R4F roller head, 6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace."
 rigid-23,R Receiver bulkhead,43.043558,robot,aim fixed,passive,,,frame/coverage.csv rigid-23
 rigid-24,R Receiver 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-24
-rigid-25,Return idler W,42.375687,robot,aim fixed,passive,,,frame/coverage.csv rigid-25
-rigid-26,E M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-26
-rigid-27,E M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-27
-rigid-28,E tapped axle,36.775394,robot,aim fixed,passive,,,frame/coverage.csv rigid-28
-rigid-29,C M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-29
-rigid-30,C M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-30
-rigid-31,C tapped axle,36.775394,robot,aim fixed,passive,,,frame/coverage.csv rigid-31
-rigid-32,Corner C,65.713322,robot,aim fixed,passive,,,frame/coverage.csv rigid-32
 rigid-33,L R shaft spacer,0.378602,robot,aim fixed,passive,,,frame/coverage.csv rigid-33
 rigid-34,R R shaft spacer,0.378602,robot,aim fixed,passive,,,frame/coverage.csv rigid-34
-rigid-35,Pickup belt -154,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-35
-rigid-36,Pickup belt -116,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-36
-rigid-37,Pickup belt -72,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-37
-rigid-38,Pickup belt -28,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-38
-rigid-39,Pickup belt 58,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-39
-rigid-40,Pickup belt 102,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-40
-rigid-41,Pickup belt 146,82.598751,robot,aim fixed,passive,,,frame/coverage.csv rigid-41
-rigid-42,Transfer belt -94,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-42
-rigid-43,Transfer belt -50,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-43
-rigid-44,Transfer belt 0,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-44
-rigid-45,Transfer belt 34,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-45
-rigid-46,Transfer belt 80,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-46
-rigid-47,Transfer belt 124,13.049178,robot,aim fixed,passive,,,frame/coverage.csv rigid-47
-rigid-48,Inboard return barrel,63.722809,robot,aim fixed,passive,,,frame/coverage.csv rigid-48
 rigid-49,Receiver traction roll,102.221349,robot,aim fixed,passive,,,frame/coverage.csv rigid-49
 rigid-50,Receiver D shaft,54.575088,robot,aim fixed,passive,,,frame/coverage.csv rigid-50
 rigid-51,Receiver 14T 3M pitch sheave,0.623325,robot,aim fixed,passive,,,frame/coverage.csv rigid-51
@@ -1504,10 +1464,10 @@ rigid-234,Lower transfer belt -92,6.56948,robot,aim fixed,passive,,,frame/covera
 rigid-235,Lower transfer belt 0,6.56948,robot,aim fixed,passive,,,frame/coverage.csv rigid-235
 rigid-236,Lower transfer belt 92,6.56948,robot,aim fixed,passive,,,frame/coverage.csv rigid-236
 rigid-237,N 228 inboard flanged bearing,31.468932,robot,aim fixed,passive,,,frame/coverage.csv rigid-237
-rigid-238,N tread,88.722875,robot,aim fixed,passive,,,frame/coverage.csv rigid-238
+rigid-238,N nose sleeve,173.891159,robot,aim fixed,passive,,,"R4F roller head, 3.175 mm silicone with a seat for the retained offset ring."
 rigid-239,N M3x5 flat head top,0.265374,robot,aim fixed,passive,,,frame/coverage.csv rigid-239
 rigid-240,N M3x5 flat head bottom,0.265374,robot,aim fixed,passive,,,frame/coverage.csv rigid-240
-rigid-241,N tube,90.19822,robot,aim fixed,passive,,,frame/coverage.csv rigid-241
+rigid-241,N shortened carbon tube,86.284454,robot,aim fixed,passive,,,"R4F roller head, Shortened for coaxial WCP drive. Bond right end over 7.625 mm overlap."
 rigid-242,N journal and sheave 1,111.334868,robot,aim fixed,passive,,,frame/coverage.csv rigid-242
 rigid-243,A donor 255 D extension,22.264682,robot,aim fixed,passive,,,frame/coverage.csv rigid-243
 rigid-244,A race spacer 0.95,0.317472,robot,aim fixed,passive,,,frame/coverage.csv rigid-244
@@ -1642,10 +1602,7 @@ rigid-372,2910 � 247,19.591597,robot,aim fixed,passive,,,frame/coverage.csv rigi
 rigid-373,2910 � 248,19.591597,robot,aim fixed,passive,,,frame/coverage.csv rigid-373
 rigid-374,2910 � 252,2.63251,robot,aim fixed,passive,,,frame/coverage.csv rigid-374
 rigid-375,2910 � 261,1.316255,robot,aim fixed,passive,,,frame/coverage.csv rigid-375
-rigid-376,L Cross tube keyed cheek,90.409693,robot,aim fixed,passive,,,frame/coverage.csv rigid-376
-rigid-377,L H 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-377
-rigid-378,L H shaft spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-378
-rigid-379,L W 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-379
+rigid-376,L Brace socket bracket,37.735062,robot,aim fixed,passive,,,"R4F roller head, 6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace."
 rigid-380,L Magazine return guide,7.222042,robot,aim fixed,passive,,,frame/coverage.csv rigid-380
 rigid-381,L J leg,50.09445,robot,aim fixed,passive,,,frame/coverage.csv rigid-381
 rigid-382,L J bridge,17.982,robot,aim fixed,passive,,,frame/coverage.csv rigid-382
@@ -1659,10 +1616,7 @@ rigid-389,L M5 web screw 2,2.615275,robot,aim fixed,passive,,,frame/coverage.csv
 rigid-390,L M5 web head 2,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-390
 rigid-391,L M5 web nut 2,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-391
 rigid-392,L D 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-392
-rigid-393,R Cross tube keyed cheek,90.409693,robot,aim fixed,passive,,,frame/coverage.csv rigid-393
-rigid-394,R H 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-394
-rigid-395,R H shaft spacer,3.511672,robot,aim fixed,passive,,,frame/coverage.csv rigid-395
-rigid-396,R W 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-396
+rigid-393,R Brace socket bracket,37.735062,robot,aim fixed,passive,,,"R4F roller head, 6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace."
 rigid-397,R Magazine return guide,7.222042,robot,aim fixed,passive,,,frame/coverage.csv rigid-397
 rigid-398,R J leg,50.09445,robot,aim fixed,passive,,,frame/coverage.csv rigid-398
 rigid-399,R J bridge,17.982,robot,aim fixed,passive,,,frame/coverage.csv rigid-399
@@ -1676,39 +1630,126 @@ rigid-406,R M5 web screw 2,2.615275,robot,aim fixed,passive,,,frame/coverage.csv
 rigid-407,R M5 web head 2,2.227242,robot,aim fixed,passive,,,frame/coverage.csv rigid-407
 rigid-408,R M5 web nut 2,1.470812,robot,aim fixed,passive,,,frame/coverage.csv rigid-408
 rigid-409,R D 6900 bearing,14.205025,robot,aim fixed,passive,,,frame/coverage.csv rigid-409
-rigid-410,Transfer H,104.047211,robot,aim fixed,passive,,,frame/coverage.csv rigid-410
-rigid-411,H M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-411
-rigid-412,H M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-412
-rigid-413,H tapped axle,42.341904,robot,aim fixed,passive,,,frame/coverage.csv rigid-413
-rigid-414,W M4 retaining cap -1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-414
-rigid-415,W M4 retaining cap 1,3.268142,robot,aim fixed,passive,,,frame/coverage.csv rigid-415
-rigid-416,W tapped axle,42.341904,robot,aim fixed,passive,,,frame/coverage.csv rigid-416
 rigid-417,I sleeve 1,15.163221,robot,aim fixed,passive,,,frame/coverage.csv rigid-417
 rigid-418,I sleeve 2,15.163221,robot,aim fixed,passive,,,frame/coverage.csv rigid-418
 rigid-419,N offset,8.826682,robot,aim fixed,passive,,,frame/coverage.csv rigid-419
-rigid-420,N journal and sheave -1,64.958643,robot,aim fixed,passive,,,frame/coverage.csv rigid-420
+rigid-420,N turned drive journal,40.50934,robot,aim fixed,passive,,,"R4F roller head, Bore the WCP 24T core to 26 mm. Bond on the turned journal behind the right inboard bearing."
 rigid-421,Roller chain pitch envelope 246,47.540171,robot,aim fixed,passive,,,frame/coverage.csv rigid-421
 rigid-422,Roller chain pitch envelope 251,67.061914,robot,aim fixed,passive,,,frame/coverage.csv rigid-422
 rigid-423,Brace square end 1,43.149457,robot,aim fixed,passive,,,frame/coverage.csv rigid-423
 rigid-424,Brace transition 1,24.150279,robot,aim fixed,passive,,,frame/coverage.csv rigid-424
 rigid-425,Brace square end -1,43.149456,robot,aim fixed,passive,,,frame/coverage.csv rigid-425
-rigid-426,Brace transition -1,24.150279,robot,aim fixed,passive,,,frame/coverage.csv rigid-426
+rigid-426,Right brace end with belt relief,20.299253,robot,aim fixed,passive,,,"R4F roller head, 1.75 mm nominal strand relief on adapter beside N-A1."
 rigid-427,Brace tube,80.922416,robot,aim fixed,passive,,,frame/coverage.csv rigid-427
-rigid-428,L upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-428
-rigid-429,L upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-429
-rigid-430,L upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-430
-rigid-431,L upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-431
-rigid-432,L upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-432
-rigid-433,L upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-433
-rigid-434,L upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-434
-rigid-435,L upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-435
-rigid-436,R upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-436
-rigid-437,R upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-437
-rigid-438,R upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-438
-rigid-439,R upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-439
-rigid-440,R upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,frame/coverage.csv rigid-440
-rigid-441,R upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,frame/coverage.csv rigid-441
-rigid-442,R upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,frame/coverage.csv rigid-442
-rigid-443,R upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,frame/coverage.csv rigid-443
-rigid-444,L H interference hub,29.528965,robot,aim fixed,passive,,,frame/coverage.csv rigid-444
-rigid-445,R H interference hub,29.528965,robot,aim fixed,passive,,,frame/coverage.csv rigid-445
+rigid-428,L upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-429,L upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-430,L upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-431,L upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-432,L upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-433,L upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-434,L upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-435,L upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-436,R upper rail 0 24 mm distance tube,5.844644,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-437,R upper rail 0 M5x45 flat head,7.330519,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-438,R upper rail 0 M5 washer,0.443352,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-439,R upper rail 0 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-440,R upper rail 1 24 mm distance tube,5.844644,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-441,R upper rail 1 M5x45 flat head,7.330519,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-442,R upper rail 1 M5 washer,0.443352,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-443,R upper rail 1 M5 prevailing torque nut,1.404784,robot,aim fixed,passive,,,"R4F roller head, Original through joint repositioned on square socket."
+rigid-446,N outer bearing carrier,44.84889,robot,aim fixed,passive,,,"R4F roller head, Slip on after 24T. Bond the 26 mm bore to the journal. Retain the 2910 outer race."
+rigid-447,A1 drive roller,147.396772,robot,aim fixed,passive,,WCP-1272,"WCP-1272.step, 300 mm cut length of WCP aluminum round stock, deburr before bonding hubs."
+rigid-448,A1 PU cover,21.813422,robot,aim fixed,passive,,,"R4F roller head, Bonded 0.5 mm textured PU. Friction assumption requires coupon testing."
+rigid-449,A1 R roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-450,A1 R hub bushing,8.108708,robot,aim fixed,passive,,,"R4F roller head, Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register."
+rigid-451,A1 R flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-452,A1 R inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-453,A1 R outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-454,A1 R tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-455,A1 R retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-456,A1 R end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-457,A1 L roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-458,A1 L hub bushing,8.108708,robot,aim fixed,passive,,,"R4F roller head, Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register."
+rigid-459,A1 L flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-460,A1 L inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-461,A1 L outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-462,A1 L tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-463,A1 L retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-464,A1 L end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-465,C drive roller,120.821642,robot,aim fixed,passive,,WCP-1271,"WCP-1271.step, 300 mm cut length of WCP aluminum round stock, deburr before bonding hubs."
+rigid-466,C PU cover,18.222582,robot,aim fixed,passive,,,"R4F roller head, Bonded 0.5 mm textured PU. Friction assumption requires coupon testing."
+rigid-467,C R roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-468,C R flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-469,C R inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-470,C R outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-471,C R tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-472,C R retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-473,C R end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-474,C L roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-475,C L flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-476,C L inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-477,C L outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-478,C L tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-479,C L retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-480,C L end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-481,A2 drive roller,120.821642,robot,aim fixed,passive,,WCP-1271,"WCP-1271.step, 300 mm cut length of WCP aluminum round stock, deburr before bonding hubs."
+rigid-482,A2 PU cover,18.222582,robot,aim fixed,passive,,,"R4F roller head, Bonded 0.5 mm textured PU. Friction assumption requires coupon testing."
+rigid-483,A2 R roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-484,A2 R flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-485,A2 R inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-486,A2 R outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-487,A2 R tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-488,A2 R retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-489,A2 R end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-490,A2 L roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-491,A2 L flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-492,A2 L inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-493,A2 L outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-494,A2 L tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-495,A2 L retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-496,A2 L end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-497,E drive roller,120.821642,robot,aim fixed,passive,,WCP-1271,"WCP-1271.step, 300 mm cut length of WCP aluminum round stock, deburr before bonding hubs."
+rigid-498,E PU cover,18.222582,robot,aim fixed,passive,,,"R4F roller head, Bonded 0.5 mm textured PU. Friction assumption requires coupon testing."
+rigid-499,E R roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-500,E R flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-501,E R inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-502,E R tapped hex stub,13.599592,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-503,E R retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-504,E R end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-505,E L roller hub,15.402822,robot,aim fixed,passive,,WCP-1238,"WCP-1238.step, WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex."
+rigid-506,E L flange bearing,13.871321,robot,aim fixed,passive,,WCP-2057,"WCP-2057.step, Flange registers on outer face of bearing carrier."
+rigid-507,E L inner sleeve,3.690013,robot,aim fixed,passive,,,"R4F roller head, Cut spacer, seat on bearing inner ring."
+rigid-508,E L outer shim,0.055298,robot,aim fixed,passive,,,"R4F roller head, Face shim against inner ring, maintain belt plane."
+rigid-509,E L tapped hex stub,18.508335,robot,aim fixed,passive,,WCP-0914,"WCP-0914.step, Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub."
+rigid-510,E L retainer washer,1.112016,robot,aim fixed,passive,,WCP-0523,"WCP-0523.step, #10 washer on drive face or inner ring."
+rigid-511,E L end screw,2.977181,robot,aim fixed,passive,,WCP-0266,"WCP-0266.step, #10-32 shoulder clamp. Use removable threadlocker."
+rigid-512,N to A1 HTD-5M 51T x 9,4.999951,robot,aim fixed,passive,,,"R4F roller head, Reinforced rear backing envelope only, teeth omitted. 255.000 mm pitch path on 24T/15T. Verify availability and installed tension."
+rigid-513,N R 24T inner flange,1.777279,robot,aim fixed,passive,,WCP-0564,"WCP-0564.step, Installed vendor solid on rounded hex."
+rigid-514,N R 24T timing pulley,13.314566,robot,aim fixed,passive,,WCP-0564,"WCP-0564.step, WCP core bored to 26 mm on nose journal, retains both WCP flanges."
+rigid-515,N R 24T outer flange,1.773728,robot,aim fixed,passive,,WCP-0564,"WCP-0564.step, Installed vendor solid on rounded hex."
+rigid-516,A1 R 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-517,A1 R 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-518,A1 R 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-519,A1 to C HTD-5M 47T x 9,4.611151,robot,aim fixed,passive,,,"R4F roller head, Reinforced rear backing envelope only, teeth omitted. 235.000 mm pitch path on 15T/15T. Verify availability and installed tension."
+rigid-520,A1 L 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-521,A1 L 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-522,A1 L 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-523,C L 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-524,C L 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-525,C L 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-526,C to A2 HTD-5M 40T x 9,3.930751,robot,aim fixed,passive,,,"R4F roller head, Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension."
+rigid-527,C R 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-528,C R 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-529,C R 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-530,A2 R 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-531,A2 R 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-532,A2 R 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-533,A2 to E HTD-5M 40T x 9,3.930751,robot,aim fixed,passive,,,"R4F roller head, Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension."
+rigid-534,A2 L 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-535,A2 L 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-536,A2 L 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-537,E L 15T inner flange,0.997314,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-538,E L 15T timing pulley,6.157491,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-539,E L 15T outer flange,0.99537,robot,aim fixed,passive,,WCP-1420,"WCP-1420.step, Installed vendor solid on rounded hex."
+rigid-540,R fixed index liner,52.2288,robot,aim fixed,passive,,,"R4F roller head, Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake."
+rigid-541,L fixed index liner,52.2288,robot,aim fixed,passive,,,"R4F roller head, Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake."

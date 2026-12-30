@@ -20,7 +20,7 @@ export function lane(
   const b = m.bots[slot],
     r = b.r4;
   if (!r || m.ticks)
-    throw Error("Choose a fresh R4B match for the two-Seed practice lane");
+    throw Error("Choose a fresh R4F match for the two-Seed practice lane");
   const blue = b.team === 1,
     side = blue ? -1 : 1;
   const a = (degrees * PI) / 180,
@@ -109,4 +109,62 @@ export function crossing(m, slot = 0, weave = false) {
     return u;
   }
   return { ...run, control };
+}
+
+// Independent full-stick intake run. Initial conditions only. No body is moved
+// after the first input. The driver releases the stick five ticks past entry
+// or after the 1.65 s straight, even on a failed pickup.
+export function sprint(m, slot = 0, yaw = 0, offset = 0) {
+  const dir = m.bots[slot].team === 1 ? -1 : 1;
+  const run = lane(m, {
+    degrees: dir === 1 ? 0 : 180,
+    slot,
+    first: 3.85,
+    spacing: 1.58,
+    dy: 0.52,
+    dx: -0.95,
+    offset,
+    yaw,
+  });
+  const { b, r, ids } = run;
+  let ticks = 0,
+    last;
+  const mouths = () => r.events.filter((e) => e.what === "mouth");
+  function control() {
+    if (mouths().length >= 2) last ??= ticks;
+    const forward = ticks < 99 && (last === undefined || ticks - last < 5);
+    ticks++;
+    return { intake: true, x: forward ? dir : 0, y: 0, speed: 1 };
+  }
+  function result() {
+    const incoming = mouths();
+    const staged = r.pickup.seeds[0];
+    const held =
+      b.load === 2 &&
+      r.h.p?.fieldId === ids[0] &&
+      staged?.fieldId === ids[1] &&
+      staged.x < 0.28;
+    const ok =
+      !!held &&
+      r.h.phase !== "Fault" &&
+      incoming.length === 2 &&
+      incoming.every(
+        (e, i) => e.id === ids[i] && e.speed >= b.m.speed - 0.01,
+      ) &&
+      !r.events.some((e) => e.what === "return");
+    const text =
+      (ok
+        ? "2/2 queued"
+        : r.h.phase === "Fault"
+          ? r.h.reason
+          : "Queue incomplete") +
+      " · " +
+      incoming.map((e) => e.speed.toFixed(3) + " m/s").join(" and ");
+    return {
+      ok,
+      text,
+      done: r.h.phase === "Fault" || ticks >= 340 || (ok && ticks - last > 65),
+    };
+  }
+  return { ...run, control, result };
 }

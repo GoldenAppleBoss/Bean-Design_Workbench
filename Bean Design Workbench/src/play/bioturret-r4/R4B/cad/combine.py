@@ -4,16 +4,16 @@ from pathlib import Path
 P=Path(__file__).resolve().parent
 host=P.parent/'host/light'/'frame.step.gz'
 files=[P/'B-fixed.step',P/'B-yaw.step',host.parent/'drive.step',P.parent/'panels/R4B-sponsors.step']
-dest=P/'BioTurret-R4B.step.gz'
+dest=P/'BioTurret-R4F.step.gz'
 E=b'ENDSEC;\nEND-ISO-10303-21;\n'
 def digest(f):
  with f.open('rb') as fp:return hashlib.file_digest(fp,'sha256').hexdigest()
 def run():
  assert digest(host)==json.loads((host.parent/'verified.json').read_bytes())['summary']['frame_sha256']
- with gzip.open(dest,'wb',compresslevel=2)as g,gzip.open(host,'rb')as f:
+ with gzip.GzipFile(filename=str(dest),mode='wb',compresslevel=2,mtime=0)as g,gzip.open(host,'rb')as f:
   first=f.read(20000)
   assert first.count(b'BioTurret R2 retained host')==3
-  g.write(first.replace(b'BioTurret R2 retained host',b'BioTurret R4B'))
+  g.write(first.replace(b'BioTurret R2 retained host',b'BioTurret R4F'))
   while block:=f.read(4194304):
    if not f.peek(1):
     assert block.endswith(E)

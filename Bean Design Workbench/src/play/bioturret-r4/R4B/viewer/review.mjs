@@ -25,7 +25,7 @@ async function decoded(url,host){
  must(total+base===data.byteLength,'Incomplete geometry data.')
  const {items,bank,source}=JSON.parse(new TextDecoder().decode(new Uint8Array(data,12,size)))
  const rows=host?items.filter(r=>!/^(BT|QX)/.test(r[0])):items
- if(host)must(rows.length===1713&&source?.['BT-yaw.step']?.startsWith('b437c0d75fa61e17'),'Unexpected chassis revision.')
+ if(host)must(rows.length===1754&&source?.['frame.step.gz']?.startsWith('a03ce03f6bf0a627'),'Unexpected chassis revision.')
  const mesh=bank.map(([off,n,count,width,q])=>{
   const faces=off+Math.ceil(n*6/4)*4
   must(n>0&&count%3===0&&[2,4].includes(width)&&faces+count*width<=total&&q>=1,'Invalid triangle bank.')

@@ -62,10 +62,21 @@ export function axial(s, p, h, ctl) {
     t0 = 0,
     g = 0;
   // Contact against swept line, or finite inclined rectangle in a belt plane.
-  function gap(t, x, y, z, dx, dy, dz, len, rad, span = 0) {
+  // Solve the incoming pair and tip fences in the measured lower frame,
+  // then transform normals and axes for accumulation in the upper frame.
+  const delta = s.gripYaw === undefined ? 0 : s.gripYaw - a,
+    gc = cos(delta),
+    gs = sin(delta);
+  function gap(t, x, y, z, dx, dy, dz, len, rad, span = 0, register = false) {
     let i = X + t * ux - x,
       j = Y + t * uy - y,
       k = Z + t * uz - z;
+    if (register) {
+      const px = X + t * ux,
+        py = Y + t * uy;
+      i = gc * px + gs * py - x;
+      j = gc * py - gs * px - y;
+    }
     const signed = i * dx + j * dy + k * dz,
       f = clamp(signed, 0, len);
     if (span < 0) {
@@ -91,8 +102,8 @@ export function axial(s, p, h, ctl) {
       rad = 0;
     }
     const n = sqrt(i * i + j * j + k * k) || 1e-10;
-    x0 = i / n;
-    y0 = j / n;
+    x0 = (register ? gc * i - gs * j : i) / n;
+    y0 = (register ? gs * i + gc * j : j) / n;
     z0 = k / n;
     t0 = t;
     g = b * sqrt(1 - (t * t) / e) + rad - n;
@@ -116,28 +127,38 @@ export function axial(s, p, h, ctl) {
     mu,
     scale = 1,
   ) {
+    const register = (tag === 8 || tag === 10) && s.gripYaw !== undefined;
     let lo = -lim,
       hi = lim;
     for (let i = 0; i < 13; i++) {
       const mid = (lo + hi) * 0.5;
-      if (gap(mid, x, y, z, dx, dy, dz, len, rad, span) < 0) lo = mid;
+      if (gap(mid, x, y, z, dx, dy, dz, len, rad, span, register) < 0) lo = mid;
       else hi = mid;
     }
     if (tag >= 16 && tag <= 18 && s.priming && s.state !== "fire")
       p.minHeldWheelGap = min(p.minHeldWheelGap ?? Infinity, -g);
     if (g <= 0) return;
+    if (register) {
+      const tx = dx,
+        u = U;
+      dx = gc * tx - gs * dy;
+      dy = gs * tx + gc * dy;
+      U = gc * u - gs * V;
+      V = gs * u + gc * V;
+    }
+    const rate = register ? s.gripRate : s.headRate;
     const rr = b * sqrt(1 - (t0 * t0) / e) - 0.5 * g;
     const lx = t0 * ux - x0 * rr,
       ly = t0 * uy - y0 * rr,
       lz = t0 * uz - z0 * rr;
-    const vx = v + wy * lz - wz * ly + s.headRate * (Y + ly),
-      vy = w + wz * lx - wx * lz - s.headRate * (X + lx),
+    const vx = v + wy * lz - wz * ly + rate * (Y + ly),
+      vy = w + wz * lx - wx * lz - rate * (X + lx),
       vz = r + wx * ly - wy * lx;
     const vn =
       x0 * vx +
       y0 * vy +
       z0 * vz -
-      (tag === 10 ? (x0 * U + z0 * W) * speed : 0);
+      (tag === 10 ? (x0 * U + y0 * V + z0 * W) * speed : 0);
     const n = max(
       0,
       scale * (s.stiffness * g - 2 * sqrt(m * s.stiffness) * vn),

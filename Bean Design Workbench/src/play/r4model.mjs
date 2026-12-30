@@ -1,4 +1,4 @@
-// BioTurret R4B. STEP +X intake, +Z up, mm. All display transforms read live mechanism state.
+// BioTurret R4F. STEP +X intake, +Z up, mm. All display transforms read live mechanism state.
 import * as T from "three";
 import { dogStroke } from "./bio-barn.mjs";
 import { parkYaw, localSeed } from "./r4/launcher.mjs";
@@ -58,7 +58,7 @@ export function r4HeldSeeds(b) {
 function decode(blob, stage, count) {
   const bytes = blob instanceof Uint8Array ? blob : new Uint8Array(blob);
   const bad = () => {
-    throw Error("Unexpected BioTurret R4B asset · " + stage);
+    throw Error("Unexpected BioTurret R4F asset · " + stage);
   };
   if (bytes.length < 12) bad();
   const io = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -102,7 +102,8 @@ function rotaryAxes(motion, rows) {
       x,
       z,
       k === "R" || k === "D" ? "indexAngle" : "rollerAngle",
-      f,
+      // Pickup logs indexAngle at the 33.74 mm upper tire. D drives R from a 24.2 mm tire.
+      k === "R" || k === "D" ? f * (33.74 / 24.2) : f,
     );
   axes["Upper index"][2] = "indexAngle";
   axes["Lower index"] = yAxis(27.9, 166.3, "lowerIndexAngle");
@@ -274,7 +275,7 @@ function split(model, team, inspect) {
     const batch = groups.get(key);
     const buf = model.meshes[k];
     if (!buf || (spin && !model.axes[spin]))
-      throw Error("Unbound R4B part " + id);
+      throw Error("Unbound R4F part " + id);
     const color =
       !inspect && /Bumper cover|Energy absorber|welt/.test(label)
         ? team
@@ -283,7 +284,7 @@ function split(model, team, inspect) {
       studyId: id,
       start: 0,
       label,
-      drawing: "BioTurret-R4B-" + id,
+      drawing: "BioTurret-R4F-" + id,
       assembly,
       link,
       spin,
@@ -309,11 +310,11 @@ function split(model, team, inspect) {
     ids.push(id);
   }
   if (
-    ids.length !== 2431 ||
-    new Set(ids).size !== 2431 ||
-    Math.abs(dry - 50747.495844) > 0.01
+    ids.length !== 2472 ||
+    new Set(ids).size !== 2472 ||
+    Math.abs(dry - 50634.191915) > 0.01
   )
-    throw Error("Incorrect R4B inventory");
+    throw Error("Incorrect R4F inventory");
   const meshes = [];
   for (const { link, spin, pod, glass, parts, v, t } of groups.values()) {
     const geo = new T.BufferGeometry(),
@@ -353,7 +354,7 @@ function split(model, team, inspect) {
   return {
     meshes,
     meta: {
-      version: "R4B",
+      version: "R4F",
       fixed: false,
       occurrences: ids.length,
       count: ids.length,
@@ -371,7 +372,7 @@ async function assembly(bin, inspect) {
   const file = inspect ? "r4" : "match";
   const [host, module, panels] = await Promise.all(
     [
-      ["host", "match", 1713],
+      [inspect ? "host" : "lite", "match", 1754],
       [file, inspect ? "R4B powered feed" : "R4B match", 682],
       ["panels", "R4B sponsor fit", 36],
     ].map(async ([name, stage, n]) =>
@@ -380,14 +381,14 @@ async function assembly(bin, inspect) {
   );
   const source = { ...host.source, ...module.source, ...panels.source };
   for (const [key, digest] of Object.entries({
-    "BT-yaw.step": "b437c0d75fa61e17",
+    "frame.step.gz": "a03ce03f6bf0a627",
     "B-yaw.step": "5f7e66d7809049e7",
     "B-fixed.step": "2116c867168d3863",
     "drive.step": "0f4ef7aa6566de6a",
     "R4B-sponsors.step": "172814202ba7afcc",
   })) {
     if (!source[key]?.startsWith(digest))
-      throw Error("Unexpected R4B revision of " + key);
+      throw Error("Unexpected R4F revision of " + key);
   }
   const items = [],
     meshes = [];
@@ -448,7 +449,7 @@ export async function r4Robot(b, bin, skin, colors, inspect = false) {
   const root = new T.Group(),
     frames = new Map(),
     updates = [];
-  root.name = "BioTurret R4B";
+  root.name = "BioTurret R4F";
   root.userData.bioTurret = { ...meta };
   root.userData.bio = root.userData.bioTurret;
   const solid = skin.clone();
@@ -569,7 +570,7 @@ export async function r4Robot(b, bin, skin, colors, inspect = false) {
         pivot,
         (a, o) => (a.rotation.z = 0.5 * (head(o) + grip(o))),
       );
-    else throw Error("No R4B frame for " + link);
+    else throw Error("No R4F frame for " + link);
     links.set(link, parent);
     return parent;
   }

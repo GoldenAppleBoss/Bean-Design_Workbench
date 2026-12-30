@@ -52,7 +52,7 @@ const Hub=(()=>{
  }
  function motion(key){
   const [,robot,title,,id,f,duration,desc]=clips.find(c=>c[0]===key)
-  const target=({capture:'secure',reference:'dumper',lowline:'low'})[id]||id
+  const target=({capture:'secure',reference:'dumper',lowline:'low',bioturret:'bioturret-r4'})[id]||id
   const viewer=id==='bioturret'?f.url:'play/inspect.html?inspect='+target+'&'+(f?.url.includes('?')?f.url.split('?')[1].replace(/^inspect=[^&]+&/,''):'run='+(key.endsWith('-climb')?'lift':'shot'))
   if(key==='retention'){CaptureStudy.showLab();return}
   $('#view').innerHTML=`<div class="hub hub-player">${head(robot+' · '+title)}
@@ -93,7 +93,7 @@ const Hub=(()=>{
    return compact?step:step+`<a class="hub-action" href="${base}.csv" download>Intake solids CSV</a><a class="hub-action" href="play/2910/REVIEW.md" download>Review &amp; limits</a>`
   }
   if(id==='reference')return `<a class="hub-action step-direct" href="${dumperStep}" target="_blank" rel="noopener" aria-label="Export STEP for Dumper F3">Export STEP</a>`
-  if(id==='bioturret')return `<button class="hub-action step-direct" aria-label="Export turret STEP for ${name}" onclick="Hub.exportStep(this,'bioturret')">Turret STEP</button>`+(compact?'':`<button class="hub-action step-direct" aria-label="Export fixed STEP for ${name}" onclick="Hub.exportStep(this,'bioturret-fixed')">Fixed STEP</button>`)
+  if(id==='bioturret')return `<button class="hub-action step-direct" aria-label="Export turret STEP for ${name}" onclick="Hub.exportStep(this,'bioturret')">Turret STEP</button>`+(compact?'':`<button class="hub-action step-direct" aria-label="Export fixed STEP for ${name}" onclick="Hub.exportStep(this,'bioturret-fixed')">R2 fixed STEP</button>`)
   if(id==='strata')return '<a class="hub-action" href="play/inspect.html?inspect=strata" target="_blank" rel="noopener">Physics lab</a><button class="hub-action step-direct" title="Download 3,697 occurrences in ten subsystem assemblies" onclick="BeanStep.solid(this)">Solid STEP</button>'
   return `<button class="hub-action step-direct" aria-label="Export STEP for ${name}" onclick="Hub.exportStep(this,'${id}')">Export STEP</button>`
  }
@@ -104,7 +104,7 @@ const Hub=(()=>{
  }
  const cadLink=(id,name)=>`<button class="hub-action cad-direct" aria-label="View CAD for ${name}" onclick="tab('cad-${id}')">View CAD</button>`
  function assembly(id){
-  const [,name,game,,,count]=projects.find(p=>p[0]===id),src='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id),step=cadFiles[id],clip=clips.find(c=>c[4]===id)
+  const [,name,game,,,count]=projects.find(p=>p[0]===id),src='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low',bioturret:'bioturret-r4'}[id]||id),step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect=src
   const practice=id==='reference'?'<a class="hub-action primary" href="#playground/rebuilt/dumper/practice">Driver practice</a>':''
   const get=practice+exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
@@ -309,18 +309,20 @@ const Hub=(()=>{
    <p class="bio-caveat">The simulation assumes a 147.32 mm diameter and 170 g Seed. Verify foam grip, ratchet seating and ramp traction under load. The 6.25 s climb is a simulated target from alignment.</p></div>`
  }
  function bioturret(){
-  const link=(href,label)=>`<a class="hub-action" href="play/${href}" download>${label}</a>`
+  const actions=items=>items.map(c=>jump(c[0],c[2],'play')).join('')
+  const mine=clips.filter(c=>c[4]==='bioturret')
+  const current=mine.filter(c=>c[1]==='BioTurret R4F')
   $('#view').innerHTML=`<div class="hub bio-project">
-   ${head('BioTurret R2',jump('cad-bioturret','View CAD')+jump('bt-motion','Shoot on the move','play','primary'))}
-   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> R2E</div><h2>Shoot on the move</h2>
-    <p>Watch the turret lead a fixed Silo while the chassis moves. Change the drive path, heading or Seed mass in the CAD inspector. Two powered rollers carry the Seed around the flywheel. Turn off lead to compare the same crossing.</p>
-    <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret" target="_blank" rel="noopener">Playground ↗</a>${jump('bt-hood','Powered hood')}${jump('bt-fixed','Fixed fallback')}</div></div>
-    <button class="hf-stage" aria-label="Inspect BioTurret R2" onclick="tab('cad-bioturret')">${pic('bioturret')}</button></section>
-   <dl class="bio-metrics"><div><dt>Dry estimate</dt><dd>114.74 lb</dd></div><div><dt>Seed mass</dt><dd>170 or 200 g</dd></div><div><dt>Chassis heading</dt><dd>−180° to +180°</dd></div><div><dt>Hood</dt><dd>3 cam stops</dd></div></dl>
-   <div class="cad-links">${clips.filter(c=>c[4]==='bioturret').map(c=>jump(c[0],c[2],'play')).join('')}</div>
-   <section class="bio-notes"><div><h2>Test the handoff</h2><p>Try a 200 g Seed at the longest shuttle turn. The two-Seed tests cover seven offsets and two spacings on both the turret and fixed fallback.</p><div class="cad-links"><a class="hub-action" href="play/inspect.html?inspect=bioturret&amp;run=series&amp;angle=180&amp;massG=200&amp;auto=1" target="_blank" rel="noopener">Try 200 g ↗</a>${link('bioturret-entries.csv','Entry results')}</div></div>
-    <div><h2>Four Seeds at 1&nbsp;m/s</h2><p>The stationary benchmark uses a 1 m/s intake approach and a pre-aligned shot at 2.18 m. Both masses scored 1,444 of 1,444 simulated shots. Foam and sensing still need bench tests. The dry estimate includes a 1.3 kg allowance and leaves 118 g under the 115 lb target.</p><div class="cad-links">${jump('bt-series','Four Seeds','play')+link('bioturret-results.csv','Stationary results')+link('bioturret-motion.csv','Moving shots')}</div></div></section>
-   <div class="cad-links">${exportLink('bioturret','BioTurret R2')+link('bioturret-inspection.csv','Part sources')}</div></div>`
+   ${head('BioTurret R4F',jump('cad-bioturret','View CAD')+jump('bt-motion','Shoot on the move','play','primary'))}
+   <section class="hub-feature"><div class="hf-caption"><div class="hf-meta">beforeCore <span></span> R4F</div><h2>Two Seeds on the move</h2>
+    <p>Follow the Seeds through the shorter intake, then watch the turret lead the Silo through both shots. The receiver can reload without returning the shooter to home.</p>
+    <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret-r4" target="_blank" rel="noopener">Playground ↗</a><a class="hub-action" href="play/bioturret-r4/index.html" target="_blank" rel="noopener">Assembly ↗</a></div></div>
+    <button class="hf-stage" aria-label="Inspect BioTurret R4F" onclick="tab('cad-bioturret')">${pic('bioturret')}</button></section>
+   <dl class="bio-metrics"><div><dt>Estimated dry</dt><dd>114.69 lb</dd></div><div><dt>Seed mass</dt><dd>170–200 g</dd></div><div><dt>Chassis heading</dt><dd>−180° to +180°</dd></div><div><dt>Parts</dt><dd>2,472</dd></div></dl>
+   <div class="cad-links">${actions(current)}</div>
+   <section class="bio-notes"><div><h2>Test a crossing</h2><p>The half-speed simulation holds a 2.175 m/s crossing through release. Select Two Seeds to try different starting headings. Foam, traction and grip sensing still need bench tests.</p><div class="cad-links"><a class="hub-action" href="play/bioturret-r4/moving/index.html" target="_blank" rel="noopener">Compare aim ↗</a></div></div>
+   <div><h2>R2 archive</h2><p>Compare the earlier turret and fixed shooter. These runs use the original R2 intake and launcher.</p><div class="cad-links">${actions(mine.filter(c=>!current.includes(c)))}</div></div></section>
+   <div class="cad-links">${exportLink('bioturret','BioTurret R4F')}</div></div>`
  }
  const screens={bioturret,strata,biobean,reference,summit,h2,hopper,...Object.fromEntries(projects.map(([k])=>['cad-'+k,()=>assembly(k)])),projects:projectHome,concepts,animations,park,runs,...Object.fromEntries(clips.map(([k])=>[k,()=>motion(k)]))}
  async function downloadFieldSTEP(link){

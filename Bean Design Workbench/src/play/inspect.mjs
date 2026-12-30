@@ -93,7 +93,9 @@ export async function inspect() {
     requested =
       params.get("inspect") || (window.BIO_LOCAL ? "biobean" : "op25");
   const legacySummit = requested === "summit-legacy",
-    id = legacySummit ? "summit" : requested;
+    id = legacySummit ? "summit" :
+      requested === "bioturret-r2" ? "bioturret" :
+      requested === "bioturret" && !params.has("run") ? "bioturret-r4" : requested;
   const summit = id === "summit" && !legacySummit;
   if (id === "biobean" && !window.BIO_LOCAL && params.get("rev") === "1") {
     const run =
@@ -166,7 +168,7 @@ export async function inspect() {
   pick.onchange = () =>
     (location.search =
       "?inspect=" +
-      encodeURIComponent(pick.value) +
+      encodeURIComponent(pick.value === "bioturret" ? "bioturret-r2" : pick.value) +
       (document.body.classList.contains("simulation") ? "&simulation=1" : ""));
   if (!m) throw Error("Robot unavailable in this browser.");
   document.title = title + " · CAD inspector";
@@ -353,7 +355,7 @@ export async function inspect() {
   if (r4) {
     const { occurrences, estimatedDryKg } = root.userData.bioTurret;
     $("#sources").innerHTML =
-      "<p>BioTurret R4B · " +
+      "<p>BioTurret R4F · " +
       occurrences.toLocaleString("en-US") +
       " parts · " +
       (estimatedDryKg / 0.45359237).toFixed(2) +
@@ -410,7 +412,7 @@ export async function inspect() {
   } else if (!op)
     for (const i of [1, 2, 4, 5, 6]) $("#filter").options[i].disabled = true;
   const projectKey = {
-    bioturret: id,
+    bioturret: "bioturret-r2",
     "bioturret-fixed": id,
     strata: "strata",
     dumper: "reference",

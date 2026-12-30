@@ -1,11 +1,11 @@
 {
-  "dry_g": 52135.495832,
-  "dry_lb": 114.93909351252977,
-  "margin_g": 27.626717999999528,
+  "dry_g": 52022.191898000005,
+  "dry_lb": 114.6893010964889,
+  "margin_g": 140.93065199999546,
   "weight": {
     "host/light/host.csv": {
-      "parts": 1713,
-      "g": 37917.380626
+      "parts": 1754,
+      "g": 37804.076692
     },
     "host/light/drive.csv": {
       "parts": 33,
@@ -176,6 +176,6 @@
     "hit": 8,
     "No window": 2
   },
-  "step": "be04d4557a18fdd5eaf8f2e1861d157dd3172c5ba6de52ce2c624df0ee4dbdc1",
+  "step": "14055f9263bb918e39124910dd309297299cd2884a49a64a560b911a99a4c49d",
   "viewer": "1a972cbcaa90c0c5d3192712a83434028077890a06e51f08e977f86d0ce4bab0"
 }

@@ -49,36 +49,24 @@ function afterCommit(mode) {
         }
       }
       assert(b.load >= 0 && b.load <= 2);
-      if (mode === "step" && r.h.phase === "Fault") {
+      assert.notEqual(r.h.phase, "Fault", r.h.reason);
+      if (mode === "step" && r.h.fire?.brakeAt != null) {
+        assert(r.h.p.mask & 8, "interrupted upper transfer lost grip");
+        assert(!r.h.p.entry && !r.h.p.contactBits);
+        assert(Math.abs(b.requestX + 0.62) < 1e-7);
         held++;
-        assert.equal(r.h.reason, "Bore collision");
-        assert.equal(r.h.fault.id, ids[0]);
-        assert(r.h.p.bore < 0);
-        assert.deepEqual(
-          r.seeds.map((p) => p.fieldId),
-          ids,
-        );
-        assert.equal(b.load, 2);
-        assert.equal(r.shots.length, 0);
-        assert.equal(m.flights.length, 0);
-        if (held >= 60) break;
-      } else assert.notEqual(r.h.phase, "Fault", r.h.reason);
+      }
       if (seen.size === 2 || b.hits === 2) break;
     }
     if (mode === "step") {
-      assert(backward > 0);
-      assert.deepEqual([...committed], [ids[0]]);
-      assert.equal(held, 60);
-      assert.equal(r.h.phase, "Fault");
-      assert.equal(seen.size, 0);
-      assert.equal(b.tries, 0);
-      assert.equal(b.hits, 0);
-      assert.equal(b.misses, 0);
-      console.log(
-        "Immediate reversal retained both Seeds after bore contact",
-        r.h.p.bore,
+      assert(held > 0);
+      assert(
+        r.shots.every((q) => q.bits === 7 && q.bore > 0 && q.exitSpeed > 0.55),
       );
-      return;
+      console.log(
+        "Bore clearance during abrupt reversals in metres",
+        r.shots.map((q) => q.bore),
+      );
     }
     assert.deepEqual([...committed], ids);
     assert.deepEqual(
@@ -103,7 +91,7 @@ function afterCommit(mode) {
       );
       return;
     }
-    assert.equal(mode, "ramp");
+    assert(mode === "ramp" || mode === "step");
     assert(backward > 0);
     assert.equal(b.misses, 2);
     assert(r.shots.every((s) => s.result === "miss" && s.rim < 0));

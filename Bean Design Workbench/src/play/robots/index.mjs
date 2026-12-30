@@ -42,11 +42,11 @@ const games = { crystal, beforecore, heist, reef, rebuilt };
 const all = Object.assign({}, ...Object.values(games));
 // Menu order. Checks and random line-ups also pick robots in this order.
 const order =
-  `strata sounder biobean bioturret bioturret-fixed summit h2 hopper secure climb park low relay chopshop
+  `strata sounder biobean bioturret-r4 bioturret bioturret-fixed summit h2 hopper secure climb park low relay chopshop
   mystic captain hybrid dumper manta kit25 darwin kit26 remy note coral algae
   flex shooter runner tower citrus25 baja25 op25 spectre aurelia firefly bread25
   undertow daisy25 vortex25 citrus26 windup26 ripcurrent poofs26 op26 reblitz
-  omega26 downpour bear26 cyclone bioturret-r4`.split(/\s+/);
+  omega26 downpour bear26 cyclone`.split(/\s+/);
 export const robots = Object.fromEntries(order.map((id) => [id, all[id]]));
 // An uploaded robot runs on the mechanism of the robot it was based on.
 export const robotSpec = (m) => robots[m.mechanism || m.id];

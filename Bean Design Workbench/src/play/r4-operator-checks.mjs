@@ -154,9 +154,16 @@ test("inputs", "mixed controls", ({ drive }) => {
     drive(pad([0.6, -0.8, -1], code === "Space" ? [7] : [6]));
   }
 });
-test("stress", "loaded cut", ({ drive, pair, b, report }) => {
+test("stress", "loaded cut", ({ drive, pair, b, r, report }) => {
   pair();
-  for (let i = 0; i < 40; i++) drive(keyboard("KeyW"));
+  for (let i = 0; i < 40; i++) {
+    drive(keyboard("KeyW"));
+    assert.equal(b.load, 2);
+  }
+  for (let i = 0; i < 180; i++) drive(keyboard(""));
+  assert.equal(b.load, 2);
+  assert(r.h.p && r.h.p.mask & 8, "transfer did not resume");
+
   assert(
     report.loaded >= 0.95 * b.m.speed,
     "loaded drivetrain fails to reach sprint",
@@ -174,16 +181,18 @@ for (const [label, request] of [
     if (label.includes("yaw"))
       assert(report.yaw > 1, "no chassis rotation during firing disturbance");
     report.phase = r.h.phase;
+    assert.equal(r.seeds.length, 2);
+    assert(r.h.p && r.h.p.mask & 8, "lost lower grip");
+    assert.equal(r.shots.length, 0, "stale solution fired");
+    for (let i = 0; i < 120; i++) drive(keyboard(""));
+    assert.equal(r.seeds.length, 2);
   });
 }
 console.table(reports);
 const faults = reports.filter((t) => t.fault);
 for (const row of faults)
   console.warn(row.kind, row.name, "mechanism fault:", row.fault);
-assert(
-  !faults.some((t) => !["stress", "disturb feed"].includes(t.kind)),
-  "fault in undisturbed control",
-);
+assert(faults.length === 0, "mechanism fault on driver inputs");
 console.log(
   "Full-stick disturbances test command routing only. Faults and misses are not successful shots.",
 );

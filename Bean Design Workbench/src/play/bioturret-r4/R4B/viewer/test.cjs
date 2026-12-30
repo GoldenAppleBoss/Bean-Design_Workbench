@@ -122,7 +122,7 @@ async function test(){
   await click('#park')
   await click('[data-focus=tower]')
   scenario.tower=await read('partCount')
-  assert.equal(Number(scenario.total.replaceAll(',',''))-Number(scenario.tower.replaceAll(',','')),1782)
+  assert.equal(Number(scenario.total.replaceAll(',',''))-Number(scenario.tower.replaceAll(',','')),1823)
   await capture('module')
   await set('head',-60);await set('grip',42)
   assert.equal(await read('state'),'Adjusted')

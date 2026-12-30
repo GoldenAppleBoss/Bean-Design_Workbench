@@ -74,7 +74,7 @@ assert.deepEqual(
     ["biobean5.6", "BioBean v5.6", 2316],
     ["biobean5.5", "BioBean v5.5", 2338],
     ["biobean5.4", "BioBean v5.4", 2316],
-    ["biobean5.3", "BioBean v5.3", 2396],
+    ["biobean5.3", "BioBean v5.3", 2472],
     ["biobean5.2", "BioBean v5.2", 2120],
     ["biobean5.1", "BioBean v5.1", 1973],
     ["biobean5", "BioBean v5", 1941],
@@ -96,10 +96,10 @@ const projectCovers = versions.filter((v) =>
   v.src?.startsWith("assets/robots/covers/"),
 );
 assert.equal(projectCovers.length, 48);
-const r4 = listingVersion(data.bioturret, "mine", "R4B", library);
+const r4 = listingVersion(data.bioturret, "mine", "R4F", library);
 assert.equal(r4.id, "bioturret-r4");
-assert.equal(r4.count, 2431);
-assert.equal(data.bioturret.current.id, "bioturret");
+assert.equal(r4.count, 2472);
+assert.equal(data.bioturret.current.id, "bioturret-r4");
 assert.ok(r4.src.includes("/bioturret-r4.png?"));
 assert.equal(
   new Set(projectCovers.map((v) => v.src)).size,

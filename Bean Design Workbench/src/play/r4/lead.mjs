@@ -233,8 +233,8 @@ export function gripTarget(yaw, current) {
     target;
   for (let n = -2; n <= 2; n++) {
     const a = yaw + PI * 0.5 + n * PI;
-    // Favor co-turning to avoid sweeping a loaded tip under the opposite tire.
-    const cost = abs(current - a) + 0.4 * abs(yaw - PI / 2 - a);
+    // Prefer co-turning unless it adds over one radian of grip travel.
+    const cost = abs(current - a) + 0.32 * abs(yaw - PI / 2 - a);
     if (abs(a) > PI - 0.015 || abs(yaw - a) > PI || cost >= best) continue;
     target = a;
     best = cost;

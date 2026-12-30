@@ -1,6 +1,6 @@
 // Match UI only. The lane and the inspector use the same Match.step as a driver.
-import { crossing } from "./r4practice.mjs";
-export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Collection starts the wheels and aims the empty head. Hold feed to shoot while driving or turning. Drive and turn freely. Feed waits for a clear shot. Run two Seeds demonstrates a 50% speed pass.</p>
+import { crossing, sprint } from "./r4practice.mjs";
+export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Collection starts the wheels and aims the empty head. Hold feed to shoot while driving or turning. Drive and turn freely. Feed waits for a clear shot. Full-speed pickup holds full stick through both entries. Run two Seeds demonstrates a 50% speed pass.</p>
 <table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>
 <tr><td>Drive and turn</td><td>Sticks</td><td>WASD · J/L</td></tr>
 <tr><td>Collect up to two Seeds</td><td>Hold LT</td><td>Hold F</td></tr>
@@ -38,11 +38,12 @@ export function summary(b) {
     Math.hypot(b.vx, b.vy).toFixed(2) + " m/s",
   ].join(" · ");
 }
-export function startLane(sim, slot) {
-  const run = crossing(sim, slot),
+export function startLane(sim, slot, fast = false) {
+  const run = fast ? sprint(sim, slot) : crossing(sim, slot),
     { b, r } = run;
   const step = sim.step.bind(sim);
   function result() {
+    if (fast) return run.result().text;
     return (
       b.hits +
       "/2 scored · " +
@@ -54,10 +55,11 @@ export function startLane(sim, slot) {
         .join(" · ")
     );
   }
-  sim.r4Lane = { result, slot };
+  sim.r4Lane = { result, slot, fast };
   sim.step = () => {
     step(slot, run.control());
     if (
+      (fast && run.result().done) ||
       (r.shots.length >= 2 && !sim.flights.length) ||
       sim.ticks >= 1080 + 850 ||
       r.h.phase === "Fault"

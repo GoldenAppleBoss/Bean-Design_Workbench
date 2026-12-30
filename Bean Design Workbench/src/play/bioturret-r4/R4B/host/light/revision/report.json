@@ -1,0 +1,72 @@
+{
+  "artifact": "a6ca9eb1d4a65ae0b390c1896844fc6f031af3aec6d5cb811e4b32d14064f536",
+  "step_intake_entities": 2233343,
+  "step_intake_occurrences": 486,
+  "step_dangling_refs": 0,
+  "mesh_count": 682,
+  "occurrences": 1754,
+  "belt": {
+    "NA1": {
+      "teeth": 51,
+      "width_mm": 9,
+      "center_distance_mm": 78.42274,
+      "wrap_small_deg": 169.52,
+      "installed_mm": 255.0,
+      "engaged_teeth": 7.063
+    },
+    "A1C": {
+      "teeth": 47,
+      "width_mm": 9,
+      "center_distance_mm": 80.0,
+      "wrap_small_deg": 180.0,
+      "installed_mm": 235.0,
+      "engaged_teeth": 7.5
+    },
+    "CA2": {
+      "teeth": 40,
+      "width_mm": 9,
+      "center_distance_mm": 62.5,
+      "wrap_small_deg": 180.0,
+      "installed_mm": 200.0,
+      "engaged_teeth": 7.5
+    },
+    "A2E": {
+      "teeth": 40,
+      "width_mm": 9,
+      "center_distance_mm": 62.5,
+      "wrap_small_deg": 180.0,
+      "installed_mm": 200.0,
+      "engaged_teeth": 7.5
+    }
+  },
+  "host_dry_g": 37804.076692,
+  "host_delta_g": -113.30393399999593,
+  "intake_forward_limits_mm": [
+    712.2101,
+    668.0
+  ],
+  "rail_roller_origin_mm": {
+    "N": [
+      622.1564741867,
+      161.3353691044
+    ],
+    "A1": [
+      582.0,
+      228.69695601520434
+    ],
+    "C": [
+      541.0,
+      297.3919339975867
+    ],
+    "A2": [
+      482.5,
+      319.3919339975867
+    ],
+    "E": [
+      424.0,
+      341.3919339975867
+    ]
+  },
+  "minimum_brace_distance_mm": 1.4500000000000455,
+  "max_mesh_axis_error_mm": 0.012499999999931788
+}

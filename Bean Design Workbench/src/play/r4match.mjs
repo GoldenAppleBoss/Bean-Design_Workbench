@@ -1,4 +1,4 @@
-// BioTurret R4B, deployed geometry. One controller owns both pickups, the
+// BioTurret R4F, deployed geometry. One controller owns both pickups, the
 // differential receiver, three wheel drives and both releases for the match.
 import { animateTurret } from "./animated-turret.mjs";
 import { TurretMatch } from "./bioturret-match.mjs";
@@ -51,7 +51,7 @@ function pose(b) {
   b.seedSides = [];
   b.seedYaws = [];
   b.load = r.seeds.length;
-  if (b.load > 2) throw Error("R4B capacity exceeded");
+  if (b.load > 2) throw Error("R4F capacity exceeded");
 }
 function setup(b, preload) {
   const r = (b.r4 = {
@@ -158,7 +158,7 @@ function release(match, b, f, remaining) {
   transfer(b, f, false);
   b.tries++;
   b.plan.push({ x: b.x, y: b.y, cmd: "Silo" });
-  match.log(b, "Seed " + id + " · R4B release");
+  match.log(b, "Seed " + id + " · R4F release");
   note(b, "release", id);
 }
 function eject(match, b, q) {
@@ -246,8 +246,7 @@ export class R4Match extends TurretMatch {
       b.mouth !== 1 ||
       b.load >= 2 ||
       b.wait > 0 ||
-      r.reverse ||
-      r.pickup.seeds.some((p) => p.x >= 0.3)
+      r.reverse
     )
       return;
     for (const p of this.pieces) {
@@ -266,9 +265,20 @@ export class R4Match extends TurretMatch {
         x = c * dx + s * dy,
         y = c * dy - s * dx;
       const { yaw, roll } = facing(p, b.a);
+      // The field runs at 60 Hz. Transfer a fast approach to the high-rate
+      // roller solver *before* the center would pass N within a single tick.
+      // Carry actual position and relative velocity through the transition.
+      const reach = rollerReach(yaw, p.z, p.r, true, 0.0253);
+      const closing = (b.vx - p.vx) * c + (b.vy - p.vy) * s - b.omega * y;
+      const nextX = x - dt * max(0, closing);
+      const half = (a) => hypot(0.127 * sin(a), p.r * cos(a));
+      if (
+        r.pickup.seeds.some((q) => x - q.x <= half(q.yaw) + half(yaw) + 0.005)
+      )
+        continue;
       if (
         x < b.hx ||
-        x > rollerReach(yaw, p.z, p.r, true) ||
+        (x > reach && (nextX > reach || dt * closing < 0.0253)) ||
         abs(y) > 0.173 ||
         abs(roll) > (5 * PI) / 180 ||
         this.contactFace(b, p) < 0
@@ -301,7 +311,7 @@ export class R4Match extends TurretMatch {
       b.seek = null;
       b.lastPickup = this.t;
       b.wait = 0.1;
-      this.log(b, "Seed " + p.id + " · R4B intake");
+      this.log(b, "Seed " + p.id + " · R4F intake");
       return;
     }
   }
@@ -437,17 +447,47 @@ export class R4Match extends TurretMatch {
     // Only the autonomous route planner chooses a cruise speed. Driver
     // commands go directly to the shared finite-force swerve dynamics.
     if (!b.live) {
-      const cruise = b.mouthTo ? (b.mouth === 1 ? 1.15 : 0.65) : 1.8;
+      // Keep normal path planning and wheel limits on collection runs.
+      const cruise = b.mouthTo ? b.speed : 1.8;
       const k = min(1, cruise / max(1e-9, hypot(b.requestX, b.requestY)));
       b.requestX *= k;
       b.requestY *= k;
       if (b.load) {
+        // AI path heading only. Leave room for both cable loops
+        // without overriding a driver or changing translation.
+        if (!h.fire && r.target && !r.park) {
+          const bearing = wrap(
+            atan2(r.target.y - b.y, r.target.x - b.x) - b.a - PI,
+          );
+          const over = max(0, abs(bearing) - (PI - 0.85));
+          b.requestYaw = Math.sign(bearing) * min(this.t < 15 ? 0.15 : 0.2, over);
+        }
         const dx = b.requestX - b.vx,
           dy = b.requestY - b.vy;
         const gain = min(1, (dt * 2.2) / max(1e-9, hypot(dx, dy)));
         b.requestX = b.vx + gain * dx;
         b.requestY = b.vy + gain * dy;
       } else if (!r.prime || !b.collecting) {
+        // A staggered pair can reach the mouth on one run. Aim midway
+        // between their centers rather than centering the leading Seed.
+        if (b.runIn && b.seek && b.action === "Intake") {
+          const p = b.seek;
+          const a = atan2(p.y - b.y, p.x - b.x);
+          const q = this.pieces.find(o => {
+            if (o === p || o.type !== "seed" || o.z > 0.09 || dist(p,o) > 0.26) return false;
+            const x = (o.x - p.x) * cos(a) + (o.y - p.y) * sin(a);
+            const y = (o.y - p.y) * cos(a) - (o.x - p.x) * sin(a);
+            return x > 0.1 && abs(y) < 0.12;
+          });
+          if (q) {
+            const a2 = atan2((q.y+p.y)*0.5-b.y,(q.x+p.x)*0.5-b.x);
+            const delta = a2-a;
+            const { requestX:x, requestY:y } = b;
+            b.requestYaw = wrap(a2-b.a);
+            b.requestX = x*cos(delta)-y*sin(delta);
+            b.requestY = y*cos(delta)+x*sin(delta);
+          }
+        }
         const spare =
           PI - max(abs(h.head.q), abs(h.grip.q), abs(h.head.q - h.grip.q));
         const factor = min(1, max(0, (spare - 0.42) / 0.6));
@@ -504,7 +544,12 @@ export class R4Match extends TurretMatch {
         const { received, ejected } = stepPickup(pickup, sub, {
           canLoad: h.canLoad && !disabled,
           recoveryGrip: !h.p && h.openTime != null && !r.park ? h.grip : null,
-          intake: !disabled && b.mouth === 1 && !!b.mouthTo,
+          // Spin the rollers up during deployment so the leading tread
+          // is moving before the first full-speed floor contact.
+          intake:
+            !disabled &&
+            !!b.mouthTo &&
+            (b.mouth === 1 || (b.mouth > 0.6 && c * o.vx + s * o.vy > 2)),
           reverse: !disabled && r.reverse,
           disabled,
           approach: c * o.vx + s * o.vy,
@@ -535,7 +580,7 @@ export class R4Match extends TurretMatch {
         }
         if (received) {
           if (!accept(h, chassis(b, (i + 1) * sub), received))
-            throw Error("R4B attempted transfer to occupied receiver");
+            throw Error("R4F attempted transfer to occupied receiver");
           note(b, "receiver", received.fieldId, {
             x: received.x,
             y: received.y,

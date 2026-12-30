@@ -47,9 +47,9 @@ export const opening = (yaw) =>
 // Compute the first roller contact in the sagittal plane by maximizing
 // the horizontal extent of the ellipsoid and tread at a common height.
 // The outermost point on the tread alone overstates reach on the floor.
-export function rollerReach(yaw, z = 0.07366, r = 0.07366, mounted = false) {
+export function rollerReach(yaw, z = 0.07366, r = 0.07366, mounted = false, mountedRadius = 0.02595) {
   const nose = mounted
-    ? { x: 0.62215647, z: 0.16133537, radius: 0.02595 }
+    ? { x: 0.62215647, z: 0.16133537, radius: mountedRadius }
     : mouth;
   const dz = nose.z - z,
     R = nose.radius;

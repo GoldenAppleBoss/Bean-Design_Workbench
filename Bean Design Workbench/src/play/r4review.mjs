@@ -1,7 +1,7 @@
-// R4B CAD transport. Run a fresh Playground match for each selected heading,
+// R4F CAD transport. Run a fresh Playground match for each selected heading,
 // then sample immutable copies of the match state without advancing on seek.
 import { Match, lineup } from "./engine.mjs";
-import { crossing, lane } from "./r4practice.mjs";
+import { crossing, lane, sprint } from "./r4practice.mjs";
 import { parkYaw, rotationFor } from "./r4/launcher.mjs";
 import { barnPose } from "./bio-barn.mjs";
 import { Quaternion, Euler } from "three";
@@ -151,8 +151,12 @@ export function recordLane(degrees, slot = 0) {
   slots[slot].id = "bioturret-r4";
   const m = new Match("beforecore", slots, 1833, [], 1);
   try {
-    const { b, r, ids, control } =
-      degrees === null ? crossing(m, slot) : lane(m, { degrees, slot });
+    const fast = degrees === "sprint" ? sprint(m, slot) : null;
+    const { b, r, ids, control } = fast
+      ? fast
+      : degrees === null
+        ? crossing(m, slot)
+        : lane(m, { degrees, slot });
     const frames = [snapshot(m, b, ids)];
     const phases = [];
     let phase;
@@ -163,11 +167,13 @@ export function recordLane(degrees, slot = 0) {
           ? "First pickup"
           : n === 1
             ? "Second pickup"
-            : r.shots.length === 0
-              ? "First shot"
-              : r.shots.length === 1
-                ? "Reload and shoot"
-                : "Flight";
+            : fast
+              ? "Queue and hold"
+              : r.shots.length === 0
+                ? "First shot"
+                : r.shots.length === 1
+                  ? "Reload and shoot"
+                  : "Flight";
       if (next !== phase) {
         phase = next;
         phases.push({
@@ -186,21 +192,23 @@ export function recordLane(degrees, slot = 0) {
       m.step(slot, control());
       frames.push(snapshot(m, b, ids));
       if (
+        fast?.result().done ||
         (r.shots.length === 2 && !m.flights.length) ||
         r.h.phase === "Fault" ||
         (tick > 300 && !r.events.length)
       )
         break;
     }
-    phases.at(-1).note =
-      "Playground recorded " +
-      b.hits +
-      " of 2 hits. " +
-      (b.hits === 2
-        ? "Release speeds in m/s — " +
-          r.shots.map((q) => q.exitSpeed.toFixed(3)).join(" and ") +
-          "."
-        : r.h.reason);
+    phases.at(-1).note = fast
+      ? fast.result().text
+      : "Playground recorded " +
+        b.hits +
+        " of 2 hits. " +
+        (b.hits === 2
+          ? "Release speeds in m/s — " +
+            r.shots.map((q) => q.exitSpeed.toFixed(3)).join(" and ") +
+            "."
+          : r.h.reason);
     return {
       frames,
       phases,
@@ -262,6 +270,22 @@ export function r4Review(b) {
         },
         sample(t) {
           return pair.sample(t, { angle: null });
+        },
+      },
+      {
+        ...pair,
+        id: "sprint",
+        r4Lane: false,
+        seedTest: false,
+        title: "Full-speed pickup",
+        stepsFor() {
+          return record("sprint").phases;
+        },
+        sample(t) {
+          return pair.sample(t, { angle: "sprint" });
+        },
+        readout() {
+          return pair.readout().slice(0, 3);
         },
       },
       {

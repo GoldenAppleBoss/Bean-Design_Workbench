@@ -60,7 +60,7 @@ export default {
     ],
     model: "biobean",
   },
-  "bioturret-r4": bioTurret("bioturret-r4", "BioTurret R4B", live),
+  "bioturret-r4": bioTurret("bioturret-r4", "BioTurret R4F", live),
   bioturret: bioTurret("bioturret", "BioTurret R2"),
   "bioturret-fixed": bioTurret("bioturret-fixed", "BioTurret R2 · Fixed"),
 };

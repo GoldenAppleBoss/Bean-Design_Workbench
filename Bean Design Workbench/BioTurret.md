@@ -1,3 +1,15 @@
+# BioTurret R4F
+
+[Playground](dist/play/index.html?game=beforecore&robot=bioturret-r4) · [CAD Inspector](dist/play/inspect.html?inspect=bioturret-r4&run=sprint) · [Assembly and STEP](dist/play/bioturret-r4/index.html) · [Results and limitations](src/play/bioturret-r4/R4B/playground.md)
+
+R4F is the default BioTurret. Select **Full-speed pickup** to collect two Seeds at 4.35 m/s, or **Run two Seeds** for the two-shot 2.175 m/s pass. Hold F or LT to collect and prefire. Hold Space or RT to request feed. Pick a Silo with X or RB. The driver retains full speed and steering. A late full reversal can still jam a committed release.
+
+The [roller intake](src/play/bioturret-r4/R4B/host/light/revision/README.md) is 44 mm shorter and about 113 g lighter than its predecessor. It retains the 2910 slapdown geometry and separates the hopper drive as on Lowline. The five upper rollers use short side transmission loops. No scissor or transport surface links the pickup to the stationary index. The [mass ledger](src/play/bioturret-r4/R4B/verification.json) estimates 114.689 lb dry with the Barn climber, sponsor panels and 20 high-current channels.
+
+## Earlier revisions
+
+The following notes and the original R2 CAD and mass files describe older builds.
+
 # BioTurret R4B
 
 Open **Playground → BioTurret R4B → Run two Seeds**. The [practice lane](dist/play/index.html?game=beforecore&robot=bioturret-r4) starts empty. The turret fires two floor Seeds through one Silo at **2.175 m/s**, half the modeled top speed. Replay [the half-speed crossing](dist/play/inspect.html?inspect=bioturret-r4&run=crossing) to see both releases. Open [CAD Inspector](dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) to change the starting heading or scrub the mechanism. Use the running Workbench server for both.

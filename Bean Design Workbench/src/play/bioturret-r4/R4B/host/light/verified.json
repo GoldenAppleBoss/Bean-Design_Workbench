@@ -1,0 +1,3113 @@
+{
+ "summary": {
+  "frame_sha256": "a03ce03f6bf0a627143ddbdbafd81d393b00775c55a827190647ad853c703bfa",
+  "source_sha256": "e2ac5f797a79cfedf4c9e6b496717b2f93832aeb52af82c423e11d111e9691b0",
+  "drop": [
+   "3005",
+   "3007",
+   "3009",
+   "3012",
+   "3014",
+   "3016",
+   "3052",
+   "3053",
+   "5001",
+   "5002",
+   "5003",
+   "5062",
+   "5116",
+   "5134",
+   "5135",
+   "5136",
+   "5137",
+   "5138",
+   "5139",
+   "5140",
+   "5141",
+   "5142",
+   "5143",
+   "5144",
+   "5145",
+   "5146",
+   "5147",
+   "5148",
+   "5149",
+   "5150",
+   "5151",
+   "5152",
+   "5153",
+   "5154",
+   "5155",
+   "5156",
+   "5157",
+   "5158",
+   "5159",
+   "5160",
+   "5161",
+   "5162",
+   "5163",
+   "5164",
+   "5165",
+   "5166",
+   "5167",
+   "5168",
+   "5169",
+   "5170",
+   "5171",
+   "5172",
+   "5173",
+   "7257",
+   "7273",
+   "7283",
+   "7624",
+   "7640",
+   "7650",
+   "rigid-10",
+   "rigid-14",
+   "rigid-15",
+   "rigid-16",
+   "rigid-17",
+   "rigid-18",
+   "rigid-19",
+   "rigid-2",
+   "rigid-20",
+   "rigid-21",
+   "rigid-22",
+   "rigid-25",
+   "rigid-26",
+   "rigid-27",
+   "rigid-28",
+   "rigid-29",
+   "rigid-3",
+   "rigid-30",
+   "rigid-31",
+   "rigid-32",
+   "rigid-35",
+   "rigid-36",
+   "rigid-37",
+   "rigid-377",
+   "rigid-378",
+   "rigid-379",
+   "rigid-38",
+   "rigid-39",
+   "rigid-394",
+   "rigid-395",
+   "rigid-396",
+   "rigid-4",
+   "rigid-40",
+   "rigid-41",
+   "rigid-410",
+   "rigid-411",
+   "rigid-412",
+   "rigid-413",
+   "rigid-414",
+   "rigid-415",
+   "rigid-416",
+   "rigid-42",
+   "rigid-43",
+   "rigid-44",
+   "rigid-444",
+   "rigid-445",
+   "rigid-45",
+   "rigid-46",
+   "rigid-47",
+   "rigid-48",
+   "rigid-5",
+   "rigid-6",
+   "rigid-7",
+   "rigid-8",
+   "rigid-9"
+  ],
+  "droppedPrototypes": [
+   1381605,
+   1384151,
+   1385713,
+   1387486,
+   1390064,
+   1391626,
+   3263668,
+   3264789,
+   4681110,
+   4682392,
+   5000648,
+   5001185,
+   5003226,
+   6896951,
+   6914921,
+   6931015,
+   7096320,
+   7114178
+  ],
+  "occurrences": 1754,
+  "massDryG": 37804.076692,
+  "channels": {
+   "0": "2004",
+   "4": "2005",
+   "1": "2009",
+   "5": "2010",
+   "2": "2014",
+   "6": "2015",
+   "3": "2019",
+   "7": "2020",
+   "8": "7102",
+   "10": "7351",
+   "9": "7469",
+   "11": "7718",
+   "12": "rigid-68",
+   "13": "rigid-126",
+   "14": "rigid-187"
+  }
+ },
+ "rollerHead": {
+  "parts": {
+   "rigid-1": {
+    "name": "L Drive bearing rail",
+    "material": "CFRP",
+    "g": 83.77288020629331,
+    "bbox_mm": [
+     408.0,
+     174.0,
+     212.697,
+     652.0,
+     180.0,
+     357.392
+    ],
+    "center_mm": [
+     543.316,
+     177.005,
+     287.562
+    ],
+    "triangles": 4416,
+    "mesh_delta_mm": 0.004794246283836401,
+    "source": "R4F / intake / rigid-1",
+    "connection": "6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-13": {
+    "name": "R Drive bearing rail",
+    "material": "CFRP",
+    "g": 83.7728802062932,
+    "bbox_mm": [
+     408.0,
+     -180.0,
+     212.697,
+     652.0,
+     -174.0,
+     357.392
+    ],
+    "center_mm": [
+     543.316,
+     -177.005,
+     287.562
+    ],
+    "triangles": 4416,
+    "mesh_delta_mm": 0.004794246283836401,
+    "source": "R4F / intake / rigid-13",
+    "connection": "6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-238": {
+    "name": "N nose sleeve",
+    "material": "Elastomer",
+    "g": 173.89115949587946,
+    "bbox_mm": [
+     598.569,
+     -175.75,
+     137.748,
+     645.744,
+     162.2,
+     184.923
+    ],
+    "center_mm": [
+     622.156,
+     -7.311,
+     161.335
+    ],
+    "triangles": 1760,
+    "mesh_delta_mm": 0.012499999999931788,
+    "source": "R4F / intake / rigid-238",
+    "connection": "3.175 mm silicone with a seat for the retained offset ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-241": {
+    "name": "N shortened carbon tube",
+    "material": "CFRP",
+    "g": 86.28445370133826,
+    "bbox_mm": [
+     601.744,
+     -177.5,
+     140.923,
+     642.569,
+     168.5,
+     181.748
+    ],
+    "center_mm": [
+     622.156,
+     -3.069,
+     161.335
+    ],
+    "triangles": 4068,
+    "mesh_delta_mm": 0.006250099999988379,
+    "source": "R4F / intake / rigid-241",
+    "connection": "Shortened for coaxial WCP drive. Bond right end over 7.625 mm overlap.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-376": {
+    "name": "L Brace socket bracket",
+    "material": "CFRP",
+    "g": 37.73506155940256,
+    "bbox_mm": [
+     588.0,
+     204.0,
+     183.4,
+     668.0,
+     210.0,
+     288.0
+    ],
+    "center_mm": [
+     621.549,
+     207.0,
+     242.54
+    ],
+    "triangles": 940,
+    "mesh_delta_mm": 1.1652900866465643e-12,
+    "source": "R4F / intake / rigid-376",
+    "connection": "6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-393": {
+    "name": "R Brace socket bracket",
+    "material": "CFRP",
+    "g": 37.73506155940256,
+    "bbox_mm": [
+     588.0,
+     -210.0,
+     183.4,
+     668.0,
+     -204.0,
+     288.0
+    ],
+    "center_mm": [
+     621.549,
+     -207.0,
+     242.54
+    ],
+    "triangles": 940,
+    "mesh_delta_mm": 1.1652900866465643e-12,
+    "source": "R4F / intake / rigid-393",
+    "connection": "6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-420": {
+    "name": "N turned drive journal",
+    "material": "6061",
+    "g": 40.509339875762386,
+    "bbox_mm": [
+     603.331,
+     -209.5,
+     142.51,
+     640.981,
+     -169.875,
+     180.16
+    ],
+    "center_mm": [
+     622.156,
+     -186.399,
+     161.335
+    ],
+    "triangles": 1760,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-420",
+    "connection": "Bore the WCP 24T core to 26 mm. Bond on the turned journal behind the right inboard bearing.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-426": {
+    "name": "Right brace end with belt relief",
+    "material": "6061",
+    "g": 20.29925304963242,
+    "bbox_mm": [
+     606.734,
+     -195.0,
+     188.526,
+     661.164,
+     -190.0,
+     246.728
+    ],
+    "center_mm": [
+     635.85,
+     -192.5,
+     220.374
+    ],
+    "triangles": 460,
+    "mesh_delta_mm": 0.002755232455001533,
+    "source": "R4F / intake / rigid-426",
+    "connection": "1.75 mm nominal strand relief on adapter beside N-A1.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-428": {
+    "name": "L upper rail 0 24 mm distance tube",
+    "material": "6061",
+    "g": 5.844644105479791,
+    "bbox_mm": [
+     595.0,
+     180.0,
+     268.0,
+     607.0,
+     204.0,
+     280.0
+    ],
+    "center_mm": [
+     601.0,
+     192.0,
+     274.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-428",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-429": {
+    "name": "L upper rail 0 M5x45 flat head",
+    "material": "Steel",
+    "g": 7.330518674244148,
+    "bbox_mm": [
+     596.0,
+     174.05,
+     269.0,
+     606.0,
+     219.05,
+     279.0
+    ],
+    "center_mm": [
+     601.0,
+     195.378,
+     274.0
+    ],
+    "triangles": 1010,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-429",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-430": {
+    "name": "L upper rail 0 M5 washer",
+    "material": "Steel",
+    "g": 0.4433521581498077,
+    "bbox_mm": [
+     596.0,
+     210.0,
+     269.0,
+     606.0,
+     211.0,
+     279.0
+    ],
+    "center_mm": [
+     601.0,
+     210.5,
+     274.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-430",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-431": {
+    "name": "L upper rail 0 M5 prevailing torque nut",
+    "material": "Steel",
+    "g": 1.404783866477267,
+    "bbox_mm": [
+     596.381,
+     211.0,
+     270.0,
+     605.619,
+     216.0,
+     278.0
+    ],
+    "center_mm": [
+     601.0,
+     213.5,
+     274.0
+    ],
+    "triangles": 464,
+    "mesh_delta_mm": 5.215355008658662e-05,
+    "source": "R4F / intake / rigid-431",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-432": {
+    "name": "L upper rail 1 24 mm distance tube",
+    "material": "6061",
+    "g": 5.844644105479796,
+    "bbox_mm": [
+     634.0,
+     180.0,
+     255.0,
+     646.0,
+     204.0,
+     267.0
+    ],
+    "center_mm": [
+     640.0,
+     192.0,
+     261.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-432",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-433": {
+    "name": "L upper rail 1 M5x45 flat head",
+    "material": "Steel",
+    "g": 7.330518674244145,
+    "bbox_mm": [
+     635.0,
+     174.05,
+     256.0,
+     645.0,
+     219.05,
+     266.0
+    ],
+    "center_mm": [
+     640.0,
+     195.378,
+     261.0
+    ],
+    "triangles": 1010,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-433",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-434": {
+    "name": "L upper rail 1 M5 washer",
+    "material": "Steel",
+    "g": 0.4433521581498072,
+    "bbox_mm": [
+     635.0,
+     210.0,
+     256.0,
+     645.0,
+     211.0,
+     266.0
+    ],
+    "center_mm": [
+     640.0,
+     210.5,
+     261.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-434",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-435": {
+    "name": "L upper rail 1 M5 prevailing torque nut",
+    "material": "Steel",
+    "g": 1.4047838664772307,
+    "bbox_mm": [
+     635.381,
+     211.0,
+     257.0,
+     644.619,
+     216.0,
+     265.0
+    ],
+    "center_mm": [
+     640.0,
+     213.5,
+     261.0
+    ],
+    "triangles": 464,
+    "mesh_delta_mm": 5.215354997289978e-05,
+    "source": "R4F / intake / rigid-435",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-436": {
+    "name": "R upper rail 0 24 mm distance tube",
+    "material": "6061",
+    "g": 5.844644105479791,
+    "bbox_mm": [
+     595.0,
+     -204.0,
+     268.0,
+     607.0,
+     -180.0,
+     280.0
+    ],
+    "center_mm": [
+     601.0,
+     -192.0,
+     274.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-436",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-437": {
+    "name": "R upper rail 0 M5x45 flat head",
+    "material": "Steel",
+    "g": 7.33051867424415,
+    "bbox_mm": [
+     596.0,
+     -219.05,
+     269.0,
+     606.0,
+     -174.05,
+     279.0
+    ],
+    "center_mm": [
+     601.0,
+     -195.378,
+     274.0
+    ],
+    "triangles": 1010,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-437",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-438": {
+    "name": "R upper rail 0 M5 washer",
+    "material": "Steel",
+    "g": 0.4433521581498077,
+    "bbox_mm": [
+     596.0,
+     -211.0,
+     269.0,
+     606.0,
+     -210.0,
+     279.0
+    ],
+    "center_mm": [
+     601.0,
+     -210.5,
+     274.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.0,
+    "source": "R4F / intake / rigid-438",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-439": {
+    "name": "R upper rail 0 M5 prevailing torque nut",
+    "material": "Steel",
+    "g": 1.404783866477267,
+    "bbox_mm": [
+     596.381,
+     -216.0,
+     270.0,
+     605.619,
+     -211.0,
+     278.0
+    ],
+    "center_mm": [
+     601.0,
+     -213.5,
+     274.0
+    ],
+    "triangles": 464,
+    "mesh_delta_mm": 5.215355008658662e-05,
+    "source": "R4F / intake / rigid-439",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-440": {
+    "name": "R upper rail 1 24 mm distance tube",
+    "material": "6061",
+    "g": 5.844644105479796,
+    "bbox_mm": [
+     634.0,
+     -204.0,
+     255.0,
+     646.0,
+     -180.0,
+     267.0
+    ],
+    "center_mm": [
+     640.0,
+     -192.0,
+     261.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-440",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-441": {
+    "name": "R upper rail 1 M5x45 flat head",
+    "material": "Steel",
+    "g": 7.330518674244146,
+    "bbox_mm": [
+     635.0,
+     -219.05,
+     256.0,
+     645.0,
+     -174.05,
+     266.0
+    ],
+    "center_mm": [
+     640.0,
+     -195.378,
+     261.0
+    ],
+    "triangles": 1010,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-441",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-442": {
+    "name": "R upper rail 1 M5 washer",
+    "material": "Steel",
+    "g": 0.4433521581498072,
+    "bbox_mm": [
+     635.0,
+     -211.0,
+     256.0,
+     645.0,
+     -210.0,
+     266.0
+    ],
+    "center_mm": [
+     640.0,
+     -210.5,
+     261.0
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-442",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-443": {
+    "name": "R upper rail 1 M5 prevailing torque nut",
+    "material": "Steel",
+    "g": 1.4047838664772307,
+    "bbox_mm": [
+     635.381,
+     -216.0,
+     257.0,
+     644.619,
+     -211.0,
+     265.0
+    ],
+    "center_mm": [
+     640.0,
+     -213.5,
+     261.0
+    ],
+    "triangles": 464,
+    "mesh_delta_mm": 5.215354997289978e-05,
+    "source": "R4F / intake / rigid-443",
+    "connection": "Original through joint repositioned on square socket.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-446": {
+    "name": "N outer bearing carrier",
+    "material": "6061",
+    "g": 44.84889008724706,
+    "bbox_mm": [
+     603.331,
+     -228.612,
+     142.51,
+     640.981,
+     -196.194,
+     180.16
+    ],
+    "center_mm": [
+     622.156,
+     -211.36,
+     161.335
+    ],
+    "triangles": 1760,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-446",
+    "connection": "Slip on after 24T. Bond the 26 mm bore to the journal. Retain the 2910 outer race.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-447": {
+    "name": "A1 drive roller",
+    "material": "6061",
+    "g": 147.3967719790163,
+    "bbox_mm": [
+     562.963,
+     -150.0,
+     209.66,
+     601.037,
+     150.0,
+     247.734
+    ],
+    "center_mm": [
+     582.0,
+     0.0,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-447",
+    "connection": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "sku": "WCP-1272",
+    "sha256": "5170f41cbc949257d441a2f828d2476cbb9c33788f59dd3bdeb212ad59c85213"
+   },
+   "rigid-448": {
+    "name": "A1 PU cover",
+    "material": "Elastomer",
+    "g": 21.813422395530157,
+    "bbox_mm": [
+     562.463,
+     -150.0,
+     209.16,
+     601.537,
+     150.0,
+     248.234
+    ],
+    "center_mm": [
+     582.0,
+     0.0,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-448",
+    "connection": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-449": {
+    "name": "A1 R roller hub",
+    "material": "6061",
+    "g": 15.402821563868047,
+    "bbox_mm": [
+     566.125,
+     -153.175,
+     212.822,
+     597.875,
+     -140.475,
+     244.572
+    ],
+    "center_mm": [
+     582.0,
+     -146.453,
+     228.691
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006249999999994316,
+    "source": "R4F / intake / rigid-449",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-450": {
+    "name": "A1 R hub bushing",
+    "material": "6061",
+    "g": 8.10870809092333,
+    "bbox_mm": [
+     564.55,
+     -150.0,
+     211.247,
+     599.45,
+     -140.475,
+     246.147
+    ],
+    "center_mm": [
+     582.0,
+     -145.238,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-450",
+    "connection": "Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-451": {
+    "name": "A1 R flange bearing",
+    "material": "Steel",
+    "g": 13.87132141031042,
+    "bbox_mm": [
+     569.744,
+     -181.588,
+     216.441,
+     594.256,
+     -174.445,
+     240.952
+    ],
+    "center_mm": [
+     582.0,
+     -178.221,
+     228.697
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005500100000006114,
+    "source": "R4F / intake / rigid-451",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-452": {
+    "name": "A1 R inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082732,
+    "bbox_mm": [
+     573.75,
+     -174.445,
+     220.447,
+     590.25,
+     -153.175,
+     236.947
+    ],
+    "center_mm": [
+     582.0,
+     -163.81,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-452",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-453": {
+    "name": "A1 R outer shim",
+    "material": "6061",
+    "g": 0.05529810281273128,
+    "bbox_mm": [
+     573.75,
+     -181.906,
+     220.447,
+     590.25,
+     -181.588,
+     236.947
+    ],
+    "center_mm": [
+     582.0,
+     -181.747,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-453",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-454": {
+    "name": "A1 R tapped hex stub",
+    "material": "6061",
+    "g": 18.508335180508677,
+    "bbox_mm": [
+     575.65,
+     -196.074,
+     221.827,
+     588.35,
+     -140.475,
+     235.567
+    ],
+    "center_mm": [
+     582.0,
+     -168.066,
+     228.697
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000272848,
+    "source": "R4F / intake / rigid-454",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-455": {
+    "name": "A1 R retainer washer",
+    "material": "Steel",
+    "g": 1.1120163147201,
+    "bbox_mm": [
+     574.062,
+     -196.988,
+     220.759,
+     589.938,
+     -196.194,
+     236.634
+    ],
+    "center_mm": [
+     582.0,
+     -196.591,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-455",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-456": {
+    "name": "A1 R end screw",
+    "material": "Steel",
+    "g": 2.9771809545491967,
+    "bbox_mm": [
+     578.038,
+     -201.813,
+     224.735,
+     585.962,
+     -184.287,
+     232.659
+    ],
+    "center_mm": [
+     581.998,
+     -195.014,
+     228.698
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-456",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-457": {
+    "name": "A1 L roller hub",
+    "material": "6061",
+    "g": 15.402821563868047,
+    "bbox_mm": [
+     566.125,
+     140.475,
+     212.822,
+     597.875,
+     153.175,
+     244.572
+    ],
+    "center_mm": [
+     582.0,
+     146.453,
+     228.703
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006249999999994316,
+    "source": "R4F / intake / rigid-457",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-458": {
+    "name": "A1 L hub bushing",
+    "material": "6061",
+    "g": 8.108708090923333,
+    "bbox_mm": [
+     564.55,
+     140.475,
+     211.247,
+     599.45,
+     150.0,
+     246.147
+    ],
+    "center_mm": [
+     582.0,
+     145.238,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-458",
+    "connection": "Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-459": {
+    "name": "A1 L flange bearing",
+    "material": "Steel",
+    "g": 13.87132141031042,
+    "bbox_mm": [
+     569.744,
+     174.445,
+     216.441,
+     594.256,
+     181.588,
+     240.952
+    ],
+    "center_mm": [
+     582.0,
+     178.221,
+     228.697
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005500000000012051,
+    "source": "R4F / intake / rigid-459",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-460": {
+    "name": "A1 L inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082732,
+    "bbox_mm": [
+     573.75,
+     153.175,
+     220.447,
+     590.25,
+     174.445,
+     236.947
+    ],
+    "center_mm": [
+     582.0,
+     163.81,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-460",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-461": {
+    "name": "A1 L outer shim",
+    "material": "6061",
+    "g": 0.05529810281273128,
+    "bbox_mm": [
+     573.75,
+     181.588,
+     220.447,
+     590.25,
+     181.906,
+     236.947
+    ],
+    "center_mm": [
+     582.0,
+     181.747,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-461",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-462": {
+    "name": "A1 L tapped hex stub",
+    "material": "6061",
+    "g": 18.508335180508634,
+    "bbox_mm": [
+     575.65,
+     140.475,
+     221.827,
+     588.35,
+     196.074,
+     235.567
+    ],
+    "center_mm": [
+     582.0,
+     168.066,
+     228.697
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000272848,
+    "source": "R4F / intake / rigid-462",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-463": {
+    "name": "A1 L retainer washer",
+    "material": "Steel",
+    "g": 1.1120163147201,
+    "bbox_mm": [
+     574.062,
+     196.194,
+     220.759,
+     589.938,
+     196.987,
+     236.634
+    ],
+    "center_mm": [
+     582.0,
+     196.591,
+     228.697
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-463",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-464": {
+    "name": "A1 L end screw",
+    "material": "Steel",
+    "g": 2.977180954549197,
+    "bbox_mm": [
+     578.038,
+     184.287,
+     224.735,
+     585.962,
+     201.813,
+     232.659
+    ],
+    "center_mm": [
+     581.998,
+     195.014,
+     228.696
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-464",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-465": {
+    "name": "C drive roller",
+    "material": "6061",
+    "g": 120.82164190211012,
+    "bbox_mm": [
+     525.138,
+     -150.0,
+     281.53,
+     556.862,
+     150.0,
+     313.254
+    ],
+    "center_mm": [
+     541.0,
+     -0.0,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-465",
+    "connection": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "sku": "WCP-1271",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+   },
+   "rigid-466": {
+    "name": "C PU cover",
+    "material": "Elastomer",
+    "g": 18.222581992477014,
+    "bbox_mm": [
+     524.638,
+     -150.0,
+     281.03,
+     557.362,
+     150.0,
+     313.754
+    ],
+    "center_mm": [
+     541.0,
+     -0.0,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006049999999959255,
+    "source": "R4F / intake / rigid-466",
+    "connection": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-467": {
+    "name": "C R roller hub",
+    "material": "6061",
+    "g": 15.40282156386805,
+    "bbox_mm": [
+     525.125,
+     -153.175,
+     281.517,
+     556.875,
+     -140.475,
+     313.267
+    ],
+    "center_mm": [
+     541.0,
+     -146.453,
+     297.386
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-467",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-468": {
+    "name": "C R flange bearing",
+    "material": "Steel",
+    "g": 13.87132141031043,
+    "bbox_mm": [
+     528.744,
+     -181.588,
+     285.136,
+     553.256,
+     -174.445,
+     309.647
+    ],
+    "center_mm": [
+     541.0,
+     -178.221,
+     297.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005499999999983629,
+    "source": "R4F / intake / rigid-468",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-469": {
+    "name": "C R inner sleeve",
+    "material": "6061",
+    "g": 3.6900133420827625,
+    "bbox_mm": [
+     532.75,
+     -174.445,
+     289.142,
+     549.25,
+     -153.175,
+     305.642
+    ],
+    "center_mm": [
+     541.0,
+     -163.81,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-469",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-470": {
+    "name": "C R outer shim",
+    "material": "6061",
+    "g": 0.055298102812731745,
+    "bbox_mm": [
+     532.75,
+     -181.906,
+     289.142,
+     549.25,
+     -181.588,
+     305.642
+    ],
+    "center_mm": [
+     541.0,
+     -181.747,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-470",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-471": {
+    "name": "C R tapped hex stub",
+    "material": "6061",
+    "g": 18.50833518051036,
+    "bbox_mm": [
+     534.65,
+     -196.074,
+     290.522,
+     547.35,
+     -140.475,
+     304.262
+    ],
+    "center_mm": [
+     541.0,
+     -168.066,
+     297.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000841283,
+    "source": "R4F / intake / rigid-471",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-472": {
+    "name": "C R retainer washer",
+    "material": "Steel",
+    "g": 1.1120163147200999,
+    "bbox_mm": [
+     533.062,
+     -196.988,
+     289.454,
+     548.938,
+     -196.194,
+     305.329
+    ],
+    "center_mm": [
+     541.0,
+     -196.591,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-472",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-473": {
+    "name": "C R end screw",
+    "material": "Steel",
+    "g": 2.9771809545492305,
+    "bbox_mm": [
+     537.038,
+     -201.813,
+     293.43,
+     544.962,
+     -184.287,
+     301.354
+    ],
+    "center_mm": [
+     540.998,
+     -195.014,
+     297.393
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-473",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-474": {
+    "name": "C L roller hub",
+    "material": "6061",
+    "g": 15.402821563868045,
+    "bbox_mm": [
+     525.125,
+     140.475,
+     281.517,
+     556.875,
+     153.175,
+     313.267
+    ],
+    "center_mm": [
+     541.0,
+     146.453,
+     297.398
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-474",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-475": {
+    "name": "C L flange bearing",
+    "material": "Steel",
+    "g": 13.871321410310426,
+    "bbox_mm": [
+     528.744,
+     174.445,
+     285.136,
+     553.256,
+     181.588,
+     309.647
+    ],
+    "center_mm": [
+     541.0,
+     178.221,
+     297.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005500100000006114,
+    "source": "R4F / intake / rigid-475",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-476": {
+    "name": "C L inner sleeve",
+    "material": "6061",
+    "g": 3.6900133420827625,
+    "bbox_mm": [
+     532.75,
+     153.175,
+     289.142,
+     549.25,
+     174.445,
+     305.642
+    ],
+    "center_mm": [
+     541.0,
+     163.81,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-476",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-477": {
+    "name": "C L outer shim",
+    "material": "6061",
+    "g": 0.055298102812731745,
+    "bbox_mm": [
+     532.75,
+     181.588,
+     289.142,
+     549.25,
+     181.906,
+     305.642
+    ],
+    "center_mm": [
+     541.0,
+     181.747,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-477",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-478": {
+    "name": "C L tapped hex stub",
+    "material": "6061",
+    "g": 18.508335180510315,
+    "bbox_mm": [
+     534.65,
+     140.475,
+     290.522,
+     547.35,
+     196.074,
+     304.262
+    ],
+    "center_mm": [
+     541.0,
+     168.066,
+     297.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000841283,
+    "source": "R4F / intake / rigid-478",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-479": {
+    "name": "C L retainer washer",
+    "material": "Steel",
+    "g": 1.1120163147201,
+    "bbox_mm": [
+     533.062,
+     196.194,
+     289.454,
+     548.938,
+     196.987,
+     305.329
+    ],
+    "center_mm": [
+     541.0,
+     196.591,
+     297.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-479",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-480": {
+    "name": "C L end screw",
+    "material": "Steel",
+    "g": 2.977180954549198,
+    "bbox_mm": [
+     537.038,
+     184.287,
+     293.43,
+     544.962,
+     201.813,
+     301.354
+    ],
+    "center_mm": [
+     540.998,
+     195.014,
+     297.391
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-480",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-481": {
+    "name": "A2 drive roller",
+    "material": "6061",
+    "g": 120.82164190210946,
+    "bbox_mm": [
+     466.638,
+     -150.0,
+     303.53,
+     498.362,
+     150.0,
+     335.254
+    ],
+    "center_mm": [
+     482.5,
+     -0.0,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006050000000016098,
+    "source": "R4F / intake / rigid-481",
+    "connection": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "sku": "WCP-1271",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+   },
+   "rigid-482": {
+    "name": "A2 PU cover",
+    "material": "Elastomer",
+    "g": 18.222581992476947,
+    "bbox_mm": [
+     466.138,
+     -150.0,
+     303.03,
+     498.862,
+     150.0,
+     335.754
+    ],
+    "center_mm": [
+     482.5,
+     0.0,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006050000000016098,
+    "source": "R4F / intake / rigid-482",
+    "connection": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-483": {
+    "name": "A2 R roller hub",
+    "material": "6061",
+    "g": 15.402821563868047,
+    "bbox_mm": [
+     466.625,
+     -153.175,
+     303.517,
+     498.375,
+     -140.475,
+     335.267
+    ],
+    "center_mm": [
+     482.5,
+     -146.453,
+     319.386
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-483",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-484": {
+    "name": "A2 R flange bearing",
+    "material": "Steel",
+    "g": 13.871321410310417,
+    "bbox_mm": [
+     470.244,
+     -181.588,
+     307.136,
+     494.756,
+     -174.445,
+     331.647
+    ],
+    "center_mm": [
+     482.5,
+     -178.221,
+     319.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005499999999983629,
+    "source": "R4F / intake / rigid-484",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-485": {
+    "name": "A2 R inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082765,
+    "bbox_mm": [
+     474.25,
+     -174.445,
+     311.142,
+     490.75,
+     -153.175,
+     327.642
+    ],
+    "center_mm": [
+     482.5,
+     -163.81,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-485",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-486": {
+    "name": "A2 R outer shim",
+    "material": "6061",
+    "g": 0.05529810281273177,
+    "bbox_mm": [
+     474.25,
+     -181.906,
+     311.142,
+     490.75,
+     -181.588,
+     327.642
+    ],
+    "center_mm": [
+     482.5,
+     -181.747,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-486",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-487": {
+    "name": "A2 R tapped hex stub",
+    "material": "6061",
+    "g": 18.50833518051041,
+    "bbox_mm": [
+     476.15,
+     -196.074,
+     312.522,
+     488.85,
+     -140.475,
+     326.262
+    ],
+    "center_mm": [
+     482.5,
+     -168.066,
+     319.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000841283,
+    "source": "R4F / intake / rigid-487",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-488": {
+    "name": "A2 R retainer washer",
+    "material": "Steel",
+    "g": 1.112016314720099,
+    "bbox_mm": [
+     474.562,
+     -196.988,
+     311.454,
+     490.438,
+     -196.194,
+     327.329
+    ],
+    "center_mm": [
+     482.5,
+     -196.591,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-488",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-489": {
+    "name": "A2 R end screw",
+    "material": "Steel",
+    "g": 2.97718095454923,
+    "bbox_mm": [
+     478.538,
+     -201.813,
+     315.43,
+     486.462,
+     -184.287,
+     323.354
+    ],
+    "center_mm": [
+     482.498,
+     -195.014,
+     319.393
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-489",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-490": {
+    "name": "A2 L roller hub",
+    "material": "6061",
+    "g": 15.402821563868047,
+    "bbox_mm": [
+     466.625,
+     140.475,
+     303.517,
+     498.375,
+     153.175,
+     335.267
+    ],
+    "center_mm": [
+     482.5,
+     146.453,
+     319.398
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-490",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-491": {
+    "name": "A2 L flange bearing",
+    "material": "Steel",
+    "g": 13.871321410310417,
+    "bbox_mm": [
+     470.244,
+     174.445,
+     307.136,
+     494.756,
+     181.588,
+     331.647
+    ],
+    "center_mm": [
+     482.5,
+     178.221,
+     319.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005499999999983629,
+    "source": "R4F / intake / rigid-491",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-492": {
+    "name": "A2 L inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082765,
+    "bbox_mm": [
+     474.25,
+     153.175,
+     311.142,
+     490.75,
+     174.445,
+     327.642
+    ],
+    "center_mm": [
+     482.5,
+     163.81,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-492",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-493": {
+    "name": "A2 L outer shim",
+    "material": "6061",
+    "g": 0.05529810281273177,
+    "bbox_mm": [
+     474.25,
+     181.588,
+     311.142,
+     490.75,
+     181.906,
+     327.642
+    ],
+    "center_mm": [
+     482.5,
+     181.747,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-493",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-494": {
+    "name": "A2 L tapped hex stub",
+    "material": "6061",
+    "g": 18.50833518051036,
+    "bbox_mm": [
+     476.15,
+     140.475,
+     312.522,
+     488.85,
+     196.074,
+     326.262
+    ],
+    "center_mm": [
+     482.5,
+     168.066,
+     319.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000841283,
+    "source": "R4F / intake / rigid-494",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-495": {
+    "name": "A2 L retainer washer",
+    "material": "Steel",
+    "g": 1.112016314720099,
+    "bbox_mm": [
+     474.562,
+     196.194,
+     311.454,
+     490.438,
+     196.987,
+     327.329
+    ],
+    "center_mm": [
+     482.5,
+     196.591,
+     319.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-495",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-496": {
+    "name": "A2 L end screw",
+    "material": "Steel",
+    "g": 2.9771809545491963,
+    "bbox_mm": [
+     478.538,
+     184.287,
+     315.43,
+     486.462,
+     201.813,
+     323.354
+    ],
+    "center_mm": [
+     482.498,
+     195.014,
+     319.391
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-496",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-497": {
+    "name": "E drive roller",
+    "material": "6061",
+    "g": 120.82164190210946,
+    "bbox_mm": [
+     408.138,
+     -150.0,
+     325.53,
+     439.862,
+     150.0,
+     357.254
+    ],
+    "center_mm": [
+     424.0,
+     -0.0,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006050000000016098,
+    "source": "R4F / intake / rigid-497",
+    "connection": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "sku": "WCP-1271",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+   },
+   "rigid-498": {
+    "name": "E PU cover",
+    "material": "Elastomer",
+    "g": 18.222581992476947,
+    "bbox_mm": [
+     407.638,
+     -150.0,
+     325.03,
+     440.362,
+     150.0,
+     357.754
+    ],
+    "center_mm": [
+     424.0,
+     0.0,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006050000000016098,
+    "source": "R4F / intake / rigid-498",
+    "connection": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-499": {
+    "name": "E R roller hub",
+    "material": "6061",
+    "g": 15.402821563868052,
+    "bbox_mm": [
+     408.125,
+     -153.175,
+     325.517,
+     439.875,
+     -140.475,
+     357.267
+    ],
+    "center_mm": [
+     424.0,
+     -146.453,
+     341.386
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-499",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-500": {
+    "name": "E R flange bearing",
+    "material": "Steel",
+    "g": 13.871321410310415,
+    "bbox_mm": [
+     411.744,
+     -181.588,
+     329.136,
+     436.256,
+     -174.445,
+     353.647
+    ],
+    "center_mm": [
+     424.0,
+     -178.221,
+     341.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005499999999983629,
+    "source": "R4F / intake / rigid-500",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-501": {
+    "name": "E R inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082765,
+    "bbox_mm": [
+     415.75,
+     -174.445,
+     333.142,
+     432.25,
+     -153.175,
+     349.642
+    ],
+    "center_mm": [
+     424.0,
+     -163.81,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-501",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-502": {
+    "name": "E R tapped hex stub",
+    "material": "6061",
+    "g": 13.599591957378568,
+    "bbox_mm": [
+     417.65,
+     -181.468,
+     334.522,
+     430.35,
+     -140.475,
+     348.262
+    ],
+    "center_mm": [
+     424.0,
+     -160.782,
+     341.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.002500000000026148,
+    "source": "R4F / intake / rigid-502",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-503": {
+    "name": "E R retainer washer",
+    "material": "Steel",
+    "g": 1.112016314720099,
+    "bbox_mm": [
+     416.062,
+     -182.381,
+     333.454,
+     431.938,
+     -181.588,
+     349.329
+    ],
+    "center_mm": [
+     424.0,
+     -181.984,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-503",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-504": {
+    "name": "E R end screw",
+    "material": "Steel",
+    "g": 2.9771809545492305,
+    "bbox_mm": [
+     420.038,
+     -187.207,
+     337.43,
+     427.962,
+     -169.681,
+     345.354
+    ],
+    "center_mm": [
+     423.998,
+     -180.407,
+     341.393
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-504",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-505": {
+    "name": "E L roller hub",
+    "material": "6061",
+    "g": 15.402821563868047,
+    "bbox_mm": [
+     408.125,
+     140.475,
+     325.517,
+     439.875,
+     153.175,
+     357.267
+    ],
+    "center_mm": [
+     424.0,
+     146.453,
+     341.398
+    ],
+    "triangles": 5084,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-505",
+    "connection": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "sku": "WCP-1238",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+   },
+   "rigid-506": {
+    "name": "E L flange bearing",
+    "material": "Steel",
+    "g": 13.871321410310419,
+    "bbox_mm": [
+     411.744,
+     174.445,
+     329.136,
+     436.256,
+     181.588,
+     353.647
+    ],
+    "center_mm": [
+     424.0,
+     178.221,
+     341.392
+    ],
+    "triangles": 37408,
+    "mesh_delta_mm": 0.005499999999983629,
+    "source": "R4F / intake / rigid-506",
+    "connection": "Flange registers on outer face of bearing carrier.",
+    "sku": "WCP-2057",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+   },
+   "rigid-507": {
+    "name": "E L inner sleeve",
+    "material": "6061",
+    "g": 3.690013342082765,
+    "bbox_mm": [
+     415.75,
+     153.175,
+     333.142,
+     432.25,
+     174.445,
+     349.642
+    ],
+    "center_mm": [
+     424.0,
+     163.81,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-507",
+    "connection": "Cut spacer, seat on bearing inner ring.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-508": {
+    "name": "E L outer shim",
+    "material": "6061",
+    "g": 0.05529810281273177,
+    "bbox_mm": [
+     415.75,
+     181.588,
+     333.142,
+     432.25,
+     181.906,
+     349.642
+    ],
+    "center_mm": [
+     424.0,
+     181.747,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-508",
+    "connection": "Face shim against inner ring, maintain belt plane.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-509": {
+    "name": "E L tapped hex stub",
+    "material": "6061",
+    "g": 18.508335180510368,
+    "bbox_mm": [
+     417.65,
+     140.475,
+     334.522,
+     430.35,
+     196.074,
+     348.262
+    ],
+    "center_mm": [
+     424.0,
+     168.066,
+     341.392
+    ],
+    "triangles": 1024,
+    "mesh_delta_mm": 0.0012500000000841283,
+    "source": "R4F / intake / rigid-509",
+    "connection": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "sku": "WCP-0914",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+   },
+   "rigid-510": {
+    "name": "E L retainer washer",
+    "material": "Steel",
+    "g": 1.112016314720099,
+    "bbox_mm": [
+     416.062,
+     196.194,
+     333.454,
+     431.938,
+     196.987,
+     349.329
+    ],
+    "center_mm": [
+     424.0,
+     196.591,
+     341.392
+    ],
+    "triangles": 880,
+    "mesh_delta_mm": 0.006250000000022737,
+    "source": "R4F / intake / rigid-510",
+    "connection": "#10 washer on drive face or inner ring.",
+    "sku": "WCP-0523",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+   },
+   "rigid-511": {
+    "name": "E L end screw",
+    "material": "Steel",
+    "g": 2.9771809545491954,
+    "bbox_mm": [
+     420.038,
+     184.287,
+     337.43,
+     427.962,
+     201.813,
+     345.354
+    ],
+    "center_mm": [
+     423.998,
+     195.014,
+     341.391
+    ],
+    "triangles": 20112,
+    "mesh_delta_mm": 0.0005001000000106615,
+    "source": "R4F / intake / rigid-511",
+    "connection": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "sku": "WCP-0266",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+   },
+   "rigid-512": {
+    "name": "N to A1 HTD-5M 51T x 9",
+    "material": "Elastomer",
+    "g": 4.999950792831168,
+    "bbox_mm": [
+     568.813,
+     -193.55,
+     140.987,
+     642.505,
+     -184.55,
+     241.884
+    ],
+    "center_mm": [
+     604.738,
+     -189.05,
+     190.554
+    ],
+    "triangles": 896,
+    "mesh_delta_mm": 0.004904024395955275,
+    "source": "R4F / intake / rigid-512",
+    "connection": "Reinforced rear backing envelope only, teeth omitted. 255.000 mm pitch path on 24T/15T. Verify availability and installed tension.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-513": {
+    "name": "N R 24T inner flange",
+    "material": "6061",
+    "g": 1.7772787341785141,
+    "bbox_mm": [
+     601.156,
+     -183.906,
+     140.335,
+     643.156,
+     -182.572,
+     182.335
+    ],
+    "center_mm": [
+     622.156,
+     -183.343,
+     161.335
+    ],
+    "triangles": 1320,
+    "mesh_delta_mm": 0.006249999999994316,
+    "source": "R4F / intake / rigid-513",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-0564",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+   },
+   "rigid-514": {
+    "name": "N R 24T timing pulley",
+    "material": "6061",
+    "g": 13.314565929142791,
+    "bbox_mm": [
+     603.754,
+     -195.944,
+     142.932,
+     640.559,
+     -182.156,
+     179.738
+    ],
+    "center_mm": [
+     622.156,
+     -189.05,
+     161.335
+    ],
+    "triangles": 10824,
+    "mesh_delta_mm": 0.0029360613510789335,
+    "source": "R4F / intake / rigid-514",
+    "connection": "WCP core bored to 26 mm on nose journal, retains both WCP flanges.",
+    "sku": "WCP-0564",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+   },
+   "rigid-515": {
+    "name": "N R 24T outer flange",
+    "material": "6061",
+    "g": 1.773727832877098,
+    "bbox_mm": [
+     601.156,
+     -195.528,
+     140.335,
+     643.156,
+     -194.194,
+     182.335
+    ],
+    "center_mm": [
+     622.156,
+     -194.756,
+     161.324
+    ],
+    "triangles": 6996,
+    "mesh_delta_mm": 0.006249999999994316,
+    "source": "R4F / intake / rigid-515",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-0564",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+   },
+   "rigid-516": {
+    "name": "A1 R 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966297,
+    "bbox_mm": [
+     568.0,
+     -183.906,
+     214.697,
+     596.0,
+     -182.554,
+     242.697
+    ],
+    "center_mm": [
+     582.0,
+     -183.328,
+     228.697
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-516",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-517": {
+    "name": "A1 R 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771109,
+    "bbox_mm": [
+     570.683,
+     -196.194,
+     217.347,
+     593.325,
+     -181.906,
+     239.884
+    ],
+    "center_mm": [
+     582.0,
+     -189.042,
+     228.687
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502324701694,
+    "source": "R4F / intake / rigid-517",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-518": {
+    "name": "A1 R 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808166,
+    "bbox_mm": [
+     568.0,
+     -195.546,
+     214.697,
+     596.0,
+     -194.194,
+     242.697
+    ],
+    "center_mm": [
+     581.999,
+     -194.771,
+     228.692
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-518",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-519": {
+    "name": "A1 to C HTD-5M 47T x 9",
+    "material": "Elastomer",
+    "g": 4.611150792833708,
+    "bbox_mm": [
+     527.813,
+     184.55,
+     215.51,
+     595.187,
+     193.55,
+     310.579
+    ],
+    "center_mm": [
+     561.5,
+     189.05,
+     263.044
+    ],
+    "triangles": 896,
+    "mesh_delta_mm": 0.00537073189207149,
+    "source": "R4F / intake / rigid-519",
+    "connection": "Reinforced rear backing envelope only, teeth omitted. 235.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-520": {
+    "name": "A1 L 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966294,
+    "bbox_mm": [
+     568.0,
+     182.554,
+     214.697,
+     596.0,
+     183.906,
+     242.697
+    ],
+    "center_mm": [
+     582.0,
+     183.328,
+     228.697
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-520",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-521": {
+    "name": "A1 L 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771109,
+    "bbox_mm": [
+     570.683,
+     181.906,
+     217.51,
+     593.325,
+     196.194,
+     240.047
+    ],
+    "center_mm": [
+     582.0,
+     189.042,
+     228.707
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502324701694,
+    "source": "R4F / intake / rigid-521",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-522": {
+    "name": "A1 L 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808169,
+    "bbox_mm": [
+     568.0,
+     194.194,
+     214.697,
+     596.0,
+     195.546,
+     242.697
+    ],
+    "center_mm": [
+     581.999,
+     194.771,
+     228.702
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-522",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-523": {
+    "name": "C L 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966297,
+    "bbox_mm": [
+     527.0,
+     182.554,
+     283.392,
+     555.0,
+     183.906,
+     311.392
+    ],
+    "center_mm": [
+     541.0,
+     183.328,
+     297.392
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-523",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-524": {
+    "name": "C L 15T timing pulley",
+    "material": "6061",
+    "g": 6.1574908147711085,
+    "bbox_mm": [
+     529.683,
+     181.906,
+     286.205,
+     552.325,
+     196.194,
+     308.742
+    ],
+    "center_mm": [
+     541.0,
+     189.042,
+     297.402
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502324701694,
+    "source": "R4F / intake / rigid-524",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-525": {
+    "name": "C L 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808169,
+    "bbox_mm": [
+     527.0,
+     194.194,
+     283.392,
+     555.0,
+     195.546,
+     311.392
+    ],
+    "center_mm": [
+     540.999,
+     194.771,
+     297.397
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-525",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-526": {
+    "name": "C to A2 HTD-5M 40T x 9",
+    "material": "Elastomer",
+    "g": 3.9307507928306364,
+    "bbox_mm": [
+     469.313,
+     -193.55,
+     284.205,
+     554.187,
+     -184.55,
+     332.579
+    ],
+    "center_mm": [
+     511.75,
+     -189.05,
+     308.392
+    ],
+    "triangles": 896,
+    "mesh_delta_mm": 0.0008792681080649345,
+    "source": "R4F / intake / rigid-526",
+    "connection": "Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-527": {
+    "name": "C R 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966297,
+    "bbox_mm": [
+     527.0,
+     -183.906,
+     283.392,
+     555.0,
+     -182.554,
+     311.392
+    ],
+    "center_mm": [
+     541.0,
+     -183.328,
+     297.392
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-527",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-528": {
+    "name": "C R 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771112,
+    "bbox_mm": [
+     529.683,
+     -196.194,
+     286.042,
+     552.325,
+     -181.906,
+     308.579
+    ],
+    "center_mm": [
+     541.0,
+     -189.042,
+     297.382
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502324701694,
+    "source": "R4F / intake / rigid-528",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-529": {
+    "name": "C R 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808169,
+    "bbox_mm": [
+     527.0,
+     -195.546,
+     283.392,
+     555.0,
+     -194.194,
+     311.392
+    ],
+    "center_mm": [
+     540.999,
+     -194.771,
+     297.387
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-529",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-530": {
+    "name": "A2 R 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966306,
+    "bbox_mm": [
+     468.5,
+     -183.906,
+     305.392,
+     496.5,
+     -182.554,
+     333.392
+    ],
+    "center_mm": [
+     482.5,
+     -183.328,
+     319.392
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-530",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-531": {
+    "name": "A2 R 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771109,
+    "bbox_mm": [
+     471.183,
+     -196.194,
+     308.042,
+     493.825,
+     -181.906,
+     330.579
+    ],
+    "center_mm": [
+     482.5,
+     -189.042,
+     319.382
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502323564826,
+    "source": "R4F / intake / rigid-531",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-532": {
+    "name": "A2 R 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808161,
+    "bbox_mm": [
+     468.5,
+     -195.546,
+     305.392,
+     496.5,
+     -194.194,
+     333.392
+    ],
+    "center_mm": [
+     482.499,
+     -194.771,
+     319.387
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-532",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-533": {
+    "name": "A2 to E HTD-5M 40T x 9",
+    "material": "Elastomer",
+    "g": 3.930750792830634,
+    "bbox_mm": [
+     410.813,
+     184.55,
+     306.205,
+     495.687,
+     193.55,
+     354.579
+    ],
+    "center_mm": [
+     453.25,
+     189.05,
+     330.392
+    ],
+    "triangles": 896,
+    "mesh_delta_mm": 0.0008792681080649345,
+    "source": "R4F / intake / rigid-533",
+    "connection": "Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-534": {
+    "name": "A2 L 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966304,
+    "bbox_mm": [
+     468.5,
+     182.554,
+     305.392,
+     496.5,
+     183.906,
+     333.392
+    ],
+    "center_mm": [
+     482.5,
+     183.328,
+     319.392
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-534",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-535": {
+    "name": "A2 L 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771112,
+    "bbox_mm": [
+     471.183,
+     181.906,
+     308.205,
+     493.825,
+     196.194,
+     330.742
+    ],
+    "center_mm": [
+     482.5,
+     189.042,
+     319.402
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502323564826,
+    "source": "R4F / intake / rigid-535",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-536": {
+    "name": "A2 L 15T outer flange",
+    "material": "6061",
+    "g": 0.995370121080817,
+    "bbox_mm": [
+     468.5,
+     194.194,
+     305.392,
+     496.5,
+     195.546,
+     333.392
+    ],
+    "center_mm": [
+     482.499,
+     194.771,
+     319.397
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-536",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-537": {
+    "name": "E L 15T inner flange",
+    "material": "6061",
+    "g": 0.9973144882966304,
+    "bbox_mm": [
+     410.0,
+     182.554,
+     327.392,
+     438.0,
+     183.906,
+     355.392
+    ],
+    "center_mm": [
+     424.0,
+     183.328,
+     341.392
+    ],
+    "triangles": 1544,
+    "mesh_delta_mm": 0.0013269807098765796,
+    "source": "R4F / intake / rigid-537",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-538": {
+    "name": "E L 15T timing pulley",
+    "material": "6061",
+    "g": 6.157490814771109,
+    "bbox_mm": [
+     412.683,
+     181.906,
+     330.205,
+     435.325,
+     196.194,
+     352.742
+    ],
+    "center_mm": [
+     424.0,
+     189.042,
+     341.402
+    ],
+    "triangles": 8394,
+    "mesh_delta_mm": 0.0022118502323564826,
+    "source": "R4F / intake / rigid-538",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-539": {
+    "name": "E L 15T outer flange",
+    "material": "6061",
+    "g": 0.9953701210808172,
+    "bbox_mm": [
+     410.0,
+     194.194,
+     327.392,
+     438.0,
+     195.546,
+     355.392
+    ],
+    "center_mm": [
+     423.999,
+     194.771,
+     341.397
+    ],
+    "triangles": 7428,
+    "mesh_delta_mm": 0.0013269807084839158,
+    "source": "R4F / intake / rigid-539",
+    "connection": "Installed vendor solid on rounded hex.",
+    "sku": "WCP-1420",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+   },
+   "rigid-540": {
+    "name": "R fixed index liner",
+    "material": "Polycarbonate",
+    "g": 52.22879999999973,
+    "bbox_mm": [
+     180.0,
+     -148.388,
+     211.0,
+     387.0,
+     -145.212,
+     289.0
+    ],
+    "center_mm": [
+     296.303,
+     -146.942,
+     250.0
+    ],
+    "triangles": 20,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-540",
+    "connection": "Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake.",
+    "sku": "",
+    "sha256": ""
+   },
+   "rigid-541": {
+    "name": "L fixed index liner",
+    "material": "Polycarbonate",
+    "g": 52.22879999999974,
+    "bbox_mm": [
+     180.0,
+     145.212,
+     211.0,
+     387.0,
+     148.388,
+     289.0
+    ],
+    "center_mm": [
+     296.303,
+     146.942,
+     250.0
+    ],
+    "triangles": 20,
+    "mesh_delta_mm": 2.842170943040401e-14,
+    "source": "R4F / intake / rigid-541",
+    "connection": "Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake.",
+    "sku": "",
+    "sha256": ""
+   }
+  },
+  "minimumBraceGap_mm": 1.4500000000000455,
+  "removed": [
+   "rigid-10",
+   "rigid-14",
+   "rigid-15",
+   "rigid-16",
+   "rigid-17",
+   "rigid-18",
+   "rigid-19",
+   "rigid-2",
+   "rigid-20",
+   "rigid-21",
+   "rigid-22",
+   "rigid-25",
+   "rigid-26",
+   "rigid-27",
+   "rigid-28",
+   "rigid-29",
+   "rigid-3",
+   "rigid-30",
+   "rigid-31",
+   "rigid-32",
+   "rigid-35",
+   "rigid-36",
+   "rigid-37",
+   "rigid-377",
+   "rigid-378",
+   "rigid-379",
+   "rigid-38",
+   "rigid-39",
+   "rigid-394",
+   "rigid-395",
+   "rigid-396",
+   "rigid-4",
+   "rigid-40",
+   "rigid-41",
+   "rigid-410",
+   "rigid-411",
+   "rigid-412",
+   "rigid-413",
+   "rigid-414",
+   "rigid-415",
+   "rigid-416",
+   "rigid-42",
+   "rigid-43",
+   "rigid-44",
+   "rigid-444",
+   "rigid-445",
+   "rigid-45",
+   "rigid-46",
+   "rigid-47",
+   "rigid-48",
+   "rigid-5",
+   "rigid-6",
+   "rigid-7",
+   "rigid-8",
+   "rigid-9"
+  ],
+  "host_sha256": "a6ca9eb1d4a65ae0b390c1896844fc6f031af3aec6d5cb811e4b32d14064f536",
+  "delta_g": -113.30393399999593,
+  "inputs": {
+   "retained/host.bin": "2820a8f97a5dac676da5a2b561a814936e607658ddede6c8625b76d5c4e2d378",
+   "frame.step.gz": "a03ce03f6bf0a627143ddbdbafd81d393b00775c55a827190647ad853c703bfa",
+   "host.csv": "343d2b2e8b74679019daabb761f1c88d8680424b1938dc7053d0d677ab7c20f9",
+   "active.json": "300a78c482f49aed49740764eca466b2b8df8f5718e02f9cbe730d14ddbba70b",
+   "measured.step": "a2ff31d4e4f76bbe669c63716f201bef75d1e9bafb883e957ccc6d0907891f07",
+   "patch.step": "ed6723560c75a3456a71f3812d8879aa954e5358d76db453030b5f70d9527dae"
+  }
+ }
+}

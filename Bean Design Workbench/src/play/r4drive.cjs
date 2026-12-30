@@ -1,4 +1,4 @@
-// Compute deployment samples directly from the installed R4B BTR2 meshes.
+// Compute deployment samples directly from the installed R4F BTR2 meshes.
 // Millimetres, grams in BTR2. Metres, kilograms and kg*m² on the chassis.
 // Per-component bounding box approximation for local polar inertia.
 const fs = require("node:fs"),
@@ -73,7 +73,7 @@ const k = (94.8 * Math.PI) / 180,
   [x, y] = arm.yaw;
 for (let i = 0; i < samples.length; i++)
   samples[i] += 0.388 * (x * (Math.cos(k) - 1) - y * Math.sin(k));
-if (Math.abs(empty - 63.5935638) > 0.001) throw Error("Reconcile R4B mass");
+if (Math.abs(empty - 63.4802599) > 0.001) throw Error("Reconcile R4F mass");
 fs.writeFileSync(
   path.join(__dirname, "r4drive.json"),
   JSON.stringify(

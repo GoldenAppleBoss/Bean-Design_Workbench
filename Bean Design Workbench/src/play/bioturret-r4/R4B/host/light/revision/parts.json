@@ -1,0 +1,1048 @@
+{
+  "1": {
+    "label": "L Drive bearing rail",
+    "material": "CFRP",
+    "spin": "",
+    "basis": "6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace.",
+    "g": 83.77288020631022
+  },
+  "376": {
+    "label": "L Brace socket bracket",
+    "material": "CFRP",
+    "spin": "",
+    "basis": "6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace.",
+    "g": 37.735061559410326
+  },
+  "428": {
+    "label": "L upper rail 0 24 mm distance tube",
+    "material": "6061",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 5.844644105479681
+  },
+  "429": {
+    "label": "L upper rail 0 M5x45 flat head",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 7.33051867424369
+  },
+  "430": {
+    "label": "L upper rail 0 M5 washer",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 0.44335215814979795
+  },
+  "431": {
+    "label": "L upper rail 0 M5 prevailing torque nut",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 1.4047838664727506
+  },
+  "432": {
+    "label": "L upper rail 1 24 mm distance tube",
+    "material": "6061",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 5.844644105479679
+  },
+  "433": {
+    "label": "L upper rail 1 M5x45 flat head",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 7.330518674243681
+  },
+  "434": {
+    "label": "L upper rail 1 M5 washer",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 0.4433521581497986
+  },
+  "435": {
+    "label": "L upper rail 1 M5 prevailing torque nut",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 1.4047838664727523
+  },
+  "13": {
+    "label": "R Drive bearing rail",
+    "material": "CFRP",
+    "spin": "",
+    "basis": "6 mm stock, four WCP flanged seats, two countersunk through bolts to the square brace.",
+    "g": 83.77288020631022
+  },
+  "393": {
+    "label": "R Brace socket bracket",
+    "material": "CFRP",
+    "spin": "",
+    "basis": "6 mm keyed socket. Bond all four walls over full 6 mm width with 0.05 mm toughened structural adhesive on the square 2910 brace.",
+    "g": 37.735061559410326
+  },
+  "436": {
+    "label": "R upper rail 0 24 mm distance tube",
+    "material": "6061",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 5.844644105479681
+  },
+  "437": {
+    "label": "R upper rail 0 M5x45 flat head",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 7.330518674243681
+  },
+  "438": {
+    "label": "R upper rail 0 M5 washer",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 0.44335215814979795
+  },
+  "439": {
+    "label": "R upper rail 0 M5 prevailing torque nut",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 1.4047838664727503
+  },
+  "440": {
+    "label": "R upper rail 1 24 mm distance tube",
+    "material": "6061",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 5.844644105479679
+  },
+  "441": {
+    "label": "R upper rail 1 M5x45 flat head",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 7.330518674243682
+  },
+  "442": {
+    "label": "R upper rail 1 M5 washer",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 0.4433521581497986
+  },
+  "443": {
+    "label": "R upper rail 1 M5 prevailing torque nut",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Original through joint repositioned on square socket.",
+    "g": 1.404783866472752
+  },
+  "241": {
+    "label": "N shortened carbon tube",
+    "material": "CFRP",
+    "spin": "N",
+    "basis": "Shortened for coaxial WCP drive. Bond right end over 7.625 mm overlap.",
+    "g": 86.28445362327422
+  },
+  "238": {
+    "label": "N nose sleeve",
+    "material": "Elastomer",
+    "spin": "N",
+    "basis": "3.175 mm silicone with a seat for the retained offset ring.",
+    "g": 173.89115949587702
+  },
+  "420": {
+    "label": "N turned drive journal",
+    "material": "6061",
+    "spin": "N",
+    "basis": "Bore the WCP 24T core to 26 mm. Bond on the turned journal behind the right inboard bearing.",
+    "g": 40.50933987576226
+  },
+  "446": {
+    "label": "N outer bearing carrier",
+    "material": "6061",
+    "spin": "N",
+    "basis": "Slip on after 24T. Bond the 26 mm bore to the journal. Retain the 2910 outer race.",
+    "g": 44.84889008724598
+  },
+  "426": {
+    "label": "Right brace end with belt relief",
+    "material": "6061",
+    "spin": "",
+    "basis": "1.75 mm nominal strand relief on adapter beside N-A1.",
+    "g": 20.299253049627556
+  },
+  "447": {
+    "label": "A1 drive roller",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "g": 147.3967719790203,
+    "sku": "WCP-1272",
+    "file": "WCP-1272.step",
+    "sha256": "5170f41cbc949257d441a2f828d2476cbb9c33788f59dd3bdeb212ad59c85213"
+  },
+  "448": {
+    "label": "A1 PU cover",
+    "material": "Elastomer",
+    "spin": "A1",
+    "basis": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "g": 21.813422395529493
+  },
+  "449": {
+    "label": "A1 R roller hub",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.402821236066302,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "450": {
+    "label": "A1 R hub bushing",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register.",
+    "g": 8.108708090923145
+  },
+  "451": {
+    "label": "A1 R flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.8713214103097,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "452": {
+    "label": "A1 R inner sleeve",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826604
+  },
+  "453": {
+    "label": "A1 R outer shim",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.055298102812730204
+  },
+  "454": {
+    "label": "A1 R tapped hex stub",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.508335180501714,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "455": {
+    "label": "A1 R retainer washer",
+    "material": "Steel",
+    "spin": "A1",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.11201631472005,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "456": {
+    "label": "A1 R end screw",
+    "material": "Steel",
+    "spin": "A1",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.977180954549578,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "457": {
+    "label": "A1 L roller hub",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.402821236066307,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "458": {
+    "label": "A1 L hub bushing",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Bonded reducer sleeve between 1-3/8 inch tube bore and 1-1/8 inch WCP register.",
+    "g": 8.108708090923145
+  },
+  "459": {
+    "label": "A1 L flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309704,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "460": {
+    "label": "A1 L inner sleeve",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826604
+  },
+  "461": {
+    "label": "A1 L outer shim",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.055298102812730204
+  },
+  "462": {
+    "label": "A1 L tapped hex stub",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.50833518050171,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "463": {
+    "label": "A1 L retainer washer",
+    "material": "Steel",
+    "spin": "A1",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.11201631472005,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "464": {
+    "label": "A1 L end screw",
+    "material": "Steel",
+    "spin": "A1",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.9771809545495787,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "465": {
+    "label": "C drive roller",
+    "material": "6061",
+    "spin": "C",
+    "basis": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "g": 120.82164190211272,
+    "sku": "WCP-1271",
+    "file": "WCP-1271.step",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+  },
+  "466": {
+    "label": "C PU cover",
+    "material": "Elastomer",
+    "spin": "C",
+    "basis": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "g": 18.22258199247628
+  },
+  "467": {
+    "label": "C R roller hub",
+    "material": "6061",
+    "spin": "C",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.402821236066297,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "468": {
+    "label": "C R flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309701,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "469": {
+    "label": "C R inner sleeve",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.690013342082668
+  },
+  "470": {
+    "label": "C R outer shim",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.055298102812730336
+  },
+  "471": {
+    "label": "C R tapped hex stub",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.50833518050172,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "472": {
+    "label": "C R retainer washer",
+    "material": "Steel",
+    "spin": "C",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200497,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "473": {
+    "label": "C R end screw",
+    "material": "Steel",
+    "spin": "C",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.9771809545495804,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "474": {
+    "label": "C L roller hub",
+    "material": "6061",
+    "spin": "C",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.402821236066297,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "475": {
+    "label": "C L flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309708,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "476": {
+    "label": "C L inner sleeve",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.690013342082668
+  },
+  "477": {
+    "label": "C L outer shim",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.055298102812730336
+  },
+  "478": {
+    "label": "C L tapped hex stub",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.508335180501707,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "479": {
+    "label": "C L retainer washer",
+    "material": "Steel",
+    "spin": "C",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200497,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "480": {
+    "label": "C L end screw",
+    "material": "Steel",
+    "spin": "C",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.9771809545495804,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "481": {
+    "label": "A2 drive roller",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "g": 120.82164190211208,
+    "sku": "WCP-1271",
+    "file": "WCP-1271.step",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+  },
+  "482": {
+    "label": "A2 PU cover",
+    "material": "Elastomer",
+    "spin": "A2",
+    "basis": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "g": 18.22258199247642
+  },
+  "483": {
+    "label": "A2 R roller hub",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.4028212360663,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "484": {
+    "label": "A2 R flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.8713214103097,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "485": {
+    "label": "A2 R inner sleeve",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826617
+  },
+  "486": {
+    "label": "A2 R outer shim",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.05529810281273022
+  },
+  "487": {
+    "label": "A2 R tapped hex stub",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.508335180501692,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "488": {
+    "label": "A2 R retainer washer",
+    "material": "Steel",
+    "spin": "A2",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200504,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "489": {
+    "label": "A2 R end screw",
+    "material": "Steel",
+    "spin": "A2",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.977180954549584,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "490": {
+    "label": "A2 L roller hub",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.402821236066297,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "491": {
+    "label": "A2 L flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309704,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "492": {
+    "label": "A2 L inner sleeve",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826617
+  },
+  "493": {
+    "label": "A2 L outer shim",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.05529810281273022
+  },
+  "494": {
+    "label": "A2 L tapped hex stub",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.50833518050168,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "495": {
+    "label": "A2 L retainer washer",
+    "material": "Steel",
+    "spin": "A2",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200504,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "496": {
+    "label": "A2 L end screw",
+    "material": "Steel",
+    "spin": "A2",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.977180954549583,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "497": {
+    "label": "E drive roller",
+    "material": "6061",
+    "spin": "E",
+    "basis": "300 mm cut length of WCP aluminum round stock, deburr before bonding hubs.",
+    "g": 120.82164190211208,
+    "sku": "WCP-1271",
+    "file": "WCP-1271.step",
+    "sha256": "27b8f338ca81d4b5ce104b11b2cd18038e60c4e51bff25f669829d3cb87225a9"
+  },
+  "498": {
+    "label": "E PU cover",
+    "material": "Elastomer",
+    "spin": "E",
+    "basis": "Bonded 0.5 mm textured PU. Friction assumption requires coupon testing.",
+    "g": 18.22258199247642
+  },
+  "499": {
+    "label": "E R roller hub",
+    "material": "6061",
+    "spin": "E",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.4028212360663,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "500": {
+    "label": "E R flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309704,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "501": {
+    "label": "E R inner sleeve",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826604
+  },
+  "502": {
+    "label": "E R tapped hex stub",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 13.599591957372153,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "503": {
+    "label": "E R retainer washer",
+    "material": "Steel",
+    "spin": "E",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200504,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "504": {
+    "label": "E R end screw",
+    "material": "Steel",
+    "spin": "E",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.977180954549584,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "505": {
+    "label": "E L roller hub",
+    "material": "6061",
+    "spin": "E",
+    "basis": "WCP 1/2 hex hub. Secure with retaining compound, key on rounded hex.",
+    "g": 15.4028212360663,
+    "sku": "WCP-1238",
+    "file": "WCP-1238.step",
+    "sha256": "955c5b4f84e851420c0211b750b762b790e2dabe4e2512e84d5057ffd2d95935"
+  },
+  "506": {
+    "label": "E L flange bearing",
+    "material": "Steel",
+    "spin": "",
+    "basis": "Flange registers on outer face of bearing carrier.",
+    "g": 13.871321410309703,
+    "sku": "WCP-2057",
+    "file": "WCP-2057.step",
+    "sha256": "2f4bbb3976d900ee4764e82081bb15f81d60116008a119a9ca7a3df9c5d2c05b"
+  },
+  "507": {
+    "label": "E L inner sleeve",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Cut spacer, seat on bearing inner ring.",
+    "g": 3.6900133420826604
+  },
+  "508": {
+    "label": "E L outer shim",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Face shim against inner ring, maintain belt plane.",
+    "g": 0.05529810281273021
+  },
+  "509": {
+    "label": "E L tapped hex stub",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Tap outer end #10-32. Nominal thread relief cut for solid checks. Bond inner stub into the hub.",
+    "g": 18.50833518050168,
+    "sku": "WCP-0914",
+    "file": "WCP-0914.step",
+    "sha256": "6eddc77ebebc36d136e7d1bde9cc45d75cf6d5236edea4248cbde337bfa2096f"
+  },
+  "510": {
+    "label": "E L retainer washer",
+    "material": "Steel",
+    "spin": "E",
+    "basis": "#10 washer on drive face or inner ring.",
+    "g": 1.1120163147200504,
+    "sku": "WCP-0523",
+    "file": "WCP-0523.step",
+    "sha256": "01f1b14ea75db2b58a5d764ad9216a9923160fbd7b58ca8b21b22c68589f9517"
+  },
+  "511": {
+    "label": "E L end screw",
+    "material": "Steel",
+    "spin": "E",
+    "basis": "#10-32 shoulder clamp. Use removable threadlocker.",
+    "g": 2.9771809545495844,
+    "sku": "WCP-0266",
+    "file": "WCP-0266.step",
+    "sha256": "2a0f6ccfd7825e99292845d8548bf93d9a2f0bc4c6c2e5dec58ae37738fcabb6"
+  },
+  "512": {
+    "label": "N to A1 HTD-5M 51T x 9",
+    "material": "Elastomer",
+    "spin": "",
+    "basis": "Reinforced rear backing envelope only, teeth omitted. 255.000 mm pitch path on 24T/15T. Verify availability and installed tension.",
+    "g": 4.9999507928300595
+  },
+  "513": {
+    "label": "N R 24T inner flange",
+    "material": "6061",
+    "spin": "N",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 1.7772787341760896,
+    "sku": "WCP-0564",
+    "file": "WCP-0564.step",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+  },
+  "514": {
+    "label": "N R 24T timing pulley",
+    "material": "6061",
+    "spin": "N",
+    "basis": "WCP core bored to 26 mm on nose journal, retains both WCP flanges.",
+    "g": 13.314565929152678,
+    "sku": "WCP-0564",
+    "file": "WCP-0564.step",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+  },
+  "515": {
+    "label": "N R 24T outer flange",
+    "material": "6061",
+    "spin": "N",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 1.7737278328747823,
+    "sku": "WCP-0564",
+    "file": "WCP-0564.step",
+    "sha256": "fab21a83af41202be6d9f4c951a7a79bb8a6ccc4450d83e26368b484e90d5480"
+  },
+  "516": {
+    "label": "A1 R 15T inner flange",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956365,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "517": {
+    "label": "A1 R 15T timing pulley",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.1574908147716725,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "518": {
+    "label": "A1 R 15T outer flange",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799392,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "519": {
+    "label": "A1 to C HTD-5M 47T x 9",
+    "material": "Elastomer",
+    "spin": "",
+    "basis": "Reinforced rear backing envelope only, teeth omitted. 235.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "g": 4.611150792829992
+  },
+  "520": {
+    "label": "A1 L 15T inner flange",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956364,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "521": {
+    "label": "A1 L 15T timing pulley",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.157490814771671,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "522": {
+    "label": "A1 L 15T outer flange",
+    "material": "6061",
+    "spin": "A1",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799398,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "523": {
+    "label": "C L 15T inner flange",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956354,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "524": {
+    "label": "C L 15T timing pulley",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.157490814771671,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "525": {
+    "label": "C L 15T outer flange",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799385,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "526": {
+    "label": "C to A2 HTD-5M 40T x 9",
+    "material": "Elastomer",
+    "spin": "",
+    "basis": "Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "g": 3.9307507928300383
+  },
+  "527": {
+    "label": "C R 15T inner flange",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956356,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "528": {
+    "label": "C R 15T timing pulley",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.157490814771666,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "529": {
+    "label": "C R 15T outer flange",
+    "material": "6061",
+    "spin": "C",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799382,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "530": {
+    "label": "A2 R 15T inner flange",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956354,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "531": {
+    "label": "A2 R 15T timing pulley",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.157490814771674,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "532": {
+    "label": "A2 R 15T outer flange",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799373,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "533": {
+    "label": "A2 to E HTD-5M 40T x 9",
+    "material": "Elastomer",
+    "spin": "",
+    "basis": "Reinforced rear backing envelope only, teeth omitted. 200.000 mm pitch path on 15T/15T. Verify availability and installed tension.",
+    "g": 3.930750792830044
+  },
+  "534": {
+    "label": "A2 L 15T inner flange",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956347,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "535": {
+    "label": "A2 L 15T timing pulley",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.1574908147716725,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "536": {
+    "label": "A2 L 15T outer flange",
+    "material": "6061",
+    "spin": "A2",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799375,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "537": {
+    "label": "E L 15T inner flange",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9973144882956352,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "538": {
+    "label": "E L 15T timing pulley",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 6.157490814771674,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "539": {
+    "label": "E L 15T outer flange",
+    "material": "6061",
+    "spin": "E",
+    "basis": "Installed vendor solid on rounded hex.",
+    "g": 0.9953701210799378,
+    "sku": "WCP-1420",
+    "file": "WCP-1420.step",
+    "sha256": "a43ae99000286d02e2e67b4c0647e1c1cc54e784a6563f22d8c41c6f59acada9"
+  },
+  "540": {
+    "label": "R fixed index liner",
+    "material": "Polycarbonate",
+    "spin": "",
+    "basis": "Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake.",
+    "g": 52.228799999999495,
+    "stationary": true
+  },
+  "541": {
+    "label": "L fixed index liner",
+    "material": "Polycarbonate",
+    "spin": "",
+    "basis": "Bond 63 mm transparent lap onto 5096 or 5036. No structural connection to folding intake.",
+    "g": 52.228799999999794,
+    "stationary": true
+  }
+}

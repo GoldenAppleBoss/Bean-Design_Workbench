@@ -1,4 +1,4 @@
-// R4B lower transport regressions and an independent live 1 m/s Rapier lane.
+// R4F lower transport regressions and an independent live 1 m/s Rapier lane.
 // Run from Playground with node r4pickup-checks.mjs. This simulator does not
 // certify loaded clearances or a physical climb. All quantities SI.
 import { Match, lineup } from "./engine.mjs";
@@ -219,7 +219,7 @@ function queueChecks() {
 function intakeChecks() {
   const results = [];
   for (const m of [0.17, 0.2])
-    for (const v of [0.65, 1, 1.2, 1.8])
+    for (const v of [0.65, 1, 1.2, 1.8, 2.175, 3, 4.35])
       for (const yaw of [0, 0.3, -0.3, Math.PI / 2, -Math.PI / 2, Math.PI])
         for (const offset of [0, -0.018, 0.018]) {
           const { s, p, got } = one({ m, v, yaw, offset });

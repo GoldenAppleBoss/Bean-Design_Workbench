@@ -1,0 +1,24 @@
+{
+  "plateCandidates": [],
+  "radialGaps_mm": [
+    [
+      "rigid-222",
+      "rigid-541",
+      2.538153
+    ],
+    [
+      "rigid-224",
+      "rigid-540",
+      2.538153
+    ]
+  ],
+  "retainedMoving": 268,
+  "revised": 118,
+  "restingHost": 1368,
+  "degrees": [
+    -101.5,
+    0
+  ],
+  "intervals": 406,
+  "possibleOverlaps": []
+}

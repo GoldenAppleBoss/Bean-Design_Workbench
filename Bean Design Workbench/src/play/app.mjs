@@ -317,7 +317,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             ? "summit"
             : !!sim.demo?.dock?.highExit;
       reset(false);
-      if (priorLane) startLane(sim, priorLane.slot);
+      if (priorLane) startLane(sim, priorLane.slot, priorLane.fast);
       else if (cycle) sim.previewMechanisms(view.seat);
       else if (preview) sim.previewClimb(view.seat, high);
     }
@@ -526,6 +526,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     };
   }
   let inspectID = new URLSearchParams(location.search).get("robot");
+  if (inspectID === "bioturret") inspectID = "bioturret-r4";
+  else if (inspectID === "bioturret-r2") inspectID = "bioturret";
   function change() {
     const next = $("#game").value;
     if (next !== key)
@@ -644,13 +646,13 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     field.focus({ preventScroll: true });
   };
   $("#game").onchange = change;
-  $("#r4Pair").onclick = () => {
+  $("#r4Sprint").onclick = $("#r4Pair").onclick = (event) => {
     if (sim.r4Lane) {
       reset(false);
       return;
     }
     if (playing || player >= 0 || sim.t || !sim.bots[view.seat]?.r4) return;
-    startLane(sim, view.seat);
+    startLane(sim, view.seat, event.currentTarget.id==="r4Sprint");
     view.dirty = view.snap = true;
     lineupOpen(false);
     toggle();
@@ -1131,6 +1133,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     trial.hidden =
       !sim.r4Lane &&
       (demo || !seat.r4 || player >= 0 || playing || !!sim.t || mode !== "Mechanism");
+    $("#r4Sprint").hidden = trial.hidden || !!sim.r4Lane;
     trial.textContent = sim.r4Lane ? "Exit two-Seed run" : "Run two Seeds";
     if (sim.r4Lane) {
       hint = sim.done
@@ -1310,7 +1313,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       );
     if (key === "beforecore") {
       const active = sim.bots[player < 0 ? view.seat : player];
-      if (active?.r4) return show("BioTurret R4B controls", r4Controls);
+      if (active?.r4) return show("BioTurret R4F controls", r4Controls);
       if (active?.r2)
         return show("BioTurret R2 controls", r2Controls(active.fixed));
       return show("beforeCore controls", bioControls);
@@ -1584,7 +1587,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     if (playing) pause();
     window.open(
       "inspect.html?inspect=" +
-        encodeURIComponent(id) +
+        encodeURIComponent(id === "bioturret" ? "bioturret-r2" : id) +
         (id === "dumper" ? "&hopperFirst=" + Number(hopperFirst.checked) : ""),
       "_blank",
       "noopener",

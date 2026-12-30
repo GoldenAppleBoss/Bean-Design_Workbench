@@ -1,0 +1,303 @@
+[
+ {
+  "mode": "step",
+  "frames": 0,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.00492793019002391,
+    "rim": -0.0007173387962238348
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.005019800532086782,
+    "rim": -0.00023482169267735609
+   }
+  ]
+ },
+ {
+  "mode": "step",
+  "frames": 1,
+  "fault": "Bore collision",
+  "stoppedAt": 0,
+  "gapAtFault": -0.0019495385103344282,
+  "shots": []
+ },
+ {
+  "mode": "step",
+  "frames": 2,
+  "fault": "Bore collision",
+  "stoppedAt": 0,
+  "gapAtFault": -0.0017036663186690143,
+  "shots": []
+ },
+ {
+  "mode": "step",
+  "frames": 3,
+  "fault": "Bore collision",
+  "stoppedAt": 0,
+  "gapAtFault": -0.0005447439905288537,
+  "shots": []
+ },
+ {
+  "mode": "step",
+  "frames": 4,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.0022637207713253754,
+    "rim": -0.0011372740954994215
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.001636221179436556,
+    "rim": -0.0023110527118175295
+   }
+  ]
+ },
+ {
+  "mode": "step",
+  "frames": 5,
+  "fault": "Bore collision",
+  "stoppedAt": 1,
+  "gapAtFault": -0.0003076572333015476,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004345341709970307,
+    "rim": -0.001758362730095317
+   }
+  ]
+ },
+ {
+  "mode": "step",
+  "frames": 6,
+  "fault": "Bore collision",
+  "stoppedAt": 1,
+  "gapAtFault": -0.00036444334318044835,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004739929812337645,
+    "rim": -0.00025083360185125525
+   }
+  ]
+ },
+ {
+  "mode": "step",
+  "frames": 7,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004982163238031148,
+    "rim": -0.002013039871021388
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.0052374533625356295,
+    "rim": -0.002763506820216838
+   }
+  ]
+ },
+ {
+  "mode": "step",
+  "frames": 8,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004982163238031148,
+    "rim": -0.001804636346143404
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.005954785186247369,
+    "rim": -0.003741737232833081
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 0,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.00447949121915274,
+    "rim": -0.003933279806803497
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.004658367555110815,
+    "rim": -0.0021419422971424434
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 1,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.0003744378494766054,
+    "rim": -0.0014566929832255382
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.00819539763599389,
+    "rim": -0.003981651736844033
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 2,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.0007375558578152502,
+    "rim": -0.0006051775180041796
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.007689749504025276,
+    "rim": -0.004088089087785768
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 3,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.0028110793652570826,
+    "rim": -0.002742367730183465
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.006958163938401804,
+    "rim": -0.0043106475536323074
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 4,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004190037485520215,
+    "rim": -0.004659668938243808
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.006441248398498453,
+    "rim": -0.003419064803388161
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 5,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004794978496776958,
+    "rim": -0.0024908115785981927
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.006143938133307242,
+    "rim": -0.001079860461059165
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 6,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004914300698246013,
+    "rim": -0.0016413002662775261
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.006068158523914111,
+    "rim": -0.0003246397052425881
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 7,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004982163238031148,
+    "rim": -0.0004472233220892269
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.005998991579196769,
+    "rim": -0.003918611001533678
+   }
+  ]
+ },
+ {
+  "mode": "ramp",
+  "frames": 8,
+  "fault": null,
+  "shots": [
+   {
+    "id": 0,
+    "result": "miss",
+    "bore": 0.004982163238031148,
+    "rim": -0.0002965682025201505
+   },
+   {
+    "id": 1,
+    "result": "miss",
+    "bore": 0.006059476138865219,
+    "rim": -0.0011922999447741972
+   }
+  ]
+ }
+]

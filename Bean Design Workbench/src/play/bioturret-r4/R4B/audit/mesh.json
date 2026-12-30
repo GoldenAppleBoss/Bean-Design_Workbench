@@ -1,17 +1,11 @@
 {
-  "parts": 2431,
-  "module": 682,
-  "source": {
-    "B-fixed.step": "2116c867168d38633ff5318155c4c2120488ff64666205e8be5841a064754cd1",
-    "drive.step": "0f4ef7aa6566de6a43bf441e6f21b08839d29f4cb87bdd63ab0e2a901927845e",
-    "B-yaw.step": "5f7e66d7809049e7f35c38de4591d09ed0d40bb9dec27c7bec2c9b01877df654"
-  },
-  "dry": 50747.495844,
-  "estimated": 52135.495844,
-  "lb": 114.93909353896912,
-  "empty": 63.59356384399269,
-  "tri": {
-    "r4": 1791958,
-    "match": 209658
-  }
+ "version": "R4F",
+ "parkFrames": 2472,
+ "yawChecks": 361,
+ "matchTriangles": 269727,
+ "inspectionTriangles": 2496955,
+ "drawMeshes": 105,
+ "sponsorCarriers": 2,
+ "climbSamplesPerSide": 5,
+ "seedPoseChecks": 8
 }

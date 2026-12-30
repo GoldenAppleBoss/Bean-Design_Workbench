@@ -304,6 +304,9 @@
     );
   }
 
+  // preview/src/play/r4/turn-calibration.json
+  var turn_calibration_default = [{ m: 0.178, t: 0.25041666666666673, x: 0.14068357935226866, y: 21578900922385513e-33, z: 0.6849436743113878, v: 4.975377234946566, w: 7351719901548107e-31, vz: 3.6660447820780657, pitch: 0.6573849114564306, yaw: 5564324165567576e-31, spin: 3.995052383911589, omega: 1506315979541196e-29, roll: -2222673614617356e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25041666666666673, x: 0.14174263932000364, y: 21955028086326284e-33, z: 0.6857405365435294, v: 5.099898763401071, w: 9362540260227651e-31, vz: 3.7573905259415796, pitch: 0.6593353741611645, yaw: 4639646695652851e-31, spin: 3.941695315103408, omega: 7979388907011688e-30, roll: -4506615844600669e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.14053943698759602, y: 21236834321894347e-33, z: 0.6848759373913637, v: 5.227555221836614, w: 5735186423622265e-31, vz: 3.8553259471043733, pitch: 0.6598483263154624, yaw: 3131396007926158e-31, spin: 3.8833149162659337, omega: -17601985599783777e-30, roll: -6755730311921015e-31, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.14137740474266883, y: 2328636999620257e-32, z: 0.6855260677402194, v: 5.353858540126084, w: 7209350733182782e-31, vz: 3.9498940809587677, pitch: 0.6623491103993983, yaw: 5096706778474724e-31, spin: 3.8322142652402276, omega: 11351113005177889e-30, roll: -3541395935625345e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13983514979962414, y: 22276376348430105e-33, z: 0.6844365010232812, v: 5.481281896818504, w: 7227518400341956e-31, vz: 4.054159167019051, pitch: 0.6638926484507663, yaw: 5089015643499244e-31, spin: 3.7942063054304542, omega: 6704438276252112e-30, roll: -3359971522726007e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14035207699499985, y: 233674247666856e-31, z: 0.6849003630041243, v: 5.580121370878377, w: 1015768400957067e-30, vz: 4.148896041587979, pitch: 0.669076223205927, yaw: 570454864088274e-30, spin: 4.304689136885314, omega: 23445841165520343e-30, roll: -44980623448036036e-31, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1407418607230256, y: 25142220505905365e-33, z: 0.6852745313494407, v: 5.646367672061329, w: 1169682361933396e-30, vz: 4.222933007474087, pitch: 0.675238648644714, yaw: 4740770770856096e-31, spin: 5.568424312571141, omega: 9628648564276946e-31, roll: -13661677834710165e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14108879939186983, y: 26728474043042526e-33, z: 0.6856062923497948, v: 5.7136659937614525, w: 145191400475842e-29, vz: 4.295985649910204, pitch: 0.6807674336817724, yaw: 5271880795037746e-31, spin: 6.827446348523181, omega: 15032120696778134e-30, roll: -12657438587910346e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14138627841118767, y: 2530262981973696e-32, z: 0.685887198220892, v: 5.782940746774507, w: 14153984415078102e-31, vz: 4.368238355497452, pitch: 0.6854325660363094, yaw: 5171791245702226e-31, spin: 8.069112386132751, omega: 18773955996298017e-30, roll: -8868452231197641e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1416248030701892, y: 26960962439897952e-33, z: 0.6860945584454802, v: 5.857881656706265, w: 12443282120396194e-31, vz: 4.4380100477643625, pitch: 0.6890136971576573, yaw: 5329380970916041e-31, spin: 9.288433594766197, omega: 1883798741979102e-29, roll: -13709893984912973e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14171127201479794, y: 2581948853316354e-32, z: 0.6861448974805876, v: 5.898759639500707, w: 12918202405890236e-31, vz: 4.462305855540683, pitch: 0.6900908466340352, yaw: 5330891120277302e-31, spin: 9.850756167439592, omega: 2050647915783294e-29, roll: -10460041245038738e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.141716451878047, y: 25828222741301968e-33, z: 0.6861446203876063, v: 5.900983000617486, w: 1306502043210446e-30, vz: 4.4602018111962884, pitch: 0.690063532971516, yaw: 5159646091185208e-31, spin: 9.863548927061531, omega: 18871780916182662e-30, roll: -9394734411176652e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25041666666666673, x: 0.14203506553228418, y: 22116511265508252e-33, z: 0.6855737021378286, v: 5.247664327170538, w: 4669738343256138e-31, vz: 3.727961227437462, pitch: 0.6302081071545815, yaw: 32948918146026555e-32, spin: -1.1714856967865552, omega: -6683079843987207e-30, roll: 1792921563279066e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.14061177749680584, y: 24091508367899394e-33, z: 0.6846714770621168, v: 5.357010097325591, w: 7605028915463806e-31, vz: 3.8427404347334204, pitch: 0.6375168492969054, yaw: 4798457336188002e-31, spin: -1.079329738123538, omega: 7043026607706463e-30, roll: 31379169872191685e-32, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.141185461762887, y: 26099762749795574e-33, z: 0.6852043404960055, v: 5.4076208939988115, w: 10762462117334711e-31, vz: 3.919207577925332, pitch: 0.6466842329740512, yaw: 4562939646122296e-31, spin: 0.3034588839676474, omega: 5002210573924213e-30, roll: -34099047473972725e-31, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13944538928040015, y: 2609039717156129e-32, z: 0.6840449273151603, v: 5.461581321418818, w: 12989719797603897e-31, vz: 3.999377078679691, pitch: 0.6546225356003297, yaw: 4768829837063242e-31, spin: 1.6626163860563759, omega: 65478121805886936e-31, roll: -55616858252837886e-31, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13992002339896847, y: 25798416145519912e-33, z: 0.6844887724922113, v: 5.5204810595798905, w: 15726273712251962e-31, vz: 4.074422294658351, pitch: 0.6621397707871961, yaw: 6408173078959054e-31, spin: 2.9871105818920793, omega: 3751022439980929e-29, roll: -10165604109440665e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14035207699499982, y: 25250512965705253e-33, z: 0.6849003630041243, v: 5.580121370878376, w: 13499700555096486e-31, vz: 4.148896041587977, pitch: 0.6690762232059266, yaw: 4490105663307549e-31, spin: 4.304689136885294, omega: 6341658135940269e-30, roll: -8991632339956492e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1407418607230256, y: 2530595428360021e-32, z: 0.6852745313494407, v: 5.646367672061329, w: 11993656010053736e-31, vz: 4.222933007474087, pitch: 0.675238648644714, yaw: 4968155296504502e-31, spin: 5.568424312571142, omega: 7286973010923045e-30, roll: -14061733000230151e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14108879939186983, y: 2686631914999577e-32, z: 0.6856062923497948, v: 5.7136659937614525, w: 16716374298323457e-31, vz: 4.295985649910205, pitch: 0.6807674336817724, yaw: 5737252203802057e-31, spin: 6.827446348523181, omega: 2645972516248757e-29, roll: -16271314176195368e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14138627841118767, y: 25175194411975297e-33, z: 0.685887198220892, v: 5.782940746774507, w: 13733542828327582e-31, vz: 4.368238355497452, pitch: 0.685432566036309, yaw: 5141617856340593e-31, spin: 8.069112386132742, omega: 16093072479810664e-30, roll: -8222309293669692e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1416248030701892, y: 25876386474890003e-33, z: 0.6860945584454802, v: 5.857881656706264, w: 12212557869898417e-31, vz: 4.438010047764362, pitch: 0.6890136971576564, yaw: 5059607776349009e-31, spin: 9.288433594766165, omega: 12862507301027431e-30, roll: -11027538145199221e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14171127201479794, y: 25453533469979044e-33, z: 0.6861448974805876, v: 5.898759639500706, w: 1275699917023966e-30, vz: 4.4623058555406825, pitch: 0.6900908466340352, yaw: 5337103586291838e-31, spin: 9.850756167439606, omega: 18333016097092583e-30, roll: -10429988184223175e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.141716451878047, y: 25890982099548704e-33, z: 0.6861446203876063, v: 5.900983000617486, w: 14187644529221711e-31, vz: 4.4602018111962884, pitch: 0.690063532971516, yaw: 5205711396736277e-31, spin: 9.863548927061508, omega: 17547622158202193e-30, roll: -8939094992431017e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25041666666666673, x: 0.14220651531253098, y: 2545485830334489e-32, z: 0.6856739983328564, v: 5.313424478309499, w: 12065344844803265e-31, vz: 3.760773437977204, pitch: 0.6266958485981956, yaw: 3466428731973675e-31, spin: -2.508204665013634, omega: -796708659804459e-29, roll: -70933969446640685e-31, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.14061177749680584, y: 25384136127177325e-33, z: 0.6846714770621168, v: 5.357010097325591, w: 11818774707606935e-31, vz: 3.842740434733421, pitch: 0.6375168492969052, yaw: 41233237777885563e-32, spin: -1.079329738123563, omega: -30823880088425962e-31, roll: -8300445001001082e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.141185461762887, y: 25956547155824615e-33, z: 0.6852043404960055, v: 5.4076208939988115, w: 10944367344434216e-31, vz: 3.919207577925332, pitch: 0.6466842329740513, yaw: 4026940474605713e-31, spin: 0.30345888396765436, omega: -9282550088754954e-30, roll: -6318135411095916e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13944538928040015, y: 2661255438533901e-32, z: 0.6840449273151603, v: 5.4615813214188185, w: 15096653180360326e-31, vz: 3.999377078679691, pitch: 0.6546225356003296, yaw: 438478550100613e-30, spin: 1.6626163860563377, omega: -40622458634359197e-32, roll: -12525796434374954e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13992002339896847, y: 25884689969913502e-33, z: 0.6844887724922113, v: 5.5204810595798905, w: 1203195632858853e-30, vz: 4.074422294658351, pitch: 0.6621397707871961, yaw: 4978913881327414e-31, spin: 2.9871105818920634, omega: 1480901876739578e-29, roll: -5233412740475984e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14035207699500002, y: 25203233635413718e-33, z: 0.6849003630041244, v: 5.580121370878374, w: 1443781176698477e-30, vz: 4.148896041587976, pitch: 0.6690762232059271, yaw: 6064726692304577e-31, spin: 4.3046891368854565, omega: 3090702698282012e-29, roll: -12316102482151911e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1407418607230256, y: 25285165827582237e-33, z: 0.6852745313494407, v: 5.646367672061328, w: 11259417923268277e-31, vz: 4.2229330074740865, pitch: 0.675238648644714, yaw: 5443537909171249e-31, spin: 5.568424312571142, omega: 2049229890605283e-29, roll: -5903921598519929e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14108879939186983, y: 27218857072285448e-33, z: 0.6856062923497948, v: 5.7136659937614525, w: 16145864893919686e-31, vz: 4.295985649910205, pitch: 0.6807674336817724, yaw: 561377173288339e-30, spin: 6.827446348523181, omega: 25543360595028335e-30, roll: -14884803570479328e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14138627841118767, y: 25908583683197414e-33, z: 0.685887198220892, v: 5.782940746774507, w: 15984722194572344e-31, vz: 4.368238355497451, pitch: 0.6854325660363094, yaw: 5437974764849822e-31, spin: 8.069112386132739, omega: 26014497668658025e-30, roll: -13719841936022212e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1416248030701892, y: 26443977287494957e-33, z: 0.6860945584454802, v: 5.857881656706265, w: 13413159266888788e-31, vz: 4.4380100477643625, pitch: 0.6890136971576573, yaw: 5016762328694862e-31, spin: 9.288433594766188, omega: 30417882839547526e-31, roll: -1705485895279408e-29, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.141711272014798, y: 28046469294997236e-33, z: 0.6861448974805876, v: 5.898759639500703, w: 15874244268028864e-31, vz: 4.462305855540674, pitch: 0.6900908466340352, yaw: 5730473968398312e-31, spin: 9.850756167439574, omega: 2385190484246731e-29, roll: -1051554456790591e-29, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14171645187804707, y: 2710197085620834e-32, z: 0.6861446203876064, v: 5.900983000617477, w: 1306618859123962e-30, vz: 4.460201811196274, pitch: 0.6900635329715148, yaw: 5020770658401964e-31, spin: 9.863548927061478, omega: 16061283527268182e-30, roll: -1083353064717242e-29, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25041666666666673, x: 0.14220651531253098, y: 266226891217101e-31, z: 0.6856739983328564, v: 5.3134244783095, w: 13472130992627358e-31, vz: 3.7607734379772038, pitch: 0.6266958485981956, yaw: 3910944344907661e-31, spin: -2.5082046650136354, omega: -27180834687438955e-31, roll: -10934170187598522e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.1406117774968058, y: 2586376526091793e-32, z: 0.6846714770621168, v: 5.357010097325591, w: 13285164180033741e-31, vz: 3.842740434733421, pitch: 0.6375168492969053, yaw: 4060482156056842e-31, spin: -1.0793297381235467, omega: -10522825290925602e-31, roll: -8690271072026029e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.25, x: 0.14118546176288702, y: 266209674612084e-31, z: 0.6852043404960055, v: 5.4076208939988115, w: 14217179843381624e-31, vz: 3.919207577925332, pitch: 0.6466842329740513, yaw: 3929678907151942e-31, spin: 0.30345888396767495, omega: -30179905166750746e-31, roll: -74207098334305e-28, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13944538928040015, y: 2677844771598227e-32, z: 0.6840449273151603, v: 5.461581321418818, w: 14702238876731835e-31, vz: 3.999377078679691, pitch: 0.6546225356003297, yaw: 4780780648499432e-31, spin: 1.6626163860563752, omega: 6560276255808931e-30, roll: -1152458127374578e-29, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.13992002339896845, y: 2516127631718896e-32, z: 0.6844887724922113, v: 5.520481059579892, w: 1440725351390456e-30, vz: 4.074422294658352, pitch: 0.6621397707871961, yaw: 5868532647516961e-31, spin: 2.9871105818920727, omega: 19259623521795924e-30, roll: -6228551685020054e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14035207699499985, y: 24740714200011457e-33, z: 0.6849003630041243, v: 5.580121370878376, w: 12323619835994057e-31, vz: 4.148896041587978, pitch: 0.6690762232059266, yaw: 4152159032089872e-31, spin: 4.304689136885291, omega: -29034147110255542e-31, roll: -12078223604396027e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1407418607230256, y: 25243801663764448e-33, z: 0.6852745313494407, v: 5.646367672061329, w: 1202473817396585e-30, vz: 4.2229330074740865, pitch: 0.675238648644714, yaw: 40220227151044055e-32, spin: 5.568424312571138, omega: -12589007652442309e-30, roll: -15114950923713935e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14108879939186988, y: 25615383384132635e-33, z: 0.6856062923497948, v: 5.7136659937614525, w: 1297070013209282e-30, vz: 4.295985649910206, pitch: 0.6807674336817737, yaw: 5090954432620621e-31, spin: 6.8274463485232, omega: 14536191135157538e-30, roll: -9004654610371412e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14138627841118767, y: 2557429721462538e-32, z: 0.685887198220892, v: 5.782940746774508, w: 14092734061140961e-31, vz: 4.368238355497452, pitch: 0.6854325660363098, yaw: 4646435886930288e-31, spin: 8.069112386132726, omega: -10491251895564766e-31, roll: -18504056946575337e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.1416248030701892, y: 27620894290935477e-33, z: 0.6860945584454802, v: 5.857881656706264, w: 15793009873375302e-31, vz: 4.4380100477643625, pitch: 0.6890136971576574, yaw: 5244879057719068e-31, spin: 9.288433594766204, omega: 15449664694622354e-30, roll: -16108380500476928e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.141711272014798, y: 284721667160226e-31, z: 0.6861448974805876, v: 5.898759639500703, w: 15279077513153193e-31, vz: 4.462305855540674, pitch: 0.6900908466340352, yaw: 566785699014067e-30, spin: 9.850756167439574, omega: 21612677947871863e-30, roll: -10248717162926614e-30, bore: 0.0054878097846390445 }, { m: 0.178, t: 0.2495833333333335, x: 0.14171645187804707, y: 27653609863985028e-33, z: 0.6861446203876064, v: 5.900983000617477, w: 12882288605512205e-31, vz: 4.460201811196274, pitch: 0.6900635329715148, yaw: 4903256305661721e-31, spin: 9.863548927061474, omega: 15103230830861853e-30, roll: -11057201316106072e-30, bore: 0.0054878097846390445 }];
+
   // preview/src/play/r4/bioturret-contact.json
   var bioturret_contact_default = {
     units: "m",
@@ -6905,8 +6908,14 @@
     const K = s.layout ?? bank, S = sin3(K.angle), L = cos3(K.angle), e = A2 * A2 - b * b, lim = e / A2;
     p.station = X * cos3(K.tilt * PI2 / 180) + (Z - K.beltz) * sin3(K.tilt * PI2 / 180);
     let x0 = 0, y0 = 0, z0 = 0, t0 = 0, g = 0;
-    function gap(t2, x, y2, z, dx, dy, dz, len, rad, span = 0) {
+    const delta = s.gripYaw === void 0 ? 0 : s.gripYaw - a, gc = cos3(delta), gs = sin3(delta);
+    function gap(t2, x, y2, z, dx, dy, dz, len, rad, span = 0, register = false) {
       let i = X + t2 * ux - x, j = Y2 + t2 * uy - y2, k = Z + t2 * uz - z;
+      if (register) {
+        const px = X + t2 * ux, py = Y2 + t2 * uy;
+        i = gc * px + gs * py - x;
+        j = gc * py - gs * px - y2;
+      }
       const signed = i * dx + j * dy + k * dz, f = clamp(signed, 0, len);
       if (span < 0) {
         j -= clamp(j, span, -span);
@@ -6928,27 +6937,36 @@
         rad = 0;
       }
       const n = sqrt3(i * i + j * j + k * k) || 1e-10;
-      x0 = i / n;
-      y0 = j / n;
+      x0 = (register ? gc * i - gs * j : i) / n;
+      y0 = (register ? gs * i + gc * j : j) / n;
       z0 = k / n;
       t0 = t2;
       g = b * sqrt3(1 - t2 * t2 / e) + rad - n;
       return ux * x0 + uy * y0 + uz * z0 + b * t2 / (e * sqrt3(1 - t2 * t2 / e));
     }
     function patch(x, y2, z, dx, dy, dz, len, rad, span, tag, U, V, W, speed, mu, scale = 1) {
+      const register = (tag === 8 || tag === 10) && s.gripYaw !== void 0;
       let lo = -lim, hi = lim;
       for (let i = 0; i < 13; i++) {
         const mid2 = (lo + hi) * 0.5;
-        if (gap(mid2, x, y2, z, dx, dy, dz, len, rad, span) < 0) lo = mid2;
+        if (gap(mid2, x, y2, z, dx, dy, dz, len, rad, span, register) < 0) lo = mid2;
         else hi = mid2;
       }
       if (tag >= 16 && tag <= 18 && s.priming && s.state !== "fire")
         p.minHeldWheelGap = min3(p.minHeldWheelGap ?? Infinity, -g);
       if (g <= 0) return;
+      if (register) {
+        const tx2 = dx, u = U;
+        dx = gc * tx2 - gs * dy;
+        dy = gs * tx2 + gc * dy;
+        U = gc * u - gs * V;
+        V = gs * u + gc * V;
+      }
+      const rate = register ? s.gripRate : s.headRate;
       const rr = b * sqrt3(1 - t0 * t0 / e) - 0.5 * g;
       const lx = t0 * ux - x0 * rr, ly = t0 * uy - y0 * rr, lz2 = t0 * uz - z0 * rr;
-      const vx = v + wy * lz2 - wz * ly + s.headRate * (Y2 + ly), vy = w2 + wz * lx - wx * lz2 - s.headRate * (X + lx), vz = r + wx * ly - wy * lx;
-      const vn = x0 * vx + y0 * vy + z0 * vz - (tag === 10 ? (x0 * U + z0 * W) * speed : 0);
+      const vx = v + wy * lz2 - wz * ly + rate * (Y2 + ly), vy = w2 + wz * lx - wx * lz2 - rate * (X + lx), vz = r + wx * ly - wy * lx;
+      const vn = x0 * vx + y0 * vy + z0 * vz - (tag === 10 ? (x0 * U + y0 * V + z0 * W) * speed : 0);
       const n = max3(
         0,
         scale * (s.stiffness * g - 2 * sqrt3(m * s.stiffness) * vn)
@@ -7338,7 +7356,7 @@
     let best = Infinity, target;
     for (let n = -2; n <= 2; n++) {
       const a = yaw2 + PI3 * 0.5 + n * PI3;
-      const cost = abs4(current - a) + 0.4 * abs4(yaw2 - PI3 / 2 - a);
+      const cost = abs4(current - a) + 0.32 * abs4(yaw2 - PI3 / 2 - a);
       if (abs4(a) > PI3 - 0.015 || abs4(yaw2 - a) > PI3 || cost >= best) continue;
       target = a;
       best = cost;
@@ -7354,6 +7372,10 @@
   }
 
   // preview/src/play/r4/launcher.mjs
+  var lightRows = calibration_default2.rows.map((row, i) => ({
+    ...row,
+    ks: [row.ks[0], turn_calibration_default[i]]
+  }));
   var parkYaw = 94.8 * Math.PI / 180;
   var { sin: sin5, cos: cos5, hypot: hypot5, min: min5, max: max5, PI: PI4, abs: abs5, sqrt: sqrt5 } = Math;
   var cap = (v, m) => min5(m, max5(-m, v));
@@ -7520,6 +7542,11 @@
     ].every(Number.isFinite))
       throw Error("Invalid Seed handoff");
     h.ctrl = { prev, next, vobs, I, req };
+    const w2 = seed.weigh;
+    const est = w2 ? w2.sum / w2.n : NaN;
+    const std = w2 ? sqrt5(max5(0, w2.sq / w2.n - est * est)) : NaN;
+    h.light = w2?.n >= 10 && est > 0.16 && est <= 0.171 && std < 0.02;
+    h.reactionEstimate = w2 ? { samples: w2.n, mass: est, scatter: std } : null;
     h.lowHandoff = abs5(seed.y) > 3e-3;
     s.dur = h.lowHandoff ? 0.625 : calibration_default2.setup.dur;
     s.M[0].v = seed.east;
@@ -7541,6 +7568,7 @@
     h.attempt = 0;
     h.since = 0;
     h.upperGap = h.lowerGap = 1;
+    h.floor = 0;
     h.free = 0;
     h.coast = 0;
     h.worstError = 0;
@@ -7565,6 +7593,7 @@
       h.attempt = t2;
       invalidate(h, "Preparing");
     }
+    const rows = h.light && abs5(b.omega) > 0.045 ? lightRows : calibration_default2.rows;
     const interrupted = blocked(b, g);
     const dynamicGuard = min5(
       0.09,
@@ -7606,7 +7635,7 @@
       passive();
       return invalidate(h, interrupted);
     }
-    if (h.plan?.g !== g) h.plan = null;
+    if (h.plan?.g !== g || h.headTarget !== h.plan?.heading) h.plan = null;
     if (!h.plan && t2 + 1e-7 >= h.attempt) {
       h.attempt = t2 + 0.05;
       const concurrent = h.earlyTurn && h.shots > 0 && hypot5(b.vx, b.vy) * 0.05 > s.b;
@@ -7620,18 +7649,21 @@
           capSpeed(s, k3) / 13e3
         );
         const settle = abs5(sin5(gripFinal)) > 0.84 && (abs5(p.pitch) > 0.018 || abs5(p.spin) > 0.06 || abs5(b.omega) < 0.045) ? s.dur + (preferExtraSettle && abs5(sin5(gripFinal)) > 0.95 ? 1.55 : 1.2) : 0;
-        return d2 + 1e-7 >= max5(delay + (concurrent ? 0.12 : 0.15), settle - t2);
+        return d2 + 1e-7 >= max5(delay + (concurrent ? 0.1 : 0.15), settle - t2);
       };
       const cfg = {
-        start: max5(0.16, s.dur + (concurrent ? 0.12 : 0.16) - t2),
+        start: rows === lightRows ? Math.ceil(60 * max5(0.12, s.dur + 0.12 - t2) - 1e-7) / 60 : max5(0.16, s.dur + (concurrent ? 0.1 : 0.16) - t2),
         end: 2.15,
-        step: concurrent ? 1 / 60 : 0.05,
-        reserve: max5(0.06, touchdown + dynamicGuard)
+        step: concurrent || rows === lightRows ? 1 / 60 : 0.05,
+        reserve: max5(
+          0.06,
+          touchdown + dynamicGuard + (rows === lightRows ? 0.01 : 0)
+        )
       };
-      let k2 = search(b, g, calibration_default2.rows, feasible, cfg);
+      let k2 = search(b, g, rows, feasible, cfg);
       if (!k2 && t2 < s.dur + 1.55) {
         preferExtraSettle = false;
-        k2 = search(b, g, calibration_default2.rows, feasible, cfg);
+        k2 = search(b, g, rows, feasible, cfg);
       }
       if (k2) {
         if (h.manual) {
@@ -7649,13 +7681,19 @@
       return invalidate(h, "No window");
     }
     const remain = max5(0, h.plan.at - t2);
-    if (!h.manual && abs5(b.omega) > 0.045 && remain > 0.24 && remain < 0.6 && t2 >= (h.trimAfter ?? 0)) {
-      h.trimAfter = t2 + 0.1;
+    if (!h.manual && abs5(b.omega) > 0.045 && remain > (rows === lightRows ? 0.15 : 0.24) && remain < 0.6 && t2 >= (h.trimAfter ?? 0)) {
+      h.trimAfter = t2 + (rows === lightRows ? 0.033 : 0.1);
       const pose = advance2(b, remain);
-      const better = solve(pose, g, calibration_default2.rows, {
+      if (rows === lightRows && abs5(b.alpha) > 0.08) {
+        const hold = min5(0.09, remain);
+        const dw = hold * b.alpha;
+        pose.a += dw * (remain - hold / 2);
+        pose.omega += dw;
+      }
+      const better = solve(pose, g, rows, {
         reserve: max5(
           touchdown + dynamicGuard,
-          confirm(pose, g, h.row, h.plan.heading) + 0.014
+          confirm(pose, g, h.row, h.plan.heading) + (rows === lightRows ? 6e-3 : 0.014)
         )
       });
       if (better && nearest(better, b, h)) {
@@ -7664,7 +7702,7 @@
           travelTime(head, better.heading),
           travelTime(grip, next),
           capSpeed(s, better) / 13e3
-        ) + 0.15 <= remain) {
+        ) + (rows === lightRows ? 0.065 : 0.15) <= remain) {
           h.plan = { ...better, g, at: h.plan.at };
           h.headTarget = better.heading;
           h.gripGoal = next;
@@ -7754,6 +7792,7 @@
       hr * K.entry / r * sin5(K.tilt * PI4 / 180) - hz * cos5(K.tilt * PI4 / 180)
     );
     const dx = p.x - pivot, dy = p.y;
+    h.floor = 0;
     for (const side of [-1, 1]) {
       const x = lr * side * cos5(b.a), y2 = lr * side * sin5(b.a);
       let innerGap = lr * 0.079905665 + lz * (0.32544 - p.z) - x * dx - y2 * dy - 0.0127 - support(x, y2, lz);
@@ -7765,6 +7804,7 @@
           innerGap = max5(innerGap, g);
         }
       }
+      h.floor = max5(h.floor, p.z + (2e-3 - innerGap) / 0.92);
       if (h.lowerGap > innerGap) {
         h.lowWhen = h.t;
         h.lowZ = h.p.z;
@@ -7799,6 +7839,7 @@
   function tick(h, b, dt) {
     const { s, p, ctrl, head, grip, t: t2 } = h;
     const crossing = h.headTarget < -PI4 / 2 + 0.015;
+    const priorVelocity = head.v;
     const common = bridge(h, b.alpha ?? 0);
     servo(head, h.headTarget, dt, b.alpha ?? 0, h.disabled, common);
     servo(
@@ -7807,17 +7848,37 @@
       dt,
       b.alpha ?? 0,
       h.disabled,
-      common
+      common !== null || h.fire?.brakeAt != null ? (head.v - priorVelocity) / dt + (b.alpha ?? 0) + (head.q - head.v * dt - grip.q + h.gripGoal - h.headTarget) * 3600 + (priorVelocity - grip.v) * 120 : common
     );
     h.twist[0] = max5(h.twist[0], abs5(head.q));
     h.twist[1] = max5(h.twist[1], abs5(grip.q));
     h.twist[2] = max5(h.twist[2], abs5(head.q - grip.q));
     if (max5(...h.twist) > PI4 + 1e-6) return fail(h, "Cable stop");
+    if (h.fire && !h.disabled && p.mask & 8 && !p.entry && !p.contactBits && t2 - h.fire.feed < 0.025 && (hypot5(b.ax, b.ay) > 1.5 || abs5(b.alpha) > 8)) {
+      h.fire.brakeAt ??= t2;
+      h.reason = "Braking receiver";
+    }
+    if (h.fire?.brakeAt != null && !h.disabled && !(h.n % 12)) {
+      const quiet = hypot5(b.ax, b.ay) < 1 && abs5(b.alpha) < 1 && abs5(b.omega) < 0.95;
+      const seated = p.mask & 8 && !p.entry && !p.contactBits && abs5(p.vz) < 0.04 && abs5(p.z - 0.4) < 3e-3 && abs5(p.pitch) < 0.07;
+      ctrl.req = cap((0.395 - p.z) * 40 - 0.25 * p.vz, 1);
+      if (seated && t2 - h.fire.brakeAt > (abs5(b.omega) > 0.95 ? 0.22 : 0.45)) {
+        h.fire = null;
+        h.phase = "Holding";
+        h.attempt = t2 + 0.05;
+        invalidate(h, "Reacquiring");
+      } else if (seated && quiet) {
+        delete h.fire.brakeAt;
+        h.reason = "Feeding";
+      }
+    }
     const held = !h.fire;
     const a = b.a + (held ? grip.q + PI4 / 2 : head.q + PI4);
     s.time = t2;
     s.turretYaw = a - PI4;
     s.headRate = b.omega + (held ? grip.v : head.v);
+    s.gripYaw = held ? void 0 : b.a + grip.q + PI4 / 2;
+    s.gripRate = b.omega + grip.v;
     s.gripOnly = held;
     s.state = held ? "hold" : "fire";
     s.reaction = 0;
@@ -7828,9 +7889,12 @@
       const draw2 = h.plan && h.plan.at - t2 <= calibration_default2.setup.span;
       const raise = !draw2 && h.plan && (h.earlyTurn || t2 >= s.dur) ? crossing && head.q - grip.q > -0.58 ? -35e-4 : 25e-4 * min5(1, abs5(grip.q) / 0.45) : 0;
       const low = h.lowHandoff ? min5(1, max5(0, (1.35 - h.closing / s.dur) / 0.4)) : 0;
-      const prior = calibration_default2.setup.ref - (calibration_default2.setup.ref - 0.395) * low + raise - (draw2 ? calibration_default2.setup.draw : 0);
+      const prior = calibration_default2.setup.ref - (calibration_default2.setup.ref - 0.395 + min5(2e-3, max5(0, h.peakOff - 0.012) * 0.4)) * low + raise - (draw2 ? calibration_default2.setup.draw : 0);
       const upperRisk = (h.lowHandoff || !draw2 && abs5(p.pitch) > 0.075) && abs5(sin5(head.q - grip.q)) < 0.86;
-      const err = (upperRisk ? max5(0.391, prior - 0.09 * max5(0, abs5(p.pitch) - 0.075)) : prior) - z;
+      const err = max5(
+        crossing && head.q - grip.q > -0.58 ? h.floor : 0,
+        upperRisk ? max5(0.391, prior - 0.09 * max5(0, abs5(p.pitch) - 0.075)) : prior
+      ) - z;
       ctrl.vobs += (z - ctrl.prev - 5e-3 * ctrl.vobs) / 0.017;
       ctrl.prev = z;
       if (abs5(err) < 9e-3) ctrl.I = cap(ctrl.I + 20 * err * 5e-3, 0.04);
@@ -7928,7 +7992,7 @@
         currents.push(0);
         return;
       }
-      const J = i < 2 ? calibration_default2.setup.inertiaL : calibration_default2.setup.inertiaU, target = empty ? i < 2 ? cmd.park ? 0 : 1 : h.primed ? calibration_default2.setup.high : 0 : i < 2 ? held ? ctrl.req : calibration_default2.setup.low : calibration_default2.setup.high;
+      const J = i < 2 ? calibration_default2.setup.inertiaL : calibration_default2.setup.inertiaU, target = empty ? i < 2 ? cmd.park ? 0 : 1 : h.primed ? calibration_default2.setup.high : 0 : i < 2 ? held || h.fire?.brakeAt != null ? ctrl.req : calibration_default2.setup.low : calibration_default2.setup.high;
       const tau = h.disabled ? 0 : cap(
         J * (target - o.v) / ((i < 2 ? 32e-4 : 8e-3) * R2),
         feed(i, o.v, t2, held, target)

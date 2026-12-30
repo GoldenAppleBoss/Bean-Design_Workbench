@@ -35,7 +35,7 @@ const origin = "assets/robots/";
 const f3Viewer = "play/Dumper-F3.html";
 const inspectLink = (id) =>
   '<a class="hub-action" target="_blank" rel="noopener" href="play/inspect.html?inspect=' +
-  encodeURIComponent(id) +
+  encodeURIComponent(id === "bioturret" ? "bioturret-r2" : id) +
   '">Inspect CAD</a>';
 const bioArchives = new Map(
   bioVersions.slice(1).map((v) => ["biobean" + v, v]),
@@ -62,8 +62,8 @@ function projectLinks(v) {
       .join("");
   }
   if (v.id === "bioturret-r4")
-    return '<a class="hub-action" target="_blank" rel="noopener" href="play/bioturret-r4/index.html">Assembly &amp; STEP</a>';
-  if (v.id === "bioturret-fixed") return inspectLink(v.id);
+    return inspectLink(v.id) + btn('tab/bioturret','Project') + '<a class="hub-action" target="_blank" rel="noopener" href="play/bioturret-r4/index.html">Assembly &amp; STEP</a>';
+  if (v.id === "bioturret-fixed" || v.id === "bioturret") return inspectLink(v.id);
   if (!v.project) return "";
   if (v.id === "summit")
     return inspectLink(v.id) + btn("tab/" + v.project, "Project");
@@ -152,6 +152,10 @@ export function families(Hub, Studio, lib, state) {
         game,
         d,
       );
+    if(k === "bioturret"){
+      f.builtin.push({id,label:"BioTurret R2",description:"Original powered hood and shuttle",count:2325,src:projectCover("bioturret-r2"),clips:Hub.clips.filter(c=>c[4]===k&&c[1]==="BioTurret R2")});
+      continue;
+    }
     f.builtin.push({
       id,
       label: n,
@@ -213,13 +217,15 @@ export function families(Hub, Studio, lib, state) {
     count: 2245,
     src: projectCover("bioturret-fixed"),
   });
-  // Preserve the selected revision and saved version indices. R4B has
+  // Preserve the selected revision and saved version indices. R4F has
   // its own assembly viewer and is also a playable beforeCore station.
   if (lib["bioturret-r4"]) data.bioturret?.builtin.push({
     id: "bioturret-r4",
-    label: "BioTurret R4B",
+    label: "BioTurret R4F",
     description: "Rotating transfer and shooter with a two-Seed exercise and moving Silo shots.",
-    count: 2431,
+    count: 2472,
+    project: "bioturret",
+    clips: Hub.clips.filter(c=>c[4]==="bioturret"&&c[1]==="BioTurret R4F"),
     src: projectCover("bioturret-r4"),
   });
   data.biobean.builtin.push(
@@ -319,7 +325,7 @@ export function families(Hub, Studio, lib, state) {
       id: "biobean5.3",
       label: "BioBean v5.3",
       description: "Guarded Barn drives and padded battery keepers.",
-      count: 2396,
+      count: 2472,
       src: projectCover("biobean-v5.3"),
     },
     {
@@ -439,6 +445,7 @@ export function families(Hub, Studio, lib, state) {
     f.all = [...f.versions, ...f.builtin];
     f.current =
       f.all.find((v) => v.id === f.active) ||
+      (f.id === "bioturret" ? f.builtin.find(v=>v.id==="bioturret-r4") : null) ||
       (f.id === "strata" ? f.builtin.find((v) => v.id === "strata") : null) ||
       f.all[0];
   }

@@ -3,7 +3,7 @@ import gzip, json, hashlib, pathlib, shutil, tempfile
 from verify import site, read
 source=site/'step'
 m=read(source/'manifest.json')
-target=pathlib.Path('BioTurret-R4B.step')
+target=pathlib.Path('BioTurret-R4F.step')
 with tempfile.TemporaryFile() as joined:
  for f in m['files']:
   chunk=(source/f['name']).read_bytes()

@@ -68,14 +68,14 @@ const ids = new Map();
 cad.traverse((m) => {
   for (const rec of m.userData.records || []) ids.set(rec.studyId, m);
 });
-assert.equal(ids.size, 2431);
-assert.equal(cad.userData.bio.occurrences, 2431);
-assert.equal(live.userData.bio.occurrences, 2431);
-assert.equal(live.userData.bio.triangles, 209658);
-assert.equal(cad.userData.bio.triangles, 1791958);
+assert.equal(ids.size, 2472);
+assert.equal(cad.userData.bio.occurrences, 2472);
+assert.equal(live.userData.bio.occurrences, 2472);
+assert.equal(live.userData.bio.triangles, 269727);
+assert.equal(cad.userData.bio.triangles, 2496955);
 assert(count(live) < 130);
-close(live.userData.bio.dryKg, 50.74749584);
-close(live.userData.bio.estimatedDryKg, 52.13549584);
+close(live.userData.bio.dryKg, 50.634191915);
+close(live.userData.bio.estimatedDryKg, 52.022191915);
 const tick = () => {
   for (const model of [cad, live]) {
     model.tick(b);
@@ -93,7 +93,7 @@ for (const [id, m] of ids) {
     close(m.matrixWorld.elements[j], expected.elements[j]);
 }
 const face = center(cad, "Tip 1 Face"),
-  arm = center(cad, "N tread");
+  arm = center(cad, "N nose sleeve");
 close(face.y, 0.14675, 0.0005);
 const spin = cad.getObjectByName("Upper12 Stealth 50A");
 const port = cad.getObjectByName("Port turn 35A compliant wheel");
@@ -238,7 +238,7 @@ h.grip.q = 0;
 h.head.q = parkYaw;
 b.mouth = 0;
 tick();
-const stow = center(cad, "N tread");
+const stow = center(cad, "N nose sleeve");
 const angle = (-101.5 * PI) / 180;
 close(
   stow.x,
@@ -290,7 +290,7 @@ for (const a of [-PI, 0, 1.141, PI]) {
 console.log(
   JSON.stringify(
     {
-      version: "R4B",
+      version: "R4F",
       parkFrames: ids.size,
       yawChecks: 361,
       matchTriangles: live.userData.bio.triangles,

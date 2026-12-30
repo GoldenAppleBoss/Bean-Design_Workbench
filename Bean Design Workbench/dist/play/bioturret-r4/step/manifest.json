@@ -1,12 +1,12 @@
 {
-  "name": "BioTurret-R4B.step.gz",
-  "bytes": 236202991,
-  "sha256": "be04d4557a18fdd5eaf8f2e1861d157dd3172c5ba6de52ce2c624df0ee4dbdc1",
+  "name": "BioTurret-R4F.step.gz",
+  "bytes": 243181792,
+  "sha256": "14055f9263bb918e39124910dd309297299cd2884a49a64a560b911a99a4c49d",
   "files": [
     {
-      "name": "c8393a91646fb1f224156566.bin",
+      "name": "012bb7c0b0835a56aa3da399.bin",
       "bytes": 16777216,
-      "sha256": "c8393a91646fb1f224156566648b78355b8906a2dd069775004b5fbff90fd57c"
+      "sha256": "012bb7c0b0835a56aa3da3990ac5f2604a513e92f5d2deacf86ae86cb001263f"
     },
     {
       "name": "54791137f1096838162b9a7e.bin",
@@ -29,54 +29,54 @@
       "sha256": "dd758d6661ff9e89f7f799068fe0654d57ebb8c5d9f1a40935a1cd7494b24b2f"
     },
     {
-      "name": "eaa96a0eceaaa30789961277.bin",
+      "name": "7a0a3c0db9b2b6afa0887e44.bin",
       "bytes": 16777216,
-      "sha256": "eaa96a0eceaaa307899612779584c1ae38c70c0d5870d967b7ab53c954d4bbdd"
+      "sha256": "7a0a3c0db9b2b6afa0887e445820e53cfbf86f206c74d1e24177ecdd08f8e20a"
     },
     {
-      "name": "f299b44506a0787aadf62fd8.bin",
+      "name": "182760dfce9421449e8ee39f.bin",
       "bytes": 16777216,
-      "sha256": "f299b44506a0787aadf62fd85927e231616f1b242e734cdc68ba15110ad2a04b"
+      "sha256": "182760dfce9421449e8ee39f81fed9728b5d03eadde99b3a4bfc07b6743a4850"
     },
     {
-      "name": "8dc17d36afe9d902004142cb.bin",
+      "name": "4fd619ff7609b04706694e75.bin",
       "bytes": 16777216,
-      "sha256": "8dc17d36afe9d902004142cb170b9e16c9c7a3d1d5fea46a46058ff0166473a9"
+      "sha256": "4fd619ff7609b04706694e755ea2dad71d894c26e9e2081415b23828dcd13cda"
     },
     {
-      "name": "32a04127a96d6b593a9b4bda.bin",
+      "name": "df23fad422bf09d988d0b43b.bin",
       "bytes": 16777216,
-      "sha256": "32a04127a96d6b593a9b4bda202739c2fc26ef13527a77c32c1b8c5ad4faa1b6"
+      "sha256": "df23fad422bf09d988d0b43bd26f7260ba515fa775d1eaa5b220e150321fd4a8"
     },
     {
-      "name": "3c777f8df8a2e9dc6ebd5b71.bin",
+      "name": "793bd0cd352669c82087635f.bin",
       "bytes": 16777216,
-      "sha256": "3c777f8df8a2e9dc6ebd5b7146ce2e0e2119143e399558dbfcb376b40dd8a033"
+      "sha256": "793bd0cd352669c82087635fa7cb8e0a74c0aa82b0ea8cec46f70ff4ff062239"
     },
     {
-      "name": "027f13ca4ad50f28f6abd4c6.bin",
+      "name": "f894e752f8c9a2ce836a0b1b.bin",
       "bytes": 16777216,
-      "sha256": "027f13ca4ad50f28f6abd4c696b8550505447a5fed63db7e8541ed00150f70fb"
+      "sha256": "f894e752f8c9a2ce836a0b1b0b80803ef73a75694f6a4c53e7bb9a4fb83e740f"
     },
     {
-      "name": "b7b433f33f12c45c1db56bae.bin",
+      "name": "91eb327036838d2b87d2c949.bin",
       "bytes": 16777216,
-      "sha256": "b7b433f33f12c45c1db56bae4e150fea7505f8ca5ae1dc931bc010fc3ab9e813"
+      "sha256": "91eb327036838d2b87d2c949124e9a5af020d52008871729a9db22087e966be3"
     },
     {
-      "name": "274c442a368e2c25223942cb.bin",
+      "name": "2370a1839d36b383fbbd5eea.bin",
       "bytes": 16777216,
-      "sha256": "274c442a368e2c25223942cb4aa0e833c0f7a7d143b94aeb144e2ff0bb06929c"
+      "sha256": "2370a1839d36b383fbbd5eea6b682ca965ef3bdb310e72e884b45594c37efc6d"
     },
     {
-      "name": "19194930665e224d8b91adb1.bin",
+      "name": "0f282adbeee5f0bce76d808e.bin",
       "bytes": 16777216,
-      "sha256": "19194930665e224d8b91adb15dc8435a1806651d2fe4406b9ee14520a4e00542"
+      "sha256": "0f282adbeee5f0bce76d808ec355c14cbfbe1b44dfef4356bd9d3eee1c8917c4"
     },
     {
-      "name": "ca8e88af585e448bfb07c5c4.bin",
-      "bytes": 1321967,
-      "sha256": "ca8e88af585e448bfb07c5c493bd9a17e03bf404619e6c00072b26b220e3a097"
+      "name": "dd18dcc20b7e778db27e1361.bin",
+      "bytes": 8300768,
+      "sha256": "dd18dcc20b7e778db27e13613305c6d8bb27fe3324630d4ee4ba474962fd6342"
     }
   ]
 }

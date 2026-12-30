@@ -1,6 +1,6 @@
-// R4B. SI vehicle coordinates (+X front, +Y left, +Z up). Sensor and contact
+// R4F. SI vehicle coordinates (+X front, +Y left, +Z up). Sensor and contact
 // dynamics derived from feed/receive.py. The Seed is never seated by assignment.
-import { infeed, freeSeed, recoverMouth } from "./bioturret-infeed.mjs";
+import { infeed, freeSeed, recoverMouth } from "./r4infeed.mjs";
 import G from "./r4/bioturret-contact.json" with { type: "json" };
 const { sqrt, abs, hypot, min, max, sin, cos, PI } = Math;
 const dt = 1 / 2400,
@@ -20,6 +20,8 @@ const inertia = [
   0.000055 / rr ** 2,
   0.000055 / rr ** 2,
 ];
+// Reflected to the N pitch line, including rotor and hubs. See host/light/revision/inertia_installed.py.
+const headMass = 1.2010331981;
 const count = [0, 3, 8, 1, 1];
 function faces(scale) {
   const out = [];
@@ -309,7 +311,8 @@ function sensor(s, p) {
     return;
   }
   // Hold a lateral pickup below the upper tires while the receiver closes.
-  const e = (abs(p.y) > 0.003 ? 0.395 : 0.4005) - z;
+  const e =
+    (s.bendBrake > s.time ? 0.354 : abs(p.y) > 0.003 ? 0.395 : 0.4005) - z;
   if (c.prev !== null) c.vobs += (z - c.prev - 0.005 * c.vobs) / 0.017;
   c.prev = z;
   if (abs(e) < 0.009) c.I = clip(c.I + 0.1 * e, -0.04, 0.04);
@@ -343,6 +346,60 @@ function speed(s, j, request) {
   s.peakTorque[j] = max(s.peakTorque[j], abs(force * r));
   s.w[j] += (dt * (force - s.loads[j] - drag)) / inertia[j];
 }
+// A prolate ellipsoid is the union of spheres centered on its long
+// axis. Minimize the gap between the two medial segments. Distance is
+// convex and the two sphere radii are concave, so nested bisection
+// locates the closest pair even on crossing or end-on approaches.
+export function seedContact(s,a,b){
+  if (!a || !b) return;
+  const dx=b.x-a.x, dy=b.y-a.y,dz=b.z-a.z;
+  if (dx*dx+dy*dy+dz*dz>4*A*A) return;
+  const ux=-sin(a.yaw),uy=cos(a.yaw),vx=-sin(b.yaw),vy=cos(b.yaw);
+  const e=A*A-s.b*s.b, edge=e/A;
+  let t,u,ra,rb,nx,ny,nz,d;
+  let l=-edge, h=edge;
+  for (let i=0;i<15;i++){
+    t=(l+h)/2;
+    ra=s.b*sqrt(1-t*t/e);
+    let lo=-edge,hi=edge;
+    for(let j=0;j<15;j++){
+      u=(lo+hi)/2;
+      rb=s.b*sqrt(1-u*u/e);
+      nx=dx+vx*u-ux*t; ny=dy+vy*u-uy*t; nz=dz;
+      d=hypot(nx,ny,nz);
+      if(nx*vx+ny*vy+d*s.b*s.b*u/(e*rb)<0)lo=u;else hi=u;
+    }
+    if (d*s.b*s.b*t/(e*ra)<nx*ux+ny*uy)l=t;else h=t;
+  }
+  const g=ra+rb-d;
+  if(g<=0)return;
+  if(d<1e-8)throw Error('Coincident Seed centers');
+  nx/=d; ny/=d; nz/=d;
+  // Midplane under equal foam deflection. The approach bank integrates
+  // translational velocity, yaw rate, and spin about local +Y.
+  const ax=t*ux+nx*(ra-g/2),ay=t*uy+ny*(ra-g/2),az=nz*(ra-g/2);
+  const bx=u*vx-nx*(rb-g/2),by=u*vy-ny*(rb-g/2),bz=-nz*(rb-g/2);
+  const x=b.vx-a.vx-b.omega*by+a.omega*ay+b.spin*vy*bz-a.spin*uy*az;
+  const y=b.vy-a.vy+b.omega*bx-a.omega*ax-b.spin*vx*bz+a.spin*ux*az;
+  const z=b.vz-a.vz-b.spin*(vy*bx-vx*by)+a.spin*(uy*ax-ux*ay);
+  // Two equal springs in series and the reduced mass of two Seeds.
+  const vn=x*nx+y*ny+z*nz;
+  const fn=max(0,0.5*(s.stiffness*g-s.damp*vn));
+  const tx=x-vn*nx,ty=y-vn*ny,tz=z-vn*nz;
+  // Coulomb bound. No measured foam/foam coefficient is available.
+  const k=min(0.6*fn/max(1e-8,hypot(tx,ty,tz)),s.mass/(24*dt));
+  const fx=nx*fn-k*tx,fy=ny*fn-k*ty,fz=nz*fn-k*tz;
+  function react(p,x,y,z,ux,uy,sign){
+    const m=sign*dt/s.mass;
+    p.vx+=m*fx;p.vy+=m*fy;p.vz+=m*fz;
+    p.omega+=5*m*(x*fy-y*fx)/(A*A+s.b*s.b);
+    p.spin+=5*m*(uy*(z*fx-x*fz)-ux*(z*fy-y*fz))/(2*s.b*s.b);
+  }
+  react(a,ax,ay,az,ux,uy,-1);
+  react(b,bx,by,bz,vx,vy,1);
+  s.pairCompression=max(s.pairCompression||0,g);
+  s.pairForce=max(s.pairForce||0,fn);
+}
 function integrate(s, ctl, out) {
   s.disabled = !!ctl.disabled;
   const [lead, second] = s.seeds,
@@ -356,6 +413,18 @@ function integrate(s, ctl, out) {
     lead.stage = "bend";
     event(s, lead, "bend");
   }
+  // A fast lateral cut rolls the Seed end over end if the bend
+  // unloads. Drive back to the overlap between the two final banks
+  // and the lower grip until lateral acceleration has subsided.
+  // An abrupt sideways sprint can pitch a gripped Seed before the
+  // tip fences arrive. Ignore short acceleration impulses and moving
+  // passes with forward travel. Integrate only sustained, same-side cuts.
+  if (s.activeGrip && abs(ctl.ay) > 7 && abs(ctl.approach) < 0.35) {
+    s.cutVelocity =
+      ((s.cutVelocity ?? 0) * ctl.ay > 0 ? s.cutVelocity : 0) + ctl.ay * dt;
+    if (abs(s.cutVelocity) > 0.3 && lead.z < 0.412 && lead.z > 0.29)
+      s.bendBrake = s.time + 0.15;
+  } else s.cutVelocity = 0;
   if (s.activeGrip) sensor(s, lead);
   const candidate = lead?.z > 0.364 && lead.x < 0 ? second : lead;
   const queue = !open || (!!second && candidate === second);
@@ -372,7 +441,7 @@ function integrate(s, ctl, out) {
   )
     candidate.indexTime ??= s.time;
   const settle =
-    !queue && candidate && !s.activeGrip && s.time - candidate.indexTime < 0.35;
+    !queue && candidate && !s.activeGrip && s.time - candidate.indexTime < 0.2;
   let target = ctl.intake ? 4.65 / F : 0;
   if (candidate) {
     // Advance only the independent belts while the empty jaw returns.
@@ -387,9 +456,9 @@ function integrate(s, ctl, out) {
       abs(candidate.y) < 0.012;
     const nearZero =
       recovering &&
-      abs(ctl.recoveryGrip.q) < 0.165 &&
+      abs(ctl.recoveryGrip.q) < 0.12 &&
       abs(ctl.recoveryGrip.v) < 2.4;
-    const stop = !recovering ? 0.159 : nearZero ? -0.127 : 0.058;
+    const stop = !recovering ? 0.159 : nearZero ? -0.127 : 0.088;
     const distance = candidate.x - stop;
     if (candidate.x > 0.38) target = 4.65 / F;
     else if (queue || settle)
@@ -397,17 +466,38 @@ function integrate(s, ctl, out) {
         clip(distance * 15, -0.4, min(3.25, sqrt(max(0, 40 * distance)))) / F;
     else target = min(3.25, sqrt(F * F + 40 * max(0, candidate.x - 0.115))) / F;
   }
+  if (s.activeGrip && s.bendBrake > s.time)
+    target = clip(40 * (0.354 - lead.z), -0.5, 1);
   if (ctl.reverse) target = -0.6 / F;
   if (!ctl.intake && lead?.stage === "carpet" && !lead.contact && !ctl.reverse)
     target = 0;
   const busy = lead && lead.x < 0.3 && lead.x > -0.16;
-  let mouth = busy && second ? clip(35 * (0.108 - second.z), -0.6, 1.5) : 3;
+  let mouth =
+    busy && second
+      ? clip(35 * (0.108 - second.z), -0.6, 1.5)
+      : candidate?.x < 0.56
+        ? 3.25
+        : 3;
+  // At a running pickup pre-spin the nose. Keep drawing while the
+  // driver brakes, then meter the second Seed with the fixed bank.
+  if ((ctl.approach ?? 0) > 2 && ctl.intake) s.sprint = s.time;
+  if (s.time - s.sprint < 1.2 && ctl.intake)
+    // A following Seed may wait under the nose for the index to clear.
+    // End the entry boost after 200 ms even if the driver stays at full speed.
+    mouth = (second ?? lead)?.x < 0.56 || (second && second.age >= 0.2)
+      ? 3.25
+      : second ? 4.65 : 5.4;
+  // A following Seed needs the full rollback distance until the
+  // leading Seed clears the grip. Limit the stroke on a lone Seed.
+  if (second) second.following = true;
+  s.previousEntry = !ctl.canLoad;
   if (s.tick % 20 === 0) s.regrip = recoverMouth(s, ctl.reverse);
   mouth = ctl.reverse
     ? -1.5
     : !ctl.intake && !s.seeds.some((p) => p.contact && p.x > 0.27)
       ? 0
       : (s.regrip ?? mouth);
+  seedContact(s,lead,second);
   let head = 0,
     kicker = 0;
   s.loads.fill(0);
@@ -449,12 +539,12 @@ function integrate(s, ctl, out) {
   }
   const fh = (0.75 * 1.1) / 0.02595,
     fk = 0.75 / 0.02595;
-  const lo = max((-fh - head) / 1.40803, (-fk - kicker) / 0.63398),
-    hi = min((fh - head) / 1.40803, (fk - kicker) / 0.63398);
+  const lo = max((-fh - head) / headMass, (-fk - kicker) / 0.63398),
+    hi = min((fh - head) / headMass, (fk - kicker) / 0.63398);
   s.roller +=
     dt *
     (s.disabled
-      ? (-head - kicker - 0.5 * s.roller) / (1.40803 + 0.63398)
+      ? (-head - kicker - 0.5 * s.roller) / (headMass + 0.63398)
       : clip(clip((mouth - s.roller) / dt, -16, 16), lo, hi));
   speed(s, 1, target);
   speed(s, 2, target);
@@ -485,8 +575,33 @@ function integrate(s, ctl, out) {
       abs(p.x - pivot) < 0.004 &&
       p.z >= (low ? 0.394 : 0.4) &&
       p.z <= (low ? 0.401 : 0.412) &&
-      abs(p.vz) < 0.025;
+      abs(p.vz) < 0.025 &&
+      // Past half the jaw clearance wait for yaw to settle before closing.
+      (abs(p.y) < (0.146 - A) / 2 ||
+        (abs(p.omega) < 0.15 && abs(sin(p.yaw)) < 0.07));
     p.settled = held ? p.settled + dt : 0;
+    if (!held) p.weigh = undefined;
+    else if (s.tick % 12 === 11 && abs(p.y) < 0.009 && abs(p.yaw) < 0.04) {
+      // Vertical reaction estimate using two measured grip speeds and the
+      // existing register height sensor. Use the unsaturated speed servo
+      // law for shaft torque, less viscous drag. Average over the dwell.
+      const z = Math.round(p.z * 2000) / 2000,
+        dz = z - 0.384,
+        L = hypot(0.101, dz);
+      const N = 1625 * (0.07366 + rr - L);
+      let traction = 0;
+      for (let i = 3; i <= 4; i++) {
+        const v = Math.round(s.w[i] * 1000) / 1000;
+        traction +=
+          (inertia[i] * (s.sensor.req - v)) / 0.0032 -
+          (0.008 / rr) * clip(v / 0.03, -1, 1);
+      }
+      const g = (2 * N * dz + 0.101 * traction) / L / 9.81;
+      const w = (p.weigh ??= { sum: 0, sq: 0, n: 0 });
+      w.sum += g;
+      w.sq += g * g;
+      w.n++;
+    }
     if (p.settled >= 0.06 && s.tick % 20 === 19) {
       p.east = s.w[3];
       p.west = s.w[4];

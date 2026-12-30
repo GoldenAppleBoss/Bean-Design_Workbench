@@ -18,7 +18,7 @@ import { f3 } from "./dumper-f3.mjs";
 const evidence = {
   "bioturret-r4": [
     null,
-    "BioTurret R4B. The motion review uses the same match controller as Playground. Foam contact, launch and flight remain estimates.",
+    "BioTurret R4F. The motion review uses the same match controller as Playground. Foam contact, launch and flight remain estimates.",
   ],
   op26: [
     null,

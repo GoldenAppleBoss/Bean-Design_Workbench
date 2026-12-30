@@ -1,4 +1,4 @@
-# BioTurret R4B moving shot
+# BioTurret R4F moving shot
 
 Open [the driver trial](../../../../../dist/play/bioturret-r4/moving/index.html). Hold D to drive east, tap Z to prefire and hold Space to request a feed. Maintain a steady speed through release. Select Direct control and repeat to see the effect of removing lead. WASD drives, J/L turns, Shift increases the drive setting from 2.175 to 4.35 m/s and R resets. The corresponding Xbox inputs are left stick, right stick, B to prefire, RT to feed and Y to reset.
 
