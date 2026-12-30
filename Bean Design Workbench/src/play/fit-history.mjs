@@ -10,7 +10,7 @@ function scaleOf(h){return levels[h.key]}
 function features(p){
  const history=all.filter(h=>h.n===p.n&&(h.y<p.y||h.y===p.y&&h.w<p.w));
  const now=history.filter(h=>h.y===p.y);
- const years=[1,2,3,4].map(k=>history.filter(h=>h.y===p.y-k));
+ const years=[...new Set(history.map(h=>h.y))].filter(y=>y<p.y).sort((a,b)=>b-a).map(y=>history.filter(h=>h.y===y));
  const yearly=years.filter(a=>a.length).map(a=>avg(a.map(t=>t.percentile)));
  const career=yearly.length?avg(yearly):.5;
  const recent=yearly[0]??.5;
@@ -56,9 +56,16 @@ function stats(rows,w){
  return {n:errors.length,rmse:Math.sqrt(avg(errors.map(x=>x*x))),mae:avg(errors.map(Math.abs))};
 }
 
-const estimates=Object.fromEntries(next.map(t=>[t.n,{strength:t.p,C:t.c,visits:t.history}]));
+const seasons=[...new Set(all.map(h=>h.y))].sort();
+const estimates=Object.fromEntries(next.map(t=>{
+ const annual=seasons.map(y=>{
+   const visits=all.filter(h=>h.n===t.n&&h.y===y);
+   return visits.length?{visits:visits.length,percentile:avg(visits.map(h=>h.percentile))}:null;
+ });
+ return [t.n,{strength:t.p,C:t.c,visits:t.history,annual}];
+}));
 const past=Object.fromEntries(test.map(t=>[t.key+"-"+t.n,{C:t.c,center:t.neutral}]));
 const statsFor=rows=>({without:stats(rows,0),weighted:stats(rows,weight)});
-const model={weight,center:next[0].neutral,training:statsFor(training),evaluation:statsFor(test),estimates,past};
+const model={seasons,sources:data.events.map(t=>t.key),weight,center:next[0].neutral,training:statsFor(training),evaluation:statsFor(test),estimates,past};
 fs.writeFileSync('pch-model.json',JSON.stringify(model)+'\n');
 console.log(model.weight,model.training,model.evaluation);

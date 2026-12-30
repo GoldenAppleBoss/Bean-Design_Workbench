@@ -1,10 +1,10 @@
 // Fast conditional forecasts. No scene, solver, cached matches or remote data.
 import model from "./pch-model.json" with {type:"json"};
 export const fittedWeight=model.weight;
-import rates from "./risk-fit.json" with {type:"json"};
+import riskData from "./risk-fit.json" with {type:"json"};
 // C is an index. Risk and severity share its effect on the odds scale.
 // The shared weight controls how far each team departs from pooled odds.
-export function riskProfile(weight,C,center=model.center){
+export function riskProfile(weight,C,center=model.center,rates=riskData.forward){
  if(!Number.isFinite(weight)||weight<0||weight>1)throw Error("Choose one history weight between 0 and 1.");
  if(!Number.isFinite(C)||C<0||C>1||!(center>0))throw Error("Invalid history index.");
  const x=Math.max(.01,C/center);
@@ -13,17 +13,17 @@ export function riskProfile(weight,C,center=model.center){
    return odds/(1+odds);
  };
  const channel=t=>({prob:adjust(t.prob,.75),severity:adjust(t.severity,.5)});
- return {event:channel(rates.event),match:channel(rates.match)};
+ return {event:channel(rates.event),match:channel(rates.match),recovery:referenceRecovery(rates)};
 }
 export function priorRisk(weight,week,num){
  const id=["gadal","gagwi","gacol","gaalb","gagai","gacmp"][week-1];
  const p=model.past["2026"+id+"-"+num];
  if(!p)throw Error("Missing pre-event estimate for "+num);
- return riskProfile(weight,p.C,p.center);
+ return riskProfile(weight,p.C,p.center,riskData.replay);
 }
 // Reconstruct a league-wide healthy baseline from historical averages.
 // This constant is identical for every team and independent of C.
-const referenceRecovery=1/((1-rates.event.prob*rates.event.severity)*(1-rates.match.prob*rates.match.severity));
+const referenceRecovery=rates=>1/((1-rates.event.prob*rates.event.severity)*(1-rates.match.prob*rates.match.severity));
 export function shock(channel,seed,num,salt){
  const draw=stream(seed^Math.imul(num,0x9e3779b1)^salt);
  if(draw()>=channel.prob)return 0;
@@ -68,7 +68,8 @@ function shuffle(a,r){
 }
 // Each historical event contributes a within-event EPA percentile.
 // DCMP is selected on strength. Never fit a second time on that field.
-export const sources=Object.values(history).flatMap(y=>y.slice(0,5).map(e=>e.event));
+export const sources=model.sources;
+export const seasons=model.seasons;
 export const priors=(()=>{
   const map=new Map();
   for(const y of [2025,2026]) for(const [i,e] of history[y].slice(0,5).entries()){
@@ -79,6 +80,9 @@ export const priors=(()=>{
       t.visits.push({year:y,event:e.event,epa,q});
       if(y===2026)t.weeks.push(i+1);
     });
+  }
+  for(const n of Object.keys(model.estimates).map(Number)){
+    if(!map.has(n))map.set(n,{num:n,visits:[],weeks:[]});
   }
   return [...map.values()].map(t=>{
     const past=t.visits.filter(e=>e.year===2025),recent=t.visits.filter(e=>e.year===2026);
@@ -93,7 +97,7 @@ export const priors=(()=>{
       const score=model.estimates[n]?.strength??1;
       return score===estimate.strength?.5:+(score<estimate.strength);
     })):.5;
-    return {...t,prev,last,q,C:estimate?.C??model.center,historyCount:estimate?.visits??0,regression:estimate?.strength??1,sd:.21/sqrt(w)+.11*Math.abs(trend)};
+    return {...t,annual:estimate.annual,prev,last,q,C:estimate?.C??model.center,historyCount:estimate?.visits??0,regression:estimate?.strength??1,sd:.21/sqrt(max(.5,w))+.11*Math.abs(trend)};
   });
 })();
 const roster=priors.filter(t=>t.weeks.length===2);
@@ -189,7 +193,7 @@ function scoreSide(side,own,opp,c,r,matchSeed){
     const leave=r()<.81+.18*b.q&&alive;
     const loss=b.risk?shock(b.risk.match,matchSeed,b.num,0x9a43):0;
     const availability=(1-(b.eventLoss||0))*(1-loss);
-    const production=b.risk?availability*(c.recover===false?1:referenceRecovery):1;
+    const production=b.risk?availability*(c.recover===false?1:b.risk.recovery):1;
     const starts=stochastic(b.auto*production,r);
     const curve=b.num===1833&&c.fit?.samples;
     const scenario=r();

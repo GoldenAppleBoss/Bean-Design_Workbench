@@ -62,3 +62,35 @@ assert.equal(scores([5,7,7,13]).mode,7);
 assert(a.rows.some(t=>t.events[0].eventLoss>0));
 assert(a.rows.some(t=>t.events[0].eventLoss===0&&t.events[0].badMatches>0));
 console.log("No flat team factor, shared odds, severity, cutoff and rank assignment passed.");
+
+import historyData from './pch-history.json' with {type:'json'};
+import coefficients from './pch-model.json' with {type:'json'};
+import rates from './risk-fit.json' with {type:'json'};
+assert.deepEqual(coefficients.seasons,[2022,2023,2024,2025,2026]);
+assert.equal(coefficients.sources.length,32);
+assert.equal(rates.forward.match.n,4112);
+assert.equal(rates.replay.match.n,3340);
+assert.equal(priors.length,121);
+assert.equal(coefficients.estimates[1833].annual.filter(Boolean).length,2);
+assert.equal(coefficients.estimates[1771].annual[0].visits,3);
+// Verify actual C values independently so counting a year without using it fails.
+function checkIndex(n,cut,center,expected){
+ let total=4*center,count=4;
+ for(const y of coefficients.seasons){
+   const rows=historyData.rows.filter(([key,num])=>num===n&&key.startsWith(String(y))&&cut(key));
+   if(rows.length<2)continue;
+   const scale=rows.reduce((s,[key])=>s+historyData.events.find(e=>e.key===key).scale,0)/rows.length;
+   const peak=Math.max(...rows.map(r=>r[2])),top=Math.max(...rows.map(r=>r[3]));
+   for(const [,,points,q] of rows){
+     total+=.5*(top-q+(peak-points)/(peak+.5*scale));count++;
+   }
+ }
+ assert(Math.abs(total/count-expected)<1e-10);
+}
+for(const t of priors)checkIndex(t.num,()=>true,coefficients.center,t.C);
+for(const [id,p] of Object.entries(coefficients.past)){
+ const [eventKey,n]=id.split('-');
+ const week=historyData.events.find(e=>e.key===eventKey).week;
+ checkIndex(+n,key=>!key.startsWith("2026")||historyData.events.find(e=>e.key===key).week<week,p.center,p.C);
+}
+console.log("All five-season team coefficients and pre-event cutoffs passed.");

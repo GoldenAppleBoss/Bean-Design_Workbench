@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const events=[2023,2024,2025,2026].flatMap(y=>JSON.parse(fs.readFileSync('hist'+y+'.json')));
+const events=[2022,2023,2024,2025,2026].flatMap(y=>JSON.parse(fs.readFileSync('hist'+y+'.json')));
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const clip=(x,l,h)=>Math.min(h,Math.max(l,x));
 function observed(e){
@@ -15,6 +15,7 @@ function observed(e){
  return ids.map(n=>({n,key:e.key,y:+e.key.slice(0,4),w:e.week,dc:+e.key.endsWith("cmp"),points:value[n],strength:value[n]/scale,
   percentile:avg(ids.map(j=>value[j]===value[n]?.5:+(value[j]<value[n])))}));
 }
+if(new Set(events.map(e=>e.key)).size!==32||events.length!==32||events.some(e=>!e.q.length||e.q.some(row=>row.length!==8||row.some(v=>!Number.isInteger(v)||v<0)||new Set(row.slice(0,6)).size!==6)))throw Error("Incomplete PCH inputs");
 const all=events.flatMap(observed);
 const levels=Object.fromEntries(events.map(e=>[e.key,avg(e.q.map(t=>(t[6]+t[7])/6))]));
 fs.writeFileSync('pch-history.json',JSON.stringify({events:events.map(t=>({key:t.key,week:t.week,qualifications:t.q.length,scale:levels[t.key]})),rows:all.map(t=>[t.key,t.n,t.points,t.percentile])},null,0)+"\n");

@@ -1,10 +1,11 @@
 // Historical proxies only. No target-event outcomes enter the risk fit.
 import fs from "node:fs";
 const read=f=>JSON.parse(fs.readFileSync(f));
-const raw=[2023,2024,2025].flatMap(y=>read("hist"+y+".json"));
+const events=[2022,2023,2024,2025,2026].flatMap(y=>read("hist"+y+".json"));
 const history=read("pch-history.json");
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const points=Object.fromEntries(history.rows.map(([k,n,v])=>[k+"-"+n,v]));
+function estimateRisk(raw){
 const losses=[],misses=[];
 for(const e of raw){
  const teams=[...new Set(e.q.flatMap(q=>q.slice(0,6)))];
@@ -26,6 +27,8 @@ function estimate(a,threshold,alliance){
  return {n:a.length,count:tail.length,threshold,prob:alliance?1-Math.cbrt(1-freq):freq,
  severity:mean(tail)};
 }
-const fit={event:estimate(losses,.3,false),match:estimate(misses,.3,true)};
+return {event:estimate(losses,.3,false),match:estimate(misses,.3,true)};
+}
+const fit={forward:estimateRisk(events),replay:estimateRisk(events.filter(e=>+e.key.slice(0,4)<2026))};
 console.log(fit);
 fs.writeFileSync("risk-fit.json",JSON.stringify(fit,null,2)+"\n");
