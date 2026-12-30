@@ -1,4 +1,4 @@
-import {games,models,priors,profile,forecast,sources,seats,defaults,fit} from "./forecast.mjs";
+import {multiplier,fittedWeight,games,models,priors,profile,forecast,sources,seats,defaults,fit} from "./forecast.mjs";
 
 if(typeof document==="undefined"){
   self.onmessage=({data})=>{
@@ -28,6 +28,7 @@ function start(){
   }
   const benchURL=document.querySelector("[data-bench]").dataset.bench;
   const trials={...defaults};
+  $("historyWeight").value=fittedWeight;
   $("game").value="rebuilt";
   const cacheKey=id=>"bean.cubes.2."+benchURL+"."+id;
   for(const id of Object.keys(models))try{
@@ -103,7 +104,7 @@ function start(){
     e.preventDefault();changed();if($("design").value==="strata"){hint();return}
     const c={};
     for(const key of ["game","design","compare","strategy"])c[key]=$(key).value;
-    for(const key of ["first","second","runs","rounds","seed","skill","pressure","uncertainty","travel"])c[key]=+$(key).value;
+    for(const key of ["first","second","runs","rounds","seed","skill","pressure","uncertainty","historyWeight","travel"])c[key]=+$(key).value;
     if(c.first>=c.second){$("status").textContent="Choose a second visit after the first.";return}
     const ids=[c.design,c.compare].filter(Boolean);
     const pending=ids.find(id=>!trials[id]);
@@ -130,7 +131,7 @@ function start(){
     }catch(e){fail(e.message)}
   };
   $("export").onclick=()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify({model:"PCH forecast 1",build:import.meta.url.split("?")[1],sources,priors,...result})],{type:"application/json"}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({model:"PCH forecast 2",build:import.meta.url.split("?")[1],sources,priors,...result})],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="BEAN-2027-"+result.config.design+"-"+result.config.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
   };
   function render(){
@@ -175,9 +176,9 @@ function start(){
     }
 
     if(tab===3){
-      page.innerHTML='<h3>PCH · Historical strength and simulated qualifications</h3><p>Historical columns show mean within-event EPA percentile. Strength is the starting estimate before random variation. BEAN uses the selected robot. Missing entries indicate no sample or no visit in the field template.</p>'+
-        table(["Team","2025","2026","Strength","Points","Pieces","RP"],[...priors].sort((a,b)=>b.q-a.q).map(t=>{
-          const a=stats[t.num];return [t.num,...[t.prev,t.last].map(v=>v==null?"—":pct(v)),t.num===1833?"Robot":pct(t.q),...["points","pieces","rp"].map(k=>a?fmt(a[k]/a.n,2):"—")];
+      page.innerHTML='<h3>PCH · Historical strength and simulated qualifications</h3><p>2025 and 2026 show mean local EPA percentiles. Strength ranks the regression estimate in the projected field. C measures historical inconsistency. Smaller is steadier. The multiplier adjusts auto and cycle pace across the season, including BEAN. Shared weight '+fmt(c.historyWeight,2)+'. Missing entries indicate no sample or no visit in the field template.</p>'+
+        table(["Team","2025","2026","Strength","Events","C","Multiplier","Points","Pieces","RP"],[...priors].sort((a,b)=>b.q-a.q).map(t=>{
+          const a=stats[t.num];return [t.num,...[t.prev,t.last].map(v=>v==null?"—":pct(v)),t.num===1833?"Robot":pct(t.q),t.historyCount,fmt(t.C,3),fmt(multiplier(c.historyWeight,t.C),3)+"×",...["points","pieces","rp"].map(k=>a?fmt(a[k]/a.n,2):"—")];
         }));
     }
     if(tab===4){
@@ -186,7 +187,7 @@ function start(){
     }
     if(tab===5){
       page.innerHTML='<h3>From a robot to a district</h3><p>We measure auto and average successful teleop output in three cube scenarios. Resampling matched seeds and interpolating between their outputs sets the defensive slowdown. Climb uses the pooled success rate. Cycle time and batch size are equivalent rates. The actual mechanism timing, opponents, reliability and driver decisions remain uncertain.</p>'+
-        '<p>Each historical EPA becomes a local percentile. Each 2025 appearance weighs 0.55 and 2026 weighs 1. Add half a median observation and 12% of the year-over-year change. Less history increases uncertainty. One strength draw persists for the season with weekly development and event noise. BEAN has a separate pace draw and assumed 82nd-percentile placement skill.</p>'+
+        '<p>A regression estimates strength from 2023–26 PCH qualifications. C averages within-season drops from peak scoring contribution and percentile, with four neutral observations for sparse histories. The multiplier is 1 + weight × (historical center − C). We fit one weight on 2025. A low weekend can reflect strategy, partners or repairs. C cannot identify a fault. Less history increases uncertainty. One strength draw persists for the season with weekly development and event noise. BEAN has a separate pace draw and assumed 82nd-percentile placement skill.</p>'+
         '<p>Each team visits twice. We shuffle the 2026 fields, balance qualification counts and exclude surrogate credit. The weakest scorer may defend the fastest scorer. The model estimates Crystal placements, sorting, coop and endgame bonuses. Other games use approximate piece and RP equivalents. These are scenario rules, including the mapping from historical strength to scoring.</p>'+
         '<p>Eight captains draft by projected output, then play double elimination with best-of-three finals. Each alliance has a 6% assumed chance of needing a backup. Estimated district points include rank (4–22), selection and playoff wins. Top '+seats+' advance without awards or automatic bids. The middle 80% describes simulated outcomes under these assumptions. More runs reduce sampling noise, with no guarantee of predictive accuracy.</p>'+
         '<p>Historical event samples · '+sources.join(" · ")+'</p><a href="https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/src/play/pch.json" target="_blank" rel="noopener">View the event data ↗</a>';

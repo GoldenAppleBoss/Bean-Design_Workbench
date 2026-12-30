@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {base,defaults,drawField,forecast,models,schedule,fit,priors} from "./forecast.mjs";
+import {multiplier,priorMultiplier,stream,base,defaults,drawField,forecast,models,schedule,fit,priors} from "./forecast.mjs";
 assert(!models.sounder);
 for(const num of [1771,1261,1002])assert(priors.some(t=>t.num===num));
 const field=[...drawField({...base,robot:{}},Math.random).values()];
@@ -31,3 +31,18 @@ assert.equal(a.grid[12].pieces,b.grid[12].pieces);
 assert.equal(a.stats[1833].n,1200);
 assert.equal(a.primary.events[2].runs,a.rows.filter(r=>r.qual).length);
 console.log("Matched pressures, six-robot roles, all opening pairs, exactly 1,000 matches, Onyx gate and paired seasons passed.");
+
+assert.throws(()=>forecast({historyWeight:1.01}),/weight/);
+assert.throws(()=>forecast({historyWeight:-.01}),/weight/);
+const variants=[0,.5,1].map(historyWeight=>drawField({...base,historyWeight,robot:defaults.clover[0]},stream(77)));
+for(const t of priors.filter(t=>t.weeks.length===2)){
+  const [zero,half,full]=variants.map(m=>m.get(t.num));
+  assert.deepEqual(zero.weeks,full.weeks);
+  assert.equal(multiplier(0,t.C),1);
+  assert(Math.abs(full.pace/zero.pace-multiplier(1,t.C))<1e-10);
+  assert(Math.abs(half.auto-(full.auto+zero.auto)/2)<1e-10);
+}
+// Albany's result must not be present in its own prior.
+assert.equal(priorMultiplier(1,2,1771),priorMultiplier(1,4,1771));
+assert.notEqual(priorMultiplier(1,4,1771),priorMultiplier(1,6,1771));
+console.log("Shared weight, identical field draws and historical cutoff passed.");

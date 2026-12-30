@@ -1,4 +1,16 @@
 // Fast conditional forecasts. No scene, solver, cached matches or remote data.
+import model from "./pch-model.json" with {type:"json"};
+export const fittedWeight=model.weight;
+export function multiplier(weight,C,center=model.center){
+ if(!Number.isFinite(weight)||weight<0||weight>1)throw Error("Choose one history weight between 0 and 1.");
+ return 1+weight*(center-C);
+}
+export function priorMultiplier(weight,week,num){
+ const id=["gadal","gagwi","gacol","gaalb","gagai","gacmp"][week-1];
+ const p=model.past["2026"+id+"-"+num];
+ if(!p)throw Error("Missing pre-event estimate for "+num);
+ return multiplier(weight,p.C,p.center);
+}
 import history from "./pch.json" with {type:"json"};
 import catalog from "./forecast-profiles.json" with {type:"json"};
 export const games={crystal:"Crystal Caverns",beforecore:"beforeCore",heist:"Hero Heist",rebuilt:"REBUILT",reef:"REEFSCAPE"};
@@ -56,14 +68,19 @@ export const priors=(()=>{
     // Half a neutral observation of shrinkage. Limit trend extrapolation.
     const w=.55*past.length+recent.length;
     const trend=prev==null||last==null?0:last-prev;
-    const q=clip((.25+.55*(prev||0)*past.length+(last||0)*recent.length)/(w+.5)+.12*trend);
-    return {...t,prev,last,q,sd:.21/sqrt(w)+.11*Math.abs(trend)};
+    const estimate=model.estimates[t.num];
+    const pool=history[2026].slice(0,5).flatMap(e=>e.numbers);
+    const q=estimate?mean([...new Set(pool)].map(n=>{
+      const score=model.estimates[n]?.strength??1;
+      return score===estimate.strength?.5:+(score<estimate.strength);
+    })):.5;
+    return {...t,prev,last,q,C:estimate?.C??model.center,historyCount:estimate?.visits??0,regression:estimate?.strength??1,sd:.21/sqrt(w)+.11*Math.abs(trend)};
   });
 })();
 const roster=priors.filter(t=>t.weeks.length===2);
 export const seats=history[2026][5].numbers.length;
 export const base={game:"rebuilt",design:"clover",first:2,second:5,seed:1833,rounds:12,runs:500,
-  pressure:.45,skill:1,uncertainty:1,travel:true,compare:"",strategy:"balanced"};
+  historyWeight:fittedWeight,pressure:.45,skill:1,uncertainty:1,travel:true,compare:"",strategy:"balanced"};
 export function profile(id,rows=defaults[id]){
   if(rows?.length)return fit(id,rows).profile;
   return {auto:0,batch:1,cycle:10,accuracy:1,exit:0,uptime:.96};
@@ -88,7 +105,13 @@ export function drawField(c,r){
   for(const t of roster){
     const q=clip(t.q+noise(r)*t.sd*c.uncertainty);
     const drift=noise(r)*.026*c.uncertainty;
-    field.set(t.num,{...team(c,t.num,t.num===1833?.82:q),weeks:[...t.weeks],drift});
+    const entry=team(c,t.num,t.num===1833?.82:q);
+    // One common weight. Every team, including the selected BEAN design,
+    // gets one adjustment before the first visit, never one per round.
+    const gain=multiplier(c.historyWeight,t.C);
+    entry.auto*=gain;
+    entry.pace*=gain;
+    field.set(t.num,{...entry,weeks:[...t.weeks],drift});
   }
   const bean=field.get(1833);
   // One common robot deviation per season, shared across both visits.
@@ -391,6 +414,7 @@ export function prepare(c){
 }
 export function forecast(config,progress=()=>{}){
   const c={...base,...config};
+  multiplier(c.historyWeight,model.center);
   if(!models[c.design]||models[c.design].game!==c.game||c.compare&&models[c.compare]?.game!==c.game||
     ![c.runs,c.first,c.second,c.rounds,c.seed].every(Number.isInteger)||c.first<1||c.second>5||c.first>=c.second||
     c.runs<1||c.runs>10000||c.rounds<6||c.rounds>24)throw Error("Check the game, robot, visit order and season count.");

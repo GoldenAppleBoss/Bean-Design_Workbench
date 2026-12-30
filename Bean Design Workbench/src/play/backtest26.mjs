@@ -1,7 +1,7 @@
 // Rolling-origin evaluation. Never pass played scores, ranks, draft or winners
 // to predict(). Actual pairings condition the pre-event forecast.
 import fs from "node:fs";
-import {stream,event,team,base,prepare,profile} from "./forecast.mjs";
+import {stream,event,team,base,prepare,profile,priorMultiplier,fittedWeight} from "./forecast.mjs";
 import history from "./pch.json" with {type:"json"};
 const sum=a=>a.reduce((s,x)=>s+x,0),mean=a=>sum(a)/a.length;
 const limit=(x,l,h)=>Math.max(l,Math.min(h,x));
@@ -69,6 +69,9 @@ function predict(draws,week,past,trials,version){
      }
      b.pace*=Math.max(.45,1+.13*noise);
    }
+   const gain=priorMultiplier(weight,week,n);
+   b.auto*=gain;
+   b.pace*=gain;
    return b;
   });
   const byId=new Map(field.map(t=>[t.num,t]));
@@ -115,7 +118,8 @@ for(const e of Object.values(events)){
  if(e.quals.some(a=>a.length!==8||new Set(a.slice(0,6)).size!==6)||teams.size!==e.ranks.length||
    e.ranks.some(n=>!teams.has(n)||e.quals.filter(q=>q.slice(0,6).includes(n)).length!==12))throw Error("Invalid event");
 }
-const file={preview,trialCount:trials.length,fast};
+const weight=Number(process.argv.find(a=>a.startsWith("--weight="))?.slice(9)??fittedWeight);
+const file={preview,weight,trialCount:trials.length,fast};
 for(const v of ["prior","rolling","adaptive","blended"]){
  const report=assess(events,trials,v);
  const all=metrics(report),last=metrics(report.slice(-2));

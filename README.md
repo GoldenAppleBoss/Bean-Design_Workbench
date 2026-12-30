@@ -12,8 +12,8 @@ Choose **Test a concept**. The 27 in frame looks fine at full travel. Select **P
 
 | Frame length | At full travel | Peak reach | Margin with 0.50 in allowance |
 | --- | ---: | ---: | ---: |
-| 27 in | 5.05 in | 8.30 in | âˆ’1.80 in |
-| 30 in | 3.55 in | 6.80 in | âˆ’0.30 in |
+| 27 in | 5.05 in | 8.30 in | Ã¢Ë†â€™1.80 in |
+| 30 in | 3.55 in | 6.80 in | Ã¢Ë†â€™0.30 in |
 | 31 in | 3.05 in | 6.30 in | +0.20 in |
 
 The exercise uses a sample 7 in extension limit measured from the frame, excluding bumpers. Positive margin means room remains. **Download study** saves the sample data as JSON. **Open in Studio** adds an editable copy at peak reach. Check contacts, loads, the complete motion and the applicable game rules separately.
@@ -57,7 +57,7 @@ Open **Playground**, pick a game and select a station button in the lineup or us
 - **Physics on** uses detailed mechanism and game-piece solvers. Use it to investigate a design.
 - **Physics off** keeps live driving, six-robot matches, practice, scoring and the referee. Chassis contacts run at 60 Hz. Mechanisms use timed animation and game pieces follow simplified paths. Rebounds, indirect contacts and handling are approximate. CAD studies use animated poses or recorded trajectories. Simulation works in either mode. Use Field replays to review recorded matches.
 
-A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robotsâ€™ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
+A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robotsÃ¢â‚¬â„¢ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
 
 Set the starting match camera, robot labels and performance overlay in Playground preferences. The inspector shares its view and playback defaults with Settings. Studio units, appearance and reduced interface motion are also adjustable. **Restore defaults** preserves saved robots, design runs and lineups.
 
@@ -65,13 +65,13 @@ Set the starting match camera, robot labels and performance overlay in Playgroun
 
 Choose **How it works** to start an agent brief. Supply the official manual and team constraints, export the task ZIP, and import the response into the same run. Review the baseline and priorities before asking for detailed CAD. Install [bean-better-cad](https://github.com/GoldenAppleBoss/bean-better-cad) separately in Codex for the engineering workflow.
 
-The Workbench keeps saved work in the current browser. Export a backup before changing devices. Use **Help â†’ Welcome** to return to the examples or **Start guided tour** to follow the full workflow.
+The Workbench keeps saved work in the current browser. Export a backup before changing devices. Use **Help Ã¢â€ â€™ Welcome** to return to the examples or **Start guided tour** to follow the full workflow.
 
-[Workbench documentation](Bean%20Design%20Workbench/README.md) Â· [CAD evidence and independent review](Bean%20Design%20Workbench/CAD-EVIDENCE.md)
+[Workbench documentation](Bean%20Design%20Workbench/README.md) Ã‚Â· [CAD evidence and independent review](Bean%20Design%20Workbench/CAD-EVIDENCE.md)
 
 ## Experimental PCH forecasts
 
-Simulation starts with the REBUILT Clover proxy. The supplied STEP bumper foam extends to ±468.85 mm laterally and ±392.65 mm longitudinally. The standard fuel solver uses assumed 38-piece capacity, 16 pieces per second aggregate feed and 4.8 m/s drive speed. The [team reveal](https://www.chiefdelphi.com/t/team-bean-1833-2026-robot-reveal-clover/516306) documents the linked four-lane shooter. Individual lane dynamics have not been validated.
+Simulation starts with the REBUILT Clover proxy. The supplied STEP bumper foam extends to Â±468.85 mm laterally and Â±392.65 mm longitudinally. The standard fuel solver uses assumed 38-piece capacity, 16 pieces per second aggregate feed and 4.8 m/s drive speed. The [team reveal](https://www.chiefdelphi.com/t/team-bean-1833-2026-robot-reveal-clover/516306) documents the linked four-lane shooter. Individual lane dynamics have not been validated.
 
 Clover includes 134 physical seed blocks with three opposing policies per block. The first opponent across from the tested station cycles or defends under moderate and strong settings. Review Cube trials for observed guard duration. A faster defender may spend less time actually defending. Retesting replaces browser calibration for that robot.
 
@@ -82,3 +82,15 @@ Each design uses exactly 1,000 fast six-robot calibration matches, split across 
 Onyx forecasting is blocked. The 99% thresholds apply separately to exact alliance scores, exact post-qualification ranks and complete event winner lists. The 2026 PCH backtest failed all three. Scores, ranks, and winner results from the event being evaluated are excluded from its prediction inputs. The historical evaluator conditions on actual schedules. The forward simulation samples possible schedules and team strengths. Awarded backups are counted in the evaluation. A 6% pre-playoff substitution probability per alliance is a scenario assumption.
 
 Run `node src/play/forecast-checks.mjs` in the Workbench source directory. The optional command `node src/play/forecast-benchmark.mjs` reproduces the expensive Clover physics sample on stdout. For a historical check, run `node src/play/backtest26.mjs events.json src/play/clover-physics.json report.json`. Supply a chronologically ordered object keyed by 2026 PCH event ID with fields source, quals (six station numbers then red and blue scores), ranks (team numbers in order), winner (all awarded teams, starters first) and final (winning final lineup). Use all six events. Review the report before any gate change.
+
+### Team history and consistency
+
+Open Simulation → Robot performance & field assumptions → Shared history weight. This number applies to every team, including BEAN, once per simulated season. Use 0 to disable the consistency adjustment and 1 for the fitted value. Keep the seed unchanged. Team history shows each team's event count, C and multiplier. The controlled Matchups grid uses prescribed opponent strengths and does not represent specific teams.
+
+The model uses 1,740 completed qualification matches across 27 Peachtree events from 2023 through 2026. Event data come from [2023](https://www.thebluealliance.com/events/pch/2023), [2024](https://www.thebluealliance.com/events/pch/2024), [2025](https://www.thebluealliance.com/events/pch/2025) and [2026](https://www.thebluealliance.com/events/pch/2026). Two unscored 2024 Gwinnett fixtures are omitted. A regularized nonnegative regression estimates each robot's contribution from alliance totals, including penalties. Team roles, opponents, schedule and development confound these estimates.
+
+For each completed season with multiple appearances, calculate the decline from that season's best event percentile and the drop in estimated contribution divided by the peak plus half the season's mean per-robot score scale. Average those two declines per appearance. Shrink the mean toward the training reference using four neutral observations. This index C describes observed variation. It cannot diagnose mechanical failures.
+
+A ridge regression estimates field-relative strength from previous seasons and any earlier same-season appearances. The 2027 field uses the ordering of these predictions for game profiles. BEAN uses its measured profile. Multiply autonomous production and cycle pace by 1 + w × (reference C − team C). The constrained least squares fit on 2025 strength residuals selected w = 1. The 2026 retrospective test uses the earlier frozen fit with only earlier events available to each team's C. This is a retrospective model comparison. A prospective test still requires new data.
+
+Run `node fit-history.mjs` from src/play to regenerate pch-model.json from pch-history.json. To rebuild the aggregate first, supply hist2023.json through hist2026.json, arrays of {key,week,q} with q containing completed qualification rows of six teams then two scores. Run `node aggregate-history.mjs`. With backtest26.mjs append `--weight=0` for the paired comparison. Historical replays retain the existing score model to isolate the factor. The Onyx gate remains closed.
