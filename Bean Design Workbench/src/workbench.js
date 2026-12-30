@@ -47,6 +47,7 @@ const Workbench = (() => {
     ["cad", "Onshape"],
   ];
   const pages = Object.fromEntries([
+    ["settings", "Settings"],
     ["beforecore", "beforeCore"],
     ...layout.flatMap((x) => x[1]),
     ...library.slice(1),
@@ -118,6 +119,7 @@ const Workbench = (() => {
     box: '<rect x="2.5" y="2.5" width="15" height="15" rx="3"/><rect x="7" y="7" width="6" height="6" rx=".5"/>',
     pulse: '<path d="M1 11h4l3-7 4 12 3-8 2 3h2"/>',
   };
+  symbols.settings = '<circle cx="10" cy="10" r="3"/><path d="M8 3.3 8.7 1h2.6l.7 2.3 1.7.7 2.1-1.1 1.8 1.9-1 2 .7 1.6 2 .5v2.4l-2 .6-.7 1.6 1 2-1.8 1.8-2.1-1.1-1.7.7-.7 2.1H8.7L8 16.9l-1.7-.7-2.1 1.1-1.8-1.8 1-2-.7-1.6-2-.6V8.9l2-.5.7-1.6-1-2 1.8-1.9L6.3 4z"/>';
   symbols.examples = symbols.pulse;
   symbols.architecture = symbols.explore;
   symbols.lowline = symbols.play;
@@ -140,6 +142,8 @@ const Workbench = (() => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
       try {
         localStorage.setItem("bean.theme.v2", root.dataset.theme);
+        const select = $("#pref-theme");
+        if (select) select.value = root.dataset.theme;
       } catch {
         toast("Theme changed for this session.");
       }
@@ -260,6 +264,9 @@ const Workbench = (() => {
       state.tab === a,
     );
     document.title = pages[state.tab] + " · BEAN Design Workbench";
+    const settings = $("#wb-settings");
+    if (state.tab === "settings") settings.setAttribute("aria-current","page");
+    else settings.removeAttribute("aria-current");
     b.dataset.page = state.tab;
     expanded();
   }
@@ -358,6 +365,7 @@ const Workbench = (() => {
       c = board.list[board.i];
     try {
       const screens = {
+        settings: WorkbenchSettings.render,
         simulation: () => {
           mount.innerHTML =
             '<iframe class="bean-playground" title="Season simulation" src="play/simulation.html" allow="gamepad; fullscreen" allowfullscreen></iframe>';
@@ -695,7 +703,21 @@ const Workbench = (() => {
     $("#wb-search").innerHTML =
       glyph("search") + "<span>Search</span><kbd>Ctrl K</kbd>";
 
-    theme(false);
+    const settings = document.createElement("button");
+    settings.id = "wb-settings";
+    settings.title = "Settings";
+    settings.setAttribute("aria-label", "Settings");
+    settings.innerHTML = glyph("settings");
+    settings.onclick = () => {
+      if (state.tab === "settings") return;
+      const form = $(".rg-form");
+      if (form && (form.querySelector(".rg-editor:not([hidden])") ||
+          [...form.querySelectorAll("input,textarea")].some(el => el.value !== el.defaultValue)) &&
+          !confirm("Leave this page? Unsaved robot details will be lost.")) return;
+      go("settings");
+    };
+    $("#wb-theme").before(settings);
+    WorkbenchSettings.start();
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !document.querySelector("dialog[open]"))
         closeMenu();

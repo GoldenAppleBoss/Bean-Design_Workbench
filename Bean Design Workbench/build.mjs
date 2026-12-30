@@ -80,6 +80,9 @@ const js =
   ";const BEAN_GUIDE=" +
   JSON.stringify(read("FRC_BEST_PRACTICES.md")) +
   ";\n" +
+  transformSync(read("play/preferences.mjs"), {
+    format: "iife", globalName: "PreferenceStore", target: "esnext"
+  }).code +
   bundle([
     "host",
     "reader-core",
@@ -108,6 +111,7 @@ const js =
     "architecture",
     "cad-projects",
     "organize",
+    "settings",
     "workbench",
   ]) +
   "\n;bootWorkbench();Workbench.start();handleImageHash();";
@@ -184,6 +188,7 @@ window.__beanAppReady=(async()=>{
 const guide =
   "<style>" +
   read("guide.css") +
+  read("settings.css") +
   "</style><script>" +
   read("guide.js") +
   "</script>";

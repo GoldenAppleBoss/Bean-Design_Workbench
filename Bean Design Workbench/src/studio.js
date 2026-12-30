@@ -1016,7 +1016,7 @@ function act(k,v){
  if(k==='undo'||k==='redo')return history(k==='redo');
  if(k==='delete')return popup('Remove concept?',`<p>${esc(c.name)} will leave the board. You can undo this action.</p>${btn('Remove concept','confirm','danger',board.list.length===1?'disabled':'')}`);
  if(k==='confirm'){d.close();return commit(()=>{board.list.splice(board.i,1);board.i=0;board.j=board.list.length>1?1:0},true)}
- if(k==='units'){units=units==='in'?'mm':'in';return display()}
+ if(k==='units'){units=units==='in'?'mm':'in';if(typeof PreferenceStore!=='undefined')PreferenceStore.savePreference('units',units);return display()}
  if(k==='sample')return tab('reference');
  if(k==='archive-f')return tab('reference-f');
  if(k==='flow'){stop();$('#st-play').textContent='▶';return $('#open-flow').click()}
@@ -1110,7 +1110,7 @@ function act(k,v){
  }
  if(['save','metrics','request','scad','png','step','motion','contacts'].includes(k)){if(d.open)d.close();return exportFile(k)}
 }
-function start(){document.body?.classList.add('studio-open');display()}
+function start(){if(typeof PreferenceStore!=='undefined')units=PreferenceStore.readPreferences().units;document.body?.classList.add('studio-open');display()}
 function leave(){dirty=false;imported=null;dispose();document.body?.classList.remove('studio-open')}
 document.addEventListener('keydown',e=>{
  if(!$('#studio')||document.querySelector('dialog[open]')||e.target.closest('input,select,textarea,[contenteditable]'))return;

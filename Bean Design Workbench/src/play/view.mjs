@@ -1,3 +1,4 @@
+import { graphicsProfile } from "./preferences.mjs";
 import { r4HeldSeeds } from "./r4model.mjs";
 import { mountedMatch } from "./intake-rig.mjs";
 import "../cad-finish.js";
@@ -128,18 +129,26 @@ function phantom(node) {
   };
 }
 export class Arena {
-  constructor(el, notify) {
+  constructor(el, notify, graphics = "high") {
+    const quality = graphicsProfile(graphics);
+    this.quality = quality;
+    // BeanFinish uses a separate multisampled depth target for outlines.
+    // Low draws the original CAD triangles and skips this second pass.
+    this.finish = {
+      edges: graphics !== "low",
+      limit: { low: 0, medium: 3000, high: 9000, ultra: 33000 }[graphics],
+    };
     this.el = el;
     this.notify = notify;
     const r = (this.r = new T.WebGLRenderer({
-      antialias: true,
+      antialias: quality.antialias,
       alpha: true,
       powerPreference: "high-performance",
     }));
     r.localClippingEnabled = true;
-    r.shadowMap.enabled = true;
+    r.shadowMap.enabled = quality.shadows;
     r.shadowMap.type = T.PCFSoftShadowMap;
-    r.setPixelRatio(Math.min(1.5, devicePixelRatio));
+    r.setPixelRatio(quality.pixelRatio);
     el.prepend(r.domElement);
     const camera = (this.camera = new T.PerspectiveCamera(37, 1, 0.033, 360));
     camera.up.set(0, 0, 1);
@@ -211,7 +220,9 @@ export class Arena {
     stadium(scene, sim);
     const keyLight = add(scene, new T.DirectionalLight(0xfff1dc, 2.05));
     keyLight.position.set(-3.4, -4.2, 11);
-    keyLight.castShadow = sim.key !== "beforecore" || this.el.clientWidth > 900;
+    keyLight.castShadow =
+      this.quality.shadows &&
+      (sim.key !== "beforecore" || this.el.clientWidth > 900);
     Object.assign(keyLight.shadow.camera, {
       left: -10.9,
       right: 10.9,
@@ -221,7 +232,11 @@ export class Arena {
       far: 29,
     });
     keyLight.shadow.camera.updateProjectionMatrix();
-    keyLight.shadow.mapSize.set(1536, 1536);
+    if (keyLight.castShadow)
+      keyLight.shadow.mapSize.set(
+        this.quality.shadowSize,
+        this.quality.shadowSize,
+      );
     keyLight.shadow.normalBias = 0.006;
     keyLight.shadow.bias = -0.00017;
     add(scene, new T.DirectionalLight(0xb7d9ff, 1.05)).position.set(3, 8, 4);
@@ -312,7 +327,7 @@ export class Arena {
       tag.className = "tag t" + b.team;
       tags.append(tag);
       const mesh = add(body, filler(b));
-      globalThis.BeanFinish.apply(mesh);
+      globalThis.BeanFinish.apply(mesh, this.finish);
       let lift = null;
       if (
         !b.chop &&
@@ -321,7 +336,7 @@ export class Arena {
       ) {
         lift = panelLift(b.team);
         body.add(lift.root);
-        globalThis.BeanFinish.apply(lift.root);
+        globalThis.BeanFinish.apply(lift.root, this.finish);
       }
       const paths = new T.Group();
       if (
@@ -396,7 +411,7 @@ export class Arena {
           node.body.remove(node.mesh);
           dispose(node.mesh);
           node.mesh = add(node.body, mesh);
-          globalThis.BeanFinish.apply(mesh, { limit: 9000 });
+          globalThis.BeanFinish.apply(mesh, this.finish);
           mesh.traverse((o) => {
             if (o.isMesh) o.castShadow = true;
           });
@@ -1019,7 +1034,7 @@ export class Arena {
       this.r,
       this.scene,
       this.camera,
-      true,
+      this.finish.edges,
       this.robots,
     );
   }

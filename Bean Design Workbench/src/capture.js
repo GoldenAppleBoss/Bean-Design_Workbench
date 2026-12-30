@@ -97,6 +97,23 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
  <article><h3>8:1 common winch</h3><p>One <a target="_blank" rel="noopener" href="https://docs.wcproducts.com/welcome/electronics/kraken-x60/kraken-x60-motor/overview-and-features/motor-performance">Kraken X60</a>, 0.552″ effective radius, 80% assumed efficiency, 10.5 V bus and 80 A stator limit. The 1.95 s trapezoid requires 0.568 m/s, 650 N peak, 3,095 motor rpm and about 75 A stator. The estimated instantaneous supply current reaches 62 A. Test voltage sag, protection and temperature.</p>
  <p>Includes the 48.90 kg assembly, 62 N opposing springs, 20 N losses and 4 kg reflected inertia allowance. Payout needs 4,594 rpm. A 3.5 kg moving head with 10 N drag needs 57 N of spring assist. Reel buildup, spring curves and friction remain unmeasured.</p>
  <p>Capture feedback follows 2910’s 2025 principle of verifying engagement. The game requires grip on the outside faces. On the assumed fixture, confirm position, preload on both sides and no slip before hoisting. The 0.25 s check is a target. The fault switch simulates a missing confirmation.</p></article></div>`}
+ function lane(){return ` <svg id="cap-svg" viewBox="0 0 460 295" role="img" aria-label="Open and retained ball positions" style="display:block;width:100%;border-radius:12px;background:#eef4f6"></svg>
+ <div class="rl-row"><button class="btn" id="q-play">Replay at ¼×</button><input type="range" min="0" max="1000" value="1000" aria-label="Braking time" style="flex:1;min-width:65px" id="q-t"><b id="q-clock"></b></div><p id="cap-impact"></p>`}
+ // Recorded with carryCase(3.5,8,3,1,closed,0), sampled every 10 ms in
+ // thousandths of an inch. Keep the last 0.25 ms step of the open run.
+ const positions=[
+  [[-5600,1600,8800],[-5583,1617,8817],[-5535,1665,8865],[-5455,1745,8945],[-5343,1857,9057],[-5200,2000,9200],[-5026,2174,9374],[-4820,2380,9580],[-4583,2617,9817],[-4314,2886,10086],[-4013,3187,10387],[-3681,3519,10719],[-3318,3882,11082],[-2923,4277,11477],[-2497,4703,11903]],
+  [[-5600,1600,8800],[-5583,1617,8817],[-5535,1665,8865],[-5455,1745,8922],[-5343,1857,8921],[-5200,1969,8928],[-5026,1999,8957],[-4903,2037,8967],[-4885,2068,8990],[-4915,2051,8984],[-4971,2005,8958],[-5031,1956,8930],[-5073,1922,8911],[-5086,1912,8905],[-5073,1922,8911],[-5045,1945,8924],[-5014,1969,8937],[-4994,1986,8947],[-4988,1991,8949],[-4995,1985,8946],[-5009,1974,8940],[-5024,1962,8933],[-5034,1954,8929],[-5037,1951,8927],[-5033,1954,8929],[-5026,1960,8932],[-5019,1966,8936],[-5014,1970,8938],[-5012,1971,8938],[-5014,1970,8937],[-5018,1967,8936],[-5022,1964,8934],[-5024,1962,8933],[-5025,1961,8933],[-5024,1962,8933],[-5022,1964,8934],[-5020,1965,8935],[-5019,1966,8936],[-5019,1966,8936],[-5019,1966,8935],[-5020,1965,8935],[-5021,1964,8935],[-5021,1964,8934],[-5022,1964,8934],[-5023,1963,8933],[-5046,1942,8919],[-5087,1908,8900],[-5130,1873,8880],[-5174,1838,8861],[-5218,1803,8841],[-5262,1768,8822],[-5305,1733,8803],[-5349,1698,8783],[-5393,1663,8764],[-5437,1628,8744],[-5480,1593,8725],[-5524,1558,8705],[-5568,1523,8686],[-5612,1488,8666],[-5655,1453,8647],[-5699,1418,8627],[-5743,1383,8608],[-5766,1348,8588],[-5756,1313,8569],[-5743,1277,8549],[-5738,1251,8530],[-5753,1245,8510],[-5756,1241,8491],[-5754,1244,8471],[-5750,1249,8452],[-5747,1255,8432],[-5743,1261,8413],[-5740,1267,8393],[-5736,1272,8374],[-5732,1278,8354],[-5729,1284,8335],[-5725,1290,8315],[-5722,1296,8296],[-5718,1291,8287]]
+ ]
+ function recordedLab(){return `<div class="rl-grid"><article><h3>Recorded braking test</h3>
+ <p>Physics is off. Compare three free-rolling balls in the same lane with the stops open and closed.</p>
+ <p>The chassis brakes from 3.5 m/s at 8 m/s². The balls roll toward the inlet. The right end of the belt faces the inlet and the left end feeds the shooter.</p>
+ <p>Scrub the first 0.15 seconds to see the open lane cross its boundary. The recording ends at the crossing for that lane. Watch the closed lane settle after the chassis stops.</p>
+ <p>These simulated positions illustrate travel. A boundary crossing alone cannot establish a field ejection. <a href="#settings">Enable physics in Settings</a> to change loads and test different braking conditions.</p></article>
+ <article><h3>Open lane vs. closed stops</h3>${lane()}
+ <div class="rl-row"><button class="btn" id="q-reset">Restart</button>
+ <label>Speed <select id="q-rate">${[.1,.25,.5,.75,1,1.5,2].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select></label>
+ <label><input type="checkbox" id="q-loop"> Loop</label></div></article></div>`}
  function lab(){return `<div class="rl-grid"><article><h3>Can the last ball stop?</h3>
  <p>Compare the pickup speed with the traction available in the last 75 mm. The test treats approach speed as the relative speed at the brake roller.</p>
  <div style="display:grid;gap:11px;margin:16px 0">
@@ -106,23 +123,61 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
  <label><input id="q-free" type="checkbox" checked> Free rolling during carry</label>
  </div><div id="cap-results" aria-live="polite"></div></article>
  <article><h3>Open lane vs. closed stops</h3><p>Overhead view of braking after capture. The belt runs from the inlet on the right to the shooter on the left. Load a single ball to see the longest run-up.</p>
- <svg id="cap-svg" viewBox="0 0 460 295" role="img" aria-label="Open and retained ball positions" style="display:block;width:100%;border-radius:12px;background:#eef4f6"></svg>
- <div class="rl-row"><button class="btn" id="q-play">Replay at ¼×</button><input type="range" min="0" max="1000" value="1000" aria-label="Braking time" style="flex:1;min-width:65px" id="q-t"><b id="q-clock"></b></div><p id="cap-impact"></p><h3>Bounce in a 1.5 m radius turn</h3>
+ ${lane()}<h3>Bounce in a 1.5 m radius turn</h3>
  <label>Upward speed <input type="range" min="0" max="2" step=".1" id="q-k" value="1.5"> <strong id="q-up"></strong></label>
  <p id="cap-up"></p></article></div>
  <details open><summary>What the model can establish</summary><p>Pickup uses ½ × 1.4m × v² for translational energy plus a spin allowance, divided by the available travel. Grip is μ times normal force. The force targets must be measured across new, worn and dirty foam. The approach setting does not guarantee that speed at the roller.</p>
  <p>Carry starts with the balls already staged and both stops closed. This independent one-dimensional model integrates at 0.25 ms, with 0.142 kg balls, 3 kN/m contact stiffness, 20 N·s/m damping and either free rolling or 0.8 N of resistance per ball. Open lane removes the end stops and ignores the other rollers. A boundary crossing indicates loss of the intended slot. It does not predict a field ejection. The closed case assumes rigid stops, so use the force and deflection to size hardware. The separate transverse model uses the same contact law, gravity, circular motion and two rail edges for 0.5 s. It flags a ball center crossing the roof plane. It omits spin, rail flex and coupled three-dimensional impacts. Neither test establishes actual retention or component strength.</p></details>`}
  let frame
- function init(){
+ function init(preferences){
   const q=id=>$('#q-'+id),num=id=>+q(id).value
   let open,closed,T
   function draw(){
    const time=num('t')*.001*T
    q('clock').textContent=time.toFixed(2)+' s'
    $('#cap-svg').innerHTML=[open,closed].map((r,i)=>{
-    let row=r.history[Math.min(r.history.length-1,Math.round(time*100))],end=r.history[r.history.length-1].t
+    const end=r.history.at(-1).t
+    const row=r.history[Math.min(r.history.length-1,Math.round(time*100))]
     return `<g transform="translate(0 ${i*138})"><text x="18" y="26" font-size="14" font-weight="700" fill="#173547">${i?'Closed stops':time>=end&&r.escaped?'Open · crossed boundary':'Open ends'}</text><rect x="106" y="42" width="247" height="84" rx="7" fill="#d3e4e9"/><path d="M106 42 H353 M106 126 H353" stroke="#087e77" stroke-width="5"/><path d="M106 45 V123 M353 45 V123" stroke="${i?'#df5136':'#8398a3'}" stroke-width="${i?6:2}" stroke-dasharray="${i?'none':'4 4'}"/>${row.x.map(x=>`<circle cx="${212+11.65*x}" cy="84" r="40.7" fill="#146eb3" stroke="#09446a" stroke-width="1.5"/><circle cx="${212+11.65*x}" cy="84" r="32" fill="none" stroke="#79bdec" stroke-width="1.5"/>`).join('')}</g>`
    }).join('')
+  }
+  if(preferences?.physics===false){
+   [open,closed]=positions.map((rows,i)=>({
+    escaped:!i,history:rows.map((row,n)=>({t:n/100,x:row.map(x=>x/1000)}))
+   }))
+   open.history.push({"t":0.1455,"x":[-2.249,4.951,12.151]})
+   T=closed.history.at(-1).t
+   const slider=q('t'),play=q('play')
+   let running=false,last=0,elapsed=0
+   q('rate').value=preferences.speed||1
+   q('loop').checked=!!preferences.loop
+   function paint(){
+    slider.value=elapsed/T*1000;draw()
+    play.textContent=running?'Pause':elapsed>=T?'Replay':'Play'
+    $('#cap-impact').textContent=elapsed>=open.history.at(-1).t?'Open lane crossed at 0.146 s.':'Both lanes are inside their boundaries.'
+   }
+   function tick(now){
+    if(!slider.isConnected)return
+    if(last)elapsed+=(now-last)/1000*num('rate')
+    last=now
+    if(elapsed>=T){
+     if(q('loop').checked)elapsed%=T
+     else {elapsed=T;running=false}
+    }
+    paint()
+    if(running)frame=requestAnimationFrame(tick)
+   }
+   function setPlaying(on){
+    cancelAnimationFrame(frame);running=on;last=0
+    if(on&&elapsed>=T)elapsed=0
+    paint()
+    if(on)frame=requestAnimationFrame(tick)
+   }
+   play.onclick=()=>setPlaying(!running)
+   slider.oninput=()=>{elapsed=num('t')*.001*T;setPlaying(false)}
+   q('reset').onclick=()=>{elapsed=0;setPlaying(true)}
+   setPlaying(!!preferences.autoplay)
+   return
   }
   function recalc(){
    cancelAnimationFrame(frame)
@@ -160,8 +215,9 @@ function bounceCase(speed=3.5,kick=1.5,radius=1.5,roof=true,diameter=7){
  function show(i){
   cancelAnimationFrame(frame)
   document.querySelectorAll('#cap-tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  $('#rl-panel').innerHTML=[()=>viewer('Shot'),lab,()=>viewer('Climb'),mechanisms,cad][i]()
-  if(i===1)init()
+  const preferences=i===1&&typeof PreferenceStore!=='undefined'?PreferenceStore.readPreferences():null
+  $('#rl-panel').innerHTML=[()=>viewer('Shot'),preferences?.physics===false?recordedLab:lab,()=>viewer('Climb'),mechanisms,cad][i]()
+  if(i===1)init(preferences)
  }
  function render(){
   $('#view').innerHTML=heading('1833 Lowline C2','Hero Heist · 3.5 m/s pickup target · 4.45 s aligned climb · Concept study',`<div class="actions"><button class="btn primary" onclick="CaptureStudy.edit()">Edit layout</button></div>`)+`<div class="rl-tabs" id="cap-tabs">${labels.map((n,i)=>`<button onclick="CaptureStudy.show(${i})">${n}</button>`).join('')}</div><section id="rl-panel"></section>`

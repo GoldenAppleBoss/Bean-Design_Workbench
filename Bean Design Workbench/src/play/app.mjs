@@ -37,6 +37,7 @@ import { room } from "./flow.mjs";
 import { liveF3 } from "./dumper-live.mjs";
 import { roles } from "./defense.mjs";
 import { Arena } from "./view.mjs";
+import { readPreferences } from "./preferences.mjs";
 import { inputs, help } from "./input.mjs";
 import { readCAD, fitCAD, barriers } from "./importer.mjs";
 import { inspect } from "./inspect.mjs";
@@ -100,6 +101,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     queued = {};
   const touch = touchDrive(field, keys, pressed);
   const quickPractice = wantsPractice(location.search);
+  const preferences = readPreferences();
+  const fixture = new URLSearchParams(location.search).has("fixture");
   let practice, sceneReady;
   let selection = "random",
     key = "heist",
@@ -352,6 +355,16 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     }
     revealTools();
   });
+  // Apply defaults on entry and seat changes. Dedicated routes keep their
+  // framing, and the in-game controls still work until the next switch.
+  function seatView(forcedCamera) {
+    const auto = player < 0 ? "Broadcast" : "Follow";
+    const requested = forcedCamera || (fixture ? "Auto" : preferences.camera);
+    setLabels(
+      preferences.labels === "auto" ? player < 0 : preferences.labels === "on",
+    );
+    camera(requested === "Auto" ? auto : requested);
+  }
   function camera(modeName) {
     mode = modeName;
     $("#cam").value = mode;
@@ -372,7 +385,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     } catch {}
   }
   function reset(load = true) {
-    $("#stat").hidden = true;
+    $("#stat").hidden = !preferences.stats;
     sim?.dispose();
     sim = new Match(
       key,
@@ -533,8 +546,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       selection = practiceOpening.selection;
       player = view.seat = 0;
       hopperFirst.checked = false;
-      setLabels(false);
-      camera("Follow");
+      seatView("Follow");
       lineupOpen(false);
       reset();
       return;
@@ -561,7 +573,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       view.seat = 0;
       inspectID = null;
     }
-    if (new URLSearchParams(location.search).has("fixture")) {
+    if (fixture) {
       const f = JSON.parse(sessionStorage.getItem("bean.fixture") || "null");
       if (
         f?.game === key &&
@@ -576,13 +588,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         player = -1;
       }
     }
-    camera(
-      inspect && key !== "crystal"
-        ? "Mechanism"
-        : player < 0
-          ? "Broadcast"
-          : "Follow",
-    );
+    seatView(inspect ? (key === "crystal" ? "Auto" : "Mechanism") : undefined);
     lineupOpen(innerWidth > 535 && innerHeight > 552);
     reset();
   }
@@ -622,8 +628,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
                 : " · Hold RT or Space to score"),
       );
     }
-    setLabels(player < 0);
-    camera(player < 0 ? "Broadcast" : "Follow");
+    seatView();
     roster();
     refresh();
     field.focus({ preventScroll: true });
@@ -1832,7 +1837,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     } catch {
       toast("Saved robots unavailable. Check browser storage.");
     }
-    view = new Arena(field, toast);
+    view = new Arena(field, toast, preferences.graphics);
     change();
     if (quickPractice)
       practice = mountPractice({
@@ -1850,7 +1855,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           refresh();
         },
       });
-    if (new URLSearchParams(location.search).has("fixture")) {
+    if (fixture) {
       lineupOpen(false);
       toggle();
     }
@@ -1940,9 +1945,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           el.onclick = () => {
             seed = +el.dataset.watch;
             player = -1;
-            setLabels(true);
             modal.close();
-            camera("Broadcast");
+            seatView("Broadcast");
             reset();
             toggle();
           };

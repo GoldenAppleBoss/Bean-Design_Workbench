@@ -1,12 +1,12 @@
 import * as T from "three";
-export function makeRender() {
+export function makeRender(antialias = true) {
   const canvas = document.createElement("canvas");
-  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  const context = canvas.getContext("webgl2", { alpha: true, antialias });
   if (context)
     return new T.WebGLRenderer({
       canvas,
       context,
-      antialias: true,
+      antialias,
       alpha: true,
     });
   return softwareRenderer();

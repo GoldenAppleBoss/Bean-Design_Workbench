@@ -5,6 +5,7 @@
  const q=s=>document.querySelector(s)
  const sections=[
  ['Workspace',[
+ ['settings','Settings','Choose a graphics preset and switch physics on for live driving or off for recorded field replays and animated CAD.','Choose defaults for the inspector, match camera, playback and Studio. They apply the next time you open a viewer.','Does restoring defaults remove designs?','No. Restore defaults affects preferences only. They are saved per browser and site address.'],
  ['projects','Robots & projects','Filter robots by game, then open a row for its design history and assembly.','Use New concept to start an editable design. My concepts returns to your saved work.','Why is a robot missing?','Clear the game filter. Look in My concepts for designs you made yourself.'],
  ['concepts','My concepts','Open a saved design to work on it in Studio.','Duplicate a design before testing changes. Export the copy before switching browsers.','Where are my edits?','Return in the same browser profile. A shared page address does not carry your local designs.'],
  ['animations','Animations','Choose a robot and a motion. Read the starting conditions before you play it.','Watch the handoff between mechanisms. Replay and change one available setting at a time.','Is every clip a simulation?','Some clips illustrate motion through poses. Look for reported physical inputs and measured results before drawing conclusions.'],
@@ -90,7 +91,13 @@
   nav.querySelector('.picked')?.scrollIntoView({block:'nearest'})
  }
  function article(){
-  const [id,title,a,b,faq,answer]=selected, box=dlg.querySelector('article')
+  let [id,title,a,b,faq,answer]=selected;const box=dlg.querySelector('article')
+  if(!physicsOn()&&['playground','simulation','beforecore'].includes(id)){
+   a='Choose a recorded game and robot. Drag the timeline to review a play or change the playback speed.'
+   b='This is a saved run. Enable Physics simulation in Settings and reopen the page to test a new lineup or drive.'
+   faq='Why are driving controls hidden?'
+   answer='Physics is off. Playback shows earlier results without running a new match.'
+  }
   box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page →'):'')+button('nextTopic','Next guide')
   box.scrollTop=0
  }
@@ -101,7 +108,19 @@
  const view=(name,b)=>press('@#views [title="View '+name+'"]',name+' view',b)
  const catalog=press('.rg-card[href="#projects/lowline"]','Find Lowline','Select the Lowline card. We’ll follow its Summit H revision from a parked assembly to a working intake.')
  const filterGame=change('select[aria-label="Filter by game"]','Narrow the catalog','Change the game filter to see which robots competed under the same constraints.')
+ const physicsOn=()=>typeof PreferenceStore==='undefined'||PreferenceStore.readPreferences().physics
+ const replayGuide=[
+  change('@#recording','Choose a recording','Select a different recording. These are saved field positions and scores from a previous run.'),
+  change('@#robot','Track a robot','Switch seats to follow a different robot. The ring identifies it on the field.'),
+  type('@#scrub','Inspect the play','Scrub the timeline to a different point in the run.'),
+  press('@#roll','Control playback','Play or pause the recording. Turn physics on in Settings for live driving.')]
  const lessons={
+ settings:[
+  read('.pref-presets','Choose a graphics preset','Select a preset or focus the group to review it. Low reduces GPU work. High keeps the original display quality.'),
+  read('input[name=physics]','Choose how motion runs','Tap to locate Physics simulation. With physics off, field pages show recordings and CAD shows animation. This step leaves the switch unchanged.'),
+  read('#pref-mode-link','Try your settings','Find the link to the driving drill or recorded run. After the tour, use it to try this mode.'),
+  read('input[name=edges]','Set CAD defaults','Identify the edges switch. The inspector also shares projection, color and playback defaults.'),
+  read('.pref-reset','Restore preferences','Find Restore defaults. A confirmation protects your choices. Designs and runs stay saved.')],
  projects:[filterGame,change('select[aria-label="Filter by game"]','Bring back the catalog','Choose All games again so you can search across seasons.'),type('input[aria-label="Search robots"]','Find a revision','Type Lowline in the robot search. Check the revision on the card before opening it.'),catalog],
  concepts:[read('.hub-row','Recognize a saved concept','Focus the highlighted concept using Tab. Check its name before opening a working copy.'),press('button[onclick*="home"]','Move into Studio','Choose Open Studio. Use the concept list to switch designs before you duplicate or export one.')],
  animations:[change('#motion-filter','Pick a robot','Change the robot filter. The list now shows only the available motions for that robot.'),press('.hub-reel','Run a motion','Open the highlighted clip. Use Help on that page for the controls specific to the motion.')],
@@ -184,7 +203,13 @@
  lessons.edit=[read('[name=name]','Project identity','Focus the project name. This identifies the whole family of versions.'),read('label:has(select[name=game])','Game assignment','Select the Game label. Built-in projects can have a locked game. Check which roster contains this project.'),read('[name=year]','Season','Focus the year field. Review the season before saving changes.')]
  lessons.add=[read('[name=label]','Revision label','Focus the version label. Use a distinct name for each mechanical change.'),read('[name=notes]','Revision notes','Focus the notes field. Document how this assembly differs from the previous one.'),read('[name=visible]','Roster visibility','Tap the visibility control to identify where the new version will appear. Practice leaves its value unchanged.')]
  const startCard=(page,title,body)=>[page,'',title,body,'intro']
- const course=(id,items=lessons[id])=>items.map(s=>s.at(-1)==='route'?s.slice(0,-1):[id,...s])
+ const playbackLessons=(id)=>{
+  if(!physicsOn()&&['playground','simulation','beforecore'].includes(id))return replayGuide
+  if(!physicsOn()&&id==='retention')return [press('#q-play','Play or pause','Review the recorded braking test.'),type('#q-t','Scrub the recording','Move the slider to review recorded ball positions.')]
+  if(!physicsOn()&&Hub.clips.some(c=>c[0]===id))return [...lessons[id].slice(0,3),press('@#reviewDock button[data-act=play]','Play or pause','Control the animation without running the contact solver.')]
+  return lessons[id]
+ }
+ const course=(id,items=playbackLessons(id))=>items.map(s=>s.at(-1)==='route'?s.slice(0,-1):[id,...s])
  const overview=[
  startCard('projects','From a robot to a match','First inspect Lowline Summit H, then follow its pickup in motion. Finally compare match settings and explore the design tools. Each highlighted task unlocks Next.'),
  ['projects',...catalog],
@@ -200,10 +225,20 @@
  startCard('runs','Plan a design of your own','A match reveals tradeoffs. Use Agent to define the problem, Studio to inspect a concept and the library to find supporting evidence.'),
  ['runs',...lessons.runs[0]],['home',...lessons.home[0]],['process',...lessons.process[0]],['robots',...lessons.robots[1]],
  startCard('projects','Choose your next lesson','Open Help on any page and choose Start page tour. Search for a feature, robot or motion to practice it directly.')]
+ function fullTour(){
+  if(physicsOn())return overview
+  return overview.flatMap(step=>{
+   if(step[0]==='playground'&&!step[1])return [
+     startCard('playground','Follow a recorded match','Physics is off. Follow six robots and scrub through an earlier run. Enable physics in Settings for live matches.'),
+     ...course('playground',replayGuide.slice(0,2)),...course('simulation',replayGuide.slice(2))]
+   if(['simulation','playground'].includes(step[0]))return []
+   return [step]
+  })
+ }
  let steps=overview,topic='',advanceAllowed=false
  function begin(id=''){
   topic=id
-  steps=id?course(id):overview
+  steps=id?course(id):fullTour()
   if(id==='run'&&current()!=='run')steps=[['runs','details summary','Find a saved run','Toggle How agents work to review the handoff. Open your saved run and use Help from inside it to inspect the active pass.','click']]
   show(0)
  }
@@ -254,7 +289,7 @@
    '<footer>'+button('close','Skip tour')+(i?button('back','Back'):'')+'<span></span>'+(selector?button('skip','Skip step'):'')+button('next',i===last?'Finish':!selector&&!i?'Start tour →':'Next →','learn-hot')+'</footer></section>','tour')
   const card=dlg.querySelector('section'),ring=dlg.firstElementChild,note=dlg.querySelector('.learn-note'),next=dlg.querySelector('[data-do=next]')
   next.disabled=!advanceAllowed
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('wb-reduce-motion')||document.documentElement?.classList.contains('wb-reduce-motion')
   let node,frame,doc,anim,disposed=false,done=false,tick,observer,raf,restore=()=>{}
   const start=performance.now()
   const ac=new AbortController()
@@ -381,6 +416,7 @@
  dlg.onclick=e=>{
   const k=e.target.closest('button')?.dataset.do
   if(!k)return
+  if(k==='preferences'){if(okToLeave()){hide();routeTo('settings')}return}
   if(k==='pivot')return pivotLab()
   if(k==='agent-steps')return agentSteps()
   if(k==='arm-save')return savePivot()
@@ -404,7 +440,7 @@
    return routeTo(k==='inspect-f3'?'cad-reference':k==='brief'?'create':'runs')
   }
   if(k==='close')return hide()
-  if(k==='welcome-start'){topic='';steps=overview;show(1);return}
+  if(k==='welcome-start'){topic='';steps=fullTour();show(1);return}
   if(k==='help')return help()
   if(k==='start')return begin()
   if(k==='lesson')return begin(selected[0])
@@ -438,7 +474,7 @@
  // The welcome is a launcher. Only Open in Studio changes the user's board.
  const arrow='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
  const skillLink='<a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad on GitHub ↗</a>'
- const mast=label=>'<header><small><i></i>'+label+'</small>'+close+'</header>'
+ const mast=label=>'<header><small><i></i>'+label+'</small>'+button('preferences',Workbench.glyph('settings')+'<span>Settings</span>','pref-welcome')+close+'</header>'
  const practicePath='playground/rebuilt/dumper/practice'
  const okToLeave=()=>!unsaved()||confirm('Leave this page? Unsaved robot details will be lost.')
  const previewCache=new Map()
@@ -458,7 +494,7 @@
    '<div class="welcome-features">'+
    card('pivot','<span id="arm-preview"></span>','Test a concept','Change the frame length and catch a clearance issue mid-swing.')+
    card('inspect-f3',image(cover),'Inspect CAD','Orbit Dumper F3, isolate parts and measure the intake.')+
-   card('practice',image('assets/practice-red1.png'),'Driver practice','Take the controls of Dumper F3 and score 5 fuel in 30 seconds.')+
+   card('practice',image('assets/practice-red1.png'),physicsOn()?'Driver practice':'Field replay',physicsOn()?'Take the controls of Dumper F3 and score 5 fuel in 30 seconds.':'Watch a recorded Dumper F3 cycle. Enable physics in Settings to drive.')+
    '</div><div class="welcome-work">'+art('change')+'<div><b>Design with an agent</b>'+
    '<p>Start with the game manual. Review priorities, then use the Codex skill to check geometry and simulations. '+skillLink+'</p></div>'+
    button('agent-steps','How it works')+'</div></div>'+

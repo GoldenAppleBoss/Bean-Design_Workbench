@@ -155,7 +155,11 @@ export function buildSummit(model, custom, vendor) {
     body.position.sub(origin).applyQuaternion(turn).add(origin);
     body.quaternion.premultiply(turn);
   };
-  root.pose = ({ intake = 0, drive = 0, explode = 0 }) => {
+  root.pose = ({ intake = 0, drive = 0, explode = 0, hang }) => {
+    // Reuse the Summit H stage tags and hinge axes from lowline/view.js.
+    // Positions in the inspector are metres, while the BOM sizes are mm.
+    root.position.z = hang?.up || 0;
+    const extension = hang ? hang.reach - hang.up : 0;
     for (const { b, body, p, q } of items) {
       body.position.copy(p);
       body.quaternion.copy(q);
@@ -175,6 +179,18 @@ export function buildSummit(model, custom, vendor) {
         );
       if (b.pivot) pivot(body, b.pivot, intake / 100);
       if (b.outerPivot) pivot(body, b.outerPivot, intake / 100);
+      if (b.line || b.tape) {
+        body.position.z += extension / 2;
+        body.scale.z = 1 + (extension * 1000) / b.size[2];
+      }
+      if (hang) {
+        if (b.hinge)
+          pivot(body, [b.hinge[0], b.hinge[1], 90 * b.face], hang.unfold);
+        body.position.x += (b.face || 0) * hang.jaw;
+        body.position.z += (extension * (b.stage || 0)) / 7;
+        if (b.spool) body.rotateY(extension / 0.01397);
+        if (b.screw) body.rotateX((2 * Math.PI * hang.jaw) / 0.001);
+      }
       if (explode)
         body.position.addScaledVector(
           body.position.clone().sub(V(0, 0, 0.27)),

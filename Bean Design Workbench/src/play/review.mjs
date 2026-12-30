@@ -298,7 +298,7 @@ export function prepare(run, options) {
   // Find a stable point of capture, respecting the actual run's piece path.
   let capture = null,
     release = null;
-  if (!["climb", "check", "battery"].includes(run.id)) {
+  if (!run.animation && !["climb", "check", "battery"].includes(run.id)) {
     for (let j = 0; j < 160; j++) {
       const t = (length * j) / 160;
       const held = run.sample(t, options).some((p) => p.held);
@@ -800,7 +800,7 @@ export function installReview({
         segment.classList.toggle("current", i === index),
       );
       const p = active.phases[index];
-      message.textContent = p.note;
+      message.textContent = (data.animationOnly ? "Physics off. " : "") + p.note;
       dock.querySelector("strong").textContent =
         index + 1 + " / " + active.phases.length + "   " + p.title;
       for (const [i, btn] of [...steps.children].entries())
@@ -894,6 +894,10 @@ export function installReview({
     );
     dock.querySelector("output").textContent =
       currentFrame + " / " + bar.max + " f · " + display;
+    if (data.animationOnly) {
+      draw();
+      return;
+    }
     // Expose the live joint positions while scrubbing without committing
     // animation values to the manual undo history.
     const current = {
@@ -1115,7 +1119,7 @@ export function installReview({
   // Reconstruct the joint state at each phase boundary when fitting the
   // camera. Restore the exact frame before returning control to playback.
   data.sampleEnvelope = (visit) => {
-    if (data.jointReview) return;
+    if (data.jointReview && !data.animationOnly) return;
     if (!active) return;
     const samples = new Set([0, active.length, ...(active.run.times || [])]);
     for (const phase of active.phases) {
@@ -1125,7 +1129,7 @@ export function installReview({
     try {
       for (const t of samples) {
         const pieces = active.run.sample(t, options);
-        applyPose(root, b);
+        if (!data.animationOnly) applyPose(root, b);
         visit(pieces);
       }
     } finally {
@@ -1231,7 +1235,7 @@ export function installReview({
           .slice(0, id === "omega26" ? 3 : 4)
           .map((v) => [v, v + " ball" + (v === 1 ? "" : "s")]),
       );
-    if (id === "dumper" && ["fuel", "ferry", "hopper"].includes(run.id)) {
+    if (!data.animationOnly && id === "dumper" && ["fuel", "ferry", "hopper"].includes(run.id)) {
       if (run.id === "hopper" && b.hopperReplay.intakeFirst) {
         const box = document.createElement("label"),
           toggle = document.createElement("input"),
@@ -1400,7 +1404,11 @@ export function installReview({
       brake();
     }
   });
-  const start = data.runs.find((r) => r.id === params.get("run"));
+  const requested = params.get("run");
+  const fallback = data.animationOnly && requested
+    ? data.runs.find((r) => r.id === ({ fuel: "pickup", hopper: "load", ferry: "pass", intake: "pickup" })[requested]) || data.runs[0]
+    : null;
+  const start = data.runs.find((r) => r.id === requested) || fallback;
 
   function cancel() {
     if (active || motors() || shot || manualHeld) {
@@ -1411,13 +1419,13 @@ export function installReview({
       fit();
     }
   }
-  if (id === "strata" && !window.BIO_LOCAL) {
+  if (!data.animationOnly && id === "strata" && !window.BIO_LOCAL) {
     query(".rv-runs").hidden = true;
     query(".rv-prompt").hidden = true;
     query(".rv-heading").hidden = true;
   }
   let attach;
-  const physics = physicsHost(
+  const physics = data.animationOnly ? null : physicsHost(
     params.get("inspect") === "summit-legacy" ? null : id,
     stage,
     params,
@@ -1430,6 +1438,15 @@ export function installReview({
     cancel();
   });
   attach = simulation(host, id);
+  if (data.animationOnly) {
+    const q = (s) => document.querySelector(s);
+    q("#tabRun").textContent = "Animation";
+    q("#studyMode").setAttribute("aria-label", "Animation sequence");
+    q("#simRail summary").textContent = "Animation controls";
+    q("#simReadings h2").textContent = "Playback";
+    q("#simRestart").textContent = "Replay";
+    query(".rv-prompt").textContent = "Animation only. Contact, loads and scoring are not simulated.";
+  }
   const setView23 = (run) => {
     view(run);
     attach(

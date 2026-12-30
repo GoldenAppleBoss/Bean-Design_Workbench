@@ -4,6 +4,8 @@ import { prefs, remember } from "./workspace.mjs";
 import { loadSummit } from "./summit-c.mjs";
 import { selectBio, bioVersions, currentBio } from "./bio-version.mjs";
 import { profile, installReview, manualPose, applyPose } from "./review.mjs";
+import { displayRobot, motions } from "./inspect-animation.mjs";
+import { readPreferences, graphicsProfile } from "./preferences.mjs";
 import { makeRender } from "./review-canvas.mjs";
 import { roundRadius } from "./round.mjs";
 import * as T from "three";
@@ -168,10 +170,16 @@ export async function inspect() {
       (document.body.classList.contains("simulation") ? "&simulation=1" : ""));
   if (!m) throw Error("Robot unavailable in this browser.");
   document.title = title + " · CAD inspector";
-  const slots = lineup(m.game);
-  slots[0].id = id;
-  const sim = new Match(m.game, slots),
-    b = sim.bots[0];
+  const { graphics, physics } = readPreferences();
+  const quality = graphicsProfile(graphics);
+  let b;
+  if (physics) {
+    const slots = lineup(m.game);
+    slots[0].id = id;
+    b = new Match(m.game, slots).bots[0];
+  } else {
+    b = displayRobot(m);
+  }
   const dumper = id === "dumper",
     iso =
       m.game === "crystal"
@@ -551,9 +559,9 @@ export async function inspect() {
   else if (params.has("exportStep")) exportMesh.click();
   const halfView = (light ? 14 : 19) * D;
   const stage = $("main"),
-    render = makeRender(),
+    render = makeRender(quality.antialias),
     canvas = render.domElement;
-  render.setPixelRatio(Math.min(2.5, Math.max(1.5, devicePixelRatio)));
+  render.setPixelRatio(quality.cadPixelRatio);
   stage.append(canvas);
   const scene = new T.Scene(),
     sky = new T.HemisphereLight(0xffffff, 0xbdcfe5, light ? 1.23 : 1.88);
@@ -806,7 +814,8 @@ export async function inspect() {
   }
   if (id === "strata" || id === "sounder")
     Object.assign(defaults, { sequence: 0, traverse: 0 });
-  const program = file || summit ? null : profile(b);
+  const program = file || summit || light ? null : physics ? profile(b) : {};
+  const animated = !physics;
   let review;
   if (program && b.chop)
     Object.assign(defaults, {
@@ -889,13 +898,18 @@ export async function inspect() {
     refresh();
   }
   function move(override) {
+    if (animated && !override && review?.active) return review.refresh();
     const p = override || state.pose,
       f = light ? 1 - p.intake / 125 : (p.intake || 0) / 100;
     if (summit) root.pose(p);
     else if (program) {
-      if (review) review.refresh();
+      if (review && !animated) review.refresh();
       else {
         manualPose(b, p);
+        if (animated) {
+          b.hang = p.hang || null;
+          if (r2) b.hoodTrim = p.hoodTrim || 0;
+        }
         applyPose(root, b);
       }
     } else if (file)
@@ -945,7 +959,7 @@ export async function inspect() {
         fmt(line[1]) +
         " (estimated)";
     for (const [k, input] of Object.entries(inputs)) {
-      if (review?.active && k !== "explode") continue;
+      if (!animated && review?.active && k !== "explode") continue;
       input.value = p[k];
       input.nextElementSibling.textContent =
         p[k].toFixed(
@@ -964,7 +978,8 @@ export async function inspect() {
           .copy(p.home)
           .addScaledVector(p.center, state.pose.explode);
     root.updateMatrixWorld(true);
-    draw();
+    // Animation playback and envelope sampling draw the final pose themselves.
+    if (!animated || !override) draw();
   }
   function extent(set = visible()) {
     const box = new T.Box3();
@@ -1391,7 +1406,12 @@ export async function inspect() {
     : catalog
       ? "Blue · FRCDesign    Teal · supplier only    Sand · no link"
       : "Blue · linked sheet    Teal · bought    Sand · inferred";
-  globalThis.BeanFinish.apply(root, { edges: true });
+  globalThis.BeanFinish.apply(root, {
+    edges: true,
+    // These budgets affect optional visual smoothing only. Keep the original
+    // positions for picking, export and measurements at every quality level.
+    limit: { low: 0, medium: 9000, high: 33000, ultra: 60000 }[graphics],
+  });
   const edgeMat = new T.LineBasicMaterial({
     color: 0x132439,
     transparent: true,
@@ -1990,13 +2010,21 @@ export async function inspect() {
           ["Drive", el.getAttribute("aria-label")],
         ],
       }));
+    const animationClips = animated && !file && !light
+      ? motions(b, defaults, move, () => applyPose(root, b))
+      : [];
     review = installReview({
       b,
       root,
       parts,
       stage,
       scene,
-      profile: program || {
+      profile: animated ? {
+        jointReview: true,
+        animationOnly: true,
+        runs: [...animationClips, ...runs.map((r) => ({ ...r, animation: true }))],
+        summary: "Animated CAD poses. No contact or load calculation.",
+      } : program || {
         jointReview,
         runs: summit ? [] : runs,
         summary: "Joint range preview",

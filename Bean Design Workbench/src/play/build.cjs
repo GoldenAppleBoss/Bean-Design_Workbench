@@ -16,6 +16,7 @@ if (prep) {
     .readdirSync(".")
     .filter((f) => /\.(mjs|html|css|cjs)$/.test(f)))
     fs.copyFileSync(f, source + f);
+  fs.cpSync("recordings", source + "recordings", { recursive: true });
   const studies = {},
     paths = {},
     rigs = {};
@@ -215,6 +216,12 @@ for (let [f, out] of [["step", "step"]])
     outfile: dst + out + ".js",
     legalComments: "eof",
   });
+// Select the viewer before loading the match bundle. Playback can run without WebGL.
+esbuild.buildSync({
+  absWorkingDir: __dirname, entryPoints: ["launch.mjs", "animation.mjs"],
+  bundle: true, format: "esm", platform: "browser", target: "es2022",
+  minify: true, outdir: dst, legalComments: "eof",
+});
 fs.copyFileSync("index.html", dst + "index.html");
 for (let f of ["style.css", "season.css", "inspect.css"])
   fs.copyFileSync(f, dst + f);
@@ -244,7 +251,7 @@ const id = (f) =>
 for (const [output, imports] of [
   ["series.js", ["physics-core.js"]],
   ["play.js", ["physics-core.js", "series.js"]],
-  ["index.html", ["style.css", "play.js"]],
+  ["index.html", ["style.css", "launch.js", "animation.js", "play.js"]],
 ]) {
   let data = fs.readFileSync(dst + output, "utf8");
   for (const f of imports)
@@ -266,6 +273,8 @@ fs.writeFileSync(
   dst + "simulation.html",
   fs
     .readFileSync("simulation.html", "utf8")
+    .replace('launch.js"', "launch.js?v=" + id("launch.js") + '"')
+    .replace('animation.js"', "animation.js?v=" + id("animation.js") + '"')
     .replace('season.css"', "season.css?v=" + id("season.css") + '"')
     .replace('season.js"', "season.js?v=" + id("season.js") + '"'),
 );

@@ -1,33 +1,7 @@
 // Shared by installed rigs, uploaded joints and specialist physics engines.
 // Never persist a selection, hidden part, pose, run or model-specific option.
-const key = "bean.inspector.v1";
-const defaults = {
-  edges: true,
-  ortho: true,
-  colour: 0,
-  sensitivity: 1,
-  speed: 1,
-  loop: false,
-  auto: true,
-  fit: true,
-  tree: true,
-  readouts: true,
-};
-const choices = {
-  sensitivity: [0.55, 1, 1.65],
-  speed: [0.1, 0.25, 0.5, 0.75, 1, 1.5, 2],
-  colour: [0, 1, 2, 3],
-};
-export function settings(saved) {
-  const result = { ...defaults };
-  for (const k in defaults)
-    if (
-      choices[k]?.includes(saved?.[k]) ||
-      (!choices[k] && typeof saved?.[k] === "boolean")
-    )
-      result[k] = saved[k];
-  return result;
-}
+import { choices, inspectorKey as key, inspectorSettings as settings } from "./preferences.mjs";
+export { settings };
 let raw;
 try {
   raw = JSON.parse(localStorage.getItem(key));

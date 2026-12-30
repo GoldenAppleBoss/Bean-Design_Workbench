@@ -1,5 +1,6 @@
 // Project and motion indexes. All studies retain their own public URLs.
 const Hub=(()=>{
+ const liveMotion=()=>typeof PreferenceStore==='undefined'||PreferenceStore.readPreferences().physics
  const projectCover=id=>{
   const path='assets/robots/covers/'+id+'.png'
   if(typeof COVER_REVISIONS==='undefined')return path
@@ -56,7 +57,7 @@ const Hub=(()=>{
   if(key==='retention'){CaptureStudy.showLab();return}
   $('#view').innerHTML=`<div class="hub hub-player">${head(robot+' · '+title)}
   <iframe title="${robot} ${title}" src="${viewer}" allowfullscreen></iframe>
-  <div class="hub-foot"><p>${desc}</p><a class="hub-action" href="${viewer}" target="_blank" rel="noopener">Full window</a></div></div>`
+  <div class="hub-foot"><p>${liveMotion()?desc:'Animation only · View recorded motion or CAD poses. Turn on physics in Settings for live tests.'}</p><a class="hub-action" href="${viewer}" target="_blank" rel="noopener">Full window</a></div></div>`
  }
  function park(){
   const f=SECURE.files
@@ -105,7 +106,7 @@ const Hub=(()=>{
  function assembly(id){
   const [,name,game,,,count]=projects.find(p=>p[0]===id),src='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id),step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect=src
-  const practice=id==='reference'?'<a class="hub-action primary" href="#playground/rebuilt/dumper/practice">Driver practice</a>':''
+  const practice=id==='reference'?'<a class="hub-action primary" href="#playground/rebuilt/dumper/practice">'+(liveMotion()?'Driver practice':'Field replay')+'</a>':''
   const get=practice+exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
@@ -288,7 +289,7 @@ const Hub=(()=>{
    <div class="hub-reels">${cards.join('')}</div>
    <section class="bio-notes"><div><h2>Test the pickup</h2><p>Use Kicker cutaway to see the lower roller lift fuel off the carpet. Switch to Tower cutaway to watch the primer feed the drum. In the centered test the ball reached the hopper in 0.31 s. Use Inspect pickup compression to stop at the greatest squeeze.</p></div>
     <div><h2>Compare the last four balls</h2><p>Run the 12-ball burst with the wall moving, then hold it open. At 1,590 rpm the fixed wall stranded four balls. Folding the intake fed all twelve. Scoring also depends on speed and contact losses.</p></div></section>
-   <div class="cad-links"><a class="hub-action" href="${dumperViewer}" target="_blank" rel="noopener">Open full model ↗</a>${jump('reference-f','Archived Dumper F')}${jump('examples','Worked studies')}</div>
+   <div class="cad-links"><a class="hub-action" href="${liveMotion()?dumperViewer:'play/inspect.html?inspect=dumper'}" target="_blank" rel="noopener">Open full model ↗</a>${jump('reference-f','Archived Dumper F')}${jump('examples','Worked studies')}</div>
    <p class="bio-caveat">The solver uses CAD triangles and estimated foam dynamics. Compare the standalone 36-ball discharge with the Playground inspector. The match adds trigger timing, field contact and recoil. Both tests use the same intake and hopper interlock.</p></div>`
  }
  function biobean(){

@@ -35,6 +35,24 @@ Choose **Driver practice**, then **Begin practice**. Start empty on Red 1 and sc
 
 The drill uses a fixed start and an active red hub throughout. The results describe simulated driving. Validate timing and handling on the physical robot.
 
+## Choose a playback mode
+
+Open **Settings** from the gear in the top bar or the welcome screen. Changes save in the current browser for this site address. Reopen a viewer to use new rendering or playback preferences.
+
+| Graphics | Intended use | Match shadows |
+| --- | --- | --- |
+| Low | Reduce GPU load on older laptops | Off |
+| Medium | Balance detail and speed | 768 px |
+| High (default) | Inspect CAD and practice driving | 1,536 px |
+| Ultra | Review small details on a capable GPU | 2,048 px |
+
+The preset changes the displayed geometry and rendering resolution. It leaves the source CAD, measurements, collision model and physics time step intact.
+
+- **Physics on** runs live motion studies and interactive matches. Use this mode for driver practice, lineup changes and new simulation results.
+- **Physics off** plays animated CAD poses and recorded trajectories. Playground and Simulation switch to eight 12-second field replays across five games. Choose a recording and robot, scrub the timeline, or change speed and loop playback. These clips illustrate earlier runs and cannot validate a modified robot.
+
+Set the starting match camera, robot labels and performance overlay in Playground preferences. The inspector shares its view and playback defaults with Settings. Studio units, appearance and reduced interface motion are also adjustable. **Restore defaults** preserves saved robots, design runs and lineups.
+
 ## Bring a design to review
 
 Choose **How it works** to start an agent brief. Supply the official manual and team constraints, export the task ZIP, and import the response into the same run. Review the baseline and priorities before asking for detailed CAD. Install [bean-better-cad](https://github.com/GoldenAppleBoss/bean-better-cad) separately in Codex for the engineering workflow.
