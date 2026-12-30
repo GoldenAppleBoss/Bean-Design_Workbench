@@ -46,6 +46,7 @@ const load=n=>fs.readFileSync("dist/play/"+n);
 for(const file of ["index.html","simulation.html","inspect.html","play.js","series.js"]){
   const text=load(file).toString();
   if(["index.html","simulation.html"].includes(file)){
+    assert.equal(text.includes('data-interactive'),file==="index.html");
     assert(text.includes('data-replay="animation.js?v='));
     assert(text.includes('src="launch.js?v='));
     assert(text.includes('data-live="'+(file==="index.html"?"play":"season")+'.js?v='));

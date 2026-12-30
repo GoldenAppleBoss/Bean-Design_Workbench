@@ -1575,7 +1575,16 @@ root.FuelTimeline=FuelTimeline
 // Display-only refinement. Never change the positions or triangle IDs that drive
 // picking, engineering measurements, deformation, collision or file exchange.
 ;(()=>{
- const budgets=new WeakMap(),surfaces=new WeakMap(),installed=new WeakMap(),passes=new WeakMap()
+ // This file also ships as a plain script inside the standalone viewers.
+ // Read once per assembly, never per frame. The editor can be reopened
+ // without reloading the module after a preference change.
+ function advanced(){
+  if(typeof window==='undefined')return true
+  try{return JSON.parse(window.localStorage.getItem('bean.preferences.v1'))?.advanced!==false}
+  catch{return true}
+ }
+ let budgets
+ const surfaces=new WeakMap(),installed=new WeakMap(),passes=new WeakMap()
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
  const norm=a=>Math.sqrt(dot(a,a))
@@ -1766,6 +1775,8 @@ root.FuelTimeline=FuelTimeline
   mat.needsUpdate=true
  }
  function apply(root,{edges=true,limit=33000}={}){
+  if(!advanced())return
+  budgets??=new WeakMap()
   root.traverse(o=>{
    if(!o.isMesh)return
    // A static part may have a non-zero version after conversion to SI.
@@ -1846,6 +1857,7 @@ root.FuelTimeline=FuelTimeline
   }
  }
  function swap(root,run){
+  if(!budgets)return run()
   const saved=[]
   try{
    root.traverseVisible(o=>{
@@ -1861,13 +1873,17 @@ root.FuelTimeline=FuelTimeline
   }finally{for(const [o,g] of saved)o.geometry=g}
  }
  function draw(T,renderer,scene,camera,ink=true,robots=null){
+  // Basic field rendering needs no robot depth pass. CAD outlines stay
+  // independently selectable even on the original, unrefined mesh.
+  if(robots&&!budgets)return renderer.render(scene,camera)
   swap(scene,()=>{
    if(!ink||!renderer.isWebGLRenderer||!renderer.capabilities.isWebGL2||!T.DepthTexture)return renderer.render(scene,camera)
    if(!passes.has(renderer))passes.set(renderer,pass(T,renderer))
    passes.get(renderer)(scene,camera,robots)
   })
  }
- globalThis.BeanFinish={arcs,apply,edges,swap,draw}
+ // The standalone STEP renderer calls arcs directly while loading solid faces.
+ globalThis.BeanFinish={arcs:advanced()?arcs:()=>undefined,apply,edges,swap,draw}
 })()
 
 ;

@@ -189,6 +189,7 @@ const guide =
   "<style>" +
   read("guide.css") +
   read("settings.css") +
+  read("brand.css") +
   "</style><script>" +
   read("guide.js") +
   "</script>";

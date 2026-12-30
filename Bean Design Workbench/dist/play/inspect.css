@@ -169,3 +169,32 @@ body.simulation>section{grid-template-columns:minmax(0,1fr) clamp(282px,22vw,330
  #studyMode{max-width:52vw}
 }
 @media(max-height:540px){#simPhase{display:none}}
+
+/* Keep neutral lighting in the viewport. The instrument bars carry team colors. */
+@font-face{font-family:Inter;src:url(../inter-7607354f1c7c.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{--edge:#cfe1e5;--ink:#10242b;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body>header{background:#10242b;color:#fff;border-bottom:1px solid #1a6573}
+body>header a{color:#eaf5f7}
+body>header :is(button,select){background-color:#193943;color:#fff;border-color:#40606b;font-family:inherit}
+body>header option{color:#10242b;background:white}
+body>header :is(button,select):enabled:hover{background-color:#1a6573;color:#fff}
+body>header :is(button.active,button.on,button[aria-pressed=true]){background:#eaf5f7;color:#10242b}
+body :is(button,input,select){font-family:inherit;accent-color:#1a6573}
+body :is(button,select,a,input):focus-visible{outline:2px solid #1b97ad;outline-offset:2px}
+body :is(#panel,#tree) button:enabled:hover{border-color:#237f8f}
+body :is(#simRestart,#modes button[aria-pressed=true],#reviewDock [data-act=play]){background:#1a6573;color:#fff;border-color:#1a6573}
+body :is(.rv-meta,#reviewDock [aria-pressed=true],#simInputs button[aria-pressed=true]){background:#eaf5f7;color:#1a6573}
+body :is(#panel,#tree) h2{color:#1a6573;letter-spacing:.04em}
+@media (prefers-reduced-motion:no-preference){
+ body :is(button,select,a){transition:color .14s,border-color .14s,background-color .14s}
+}
+body #modes{background:#193943;box-shadow:inset 0 0 0 1px #40606b}
+body #modes button:not([aria-pressed=true]){color:white}
+body #modes button:enabled:hover{background:#237f8f}
+body #workspacePreferences summary{color:#fff;background:#193943;border-color:#40606b}
+body #workspacePreferences summary:hover,body #workspacePreferences[open] summary{background:#1a6573;color:white}
+body #viewerSettings{color:#10242b}
+body #viewerSettings select{background:white;color:#10242b;border-color:#abc8ce}
+body #viewerSettings select:hover{background:#eaf5f7;color:#10242b}
+body #cuts button.active{color:#1a6573;background:#eaf5f7;border-color:#237f8f}
+body #tools button:disabled{opacity:.68}

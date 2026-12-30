@@ -239,7 +239,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             .map(({ id, level, role }, j) => {
               let i = team * 3 + j,
                 s = station(i);
-              return `<div class="seat ${i === player ? "pilot" : ""}"><span class="station">${s}</span><select aria-label="${s} robot" data-id="${i}">${menu(id)}</select><select aria-label="${s} difficulty" data-level="${i}">${skills.map((v, k) => opt(k, v, k === level)).join("")}</select><select data-role="${i}" class="role" title="${s} strategy" aria-label="${s} strategy">${roles.map((v) => opt(v, v, v === role)).join("")}</select></div>`;
+              return `<div class="seat ${i === player ? "pilot" : ""}"><span class="station">${s}</span><button type="button" class="pick-station" data-seat="${i}" aria-pressed="${player === i}" aria-label="${player === i ? "Stop driving " : "Drive "}${s}" title="${player === i ? "Watch AI" : "Drive " + s}">${s}</button><select aria-label="${s} robot" data-id="${i}">${menu(id)}</select><select aria-label="${s} difficulty" data-level="${i}">${skills.map((v, k) => opt(k, v, k === level)).join("")}</select><select data-role="${i}" class="role" title="${s} strategy" aria-label="${s} strategy">${roles.map((v) => opt(v, v, v === role)).join("")}</select></div>`;
             })
             .join("")}</div>`,
       )
@@ -395,6 +395,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       seed,
       custom[key]?.bars,
       selection,
+      { physics: preferences.physics },
     );
     film = racer = view.ghost = null;
     playing = false;
@@ -592,6 +593,15 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     lineupOpen(innerWidth > 535 && innerHeight > 552);
     reset();
   }
+  $("#setup-mode").textContent = preferences.physics ? "Full physics" : "Animated mechanisms";
+  $("#teams").addEventListener("click", e => {
+    const seat = e.target.closest(".pick-station");
+    if (!seat || !document.body.classList.contains("setting-lineup")) return;
+    const select = $("#player");
+    if (select.disabled) return;
+    select.value = +seat.dataset.seat === player ? "-1" : seat.dataset.seat;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   $("#teams").onchange = (e) => {
     let t = e.target,
       i = +(t.dataset.id ?? t.dataset.level ?? t.dataset.role);
@@ -760,6 +770,11 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     );
     document.body.classList.toggle("driving", driving);
     document.body.classList.toggle("running", playing && !sim.demo);
+    document.body.classList.toggle(
+      "setting-lineup",
+      !playing && !sim.ticks && !sim.demo && !sim.r4Lane &&
+        !document.body.classList.contains("practice"),
+    );
     $("#progress").style.width =
       Math.min((sim.t / sim.g.time) * 100, 100) + "%";
     for (let t = 0; t < 2; t++) {
@@ -779,7 +794,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     }
     let b = sim.bots[player],
       e = sim.events.find((event) => !event.penaltyId);
-    showPenalty(sim);
+    showPenalty(sim, performance.now(), player);
     if (pendingReport) {
       if (pendingReport !== sim || modal.open) pendingReport = null;
       else if (!$("#penalty-popup").firstChild) {
@@ -1270,7 +1285,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         "Assessing the Barn · " + Math.ceil(sim.remainingDelay) + " s";
     if (!$("#stat").hidden)
       $("#stat").innerHTML =
-        `${Math.round(fps)} fps · ${physicsHz} Hz physics · ${sim.physics.steps} steps &nbsp; #${seed}<br>${sim.bots.map((b) => short(b.i) + " &nbsp; " + b.action + " · " + Math.hypot(b.vx, b.vy).toFixed(1) + " m/s · " + b.mass.toFixed(1) + " kg · " + (key === "rebuilt" ? "push " + Math.round(b.pushN) + " N · " : "") + Math.round(b.effort || 0) + " N" + (b.slipping ? " · slip" : "") + " · " + b.omega.toFixed(2) + " rad/s · " + (b.measuredAlpha || 0).toFixed(1) + " rad/s² · " + b.inertia.toFixed(2) + " kg·m² · " + (b.inertia * b.omega).toFixed(1) + " N·m·s · " + Math.round(b.turnTorque || 0) + " N·m" + (b.pushLimited ? " · limited" : "")).join("<br>")}`;
+        `${Math.round(fps)} fps · ${sim.animated ? "Animated mechanisms · 60 Hz field" : `${physicsHz} Hz physics`} · ${sim.physics.steps} steps &nbsp; #${seed}<br>${sim.bots.map((b) => short(b.i) + " &nbsp; " + b.action + " · " + Math.hypot(b.vx, b.vy).toFixed(1) + " m/s · " + b.mass.toFixed(1) + " kg · " + (key === "rebuilt" ? "push " + Math.round(b.pushN) + " N · " : "") + Math.round(b.effort || 0) + " N" + (b.slipping ? " · slip" : "") + " · " + b.omega.toFixed(2) + " rad/s · " + (b.measuredAlpha || 0).toFixed(1) + " rad/s² · " + b.inertia.toFixed(2) + " kg·m² · " + (b.inertia * b.omega).toFixed(1) + " N·m·s · " + Math.round(b.turnTorque || 0) + " N·m" + (b.pushLimited ? " · limited" : "")).join("<br>")}`;
     $("#controls").style.color = pad ? "#7ee6bb" : "";
     practice?.paint(playing, pad);
   }
@@ -1401,7 +1416,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         player,
         elapsed: sim.t,
         physicalSeconds: sim.ticks / 60,
-        physicsHz,
+        physicsHz: sim.animated ? 60 : physicsHz,
+        mechanisms: sim.animated ? "animation" : "physics",
         physicsSteps: sim.physics.steps,
         final: sim.done,
         field: custom[key]?.name || "default",
@@ -1532,7 +1548,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
  <p><b>Cycle</b> focuses on scoring.${key === "rebuilt" ? " Bots drive to the best pile of fuel. With their hub off they ferry fuel to their zone, and <b>Flex</b> defends once it has a load aboard." : " <b>Flex</b> switches to interception during selected reloads."} <b>Defend</b> shadows an opponent during teleop and backs off after sustained contact. Everyone runs auto and returns for endgame. DEF labels mark defenders. An amber ring indicates bumper contact.</p>
  <h3>Autonomous routes</h3>
  ${key === "rebuilt" ? '<p><b>Split openings</b> send two leads toward midfield from opposite sides. The third robot takes depot fuel or waits for a lead to clear the outside bank. These routes use <a href="https://www.chiefdelphi.com/t/middle-auto-meta-strategy/518735" target="_blank" rel="noopener">2026 two-pass strategies</a> and <a href="https://www.chiefdelphi.com/t/triple-neutral-zone-autos-an-update/519765" target="_blank" rel="noopener">117’s follow-up sweeps</a>. Set assignments, travel speed, pickup speed and start delay independently for both alliances in Autos.</p><p><b>Trench–bump double sweep</b> sends a low robot through the trench to gather neutral fuel, then back over the bump. Turrets can fire while returning to the trench. Two low robots are needed per alliance. Adapted from <a href="https://www.chiefdelphi.com/t/frc-3061-huskie-robotics-2026-build-thread/509957/36" target="_blank" rel="noopener">3061’s account of 2056’s route</a>. Waypoints are simulated.</p>' : ""}
- <p>Autos runs a physics preview of all six routes. Scrub the timeline to check intake, turning, placement and shooting. Solid lines show driven paths and dashed lines show planned routes. Choose an opening or shuffle the two alliances independently. The match seed reproduces the choices. Hero Heist starts inside the Tower Zone. Both FIRST games start with bumper overlap on the starting line. The routes stay on their own half of the field.</p>
+ <p>Autos runs a preview of all six routes. Scrub the timeline to check intake, turning, placement and shooting. Solid lines show driven paths and dashed lines show planned routes. Choose an opening or shuffle the two alliances independently. The match seed reproduces the choices. Hero Heist starts inside the Tower Zone. Both FIRST games start with bumper overlap on the starting line. The routes stay on their own half of the field.</p>
  ${key === "rebuilt" ? '<p><b>Hub timing</b> Fuel scores at one of the four exits. The dimmed alliance label counts down the 3 seconds its counter stays open after a shift. Fuel also has 3 seconds to clear after auto and teleop. The simulated transit time uses the <a href="https://firstfrc.blob.core.windows.net/frc2026/FieldAssets/2026-fuel-counter-assessment.pdf" target="_blank" rel="noopener">1.32-second average measured by FIRST</a>. Lane spacing and timing variation are estimates.</p>' : ""}
  <p>The BEAN Einstein database contains 16 matches per FIRST season. Alliance auto medians were 65 in 2025 and 153 in 2026. These are reference scores. Routes earn each point in the simulation.</p>
  <p>REEFSCAPE uses short station cycles inspired by <a href="https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Technical-Binder.pdf" target="_blank" rel="noopener">2056</a>. The center robot waits for partners to clear before taking more algae. REBUILT uses an outpost refill and a final return shot, informed by <a href="https://2026.team4414.com/" target="_blank" rel="noopener">4414</a>. Hero Heist pairs Commander deliveries for full ownership.</p>
@@ -1551,10 +1567,12 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
  <p>The pickup pivots 108° and the hopper wall travels 11.6 inches. Select Hopper first in Lineups to press with the wall before folding the arm. Clear it to fold the arm first. The setting applies to every Dumper F3 in the live match. Two roller banks feed the primer and up to four balls can enter the drum together. The live hood changes the launch angle from 60° for a hub shot to 50° for a pass.</p>
  <p>Matches use a simplified hopper, roller and wall model. Fuel travels as rigid balls on the field. The 52-ball capacity includes the intake and throat. For detailed foam contacts, <a href="inspect.html?inspect=dumper&amp;run=hopper&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">compare 36-ball trials</a> or <a href="Dumper-F3.html?run=pickup&amp;count=24&amp;lanes=3&amp;hopperFirst=${+hopperFirst.checked}" target="_blank" rel="noopener">try a larger pickup</a>.</p>
  <h3>Inspect a shot</h3>
- <p>Select Mechanism and a station. Watch at 0.1× or pause and use +1f for one control frame (${SUBSTEPS} physics steps). Toggle Cutaway to see the complete BEAN robot or expose its feed path. Dashed lines follow the shot channels. The thin trail shows the recent flight, including rebounds. The ball inherits velocity from chassis travel and rotation.</p>
+ <p>Select Mechanism and a station. Watch at 0.1× or pause and use +1f for one control frame (${sim.animated ? "one field update" : SUBSTEPS + " physics steps"}). Toggle Cutaway to see the complete BEAN robot or expose its feed path. Dashed lines follow the shot channels. The thin trail shows the recent flight, including rebounds. The ball inherits velocity from chassis travel and rotation.</p>
  <p>BEAN centerlines come from the working CAD. Rollers constrain the piece until release. 6328 uses separate CAD assemblies with inferred contact surfaces. Filler robots and the KitBots use estimated paths. Imported models inherit the chosen robot’s mechanism. Hood settings, feed speeds and shot spread are estimates.</p>
  ${key === "heist" ? "<p>Commanders square up before insertion. Downtown takes a flat panel, Uptown takes an angled panel and the Foothills receive a vertical panel from above. The rollers engage after about 8 inches of travel. The 24-inch, 2.75-pound panel has a half-inch web. Slot heights, pitch, lifts and pocket depths are estimates.</p>" : ""}
- <h3>Physics</h3>
+ <h3>Match settings</h3>
+ <p>With physics off, you can drive, practice and play full matches. The field runs at 60 Hz for steering, contact calls and scoring. Mechanisms follow timed paths. Timing, shot results and handling are approximate. Use full physics for design comparisons.</p>
+ <h3>Full physics</h3>
  <p>Rapier updates contacts, wheel forces and flying game pieces at ${physicsHz} Hz. Controllers and match rules run at 60 Hz. Braking slows each wheel before position hold engages. Drive force depends on the motors, wheel speed and carpet grip. Turning uses some of the same traction as acceleration and braking. Each pickup changes chassis mass and rotational inertia. Incoming pieces transfer momentum and shots produce recoil. Press the period key during play for loaded mass, speed, wheel force, slip, yaw rate, angular acceleration, inertia, angular momentum and torque. The match export includes the drive estimates. Balls bounce off the field, chassis, goal rims and one another. Release speed, aim, robot motion and recent impacts affect where a shot lands. Scoring requires a downward crossing of a goal opening. Clock time holds between auto and teleop while loose balls and shots keep moving.</p>
  <p>Mass, tire grip, ball response and launch dispersion are estimates. Bumpers and field solids use simplified shapes. Higher replay speeds can be limited by device performance. Some mechanisms follow prescribed tracks. Climbers use constrained motion after docking. Hook strength, grip failure under load and cable elasticity are not simulated. Coral uses a guided placement model. Calls are inferred from simulated geometry and motion. REBUILT uses teleop tower scoring. Hero Heist uses a 135-second match and a dimension-based field with estimated goal heights.</p>
  ${key === "rebuilt" ? "<p>Try the BUMP in Mechanism view at 0.1× speed. Each wheel follows the ramp independently. A fast approach can lift all four wheels. The robot coasts until traction returns. The readout shows airtime, rise, pitch and roll. The model estimates tire compliance, damping and center of mass. The collision box follows chassis height and yaw, with no rollover simulation.</p>" : ""}
@@ -1884,7 +1902,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         rows = [];
       $("#run").disabled = true;
       $("#results").innerHTML = "";
-      $("#series").textContent = "Loading physics…";
+      $("#series").textContent = "Preparing matches…";
       worker = new Worker("series.js", { type: "module" });
       worker.onerror = () => {
         $("#series").textContent = "Series interrupted. Try a smaller run.";
@@ -1892,6 +1910,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         worker.terminate();
       };
       const input = {
+        physics: preferences.physics,
         hopperFirst: hopperFirst.checked,
         game: key,
         selection,

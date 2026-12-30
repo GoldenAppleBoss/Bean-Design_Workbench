@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=a48b05e7497a"><style>
+<title>BEAN · Playground</title><link rel="stylesheet" href="style.css?v=630653e01e06"><style>
 header .r4b{display:none;padding:6px 10px;border:1px solid #87a8c5;border-radius:7px;text-decoration:none;font:600 12px system-ui;white-space:nowrap;color:inherit}
 header:has(#game option[value=beforecore]:checked) .r4b{display:inline-flex}
 header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
@@ -31,7 +31,7 @@ header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
   </div>
   <div id="upper"><select id="cam" aria-label="Camera"><option>Broadcast</option><option>Top</option><option>Orbit</option><option>Mechanism</option><option>Follow</option><option>Chase</option><option>Driver</option></select>
   <select id="track" aria-label="Follow station" hidden></select></div>
-  <div id="display"><button id="section" aria-pressed="true" title="Show the internal feed path" hidden>Cutaway</button><button id="stepFrame" title="Advance one control frame (two physics steps)" aria-label="Step one frame" hidden>+1f</button><button id="tags" title="Robot labels" aria-label="Robot labels" aria-pressed="true" data-icon="tag"></button><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="focus"></button></div>
+  <div id="display"><button id="section" aria-pressed="true" title="Show the internal feed path" hidden>Cutaway</button><button id="stepFrame" title="Advance one control frame" aria-label="Step one frame" hidden>+1f</button><button id="tags" title="Robot labels" aria-label="Robot labels" aria-pressed="true" data-icon="tag"></button><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="focus"></button></div>
   <div id="previewTools"><button id="r4Pair" title="Two floor pickups and moving Silo shots" hidden>Run two Seeds</button><button id="runMechanisms" title="Floor pickup, bubble shot, panel delivery and suction climb" hidden>Run mechanisms</button><button id="trioDemo" hidden>Three Onyx</button><button id="summitDemo" hidden>Traversal</button><button id="highDemo" hidden>Low to High</button><button id="climbDemo" hidden>Preview climb</button></div><div id="feed"></div>
   <div id="stat" hidden></div>
   <div id="toast" role="status" hidden></div>
@@ -44,6 +44,7 @@ header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
   <button class="primary" id="start" data-icon="play"><span>Start match</span></button>
   <button id="reset" data-icon="reset" aria-label="Reset match" title="Reset match"></button>
   <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+  <span id="setup-mode"></span>
   <div class="spacer"></div>
   <button id="coach" title="See what to change after a match">Coach</button>
   <button id="ghost" aria-pressed="false" title="Show a ghost that plays each action beside you">Ghost</button>
@@ -61,5 +62,5 @@ header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
  <div class="footer"><span id="source"></span><div class="spacer"></div><button id="inspectCad">Inspect CAD</button><button id="project">Robot page</button><button id="rosters">Rosters</button><button id="drivers">AI drivers</button><button id="models">Robot specs</button><button id="referee">Referee</button><button id="batch">Run series</button><button id="about">Rules &amp; models</button></div>
 </aside>
 <dialog id="modal"><div class="dtop"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div><article></article></dialog>
-<script type="module" src="launch.js?v=77e869e98604" data-replay="animation.js?v=244fb58de756" data-live="play.js?v=1666fc98a8e7"></script>
+<script type="module" src="launch.js?v=5a43bb7560d5" data-replay="animation.js?v=9c1db435ef70" data-live="play.js?v=afc447c0ac61" data-interactive></script>
 </body></html>

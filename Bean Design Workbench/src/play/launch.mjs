@@ -3,7 +3,9 @@
 import { readPreferences } from "./preferences.mjs";
 
 const config = document.querySelector("script[data-live][data-replay]").dataset;
-const live = readPreferences().physics;
+// Playground and practice always take controls. Only season analysis can
+// switch to the recorded viewer instead of computing new predictions.
+const live = "interactive" in config || readPreferences().physics;
 const url = new URL(live ? config.live : config.replay, document.baseURI);
 try {
   const player = await import(url.href);

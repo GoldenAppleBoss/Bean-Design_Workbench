@@ -61,6 +61,8 @@ function projectLinks(v) {
       )
       .join("");
   }
+  if (v.id === "bioturret-r4")
+    return '<a class="hub-action" target="_blank" rel="noopener" href="play/bioturret-r4/index.html">Assembly &amp; STEP</a>';
   if (v.id === "bioturret-fixed") return inspectLink(v.id);
   if (!v.project) return "";
   if (v.id === "summit")
@@ -146,7 +148,7 @@ export function families(Hub, Studio, lib, state) {
             ? "Dumper"
             : key === "biobean"
               ? "BioBean"
-              : n,
+              : key === "bioturret" ? "BioTurret" : n,
         game,
         d,
       );
@@ -210,6 +212,15 @@ export function families(Hub, Studio, lib, state) {
     description: "Rigid adapters in place of the turret · aims with the chassis",
     count: 2245,
     src: projectCover("bioturret-fixed"),
+  });
+  // Preserve the selected revision and saved version indices. R4B has
+  // its own assembly viewer and is also a playable beforeCore station.
+  if (lib["bioturret-r4"]) data.bioturret?.builtin.push({
+    id: "bioturret-r4",
+    label: "BioTurret R4B",
+    description: "Rotating transfer and shooter with a two-Seed exercise and moving Silo shots.",
+    count: 2431,
+    src: projectCover("bioturret-r4"),
   });
   data.biobean.builtin.push(
     {
@@ -505,6 +516,80 @@ export async function mount(host, { Hub, Studio, tab, glyph, toast, path }) {
       out.scrollIntoView({ block: "nearest" });
     } else toast(err.message);
   }
+  // Only load a second CAD cover when someone inspects a tile. Keep the
+  // version and destination stable even when the current model is an archive.
+  function showAlternate(card, version) {
+    if (!version.clips?.length || !version.src) return;
+    const [key, , title, cover, robot] = version.clips.find(c => c[4] !== "bioturret" || c[3] !== "bioturret") || version.clips[0];
+    const src = Hub.projectCover(robot === "bioturret" ? cover : key);
+    if (src === version.src) return;
+    const stage = card.querySelector(".rg-art");
+    const reveal = () => {
+      if (stage.dataset.loaded || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          document.documentElement.classList.contains("wb-reduce-motion")) return;
+      stage.dataset.loaded = "yes";
+      const next = new Image();
+      next.alt = "";
+      next.className = "rg-motion";
+      next.onload = () => {
+        const label = document.createElement("span");
+        label.className = "rg-detail";
+        label.textContent = title;
+        label.setAttribute("aria-hidden", "true");
+        stage.append(next, label);
+        stage.classList.add("has-motion");
+      };
+      next.onerror = () => delete stage.dataset.loaded;
+      next.src = src;
+    };
+    card.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") reveal();
+    });
+    card.addEventListener("focus", () => {
+      if (card.matches(":focus-visible")) reveal();
+    });
+  }
+  function layoutTools(scope) {
+    const tools = document.createElement("div");
+    tools.className = "rg-layout";
+    tools.setAttribute("role", "group");
+    tools.setAttribute("aria-label", "Project layout");
+    const key = "bean.project.layout." + scope;
+    const grid = $(".rg-grid");
+    const set = layout => {
+      grid.classList.toggle("rg-list", layout === "list");
+      for (const btn of tools.children)
+        btn.setAttribute("aria-pressed", String(btn.value === layout));
+    };
+    for (const [kind, label, path] of [
+      ["grid","Grid view","M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+      ["list","List view","M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"]
+    ]) {
+      const btn = document.createElement("button");
+      btn.value = kind;
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+      btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+      btn.onclick = () => {
+        set(kind);
+        try { localStorage.setItem(key, kind); } catch {}
+      };
+      tools.append(btn);
+    }
+    $(".rg-filters input").parentElement.append(tools);
+    let layout;
+    try { layout = localStorage.getItem(key); } catch {}
+    set(layout === "list" ? "list" : "grid");
+  }
+  // Keep full study notes in the version view. The grid gets one short
+  // description for each shipped project, independent of custom revisions.
+  const projectSummary = {
+    strata: "Four intake rollers and dual Limelight 4 mounts.",
+    biobean: "Recessed intake guides and two metered Seed pockets.",
+    bioturret: "Moving Silo shots with direct aim or lead.",
+    summit: "R2 intake and a covered six-Bubble magazine.",
+    dumper: "Twin kickers feed a four-wide drum.",
+  };
   function listing(scope = "mine") {
     const saved = browse[scope];
     let { term, filter } = saved;
@@ -519,6 +604,7 @@ export async function mount(host, { Hub, Studio, tab, glyph, toast, path }) {
    <div class="hub-tabs"><a data-scope="mine" href="#projects">My robots</a><a data-scope="models" href="#projects/models">Playground models</a></div>
    <div><input type="search" aria-label="Search robots" placeholder="Search robots and versions" value="${e(term)}"><select aria-label="Filter by game"><option value="">All games</option>${gameSelect(filter)}</select></div></div>
    <div class="rg-grid"></div><p class="rg-browser">${glyph("box")} Uploads, revisions and roster choices are stored in this browser.</p>`;
+    layoutTools(scope);
     const redraw = () => {
       $('[data-scope="' + scope + '"]').setAttribute("aria-current", "page");
       const match = Object.values(data)
@@ -538,11 +624,13 @@ export async function mount(host, { Hub, Studio, tab, glyph, toast, path }) {
           .map(([f, v]) => {
             const path = v === f.current ? f.id : "inspect/" + v.id;
             return `<a class="rg-card" href="#projects/${e(path)}"><div class="rg-art">${art(v)}</div><div class="rg-body">
-     <small>${e(gameName(f))}</small><h2>${e(f.name)}</h2><p>${e((v !== f.current && v.description) || f.description || v.description || v.label)}</p>
+     <small>${e(gameName(f))}</small><h2>${e(f.name)}</h2><p>${e(projectSummary[v.project] || (v !== f.current && v.description) || f.description || v.description || v.label)}</p>
      <div><span>${e(f.external ? "Playground" : v.label)}</span><b>${f.all.length} version${f.all.length === 1 ? "" : "s"} ${glyph("chevron")}</b></div></div></a>`;
           })
           .join("") ||
         '<div class="rg-empty" role="status">No robots match those filters. <button type="button" class="hub-action" id="clear-filters">Clear filters</button></div>';
+      if (scope === "mine")
+        all(".rg-card").forEach((card,i) => showAlternate(card, rows[i][1]));
       if ($("#clear-filters"))
         $("#clear-filters").onclick = () => {
           term =

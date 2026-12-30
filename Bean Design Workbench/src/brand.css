@@ -1,0 +1,129 @@
+/* Team BEAN 1833 web palette. Alliance colors and CAD materials stay local. */
+:root {
+ --bean-ink:#10242b; --bean-muted:#3e5862; --bean-teal:#1b97ad;
+ --bean-deep:#237f8f; --bean-band:#1a6573; --bean-tint:#eaf5f7;
+ --bean-line:#cfe1e5; --bean-orange:#f34732; --bean-rust:#b3321f;
+ --bg:#f6fafa; --rail:#eef6f7; --paper:white; --soft:var(--bean-tint);
+ --hover:#dceff2; --field:#fcfefe; --wash:#eef6f7; --ink:var(--bean-ink);
+ --muted:var(--bean-muted); --line:var(--bean-line); --strong-line:#abc8ce;
+ --accent:var(--bean-band); --accent-pale:#d4edf1; --action:var(--bean-band);
+ --on-action:#fff; --grid:#bed7dc; --blue:#1450b8;
+ --ease-out:cubic-bezier(.19,.76,.31,1);
+}
+:root[data-theme=dark] {
+ --bg:#0b181e; --rail:#0e2027; --paper:#132831; --field:#102229;
+ --soft:#19333d; --hover:#1e404b; --line:#29424c; --strong-line:#3d5b66;
+ --ink:#f4fbfc; --muted:#adc4cb; --wash:#10242b; --grid:#385a63; --glow:#24454f;
+ --accent:#78d8e6; --accent-pale:#16424d; --action:#83dce9; --on-action:var(--bean-ink);
+}
+html[data-theme=dark] #wb-settings-page {--faint:#9ebbc2;--action:#83dce9;--on-action:var(--bean-ink)}
+#rail .bean-brand img{border-radius:10px;box-shadow:none}
+#rail .bean-brand b{font-weight:810;letter-spacing:.014em}
+#rail .bean-brand small{font-size:11px;letter-spacing:.105em;font-weight:640}
+#rail #tabs button{position:relative;font-weight:500;border-radius:7px}
+#rail #tabs button.active{border-color:transparent;background:var(--accent-pale)}
+#rail #tabs button.active:before{content:"";position:absolute;inset:10px auto 10px 0;width:3px;border-radius:2px;background:var(--bean-orange)}
+#rail .nav-label{font-size:10.5px;font-weight:670;letter-spacing:.12em}
+body .bean-topbar,body.studio-open .bean-topbar{background:var(--rail)}
+body .bean-topbar .crumb{font-weight:550}
+body #wb-search{background:var(--field);border-color:var(--line)}
+body #wb-search:hover{border-color:var(--strong-line)}
+body #wb-search kbd{color:var(--muted)}
+html[data-theme=dark] body :is(button.wb-btn.primary,.btn.primary),
+html[data-theme=dark] body #studio button.st-btn.mint,
+html[data-theme=dark] #main .hub-action.primary,
+#main .hub-action.primary{background:var(--action);color:var(--on-action);border-color:transparent}
+#main .hub-action.primary:hover{filter:brightness(1.05)}
+#main .hub-head{align-items:center}
+body #wb-palette [aria-selected=true]{background:var(--accent-pale);color:var(--accent)}
+#main .rg .rg-filters .hub-tabs a[aria-current=page],#main .hub-switch .hub-tabs button[aria-pressed=true]{color:var(--accent);background:var(--accent-pale)}
+body :is(.hub-action,.wb-btn,.hub-tabs a,.hub-tabs button,#rail button,.topbar-right button,.pref-tile,.rg-layout button){
+ transition:border-color .14s,background-color .14s,color .14s,box-shadow .14s,transform .16s var(--ease-out)
+}
+#main .hub-action:not(:disabled):active,#wb-settings-page button:active{transform:translateY(1px)}
+#main .rg .rg-layout{display:flex;flex:none;gap:2px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+#main .rg .rg-layout button{display:grid;place-items:center;width:33px;height:31px;padding:0;border:0;border-radius:6px;color:var(--muted);cursor:pointer;background:transparent}
+#main .rg .rg-layout button:hover{background:var(--soft);color:var(--ink)}
+#main .rg .rg-layout [aria-pressed=true]{color:var(--accent);background:var(--accent-pale)}
+#main .rg .rg-filters:has(.rg-layout) input{width:clamp(154px,17vw,260px)}
+#main .rg .rg-filters :is(input,select):hover{border-color:var(--bean-teal)}
+#main .rg-grid .rg-card,#main .hub-reel{
+ border-radius:11px;transition:box-shadow .2s,border-color .2s,transform .24s var(--ease-out)
+}
+.rg-body{padding:15px 17px 13px}
+.rg-body small,.hub-reel-title small{color:var(--accent);font-size:11.5px;font-weight:610;letter-spacing:.008em}
+.rg-body h2{line-height:1.25;margin:1px 0}
+.rg-body p{line-height:1.52;margin-bottom:10px}
+.rg-body>div{padding-top:11px}
+.rg-body b{color:var(--accent)}
+.rg-body b svg{transition:translate .23s var(--ease-out)}
+.rg .rg-art:has(img[src*="/covers/"]){background:radial-gradient(ellipse at 50% 47%,#fff 0%,#eaf5f7 48%,#cfe1e5 100%)}
+.rg-card .rg-art>img{height:93%;width:93%;transition:opacity .21s,transform .38s var(--ease-out)}
+.rg-art .rg-motion{position:absolute;inset:3.5%;opacity:0}
+.rg-art .rg-detail{position:absolute;bottom:10px;left:11px;max-width:90%;background:#10242bee;color:white;font:560 11px/1.3 Inter,sans-serif;padding:5px 8px;border-radius:5px;transform:translateY(4px);opacity:0;transition:opacity .17s,transform .19s}
+.rg-list .rg-detail{display:none}
+#main .rg-grid.rg-list{grid-template-columns:minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#main .rg-list .rg-card{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;border:0;border-radius:0;padding:11px 16px;gap:18px;background:none}
+#main .rg-list .rg-card:first-child{border-radius:9px 9px 0 0}
+#main .rg-list .rg-card:last-child{border-radius:0 0 9px 9px}
+#main .rg-list .rg-card+.rg-card{border-top:1px solid var(--line)}
+#main .rg-list .rg-card:hover,#main .rg-list .rg-card:focus-visible{background:var(--soft);box-shadow:none}
+.rg-list .rg-card .rg-art{display:flex;height:78px;border-radius:6px}
+.rg-list .rg-body{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;align-items:center}
+.rg-list .rg-body h2{font-size:17px}
+.rg-list .rg-body :is(small,p,h2){grid-column:1;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;display:block;margin:0}
+.rg-list .rg-body>div{grid-column:2;grid-row:1/4;display:grid;justify-items:end;padding:0;border:0;margin:0;max-width:175px}
+.rg-list .rg-body>div span{max-width:100%}
+#main .hub-reel .hub-scene{background:radial-gradient(ellipse at 54% 40%,#305665,#10242b)}
+#main .hub-reel .hub-scene :is(i,img),#bean-learn .wb-path .wb-desc svg,#rail #tabs button svg,#wb-settings svg{transition:transform .3s var(--ease-out),color .15s,background-color .15s}
+#wb-settings-page .pref-display .pref-row{margin-top:14px;border-top:1px solid var(--line);padding-top:16px;padding-bottom:0}
+#wb-settings-page .pref-display .pref-row small{max-width:none}
+#wb-settings-page .pref-row:focus-within>span{color:var(--accent)}
+#wb-settings-page .pref-panel{border-radius:11px}
+#wb-settings-page #pref-mode-link{color:var(--accent)}
+html body #bean-learn.learn-welcome header{background:var(--bean-ink);color:white;border-top:0;margin-bottom:16px}
+html body #bean-learn.learn-welcome header :is(button,small){color:var(--bean-tint);background:transparent}
+html body #bean-learn.learn-welcome header button:hover{background:var(--bean-band);color:white}
+#bean-learn .welcome-work{margin-bottom:12px}
+#bean-learn button,#bean-learn nav button{transition:background-color .15s,border-color .15s}
+#bean-learn .wb-path:is(:hover,:focus-visible) .wb-desc svg{transform:translateX(3px)}
+#bean-learn .wb-path[data-do=inspect-f3] img{background:radial-gradient(ellipse at 50% 48%,white,var(--bean-line))}
+#bean-learn.learn-library{--panel:var(--bean-ink);--line:#33545f;--hot:#123039}
+#bean-learn.learn-library nav button[aria-current=true]{box-shadow:inset 3px 0 var(--bean-orange)}
+@media (max-width:700px) {
+ #main .rg-list .rg-card{grid-template-columns:82px minmax(0,1fr);padding:10px;gap:12px}
+ .rg-list .rg-card .rg-art{height:64px}
+ .rg-list .rg-body{display:flex;align-items:start;gap:2px;overflow:hidden}
+ .rg-list .rg-body :is(p,div span){display:none}
+ .rg-list .rg-body :is(h2,small){max-width:100%}
+ .rg-list .rg-body>div{display:block}
+ .rg-list .rg-body h2{font-size:15px}
+ #main .rg .rg-filters:has(.rg-layout)>div:nth-child(2){display:grid;grid-template-columns:1fr auto;width:100%}
+ #main .rg .rg-filters:has(.rg-layout) input{grid-column:1/-1;width:100%}
+ #main .rg .rg-layout button{width:39px;height:34px}
+ #main .rg .rg-filters:has(.rg-layout) .hub-tabs{gap:2px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not(.wb-reduce-motion) #main .rg-grid:not(.rg-list) .rg-card:is(:hover,:focus-visible),
+ html:not(.wb-reduce-motion) #main .hub-reel:is(:hover,:focus-visible){
+  border-color:var(--bean-teal);box-shadow:0 8px 22px #02161e21;transform:translateY(-3px)
+ }
+ html:not(.wb-reduce-motion) .rg-card:is(:hover,:focus-visible) .has-motion>img:first-child{opacity:0}
+ html:not(.wb-reduce-motion) .rg-card:is(:hover,:focus-visible) .has-motion :is(.rg-motion,.rg-detail){opacity:1;transform:none}
+ html:not(.wb-reduce-motion) .rg-card:is(:hover,:focus-visible) b svg{translate:2px}
+ html:not(.wb-reduce-motion) #main .hub-reel:is(:hover,:focus-visible) .hub-scene img{transform:scale(1.06)}
+ #main .hub-reel:is(:hover,:focus-visible) .hub-scene i{background:var(--bean-band);color:white;transform:scale(1.1)}
+ html:not(.wb-reduce-motion) #wb-settings:hover svg{transform:rotate(30deg)}
+ html:not(.wb-reduce-motion) #rail #tabs button:hover svg{transform:translateX(2px)}
+}
+html.wb-reduce-motion :is(.rg-card img,.hub-reel i,.wb-path *){transform:none!important}
+@media (prefers-reduced-motion:reduce){
+ body :is(.rg-card img,.hub-reel i,.wb-path *){transform:none!important}
+ body :is(.rg-card,.hub-action,.wb-path,.pref-tile,.hub-reel,#rail button){transition:none!important}
+}
+
+/* Opaque controls stay legible against both the model and the viewport grid. */
+#design .model-tools .camera,#design .model-floor .wb-btn{background:var(--paper);color:var(--ink)}
+#design .camera select{color:var(--ink)}
+#design .model-floor .wb-btn:hover{background:var(--soft);color:var(--accent)}
+:root:not([data-theme=dark]) #design summary{--aqua:#1a6573}

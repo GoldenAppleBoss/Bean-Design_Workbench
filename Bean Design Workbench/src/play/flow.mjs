@@ -127,7 +127,7 @@ export function newFuel(b, c, preload, from) {
           : from || [0.645, side, R];
   const [x, y, z] = xyz;
   c.ball = { x, y, z, vx: 0, vy: 0, vz: 0 };
-  if (b.hopper.dye && preload && n < 8) ringLoad(b, c, n);
+  if (!b.animated && b.hopper.dye && preload && n < 8) ringLoad(b, c, n);
   if (!preload) c.pick = { start: xyz, t: 0, y: clamp(side, -0.264, 0.264) };
 }
 export function fuelPos(c) {
@@ -179,7 +179,7 @@ const floor = (x) =>
   x > 0.298 ? 0.275 : 0.29972 + 0.168 * (clamp(x, -0.0254, 0.254) - 0.11684);
 const inbound = darwinPoints(0, 0),
   rackPath = remyPath(0, 0);
-function advancePick(c, b) {
+function advancePick(c, b, elapsed) {
   const q = c.pick,
     path = b.teamFuel
       ? b.teamFuel.guide
@@ -188,7 +188,7 @@ function advancePick(c, b) {
         : b.darwin
           ? inbound
           : cadPaths.dumper[0];
-  q.t += dt;
+  q.t += elapsed;
   const v = min(
       7,
       (q.t /
@@ -209,7 +209,37 @@ function advancePick(c, b) {
     c.ball.vz = b.f3 ? handoff[2] : 0.28;
   }
 }
-function substep(b, ax, ay, angular) {
+// Timed transfer through the real intake path, then a stable row layout.
+// No rotor, spring, pile or contact solve. A release still consumes
+// individual cargo through advanceCargo and each lane's cooldown.
+function animateHopper(b, free, enabled, dt) {
+  const h = b.hopper;
+  const lanes = b.turret ? 1 : b.teamFuel?.style === "twin" ? 2 :
+    b.teamFuel?.id === "omega26" ? 3 : 4;
+  h.candidates = [];
+  for (let i = 0; i < 4; i++) h.locks[i] -= dt;
+  const rows = max(2, Math.floor((h.front + 0.134) / D));
+  for (let i = 0; i < free.length; i++) {
+    const c = free[i], a = c.ball;
+    const row = Math.floor(i / 4), depth = row % rows;
+    const y = i < lanes && lanes < 4
+      ? (i - (lanes - 1) / 2) * 0.193
+      : laneY(i % 4);
+    const x = (b.f3 ? -0.034 : -0.106) + D * depth;
+    const z = min(h.crown - R, 0.278 + 0.02 * depth +
+      Math.floor(row / rows) * 0.131);
+    a.x = approach(a.x, x, dt * 2.3);
+    a.y = approach(a.y, y, dt * 1.8);
+    a.z = approach(a.z, z, dt * 1.7);
+    if (i < lanes && h.locks[i] <= 0 && abs(a.x - x) < 0.03) {
+      c.lane = i;
+      h.candidates.push(c);
+    }
+  }
+  h.rowTime = enabled && h.candidates.length ? h.rowTime + dt : 0;
+  h.highest = max(h.highest, h.crown);
+}
+function substep(b, ax, ay, angular, dt) {
   const ma = b.darwin || b.remy || b.teamFuel,
     base = b.teamFuel
       ? (x) => bedHeight(b.teamFuel.assembly, x)
@@ -223,11 +253,11 @@ function substep(b, ax, ay, angular) {
     run = b.wantFire || b.feeding || b.spinHold > 0.06;
   const free = [],
     enabled = run && b.spin > 0.55;
-  const staged = h.dye ? advanceRotor(b, dt, run) : null;
+  const staged = h.dye && !b.animated ? advanceRotor(b, dt, run) : null;
   for (let c of b.cargo) {
     if (c.passing || c.station != null || c.radial != null) continue;
     if (c.pick) {
-      advancePick(c, b);
+      advancePick(c, b, dt);
       continue;
     }
     free.push(c);
@@ -328,8 +358,6 @@ function substep(b, ax, ay, angular) {
     }
     b.deploy = clamp((top - h.angle) / (top - low), 0, 1);
   }
-  const obs = ma ? [] : constraints(h.angle),
-    hem = h.front - 0.0023 - R;
   // The hard shell is driven by the lift, not deformed by individual balls.
   const high = b.teamFuel?.id === "ripcurrent";
   const { net } = robotSpec(b.m),
@@ -355,6 +383,9 @@ function substep(b, ax, ay, angular) {
     : rim + stroke * fill * (2 - fill);
   if (!rigid)
     h.crown = approach(h.crown, cover, dt * (cover > h.crown ? 0.4 : 0.55));
+  if (b.animated) return animateHopper(b, free, enabled, dt);
+  const obs = ma ? [] : constraints(h.angle),
+    hem = h.front - 0.0023 - R;
   const limit = rigid ? h.crown - 0.026 : h.crown;
   const corner = b.teamFuel?.assembly.pivotY;
   let load = 0,
@@ -684,7 +715,8 @@ export function moveSystems(b, m) {
       ay = clamp(dy * cos(b.a) - dx * sin(b.a), -12, 12);
     const alpha = clamp((b.omega - h.lastW) * 60, -32, 32);
     if (liveF3(b)) frame = [ax, ay, alpha];
-    else for (let j = 0; j < 2; j++) substep(b, ax, ay, alpha);
+    else if (b.animated) substep(b, 0, 0, 0, sec);
+    else for (let j = 0; j < 2; j++) substep(b, ax, ay, alpha, dt);
     h.lastVx = b.vx;
     h.lastVy = b.vy;
     h.lastW = b.omega;

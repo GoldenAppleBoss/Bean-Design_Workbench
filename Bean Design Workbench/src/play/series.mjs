@@ -15,7 +15,9 @@ self.onmessage = async ({ data }) => {
   const { game, slots, models, seed, custom, count } = data;
   Object.assign(library, models);
   for (let i = 0; i < count; i++) {
-    const m = new Match(game, slots, (seed + i) >>> 0, custom, data.selection);
+    const m = new Match(game, slots, (seed + i) >>> 0, custom, data.selection, {
+      physics: data.physics,
+    });
     for (const b of m.bots)
       if (b.f3) b.hopper.hopperFirst = data.hopperFirst === true;
     if (m.auton.errors.length) {

@@ -30,6 +30,7 @@ import {
   inThroat,
   feedRPM,
   advancePickup,
+  feedStation,
   beamState,
   alignedSeed,
   sectionFits,
@@ -143,10 +144,11 @@ const aligned = (b) =>
 const onBarn = (b) =>
   b.s * b.x >= toe(b.s) - 0.452 && abs(b.y - offset(b.s)) < 2;
 export class BeforeCore {
-  constructor(g, slots, library, seed, custom, selection) {
+  constructor(g, slots, library, seed, custom, selection, physics = true) {
     Object.assign(this, {
       g,
       field: beforecore,
+      animated: !physics,
       key: "beforecore",
       seed,
       t: 0,
@@ -200,6 +202,7 @@ export class BeforeCore {
         a: face,
       };
       let b = {
+        animated: this.animated,
         i,
         m,
         team,
@@ -612,15 +615,15 @@ export class BeforeCore {
         mass: p.body.mass(),
       };
       const incoming = { ...initial, z: p.z, vertical: p.vz || 0 };
-      const passive = fresh
+      const passive = this.animated ? null : fresh
         ? start2910({
             ...incoming,
             tread: intakeTread2910(b),
             loadRecovery: true,
           })
         : startPassive(incoming);
-      if (fresh) passive.mounted2910 = true;
-      if (passive.status === "fault") continue;
+      if (fresh && passive) passive.mounted2910 = true;
+      if (passive?.status === "fault") continue;
       this.pieces.splice(this.pieces.indexOf(p), 1);
       this.physics.remove(p);
       const j = b.load;
@@ -916,6 +919,7 @@ export class BeforeCore {
       if (f.trail.length > 13) f.trail.shift();
       const state = (f.integrate || stepShot)(f, dt, this.imported);
       if (state === "flight") continue;
+      if (f.shot) f.shot.result = state;
       this.flights.splice(i, 1);
       if (state === "miss") {
         b.misses++;
@@ -1638,7 +1642,17 @@ export class BeforeCore {
           b.rpm = 0;
           continue;
         }
-        const state = advancePickup(b, dt, read);
+        let state;
+        if (this.animated) {
+          // The renderer samples pickPose from this same transport clock.
+          const f = b.acquiring;
+          f.age = travel(f.age, f.reverse ? 0 : pickTime(j), dt);
+          f.yaw = b.seedYaws[j] = travel(f.yaw, 0, dt * 6);
+          f.side = b.seedSides[j] = travel(f.side, 0, dt * 0.8);
+          b.seedCenters[j] = feedStation(f);
+          if (f.reverse && !f.age) state = "release";
+          else if (f.age === pickTime(j)) state = "seated";
+        } else state = advancePickup(b, dt, read);
         if (state === "seated") {
           b.acquiring = null;
           b.wait = 0;

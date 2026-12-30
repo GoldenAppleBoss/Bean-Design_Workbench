@@ -183,6 +183,7 @@ function trend(values) {
 export async function coach(app) {
   const { sim, esc, show, toast } = app,
     game = sim.key,
+    testLabel = sim.animated ? "Test with animated mechanisms" : "Test in full physics",
     { modal } = app;
   let all,
     tab = "match",
@@ -434,9 +435,9 @@ export async function coach(app) {
  ${M.climb ? `<dt>Climb</dt><dd>${plan.climb ? `Be at the climb with ${whole(plan.climb)} s left. It takes about ${secs(M.climb.secs)} and earns ${M.climb.pts}.` : "Keep scoring. The climb earned less than the cycles it replaced."}</dd>` : ""}
  </dl>
  <h3>What it should be worth</h3>
- ${games[game].name === "REBUILT" ? `<p>The loads and sharing rules come from full-physics matches between AI alliances. Your spots, pace and shooting come from your films. Press <b>Test in full physics</b> to measure this plan against your habits with the current lineup.</p>` : `<table class="compare"><tr><th>Points for your robot</th><th>Your habits</th><th>Ghost plan</th><th>Gain</th></tr>${scenes.map((k) => `<tr><td>${names[k]}</td><td>${whole(L.scenes[k].you)}</td><td>${whole(L.scenes[k].ghost)}</td><td>${signed(L.scenes[k].ghost - L.scenes[k].you)}</td></tr>`).join("")}</table>
+ ${games[game].name === "REBUILT" ? `<p>The loads and sharing rules come from full-physics matches between AI alliances. Your spots, pace and shooting come from your films. Press <b>${testLabel}</b> to measure this plan against your habits with the current lineup.</p>` : `<table class="compare"><tr><th>Points for your robot</th><th>Your habits</th><th>Ghost plan</th><th>Gain</th></tr>${scenes.map((k) => `<tr><td>${names[k]}</td><td>${whole(L.scenes[k].you)}</td><td>${whole(L.scenes[k].ghost)}</td><td>${signed(L.scenes[k].ghost - L.scenes[k].you)}</td></tr>`).join("")}</table>
  <p class="note">Estimates from a fast model of your pace, spots and shooting. ${L.held ? `Averaged over all six stations of your ${L.held > 1 ? L.held + " newest matches" : "newest match"}, which it did not learn from.` : "Averaged over other stations in the same matches. Drive four or more for a fair test."} For your own driving the model was off by ${L.error.toFixed(1)} points per match.${Math.abs(L.scenes.film.ghost - L.scenes.film.you) < L.error ? " <b>The gain is smaller than that error, so treat it as unproven.</b>" : ""}</p>`}
- <div class="row"><button id="watchGhost" class="primary">Watch the ghost drive ${short(last.i)}</button><button id="prove">Test in full physics</button></div>
+ <div class="row"><button id="watchGhost" class="primary">Watch the ghost drive ${short(last.i)}</button><button id="prove">${testLabel}</button></div>
  <output id="proof" role="status"></output>
  <p class="note">The test plays the current lineup twice with each plan, on the same seeds. AI drives your seat both times. It can take several minutes.</p>`;
     $("#watchGhost").onclick = () => {
@@ -458,7 +459,7 @@ export async function coach(app) {
     const out = $("#proof"),
       done = [];
     $("#prove").disabled = true;
-    out.textContent = "Loading physics…";
+    out.textContent = "Preparing matches…";
     const jobs = [0, 1].flatMap((k) =>
       [M.habit, plan].map((p, ghost) => ({ seed: app.seed + k, ghost, p })),
     );
@@ -481,6 +482,8 @@ export async function coach(app) {
         if (data.ready) {
           w.postMessage({
             game,
+            physics: !sim.animated,
+            hopperFirst: sim.bots.some((b) => b.hopper?.hopperFirst),
             selection: app.selection,
             models: library,
             custom: app.custom,
@@ -506,7 +509,7 @@ export async function coach(app) {
         $("#prove").disabled = false;
       };
     };
-    // Leave cores for the page. Each match is a full physics world.
+    // Leave cores for the page while comparison matches run.
     for (let k = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 2)); k--; ) next();
   }
 

@@ -19,13 +19,13 @@ const CadProjects=(()=>{
   ['lowline','Lowline','Hero Heist','Level storage and a fixed-angle shooter.','lowline',363]
  ]
  const clips=[
-  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27finish2'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
-  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27finish2'},'Live',"Inspect the lift, pitch and release at the lower level."],
-  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27finish2'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
-  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27finish2'},'Live',"Check the transfer into the Classifier."],
-  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27finish2'},'Live',"Follow the gripper at the top of the Cave."],
-  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27finish2'},'Live',"Inspect the hooks and lift at the low bar."],
-  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27finish2'},'Live',"Follow the climb between bars."],
+  ['strata-intake','BEAN Onyx v27','Ring pickup','strata','strata',{url:'play/Onyx-27.html?run=intake&field=1&v=27finish3'},'Live',"Follow the crystal from ground contact to the handoff. Try an offset drop or reverse the transfer."],
+  ['strata-low','BEAN Onyx v27','Cave L1','strata','strata',{url:'play/Onyx-27.html?run=low&field=1&v=27finish3'},'Live',"Inspect the lift, pitch and release at the lower level."],
+  ['strata-high','BEAN Onyx v27','Cave L2','strata','strata',{url:'play/Onyx-27.html?run=high&field=1&v=27finish3'},'Live',"Follow the upper placement and watch the clearances around the gripper."],
+  ['strata-slot','BEAN Onyx v27','Classifier','strata','strata',{url:'play/Onyx-27.html?run=slot&field=1&v=27finish3'},'Live',"Check the transfer into the Classifier."],
+  ['strata-gem','BEAN Onyx v27','Gemstone','strata','strata',{url:'play/Onyx-27.html?run=gem&field=1&v=27finish3'},'Live',"Follow the gripper at the top of the Cave."],
+  ['strata-climb','BEAN Onyx v27','Low climb','strata','strata',{url:'play/Onyx-27.html?run=climb&field=1&v=27finish3'},'Live',"Inspect the hooks and lift at the low bar."],
+  ['strata-summit','BEAN Onyx v27','Traversal','strata','strata',{url:'play/Onyx-27.html?run=summit&field=1&v=27finish3'},'Live',"Follow the climb between bars."],
   ['bio-intake','BioBean v6.7','Ground intake','biobean','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=pair&auto=1'},'3.54 s','Follow two Seeds from the rigid pickup through the fixed receiver into separate metered pockets.'],
   ['bio-score','BioBean v6.7','Silo scoring','biobean-launch','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=seed&auto=1'},'3.58 s','Raise the rear cassette from 4° to 37° and follow the Seed out of the flywheels.'],
   ['bio-door','BioBean v6.7','Barn Door scoring','biobean-stowed','biobean',{url:'play/inspect.html?inspect=biobean&rev=6.7&run=door&auto=1'},'1.82 s','Reverse the front belts while holding the second Seed in the rear pocket.'],

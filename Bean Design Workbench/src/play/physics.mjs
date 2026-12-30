@@ -42,7 +42,6 @@ await R.init();
 export const SUBSTEPS = 2,
   physicsHz = 60 * SUBSTEPS;
 const G = 9.81,
-  sub = 1 / physicsHz,
   step = 1 / 60,
   { sin, cos, abs, hypot, PI, sqrt } = Math;
 const vec = (x, y, z = 0) => ({ x, y, z });
@@ -88,9 +87,13 @@ export class Physics {
     this.impacts = new Map();
     // Keep drive and swept scoring at 120 Hz. Bound work on dense fuel piles.
     const [solver, ccd] = match.field.solver || [5, 4];
-    w.timestep = sub;
-    w.numSolverIterations = solver;
-    w.maxCcdSubsteps = ccd;
+    // Animation mode keeps a single contact pass for the field and bumpers.
+    // Controllers and officials still run on the exact same 60 Hz clock.
+    this.substeps = match.animated ? 1 : SUBSTEPS;
+    this.interval = step / this.substeps;
+    w.timestep = this.interval;
+    w.numSolverIterations = match.animated ? 2 : solver;
+    w.maxCcdSubsteps = match.animated ? 1 : ccd;
     this.queue = new R.EventQueue(true);
     this.vehicles = new Map();
     this.ballBodies = new Map();
@@ -266,6 +269,10 @@ export class Physics {
           .setCollisionGroups(group),
         body,
       );
+    if (this.m.animated) {
+      add(C.cylinder(panelHalf, panelRadius).setRotation(up), pieceKg.panel);
+      return;
+    }
     // Open three-spoke wheel. The gaps, thin rim and knob all participate in contacts.
     for (let i = 0; i < 18; i++) {
       const a = (i * PI) / 9;
@@ -317,8 +324,8 @@ export class Physics {
     }
     // Interpolate the commanded carriage pose over the control interval.
     // Applying the entire stroke in the first substep would double its speed.
-    if (part < SUBSTEPS - 1) {
-      const t = 1 / (SUBSTEPS - part),
+    if (part < this.substeps - 1) {
+      const t = 1 / (this.substeps - part),
         last = c.translation(),
         rot = c.rotation();
       for (const k of ["x", "y", "z"])
@@ -341,6 +348,17 @@ export class Physics {
     p.z = p.z || (panel ? panelHalf : r) + 0.0004;
     p.vz = p.vz || 0;
     p.r = r;
+    if (this.m.animated && (p.type === "fuel" || p.type === "bubble")) {
+      // Loose balls use floor coordinates. Returns and shots follow a sampled
+      // arc with the actual launch velocity instead of creating rigid bodies.
+      p.animated = true;
+      if (!shot && (p.z > r + 0.001 || p.vz || p.vx || p.vy)) {
+        p.origin = [p.x, p.y, p.z];
+        p.velocity = [p.vx, p.vy, p.vz];
+        p.age = 0;
+      }
+      return p;
+    }
     let body = (p.body = this.world.createRigidBody(
       Body.dynamic()
         .setTranslation(p.x, p.y, p.z)
@@ -359,6 +377,20 @@ export class Physics {
       if (p.type === "crystal") {
         body.setEnabledRotations(false, false, true, true);
         body.enableCcd(true);
+        if (this.m.animated) {
+          this.world.createCollider(
+            C.cylinder(0.0254, r)
+              .setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 })
+              .setMass(mass)
+              .setFriction(mu)
+              .setRestitution(e)
+              .setCollisionGroups(ballGroup),
+            body,
+          );
+          this.ballBodies.set(body.handle, p);
+          if (!p.vx && !p.vy && p.z < 0.027) body.sleep();
+          return p;
+        }
         // Open CRYSTAL bore. Adjacent capsule centerlines meet at their endpoints.
         // Balance the radial error between the middle and the ends of every chord.
         // A 20-sided approximation bounds this error to 0.71 mm on both surfaces.
@@ -383,7 +415,8 @@ export class Physics {
         if (!p.vx && !p.vy && p.z < 0.027) body.sleep();
         return p;
       }
-      const shape = p.type === "seed" ? C.capsule(0.05334, r) : C.ball(r);
+      const shape = p.type === "seed" ? C.capsule(0.05334, r)
+        : p.type === "coral" ? C.cylinder(pipeHalf, r) : C.ball(r);
       if (p.type === "coral" && p.staged) {
         body.setRotation(
           { x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 },
@@ -392,7 +425,7 @@ export class Physics {
         body.setTranslation(vec(p.x, p.y, pipeHalf + 0.0001), false);
       }
       if (p.type === "seed" || p.type === "coral") p.q = body.rotation();
-      if (p.type === "coral") {
+      if (p.type === "coral" && !this.m.animated) {
         // Twelve facets around a hollow bore. The body has the mass and
         // rotational inertia of a pipe, with open ends for rim contacts.
         for (let i = 0; i < 12; i++) {
@@ -461,6 +494,7 @@ export class Physics {
     }
   }
   motor(b, disabled, part) {
+    const sub = this.interval;
     if (!part) {
       syncPayload(b);
       b.tickVX = b.vx;
@@ -680,7 +714,9 @@ export class Physics {
       r = hypot(dx, dy) || 0.01;
     // Aim deeper into the opening for shallow entry angles. The ball
     // must clear the front lip before descending to the recessed sensor.
-    const lead = isSummit(b)
+    // An animated bubble has no rim to deflect it into a recessed pocket.
+    // Aim at the actual sensor plane for a clean crossing.
+    const lead = this.m.animated ? 0 : isSummit(b)
       ? summitLead(b, p)
       : b.type === "bubble"
         ? pitch < 0.68 && p.z > 1
@@ -692,7 +728,7 @@ export class Physics {
     dx += (dx / r) * lead;
     dy += (dy / r) * lead;
     const slope = Math.tan(pitch),
-      h = p.z - z;
+      h = p.z - z - (this.m.animated ? this.m.field.sensorDrop || 0 : 0);
     // Invert the linear drag model, including translation and omega cross r at the exit.
     let lo = 0.033,
       hi = 2.4,
@@ -703,7 +739,7 @@ export class Physics {
       T = (lo + hi) / 2;
       I = coast(drag, T);
       D = hypot(dx - ux * I, dy - uy * I);
-      if (D * slope + uz * I - (G * (T - I)) / drag - G * step * T * 0.12 > h)
+      if (D * slope + uz * I - (G * (T - I)) / drag - (this.m.animated ? 0 : G * step * T * 0.12) > h)
         lo = T;
       else hi = T;
     }
@@ -880,6 +916,27 @@ export class Physics {
     p.y = x.y;
     p.z = x.z;
   }
+  // Closed form of the launcher's drag approximation. Check the same
+  // swept goal opening as live shots, so poor aim still results in misses.
+  animateBall(p) {
+    const drag = materials[p.type][4], t = p.age, d = coast(drag, t);
+    const [x, y, z] = p.origin, [vx, vy, vz] = p.velocity;
+    p.x = x + vx * d;
+    p.y = y + vy * d;
+    p.z = z + vz * d - G * (t - d) / drag;
+    const decay = Math.exp(-drag * t);
+    p.vx = vx * decay;
+    p.vy = vy * decay;
+    p.vz = vz * decay - G * d;
+  }
+  stopBall(p) {
+    p.x = clamp(p.x, -this.m.g.x + p.r, this.m.g.x - p.r);
+    p.y = clamp(p.y, -this.m.g.y + p.r, this.m.g.y - p.r);
+    p.z = p.r;
+    p.vx = p.vy = p.vz = 0;
+    p.fromHub = false;
+    p.origin = null;
+  }
   loose(f) {
     let m = this.m,
       p = {
@@ -890,15 +947,20 @@ export class Physics {
         r: f.r,
         free: true,
       };
-    if (f.type === "algae")
-      p.body
-        .collider(0)
-        .setRestitutionCombineRule(R.CoefficientCombineRule.Max);
-    this.read(p);
-    p.body.enableCcd(p.type === "algae");
-    p.body.setSoftCcdPrediction(p.type === "algae" ? 0 : 0.046);
-    this.ballBodies.set(p.body.handle, p);
-    f.body = null;
+    if (f.animated) {
+      Object.assign(p, { animated: true, x: f.x, y: f.y });
+      this.stopBall(p);
+    } else {
+      if (f.type === "algae")
+        p.body
+          .collider(0)
+          .setRestitutionCombineRule(R.CoefficientCombineRule.Max);
+      this.read(p);
+      p.body.enableCcd(p.type === "algae");
+      p.body.setSoftCcdPrediction(p.type === "algae" ? 0 : 0.046);
+      this.ballBodies.set(p.body.handle, p);
+      f.body = null;
+    }
     m.pieces.push(p);
     if (!f.feed) {
       f.b.misses++;
@@ -910,8 +972,17 @@ export class Physics {
       w = this.world;
     this.impacts.clear();
     this.pairs.clear();
-    for (let part = 0; part < SUBSTEPS; part++) {
-      const final = part === SUBSTEPS - 1;
+    if (m.animated) {
+      for (const p of m.pieces) {
+        if (!p.animated || !p.origin) continue;
+        p.age += step;
+        this.animateBall(p);
+        if (p.z <= p.r) this.stopBall(p);
+      }
+    }
+    const sub = this.interval;
+    for (let part = 0; part < this.substeps; part++) {
+      const final = part === this.substeps - 1;
       for (const b of m.bots) {
         this.motor(b, disabled, part);
         if (b.carried) this.panelContact(b, part);
@@ -919,8 +990,16 @@ export class Physics {
       w.step(this.queue);
       this.steps++;
       if (this.mines) for (const p of m.pieces) containMine(p);
-      for (const b of m.bots) this.sync(b, final);
-      sampleContacts(this, disabled, part, SUBSTEPS);
+      for (const b of m.bots) {
+        this.sync(b, final);
+        if (this.substeps === 1) {
+          // The follow camera interpolates through the midpoint of each tick.
+          b.midX = (b.tickX + b.x) / 2;
+          b.midY = (b.tickY + b.y) / 2;
+          b.midA = b.tickAngle + wrap(b.a - b.tickAngle) / 2;
+        }
+      }
+      sampleContacts(this, disabled, part, this.substeps);
       this.queue.drainContactForceEvents((e) => {
         const a = this.vehicles.get(e.collider1()),
           b = this.vehicles.get(e.collider2());
@@ -937,7 +1016,8 @@ export class Physics {
         if (f.type === "seed" || f.direct || f.type === "panel") continue;
         const { x, y, z } = f;
         f.age += sub;
-        this.read(f);
+        if (f.animated) this.animateBall(f);
+        else this.read(f);
         if (!part && m.ticks % 2 === 0) {
           f.trail.push([x, y, z]);
           if (f.trail.length > 6) f.trail.shift();

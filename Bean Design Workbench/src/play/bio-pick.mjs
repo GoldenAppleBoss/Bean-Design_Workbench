@@ -272,7 +272,7 @@ export function advanceSeed(b, j, dt) {
     ((front - rear) * dt) / transferTime,
   );
   // Check the split again between shots and on a cancelled transfer.
-  if (s !== next && Math.max(s, next) > -0.03 && Math.min(s, next) < 0.042) {
+  if (!b.animated && s !== next && Math.max(s, next) > -0.03 && Math.min(s, next) < 0.042) {
     let at = s;
     while (at !== next) {
       at = travel(at, next, 0.001);

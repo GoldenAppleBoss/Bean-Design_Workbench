@@ -4,15 +4,15 @@ import { interviews } from "./interviews.mjs";
 import { readings } from "./readings.mjs";
 import { bioFiles } from "./bio-ui.mjs";
 import { ratings, pushLimit, pieceKg } from "./drive.mjs";
-import { tariffs, label } from "./referee.mjs";
+import { tariffs, label, holdWarningTicks, clearTicks } from "./referee.mjs";
 import { library, station, short } from "./engine.mjs";
 
 const official = {
   beforecore:
     "The referee checks the opposing start line, Seed limits, Barn access, endgame interference and coordinated blockades. A pin exceeding 15 s triggers an egregious-play warning.",
-  reef: "The referee checks auto contact, possession, the one-defender limit, blockades, reef and barge access, cage interference and dislodged trough coral. A pin over 3 s costs a minor, then a major every 3 s. Clear by 1.83 m for over 3 s.",
+  reef: "The referee checks auto contact, possession, the one-defender limit, blockades, reef and barge access, cage interference and dislodged trough coral. A pin over 3 s costs a minor, then a major every 3 s.",
   rebuilt:
-    "G403 covers auto crossings and contact. G404 checks repeated manual targeting. G405 covers deliberate ejections. G407 uses the bumper position at release. G408 checks catches directly from a hub. Fuel scores at the hub exit, with a 3 s grace window after deactivation. G413 checks sustained expansion. G418 calls a minor after 3 s of pinning and a major every 3 s thereafter. Move 1.83 m from the start or separate by 1.83 m to pause the count. Playground resets it after 1.5 s clear. The published rule specifies over 3 s. G419 covers coordinated blockades, including both bumps or both trenches. G420 protects tower contact during the last 30 s and grants an airborne climber Level 3.",
+    "G403 covers auto crossings and contact. G404 checks repeated manual targeting. G405 covers deliberate ejections. G407 uses the bumper position at release. G408 checks catches directly from a hub. Fuel scores at the hub exit, with a 3 s grace window after deactivation. G413 checks sustained expansion. G418 calls a minor after 3 s of pinning and a major every 3 s thereafter. The published reset requires more than 3 s of clearance. G419 covers coordinated blockades, including both bumps or both trenches. G420 protects tower contact during the last 30 s and grants an airborne climber Level 3.",
   heist:
     "G04 covers auto contact across midfield. G11 calls a technical foul for a pin against a barrier or third robot lasting over 3 s. G12 covers blockades. G14 protects Home and the Collector throughout play and the Tower in the final 20 s. G15 and G21 check possession and launches.",
   crystal:
@@ -33,6 +33,7 @@ export function guide(m) {
   return (
     '<p class="note">' +
     official[m.key] +
+    "</p><p>Playground warns after 1.5 s of continuous holding. Move at least 6 ft (1.83 m) bumper to bumper to pause the count. Stay outside for 1.5 s to clear it. Returning early resumes the count." +
     "</p><p>" +
     label(m, false) +
     " +" +
@@ -52,48 +53,83 @@ export function calls(m) {
  <details><summary>How calls work</summary>${guide(m)}<p class="note">Calls use positions, contacts and timing. The simulator estimates intent from motion. Inspection, damage and human conduct require evidence outside the field simulation.</p></details></div>`;
 }
 
-// Use real time so that calls remain legible even at 16× playback. Queue
-// simultaneous calls, but keep a single, click-through card on the field.
+// Keep the driver's hold in view when AI robots are pinned elsewhere.
+// Among simultaneous holds, prioritize the most urgent active count.
+function currentHold(m, player) {
+  if (m.disabled || m.done || m.demo) return;
+  let selected, rank = Infinity, soonest = Infinity;
+  for (const p of m.ref.pins.values()) {
+    if (p.ticks < holdWarningTicks) continue;
+    const priority = p.b.i === player ? 0 : p.v.i === player ? 1 : 2;
+    const remaining = p.separated ? Infinity : p.next - p.ticks;
+    if (priority < rank || (priority === rank && remaining < soonest)) {
+      selected = p;
+      rank = priority;
+      soonest = remaining;
+    }
+  }
+  return selected;
+}
+
+function holdRow(m, p) {
+  const clearing = p.separated > 0,
+    repeat = p.next > 181 && m.key !== "beforecore",
+    active = Number.isFinite(p.next);
+  const title = clearing ? "Clearing" : active ? "Hold warning" : "Hold called";
+  const instruction = clearing
+    ? "Stay 6 ft apart"
+    : !active
+      ? "Exit the 6 ft zone"
+      : m.key === "beforecore"
+        ? "Card in"
+        : repeat ? "Next penalty in" : "Penalty in";
+  const icon = clearing
+    ? "M9 8l-4 4 4 4M15 8l4 4-4 4M2 5v14M22 5v14"
+    : "M12 3 2 21h20L12 3ZM12 10v4m0 3v.1";
+  return `<div class="ref-row ref-hold${clearing ? " ref-clear" : ""}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg>
+    <span><small>${title} · ${short(p.b.i)} → ${short(p.v.i)}</small><b>${instruction}</b></span>
+    ${clearing || active ? '<strong class="ref-clock" role="timer" aria-live="off"></strong>' : ""}
+  </div>`;
+}
+
+// Show queued awards in real time for legibility at 16× playback. Keep
+// the live pin in the same card, timed only by the referee's control ticks.
 export function refereeDisplay(node) {
-  let match,
-    cursor = 0,
-    until = 0,
-    last = "",
-    shown = null;
-  const paint = (html, id) => {
-    if (last === id) return;
-    last = id;
-    node.innerHTML = html;
-  };
-  return (m, now = performance.now()) => {
-    if (match !== m) {
+  let match, cursor, shown, until, last, clock;
+  return (m, now = performance.now(), player = -1) => {
+    if (match !== m || (m.demo && last)) {
       match = m;
-      cursor = 0;
-      until = 0;
-      shown = null;
-      last = "";
+      cursor = until = 0;
+      shown = last = clock = null;
       node.replaceChildren();
     }
     if (m.demo) return;
-    const queued = m.penalties.length - cursor;
-    if (queued > 0 && (!shown || now >= Math.min(until, shown.start + 1450))) {
-      const f = m.penalties[cursor++];
-      shown = { f, start: now };
+    if (
+      cursor < m.penalties.length &&
+      (!shown || now >= Math.min(until, shown.start + 1450))
+    ) {
+      shown = { f: m.penalties[cursor++], start: now };
       until = now + 3550;
     }
-    if (shown && now < until) {
-      const f = shown.f;
-      paint(
-        `<div class="ref-card ref-team${f.team}">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2h2v1c5-3 8 4 15 0v11c-7 4-10-3-15 0v8H4z"/></svg>
-    <span><small>${severity(m, f)} · ${f.rule} · ${stations(f)}</small><b>${f.reason}${protection(f)}</b></span>
-    <strong class="award${f.credit}">${credit(f)}</strong>
-   </div>`,
-        "penalty" + f.id + ":" + f.endFloor,
-      );
-    } else {
-      shown = null;
-      paint("", "empty");
+    if (now >= until) shown = null;
+    const f = shown?.f, p = currentHold(m, player);
+    const id = (f ? f.id + ":" + f.endFloor : "") +
+      (p ? `/${p.b.i}:${p.v.i}:${p.next}:${!!p.separated}` : "");
+    if (id !== last) {
+      last = id;
+      const award = f ? `<div class="ref-row ref-team${f.team}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2h2v1c5-3 8 4 15 0v11c-7 4-10-3-15 0v8H4z"/></svg>
+        <span><small>${severity(m, f)} · ${f.rule} · ${stations(f)}</small><b>${f.reason}${protection(f)}</b></span>
+        <strong class="award${f.credit}">${credit(f)}</strong>
+      </div>` : "";
+      node.innerHTML = award + (p ? holdRow(m, p) : "");
+      clock = p && node.querySelector(".ref-clock");
+    }
+    if (clock) {
+      const ticks = p.separated ? clearTicks(m.key) - p.separated : p.next - p.ticks;
+      const value = Math.max(0.1, ticks / 60).toFixed(1) + " s";
+      if (value !== clock.textContent) clock.textContent = value;
     }
   };
 }

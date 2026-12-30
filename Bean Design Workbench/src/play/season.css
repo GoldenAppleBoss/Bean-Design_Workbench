@@ -46,3 +46,12 @@ progress{accent-color:var(--accent)}
  #weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  nav{gap:0 12px}
 }
+
+/* Keep the result tables quiet, highlight the current week and primary action. */
+:root{--bg:#f6fafa;--paper:white;--ink:#10242b;--muted:#3e5862;--line:#cfe1e5;--soft:#eaf5f7;--accent:#1a6573;--wash:#d4edf1;--on:#fff;--link:#1450b8}
+:root[data-theme=dark]{--bg:#0b181e;--paper:#132831;--ink:#f4fbfc;--muted:#adc4cb;--line:#33515c;--soft:#19333d;--accent:#83dce9;--wash:#16424d;--on:#10242b;--link:#91ddea}
+:is(button,input,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#weeks button:not(.on):enabled:hover{border-color:var(--accent);background:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+ button,select,a{transition:border-color .14s,background-color .14s,color .14s}
+}

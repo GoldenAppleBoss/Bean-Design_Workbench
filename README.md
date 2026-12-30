@@ -35,7 +35,9 @@ Choose **Driver practice**, then **Begin practice**. Start empty on Red 1 and sc
 
 The drill uses a fixed start and an active red hub throughout. The results describe simulated driving. Validate timing and handling on the physical robot.
 
-## Choose a playback mode
+## Set up your workspace
+
+In **Robots & projects**, choose a grid for comparing CAD silhouettes or a list for scanning versions. The Workbench remembers each catalog layout in this browser. Hover over a project or focus it with the keyboard to preview a mechanism where a second view is available. Opening the project still takes you to the selected revision. Reduced motion keeps covers still.
 
 Open **Settings** from the gear in the top bar or the welcome screen. Changes save in the current browser for this site address. Reopen a viewer to use new rendering or playback preferences.
 
@@ -46,10 +48,16 @@ Open **Settings** from the gear in the top bar or the welcome screen. Changes sa
 | High (default) | Inspect CAD and practice driving | 1,536 px |
 | Ultra | Review small details on a capable GPU | 2,048 px |
 
-The preset changes the displayed geometry and rendering resolution. It leaves the source CAD, measurements, collision model and physics time step intact.
+**Advanced tessellation and shading** refines curved parts and material highlights in supported 3D views. Switch it off to keep the original mesh and simpler lighting. Low always uses the original mesh. Display settings leave CAD exports, dimensions and collision geometry intact.
 
-- **Physics on** runs live motion studies and interactive matches. Use this mode for driver practice, lineup changes and new simulation results.
-- **Physics off** plays animated CAD poses and recorded trajectories. Playground and Simulation switch to eight 12-second field replays across five games. Choose a recording and robot, scrub the timeline, or change speed and loop playback. These clips illustrate earlier runs and cannot validate a modified robot.
+### Drive in either mode
+
+Open **Playground**, pick a game and select a station button in the lineup or use the **Watch AI** menu. Click **Start match**. Your robot follows its autonomous route before you take over in teleop. Open **Controls** for the selected game. For a short drill, choose **Driver practice** from Welcome or Settings.
+
+- **Physics on** uses detailed mechanism and game-piece solvers. Use it to investigate a design or run new season projections.
+- **Physics off** keeps live driving, six-robot matches, practice, scoring and the referee. Chassis contacts run at 60 Hz. Mechanisms use timed animation and game pieces follow simplified paths. Rebounds, indirect contacts and handling are approximate. CAD studies use animated poses or recorded trajectories. The separate **Simulation** page plays eight saved field runs across five games. **Drive match** opens Playground with the selected robot.
+
+A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robots’ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
 
 Set the starting match camera, robot labels and performance overlay in Playground preferences. The inspector shares its view and playback defaults with Settings. Studio units, appearance and reduced interface motion are also adjustable. **Restore defaults** preserves saved robots, design runs and lineups.
 

@@ -5,11 +5,11 @@
  const q=s=>document.querySelector(s)
  const sections=[
  ['Workspace',[
- ['settings','Settings','Choose a graphics preset and switch physics on for live driving or off for recorded field replays and animated CAD.','Choose defaults for the inspector, match camera, playback and Studio. They apply the next time you open a viewer.','Does restoring defaults remove designs?','No. Restore defaults affects preferences only. They are saved per browser and site address.'],
- ['projects','Robots & projects','Filter robots by game, then open a row for its design history and assembly.','Use New concept to start an editable design. My concepts returns to your saved work.','Why is a robot missing?','Clear the game filter. Look in My concepts for designs you made yourself.'],
+ ['settings','Settings','Choose graphics quality, smoother surfaces and detailed physics. Both physics modes support driving, practice and full matches.','Choose defaults for the inspector, match camera, playback and Studio. They apply the next time you open a viewer.','Does restoring defaults remove designs?','No. Restore defaults affects preferences only. They are saved per browser and site address.'],
+ ['projects','Robots & projects','Choose grid or list view. Hover or focus a robot to preview its motion where available. Select it for version history and CAD.','Use New concept to start an editable design. My concepts returns to your saved work.','Why is a robot missing?','Clear the game filter. Look in My concepts for designs you made yourself.'],
  ['concepts','My concepts','Open a saved design to work on it in Studio.','Duplicate a design before testing changes. Export the copy before switching browsers.','Where are my edits?','Return in the same browser profile. A shared page address does not carry your local designs.'],
  ['animations','Animations','Choose a robot and a motion. Read the starting conditions before you play it.','Watch the handoff between mechanisms. Replay and change one available setting at a time.','Is every clip a simulation?','Some clips illustrate motion through poses. Look for reported physical inputs and measured results before drawing conclusions.'],
- ['playground','Playground','Search for Driver practice or choose it on Welcome for a 30-second Dumper F3 drill. For a full match, choose a game and check both alliances.','Choose Begin practice. Drive with WASD, hold F to collect and hold Space to shoot from the red zone. Retry to compare runs. For a match, focus the field before driving.','Why are my keys doing nothing?','Close any menus, click inside the game and check the active control scheme.'],
+ ['playground','Playground','Search for Driver practice or choose it on Welcome for a 30-second Dumper F3 drill. For a match, pick a game, select your station in the lineup and press Start match. Both physics modes support driving.','Choose Begin practice. Drive with WASD, hold F to collect and hold Space to shoot from the red zone. In a match, AI runs auto. Drive when teleop begins.','Why are my keys doing nothing?','Choose a driving station instead of Watch AI. Close any menus and focus the field. A hold warning appears after 1.5 seconds of restraint. Stay at least 6 ft away for 1.5 seconds to clear it.'],
  ['beforecore','beforeCore','Open the game window and check the available teams and controls.','Play one match first. Change a single selection for a useful rematch.','How do I get back?','Exit fullscreen first, then choose Playground in the Workbench.'],
  ['simulation','Simulation','Choose the game and teams to test, then start a simulation.','Compare repeated outcomes with the same settings before changing the roster.','Why do results vary?','Match outcomes depend on the teams and simulated events. Use several trials and record the settings.'],
  ['rosters','Team rosters','Open the roster for the intended game and inspect the assigned robots.','Compare one changed slot at a time in Playground.','Why does a robot look different?','Check the active game and which model is assigned to the slot.'],
@@ -92,11 +92,11 @@
  }
  function article(){
   let [id,title,a,b,faq,answer]=selected;const box=dlg.querySelector('article')
-  if(!physicsOn()&&['playground','simulation','beforecore'].includes(id)){
+  if(!physicsOn()&&id==='simulation'){
    a='Choose a recorded game and robot. Drag the timeline to review a play or change the playback speed.'
-   b='This is a saved run. Enable Physics simulation in Settings and reopen the page to test a new lineup or drive.'
-   faq='Why are driving controls hidden?'
-   answer='Physics is off. Playback shows earlier results without running a new match.'
+   b='This is a saved run. For new season projections, turn on physics and reopen Simulation. You can drive a full match in Playground in either mode.'
+   faq='Can I drive with physics off?'
+   answer='Yes. Open Playground, choose a station and start the match. Only the season report uses saved field runs.'
   }
   box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page →'):'')+button('nextTopic','Next guide')
   box.scrollTop=0
@@ -113,18 +113,19 @@
   change('@#recording','Choose a recording','Select a different recording. These are saved field positions and scores from a previous run.'),
   change('@#robot','Track a robot','Switch seats to follow a different robot. The ring identifies it on the field.'),
   type('@#scrub','Inspect the play','Scrub the timeline to a different point in the run.'),
-  press('@#roll','Control playback','Play or pause the recording. Turn physics on in Settings for live driving.')]
+  press('@#roll','Control playback','Play or pause the recording. Open Playground to drive with either physics setting.')]
  const lessons={
  settings:[
   read('.pref-presets','Choose a graphics preset','Select a preset or focus the group to review it. Low reduces GPU work. High keeps the original display quality.'),
-  read('input[name=physics]','Choose how motion runs','Tap to locate Physics simulation. With physics off, field pages show recordings and CAD shows animation. This step leaves the switch unchanged.'),
-  read('#pref-mode-link','Try your settings','Find the link to the driving drill or recorded run. After the tour, use it to try this mode.'),
+  read('input[name=advanced]','Check surface detail','This switch controls smoother curves and highlights separately from the graphics preset. Low preserves the original triangles.'),
+  read('input[name=physics]','Choose how motion runs','Tap to locate Physics simulation. Turn it off to drive with animated mechanisms. Turn it on for detailed motion and new season projections.'),
+  read('#pref-mode-link','Try your settings','Use this link after the tour to drive a 30-second drill in either mode.'),
   read('input[name=edges]','Set CAD defaults','Identify the edges switch. The inspector also shares projection, color and playback defaults.'),
   read('.pref-reset','Restore preferences','Find Restore defaults. A confirmation protects your choices. Designs and runs stay saved.')],
  projects:[filterGame,change('select[aria-label="Filter by game"]','Bring back the catalog','Choose All games again so you can search across seasons.'),type('input[aria-label="Search robots"]','Find a revision','Type Lowline in the robot search. Check the revision on the card before opening it.'),catalog],
  concepts:[read('.hub-row','Recognize a saved concept','Focus the highlighted concept using Tab. Check its name before opening a working copy.'),press('button[onclick*="home"]','Move into Studio','Choose Open Studio. Use the concept list to switch designs before you duplicate or export one.')],
  animations:[change('#motion-filter','Pick a robot','Change the robot filter. The list now shows only the available motions for that robot.'),press('.hub-reel','Run a motion','Open the highlighted clip. Use Help on that page for the controls specific to the motion.')],
- playground:[change('@#game','Choose a field','Switch games to load another field. Its scoring rules and available robots change together.'),change('@#cam','Choose a viewpoint','Change the camera to see the field from a different perspective.'),press('@#tags','Identify the teams','Toggle the labels to see which robot belongs to each alliance.'),change('@#player','Choose a driver','Switch the controlled player. Check its position before driving.'),change('@#rate','Slow the action','Change playback speed to inspect a close handoff or collision.'),press('@#home','Recover the view','Use the camera home control to frame the action again.')],
+ playground:[change('@#game','Choose a field','Switch games to load another field. Its scoring rules and available robots change together.'),change('@#cam','Choose a viewpoint','Change the camera to see the field from a different perspective.'),press('@#tags','Identify the teams','Toggle the labels to see which robot belongs to each alliance.'),change('@#rate','Slow the action','While watching AI, change the speed to inspect a handoff. If you are driving, switch to Watch AI first.'),change('@#player','Choose a driver','Select a station to take control. Driving runs at normal speed in both physics modes.'),press('@#home','Recover the view','Use the camera home control to frame the action again.')],
  simulation:[change('@#game','Set the rules','Change the game. The available designs follow the selected season.'),change('@#design','Choose your design','Switch the robot under test. Keep its partners fixed for a fair comparison.'),change('@#first','Choose a partner','Change the first partner and note which role it fills.'),change('@#second','Test a weaker lineup','Change the second partner to check how the team performs with a different alliance.'),change('@#rounds','Set the sample size','Change the number of rounds. More rounds help distinguish recurring performance from a lucky match.'),change('@#skill','Set driver skill','Adjust skill before projecting the season. Keep the seed fixed when comparing runs.')],
  runs:[press('details summary','Understand the handoff','Toggle How agents work to review what leaves the browser and what comes back.'),press('button[onclick*="create"]','Prepare the first pass','Open New brief. No task is submitted when you open this form.')],
  create:[press('details summary','Review the constraints','Toggle the first checklist. Keep mandatory limits separate from design preferences.'),read('[name="title"]','Identify the game','Focus the title field. Use a descriptive season and game name when you fill this in.'),read('[name="goal"]','Define success','Focus the goal field. Describe measurable outcomes before committing to a layout.'),read('[name="constraints"]','Record hard limits','Focus the constraints field. Include the actual shop, schedule and size limits. Review the whole brief before export.')],
@@ -204,7 +205,7 @@
  lessons.add=[read('[name=label]','Revision label','Focus the version label. Use a distinct name for each mechanical change.'),read('[name=notes]','Revision notes','Focus the notes field. Document how this assembly differs from the previous one.'),read('[name=visible]','Roster visibility','Tap the visibility control to identify where the new version will appear. Practice leaves its value unchanged.')]
  const startCard=(page,title,body)=>[page,'',title,body,'intro']
  const playbackLessons=(id)=>{
-  if(!physicsOn()&&['playground','simulation','beforecore'].includes(id))return replayGuide
+  if(!physicsOn()&&id==='simulation')return replayGuide
   if(!physicsOn()&&id==='retention')return [press('#q-play','Play or pause','Review the recorded braking test.'),type('#q-t','Scrub the recording','Move the slider to review recorded ball positions.')]
   if(!physicsOn()&&Hub.clips.some(c=>c[0]===id))return [...lessons[id].slice(0,3),press('@#reviewDock button[data-act=play]','Play or pause','Control the animation without running the contact solver.')]
   return lessons[id]
@@ -229,9 +230,8 @@
   if(physicsOn())return overview
   return overview.flatMap(step=>{
    if(step[0]==='playground'&&!step[1])return [
-     startCard('playground','Follow a recorded match','Physics is off. Follow six robots and scrub through an earlier run. Enable physics in Settings for live matches.'),
-     ...course('playground',replayGuide.slice(0,2)),...course('simulation',replayGuide.slice(2))]
-   if(['simulation','playground'].includes(step[0]))return []
+     startCard('playground','Drive with animated mechanisms','Try a different camera and toggle station labels. You can play the full match here. Then review a saved game in Simulation.')]
+   if(step[0]==='simulation')return step[1]===lessons.simulation[1][0]?course('simulation',replayGuide):[]
    return [step]
   })
  }
@@ -494,7 +494,7 @@
    '<div class="welcome-features">'+
    card('pivot','<span id="arm-preview"></span>','Test a concept','Change the frame length and catch a clearance issue mid-swing.')+
    card('inspect-f3',image(cover),'Inspect CAD','Orbit Dumper F3, isolate parts and measure the intake.')+
-   card('practice',image('assets/practice-red1.png'),physicsOn()?'Driver practice':'Field replay',physicsOn()?'Take the controls of Dumper F3 and score 5 fuel in 30 seconds.':'Watch a recorded Dumper F3 cycle. Enable physics in Settings to drive.')+
+   card('practice',image('assets/practice-red1.png'),'Driver practice','Take the controls of Dumper F3 and score 5 fuel in 30 seconds.')+
    '</div><div class="welcome-work">'+art('change')+'<div><b>Design with an agent</b>'+
    '<p>Start with the game manual. Review priorities, then use the Codex skill to check geometry and simulations. '+skillLink+'</p></div>'+
    button('agent-steps','How it works')+'</div></div>'+

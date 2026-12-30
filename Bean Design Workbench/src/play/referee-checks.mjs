@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { Match } from "./engine.mjs";
 import { officiate, tariffs } from "./referee.mjs";
-for (const key of ["heist", "reef", "rebuilt"]) {
-  const m = new Match(key),
+for (const [key, physics] of ["heist", "reef", "rebuilt"].flatMap((game) => [
+  [game, true],
+  [game, false],
+])) {
+  const m = new Match(key, undefined, 1833, [], "random", { physics }),
     b = m.bots[0],
     v = m.bots[3];
   for (const q of m.pieces) m.physics.remove(q);
@@ -54,7 +57,7 @@ for (const key of ["heist", "reef", "rebuilt"]) {
   const before = m.penalties.length;
   for (let i = 0; i < 10; i++) m.physics.tick(true);
   assert.equal(m.penalties.length, before);
-  console.log(key, "solver pin, release, disabled and score attribution");
+  console.log(key, physics ? "full" : "animated", "pin, release, disabled and score attribution");
   m.dispose();
 }
 for (const key of ["heist", "reef", "rebuilt"]) {

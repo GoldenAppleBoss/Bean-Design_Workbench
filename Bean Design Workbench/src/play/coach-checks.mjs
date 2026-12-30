@@ -201,17 +201,17 @@ assert(L.plan.fill * L.M.cap > 20, "a 40-piece robot should not leave with 20");
 }
 console.log("Cycles, model, plan, defense, partners, review and import OK");
 
-// The real engine. The recorder must match it, and the pilot must score.
-{
+// The Coach pilot must drive, fire and record in either mechanism mode.
+for (const physics of [true, false]) {
   const slots = lineup("rebuilt");
   slots[3].coach = L;
-  const m = new Match("rebuilt", slots, 1833),
+  const m = new Match("rebuilt", slots, 1833, [], "random", { physics }),
     b = m.bots[3],
     rec = new Film();
   assert(b.pilot && !m.bots[0].pilot);
   for (const w of m.bots) if (w !== b) w.body.setEnabled(false);
   m.bots = [b, b, b, b, b, b].map((v, i) => (i === 3 ? b : { ...m.bots[i], x: 7 * (i < 3 ? -1 : 1), y: 3 }));
-  m.ticks = 25 * 60 + 180;
+  m.ticks = 25 * 60 + 180 - 1; // The pile check below advances one tick.
   m.t = 25;
   b.live = false;
   assert.equal(live(m, 3).others.length, 5);
@@ -229,6 +229,8 @@ console.log("Cycles, model, plan, defense, partners, review and import OK");
     m.physics.tick(false);
     rec.tick(m, 3);
   }
+  assert.equal(m.animated, !physics);
+  assert.equal(m.physics.steps, 840 * (physics ? 2 : 1));
   assert.equal(rec.frames.length, 70);
   assert.equal(rec.held[3], 840);
   assert(b.tries > 0, "pilot never fired, last action " + b.action);
@@ -240,6 +242,6 @@ console.log("Cycles, model, plan, defense, partners, review and import OK");
   Object.assign(m.bots[0], { x: 0, y: 0 });
   const away = defend(m, b);
   assert(away.release && away.x > 3 && b.cooldown > 4);
-  console.log("Pilot fired", b.tries, "in 14 s, film matches the engine");
+  console.log(physics ? "Physics" : "Animated", "pilot fired", b.tries, "in 14 s, film matches the engine");
   m.dispose();
 }

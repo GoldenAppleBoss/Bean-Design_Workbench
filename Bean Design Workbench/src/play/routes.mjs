@@ -117,7 +117,7 @@ export function autoMenu({ sim, seed, slots, custom, show, apply }) {
     if (!manual) mode = $("#program").value;
     seed = Number($("#routeSeed").value) >>> 0;
     $("#routeSeed").value = seed;
-    const m = new Match(key, slots, seed, custom, mode),
+    const m = new Match(key, slots, seed, custom, mode, { physics: !sim.animated }),
       a = m.auton;
     const label =
       key === "beforecore" && !a.errors.length
@@ -169,6 +169,7 @@ export function autoMenu({ sim, seed, slots, custom, show, apply }) {
       if (data.ready) {
         active.postMessage({
           rehearse: true,
+          physics: !sim.animated,
           hopperFirst: document.getElementById("hopperFirst")?.checked === true,
           game: key,
           slots,

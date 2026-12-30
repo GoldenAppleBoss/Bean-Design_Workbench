@@ -22,7 +22,11 @@ Sources include the [FIRST game manual](https://firstfrc.blob.core.windows.net/f
 | G419 | Two or more cooperating defenders close both trenches, both bumps or tower access on a side, isolate all opponents or isolate all remaining accessible loose fuel. Confirm closure for 0.75 seconds, then assess a major every three seconds while it continues. Passing traffic and independent collection are excluded. |
 | G420 | During the last 30 seconds, direct contact or simultaneous contact through the same fuel with a robot touching its own tower draws a major. A lifted victim receives at least Level 3 credit. |
 
-**Pin clear timing is a Playground setting.** The count pauses when the bumper gap reaches 72 inches or either robot moves that distance from the pin origin. The requested REBUILT reset is 1.5 seconds of continuous clearance. Published G418 specifies more than three seconds. Re-engaging too early resumes the count. If the pinning robot is pinned, its prior count ends.
+**Playground hold timing.** After 1.5 seconds of continuous restraint, the popup identifies both stations and counts down to the call. The penalty zone follows the restrained robot. The count continues until the shortest gap between the rotated bumper outlines reaches 6 ft (1.8288 m), even if both robots have traveled farther than that. The same popup then shows a separate 1.5-second clearing countdown. Returning early cancels the partial clear and resumes the penalty count. If the pinning robot is pinned, its prior count ends.
+
+Both countdowns use simulated time and stop when paused. The popup prioritizes your station when holds overlap, and queued penalty awards stay visible independently. This practice reset applies across all five games. Published G418 specifies more than three seconds of clearance.
+
+The match fixtures in `golden.json` reflect this timing. Short contacts used to keep a pin alive after 0.2 seconds. Requiring sustained restraint changes both the penalty ledger and when AI defenders back away. For example, Crystal Caverns seed 1833 no longer awards a pin at tick 7817. Run `node live-referee-checks.mjs` for the timing boundaries and `node golden.mjs "crystal 1833"` for that match.
 
 ## Hub counters
 

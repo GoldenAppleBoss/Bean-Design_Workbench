@@ -2,6 +2,8 @@
 
 The same 60 Hz referee receives AI and driver contacts. It groups continuous contact by robot pair and rule, tolerates three missing solver frames, and makes an independent check on each side of the pair. Paused, disabled and demonstration frames do not accumulate violations. A protected climb credit only supplies the difference between the protected value and what the robot actually earned.
 
+All Playground games share the [hold warning and clearing countdown](referee.md). Continuous restraint for 1.5 seconds triggers the warning. Drivers must separate the bumpers by at least 6 ft and maintain the gap for 1.5 seconds to reset the count. This simulator convention overrides game-specific reset times. Call thresholds and awards still depend on the selected game.
+
 ## 2025 REEFSCAPE
 
 The [FIRST game manual](https://firstfrc.blob.core.windows.net/frc2025/Manual/HTML/2025GameManual.htm) defines field zones in section 5.2 and contact rules in sections 7.4.1–7.4.4. The referee uses the 93.5-inch hexagon across flats and the 46-inch width across the Barge. G403 and G421 require the full bumper to clear the opposite edge. A second robot across that edge starts G421 immediately, followed by a major after each additional three seconds. G425 uses six feet for more than three seconds to reset the pin count.

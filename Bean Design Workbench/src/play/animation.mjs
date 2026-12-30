@@ -60,8 +60,8 @@ function mapMarkup(c) {
 }
 
 const styles = `
-#animation-screen{--paper:#fff;--strong-line:#c7cdd7;--ink:#141b24;--muted:#596574;--accent:#c74121;--action:#bf3c1b;--accent-pale:#fff0e9;--on-action:#fff;color-scheme:light}
-html[data-theme=dark] #animation-screen{--paper:#191c22;--strong-line:#424854;--ink:#f4f5f7;--muted:#a3adbb;--accent:#ff805d;--action:#ff805d;--accent-pale:#39261f;--on-action:#201108;color-scheme:dark}
+#animation-screen{--paper:#fff;--strong-line:#abc8ce;--ink:#10242b;--muted:#3e5862;--accent:#1a6573;--action:#1a6573;--accent-pale:#eaf5f7;--on-action:#fff;color-scheme:light}
+html[data-theme=dark] #animation-screen{--paper:#132831;--strong-line:#3d5b66;--ink:#f4fbfc;--muted:#adc4cb;--accent:#78d8e6;--action:#83dce9;--accent-pale:#16424d;--on-action:#10242b;color-scheme:dark}
 body#animation-screen{margin:0;min-height:0;height:100dvh;display:block;overflow:auto;color:var(--ink);background:var(--paper);font:14px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #animation-screen *{box-sizing:border-box}
 #animation-screen .replay{display:grid;grid-template-rows:auto minmax(170px,1fr) auto;min-height:100%;height:100%}
@@ -115,7 +115,8 @@ export function mountAnimation() {
       <div class="bar">
         <div><strong>Field replay</strong><small>Recorded motion · Physics off</small></div>
         <select id="recording" aria-label="Recording"></select>
-        <a class="settings" href="../#settings">Settings</a>
+        <a class="settings" id="drive" href="index.html">Drive match</a>
+        <a class="settings" id="open-settings" href="../#settings">Settings</a>
       </div>
       <div class="map">
         <div class="score"><b id="redTotal"></b>Alliance points<b id="blueTotal"></b></div>
@@ -139,7 +140,7 @@ export function mountAnimation() {
       </div>
     </div>`;
   const $ = id => document.getElementById(id);
-  const settings = document.querySelector("#animation-screen .settings");
+  const settings = $("open-settings");
   if (window.frameElement?.classList.contains("bean-playground")) {
     settings.href = window.parent.location.href.split("#")[0] + "#settings";
     settings.target = "_parent";
@@ -222,6 +223,7 @@ export function mountAnimation() {
     time = 0;
     floorIndex = -1;
     $("recording").value = clips.indexOf(clip);
+    updateDriveLink();
     $("robot").replaceChildren(...clip.robots.map(([,label],i) => new Option(name(i)+" · "+label,i)));
     $("robot").value = seat;
     $("phase").textContent = clip.exercise ? "Practice cycle" : "Autonomous";
@@ -229,8 +231,8 @@ export function mountAnimation() {
     $("drawing").innerHTML = mapMarkup(clip);
     $("drawing").setAttribute("aria-label", title(clip) + ". Overhead replay of six robots. Gold markers show groups of pieces and flights.");
     $("note").textContent = (fallback ? "Showing a sample lineup. " : "") +
-      "Gold dots show groups of pieces and flights. Turn on physics in Settings for " +
-      (simulation ? "live season projections." : "live driving and scoring.");
+      "Gold dots show groups of pieces and flights. " +
+      (simulation ? "Turn on physics for new season projections. Open Playground to drive in either mode." : "Open Playground to drive and score.");
     render();
   }
   $("recording").onchange = e => {
@@ -240,7 +242,14 @@ export function mountAnimation() {
     playing = pref.autoplay;
     open();
   };
-  $("robot").onchange = e => { seat = +e.target.value; draw(); };
+  function updateDriveLink() {
+    const drive = $("drive"), id = encodeURIComponent(clip.robots[seat][0]);
+    if (settings.target === "_parent") {
+      drive.target = "_parent";
+      drive.href = settings.href.split("#")[0]+"#playground/"+clip.game+"/"+id;
+    } else drive.href = "index.html?game="+clip.game+"&robot="+id;
+  }
+  $("robot").onchange = e => { seat = +e.target.value; updateDriveLink(); draw(); };
   $("loop").onclick = () => {
     loop = !loop;
     $("loop").setAttribute("aria-pressed",String(loop));

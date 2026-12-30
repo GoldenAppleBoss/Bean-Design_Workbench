@@ -33,7 +33,10 @@ export const label = (m, major) =>
     : major
       ? "Major"
       : "Minor";
-export const clearTicks = (key) => (key === "rebuilt" ? 90 : 181);
+// All Playground games use a 60 Hz control clock, independent of render
+// speed, pause, or the number of solver substeps in each control tick.
+export const holdWarningTicks = 90;
+export const clearTicks = () => 90;
 const feet6 = 1.8288;
 export function officials(m) {
   m.penalties = [];
@@ -245,15 +248,9 @@ function restraint(m, b, v, nx, ny) {
     p = {
       b,
       v,
-      bx: b.x,
-      by: b.y,
-      vx: v.x,
-      vy: v.y,
       ticks: 0,
       next: m.key === "beforecore" ? 901 : 181,
       separated: 0,
-      moved: 0,
-      absent: 0,
     };
     pins.set(key, p);
   }
@@ -272,31 +269,24 @@ function countPins(m) {
     }
     const held = p.held;
     p.held = false;
-    p.absent = held ? 0 : p.absent + 1;
-    // A brief shove alone should never initiate a count through the clear.
-    if (!held && (hh ? p.absent > 3 : p.ticks < 12)) {
+    // Require continuous restraint before a hold can survive loss of
+    // contact. A bump followed by driving side by side is not a pin.
+    if (!held && p.ticks < holdWarningTicks) {
       m.ref.pins.delete(id);
       continue;
     }
-    if (!hh) {
-      const apart = gap(b, v) >= feet6 - 1e-8;
-      const moved =
-        hypot(b.x - p.bx, b.y - p.by) >= feet6 - 1e-8 ||
-        hypot(v.x - p.vx, v.y - p.vy) >= feet6 - 1e-8;
-      p.separated = apart ? p.separated + 1 : 0;
-      p.moved = moved ? p.moved + 1 : 0;
-      const clear = max(p.separated, p.moved),
-        limit = clearTicks(m.key);
-      if (clear >= limit) {
-        m.ref.pins.delete(id);
-        continue;
-      }
-      if (clear) {
-        b.pinClear = max(b.pinClear, (limit - clear) / 60);
-        continue;
-      }
+    // The penalty zone follows the victim's oriented bumpers. Moving the
+    // pair together cannot clear it. Re-entry cancels any partial clear.
+    const limit = clearTicks(m.key);
+    p.separated = !held && gap(b, v) >= feet6 - 1e-8 ? p.separated + 1 : 0;
+    if (p.separated >= limit) {
+      m.ref.pins.delete(id);
+      continue;
     }
-    if (!held && hh) continue;
+    if (p.separated) {
+      b.pinClear = max(b.pinClear, (limit - p.separated) / 60);
+      continue;
+    }
     b.pinClock = max(b.pinClock, ++p.ticks / 60);
     if (p.ticks === p.next) {
       if (!bio)

@@ -68,11 +68,9 @@ const WorkbenchSettings = (() => {
     const shadow=profile.shadows?profile.shadowSize+" px match shadows":"Match shadows off";
     host.querySelector("#pref-detail").textContent="CAD "+profile.cadPixelRatio+"×  ·  Field "+profile.pixelRatio+"×  ·  "+shadow+"  ·  Antialiasing "+(profile.antialias?"on":"off");
     host.querySelector("#pref-mode").textContent=p.physics?
-      "Live physics runs in the inspector, Playground and Simulation. Driver practice accepts your controls.":
-      "CAD uses animated poses. Playground and Simulation show recorded field runs. Driving and new match results are paused.";
-    host.querySelector("#pref-mode-link").textContent=p.physics?"Open driver practice":"Watch a recorded run";
-    host.querySelector(".pref-live").disabled=!p.physics;
-    host.querySelector(".pref-live-note").hidden=p.physics;
+      "Drive with simulated mechanisms, test CAD motion and run new season simulations.":
+      "Drive full matches and practice with animated mechanisms. CAD uses animated poses and the season simulator shows recorded matches.";
+    host.querySelector("#pref-mode-link").textContent="Open driver practice →";
   }
   function render() {
     const holder=document.getElementById("view");
@@ -87,6 +85,7 @@ const WorkbenchSettings = (() => {
         </div>
         <div class="pref-panel pref-display">${title("display","Graphics quality")}
           ${graphics()}
+          ${toggle("advanced","Advanced tessellation and shading","Smooth curved parts and add highlights in 3D views. Low keeps the original mesh.")}
         </div>
         <div class="pref-columns">
          <div class="pref-column">
@@ -101,7 +100,6 @@ const WorkbenchSettings = (() => {
           </div>
           <div class="pref-panel">
            ${title("play","Playground")}
-           <p class="pref-live-note">Your match preferences will apply when physics is on.</p>
            <fieldset class="pref-live" aria-label="Live match preferences">
              ${select("camera","Starting camera",choices.camera,"Normal matches")}
              ${select("labels","Robot labels",[["auto","Automatic"],["on","Show"],["off","Hide"]])}

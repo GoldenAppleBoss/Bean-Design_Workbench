@@ -54,6 +54,7 @@ export class Match {
     seed = 1833,
     custom = [],
     selection = "random",
+    { physics = true } = {},
   ) {
     if (key === "beforecore") {
       const turret = ({ id }) => isBioTurret(library[id]?.mechanism || id);
@@ -65,10 +66,12 @@ export class Match {
         seed,
         custom,
         selection,
+        physics,
       );
     }
     Object.assign(this, {
       key,
+      animated: !physics,
       g: games[key],
       seed,
       t: 0,
@@ -102,6 +105,7 @@ export class Match {
         [pace, gain] = field.autoPace;
       return {
         i,
+        animated: !physics,
         m,
         team,
         s,
@@ -270,7 +274,7 @@ export class Match {
       !p.fromHub &&
       !p.pending &&
       !p.chute &&
-      (!p.body || p.z < 0.34) &&
+      ((!p.body && !p.animated) || p.z < 0.34) &&
       (p.team === b.team || p.team === -1) &&
       (!b.load || b.type === p.type) &&
       p.type === b.mode
@@ -365,7 +369,7 @@ export class Match {
       )
         return;
     }
-    if (p.body && !p.caught) {
+    if ((p.body || p.animated) && !p.caught) {
       if (b.type !== "panel" && !this.field.ownDeployGate && b.deploy < 0.82)
         return;
       const reach =
@@ -1243,7 +1247,7 @@ export class Match {
           x = y = 0;
         if (
           (p.source && d < this.field.sourceReach) ||
-          (p.body &&
+          ((p.body || p.animated) &&
             d < (b.mode === "panel" ? 0.94 : 0.8) &&
             Math.abs(wrap(a - b.a)) > 0.51)
         )

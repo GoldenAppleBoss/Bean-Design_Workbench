@@ -76,15 +76,23 @@ function setup(key = "rebuilt") {
 {
   const { m, b, w, v, run, touch, place } = setup();
   run(90, [touch]);
-  // Near release preserves the count. Travel by either robot starts
-  // the clock even if the two chassis are still close together.
+  // The six-foot boundary moves with the victim. Translating the pair
+  // together and separating only their centres cannot start a clear.
   b.x -= 0.8;
   run(30);
   assert.equal(b.pinClock, 2);
   b.x += 0.8;
+  b.y -= 1.83;
   v.y -= 1.83;
+  run(10);
+  assert.equal(b.pinClear, 0);
+  b.y += 1.83;
+  run(10);
+  assert.equal(b.pinClear, 0);
+  b.x -= 1.83;
   run(90);
   assert.equal(m.ref.pins.size, 0);
+  b.x += 1.83;
   v.y += 1.83;
   run(90, [touch]);
   const other = m.bots[4];
@@ -94,6 +102,102 @@ function setup(key = "rebuilt") {
   run(1, [{ b: other, v: b, nx: 1, ny: 0 }]);
   assert(!m.ref.pins.has(b.i * 6 + v.i));
   assert.equal(m.penalties.length, 0);
+  m.dispose();
+}
+function popup() {
+  return {
+    innerHTML: "",
+    timer: { textContent: "" },
+    querySelector(selector) {
+      assert.equal(selector, ".ref-clock");
+      return this.innerHTML.includes("ref-clock") ? this.timer : null;
+    },
+    replaceChildren() {
+      this.innerHTML = "";
+    },
+  };
+}
+for (const key of Object.keys(games)) {
+  const { m, b, v, touch, run } = setup(key);
+  // Keep REEFSCAPE out of both protected zones during contact.
+  if (key === "reef") {
+    b.x += 0.5;
+    v.x += 0.5;
+    b.y = v.y = 2.8;
+  }
+  const node = popup(), hud = refereeDisplay(node);
+  run(89, [touch]);
+  hud(m, 0);
+  assert.doesNotMatch(node.innerHTML, /Hold warning/);
+  run(100);
+  assert.equal(m.ref.pins.size, 0, key + " brief bump");
+  run(90, [touch]);
+  hud(m, 100);
+  assert.match(node.innerHTML, /Hold warning · R1 → B1/);
+  const initial = key === "beforecore" ? "13.5 s" : "1.5 s";
+  assert.equal(node.timer.textContent, initial);
+  hud(m, 30000); // Paused, no simulated time elapsed.
+  assert.equal(node.timer.textContent, initial);
+  run(key === "beforecore" ? 810 : 90, [touch]);
+  hud(m, 30001);
+  assert.equal(node.timer.textContent, "0.1 s");
+  run(1, [touch]);
+  hud(m, 30002);
+  assert.match(node.innerHTML, key === "beforecore" ? /Yellow card/ : /Pin over 3 s/);
+  assert.match(node.innerHTML, /Hold called|Next penalty in/);
+  b.x -= 1.8287;
+  run(10);
+  hud(m, 30003);
+  assert.doesNotMatch(node.innerHTML, /Clearing/);
+  b.x -= 0.0002;
+  run(1);
+  hud(m, 30004);
+  assert.match(node.innerHTML, /Clearing · R1 → B1/);
+  assert.match(node.innerHTML, key === "beforecore" ? /Yellow card/ : /Pin over 3 s/);
+  assert.equal(node.timer.textContent, "1.5 s");
+  run(44);
+  hud(m, 30005);
+  assert.equal(node.timer.textContent, "0.8 s");
+  b.x += 0.001;
+  run(1);
+  hud(m, 30006);
+  assert.equal(b.pinClear, 0);
+  assert.doesNotMatch(node.innerHTML, /Clearing/);
+  b.x -= 0.001;
+  run(89);
+  hud(m, 30007);
+  assert.match(node.innerHTML, /Clearing/);
+  run(1);
+  hud(m, 40000);
+  assert.equal(m.ref.pins.size, 0);
+  assert.doesNotMatch(node.innerHTML, /Clearing|Hold warning|Hold called/);
+  m.dispose();
+}
+{
+  const { m, w, touch, run, place } = setup();
+  const second = m.bots[4], node = popup(), hud = refereeDisplay(node);
+  place(w, 1, -1.8);
+  place(second, w.x + w.hx + second.hx, w.y);
+  w.requestX = 2;
+  second.barriers = [{ x: 1, y: 0 }];
+  run(20, [touch]);
+  run(90, [touch, { b: w, v: second, nx: 1, ny: 0 }]);
+  hud(m, 0);
+  assert.match(node.innerHTML, /R1 → B1/);
+  hud(m, 1, w.i);
+  assert.match(node.innerHTML, /R2 → B2/);
+  w.x -= 1.83;
+  w.a = Math.PI / 4; // Rotated corner is still inside the penalty zone.
+  run(1, [touch]);
+  hud(m, 2, second.i);
+  assert.doesNotMatch(node.innerHTML, /Clearing/);
+  w.a = 0;
+  run(1, [touch]);
+  hud(m, 3, second.i);
+  assert.match(node.innerHTML, /Clearing · R2 → B2/);
+  m.done = true;
+  hud(m, 4);
+  assert.equal(node.innerHTML, "");
   m.dispose();
 }
 for (const [y, name] of [
@@ -312,12 +416,7 @@ for (const [y, name] of [
   m.dispose();
 }
 {
-  const node = {
-    innerHTML: "",
-    replaceChildren() {
-      this.innerHTML = "";
-    },
-  };
+  const node = popup();
   const hud = refereeDisplay(node);
   for (const key of Object.keys(games)) {
     const { m, b, v, touch, run } = setup(key);
@@ -370,5 +469,5 @@ for (const [y, name] of [
   }
 }
 console.log(
-  "Checked 1.5 s clear, pins, blockades, tower credit, auto, launch, ejection, expansion, queue and read-only call history.",
+  "Checked all five hold warnings, 1.5 s clear, rotated hitbox, driver priority, blockades, tower credit, auto, launch, ejection, expansion, queue and read-only call history.",
 );

@@ -8,7 +8,7 @@ export const inspectorDefaults = Object.freeze({
   loop: false, auto: true, fit: true, tree: true, readouts: true,
 });
 export const defaults = Object.freeze({
-  graphics: "high", physics: true, camera: "Auto", labels: "auto", stats: false,
+  graphics: "high", advanced: true, physics: true, camera: "Auto", labels: "auto", stats: false,
   units: "in", reduceMotion: false,
 });
 export const choices = {

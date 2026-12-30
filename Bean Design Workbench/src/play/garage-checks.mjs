@@ -95,7 +95,12 @@ for (const id of Object.keys(library)) {
 const projectCovers = versions.filter((v) =>
   v.src?.startsWith("assets/robots/covers/"),
 );
-assert.equal(projectCovers.length, 47);
+assert.equal(projectCovers.length, 48);
+const r4 = listingVersion(data.bioturret, "mine", "R4B", library);
+assert.equal(r4.id, "bioturret-r4");
+assert.equal(r4.count, 2431);
+assert.equal(data.bioturret.current.id, "bioturret");
+assert.ok(r4.src.includes("/bioturret-r4.png?"));
 assert.equal(
   new Set(projectCovers.map((v) => v.src)).size,
   projectCovers.length,

@@ -36,7 +36,7 @@ export function registerF3(model) {
     throw Error("Dumper F3 requires its CAD and slide profile");
   assembly = model;
 }
-export const liveF3 = (b) => !!(b.f3 && b.m.id === "dumper" && assembly);
+export const liveF3 = (b) => !!(!b.animated && b.f3 && b.m.id === "dumper" && assembly);
 export const contactState = (b) => states.get(b.hopper);
 // Nominal range controller. A stationary 118 in, eight-piece fixture
 // brackets a working command at 1700–1800 rpm with the contact solver.

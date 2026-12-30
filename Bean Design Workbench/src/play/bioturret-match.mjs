@@ -1,6 +1,7 @@
 // beforeCore R2. World and robot frames use +Z up and SI units.
 // Delegate the field, clock, alliances, Barn and non-R2 robots to beforeCore.
 // R2 cargo never passes through the guided BioBean index or rear-shot state.
+import {animateTurret} from './animated-turret.mjs'
 import {BeforeCore} from './beforecore.mjs'
 import {facing,rollerReach,strokeAt,travel} from './bio-pick.mjs'
 import {syncPayload,transfer} from './drive.mjs'
@@ -167,7 +168,7 @@ export class TurretMatch extends BeforeCore{
   if(b.engaged)return
   const tracker=b.r2Tracker
   b.r2Hood=0;b.r2RPM=G.commandRpm
-  if(!b.fixed&&(b.r2Moving||b.r2.state==='fire'&&tracker.committed)){
+  if(!this.animated&&!b.fixed&&(b.r2Moving||b.r2.state==='fire'&&tracker.committed)){
    const motion={x:b.x,y:b.y,a:b.a,vx:b.vx,vy:b.vy,omega:b.omega,
     ax:(b.vx-(b.tickVX??b.vx))/dt,ay:(b.vy-(b.tickVY??b.vy))/dt}
    const cmd=trackShot(tracker,b.r2,motion,b.r2Goal)
@@ -176,7 +177,7 @@ export class TurretMatch extends BeforeCore{
   }else{
    tracker.plan=tracker.committed=null
   }
-  b.r2Retry=recoverMouth(b.r2,b.r2Reverse)
+  b.r2Retry=!this.animated&&recoverMouth(b.r2,b.r2Reverse)
   const retry=b.r2.recovery?.mode
   b.r2Stalled=retry==='stalled'
   if(retry)b.action=retry==='back'?'Regrip Seed':retry==='pull'?'Intake retry':
@@ -214,6 +215,7 @@ export class TurretMatch extends BeforeCore{
   BeforeCore.prototype.updateSeeds.call(this.stationView,impacts,disabled)
   for(const b of this.turretBots){
    if(b.engaged)continue
+   if(this.animated){animateTurret(this,b,disabled);continue}
    const r=b.r2,c=cos(b.a),s=sin(b.a)
    const ax=(b.vx-b.tickVX)/dt,ay=(b.vy-b.tickVY)/dt
    const start=r.time

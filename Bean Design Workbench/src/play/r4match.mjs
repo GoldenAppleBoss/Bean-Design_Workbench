@@ -1,5 +1,6 @@
 // BioTurret R4B, deployed geometry. One controller owns both pickups, the
 // differential receiver, three wheel drives and both releases for the match.
+import { animateTurret } from "./animated-turret.mjs";
 import { TurretMatch } from "./bioturret-match.mjs";
 import { facing, rollerReach, strokeAt, travel } from "./bio-pick.mjs";
 import { syncPayload, transfer } from "./drive.mjs";
@@ -489,6 +490,10 @@ export class R4Match extends TurretMatch {
     super.updateSeeds(impacts, disabled);
     for (const b of this.r4Bots) {
       if (b.engaged) continue;
+      if (this.animated) {
+        animateTurret(this, b, disabled, parkYaw);
+        continue;
+      }
       const r = b.r4,
         { h, pickup } = r;
       for (let i = 0; i < 2; i++) {
