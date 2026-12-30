@@ -1,15 +1,34 @@
 // Fast conditional forecasts. No scene, solver, cached matches or remote data.
 import model from "./pch-model.json" with {type:"json"};
 export const fittedWeight=model.weight;
-export function multiplier(weight,C,center=model.center){
+import rates from "./risk-fit.json" with {type:"json"};
+// C is an index. Risk and severity share its effect on the odds scale.
+// The shared weight controls how far each team departs from pooled odds.
+export function riskProfile(weight,C,center=model.center){
  if(!Number.isFinite(weight)||weight<0||weight>1)throw Error("Choose one history weight between 0 and 1.");
- return 1+weight*(center-C);
+ if(!Number.isFinite(C)||C<0||C>1||!(center>0))throw Error("Invalid history index.");
+ const x=Math.max(.01,C/center);
+ const adjust=(base,slope)=>{
+   const odds=base/(1-base)*Math.pow(x,slope*weight);
+   return odds/(1+odds);
+ };
+ const channel=t=>({prob:adjust(t.prob,.75),severity:adjust(t.severity,.5)});
+ return {event:channel(rates.event),match:channel(rates.match)};
 }
-export function priorMultiplier(weight,week,num){
+export function priorRisk(weight,week,num){
  const id=["gadal","gagwi","gacol","gaalb","gagai","gacmp"][week-1];
  const p=model.past["2026"+id+"-"+num];
  if(!p)throw Error("Missing pre-event estimate for "+num);
- return multiplier(weight,p.C,p.center);
+ return riskProfile(weight,p.C,p.center);
+}
+// Reconstruct a league-wide healthy baseline from historical averages.
+// This constant is identical for every team and independent of C.
+const referenceRecovery=1/((1-rates.event.prob*rates.event.severity)*(1-rates.match.prob*rates.match.severity));
+export function shock(channel,seed,num,salt){
+ const draw=stream(seed^Math.imul(num,0x9e3779b1)^salt);
+ if(draw()>=channel.prob)return 0;
+ const mu=channel.severity;
+ return mu+Math.min(mu,1-mu)*(draw()-draw());
 }
 import history from "./pch.json" with {type:"json"};
 import catalog from "./forecast-profiles.json" with {type:"json"};
@@ -106,11 +125,7 @@ export function drawField(c,r){
     const q=clip(t.q+noise(r)*t.sd*c.uncertainty);
     const drift=noise(r)*.026*c.uncertainty;
     const entry=team(c,t.num,t.num===1833?.82:q);
-    // One common weight. Every team, including the selected BEAN design,
-    // gets one adjustment before the first visit, never one per round.
-    const gain=multiplier(c.historyWeight,t.C);
-    entry.auto*=gain;
-    entry.pace*=gain;
+    entry.risk=riskProfile(c.historyWeight,t.C);
     field.set(t.num,{...entry,weeks:[...t.weeks],drift});
   }
   const bean=field.get(1833);
@@ -162,7 +177,7 @@ function tactics(side,c,r,forced){
   return {defender,target,press};
 }
 const stochastic=(x,r)=>floor(max(0,x)+r());
-function scoreSide(side,own,opp,c,r){
+function scoreSide(side,own,opp,c,r,matchSeed){
   const g=c.game,crystal=g==="crystal",reef=g==="reef",fuel=g==="rebuilt",seed=g==="beforecore";
   let move=0,coop=0,match=0,levels=0,slots=0,gem=0,auto=0,end=0,score=0,pieces=0;
   const tele=seconds(g);
@@ -172,17 +187,20 @@ function scoreSide(side,own,opp,c,r){
     const defense=opp.press*focus;
     const alive=r()<b.uptime;
     const leave=r()<.81+.18*b.q&&alive;
-    const starts=stochastic(b.auto,r);
+    const loss=b.risk?shock(b.risk.match,matchSeed,b.num,0x9a43):0;
+    const availability=(1-(b.eventLoss||0))*(1-loss);
+    const production=b.risk?availability*(c.recover===false?1:referenceRecovery):1;
+    const starts=stochastic(b.auto*production,r);
     const curve=b.num===1833&&c.fit?.samples;
     const scenario=r();
     const factor=c.calibrating&&b.num===1833?1:curve?response(curve,defense,scenario)/max(.01,curve[0].tele):1/(1+.58*defense);
     const rush=clip(b.accuracy-(curve||c.calibrating&&b.num===1833?0:.12*defense));
     const effort=i===own.defender&&own.press>0?.42:1;
-    const attempts=stochastic(tele*b.pace*b.form*effort*factor/b.cycle,r);
+    const attempts=stochastic(tele*b.pace*b.form*production*effort*factor/b.cycle,r);
     const mu=attempts*b.batch*rush;
     const made=stochastic(min(attempts*b.batch,max(0,mu+noise(r)*sqrt(mu*(1-rush)))),r);
     const a=alive?starts:0,n=alive?made:0,total=a+n;
-    const climb=r()<b.exit&&alive;
+    const climb=r()<b.exit*availability&&alive;
     const good=stochastic(total*(.57+.39*b.q),r);
     const high=stochastic(total*(.22+.65*b.q),r);
     const opening=leave?2:0;
@@ -209,7 +227,7 @@ function scoreSide(side,own,opp,c,r){
       initial=3*a;points=initial+3*n+bonus;
     }
     auto+=initial;score+=points;end+=bonus;pieces+=total;
-    results.push({auto:a,tele:n,points,pieces:total,defense,active:alive});
+    results.push({loss,auto:a,tele:n,points,pieces:total,defense,active:alive});
   }
   // Approximate color balance by drawing four available colors. Only
   // complete matched sets can earn sorting points.
@@ -231,7 +249,7 @@ function match(c,six,week,seed,forced){
     if(red.defender<0)red.defender=a.findIndex((b,i)=>i>0&&b.role==="Flex"&&r()<.4);
     red.press=red.defender<0?0:.35+.65*a[red.defender].q;
   }
-  const x=scoreSide(a,red,blue,c,stream(seed^654321)),y=scoreSide(b,blue,red,c,stream(seed^987654));
+  const x=scoreSide(a,red,blue,c,stream(seed^654321),seed),y=scoreSide(b,blue,red,c,stream(seed^987654),seed);
   if(c.game==="crystal"){
     x.score+=y.coop;y.score+=x.coop;
     const leader=x.coop!==y.coop?(x.coop<y.coop?x:y):x.score!==y.score?(x.score>y.score?x:y):r()<.5?x:y;
@@ -255,18 +273,27 @@ function prep(b,w,c,r){
 }
 export function event(c,field,w,seed,review){
   const r=stream(seed);
-  for(const b of field)prep(b,w,c,r);
+  for(const b of field){
+    b.eventLoss=b.risk?shock(b.risk.event,seed,b.num,0xc881):0;
+    b.badMatches=0;
+    b.alliancePoints=b.allianceAuto=b.allianceEnd=0;
+    prep(b,w,c,r);
+    b.rate*=1-b.eventLoss;
+  }
   const draws=review?.draws??schedule(field,c.rounds,r);
   for(const [i,six] of draws.entries()){
     const sides=match(c,six,w,seed+7919*i);
     if(review)review.scores.push(sides.map(s=>s.score));
     for(let j=0;j<(six.credit??6);j++){
       const t=six[j],s=sides[floor(j/3)],u=s.results[j%3];
+      t.alliancePoints+=s.score;t.allianceAuto+=s.auto;t.allianceEnd+=s.end;
       t.rp+=s.rp;t.wins+=s.win;t.points+=u.points;t.pieces+=u.pieces;
       if(u.defense>.2)t.defended++;
+      if(u.loss>0)t.badMatches++;
     }
   }
-  const pool=shuffle(field.slice(),r).sort((a,b)=>b.rp-a.rp||b.points-a.points);
+  const pool=shuffle(field.slice(),r).sort((a,b)=>b.rp-a.rp||
+    (c.game==="rebuilt"?b.alliancePoints-a.alliancePoints||b.allianceAuto-a.allianceAuto||b.allianceEnd-a.allianceEnd:b.points-a.points));
   pool.forEach((t,i)=>{t.rank=i+1;t.pick=t.points/c.rounds});
   const alliances=[];
   function draft(i){
@@ -308,7 +335,7 @@ export function event(c,field,w,seed,review){
     const idx=alliances.findIndex(a=>a.includes(t));
     const dp=round(22-18*(t.rank-1)/(field.length-1))+(idx<0?0:16-idx+min(30,5*wins[idx]));
     t.dp+=dp*(w===6?3:1);
-    if(t.num===1833)result={rank:t.rank,rp:t.rp/c.rounds,win:t.wins/c.rounds,
+    if(t.num===1833)result={eventLoss:t.eventLoss,badMatches:t.badMatches,rank:t.rank,rp:t.rp/c.rounds,win:t.wins/c.rounds,
       points:t.points/c.rounds,pieces:t.pieces/c.rounds,defended:t.defended/c.rounds,
       captain:+(alliances[idx]?.[0]===t),title:+(idx===champ||replacements[champ]===t),dp};
   }
@@ -325,7 +352,8 @@ export function simulate(c,index,stats){
     const result=event(c,teams.filter(t=>t.weeks.includes(w)),w,seed+w*65537);
     if(result)events.push(result);
     if(stats)for(const t of teams)if(t.weeks.includes(w)){
-      const row=stats[t.num]??={n:0,points:0,pieces:0,rp:0};
+      const row=stats[t.num]??={n:0,points:0,pieces:0,rp:0,events:0,badEvents:0,badMatches:0};
+      row.events++;row.badEvents+=+(t.eventLoss>0);row.badMatches+=t.badMatches;
       row.n+=c.rounds;row.points+=t.points;row.pieces+=t.pieces;row.rp+=t.rp;
     }
   }
@@ -414,7 +442,7 @@ export function prepare(c){
 }
 export function forecast(config,progress=()=>{}){
   const c={...base,...config};
-  multiplier(c.historyWeight,model.center);
+  riskProfile(c.historyWeight,model.center);
   if(!models[c.design]||models[c.design].game!==c.game||c.compare&&models[c.compare]?.game!==c.game||
     ![c.runs,c.first,c.second,c.rounds,c.seed].every(Number.isInteger)||c.first<1||c.second>5||c.first>=c.second||
     c.runs<1||c.runs>10000||c.rounds<6||c.rounds>24)throw Error("Check the game, robot, visit order and season count.");

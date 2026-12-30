@@ -25,13 +25,13 @@
 <label>Uptime %<input id="uptime" type="number" min="0" max="100" step="any" required></label>
 <label>Defense frequency<select id="pressure"><option value="0">Never</option><option value=".25">25%</option><option value=".45" selected>45%</option><option value=".75">75%</option><option value="1">Always</option></select></label>
 <label>Driver pace<select id="skill"><option value="0.8">Developing</option><option value="1" selected>Standard</option><option value="1.12">Fast</option></select></label>
-<label>Shared history weight<input id="historyWeight" min="0" max="1" step="any" type="number" value="1" required title="0 disables the adjustment. 1 uses the full fitted adjustment for every team."></label>
+<label>Shared history weight<input id="historyWeight" min="0" max="1" step="any" type="number" value="1" required title="0 uses pooled risks. 1 uses team history for both probability and severity."></label>
 <label>Team uncertainty<select id="uncertainty"><option value=".5">Lower</option><option value="1" selected>Standard</option><option value="1.5">Higher</option></select></label>
 <label>Event fields<select id="travel"><option value="1">Shuffle visits</option><option value="0">2026 template</option></select></label>
 <label>Quals per team<select id="rounds"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option></select></label>
 <label>Random seed<input id="seed" type="number" min="1" max="2147483647" value="1833" required></label>
 <label id="coop">Crystal strategy<select id="strategy"><option value="balanced">Pursue coop RP</option><option value="score">Prioritize scoring</option></select></label>
-</div><p>Cycle time represents effective throughput, including misses. Output retained applies an extra reduction. History weight applies to every team in the season. Compare 0 and 1 with the same seed to isolate its effect. Matchups use controlled strength levels. Robot inputs apply to the primary design. Compare with the same robot to test edits against its defaults. Both use the same driver pace and field settings.</p></details>
+</div><p>Cycle time represents effective throughput, including misses. Output retained applies an extra reduction. History weight applies to every team. Zero uses league risk and one uses team-specific risks. See Team history for probability and loss. Compare 0 and 1 with the same seed to isolate its effect. Matchups use controlled strength levels. Robot inputs apply to the primary design. Compare with the same robot to test edits against its defaults. Both use the same driver pace and field settings.</p></details>
 <div class="run"><span id="status" role="status"></span><button type="button" id="cancel" hidden>Stop</button><button id="run" class="primary">Run forecast →</button></div>
 <progress id="progress" hidden></progress></form>
 <section id="results" hidden>
@@ -40,5 +40,5 @@
 <nav id="tabs" aria-label="Forecast results"></nav>
 <section id="page"></section></section>
 </main>
-<script type="module" src="launch.js?v=0d3e2520a3a5" data-bench="series.js?v=2856a10cb90d" data-interactive data-replay="animation.js?v=23f850dad955" data-live="season.js?v=d212ea3a3c1a"></script>
+<script type="module" src="launch.js?v=0d3e2520a3a5" data-bench="series.js?v=2856a10cb90d" data-interactive data-replay="animation.js?v=23f850dad955" data-live="season.js?v=3a3e3ddb0de9"></script>
 </body></html>

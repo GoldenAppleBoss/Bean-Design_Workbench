@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {multiplier,priorMultiplier,stream,base,defaults,drawField,forecast,models,schedule,fit,priors} from "./forecast.mjs";
+import {riskProfile,priorRisk,shock,stream,base,defaults,drawField,forecast,models,schedule,fit,priors} from "./forecast.mjs";
 assert(!models.sounder);
 for(const num of [1771,1261,1002])assert(priors.some(t=>t.num===num));
 const field=[...drawField({...base,robot:{}},Math.random).values()];
@@ -38,11 +38,27 @@ const variants=[0,.5,1].map(historyWeight=>drawField({...base,historyWeight,robo
 for(const t of priors.filter(t=>t.weeks.length===2)){
   const [zero,half,full]=variants.map(m=>m.get(t.num));
   assert.deepEqual(zero.weeks,full.weeks);
-  assert.equal(multiplier(0,t.C),1);
-  assert(Math.abs(full.pace/zero.pace-multiplier(1,t.C))<1e-10);
-  assert(Math.abs(half.auto-(full.auto+zero.auto)/2)<1e-10);
+  assert.equal(full.pace,zero.pace);
+  assert.equal(full.auto,zero.auto);
+  assert.deepEqual(zero.risk,riskProfile(0,t.C));
+  assert.deepEqual(full.risk,riskProfile(1,t.C));
+  assert.deepEqual(half.risk,riskProfile(.5,t.C));
 }
-// Albany's result must not be present in its own prior.
-assert.equal(priorMultiplier(1,2,1771),priorMultiplier(1,4,1771));
-assert.notEqual(priorMultiplier(1,4,1771),priorMultiplier(1,6,1771));
-console.log("Shared weight, identical field draws and historical cutoff passed.");
+assert.deepEqual(priorRisk(1,2,1771),priorRisk(1,4,1771));
+assert.notDeepEqual(priorRisk(1,4,1771),priorRisk(1,6,1771));
+for(const k of ["event","match"]){
+ const weak=riskProfile(1,.24)[k],strong=riskProfile(1,.06)[k];
+ assert(weak.prob>strong.prob&&weak.severity>strong.severity);
+ assert.deepEqual(riskProfile(0,.24)[k],riskProfile(0,.06)[k]);
+ const draws=Array.from({length:30000},(_,i)=>shock(weak,i,1833,111));
+ const losses=draws.filter(Boolean);
+ assert(Math.abs(losses.length/draws.length-weak.prob)<.012);
+ assert(Math.abs(losses.reduce((s,v)=>s+v,0)/losses.length-weak.severity)<.015);
+ assert(draws.every(x=>x>=0&&x<=1));
+}
+import {assign,scores} from "./forecast-decision.mjs";
+assert.deepEqual(assign([[7,9,1],[6,1,0],[1,1,8]]),[1,0,2]);
+assert.equal(scores([5,7,7,13]).mode,7);
+assert(a.rows.some(t=>t.events[0].eventLoss>0));
+assert(a.rows.some(t=>t.events[0].eventLoss===0&&t.events[0].badMatches>0));
+console.log("No flat team factor, shared odds, severity, cutoff and rank assignment passed.");
