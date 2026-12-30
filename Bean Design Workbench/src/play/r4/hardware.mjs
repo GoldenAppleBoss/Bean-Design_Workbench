@@ -13,11 +13,14 @@ export const feed = (i, v, t, hold, target) =>
       1 - (Math.sign(target - v) * v) / (rev.free * rollerRadius * gear(i)),
     ),
   );
-export const yaw = (w) =>
+// Use the speed component along commanded torque. Reverse torque
+// remains current-limited even with the wheel backdriven past free speed.
+// A one-argument call retains the conservative motoring envelope.
+export const yaw = (w, torque = w) =>
   ratio *
   rev.stall *
   rev.eff *
-  Math.max(0, 1 - (Math.abs(w) * ratio) / rev.free);
+  Math.max(0, 1 - (Math.max(0, Math.sign(torque) * w) * ratio) / rev.free);
 export function amps(t) {
   return (Math.abs(t) * rev.stallA) / rev.stall;
 }

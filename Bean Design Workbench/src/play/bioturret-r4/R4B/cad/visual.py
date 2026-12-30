@@ -28,7 +28,7 @@ def render(stem):
   if sku=='am-3945':color=0x66a843;material='Urethane'
   v,t=body.tessellate(.10,.28)
   vertices=np.array([tuple(x) for x in v],dtype=float)
-  org,q,v,t=quantize(vertices,np.asarray(t,dtype=np.int32),True)
+  org,q,v,t=quantize(vertices,np.asarray(t,dtype=np.int32),not k.startswith(('Port turn ','Starboard turn ')))
   r=v.tobytes();u=t.tobytes()
   bank.append([ch.tell(),len(v),t.size,t.dtype.itemsize,q]);ch.write(r+b'\x00'*(-len(r)%4)+u+b'\x00'*(-len(u)%4))
   items.append([('RF'if stem=='B-fixed' else 'RD' if stem=='drive' else 'RH')+str(j).zfill(3),k,'R4',g,'',color,material,a['g'],[sku,a['connection'],'',''],'dry',a['kind'],sku,k,j,org])

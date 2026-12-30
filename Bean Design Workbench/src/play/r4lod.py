@@ -22,8 +22,8 @@ def build():
  dest=args.out or args.assets/'match.bin'
  assert source.resolve()!=dest.resolve()
  h,raw=read(source)
- assert h['stage']=='R4B powered feed' and len(h['items'])==652
- assert h['source']['B-yaw.step'].startswith('1620bac6a8da')
+ assert h['stage']=='R4B powered feed' and len(h['items'])==682
+ assert h['source']['B-yaw.step'].startswith('5f7e66d78090')
  bank,data=[],bytearray()
  for row in h['bank']:
   v,f=unpack(raw,row)

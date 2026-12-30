@@ -367,7 +367,7 @@ const Heist = (() => {
       (a, b) => a - b,
     );
     scheduleSweep(rows, r);
-    return `<section class="panel"><div class="eyebrow">Gadgeteer vs ${op} · 256 paired trials</div>
+    return `<section class="panel"><div class="eyebrow">GADGETEER VS ${op.toUpperCase()} &nbsp; / &nbsp; 256 PAIRED TRIALS</div>
  <div class="hh-stats">${stat(money(r.delta), "mean differential")}${stat(r.lo + " to " + r.hi, "10th–90th percentile")}${stat(r.tours.map((n) => n.toFixed(1)).join(" / "), "loads · BEAN / rival")}</div>
  <p>Scoring averages ${r.points.map((n) => n.toFixed(1)).join(" / ")} before endgame. Apply ${opts.climb} points for the selected endgame difference. Station waits average ${r.wait.map((n) => n.toFixed(1)).join(" / ")} s.</p>
  <p>BEAN finished ahead in <b>${(100 * r.win).toFixed(1)}%</b> of trials and tied in ${(100 * r.tie).toFixed(1)}%. Ties and wins include the selected endgame difference.</p>
@@ -413,7 +413,7 @@ const Heist = (() => {
                   i +
                   ')">' +
                   sets[0][i] +
-                  (v.order === i ? ' <i class="ic ic-check" role="img" aria-label="Selected"></i>' : "") +
+                  (v.order === i ? " ✓" : "") +
                   "</button></th><td>" +
                   ordered(sets[0][i]).score +
                   "</td><td>" +
@@ -494,7 +494,7 @@ const Heist = (() => {
       heading(
         "Hero Heist",
         "WCP CADathon 2025 · Match simulator",
-        `<div class="actions"><button class="btn primary" onclick="tab('lowline')">Lowline shot lab</button><button class="btn" onclick="tab('architecture')">Compare layouts</button><a href="${rules}" class="btn" target="_blank" rel="noopener">Game manual<i class="ic ic-out" aria-hidden="true"></i></a><a href="${field}" class="btn" target="_blank" rel="noopener">Field CAD<i class="ic ic-out" aria-hidden="true"></i></a></div>`,
+        `<div class="actions"><button class="btn teal" onclick="tab('lowline')">Lowline shot lab</button><button class="btn" onclick="tab('architecture')">Compare layouts</button><a href="${rules}" class="btn" target="_blank" rel="noopener">Game manual ↗</a><a href="${field}" class="btn" target="_blank" rel="noopener">Field CAD ↗</a></div>`,
       ) +
       '<div class="hh"><div class="hh-head"><div id="hh-nav" class="hh-strip"></div><span class="hh-status">Simulation · assumed inputs</span></div><div id="hh-body"></div></div>';
     paint();

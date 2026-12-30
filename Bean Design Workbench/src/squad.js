@@ -809,12 +809,12 @@ const Squad = (() => {
     const tiers = levels.map((a) => a[0]),
       same = (opts) => [[-1, "Match partner 1"], ...opts.map((s, i) => [i, s])];
     return `<section class="panel sq">
- <div class="hh-head"><div><div class="eyebrow">Qualifications</div><h2>Can BEAN carry the match?</h2></div>
- <div class="actions">${fallback ? '<button class="btn small" onclick="Squad.revert()">Restore baseline</button>' : ""}<button class="btn small" onclick="Squad.reset()">Reset</button><button class="btn small" onclick="document.getElementById('sq-file').click()">Load settings</button><input hidden type="file" id="sq-file" accept=".json,application/json" onchange="Squad.restore(this)"><button class="btn small" id="sq-save" disabled onclick="Squad.report()">Save analysis</button><button class="btn primary" id="sq-attach" disabled onclick="Squad.attach()">Attach to brief</button></div></div>
+ <div class="hh-head"><div><div class="eyebrow">TEAM 1833 &nbsp; / &nbsp; QUALIFICATIONS</div><h2>Can BEAN carry the match?</h2></div>
+ <div class="actions">${fallback ? '<button class="btn small" onclick="Squad.revert()">Restore baseline</button>' : ""}<button class="btn small" onclick="Squad.reset()">Reset</button><button class="btn small" onclick="document.getElementById('sq-file').click()">Load settings</button><input hidden type="file" id="sq-file" accept=".json,application/json" onchange="Squad.restore(this)"><button class="btn small" id="sq-save" disabled onclick="Squad.report()">Save analysis</button><button class="btn teal" id="sq-attach" disabled onclick="Squad.attach()">Attach to brief</button></div></div>
  <div id="sq-form" onchange="Squad.change(event.target)">
  <div class="sq-teams">
- <div><div class="eyebrow">BEAN and partners</div><div class="sq-fields">${pick("Track BEAN", "focus", names, focus)}${q.partners.map((v, i) => pick("Partner " + (i + 1), "partners." + i, names, v)).join("")}</div></div>
- <div><div class="eyebrow">Opposing alliance</div><div class="sq-fields">${q.enemy.map((v, i) => pick("Opponent " + (1 + i), "enemy." + i, names, v)).join("")}</div></div>
+ <div><div class="eyebrow">BEAN + PARTNERS</div><div class="sq-fields">${pick("Track BEAN", "focus", names, focus)}${q.partners.map((v, i) => pick("Partner " + (i + 1), "partners." + i, names, v)).join("")}</div></div>
+ <div><div class="eyebrow">OPPOSING SQUAD</div><div class="sq-fields">${q.enemy.map((v, i) => pick("Opponent " + (1 + i), "enemy." + i, names, v)).join("")}</div></div>
  </div>
  <div class="sq-fields wide">${pick("Partner 1 pace", "ally", tiers)}${pick("Partner 2 pace", "partner2", same(tiers))}${pick("Rival pace", "foe", tiers)}${pick("BEAN endgame", "end", endNames)}</div>
  <details id="sq-settings"><summary>Cycle times, field access &amp; endgame</summary>
@@ -1223,7 +1223,7 @@ const Squad = (() => {
             x.t +
             ')">' +
             mark(
-              x.t.toFixed(1) + " s" + (x.t === q.cycle[focus] ? ' <i class="ic ic-check" role="img" aria-label="Selected"></i>' : ""),
+              x.t.toFixed(1) + " s" + (x.t === q.cycle[focus] ? " ✓" : ""),
               x.t === q.cycle[focus],
             ) +
             "</button>",
@@ -1272,7 +1272,7 @@ const Squad = (() => {
             i +
             ')">' +
             [...x.comp].join(" · ") +
-            (trio(x.comp) === v ? ' <i class="ic ic-check" role="img" aria-label="Selected"></i>' : "") +
+            (trio(x.comp) === v ? " ✓" : "") +
             "</button>",
           ...x.rows.map(
             (z) =>

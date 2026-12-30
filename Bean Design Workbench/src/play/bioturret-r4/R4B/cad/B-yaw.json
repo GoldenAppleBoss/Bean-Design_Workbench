@@ -3752,49 +3752,15 @@
    "solids": 1,
    "group": "grip"
   },
-  "Port turn shoe 69": {
-   "name": "Port turn shoe 69",
-   "source": "WCP-1317",
-   "connection": "bond face to matching land, qualify pull and runout",
-   "kind": "cut/drilled stock",
-   "g": 5.95449,
-   "limits": [
-    -340.35367,
-    -78.33924,
-    454.35,
-    -314.71689,
-    -50.76771,
-    460.7
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Port turn shoe 105": {
-   "name": "Port turn shoe 105",
-   "source": "WCP-1317",
-   "connection": "bond face to matching land, qualify pull and runout",
-   "kind": "cut/drilled stock",
-   "g": 5.95449,
-   "limits": [
-    -350.70285,
-    13.85946,
-    454.35,
-    -329.24894,
-    38.67096,
-    460.7
-   ],
-   "solids": 1,
-   "group": "head"
-  },
   "Port turn sill": {
    "name": "Port turn sill",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 19.65417,
+   "connection": "three M3 blind taps below, welded to upright and bearing rail above",
+   "kind": "cut stock, drill and tap",
+   "g": 21.94818,
    "limits": [
-    -344.93344,
-    -64.14756,
+    -346.42818,
+    -64.27308,
     460.7,
     -325.17178,
     37.44796,
@@ -3993,9 +3959,9 @@
   "Port turn stepped hub": {
    "name": "Port turn stepped hub",
    "source": "7075 spline to 5mm AF",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 2.09892,
+   "connection": "Port turn bearing support and drive",
+   "kind": "broach spline and flats",
+   "g": 2.18443,
    "limits": [
     -319.07365,
     -32.28897,
@@ -4060,16 +4026,16 @@
   },
   "Port turn servo carrier": {
    "name": "Port turn servo carrier",
-   "source": "6061 31.75 x 3.175",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 9.12685,
+   "source": "6061 44.45 x 3.175 mm",
+   "connection": "Port turn bearing support and drive",
+   "kind": "drilled servo bar, mill motor window, tap 4 ear seats",
+   "g": 23.53867,
    "limits": [
-    -326.56805,
-    -13.0514,
-    516.30863,
-    -293.85541,
-    2.39521,
+    -337.4182,
+    -13.91956,
+    477.71107,
+    -291.53856,
+    8.68157,
     578.04198
    ],
    "solids": 1,
@@ -4095,15 +4061,15 @@
   "Port turn output axle": {
    "name": "Port turn output axle",
    "source": "7075 stepped hex stock",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 20.95263,
+   "connection": "Port turn bearing support and drive",
+   "kind": "turn flats, M4x0.7 tapped end",
+   "g": 25.69022,
    "limits": [
     -303.19077,
-    -80.84838,
-    480.72985,
-    -284.33088,
-    -9.73389,
+    -90.92928,
+    479.12757,
+    -283.48436,
+    -9.93073,
     504.06803
    ],
    "solids": 1,
@@ -4111,17 +4077,17 @@
   },
   "Port turn pinion screw": {
    "name": "Port turn pinion screw",
-   "source": "M2.5 x 10",
-   "connection": "Port turn transmission",
-   "kind": "nominal",
-   "g": 0.83849,
+   "source": "M2.5 x 8 socket head",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel threaded",
+   "g": 0.58504,
    "limits": [
-    -300.11968,
-    -20.2432,
-    495.10552,
-    -293.01966,
-    -8.08422,
-    502.25399
+    -298.99793,
+    -17.78264,
+    496.15456,
+    -294.30671,
+    -6.82904,
+    501.25403
    ],
    "solids": 1,
    "group": "head"
@@ -4162,68 +4128,17 @@
   },
   "Port turn flywheel screw": {
    "name": "Port turn flywheel screw",
-   "source": "M4 x 10",
-   "connection": "Port turn transmission",
-   "kind": "nominal flange",
-   "g": 5.24797,
+   "source": "M4 x 10 flange",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel threaded",
+   "g": 5.1256,
    "limits": [
-    -298.64126,
-    -83.78805,
-    479.18645,
-    -282.47285,
-    -69.51916,
-    495.41184
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Port turn lug": {
-   "name": "Port turn lug",
-   "source": "6061 bar",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 0.78438,
-   "limits": [
-    -349.36385,
-    -5.91189,
-    516.23092,
-    -326.25431,
-    -0.2493,
-    520.67835
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Port turn return": {
-   "name": "Port turn return",
-   "source": "6061 bar",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 1.16708,
-   "limits": [
-    -349.10145,
-    -36.29981,
-    511.40101,
-    -343.00961,
-    -4.99547,
-    520.18167
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Port turn heel": {
-   "name": "Port turn heel",
-   "source": "6061 bar",
-   "connection": "Port turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 0.3402,
-   "limits": [
-    -343.30992,
-    -36.00694,
-    511.40101,
-    -332.54644,
-    -31.55211,
-    515.82106
+    -297.77821,
+    -94.0658,
+    477.55289,
+    -281.6098,
+    -79.7969,
+    493.77827
    ],
    "solids": 1,
    "group": "head"
@@ -4231,32 +4146,32 @@
   "Port turn motor rail": {
    "name": "Port turn motor rail",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 40.17312,
+   "connection": "Port turn bearing support and drive",
+   "kind": "saw 6.35 bar, bore and spotface bearing, tap, weld to stay and sill",
+   "g": 27.99279,
    "limits": [
-    -333.45717,
-    -39.07657,
+    -334.95191,
+    -37.73676,
     467.05,
-    -279.40077,
+    -279.52382,
     -21.27029,
-    521.18489
+    511.90062
    ],
    "solids": 1,
    "group": "head"
   },
   "Port turn stay": {
    "name": "Port turn stay",
-   "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 56.20131,
+   "source": "6061-T6 3.175 mm sheet",
+   "connection": "Port turn bearing support and drive",
+   "kind": "straight saw, drill, weld to bridge and sill",
+   "g": 29.76272,
    "limits": [
-    -339.82909,
-    -64.14756,
+    -338.15996,
+    -97.88816,
     467.05,
-    -330.15425,
-    -23.75649,
+    -328.80394,
+    -23.88201,
     549.0
    ],
    "solids": 1,
@@ -4265,15 +4180,15 @@
   "Port turn bridge": {
    "name": "Port turn bridge",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 24.77367,
+   "connection": "Port turn pillar and stay",
+   "kind": "saw and weld, gear clearance",
+   "g": 17.81966,
    "limits": [
-    -339.82909,
+    -338.49024,
     -81.08794,
     549.0,
     -309.79836,
-    -22.16661,
+    -38.1105,
     555.35
    ],
    "solids": 1,
@@ -4296,52 +4211,18 @@
    "solids": 1,
    "group": "head"
   },
-  "Starboard turn shoe 69": {
-   "name": "Starboard turn shoe 69",
-   "source": "WCP-1317",
-   "connection": "bond face to matching land, qualify pull and runout",
-   "kind": "cut/drilled stock",
-   "g": 5.95449,
-   "limits": [
-    -63.20396,
-    -54.43179,
-    454.35,
-    -39.93452,
-    -28.32813,
-    460.7
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Starboard turn shoe 105": {
-   "name": "Starboard turn shoe 105",
-   "source": "WCP-1317",
-   "connection": "bond face to matching land, qualify pull and runout",
-   "kind": "cut/drilled stock",
-   "g": 5.95449,
-   "limits": [
-    -66.56734,
-    36.87038,
-    454.35,
-    -42.32979,
-    63.61284,
-    460.7
-   ],
-   "solids": 1,
-   "group": "head"
-  },
   "Starboard turn sill": {
    "name": "Starboard turn sill",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 19.65417,
+   "connection": "three M3 blind taps below, welded to upright and bearing rail above",
+   "kind": "cut stock, drill and tap",
+   "g": 21.94818,
    "limits": [
     -62.57719,
     -40.43744,
     460.7,
-    -42.81553,
-    61.15808,
+    -41.32079,
+    61.2836,
     467.05
    ],
    "solids": 1,
@@ -4537,9 +4418,9 @@
   "Starboard turn stepped hub": {
    "name": "Starboard turn stepped hub",
    "source": "7075 spline to 5mm AF",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 2.09892,
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "broach spline and flats",
+   "g": 2.18443,
    "limits": [
     -87.38906,
     -12.8381,
@@ -4604,16 +4485,16 @@
   },
   "Starboard turn servo carrier": {
    "name": "Starboard turn servo carrier",
-   "source": "6061 31.75 x 3.175",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 9.12685,
+   "source": "6061 44.45 x 3.175 mm",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "drilled servo bar, mill motor window, tap 4 ear seats",
+   "g": 23.53867,
    "limits": [
-    -94.88346,
-    6.4037,
-    516.30863,
-    -62.17082,
-    21.85031,
+    -97.71185,
+    6.20915,
+    477.71107,
+    -51.8322,
+    28.81027,
     578.04198
    ],
    "solids": 1,
@@ -4639,15 +4520,15 @@
   "Starboard turn output axle": {
    "name": "Starboard turn output axle",
    "source": "7075 stepped hex stock",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 20.95263,
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "turn flats, M4x0.7 tapped end",
+   "g": 25.69022,
    "limits": [
     -97.91324,
-    -63.61074,
-    480.72985,
-    -79.05335,
-    7.52223,
+    -73.69164,
+    479.12757,
+    -78.20683,
+    7.32539,
     504.06803
    ],
    "solids": 1,
@@ -4655,17 +4536,17 @@
   },
   "Starboard turn pinion screw": {
    "name": "Starboard turn pinion screw",
-   "source": "M2.5 x 10",
-   "connection": "Starboard turn transmission",
-   "kind": "nominal",
-   "g": 0.83849,
+   "source": "M2.5 x 8 socket head",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel threaded",
+   "g": 0.58504,
    "limits": [
-    -94.84215,
-    -3.00556,
-    495.10552,
-    -87.74213,
-    9.15341,
-    502.25399
+    -93.7204,
+    -0.545,
+    496.15456,
+    -89.02918,
+    10.40859,
+    501.25403
    ],
    "solids": 1,
    "group": "head"
@@ -4706,68 +4587,17 @@
   },
   "Starboard turn flywheel screw": {
    "name": "Starboard turn flywheel screw",
-   "source": "M4 x 10",
-   "connection": "Starboard turn transmission",
-   "kind": "nominal flange",
-   "g": 5.24797,
+   "source": "M4 x 10 flange",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel threaded",
+   "g": 5.1256,
    "limits": [
-    -93.36373,
-    -66.55042,
-    479.18645,
-    -77.19532,
-    -52.28152,
-    495.41184
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Starboard turn lug": {
-   "name": "Starboard turn lug",
-   "source": "6061 bar",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 0.78438,
-   "limits": [
-    -63.24584,
-    18.11411,
-    516.23092,
-    -40.1363,
-    23.7767,
-    520.67835
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Starboard turn return": {
-   "name": "Starboard turn return",
-   "source": "6061 bar",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 1.16708,
-   "limits": [
-    -43.67638,
-    -10.65256,
-    511.40101,
-    -37.58455,
-    20.65179,
-    520.18167
-   ],
-   "solids": 1,
-   "group": "head"
-  },
-  "Starboard turn heel": {
-   "name": "Starboard turn heel",
-   "source": "6061 bar",
-   "connection": "Starboard turn transmission",
-   "kind": "saw, drill and turn",
-   "g": 0.3402,
-   "limits": [
-    -51.83576,
-    -11.53117,
-    511.40101,
-    -41.07228,
-    -7.07634,
-    515.82106
+    -92.50069,
+    -76.82816,
+    477.55289,
+    -76.33228,
+    -62.55926,
+    493.77827
    ],
    "solids": 1,
    "group": "head"
@@ -4775,32 +4605,32 @@
   "Starboard turn motor rail": {
    "name": "Starboard turn motor rail",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 40.17312,
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "saw 6.35 bar, bore and spotface bearing, tap, weld to stay and sill",
+   "g": 27.99279,
    "limits": [
     -105.035,
-    -19.91434,
+    -18.44901,
     467.05,
-    -51.20391,
-    -0.68554,
-    521.18489
+    -49.83222,
+    -0.56002,
+    511.90062
    ],
    "solids": 1,
    "group": "head"
   },
   "Starboard turn stay": {
    "name": "Starboard turn stay",
-   "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 56.20131,
+   "source": "6061-T6 3.175 mm sheet",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "straight saw, drill, weld to bridge and sill",
+   "g": 29.76272,
    "limits": [
-    -52.49037,
-    -40.01905,
+    -50.99563,
+    -73.77429,
     467.05,
-    -42.81553,
-    0.37202,
+    -41.63961,
+    0.23186,
     549.0
    ],
    "solids": 1,
@@ -4809,15 +4639,15 @@
   "Starboard turn bridge": {
    "name": "Starboard turn bridge",
    "source": "WCP-1317",
-   "connection": "TIG stock joints",
-   "kind": "cut/drilled stock",
-   "g": 24.77367,
+   "connection": "Starboard turn pillar and stay",
+   "kind": "saw and weld, gear clearance",
+   "g": 17.81966,
    "limits": [
-    -71.42374,
+    -70.08489,
     -58.54931,
     549.0,
     -41.39301,
-    0.37202,
+    -15.57187,
     555.35
    ],
    "solids": 1,
@@ -5927,6 +5757,686 @@
    ],
    "solids": 1,
    "group": "Aim LYDL rolling"
+  },
+  "Starboard turn saddle spacer 0": {
+   "name": "Starboard turn saddle spacer 0",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Starboard turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -61.50547,
+    50.0676,
+    457.7,
+    -54.50547,
+    57.0676,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn saddle screw 0": {
+   "name": "Starboard turn saddle screw 0",
+   "source": "DIN 7991 M3x10",
+   "connection": "Starboard turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -61.00547,
+    50.5676,
+    455.2,
+    -55.00547,
+    56.5676,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn saddle spacer 1": {
+   "name": "Starboard turn saddle spacer 1",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Starboard turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -52.90889,
+    8.64166,
+    457.7,
+    -45.90889,
+    15.64166,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn saddle screw 1": {
+   "name": "Starboard turn saddle screw 1",
+   "source": "DIN 7991 M3x10",
+   "connection": "Starboard turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -52.40889,
+    9.14166,
+    455.2,
+    -46.40889,
+    15.14166,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn saddle spacer 2": {
+   "name": "Starboard turn saddle spacer 2",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Starboard turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -54.47653,
+    -33.6378,
+    457.7,
+    -47.47653,
+    -26.6378,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn saddle screw 2": {
+   "name": "Starboard turn saddle screw 2",
+   "source": "DIN 7991 M3x10",
+   "connection": "Starboard turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -53.97653,
+    -33.1378,
+    455.2,
+    -47.97653,
+    -27.1378,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn race strap": {
+   "name": "Starboard turn race strap",
+   "source": "6061 5/8 x 1/8 flat",
+   "connection": "Starboard turn race saddle",
+   "kind": "edge-roll, saw 60 deg, rebate inner land, drill and countersink",
+   "g": 17.21677,
+   "limits": [
+    -77.95109,
+    -66.9325,
+    454.525,
+    -36.8,
+    89.71617,
+    457.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn race bond": {
+   "name": "Starboard turn race bond",
+   "source": "structural epoxy, grade pending",
+   "connection": "Starboard turn race saddle",
+   "kind": "0.175 mm bond to outer race only, qualify peel, impact and runout",
+   "g": 0.02694,
+   "limits": [
+    -65.53121,
+    -66.9325,
+    454.35,
+    -36.8,
+    89.71617,
+    454.525
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn outboard bearing": {
+   "name": "Starboard turn outboard bearing",
+   "source": "WCP-2057",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -97.29571,
+    -74.64776,
+    474.70704,
+    -72.80981,
+    -63.63093,
+    499.03282
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn outboard M4 -10": {
+   "name": "Starboard turn outboard M4 -10",
+   "source": "ISO 4762 M4x12",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal threaded steel",
+   "g": 2.2698,
+   "limits": [
+    -54.25939,
+    -71.10733,
+    492.75013,
+    -37.85528,
+    -63.79717,
+    499.75013
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn outboard M4 10": {
+   "name": "Starboard turn outboard M4 10",
+   "source": "ISO 4762 M4x12",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal threaded steel",
+   "g": 2.2698,
+   "limits": [
+    -54.52119,
+    -67.98961,
+    472.99636,
+    -38.11708,
+    -60.67945,
+    479.99636
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn outboard rail": {
+   "name": "Starboard turn outboard rail",
+   "source": "6061-T6 31.75 x 6.35 bar",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "saw, bore, spotface and tap",
+   "g": 22.0598,
+   "limits": [
+    -100.20796,
+    -76.48646,
+    470.19702,
+    -44.95868,
+    -60.72682,
+    502.54948
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn pinion washer": {
+   "name": "Starboard turn pinion washer",
+   "source": "M2.5 6 OD x 0.5 washer",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 0.0885,
+   "limits": [
+    -94.26122,
+    6.52706,
+    495.59936,
+    -88.24042,
+    8.08072,
+    501.60371
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn outboard spacer": {
+   "name": "Starboard turn outboard spacer",
+   "source": "6061 1/2 in hex spacer",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "face to length",
+   "g": 0.50723,
+   "limits": [
+    -93.30145,
+    -67.1299,
+    479.15432,
+    -77.20802,
+    -61.07327,
+    495.35011
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column 1": {
+   "name": "Starboard turn column 1",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "precision 6.35 OD face to 29.28125 mm",
+   "g": 1.82755,
+   "limits": [
+    -61.52596,
+    -7.42157,
+    495.79961,
+    -52.77766,
+    22.52122,
+    506.65203
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column screw 1": {
+   "name": "Starboard turn column screw 1",
+   "source": "M3 x 36 SHCS",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -61.54664,
+    -11.40045,
+    496.77448,
+    -54.08793,
+    27.73623,
+    507.0731
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column 2": {
+   "name": "Starboard turn column 2",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "saw and face to 27.68125 mm",
+   "g": 1.72769,
+   "limits": [
+    -61.72819,
+    -3.43854,
+    475.67715,
+    -53.11212,
+    24.9295,
+    486.27927
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column screw 2": {
+   "name": "Starboard turn column screw 2",
+   "source": "M3 x 36 SHCS",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -61.81499,
+    -8.20479,
+    476.52687,
+    -54.35627,
+    30.93189,
+    486.82549
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column 3": {
+   "name": "Starboard turn column 3",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "precision 6.35 OD face to 29.28125 mm",
+   "g": 1.82755,
+   "limits": [
+    -89.70265,
+    -6.49095,
+    475.05816,
+    -80.95435,
+    23.45184,
+    485.91057
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard turn column screw 3": {
+   "name": "Starboard turn column screw 3",
+   "source": "M3 x 36 SHCS",
+   "connection": "Starboard turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -89.72333,
+    -10.46983,
+    476.03302,
+    -82.26462,
+    28.66685,
+    486.33164
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle spacer 0": {
+   "name": "Port turn saddle spacer 0",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Port turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -340.52347,
+    26.6378,
+    457.7,
+    -333.52347,
+    33.6378,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle screw 0": {
+   "name": "Port turn saddle screw 0",
+   "source": "DIN 7991 M3x10",
+   "connection": "Port turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -340.02347,
+    27.1378,
+    455.2,
+    -334.02347,
+    33.1378,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle spacer 1": {
+   "name": "Port turn saddle spacer 1",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Port turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -342.09111,
+    -15.64166,
+    457.7,
+    -335.09111,
+    -8.64166,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle screw 1": {
+   "name": "Port turn saddle screw 1",
+   "source": "DIN 7991 M3x10",
+   "connection": "Port turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -341.59111,
+    -15.14166,
+    455.2,
+    -335.59111,
+    -9.14166,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle spacer 2": {
+   "name": "Port turn saddle spacer 2",
+   "source": "7 x 3.3 x 3 mm aluminum spacer",
+   "connection": "Port turn race saddle",
+   "kind": "stock tube, face and drill",
+   "g": 0.24245,
+   "limits": [
+    -333.49453,
+    -57.0676,
+    457.7,
+    -326.49453,
+    -50.0676,
+    460.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn saddle screw 2": {
+   "name": "Port turn saddle screw 2",
+   "source": "DIN 7991 M3x10",
+   "connection": "Port turn race saddle",
+   "kind": "nominal steel, CSK from below before bonding",
+   "g": 0.63595,
+   "limits": [
+    -332.99453,
+    -56.5676,
+    455.2,
+    -326.99453,
+    -50.5676,
+    465.2
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn race strap": {
+   "name": "Port turn race strap",
+   "source": "6061 5/8 x 1/8 flat",
+   "connection": "Port turn race saddle",
+   "kind": "edge-roll, saw 60 deg, rebate inner land, drill and countersink",
+   "g": 17.21677,
+   "limits": [
+    -351.2,
+    -89.71617,
+    454.525,
+    -310.04891,
+    66.9325,
+    457.7
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn race bond": {
+   "name": "Port turn race bond",
+   "source": "structural epoxy, grade pending",
+   "connection": "Port turn race saddle",
+   "kind": "0.175 mm bond to outer race only, qualify peel, impact and runout",
+   "g": 0.02694,
+   "limits": [
+    -351.2,
+    -89.71617,
+    454.35,
+    -322.46879,
+    66.9325,
+    454.525
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn outboard bearing": {
+   "name": "Port turn outboard bearing",
+   "source": "WCP-2057",
+   "connection": "Port turn bearing support and drive",
+   "kind": "catalog",
+   "g": 9.979,
+   "limits": [
+    -302.57324,
+    -91.88539,
+    474.70704,
+    -278.08734,
+    -80.86857,
+    499.03282
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn outboard M4 -10": {
+   "name": "Port turn outboard M4 -10",
+   "source": "ISO 4762 M4x12",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal threaded steel",
+   "g": 2.2698,
+   "limits": [
+    -336.74116,
+    -95.82158,
+    492.75013,
+    -320.33705,
+    -88.51142,
+    499.75013
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn outboard M4 10": {
+   "name": "Port turn outboard M4 10",
+   "source": "ISO 4762 M4x12",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal threaded steel",
+   "g": 2.2698,
+   "limits": [
+    -337.00296,
+    -92.70386,
+    472.99636,
+    -320.59885,
+    -85.3937,
+    479.99636
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn outboard rail": {
+   "name": "Port turn outboard rail",
+   "source": "6061-T6 31.75 x 6.35 bar",
+   "connection": "Port turn bearing support and drive",
+   "kind": "saw, bore, spotface and tap",
+   "g": 22.0598,
+   "limits": [
+    -329.89956,
+    -95.77421,
+    470.19702,
+    -274.65028,
+    -80.01456,
+    502.54948
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn pinion washer": {
+   "name": "Port turn pinion washer",
+   "source": "M2.5 6 OD x 0.5 washer",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 0.0885,
+   "limits": [
+    -299.53875,
+    -10.71057,
+    495.59936,
+    -293.51795,
+    -9.15691,
+    501.60371
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn outboard spacer": {
+   "name": "Port turn outboard spacer",
+   "source": "6061 1/2 in hex spacer",
+   "connection": "Port turn bearing support and drive",
+   "kind": "face to length",
+   "g": 0.50723,
+   "limits": [
+    -298.57897,
+    -84.36753,
+    479.15432,
+    -282.48555,
+    -78.31091,
+    495.35011
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column 1": {
+   "name": "Port turn column 1",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Port turn bearing support and drive",
+   "kind": "precision 6.35 OD face to 29.28125 mm",
+   "g": 1.82755,
+   "limits": [
+    -334.565,
+    -30.3493,
+    495.79961,
+    -325.8167,
+    -0.40651,
+    506.65203
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column screw 1": {
+   "name": "Port turn column screw 1",
+   "source": "M3 x 36 SHCS",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -334.58569,
+    -34.32818,
+    496.77448,
+    -327.12697,
+    4.8085,
+    507.0731
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column 2": {
+   "name": "Port turn column 2",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Port turn bearing support and drive",
+   "kind": "saw and face to 27.68125 mm",
+   "g": 1.72769,
+   "limits": [
+    -334.76723,
+    -26.36626,
+    475.67715,
+    -326.15116,
+    2.00177,
+    486.27927
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column screw 2": {
+   "name": "Port turn column screw 2",
+   "source": "M3 x 36 SHCS",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -334.85403,
+    -31.13252,
+    476.52687,
+    -327.39532,
+    8.00416,
+    486.82549
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column 3": {
+   "name": "Port turn column 3",
+   "source": "6061 6.35 mm OD tube",
+   "connection": "Port turn bearing support and drive",
+   "kind": "precision 6.35 OD face to 29.28125 mm",
+   "g": 1.82755,
+   "limits": [
+    -306.93809,
+    -24.73272,
+    475.05816,
+    -298.18979,
+    5.21007,
+    485.91057
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port turn column screw 3": {
+   "name": "Port turn column screw 3",
+   "source": "M3 x 36 SHCS",
+   "connection": "Port turn bearing support and drive",
+   "kind": "nominal steel",
+   "g": 2.49123,
+   "limits": [
+    -306.95878,
+    -28.7116,
+    476.03302,
+    -299.50006,
+    10.42508,
+    486.33164
+   ],
+   "solids": 1,
+   "group": "head"
   }
  }
 }

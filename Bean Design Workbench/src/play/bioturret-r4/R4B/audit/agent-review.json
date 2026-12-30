@@ -1,0 +1,39 @@
+{
+  "preflight": "existing design evidence only",
+  "outcome": "BioTurret R4B powered transfer 170 g foam football roller shaft bearing support both sides servo gearbox with light rigid mounting",
+  "review": {
+    "revision": "BioTurret R4B two-bearing transfer revision",
+    "target": "Zero nominal gear interference and two consecutive 170 g Seeds delivered on the move without returning the head to home",
+    "evidence": {
+      "task_id": "request",
+      "source_id": "study6-2023-1577:construction",
+      "source_fact": "bearing support helps retain bearings in flexible",
+      "rival_id": "review:2025-4946:mechanism:2",
+      "rival_fact": "stop it in a repeatable",
+      "tree": {
+        "decision": "route",
+        "source_id": "study6-2023-1577:construction",
+        "lesson": "lesson/2023-1577",
+        "observation": "collector bearings accommodate flexible plates, and arm coordination",
+        "effect": "A second flanged bearing carries load past each wheel and the motor plate is supported on three stock pillars."
+      },
+      "matrix": [
+        {
+          "id": "handoff",
+          "decision": "apply",
+          "reason": "Check shaft clearance while a tilted Seed is closing in the receiver before allowing full yaw."
+        },
+        {
+          "id": "transmission",
+          "decision": "apply",
+          "reason": "Verify the nominal tooth profiles across an input pitch and test the full mounting tolerance before fabrication."
+        }
+      ],
+      "practice_id": "BP-255",
+      "application": "Use measured Seed height and registered contact instead of inferring retention from wheel slowdown. Plan upper yaw before accepting the next Seed.",
+      "tradeoff": "The second bearing and longer axle leave less than thirty grams of estimated dry mass margin.",
+      "flip_test": "Return to a shorter supported shaft if loaded deflection or gearbox backlash causes gear interference, or a weighed build exceeds 115 lb."
+    }
+  },
+  "next": "Before detailing, trace the chosen path to actual bodies and poses. Test interference and loaded motion. Keep simulation and bench results distinct."
+}

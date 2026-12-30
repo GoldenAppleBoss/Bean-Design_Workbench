@@ -91,7 +91,7 @@
  }
  function article(){
   const [id,title,a,b,faq,answer]=selected, box=dlg.querySelector('article')
-  box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page'):'')+button('nextTopic','Next guide')
+  box.innerHTML='<small>'+sections.find(s=>s[1].includes(selected))[0]+'</small><h3 tabindex="-1">'+esc(title)+'</h3>'+button('lesson',art('intro')+'Start page tour','learn-hot')+'<div class="learn-count">'+course(id).length+' guided actions</div><ol><li>'+esc(a)+'</li><li>'+esc(b)+'</li></ol><h4>Frequently asked</h4><details open><summary>'+esc(faq)+'</summary><p>'+esc(answer)+'</p></details><details><summary>How do I return to this guide?</summary><p>Use Help in the sidebar or the question mark in the top bar. Press ? from the main workspace.</p></details>'+(!['run','rosters','new'].includes(id)?button('visit','Open page →'):'')+button('nextTopic','Next guide')
   box.scrollTop=0
  }
  // A nonmodal dialog keeps the highlighted page and its embedded viewer interactive.
@@ -251,7 +251,7 @@
    (before?'<div class="learn-path">'+esc(find(steps[i-1][0])[1])+' → '+esc(find(page)[1])+'</div>':'')+
    '<h2 tabindex="-1" id="learn-title">'+esc(title)+'</h2><p>'+esc(body)+'</p>'+
    '<div role="status" class="learn-note"></div><progress value="'+(i+1)+'" max="'+steps.length+'"></progress>'+
-   '<footer>'+button('close','Skip tour')+(i?button('back','Back'):'')+'<span></span>'+(selector?button('skip','Skip step'):'')+button('next',i===last?'Finish':!selector&&!i?'Start tour':'Next','learn-hot')+'</footer></section>','tour')
+   '<footer>'+button('close','Skip tour')+(i?button('back','Back'):'')+'<span></span>'+(selector?button('skip','Skip step'):'')+button('next',i===last?'Finish':!selector&&!i?'Start tour →':'Next →','learn-hot')+'</footer></section>','tour')
   const card=dlg.querySelector('section'),ring=dlg.firstElementChild,note=dlg.querySelector('.learn-note'),next=dlg.querySelector('[data-do=next]')
   next.disabled=!advanceAllowed
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -437,8 +437,8 @@
  q('#wb-help').setAttribute('aria-label','Help and tutorials')
  // The welcome is a launcher. Only Open in Studio changes the user's board.
  const arrow='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
- const skillLink='<a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad on GitHub<i class="ic ic-out" aria-hidden="true"></i></a>'
- const mast=label=>'<header><small><img src="'+(q('.bean-brand img')?.getAttribute?.('src')||'')+'" alt="">'+label+'</small>'+close+'</header>'
+ const skillLink='<a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad on GitHub ↗</a>'
+ const mast=label=>'<header><small><i></i>'+label+'</small>'+close+'</header>'
  const practicePath='playground/rebuilt/dumper/practice'
  const okToLeave=()=>!unsaved()||confirm('Leave this page? Unsaved robot details will be lost.')
  const previewCache=new Map()
@@ -451,8 +451,8 @@
    '<span class="wb-photo" aria-hidden="true">'+image+'</span><span class="wb-desc"><strong>'+title+arrow+'</strong><span>'+detail+'</span></span>','wb-path')
   const image=(src)=>'<img alt="" src="'+src+'" decoding="async">'
   const cover='assets/robots/covers/dumper-full.png'+(typeof COVER_REVISIONS==='undefined'?'':'?v='+COVER_REVISIONS['dumper-full'])
-  mount(mast('Team 1833 &nbsp; / &nbsp; FRC')+
-   '<div class="welcome-copy">'+
+  mount(mast('Team 1833 &nbsp; / &nbsp; Field guide')+
+   '<div class="welcome-copy" tabindex="0">'+
    '<h2 id="learn-title" tabindex="-1">Welcome to the Bean Design Workbench</h2>'+
    '<p class="welcome-lead">For FRC students and mentors. Test a design idea, explore a robot in 3D or get behind the controls.</p>'+
    '<div class="welcome-features">'+
@@ -462,11 +462,11 @@
    '</div><div class="welcome-work">'+art('change')+'<div><b>Design with an agent</b>'+
    '<p>Start with the game manual. Review priorities, then use the Codex skill to check geometry and simulations. '+skillLink+'</p></div>'+
    button('agent-steps','How it works')+'</div></div>'+
-   '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour','learn-hot')+'</footer>','welcome')
+   '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour →','learn-hot')+'</footer>','welcome')
   if(typeof Studio!=='undefined'&&Studio.pivotStudy)dlg.querySelector('#arm-preview').innerHTML=sideView(pivot(27),27,null,true)
  }
  function agentSteps(){
-  mount(mast('Agent workflow')+'<div class="welcome-copy">'+
+  mount(mast('Agent workflow')+'<div class="welcome-copy" tabindex="0">'+
    '<h2 id="learn-title" tabindex="-1">From a game manual to a CAD review</h2>'+
    '<p class="welcome-lead">The Workbench keeps the decisions. You choose when to send a task to your agent.</p>'+
    '<ol class="wb-process">'+
@@ -503,7 +503,7 @@
  function pivotLab(){
   frameLength=27
   mount(mast('Concept Studio &nbsp; / &nbsp; Pivot arm')+
-   '<div class="welcome-copy"><h2 id="learn-title" tabindex="-1">Will the arm clear the limit?</h2>'+
+   '<div class="welcome-copy" tabindex="0"><h2 id="learn-title" tabindex="-1">Will the arm clear the limit?</h2>'+
    '<p class="welcome-lead">Change the frame length, then drag the slider to check the arm through its full swing.</p>'+
    '<div class="pivot-lab"><div class="pivot-visual"><div id="arm-drawing"></div>'+
    '<div class="pivot-scrub"><label for="arm-travel">Travel</label><input id="arm-travel" type="range" min="0" step="1"><output id="arm-read" for="arm-travel"></output></div>'+

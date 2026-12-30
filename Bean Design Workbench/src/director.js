@@ -175,7 +175,7 @@ const Desk = (() => {
         .map(
           ([k, n]) =>
             '<button class="btn ' +
-            (tool === k ? "on" : "") +
+            (tool === k ? "teal" : "") +
             '" onclick="Desk.go(\'' +
             k +
             "')\">" +
@@ -240,7 +240,7 @@ const Desk = (() => {
         .slice(0, limit)
         .map(
           (x, i) =>
-            `<article class="panel ds-card"><div class="ds-top"><button class="text-link" onclick="openDossier(Desk.result(${i}).rid)">${safe(x.rid)}</button><small>${x.type}${x.pages ? " · p. " + safe(x.pages) : ""}</small></div><h3>${safe(x.title)}</h3><p>${safe(x.fact)}</p><details><summary>Transfer &amp; limitations</summary><p>${safe(x.note)}</p><b>Check before adopting</b><p>${safe(x.caution)}</p><p>${safe(x.limits)}</p></details><div class="ds-foot"><button class="btn ${ids.includes(x.ref) ? "on" : ""}" onclick="Desk.pin(Desk.result(${i}).ref)">${ids.includes(x.ref) ? "Unpin" : "Pin to concept"}</button>${/^https?:\/\//.test(x.url) ? '<a target="_blank" rel="noopener" href="' + safe(x.url) + '">Source<i class="ic ic-out" aria-hidden="true"></i></a>' : ""}</div></article>`,
+            `<article class="panel ds-card"><div class="ds-top"><button class="text-link" onclick="openDossier(Desk.result(${i}).rid)">${safe(x.rid)} ↗</button><small>${x.type}${x.pages ? " · p. " + safe(x.pages) : ""}</small></div><h3>${safe(x.title)}</h3><p>${safe(x.fact)}</p><details><summary>Transfer &amp; limitations</summary><p>${safe(x.note)}</p><b>Check before adopting</b><p>${safe(x.caution)}</p><p>${safe(x.limits)}</p></details><div class="ds-foot"><button class="btn ${ids.includes(x.ref) ? "teal" : ""}" onclick="Desk.pin(Desk.result(${i}).ref)">${ids.includes(x.ref) ? "Unpin" : "Pin to concept"}</button>${/^https?:\/\//.test(x.url) ? '<a target="_blank" rel="noopener" href="' + safe(x.url) + '">Source ↗</a>' : ""}</div></article>`,
         )
         .join("") +
       "</div>" +
@@ -261,7 +261,7 @@ const Desk = (() => {
       heading(
         "Explore alternatives",
         "Branch a design, inspect the tradeoff, and keep the source with the concept.",
-        `<button class="btn primary" onclick="Desk.attach()">Attach to brief</button>`,
+        `<button class="btn primary" onclick="Desk.attach()">Attach to brief ↗</button>`,
       ) +
       top() +
       `<section class="ds-area"></section>`;
@@ -460,7 +460,7 @@ const Desk = (() => {
       drafts
         .map(
           ({ v, stat, term, template }, i) =>
-            `<article class="panel ds-card"><small>${template ? "Architecture study" : stat.f ? "Burst estimate" : "Mechanism swap"}</small><h3>${safe(v.name)}</h3><div class="ds-pic">${Studio.thumb(v, stat.f && usesArm(v.q) ? 1 - v.q.lift / 108 : 1)}</div><div class="ds-stats">${stat.f ? "<b>" + stat.f.rate.toFixed(1) + " BPS</b> · " + (stat.f.period ? stat.f.period.toFixed(2) + " s" : "stalled") + " · " + (v.q.assist ? v.q.lift : 0) + "° lift" : "<b>" + v.dof + " axes</b> · " + v.motors + " motors · " + stat.over.length + " overlap flags"}</div><p>${safe(v.reason)}</p><div class="ds-test"><b>First test</b> ${safe(v.risk)}</div><div class="ds-foot"><button class="btn" onclick="Desk.branch(${i})">Open comparison</button><button class="text-link" onclick="Desk.lookup('${term}')">Find evidence</button></div></article>`,
+            `<article class="panel ds-card"><small>${template ? "ARCHITECTURE STUDY" : stat.f ? "BURST ESTIMATE" : "MECHANISM SWAP"}</small><h3>${safe(v.name)}</h3><div class="ds-pic">${Studio.thumb(v, stat.f && usesArm(v.q) ? 1 - v.q.lift / 108 : 1)}</div><div class="ds-stats">${stat.f ? "<b>" + stat.f.rate.toFixed(1) + " BPS</b> · " + (stat.f.period ? stat.f.period.toFixed(2) + " s" : "stalled") + " · " + (v.q.assist ? v.q.lift : 0) + "° lift" : "<b>" + v.dof + " axes</b> · " + v.motors + " motors · " + stat.over.length + " overlap flags"}</div><p>${safe(v.reason)}</p><div class="ds-test"><b>First test</b> ${safe(v.risk)}</div><div class="ds-foot"><button class="btn teal" onclick="Desk.branch(${i})">Open comparison</button><button class="text-link" onclick="Desk.lookup('${term}')">Find evidence ↗</button></div></article>`,
         )
         .join("") +
       "</div>";
@@ -497,15 +497,15 @@ const Desk = (() => {
         stat.f.N +
         " estimated entries"
       : Studio.sweep(c).pairs.length + " contact candidates across 55 poses";
-    return `<section class="meeting panel"><div class="ds-top"><div><small>Studio review</small><h2>${safe(c.name)}</h2></div>${switcher()}<button class="btn" onclick="window.print()">Print / PDF</button><button class="btn primary" onclick="Desk.attach()">Attach to brief</button></div>
- <div class="ds-split"><div class="ds-pic">${Studio.thumb(c)}</div><div><div class="ds-line">${info} · ${c.dof} axes · ${c.motors} motors</div><b>${safe(c.reason)}</b><p>${safe(c.risk)}</p><div class="actions"><button class="text-link" onclick="tab('home')">Inspect model</button><button class="text-link" onclick="Desk.go('pins')">${pins(c).length} pinned references</button></div></div></div>
+    return `<section class="meeting panel"><div class="ds-top"><div><small>STUDIO REVIEW</small><h2>${safe(c.name)}</h2></div>${switcher()}<button class="btn" onclick="window.print()">Print / PDF</button><button class="btn teal" onclick="Desk.attach()">Attach to brief ↗</button></div>
+ <div class="ds-split"><div class="ds-pic">${Studio.thumb(c)}</div><div><div class="ds-line">${info} · ${c.dof} axes · ${c.motors} motors</div><b>${safe(c.reason)}</b><p>${safe(c.risk)}</p><div class="actions"><button class="text-link" onclick="tab('home')">Inspect model ↗</button><button class="text-link" onclick="Desk.go('pins')">${pins(c).length} pinned references ↗</button></div></div></div>
  <div class="ds-top"><h3>Decision log</h3><b class="ds-badge ${blockers.length ? "warn" : ""}">${badge}</b></div>
  ${items.map((o, i) => `<div class="ds-issue"><div><small>${safe(o.priority)} · ${safe(o.owner)} · ${safe(o.status)}</small><h3>${safe(o.issue)}</h3><p>${safe(o.test)}</p>${o.result ? "<b>Reported · " + safe(o.result) + "</b>" : ""}</div><button class="btn" onclick="Desk.change(${i})">${o.status === "Resolved" ? "Reopen" : "Record outcome"}</button></div>`).join("")}
- <form class="ds-form" onsubmit="Desk.log(event)"><input required maxlength="240" name="issue" aria-label="Design issue" placeholder="Issue or decision"><input required name="test" maxlength="360" aria-label="Acceptance test" placeholder="Acceptance test and threshold"><input required name="person" maxlength="80" aria-label="Owner" placeholder="Owner"><select name="priority" aria-label="Severity"><option>Question</option><option>Risk</option><option>Blocker</option></select><button class="btn primary">Add item</button></form>
+ <form class="ds-form" onsubmit="Desk.log(event)"><input required maxlength="240" name="issue" aria-label="Design issue" placeholder="Issue or decision"><input required name="test" maxlength="360" aria-label="Acceptance test" placeholder="Acceptance test and threshold"><input required name="person" maxlength="80" aria-label="Owner" placeholder="Owner"><select name="priority" aria-label="Severity"><option>Question</option><option>Risk</option><option>Blocker</option></select><button class="btn teal">Add item</button></form>
  <div class="ds-print">${pins(c)
    .map((x) => "<p>" + safe(x.rid + " · " + x.title + " · " + x.url) + "</p>")
    .join("")}</div>
- <dialog id="ds-outcome"><form method="dialog"><h2>Record outcome</h2><textarea required maxlength="800" rows="5" placeholder="What happened? Include the measurement, units and decision."></textarea><div class="actions"><button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="btn primary">Resolve item</button></div></form></dialog></section>`;
+ <dialog id="ds-outcome"><form method="dialog"><h2>Record outcome</h2><textarea required maxlength="800" rows="5" placeholder="What happened? Include the measurement, units and decision."></textarea><div class="actions"><button class="btn" type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="btn teal">Resolve item</button></div></form></dialog></section>`;
   }
   function log(e) {
     e.preventDefault();

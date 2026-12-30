@@ -1,12 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BEAN · Playground</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEAN · Playground</title><link rel="stylesheet" href="style.css"><style>
+header .r4b{display:none;padding:6px 10px;border:1px solid #87a8c5;border-radius:7px;text-decoration:none;font:600 12px system-ui;white-space:nowrap;color:inherit}
+header:has(#game option[value=beforecore]:checked) .r4b{display:inline-flex}
+header .r4b:hover,header .r4b:focus-visible{background:#185e96;color:white}
+@media(max-width:900px){header .r4b{position:absolute;right:12px;top:64px;z-index:5;background:#fff;color:#132e48}}
+</style></head>
 <body>
 <header>
  <div class="title"><span class="mark" data-icon="field"></span><h1>Playground</h1></div>
  <select id="game" aria-label="Game"><option value="heist">Hero Heist</option><option value="crystal">Crystal Caverns</option><option value="beforecore">beforeCore · 7691</option><option value="reef">2025 · REEFSCAPE</option><option value="rebuilt">2026 · REBUILT</option></select>
  <div class="spacer"></div>
- <a class="r4b" href="./index.html?game=beforecore&amp;robot=bioturret-r4" target="_blank" rel="noopener" title="Open BioTurret R4B in Playground">BioTurret R4B<i class="ic ic-out" aria-hidden="true"></i></a>
+ <a class="r4b" href="./index.html?game=beforecore&amp;robot=bioturret-r4" target="_blank" rel="noopener" title="Open BioTurret R4B in Playground">BioTurret R4B</a>
  <button id="autons" aria-label="Autonomous routes" title="Autonomous routes">Autos</button>
  <button id="cad" title="Import field or robot CAD" aria-label="Import CAD" data-icon="upload"><span>Import CAD</span></button>
  <button id="controls" title="Controls" aria-label="Controls" data-icon="pad"><span>Controls</span></button>
@@ -22,7 +27,6 @@
     <span class="blue block"><b id="blue">0</b><small>Blue</small></span>
    </button>
    <div id="live" role="status" aria-live="polite"></div>
-   <div id="advice" hidden></div>
    <div id="penalty-popup" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
   <div id="upper"><select id="cam" aria-label="Camera"><option>Broadcast</option><option>Top</option><option>Orbit</option><option>Mechanism</option><option>Follow</option><option>Chase</option><option>Driver</option></select>
@@ -32,11 +36,12 @@
   <div id="stat" hidden></div>
   <div id="toast" role="status" hidden></div>
   <div id="mechanics" hidden></div>
+   <div id="advice" hidden></div>
   <div id="hint"></div>
   <div id="progress"></div>
  </section>
  <div class="transport">
-  <button class="primary" id="start" data-icon="play" disabled><span>Start match</span></button>
+  <button class="primary" id="start" data-icon="play"><span>Start match</span></button>
   <button id="reset" data-icon="reset" aria-label="Reset match" title="Reset match"></button>
   <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
   <div class="spacer"></div>

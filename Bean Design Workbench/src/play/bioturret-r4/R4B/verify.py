@@ -27,9 +27,9 @@ assert len(devices)==20 and sorted(devices)==list(range(20))
 allowances={'main harness':745,'CAN and low-current':150,'feedback and sensing':150,'guards, retention, adhesion':255,'two additional REV-11-1855':88}
 g=sum(q['g'] for q in weight.values())+sum(allowances.values())
 assert 51000<g<=115*453.59237
-assert sum(v['parts'] for v in weight.values())==2401
+assert sum(v['parts'] for v in weight.values())==2431
 fixed=read('cad/references-final.json')
-assert fixed['occurrencesIncludingAssemblyNodes']==2407 and fixed['unresolved']==fixed['duplicates']==0
+assert fixed['occurrencesIncludingAssemblyNodes']==2437 and fixed['unresolved']==fixed['duplicates']==0
 manifest=read(site/'step/manifest.json')
 sha256=hashlib.sha256()
 for row in manifest['files']:
@@ -63,7 +63,7 @@ assert len(aim('negative'))==8 and all(t['outcome']=='miss' for t in aim('negati
 assert read('viewer/evidence/heading-slider.json')==list(range(-180,181))
 review=read('viewer/evidence/results.json')
 assert review['module']==sha(site/'r4.bin') and review['js']==sha(site/'review.js') and review['replay']['digest']==sha(site/'traces.json')
-assert review['host']==sha(site/'host.bin') and review['total']=='2,401'
+assert review['host']==sha(site/'host.bin') and review['total']=='2,431'
 out=dict(dry_g=g,dry_lb=g/453.59237,margin_g=115*453.59237-g,weight=weight,allowance_g=allowances,highCurrent=devices,auxiliary={'20':'roboRIO','21':'Servo Hub A','22':'Servo Hub B','23':'radio'},servoHub_6V_stall_A=round(3*2.9+2.1,2),receiving_held_total=stats,release=release,heading_trials=len(r),adverse_shots=dict(Counter(x['outcome'] for x in aim('adverse'))),step=manifest['sha256'],viewer=review['module'])
 (D/'verification.json').write_text(json.dumps(out,indent=2)+'\n')
 print('PASS',out['dry_lb'],out['margin_g'],len(devices),len(r),out['adverse_shots'])

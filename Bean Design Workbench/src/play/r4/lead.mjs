@@ -13,8 +13,8 @@ const { sin, cos, min, max, hypot, abs, atan2, PI, sqrt } = Math;
 export const defaults = {
   reserve: 0.04,
   releaseMargin: 0.022,
-  maxOmega: 0.01,
-  maxAccel: 0.06,
+  maxOmega: 0.95,
+  maxAccel: 1.3,
   age: 0.05,
 };
 const finite = Number.isFinite;
@@ -35,12 +35,17 @@ export function blocked(b, g, c = defaults) {
       b.omega,
       b.ax ?? 0,
       b.ay ?? 0,
+      b.alpha ?? 0,
       b.age ?? 0,
     ].every(finite)
   )
     return "Telemetry";
   if (b.disabled || b.age > c.age) return "Pose stale";
-  if (abs(b.omega) > c.maxOmega || hypot(b.ax || 0, b.ay || 0) > c.maxAccel)
+  if (
+    abs(b.omega) > c.maxOmega ||
+    abs(b.alpha || 0) > 1.2 ||
+    hypot(b.ax || 0, b.ay || 0) > c.maxAccel
+  )
     return "Steady speed";
   return null;
 }
@@ -77,7 +82,7 @@ function possible(b, g, c, s, k, yaw, reserve) {
       abs(k.w) < 1e-5 &&
       (k.m === 0.17 || k.m === 0.2) &&
       reserve >= 0.04 &&
-      reserve <= 0.06
+      reserve <= 0.13
     )
   )
     return true;

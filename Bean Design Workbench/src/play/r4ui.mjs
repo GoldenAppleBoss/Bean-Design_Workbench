@@ -1,16 +1,16 @@
 // Match UI only. The lane and the inspector use the same Match.step as a driver.
 import { lane } from "./r4practice.mjs";
-export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Keep a steady crossing speed through release.</p>
+export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Collection starts the wheels and aims the empty head. Hold feed to shoot while driving or turning. Release feed for full steering and sprint speed.</p>
 <table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>
 <tr><td>Drive and turn</td><td>Sticks</td><td>WASD · J/L</td></tr>
 <tr><td>Collect up to two Seeds</td><td>Hold LT</td><td>Hold F</td></tr>
-<tr><td>Prefire and track</td><td>B</td><td>Z</td></tr>
+<tr><td>Prefire without intake</td><td>B</td><td>Z</td></tr>
 <tr><td>Request feed while moving</td><td>Hold RT</td><td>Hold Space</td></tr>
 <tr><td>North, south or nearest</td><td>RB</td><td>X</td></tr>
 <tr><td>Cancel prefire and fold</td><td>X</td><td>E</td></tr>
 <tr><td>Reverse lower intake</td><td>LB</td><td>Q</td></tr>
 <tr><td>Park empty and climb</td><td>Y</td><td>G</td></tr></table>
-<p>Hold feed for the next shot. A second Seed waits in the powered index while the lower receiver reopens. Watch the status for acceleration, range and clearance limits. Once a Seed is committed, braking can cause a miss.</p>
+<p>Hold feed for the next shot. A second Seed waits in the powered index while the lower receiver reopens. Watch the status for acceleration, range and clearance limits. After a bump, keep holding feed to reacquire. A hit or hard brake after feed begins can still spoil the shot.</p>
 <p><a href="./inspect.html?inspect=bioturret-r4" target="_blank" rel="noopener">Inspect the mechanism</a> · <a href="./bioturret-r4/index.html" target="_blank" rel="noopener">Download STEP</a></p>`;
 const deg = (n) => Math.round((n * 180) / Math.PI) + "°";
 export function summary(b) {

@@ -132,13 +132,12 @@ const Studies = (() => {
    <div class="design-grid">
     <section class="board-card showcase">
      <div class="model-stage">
-      <div class="model-tools">
+      <div class="model-tools"><div class="on-glass model-type">${icon("home")} <span>${fmt(p.g.parts)} parts</span></div>
        <div class="wb-line on-glass camera"><select aria-label="Camera view" onchange="Studies.camera(this.value)">${["Iso", "Front", "Side", "Top"].map((t) => "<option>" + t + "</option>").join("")}</select>
         ${c.path?.length ? hollow("path", "Toggle piece path", "Studies.path()") : ""}${hollow("fit", "Fit model", "Studies.fit()")}</div></div>
       <canvas aria-label="Orbit ${esc(c.name)}. Drag or use the arrow keys to rotate. Scroll to zoom." id="model-preview" tabindex="0"></canvas>
       <div class="model-floor"><span id="model-pose">Deployed</span>${example ? btn("Show inputs", "Studies.section('inputs')", "subtle") : btn("Open Studio", "tab('home')", "subtle")}</div>
      </div>
-     <dl class="title-block"><div><dt>Drawing</dt><dd>${esc(c.name)}</dd></div>${c.revision ? `<div><dt>Revision</dt><dd>${esc(c.revision)}</dd></div>` : ""}<div><dt>Parts</dt><dd>${fmt(p.g.parts)}</dd></div><div><dt>Units</dt><dd>in</dd></div></dl>
      <div class="pose-controls">${hollow("play", "Play deployment", "Studies.play()")}<span>Stow</span><input aria-label="Deployment" id="model-range" type="range" min="0" max="100" step="0.01" value="100" oninput="Studies.seek(+this.value)"><span>Deploy</span><output id="deploy-label">100%</output></div>
      <div class="model-metrics">${[
        [c.frame.slice(0, 2).join(" × "), "Frame", "in"],
@@ -348,7 +347,7 @@ const Studies = (() => {
     ];
     const n = run ? 3 : r ? 4 : 0;
     $("#study-steps").innerHTML =
-      `<div class="wb-line step-head"><h2>Design process</h2>${badge(run ? job.percent + "%" : r ? (r.outcome.hold ? "Release on hold" : "Study complete") : "Local study", r ? (r.outcome.hold ? "warn" : "good") : "")}</div><details class="packaging-help"><summary>Compare the packaging first</summary><p>Sketch the lowest direct route and a raised alternative with the same payload and scoring task. Mark the floor, bumper, battery, center of mass, exit and stowed sweep. Charge each extra handoff against service and cycle time.</p><button class="wb-btn text" onclick="tab('architecture')">Open architecture comparison</button></details><div class="stage-list">${items
+      `<div class="wb-line step-head"><h2>Design process</h2>${badge(run ? job.percent + "%" : r ? (r.outcome.hold ? "Release on hold" : "Study complete") : "Local study", r ? (r.outcome.hold ? "warn" : "good") : "")}</div><details class="packaging-help"><summary>Compare the packaging first</summary><p>Sketch the lowest direct route and a raised alternative with the same payload and scoring task. Mark the floor, bumper, battery, center of mass, exit and stowed sweep. Charge each extra handoff against service and cycle time.</p><button class="wb-btn text" onclick="tab('architecture')">Open architecture comparison →</button></details><div class="stage-list">${items
         .map(([title, info, why, action], i) => {
           const selected = page.step === i;
           return `<div class="trace-step ${i < n ? "ready" : ""} ${selected ? "opened" : ""}"><button class="step-name" aria-expanded="${selected}" onclick="Studies.step(${i})">

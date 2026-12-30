@@ -1,5 +1,5 @@
-import {control,reset,goals,field,walls,silos,dt} from './arena.mjs'
-import {hub,pivot} from './trajectory.mjs'
+import {control,reset,goals,field,walls,silos,dt} from './live-arena.mjs'
+import {hub,pivot} from '../../../r4/trajectory.mjs'
 const {cos,sin,PI,max,min,hypot,atan2,abs}=Math
 const el=k=>document.getElementById(k)
 const canvas=el('map'),ctx=canvas.getContext('2d')
@@ -86,7 +86,7 @@ function draw(){
  round(p.x,p.y,.22,'#092432',mint)
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a)
  rect(.20,0,.43,.128,mint);rect(.42,0,.11,.245,'#29a99b');ctx.restore()
- if(!w.flight){round(p.x+h.p.x-pivot,p.y+h.p.y,.088,amber)}
+ if(h.p){round(p.x+h.p.x-pivot,p.y+h.p.y,.088,amber)}
  if(w.tail.length){
   stroke(w.tail,amber,.05)
   const f=w.flight
@@ -96,12 +96,13 @@ function draw(){
  const set=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str}
  const degrees=x=>(x*180/PI).toFixed(1)+'°'
  set('drive',hypot(b.vx,b.vy).toFixed(2)+' m/s')
- set('head',degrees(h.head.q));set('lead',h.fire||h.plan?degrees((h.fire||h.plan).lead):'—')
- set('delay',h.delay?Math.round(1e3*h.delay)+' ms':'—')
+ const aim=h.fire??h.lastFire??h.plan
+ set('head',degrees(h.head.q));set('lead',aim?degrees(aim.lead):'—')
+ set('delay',w.rtDelay?Math.round(1e3*w.rtDelay)+' ms':'—')
  set('margin',Number.isFinite(w.flight?.margin)?Math.floor(w.flight.margin*1000)+' mm':'—')
  set('rpm',[1,0].map(i=>Math.round(h.s.motors[i].w*30/PI)).join(' / '))
  set('msg',h.reason)
- set('flight',w.flight?'Fed at '+hypot(h.fire.pose.vx,h.fire.pose.vy).toFixed(2)+' m/s · Flight '+Math.round(w.flight.age*1000)+' ms · '+w.flight.z.toFixed(2)+' m high':'Hub to port '+reach.toFixed(2)+' m · '+Math.round(1e3*w.mass)+' g')
+ set('flight',w.flight?'Fed at '+hypot(h.lastFire.pose.vx,h.lastFire.pose.vy).toFixed(2)+' m/s · Flight '+Math.round(w.flight.age*1000)+' ms · '+w.flight.z.toFixed(2)+' m high':'Hub to port '+reach.toFixed(2)+' m · '+Math.round(1e3*w.mass)+' g')
  el('arm').classList.toggle('on',primed)
  el('led').classList.toggle('ready',h.ready||w.result==='hit')
 }

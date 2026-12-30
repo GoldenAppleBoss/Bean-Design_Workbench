@@ -216,9 +216,8 @@ for (let [f, out] of [["step", "step"]])
     legalComments: "eof",
   });
 fs.copyFileSync("index.html", dst + "index.html");
-const tokens = fs.readFileSync(base + "src/tokens.css", "utf8");
 for (let f of ["style.css", "season.css", "inspect.css"])
-  fs.writeFileSync(dst + f, tokens + fs.readFileSync(f, "utf8"));
+  fs.copyFileSync(f, dst + f);
 if (!prep)
   for (const page of ["viewer", "aim"]) {
     const cwd = path.join(__dirname, "bioturret-r4/R4B", page);

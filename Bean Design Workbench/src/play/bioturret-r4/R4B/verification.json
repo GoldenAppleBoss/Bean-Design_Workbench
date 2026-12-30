@@ -1,7 +1,7 @@
 {
-  "dry_g": 52072.917711999995,
-  "dry_lb": 114.80113237354497,
-  "margin_g": 90.20483800000511,
+  "dry_g": 52135.495832,
+  "dry_lb": 114.93909351252977,
+  "margin_g": 27.626717999999528,
   "weight": {
     "host/light/host.csv": {
       "parts": 1713,
@@ -16,8 +16,8 @@
       "g": 4894.12127
     },
     "cad/B-yaw.csv": {
-      "parts": 346,
-      "g": 5210.92939
+      "parts": 376,
+      "g": 5273.50751
     },
     "panels/R4B-sponsors.csv": {
       "parts": 36,
@@ -176,6 +176,6 @@
     "hit": 8,
     "No window": 2
   },
-  "step": "1313ff23f3f5da3460944b39215f06982ebee8454966bf5bb41decedd61e7b34",
-  "viewer": "898f38dc84dcd116048b3f8d562cf5639f85e43f6b6f7d3f7ef42e3ab8587d86"
+  "step": "be04d4557a18fdd5eaf8f2e1861d157dd3172c5ba6de52ce2c624df0ee4dbdc1",
+  "viewer": "1a972cbcaa90c0c5d3192712a83434028077890a06e51f08e977f86d0ce4bab0"
 }

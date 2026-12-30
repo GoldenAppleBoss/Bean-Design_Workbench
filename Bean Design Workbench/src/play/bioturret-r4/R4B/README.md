@@ -1,6 +1,6 @@
 # BioTurret R4B
 
-**Simulation prototype.** The model comes to **114.801 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 90 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
+**Simulation prototype.** The model comes to **114.939 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 28 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
 
 ![BioTurret assembly with printed Barn panels](viewer/evidence/full-assembly.png)
 
@@ -8,9 +8,15 @@
 
 Open the [live R4B](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** drives a fresh match sequence. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) records the same simulation for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
 
+## Transfer drive
+
+Each green drive wheel now runs between two bearings. Two registered sleeves and a third support connect each servo bar to the carrier. The 90T and 15T gears keep their original center distance. A shorter socket screw and washer retain the pinion. The axles have 0.20 mm end relief. The new assembly and meshes replace the earlier version.
+
+Read the [independent fit review](audit/FINAL.md) and [installation notes](cad/repair/README.md) before making parts. A fixture must locate the servo output during tightening. The clearance holes alone allow a gear clash. Verify backlash, race bonding, welds and the bearing stack physically. The old bench traces below document the original layout. The current live controller checks are in the [match report](playground.md).
+
 ## Engineering viewer
 
-Start the Workbench server and select **Playground → beforeCore → BioTurret R4B**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,401 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 14 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
+Start the Workbench server and select **Playground → beforeCore → BioTurret R4B**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,431 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 15 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
 
 In the assembly viewer, open **Shoot on the move** for a separate calibration trial. Drive east with D, press Z to prefire, then hold Space and keep moving. On an Xbox controller use the left stick, B and RT. Try the direct-aim control on the same crossing. R resets the trial. The [moving-shot model](aim/README.md) starts with one seated Seed. The separate replay shows a stationary transfer. The existing match robot and fixed-shooter fallback retain their earlier physics and geometry. The isolated calibration trial omits the match intake and Barn sequence.
 
@@ -34,7 +40,7 @@ The angular lead calculation uses the offset pivot, robot velocity, estimated re
 | [Moving offsets](aim/trace2/offset-turn.json) | 24 forward, 24 reverse and 240 extra 3° samples scored. All eight direct-aim controls missed. |
 | [Chrome trial](aim/evidence/check.json) | 1.8 m/s with 19.2° lead scored by 135 mm. Direct aim missed by 2 mm. |
 | [Viewer](viewer/evidence/results.json) | 361 slider angles rendered. Selection, section, mobile layout, transfer replay and STEP reconstruction passed. |
-| [Assembly references](cad/references-final.json) | 2,407 occurrences including six assembly nodes. No duplicate or unresolved definitions. STEP inventories counted 401 fixed and 569 yaw solids. |
+| [Assembly references](cad/references-final.json) | 2,437 occurrences including six assembly nodes. No duplicate or unresolved definitions. STEP inventories counted 401 fixed and 569 yaw solids. |
 | [Deployed yaw sweep](audit/orbits.json) | Circular mesh bands against the chassis and other stage, open guides, rolling interfaces excluded. Clipping the two flagged miters to the intake motor height leaves over 5 mm. This screen excludes collisions within a rigid group. |
 
 The full travel of the viewer slider is separate from the set of actual firing angles. The controller observes cable limits and can delay a shot. Feed authorization ranged from 0.80 to 2.35 s, followed by 237–298 ms to exit. The 2D bend hands its final state to a 3D receiver model. The handoff includes a brief coast. The Seed has no imposed path in flight. The tests use an idealized controller with 0.5 mm sensing.

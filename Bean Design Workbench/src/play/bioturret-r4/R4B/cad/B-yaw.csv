@@ -217,9 +217,7 @@ Riser 2 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/d
 Riser 3 foot,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.58087,"[-141.37738, -145.09576, 355.7, -112.81346, -117.5195, 362.05]",1,grip
 Riser 3 post,WCP-1269,TIG both ends to horizontal shoes,cut stock,18.55421,"[-136.5487, -140.93576, 362.05, -117.5241, -121.91116, 441.65]",1,grip
 Riser 3 cap,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,6.48767,"[-141.37738, -142.8326, 441.65, -113.9666, -117.5195, 448.0]",1,grip
-Port turn shoe 69,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-340.35367, -78.33924, 454.35, -314.71689, -50.76771, 460.7]",1,head
-Port turn shoe 105,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-350.70285, 13.85946, 454.35, -329.24894, 38.67096, 460.7]",1,head
-Port turn sill,WCP-1317,TIG stock joints,cut/drilled stock,19.65417,"[-344.93344, -64.14756, 460.7, -325.17178, 37.44796, 467.05]",1,head
+Port turn sill,WCP-1317,"three M3 blind taps below, welded to upright and bearing rail above","cut stock, drill and tap",21.94818,"[-346.42818, -64.27308, 460.7, -325.17178, 37.44796, 467.05]",1,head
 Port turn 15T output,REV-41-1331,Port turn transmission,catalog,1.37814,"[-302.6148, -25.73933, 490.23776, -289.08008, -9.38364, 504.5147]",1,head
 Port turn 90T input,REV-41-1337,Port turn transmission,catalog,33.18633,"[-343.44144, -35.96738, 499.0757, -273.77055, -12.93312, 568.94698]",1,head
 Port turn REV UltraSpeed,REV-41-3336,Port turn transmission,"catalog exterior shell, rated mass",60.0,"[-322.8925, -16.7235, 520.808, -299.93081, 28.39981, 574.58589]",1,head
@@ -231,27 +229,22 @@ Port turn Ear shim 2,6061 tube,Port turn transmission,angle cut,0.08705,"[-309.1
 Port turn Ear screw 2,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-309.01941, -3.50271, 520.95432, -303.29029, 8.07568, 526.87277]",1,head
 Port turn Ear shim 3,6061 tube,Port turn transmission,angle cut,0.08705,"[-319.13503, 1.77144, 520.36525, -312.7387, 4.357, 526.79855]",1,head
 Port turn Ear screw 3,ISO 4762 M3x8,Port turn transmission,nominal steel,0.93756,"[-318.98434, -4.33949, 520.95432, -313.25521, 7.23891, 526.87277]",1,head
-Port turn stepped hub,7075 spline to 5mm AF,Port turn transmission,"saw, drill and turn",2.09892,"[-319.07365, -32.28897, 526.32537, -300.02322, -11.1512, 545.265]",1,head
+Port turn stepped hub,7075 spline to 5mm AF,Port turn bearing support and drive,broach spline and flats,2.18443,"[-319.07365, -32.28897, 526.32537, -300.02322, -11.1512, 545.265]",1,head
 Port turn gear washer,M3 fender washer,Port turn transmission,nominal,0.5494,"[-312.96903, -33.70078, 527.74321, -302.9206, -30.94731, 537.77653]",1,head
 Port turn spline screw,M3 x 22,Port turn transmission,nominal steel threaded,1.66667,"[-311.19608, -36.25538, 529.4962, -304.91496, -10.91292, 537.57774]",1,head
 Port turn 35A compliant wheel,am-3945,Port turn transmission,catalog,54.43108,"[-332.03977, -70.66756, 452.41896, -254.04146, -32.26846, 531.58104]",2,head
-Port turn servo carrier,6061 31.75 x 3.175,Port turn transmission,"saw, drill and turn",9.12685,"[-326.56805, -13.0514, 516.30863, -293.85541, 2.39521, 578.04198]",1,head
+Port turn servo carrier,6061 44.45 x 3.175 mm,Port turn bearing support and drive,"drilled servo bar, mill motor window, tap 4 ear seats",23.53867,"[-337.4182, -13.91956, 477.71107, -291.53856, 8.68157, 578.04198]",1,head
 Port turn flanged bearing,WCP-2057,Port turn transmission,catalog,9.979,"[-306.92361, -34.81316, 482.94136, -282.4377, -23.79633, 507.26714]",1,head
-Port turn output axle,7075 stepped hex stock,Port turn transmission,"saw, drill and turn",20.95263,"[-303.19077, -80.84838, 480.72985, -284.33088, -9.73389, 504.06803]",1,head
-Port turn pinion screw,M2.5 x 10,Port turn transmission,nominal,0.83849,"[-300.11968, -20.2432, 495.10552, -293.01966, -8.08422, 502.25399]",1,head
+Port turn output axle,7075 stepped hex stock,Port turn bearing support and drive,"turn flats, M4x0.7 tapped end",25.69022,"[-303.19077, -90.92928, 479.12757, -283.48436, -9.93073, 504.06803]",1,head
+Port turn pinion screw,M2.5 x 8 socket head,Port turn bearing support and drive,nominal steel threaded,0.58504,"[-298.99793, -17.78264, 496.15456, -294.30671, -6.82904, 501.25403]",1,head
 Port turn inner spacer,1/2 hex spacer,Port turn transmission,"saw, drill and turn",0.98673,"[-302.53786, -40.37491, 486.1346, -286.16744, -31.31198, 502.8322]",1,head
 Port turn balance ring,58mm steel round,Port turn transmission,"turn, bore and broach",183.04662,"[-320.89178, -86.72188, 458.56922, -261.61033, -58.83684, 518.65624]",1,head
-Port turn flywheel screw,M4 x 10,Port turn transmission,nominal flange,5.24797,"[-298.64126, -83.78805, 479.18645, -282.47285, -69.51916, 495.41184]",1,head
-Port turn lug,6061 bar,Port turn transmission,"saw, drill and turn",0.78438,"[-349.36385, -5.91189, 516.23092, -326.25431, -0.2493, 520.67835]",1,head
-Port turn return,6061 bar,Port turn transmission,"saw, drill and turn",1.16708,"[-349.10145, -36.29981, 511.40101, -343.00961, -4.99547, 520.18167]",1,head
-Port turn heel,6061 bar,Port turn transmission,"saw, drill and turn",0.3402,"[-343.30992, -36.00694, 511.40101, -332.54644, -31.55211, 515.82106]",1,head
-Port turn motor rail,WCP-1317,TIG stock joints,cut/drilled stock,40.17312,"[-333.45717, -39.07657, 467.05, -279.40077, -21.27029, 521.18489]",1,head
-Port turn stay,WCP-1317,TIG stock joints,cut/drilled stock,56.20131,"[-339.82909, -64.14756, 467.05, -330.15425, -23.75649, 549.0]",1,head
-Port turn bridge,WCP-1317,TIG stock joints,cut/drilled stock,24.77367,"[-339.82909, -81.08794, 549.0, -309.79836, -22.16661, 555.35]",1,head
+Port turn flywheel screw,M4 x 10 flange,Port turn bearing support and drive,nominal steel threaded,5.1256,"[-297.77821, -94.0658, 477.55289, -281.6098, -79.7969, 493.77827]",1,head
+Port turn motor rail,WCP-1317,Port turn bearing support and drive,"saw 6.35 bar, bore and spotface bearing, tap, weld to stay and sill",27.99279,"[-334.95191, -37.73676, 467.05, -279.52382, -21.27029, 511.90062]",1,head
+Port turn stay,6061-T6 3.175 mm sheet,Port turn bearing support and drive,"straight saw, drill, weld to bridge and sill",29.76272,"[-338.15996, -97.88816, 467.05, -328.80394, -23.88201, 549.0]",1,head
+Port turn bridge,WCP-1317,Port turn pillar and stay,"saw and weld, gear clearance",17.81966,"[-338.49024, -81.08794, 549.0, -309.79836, -38.1105, 555.35]",1,head
 Port turn pillar,WCP-1317,TIG stock joints,cut/drilled stock,39.56571,"[-319.88013, -79.62358, 555.35, -311.2931, -52.18691, 659.40193]",1,head
-Starboard turn shoe 69,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-63.20396, -54.43179, 454.35, -39.93452, -28.32813, 460.7]",1,head
-Starboard turn shoe 105,WCP-1317,"bond face to matching land, qualify pull and runout",cut/drilled stock,5.95449,"[-66.56734, 36.87038, 454.35, -42.32979, 63.61284, 460.7]",1,head
-Starboard turn sill,WCP-1317,TIG stock joints,cut/drilled stock,19.65417,"[-62.57719, -40.43744, 460.7, -42.81553, 61.15808, 467.05]",1,head
+Starboard turn sill,WCP-1317,"three M3 blind taps below, welded to upright and bearing rail above","cut stock, drill and tap",21.94818,"[-62.57719, -40.43744, 460.7, -41.32079, 61.2836, 467.05]",1,head
 Starboard turn 15T output,REV-41-1331,Starboard turn transmission,catalog,1.37814,"[-97.41783, -8.50169, 490.23776, -83.85896, 7.854, 504.5147]",1,head
 Starboard turn 90T input,REV-41-1337,Starboard turn transmission,catalog,33.18633,"[-111.75128, -16.51229, 499.0757, -42.09153, 6.52198, 568.94698]",1,head
 Starboard turn REV UltraSpeed,REV-41-3336,Starboard turn transmission,"catalog exterior shell, rated mass",60.0,"[-91.20791, 2.7316, 520.808, -68.24622, 47.85491, 574.58589]",1,head
@@ -263,23 +256,20 @@ Starboard turn Ear shim 2,6061 tube,Starboard turn transmission,angle cut,0.0870
 Starboard turn Ear screw 2,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-77.33482, 15.95238, 520.95432, -71.6057, 27.53078, 526.87277]",1,head
 Starboard turn Ear shim 3,6061 tube,Starboard turn transmission,angle cut,0.08705,"[-87.45044, 21.22654, 520.36525, -81.05411, 23.8121, 526.79855]",1,head
 Starboard turn Ear screw 3,ISO 4762 M3x8,Starboard turn transmission,nominal steel,0.93756,"[-87.29975, 15.11561, 520.95432, -81.57062, 26.694, 526.87277]",1,head
-Starboard turn stepped hub,7075 spline to 5mm AF,Starboard turn transmission,"saw, drill and turn",2.09892,"[-87.38906, -12.8381, 526.32537, -68.33863, 8.3039, 545.265]",1,head
+Starboard turn stepped hub,7075 spline to 5mm AF,Starboard turn bearing support and drive,broach spline and flats,2.18443,"[-87.38906, -12.8381, 526.32537, -68.33863, 8.3039, 545.265]",1,head
 Starboard turn gear washer,M3 fender washer,Starboard turn transmission,nominal,0.5494,"[-81.28444, -14.24568, 527.74321, -71.23601, -11.49221, 537.77653]",1,head
 Starboard turn spline screw,M3 x 22,Starboard turn transmission,nominal steel threaded,1.66667,"[-79.51149, -16.80028, 529.4962, -73.23037, 8.54218, 537.57774]",1,head
 Starboard turn 35A compliant wheel,am-3945,Starboard turn transmission,catalog,54.43108,"[-126.76224, -53.42993, 452.41896, -48.76393, -15.03082, 531.58104]",2,head
-Starboard turn servo carrier,6061 31.75 x 3.175,Starboard turn transmission,"saw, drill and turn",9.12685,"[-94.88346, 6.4037, 516.30863, -62.17082, 21.85031, 578.04198]",1,head
+Starboard turn servo carrier,6061 44.45 x 3.175 mm,Starboard turn bearing support and drive,"drilled servo bar, mill motor window, tap 4 ear seats",23.53867,"[-97.71185, 6.20915, 477.71107, -51.8322, 28.81027, 578.04198]",1,head
 Starboard turn flanged bearing,WCP-2057,Starboard turn transmission,catalog,9.979,"[-101.64608, -17.57552, 482.94136, -77.16018, -6.5587, 507.26714]",1,head
-Starboard turn output axle,7075 stepped hex stock,Starboard turn transmission,"saw, drill and turn",20.95263,"[-97.91324, -63.61074, 480.72985, -79.05335, 7.52223, 504.06803]",1,head
-Starboard turn pinion screw,M2.5 x 10,Starboard turn transmission,nominal,0.83849,"[-94.84215, -3.00556, 495.10552, -87.74213, 9.15341, 502.25399]",1,head
+Starboard turn output axle,7075 stepped hex stock,Starboard turn bearing support and drive,"turn flats, M4x0.7 tapped end",25.69022,"[-97.91324, -73.69164, 479.12757, -78.20683, 7.32539, 504.06803]",1,head
+Starboard turn pinion screw,M2.5 x 8 socket head,Starboard turn bearing support and drive,nominal steel threaded,0.58504,"[-93.7204, -0.545, 496.15456, -89.02918, 10.40859, 501.25403]",1,head
 Starboard turn inner spacer,1/2 hex spacer,Starboard turn transmission,"saw, drill and turn",0.98673,"[-97.26033, -23.13728, 486.1346, -80.88991, -14.07435, 502.8322]",1,head
 Starboard turn balance ring,58mm steel round,Starboard turn transmission,"turn, bore and broach",183.04662,"[-115.61425, -69.48424, 458.56922, -56.3328, -41.59921, 518.65624]",1,head
-Starboard turn flywheel screw,M4 x 10,Starboard turn transmission,nominal flange,5.24797,"[-93.36373, -66.55042, 479.18645, -77.19532, -52.28152, 495.41184]",1,head
-Starboard turn lug,6061 bar,Starboard turn transmission,"saw, drill and turn",0.78438,"[-63.24584, 18.11411, 516.23092, -40.1363, 23.7767, 520.67835]",1,head
-Starboard turn return,6061 bar,Starboard turn transmission,"saw, drill and turn",1.16708,"[-43.67638, -10.65256, 511.40101, -37.58455, 20.65179, 520.18167]",1,head
-Starboard turn heel,6061 bar,Starboard turn transmission,"saw, drill and turn",0.3402,"[-51.83576, -11.53117, 511.40101, -41.07228, -7.07634, 515.82106]",1,head
-Starboard turn motor rail,WCP-1317,TIG stock joints,cut/drilled stock,40.17312,"[-105.035, -19.91434, 467.05, -51.20391, -0.68554, 521.18489]",1,head
-Starboard turn stay,WCP-1317,TIG stock joints,cut/drilled stock,56.20131,"[-52.49037, -40.01905, 467.05, -42.81553, 0.37202, 549.0]",1,head
-Starboard turn bridge,WCP-1317,TIG stock joints,cut/drilled stock,24.77367,"[-71.42374, -58.54931, 549.0, -41.39301, 0.37202, 555.35]",1,head
+Starboard turn flywheel screw,M4 x 10 flange,Starboard turn bearing support and drive,nominal steel threaded,5.1256,"[-92.50069, -76.82816, 477.55289, -76.33228, -62.55926, 493.77827]",1,head
+Starboard turn motor rail,WCP-1317,Starboard turn bearing support and drive,"saw 6.35 bar, bore and spotface bearing, tap, weld to stay and sill",27.99279,"[-105.035, -18.44901, 467.05, -49.83222, -0.56002, 511.90062]",1,head
+Starboard turn stay,6061-T6 3.175 mm sheet,Starboard turn bearing support and drive,"straight saw, drill, weld to bridge and sill",29.76272,"[-50.99563, -73.77429, 467.05, -41.63961, 0.23186, 549.0]",1,head
+Starboard turn bridge,WCP-1317,Starboard turn pillar and stay,"saw and weld, gear clearance",17.81966,"[-70.08489, -58.54931, 549.0, -41.39301, -15.57187, 555.35]",1,head
 Starboard turn pillar,WCP-1317,TIG stock joints,cut/drilled stock,39.56571,"[-67.41866, -58.42379, 555.35, -58.83163, -30.98713, 659.40193]",1,head
 Upper0 Kraken X44 shooter motor,WCP-0941,Upper seat,catalog,340.19,"[-201.06782, -70.98415, 732.01521, -87.43897, -21.23775, 777.83877]",2,head
 Upper1 #10 mounting washer 1,WCP-0197,Upper seat,catalog,0.32524,"[-171.70853, -47.36951, 735.12348, -170.1143, -37.81098, 744.64848]",1,head
@@ -345,3 +335,43 @@ Aim LYDL inner,LYDL-A120,Aim LYDL,vendor assembly,108.12032,"[-348.7622, -154.76
 Aim LYDL outer,LYDL-A120,Aim LYDL,vendor assembly,111.08527,"[-352.75, -158.75, 448.0, -35.25, 158.75, 454.35]",1,head
 Aim LYDL balls,LYDL-A120,Aim LYDL,vendor assembly,15.33374,"[-351.09668, -157.09668, 449.5875, -36.90332, 157.09668, 452.7625]",108,Aim LYDL rolling
 Aim LYDL cage,LYDL-A120,Aim LYDL,vendor assembly,19.46066,"[-349.98775, -155.98775, 449.27, -38.01225, 155.98775, 453.08]",1,Aim LYDL rolling
+Starboard turn saddle spacer 0,7 x 3.3 x 3 mm aluminum spacer,Starboard turn race saddle,"stock tube, face and drill",0.24245,"[-61.50547, 50.0676, 457.7, -54.50547, 57.0676, 460.7]",1,head
+Starboard turn saddle screw 0,DIN 7991 M3x10,Starboard turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-61.00547, 50.5676, 455.2, -55.00547, 56.5676, 465.2]",1,head
+Starboard turn saddle spacer 1,7 x 3.3 x 3 mm aluminum spacer,Starboard turn race saddle,"stock tube, face and drill",0.24245,"[-52.90889, 8.64166, 457.7, -45.90889, 15.64166, 460.7]",1,head
+Starboard turn saddle screw 1,DIN 7991 M3x10,Starboard turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-52.40889, 9.14166, 455.2, -46.40889, 15.14166, 465.2]",1,head
+Starboard turn saddle spacer 2,7 x 3.3 x 3 mm aluminum spacer,Starboard turn race saddle,"stock tube, face and drill",0.24245,"[-54.47653, -33.6378, 457.7, -47.47653, -26.6378, 460.7]",1,head
+Starboard turn saddle screw 2,DIN 7991 M3x10,Starboard turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-53.97653, -33.1378, 455.2, -47.97653, -27.1378, 465.2]",1,head
+Starboard turn race strap,6061 5/8 x 1/8 flat,Starboard turn race saddle,"edge-roll, saw 60 deg, rebate inner land, drill and countersink",17.21677,"[-77.95109, -66.9325, 454.525, -36.8, 89.71617, 457.7]",1,head
+Starboard turn race bond,"structural epoxy, grade pending",Starboard turn race saddle,"0.175 mm bond to outer race only, qualify peel, impact and runout",0.02694,"[-65.53121, -66.9325, 454.35, -36.8, 89.71617, 454.525]",1,head
+Starboard turn outboard bearing,WCP-2057,Starboard turn bearing support and drive,catalog,9.979,"[-97.29571, -74.64776, 474.70704, -72.80981, -63.63093, 499.03282]",1,head
+Starboard turn outboard M4 -10,ISO 4762 M4x12,Starboard turn bearing support and drive,nominal threaded steel,2.2698,"[-54.25939, -71.10733, 492.75013, -37.85528, -63.79717, 499.75013]",1,head
+Starboard turn outboard M4 10,ISO 4762 M4x12,Starboard turn bearing support and drive,nominal threaded steel,2.2698,"[-54.52119, -67.98961, 472.99636, -38.11708, -60.67945, 479.99636]",1,head
+Starboard turn outboard rail,6061-T6 31.75 x 6.35 bar,Starboard turn bearing support and drive,"saw, bore, spotface and tap",22.0598,"[-100.20796, -76.48646, 470.19702, -44.95868, -60.72682, 502.54948]",1,head
+Starboard turn pinion washer,M2.5 6 OD x 0.5 washer,Starboard turn bearing support and drive,nominal steel,0.0885,"[-94.26122, 6.52706, 495.59936, -88.24042, 8.08072, 501.60371]",1,head
+Starboard turn outboard spacer,6061 1/2 in hex spacer,Starboard turn bearing support and drive,face to length,0.50723,"[-93.30145, -67.1299, 479.15432, -77.20802, -61.07327, 495.35011]",1,head
+Starboard turn column 1,6061 6.35 mm OD tube,Starboard turn bearing support and drive,precision 6.35 OD face to 29.28125 mm,1.82755,"[-61.52596, -7.42157, 495.79961, -52.77766, 22.52122, 506.65203]",1,head
+Starboard turn column screw 1,M3 x 36 SHCS,Starboard turn bearing support and drive,nominal steel,2.49123,"[-61.54664, -11.40045, 496.77448, -54.08793, 27.73623, 507.0731]",1,head
+Starboard turn column 2,6061 6.35 mm OD tube,Starboard turn bearing support and drive,saw and face to 27.68125 mm,1.72769,"[-61.72819, -3.43854, 475.67715, -53.11212, 24.9295, 486.27927]",1,head
+Starboard turn column screw 2,M3 x 36 SHCS,Starboard turn bearing support and drive,nominal steel,2.49123,"[-61.81499, -8.20479, 476.52687, -54.35627, 30.93189, 486.82549]",1,head
+Starboard turn column 3,6061 6.35 mm OD tube,Starboard turn bearing support and drive,precision 6.35 OD face to 29.28125 mm,1.82755,"[-89.70265, -6.49095, 475.05816, -80.95435, 23.45184, 485.91057]",1,head
+Starboard turn column screw 3,M3 x 36 SHCS,Starboard turn bearing support and drive,nominal steel,2.49123,"[-89.72333, -10.46983, 476.03302, -82.26462, 28.66685, 486.33164]",1,head
+Port turn saddle spacer 0,7 x 3.3 x 3 mm aluminum spacer,Port turn race saddle,"stock tube, face and drill",0.24245,"[-340.52347, 26.6378, 457.7, -333.52347, 33.6378, 460.7]",1,head
+Port turn saddle screw 0,DIN 7991 M3x10,Port turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-340.02347, 27.1378, 455.2, -334.02347, 33.1378, 465.2]",1,head
+Port turn saddle spacer 1,7 x 3.3 x 3 mm aluminum spacer,Port turn race saddle,"stock tube, face and drill",0.24245,"[-342.09111, -15.64166, 457.7, -335.09111, -8.64166, 460.7]",1,head
+Port turn saddle screw 1,DIN 7991 M3x10,Port turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-341.59111, -15.14166, 455.2, -335.59111, -9.14166, 465.2]",1,head
+Port turn saddle spacer 2,7 x 3.3 x 3 mm aluminum spacer,Port turn race saddle,"stock tube, face and drill",0.24245,"[-333.49453, -57.0676, 457.7, -326.49453, -50.0676, 460.7]",1,head
+Port turn saddle screw 2,DIN 7991 M3x10,Port turn race saddle,"nominal steel, CSK from below before bonding",0.63595,"[-332.99453, -56.5676, 455.2, -326.99453, -50.5676, 465.2]",1,head
+Port turn race strap,6061 5/8 x 1/8 flat,Port turn race saddle,"edge-roll, saw 60 deg, rebate inner land, drill and countersink",17.21677,"[-351.2, -89.71617, 454.525, -310.04891, 66.9325, 457.7]",1,head
+Port turn race bond,"structural epoxy, grade pending",Port turn race saddle,"0.175 mm bond to outer race only, qualify peel, impact and runout",0.02694,"[-351.2, -89.71617, 454.35, -322.46879, 66.9325, 454.525]",1,head
+Port turn outboard bearing,WCP-2057,Port turn bearing support and drive,catalog,9.979,"[-302.57324, -91.88539, 474.70704, -278.08734, -80.86857, 499.03282]",1,head
+Port turn outboard M4 -10,ISO 4762 M4x12,Port turn bearing support and drive,nominal threaded steel,2.2698,"[-336.74116, -95.82158, 492.75013, -320.33705, -88.51142, 499.75013]",1,head
+Port turn outboard M4 10,ISO 4762 M4x12,Port turn bearing support and drive,nominal threaded steel,2.2698,"[-337.00296, -92.70386, 472.99636, -320.59885, -85.3937, 479.99636]",1,head
+Port turn outboard rail,6061-T6 31.75 x 6.35 bar,Port turn bearing support and drive,"saw, bore, spotface and tap",22.0598,"[-329.89956, -95.77421, 470.19702, -274.65028, -80.01456, 502.54948]",1,head
+Port turn pinion washer,M2.5 6 OD x 0.5 washer,Port turn bearing support and drive,nominal steel,0.0885,"[-299.53875, -10.71057, 495.59936, -293.51795, -9.15691, 501.60371]",1,head
+Port turn outboard spacer,6061 1/2 in hex spacer,Port turn bearing support and drive,face to length,0.50723,"[-298.57897, -84.36753, 479.15432, -282.48555, -78.31091, 495.35011]",1,head
+Port turn column 1,6061 6.35 mm OD tube,Port turn bearing support and drive,precision 6.35 OD face to 29.28125 mm,1.82755,"[-334.565, -30.3493, 495.79961, -325.8167, -0.40651, 506.65203]",1,head
+Port turn column screw 1,M3 x 36 SHCS,Port turn bearing support and drive,nominal steel,2.49123,"[-334.58569, -34.32818, 496.77448, -327.12697, 4.8085, 507.0731]",1,head
+Port turn column 2,6061 6.35 mm OD tube,Port turn bearing support and drive,saw and face to 27.68125 mm,1.72769,"[-334.76723, -26.36626, 475.67715, -326.15116, 2.00177, 486.27927]",1,head
+Port turn column screw 2,M3 x 36 SHCS,Port turn bearing support and drive,nominal steel,2.49123,"[-334.85403, -31.13252, 476.52687, -327.39532, 8.00416, 486.82549]",1,head
+Port turn column 3,6061 6.35 mm OD tube,Port turn bearing support and drive,precision 6.35 OD face to 29.28125 mm,1.82755,"[-306.93809, -24.73272, 475.05816, -298.18979, 5.21007, 485.91057]",1,head
+Port turn column screw 3,M3 x 36 SHCS,Port turn bearing support and drive,nominal steel,2.49123,"[-306.95878, -28.7116, 476.03302, -299.50006, 10.42508, 486.33164]",1,head

@@ -222,10 +222,10 @@ function init() {
     const line = (a, color) =>
       `<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" points="${a.map((p, i) => x(i) + "," + y(p)).join(" ")}"/>`;
     return `<svg viewBox="0 0 458 194" role="img" aria-label="Weekly EPA forecast against the district mean and simulated results">
-  ${[0, 0.5, 1].map((i) => `<path d="M38 ${y(i * top)}H448" stroke="var(--line)"/><text x="4" y="${4 + y(i * top)}" font-size="12" fill="var(--muted)">${i * top}</text>`).join("")}
-  ${line(base, "var(--faint)")}${line(series, "var(--aqua)")}
-  ${series.map((p, i) => `<text x="${x(i)}" y="180" font-size="12" fill="var(--muted)" text-anchor="middle">${i === 5 ? "DCMP" : "W" + (i + 1)}</text><circle cx="${x(i)}" cy="${y(p)}" r="4" fill="var(--aqua)"/>`).join("")}
-  ${t.played.map((r) => `<circle cx="${x(r.w - 1)}" cy="${y(r.epa)}" r="5" fill="var(--blue)" stroke="white"><title>${n(r.epa)} pts</title></circle>`).join("")}</svg>
+  ${[0, 0.5, 1].map((i) => `<path d="M38 ${y(i * top)}H448" stroke="#dfe7f0"/><text x="4" y="${4 + y(i * top)}" font-size="11" fill="#506681">${i * top}</text>`).join("")}
+  ${line(base, "#98aabe")}${line(series, "#0d8069")}
+  ${series.map((p, i) => `<text x="${x(i)}" y="180" font-size="11" fill="#506681" text-anchor="middle">${i === 5 ? "DCMP" : "W" + (i + 1)}</text><circle cx="${x(i)}" cy="${y(p)}" r="4" fill="#0d8069"/>`).join("")}
+  ${t.played.map((r) => `<circle cx="${x(r.w - 1)}" cy="${y(r.epa)}" r="5" fill="#2b6bd5" stroke="white"><title>${n(r.epa)} pts</title></circle>`).join("")}</svg>
   <small>Green · output forecast &nbsp; Gray · field mean &nbsp; Blue · simulated contribution</small>`;
   }
   function matchList(list) {

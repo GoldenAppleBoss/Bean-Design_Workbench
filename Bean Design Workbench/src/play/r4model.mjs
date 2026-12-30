@@ -219,7 +219,7 @@ function binding([id, name, , link, spin]) {
       spin = first + " yaw";
     else if (second === "turn") {
       if (
-        /15T output|35A compliant wheel|output axle|pinion screw|inner spacer|balance ring|flywheel screw/.test(
+        /15T output|35A compliant wheel|output axle|pinion screw|pinion washer|inner spacer|outboard spacer|balance ring|flywheel screw/.test(
           name,
         )
       )
@@ -309,9 +309,9 @@ function split(model, team, inspect) {
     ids.push(id);
   }
   if (
-    ids.length !== 2401 ||
-    new Set(ids).size !== 2401 ||
-    Math.abs(dry - 50684.918) > 0.01
+    ids.length !== 2431 ||
+    new Set(ids).size !== 2431 ||
+    Math.abs(dry - 50747.495844) > 0.01
   )
     throw Error("Incorrect R4B inventory");
   const meshes = [];
@@ -372,7 +372,7 @@ async function assembly(bin, inspect) {
   const [host, module, panels] = await Promise.all(
     [
       ["host", "match", 1713],
-      [file, inspect ? "R4B powered feed" : "R4B match", 652],
+      [file, inspect ? "R4B powered feed" : "R4B match", 682],
       ["panels", "R4B sponsor fit", 36],
     ].map(async ([name, stage, n]) =>
       decode(await bin("bioturret-r4/" + name), stage, n),
@@ -381,7 +381,7 @@ async function assembly(bin, inspect) {
   const source = { ...host.source, ...module.source, ...panels.source };
   for (const [key, digest] of Object.entries({
     "BT-yaw.step": "b437c0d75fa61e17",
-    "B-yaw.step": "1620bac6a8da658b",
+    "B-yaw.step": "5f7e66d7809049e7",
     "B-fixed.step": "2116c867168d3863",
     "drive.step": "0f4ef7aa6566de6a",
     "R4B-sponsors.step": "172814202ba7afcc",

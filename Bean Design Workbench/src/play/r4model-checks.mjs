@@ -68,14 +68,14 @@ const ids = new Map();
 cad.traverse((m) => {
   for (const rec of m.userData.records || []) ids.set(rec.studyId, m);
 });
-assert.equal(ids.size, 2401);
-assert.equal(cad.userData.bio.occurrences, 2401);
-assert.equal(live.userData.bio.occurrences, 2401);
-assert.equal(live.userData.bio.triangles, 206097);
-assert.equal(cad.userData.bio.triangles, 1398150);
+assert.equal(ids.size, 2431);
+assert.equal(cad.userData.bio.occurrences, 2431);
+assert.equal(live.userData.bio.occurrences, 2431);
+assert.equal(live.userData.bio.triangles, 209658);
+assert.equal(cad.userData.bio.triangles, 1791958);
 assert(count(live) < 130);
-close(live.userData.bio.dryKg, 50.684918);
-close(live.userData.bio.estimatedDryKg, 52.072918);
+close(live.userData.bio.dryKg, 50.74749584);
+close(live.userData.bio.estimatedDryKg, 52.13549584);
 const tick = () => {
   for (const model of [cad, live]) {
     model.tick(b);
@@ -101,6 +101,91 @@ const balance = cad.getObjectByName("Port turn balance ring");
 const land = cad.getObjectByName("Port turn sill");
 const jaw = cad.getObjectByName("Tip 1 Face");
 const base = cad.getObjectByName("L saddle");
+// The paired 90:15 trains have distinct shaft axes. Check the full
+// world-space rigid transforms, not just a shared animation group name.
+for (const side of [-1, 1]) {
+  const prefix = (side < 0 ? "Port" : "Starboard") + " turn ";
+  const motor = h.s.M[side < 0 ? 2 : 3];
+  const servoAxis = new T.Vector3(
+    Math.cos((9 * PI) / 180),
+    0,
+    -Math.sin((9 * PI) / 180),
+  );
+  const worldUp = new T.Vector3(0, 0, 1);
+  const toPark = (v) => v.applyAxisAngle(worldUp, PI + parkYaw);
+  const output = toPark(new T.Vector3(43, side * 103, 492)).add(
+    new T.Vector3(-194, 0, 0),
+  );
+  const normal = toPark(servoAxis);
+  const offset = new T.Vector3(
+    -Math.sqrt(39.375 ** 2 - 13.25 ** 2),
+    side * 13.25,
+    0,
+  );
+  offset.applyAxisAngle(new T.Vector3(0, 1, 0), (99 * PI) / 180);
+  const input = output.clone().add(toPark(offset));
+  close(output.distanceTo(input), 39.375);
+  close(normal.dot(output.clone().sub(input)), 0);
+  const rigid = (origin, angle) =>
+    new T.Matrix4()
+      .makeTranslation(origin.x / 1000, origin.y / 1000, origin.z / 1000)
+      .multiply(new T.Matrix4().makeRotationAxis(normal, angle))
+      .multiply(
+        new T.Matrix4().makeTranslation(
+          -origin.x / 1000,
+          -origin.y / 1000,
+          -origin.z / 1000,
+        ),
+      );
+  const check = (labels, matrix) => {
+    for (const label of labels) {
+      const m = cad.getObjectByName(prefix + label);
+      assert(m, "Missing mounted drive item " + prefix + label);
+      m.updateWorldMatrix(true, false);
+      matrix.elements.forEach((x, j) =>
+        close(x, m.matrixWorld.elements[j], 1e-8),
+      );
+    }
+  };
+  for (const q of [0.175, -1.4, 4.5, 7.5]) {
+    motor.angle = q;
+    cad.tick(b);
+    const follower = rigid(output, -side * q);
+    const drive = rigid(input, (side * q) / 6);
+    check(
+      [
+        "15T output",
+        "output axle",
+        "35A compliant wheel",
+        "balance ring",
+        "inner spacer",
+        "outboard spacer",
+        "pinion washer",
+        "flywheel screw",
+        "pinion screw",
+      ],
+      follower,
+    );
+    check(["90T input", "stepped hub", "gear washer", "spline screw"], drive);
+    check(
+      [
+        "sill",
+        "REV UltraSpeed",
+        "servo carrier",
+        "motor rail",
+        "flanged bearing",
+        "column 1",
+        "column 3",
+        "outboard bearing",
+        "outboard rail",
+      ],
+      new T.Matrix4(),
+    );
+  }
+  motor.angle = 0;
+  cad.tick(b);
+}
+
 const topPoint = center(cad, "Upper12 Stealth 50A");
 for (let i = -180; i <= 180; i++) {
   h.head.q = (i * PI) / 180;

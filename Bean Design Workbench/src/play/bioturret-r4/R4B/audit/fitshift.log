@@ -1,0 +1,38 @@
+side 1 servo offset (0.14031041385021945, -0.05013968253968253, 0)
+1 REV UltraSpeed / servo carrier common mm3 0
+1 REV UltraSpeed / Ear screw 0 common mm3 0
+1 Ear shim 0 / Ear screw 0 common mm3 0
+1 REV UltraSpeed / Ear screw 1 common mm3 0
+1 Ear shim 1 / Ear screw 1 common mm3 0
+1 REV UltraSpeed / Ear screw 2 common mm3 0
+1 Ear shim 2 / Ear screw 2 common mm3 0
+1 REV UltraSpeed / Ear screw 3 common mm3 0
+1 Ear shim 3 / Ear screw 3 common mm3 0
+1 1 servo carrier column centered shifted adjacent plate common mm3 0.6425102148933963
+1 1 motor rail column centered shifted adjacent plate common mm3 0.642510214893431
+1 3 servo carrier column centered shifted adjacent plate common mm3 0.642510214893382
+1 3 motor rail column centered shifted adjacent plate common mm3 0.6425102148933849
+1 ear shim seats 0 15.205308443374621
+1 ear shim seats 1 15.20530844337462
+1 ear shim seats 2 15.205308443374621
+1 ear shim seats 3 15.20530844337462
+1 servo contact area with panel 171.82779126875596 171.82779126875596
+side -1 servo offset (0.14031041385021945, 0.05013968253968253, 0)
+-1 REV UltraSpeed / servo carrier common mm3 0
+-1 REV UltraSpeed / Ear screw 0 common mm3 0
+-1 Ear shim 0 / Ear screw 0 common mm3 0
+-1 REV UltraSpeed / Ear screw 1 common mm3 0
+-1 Ear shim 1 / Ear screw 1 common mm3 0
+-1 REV UltraSpeed / Ear screw 2 common mm3 0
+-1 Ear shim 2 / Ear screw 2 common mm3 0
+-1 REV UltraSpeed / Ear screw 3 common mm3 0
+-1 Ear shim 3 / Ear screw 3 common mm3 0
+-1 1 servo carrier column centered shifted adjacent plate common mm3 0.642510214893405
+-1 1 motor rail column centered shifted adjacent plate common mm3 0.6425102148934351
+-1 3 servo carrier column centered shifted adjacent plate common mm3 0.6425102148933809
+-1 3 motor rail column centered shifted adjacent plate common mm3 0.6425102148933984
+-1 ear shim seats 0 15.205308443374626
+-1 ear shim seats 1 15.20530844337462
+-1 ear shim seats 2 15.205308443374626
+-1 ear shim seats 3 15.20530844337462
+-1 servo contact area with panel 171.82779126875596 171.827791268756

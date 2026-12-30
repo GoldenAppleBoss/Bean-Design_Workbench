@@ -1,0 +1,32 @@
+block ../R4B/host/light/host.csv 1713 49375.448626
+block ../R4B/host/light/drive.csv 33 2244.211882
+block ../R4B/cad/B-fixed.csv 273 4894.12127
+block cad/B-yaw.csv 374 5273.83789
+block ../R4B/panels/R4B-sponsors.csv 36 418.27454400000005
+dry mass over occurrences 2429 50747.826212 budget 52135.826212 reserve 27.296338000000105 lb 114.93982187575156
+side 1 23536.40939681967 977.40082008478
+d 0 pinion pt (-5.27707252, 1.31421436, -34.45) inside pinion? True large? False
+d 0 pinion pt (-5.26355581, 3.52795917, -34.45) inside pinion? True large? False
+d 0 pinion pt (-5.28125191, 1.31407198, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.27707252, 1.31421436, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.26355581, 3.52795917, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.28125191, 1.31407198, -34.45) inside pinion? True large? False
+d 0.149 pinion pt (-5.27707252, 1.31421436, -34.45) inside pinion? True large? True
+d 0.149 pinion pt (-5.26355581, 3.52795917, -34.45) inside pinion? True large? True
+d 0.149 pinion pt (-5.28125191, 1.31407198, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.27707252, 1.31421436, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.26355581, 3.52795917, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.28125191, 1.31407198, -34.45) inside pinion? True large? True
+side -1 23536.40939681962 977.4008200847786
+d 0 pinion pt (-5.27707252, -1.31421436, -34.45) inside pinion? True large? False
+d 0 pinion pt (-5.26355581, -3.52795917, -34.45) inside pinion? True large? False
+d 0 pinion pt (-5.28125191, -1.31407198, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.27707252, -1.31421436, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.26355581, -3.52795917, -34.45) inside pinion? True large? False
+d 0.145 pinion pt (-5.28125191, -1.31407198, -34.45) inside pinion? True large? False
+d 0.149 pinion pt (-5.27707252, -1.31421436, -34.45) inside pinion? True large? True
+d 0.149 pinion pt (-5.26355581, -3.52795917, -34.45) inside pinion? True large? True
+d 0.149 pinion pt (-5.28125191, -1.31407198, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.27707252, -1.31421436, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.26355581, -3.52795917, -34.45) inside pinion? True large? True
+d 0.15 pinion pt (-5.28125191, -1.31407198, -34.45) inside pinion? True large? True

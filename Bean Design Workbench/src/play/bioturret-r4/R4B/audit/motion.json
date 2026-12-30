@@ -1,0 +1,1353 @@
+[
+  {
+    "kind": "cross",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": 0,
+    "maxYawRate": 0.00233,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.025,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10182,
+        "exitAt": 1.26333,
+        "exitSpeed": 0.62,
+        "rim": 0.12916
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.4,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10381,
+        "exitAt": 3.63792,
+        "exitSpeed": 0.62,
+        "rim": 0.13648
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 0.62,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.12438,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.075,
+        "speed": 0.62,
+        "yawRate": 0.11667,
+        "lead": 0.10048,
+        "exitAt": 1.31333,
+        "exitSpeed": 0.62,
+        "rim": 0.12253
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.35,
+        "speed": 0.62,
+        "yawRate": 0.11656,
+        "lead": 0.10088,
+        "exitAt": 3.58792,
+        "exitSpeed": 0.62,
+        "rim": 0.14366
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 0.62,
+    "turn": -0.055,
+    "degrees": 0,
+    "maxYawRate": 0.25818,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.875,
+        "speed": 0.62,
+        "yawRate": -0.25384,
+        "lead": 0.11463,
+        "exitAt": 1.11375,
+        "exitSpeed": 0.62,
+        "rim": 0.12
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.35,
+        "speed": 0.62,
+        "yawRate": -0.25644,
+        "lead": 0.11336,
+        "exitAt": 4.58792,
+        "exitSpeed": 0.62,
+        "rim": 0.13937
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 0.62,
+    "turn": 0.1,
+    "degrees": 0,
+    "maxYawRate": 0.44396,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.175,
+        "speed": 0.62,
+        "yawRate": 0.44307,
+        "lead": 0.10035,
+        "exitAt": 1.41333,
+        "exitSpeed": 0.62,
+        "rim": 0.09376
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.825,
+        "speed": 0.62,
+        "yawRate": 0.25644,
+        "lead": 0.09645,
+        "exitAt": 4.06292,
+        "exitSpeed": 0.62,
+        "rim": 0.15767
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 0.62,
+    "turn": -0.2,
+    "degrees": 0,
+    "maxYawRate": 0.93278,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.775,
+        "speed": 0.62,
+        "yawRate": -0.42539,
+        "lead": 0.12278,
+        "exitAt": 1.0125,
+        "exitSpeed": 0.62,
+        "rim": 0.11329
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.15,
+        "speed": 0.62,
+        "yawRate": -0.25644,
+        "lead": 0.11568,
+        "exitAt": 4.38833,
+        "exitSpeed": 0.62,
+        "rim": 0.14514
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1,
+    "turn": 0,
+    "degrees": 0,
+    "maxYawRate": 0.00212,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.08333,
+        "speed": 1,
+        "yawRate": 0,
+        "lead": 0.14864,
+        "exitAt": 1.32125,
+        "exitSpeed": 1,
+        "rim": 0.0991
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.55833,
+        "speed": 1,
+        "yawRate": 0,
+        "lead": 0.16634,
+        "exitAt": 3.79583,
+        "exitSpeed": 1,
+        "rim": 0.14574
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.12214,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.13333,
+        "speed": 1,
+        "yawRate": 0.11431,
+        "lead": 0.15241,
+        "exitAt": 1.37125,
+        "exitSpeed": 1,
+        "rim": 0.08486
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.25833,
+        "speed": 1,
+        "yawRate": 0.11425,
+        "lead": 0.16448,
+        "exitAt": 3.49625,
+        "exitSpeed": 1,
+        "rim": 0.12771
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1,
+    "turn": -0.055,
+    "degrees": 0,
+    "maxYawRate": 0.2551,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.98333,
+        "speed": 1,
+        "yawRate": -0.2518,
+        "lead": 0.15402,
+        "exitAt": 1.22208,
+        "exitSpeed": 1,
+        "rim": 0.10663
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.35833,
+        "speed": 0.88011,
+        "yawRate": -0.25295,
+        "lead": 0.14717,
+        "exitAt": 4.59667,
+        "exitSpeed": 0.88011,
+        "rim": 0.12417
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1,
+    "turn": 0.1,
+    "degrees": 0,
+    "maxYawRate": 0.43553,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.73333,
+        "speed": 1,
+        "yawRate": 0.43415,
+        "lead": 0.16846,
+        "exitAt": 1.97208,
+        "exitSpeed": 1,
+        "rim": 0.05831
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.98333,
+        "speed": 0.65,
+        "yawRate": 0.25603,
+        "lead": 0.09114,
+        "exitAt": 5.22167,
+        "exitSpeed": 0.65,
+        "rim": 0.1422
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1,
+    "turn": -0.2,
+    "degrees": 0,
+    "maxYawRate": 0.9143,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.4,
+        "speed": 1,
+        "yawRate": -0.43415,
+        "lead": 0.18209,
+        "exitAt": 1.63792,
+        "exitSpeed": 1,
+        "rim": 0.13306
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.475,
+        "speed": 0.7313,
+        "yawRate": -0.25495,
+        "lead": 0.13085,
+        "exitAt": 4.71333,
+        "exitSpeed": 0.7313,
+        "rim": 0.13612
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.4,
+    "turn": 0,
+    "degrees": 0,
+    "maxYawRate": 0.00232,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.15,
+        "speed": 1.4,
+        "yawRate": 0,
+        "lead": 0.18141,
+        "exitAt": 1.38833,
+        "exitSpeed": 1.4,
+        "rim": 0.04336
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.53333,
+        "speed": 1.09412,
+        "yawRate": 0,
+        "lead": 0.18956,
+        "exitAt": 3.77125,
+        "exitSpeed": 1.09412,
+        "rim": 0.14285
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.4,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.12131,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.18333,
+        "speed": 1.4,
+        "yawRate": 0.11184,
+        "lead": 0.17932,
+        "exitAt": 1.42125,
+        "exitSpeed": 1.4,
+        "rim": 0.04691
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.51667,
+        "speed": 1.07891,
+        "yawRate": 0.11377,
+        "lead": 0.18459,
+        "exitAt": 3.75458,
+        "exitSpeed": 1.07891,
+        "rim": 0.14637
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.4,
+    "turn": -0.055,
+    "degrees": 0,
+    "maxYawRate": 0.2584,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2,
+        "speed": 1.4,
+        "yawRate": -0.24599,
+        "lead": 0.23997,
+        "exitAt": 2.2375,
+        "exitSpeed": 1.4,
+        "rim": 0.13415
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.125,
+        "speed": 0.67058,
+        "yawRate": -0.25576,
+        "lead": 0.11914,
+        "exitAt": 5.3625,
+        "exitSpeed": 0.67058,
+        "rim": 0.13533
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.4,
+    "turn": 0.1,
+    "degrees": 0,
+    "maxYawRate": 0.42649,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.73333,
+        "speed": 1.4,
+        "yawRate": 0.4249,
+        "lead": 0.21552,
+        "exitAt": 1.97167,
+        "exitSpeed": 1.4,
+        "rim": 0.05864
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.59167,
+        "speed": 0.80391,
+        "yawRate": 0.25397,
+        "lead": 0.12557,
+        "exitAt": 4.82958,
+        "exitSpeed": 0.80391,
+        "rim": 0.15194
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.4,
+    "turn": -0.2,
+    "degrees": 0,
+    "maxYawRate": 0.91197,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.26667,
+        "speed": 1.4,
+        "yawRate": -0.4249,
+        "lead": 0.27663,
+        "exitAt": 2.50458,
+        "exitSpeed": 1.4,
+        "rim": 0.15296
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.93333,
+        "speed": 0.53725,
+        "yawRate": -0.25754,
+        "lead": 0.09315,
+        "exitAt": 5.17125,
+        "exitSpeed": 0.53725,
+        "rim": 0.13089
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.8,
+    "turn": 0,
+    "degrees": 0,
+    "maxYawRate": 0.00226,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.75833,
+        "speed": 1.8,
+        "yawRate": 0,
+        "lead": 0.23502,
+        "exitAt": 1.99625,
+        "exitSpeed": 1.8,
+        "rim": 0.04753
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.18333,
+        "speed": 1.03711,
+        "yawRate": 0,
+        "lead": 0.17585,
+        "exitAt": 4.42125,
+        "exitSpeed": 1.03711,
+        "rim": 0.14086
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.8,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.12124,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.675,
+        "speed": 1.8,
+        "yawRate": 0.10938,
+        "lead": 0.22557,
+        "exitAt": 1.91333,
+        "exitSpeed": 1.8,
+        "rim": 0.0447
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.00833,
+        "speed": 1.09447,
+        "yawRate": 0.11367,
+        "lead": 0.18593,
+        "exitAt": 4.24708,
+        "exitSpeed": 1.09447,
+        "rim": 0.1348
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.8,
+    "turn": -0.055,
+    "degrees": 0,
+    "maxYawRate": 0.25489,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.89167,
+        "speed": 1.8,
+        "yawRate": -0.24064,
+        "lead": 0.25304,
+        "exitAt": 2.13,
+        "exitSpeed": 1.8,
+        "rim": 0.07072
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.01667,
+        "speed": 0.95519,
+        "yawRate": -0.25195,
+        "lead": 0.15806,
+        "exitAt": 5.25458,
+        "exitSpeed": 0.95519,
+        "rim": 0.12298
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.8,
+    "turn": 0.1,
+    "degrees": 0,
+    "maxYawRate": 0.42103,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.325,
+        "speed": 1.8,
+        "yawRate": 0.41565,
+        "lead": 0.30602,
+        "exitAt": 2.56333,
+        "exitSpeed": 1.8,
+        "rim": 0.07752
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.63333,
+        "speed": 0.67661,
+        "yawRate": 0.25568,
+        "lead": 0.08854,
+        "exitAt": 5.87167,
+        "exitSpeed": 0.67661,
+        "rim": 0.09292
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "cross",
+    "speed": 1.8,
+    "turn": -0.2,
+    "degrees": 0,
+    "maxYawRate": 0.91737,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.99167,
+        "speed": 1.8,
+        "yawRate": -0.41565,
+        "lead": 0.37082,
+        "exitAt": 3.22958,
+        "exitSpeed": 1.8,
+        "rim": 0.15468
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.6,
+        "speed": 0.45,
+        "yawRate": -0.25871,
+        "lead": 0.07381,
+        "exitAt": 5.83833,
+        "exitSpeed": 0.45,
+        "rim": 0.0996
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": 10,
+    "maxYawRate": 0.00242,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.08333,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10499,
+        "exitAt": 1.32125,
+        "exitSpeed": 0.62,
+        "rim": 0.12996
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.35833,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10413,
+        "exitAt": 3.59583,
+        "exitSpeed": 0.62,
+        "rim": 0.15471
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": 45,
+    "maxYawRate": 0.00235,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.73333,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10737,
+        "exitAt": 1.97167,
+        "exitSpeed": 0.62,
+        "rim": 0.15059
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.21667,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.09318,
+        "exitAt": 4.45583,
+        "exitSpeed": 0.62,
+        "rim": 0.12992
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": 90,
+    "maxYawRate": 0.00153,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.1,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.12786,
+        "exitAt": 2.33833,
+        "exitSpeed": 0.62,
+        "rim": 0.08525
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.93333,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.08416,
+        "exitAt": 5.17292,
+        "exitSpeed": 0.62,
+        "rim": 0.12412
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": 120,
+    "maxYawRate": 0.0021,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.36667,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.0976,
+        "exitAt": 1.605,
+        "exitSpeed": 0.62,
+        "rim": 0.15022
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.84167,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.09001,
+        "exitAt": 5.07958,
+        "exitSpeed": 0.62,
+        "rim": 0.15398
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": -40,
+    "maxYawRate": 0.0023,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.975,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.09821,
+        "exitAt": 1.21375,
+        "exitSpeed": 0.62,
+        "rim": 0.14387
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.1,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.101,
+        "exitAt": 4.33875,
+        "exitSpeed": 0.62,
+        "rim": 0.14275
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": -90,
+    "maxYawRate": 0.00138,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.1,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.12944,
+        "exitAt": 2.33833,
+        "exitSpeed": 0.62,
+        "rim": 0.07523
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.05833,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.09732,
+        "exitAt": 5.2975,
+        "exitSpeed": 0.62,
+        "rim": 0.13946
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "approach",
+    "speed": 0.62,
+    "turn": 0,
+    "degrees": -180,
+    "maxYawRate": 0.00243,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.21667,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.12562,
+        "exitAt": 1.45542,
+        "exitSpeed": 0.62,
+        "rim": 0.03622
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.34167,
+        "speed": 0.62,
+        "yawRate": 0,
+        "lead": 0.10929,
+        "exitAt": 3.58083,
+        "exitSpeed": 0.62,
+        "rim": 0.17611
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 0.62,
+    "turn": 0.01,
+    "degrees": 0,
+    "maxYawRate": 0.04717,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.975,
+        "speed": 0.70794,
+        "yawRate": 0.04627,
+        "lead": 0.12715,
+        "exitAt": 1.21333,
+        "exitSpeed": 0.67072,
+        "rim": 0.02713
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.35,
+        "speed": 0.70546,
+        "yawRate": -0.02061,
+        "lead": 0.10967,
+        "exitAt": 3.58708,
+        "exitSpeed": 0.72145,
+        "rim": 0.1218
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 0.62,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.11678,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.00833,
+        "speed": 0.70408,
+        "yawRate": 0.1148,
+        "lead": 0.11841,
+        "exitAt": 1.24583,
+        "exitSpeed": 0.66428,
+        "rim": 0.07405
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.43333,
+        "speed": 0.71377,
+        "yawRate": -0.03584,
+        "lead": 0.13156,
+        "exitAt": 3.67042,
+        "exitSpeed": 0.71971,
+        "rim": 0.04383
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 0.62,
+    "turn": -0.045,
+    "degrees": 0,
+    "maxYawRate": 0.21021,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 0.90833,
+        "speed": 0.71434,
+        "yawRate": -0.20902,
+        "lead": 0.12933,
+        "exitAt": 1.14667,
+        "exitSpeed": 0.68292,
+        "rim": 0.13112
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.23333,
+        "speed": 0.65,
+        "yawRate": 0.1291,
+        "lead": 0.09422,
+        "exitAt": 3.47167,
+        "exitSpeed": 0.65,
+        "rim": 0.12968
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 0.62,
+    "turn": 0.07,
+    "degrees": 0,
+    "maxYawRate": 0.32547,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.10833,
+        "speed": 0.68992,
+        "yawRate": 0.30777,
+        "lead": 0.11473,
+        "exitAt": 1.34625,
+        "exitSpeed": 0.64348,
+        "rim": 0.075
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.56667,
+        "speed": 0.56717,
+        "yawRate": 0.25711,
+        "lead": 0.05303,
+        "exitAt": 4.80542,
+        "exitSpeed": 0.53097,
+        "rim": 0.16143
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 0.62,
+    "turn": -0.09,
+    "degrees": 0,
+    "maxYawRate": 0.41827,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.14167,
+        "speed": 0.68428,
+        "yawRate": -0.38718,
+        "lead": 0.14238,
+        "exitAt": 1.37875,
+        "exitSpeed": 0.63629,
+        "rim": 0.12497
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.33333,
+        "speed": 0.61557,
+        "yawRate": -0.25646,
+        "lead": 0.11149,
+        "exitAt": 4.5725,
+        "exitSpeed": 0.5641,
+        "rim": 0.12734
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1,
+    "turn": 0.01,
+    "degrees": 0,
+    "maxYawRate": 0.04579,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.11667,
+        "speed": 1.06763,
+        "yawRate": 0.04288,
+        "lead": 0.1512,
+        "exitAt": 1.35375,
+        "exitSpeed": 1.01888,
+        "rim": 0.08628
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.64167,
+        "speed": 1.10046,
+        "yawRate": 0.00264,
+        "lead": 0.18076,
+        "exitAt": 3.87958,
+        "exitSpeed": 1.08105,
+        "rim": 0.05138
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.11447,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.16667,
+        "speed": 1.05909,
+        "yawRate": 0.10345,
+        "lead": 0.15109,
+        "exitAt": 1.40417,
+        "exitSpeed": 1.00794,
+        "rim": 0.09401
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.75833,
+        "speed": 1.09432,
+        "yawRate": 0.02862,
+        "lead": 0.17085,
+        "exitAt": 3.99708,
+        "exitSpeed": 1.06309,
+        "rim": 0.01267
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1,
+    "turn": -0.045,
+    "degrees": 0,
+    "maxYawRate": 0.20604,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.18333,
+        "speed": 1.05602,
+        "yawRate": -0.18365,
+        "lead": 0.16421,
+        "exitAt": 1.42042,
+        "exitSpeed": 1.00428,
+        "rim": 0.06022
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.65833,
+        "speed": 1.09997,
+        "yawRate": -0.01651,
+        "lead": 0.17231,
+        "exitAt": 3.89708,
+        "exitSpeed": 1.07874,
+        "rim": 0.0706
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1,
+    "turn": 0.07,
+    "degrees": 0,
+    "maxYawRate": 0.32054,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.18333,
+        "speed": 1.056,
+        "yawRate": 0.28567,
+        "lead": 0.15098,
+        "exitAt": 1.42083,
+        "exitSpeed": 1.00428,
+        "rim": 0.101
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.075,
+        "speed": 0.77856,
+        "yawRate": 0.23408,
+        "lead": 0.11439,
+        "exitAt": 4.31292,
+        "exitSpeed": 0.77856,
+        "rim": 0.024
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1,
+    "turn": -0.09,
+    "degrees": 0,
+    "maxYawRate": 0.41017,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.2,
+        "speed": 1.05291,
+        "yawRate": -0.36185,
+        "lead": 0.1766,
+        "exitAt": 1.43625,
+        "exitSpeed": 1.00062,
+        "rim": 0.05067
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.84167,
+        "speed": 0.7726,
+        "yawRate": -0.25439,
+        "lead": 0.12537,
+        "exitAt": 5.07917,
+        "exitSpeed": 0.7726,
+        "rim": 0.13669
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1.4,
+    "turn": 0.01,
+    "degrees": 0,
+    "maxYawRate": 0.04557,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.2,
+        "speed": 1.45249,
+        "yawRate": 0.03934,
+        "lead": 0.17592,
+        "exitAt": 1.43708,
+        "exitSpeed": 1.40011,
+        "rim": 0.04342
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.59167,
+        "speed": 1.04842,
+        "yawRate": -0.00134,
+        "lead": 0.18099,
+        "exitAt": 3.83,
+        "exitSpeed": 1.04842,
+        "rim": 0.11505
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1.4,
+    "turn": 0.025,
+    "degrees": 0,
+    "maxYawRate": 0.11382,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.16667,
+        "speed": 1.45865,
+        "yawRate": 0.10123,
+        "lead": 0.17336,
+        "exitAt": 1.40375,
+        "exitSpeed": 1.40744,
+        "rim": 0.05133
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 3.76667,
+        "speed": 1.06518,
+        "yawRate": 0.03027,
+        "lead": 0.17729,
+        "exitAt": 4.00458,
+        "exitSpeed": 1.06518,
+        "rim": 0.10811
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1.4,
+    "turn": -0.045,
+    "degrees": 0,
+    "maxYawRate": 0.20762,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.68333,
+        "speed": 1.35106,
+        "yawRate": -0.04699,
+        "lead": 0.1862,
+        "exitAt": 1.92,
+        "exitSpeed": 1.31293,
+        "rim": 0.03596
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.675,
+        "speed": 0.81506,
+        "yawRate": -0.19906,
+        "lead": 0.14089,
+        "exitAt": 4.9125,
+        "exitSpeed": 0.81506,
+        "rim": 0.14655
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1.4,
+    "turn": 0.07,
+    "degrees": 0,
+    "maxYawRate": 0.31219,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 1.21667,
+        "speed": 1.44928,
+        "yawRate": 0.27104,
+        "lead": 0.17601,
+        "exitAt": 1.45458,
+        "exitSpeed": 1.39644,
+        "rim": 0.07531
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 4.36667,
+        "speed": 1.04006,
+        "yawRate": 0.25081,
+        "lead": 0.14584,
+        "exitAt": 4.605,
+        "exitSpeed": 1.04006,
+        "rim": 0.12385
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "kind": "vary",
+    "speed": 1.4,
+    "turn": -0.09,
+    "degrees": 0,
+    "maxYawRate": 0.40281,
+    "requested": 2,
+    "scored": 2,
+    "releases": [
+      {
+        "id": 0,
+        "sinceTrigger": 2.43333,
+        "speed": 1.31576,
+        "yawRate": 0.35611,
+        "lead": 0.22059,
+        "exitAt": 2.67042,
+        "exitSpeed": 1.35621,
+        "rim": 0.10403
+      },
+      {
+        "id": 1,
+        "sinceTrigger": 5.00833,
+        "speed": 0.46231,
+        "yawRate": -0.25855,
+        "lead": 0.08428,
+        "exitAt": 5.24583,
+        "exitSpeed": 0.46231,
+        "rim": 0.13457
+      }
+    ],
+    "unresolved": 0
+  },
+  {
+    "cases": 42,
+    "pairs": 42,
+    "requested": 84,
+    "scored": 84,
+    "unresolved": 0
+  }
+]

@@ -6,7 +6,7 @@ export const parkYaw = (94.8 * Math.PI) / 180;
 import { axial } from "./contact.mjs";
 import { feed, yaw, ratio as yawRatio, amps, rev, gear } from "./hardware.mjs";
 import C from "./calibration.json" with { type: "json" };
-import { advance, hub, pivot, wrap } from "./trajectory.mjs";
+import { advance, hub, pivot, wrap, intercept } from "./trajectory.mjs";
 import {
   solve,
   search,
@@ -24,6 +24,9 @@ const step = 1 / 2400;
 export const shotTimeStep = 1 / 120;
 const inertia = { head: 0.12, grip: 0.045 }; // Looser than the enclosing-box mass estimate on the original R4.
 const limits = { head: { a: 10, w: 3.5 }, grip: { a: 15, w: 3 } };
+// Leave the incoming Seed space to pitch while the guides close. This
+// staging angle applies only to pre-aim, never a registered shot.
+const approachLimit = 2.24;
 const touchdown = 0.04,
   traction = 0.15875 * 20 * 0.55;
 function servo(name, target, dt, alpha, disabled) {
@@ -46,7 +49,9 @@ function servo(name, target, dt, alpha, disabled) {
   const requested = over
     ? -Math.sign(name.v) * traction
     : J * (acc + alpha) + damping;
-  name.torque = disabled ? 0 : cap(requested, min(traction, yaw(name.v)));
+  name.torque = disabled
+    ? 0
+    : cap(requested, min(traction, yaw(name.v, requested)));
   if (!disabled && abs(requested) > abs(name.torque) + 1e-9)
     name.commandLimited += dt;
   name.v += dt * ((name.torque - damping) / J - alpha);
@@ -260,6 +265,12 @@ export function recommend(h, b, g, command) {
     invalidate(h, "Preparing");
   }
   const interrupted = blocked(b, g);
+  // Keep a reserve for changing pose during feed in addition to the
+  // ballistic margins for both masses. These are planner assumptions.
+  const dynamicGuard = min(
+    0.09,
+    0.05 * abs(b.omega) + 0.032 * hypot(b.ax || 0, b.ay || 0),
+  );
   const passive = () => {
     if (!g || !Number.isFinite(track(b, g))) return;
     // While waiting on a shot solution, do not sweep the upper stage
@@ -291,7 +302,25 @@ export function recommend(h, b, g, command) {
     h.reason = "Leveling Seed";
     return;
   }
-  if (h.closing < s.dur - 1e-9) {
+  if (
+    h.closing < s.dur - 1e-9 &&
+    (h.lowHandoff || !h.primed || interrupted || command.traffic)
+  ) {
+    // Preposition only the independent upper head during registration.
+    // The receiver remains open until sensed closure is complete.
+    if (
+      g &&
+      h.primed &&
+      !h.lowHandoff &&
+      !command.traffic &&
+      abs(b.omega) < 1 &&
+      Number.isFinite(b.ax + b.ay)
+    ) {
+      const at = advance({ ...b, ax: 0, ay: 0 }, s.dur - h.closing + 0.4);
+      const estimate = intercept(at, g, h.row.ks[0]);
+      if (Number.isFinite(estimate) && abs(estimate) < PI - 0.25)
+        h.headTarget = grip.q + cap(estimate - grip.q, approachLimit);
+    }
     h.ready = false;
     h.reason = "Closing guides";
     return;
@@ -327,10 +356,10 @@ export function recommend(h, b, g, command) {
     };
     // Reject short-lived grazing opportunities at the high error bound.
     const cfg = {
-      start: max(0.16, h.since + 0.8 - t),
+      start: max(0.16, s.dur + 0.16 - t),
       end: 2.15,
       step: 0.05,
-      reserve: 0.06,
+      reserve: max(0.06, touchdown + dynamicGuard),
     };
     let k = search(b, g, C.rows, feasible, cfg);
     if (!k && t < s.dur + 1.55) {
@@ -358,7 +387,9 @@ export function recommend(h, b, g, command) {
     remain = max(0, k.at - t);
   const reserve = confirm(advance(b, remain), g, h.row, k.heading);
   h.reserve = reserve;
-  if (!h.manual && reserve < touchdown) {
+  // Recheck the measured motion at every command tick. While turning,
+  // reserve extra room for the lateral impulse imparted during feed.
+  if (!h.manual && reserve < touchdown + dynamicGuard) {
     h.attempt = t;
     return invalidate(h, "Reacquiring");
   }
@@ -368,7 +399,8 @@ export function recommend(h, b, g, command) {
     capSpeed(s, h.row) < 10 &&
     s.M.slice(2).every((v) => abs(v.v - C.setup.high) < 0.035);
   const stable = p.mask & 8 && abs(p.vz) < 0.04 && p.z > 0.396 && p.z < 0.412;
-  h.ready = remain < 1e-7 && aligned && sat && !!stable;
+  h.ready =
+    h.closing >= s.dur - 1e-9 && remain < 1e-7 && aligned && sat && !!stable;
   if (!h.ready) {
     h.reason = aligned ? "Preparing" : "Leading";
     return;
@@ -752,7 +784,7 @@ function drive(h, dt, held, empty = false, cmd = {}) {
 }
 // Only the independent receiving grip returns to align with the fixed bend.
 // The firing head continues tracking the goal. No homing between shots.
-// A continuous target bearing can cross the �pi cable limit while the
+// A continuous target bearing can cross the ±π cable limit while the
 // receiver reopens. Start the long legal slew during the approach instead of
 // waiting for an impossible wrap just as the next Seed reaches the barrel.
 function passiveBearing(b, g) {
@@ -761,13 +793,36 @@ function passiveBearing(b, g) {
   const future = track(advance(b, 1.65), g);
   return cap(abs(now - future) > PI ? future : now, PI - 0.01);
 }
+// While the receiver reopens, pre-position the independent head and
+// accelerate the wheels for the next feasible release. This is advisory:
+// the loaded controller must still solve and verify the actual shot.
+function preAim(h, b, g) {
+  if (blocked(b, g)) return NaN;
+  const delay =
+    C.setup.dur + 0.42 + max(0, C.setup.dur - (h.openTime ?? C.setup.dur));
+  const pose = advance(b, delay);
+  const plan = solve(pose, g, C.rows, { reserve: 0.06, refine: false });
+  if (plan) h.row = plan.row;
+  return plan?.heading ?? intercept(pose, g, h.row.ks[0]);
+}
 function emptyTick(h, b, g, cmd) {
   const { head, grip, s } = h;
   h.primed = !h.disabled && !!cmd.prime && !cmd.park;
   if (cmd.park) h.headTarget = parkYaw;
   else if (g && h.primed) {
     const reserve = abs(b.omega) > 0.12 ? 0.85 : 0.15;
-    const target = cap(passiveBearing(b, g), PI - reserve);
+    if (h.preGoal !== g || h.clock >= h.preNext) {
+      h.preGoal = g;
+      h.preNext = h.clock + 0.075;
+      h.preTarget = !cmd.traffic ? preAim(h, b, g) : NaN;
+    }
+    const predicted = h.preTarget;
+    const target = cap(
+      Number.isFinite(predicted) && !cmd.traffic
+        ? predicted
+        : passiveBearing(b, g),
+      min(approachLimit, PI - reserve),
+    );
     h.headTarget = grip.q + cap(target - grip.q, PI - reserve);
   }
   // An idle, unloaded head needs braking room when the chassis turns.
@@ -811,6 +866,7 @@ export function update(h, b, g, command = {}) {
     if (h.p) {
       tick(h, advance(b, i * step), step);
       if (h.exit) {
+        h.preGoal = null;
         flight = h.exit;
         flight.fieldId = h.p.fieldId;
         flight.age = 0;

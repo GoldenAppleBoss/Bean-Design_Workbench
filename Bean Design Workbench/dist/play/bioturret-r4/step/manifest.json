@@ -1,12 +1,12 @@
 {
   "name": "BioTurret-R4B.step.gz",
-  "bytes": 220089890,
-  "sha256": "1313ff23f3f5da3460944b39215f06982ebee8454966bf5bb41decedd61e7b34",
+  "bytes": 236202991,
+  "sha256": "be04d4557a18fdd5eaf8f2e1861d157dd3172c5ba6de52ce2c624df0ee4dbdc1",
   "files": [
     {
-      "name": "ec3a0c161b7c5a01940102b0.bin",
+      "name": "c8393a91646fb1f224156566.bin",
       "bytes": 16777216,
-      "sha256": "ec3a0c161b7c5a01940102b019f5fdcf3075d76f095bfc55be133c417d93cc03"
+      "sha256": "c8393a91646fb1f224156566648b78355b8906a2dd069775004b5fbff90fd57c"
     },
     {
       "name": "54791137f1096838162b9a7e.bin",
@@ -49,29 +49,34 @@
       "sha256": "32a04127a96d6b593a9b4bda202739c2fc26ef13527a77c32c1b8c5ad4faa1b6"
     },
     {
-      "name": "9716d40e1b8bb75d488ca21a.bin",
+      "name": "3c777f8df8a2e9dc6ebd5b71.bin",
       "bytes": 16777216,
-      "sha256": "9716d40e1b8bb75d488ca21ae88f9214e47f43cc40f2b35007d481365283f753"
+      "sha256": "3c777f8df8a2e9dc6ebd5b7146ce2e0e2119143e399558dbfcb376b40dd8a033"
     },
     {
-      "name": "2ac85d8d822b0cc54718622a.bin",
+      "name": "027f13ca4ad50f28f6abd4c6.bin",
       "bytes": 16777216,
-      "sha256": "2ac85d8d822b0cc54718622a087880103d04af86e572ed6555d5df48f3d9a393"
+      "sha256": "027f13ca4ad50f28f6abd4c696b8550505447a5fed63db7e8541ed00150f70fb"
     },
     {
-      "name": "0a8ad17fa30c6b0371b7f145.bin",
+      "name": "b7b433f33f12c45c1db56bae.bin",
       "bytes": 16777216,
-      "sha256": "0a8ad17fa30c6b0371b7f1455f249f69ea643ae5b5bcb14eea9601a4f954acef"
+      "sha256": "b7b433f33f12c45c1db56bae4e150fea7505f8ca5ae1dc931bc010fc3ab9e813"
     },
     {
-      "name": "20913db56da17f8a0a940e57.bin",
+      "name": "274c442a368e2c25223942cb.bin",
       "bytes": 16777216,
-      "sha256": "20913db56da17f8a0a940e574f4bf27f7651e06b5ba6752a378add0c4b77fe62"
+      "sha256": "274c442a368e2c25223942cb4aa0e833c0f7a7d143b94aeb144e2ff0bb06929c"
     },
     {
-      "name": "851b4d200d8e9a00b6044fe3.bin",
-      "bytes": 1986082,
-      "sha256": "851b4d200d8e9a00b6044fe3ba91c5bb7853703d43b2348ed05d6f1d7a2aee38"
+      "name": "19194930665e224d8b91adb1.bin",
+      "bytes": 16777216,
+      "sha256": "19194930665e224d8b91adb15dc8435a1806651d2fe4406b9ee14520a4e00542"
+    },
+    {
+      "name": "ca8e88af585e448bfb07c5c4.bin",
+      "bytes": 1321967,
+      "sha256": "ca8e88af585e448bfb07c5c493bd9a17e03bf404619e6c00072b26b220e3a097"
     }
   ]
 }

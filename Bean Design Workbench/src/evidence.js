@@ -255,7 +255,7 @@ const Evidence=(()=>{
  }
  function preview(j){
   const routes=map(j);
-  return `<details class="ev-preview"><summary>Inspect research by task · ${routes.length} approved</summary>${routes.map(a=>`<details><summary>${esc(a.priority[0].toUpperCase()+a.priority.slice(1)+' · '+a.outcome)}</summary>${show(a)}</details>`).join('')}</details>`
+  return `<details class="ev-preview"><summary>Inspect research by task · ${routes.length} approved</summary>${routes.map(a=>`<details><summary>${esc(a.priority.toUpperCase()+' · '+a.outcome)}</summary>${show(a)}</details>`).join('')}</details>`
  }
  function search(i){
   const el=$('#ev-query');
@@ -264,8 +264,8 @@ const Evidence=(()=>{
   $('#ev-answer').innerHTML=outcome?show(rank({outcome})):'Enter an action or choose an example.'
  }
  function panel(){
-  return `<section class="panel ev-panel"><div class="eyebrow">Research preview</div><div class="hh-head"><h2>What would the agent read?</h2><button class="btn small" onclick="tab('examples')">See worked studies</button></div>
-   <form class="ev-form" onsubmit="event.preventDefault();Evidence.search()"><input id="ev-query" aria-label="Design task" maxlength="600" placeholder="Describe the action and what makes it difficult" value="${esc(examples[0])}"><button class="btn primary">Find evidence</button></form>
+  return `<section class="panel ev-panel"><div class="eyebrow">RESEARCH PREVIEW</div><div class="hh-head"><h2>What would the agent read?</h2><button class="btn small" onclick="tab('examples')">See worked studies →</button></div>
+   <form class="ev-form" onsubmit="event.preventDefault();Evidence.search()"><input id="ev-query" aria-label="Design task" maxlength="600" placeholder="Describe the action and what makes it difficult" value="${esc(examples[0])}"><button class="btn teal">Find evidence</button></form>
    <div class="actions">${['Fuel flow','One shared hand','Low pickup','Climb recovery'].map((s,i)=>`<button class="btn small" onclick="Evidence.search(${i})">${s}</button>`).join('')}</div>
    <div id="ev-answer">${show(rank({outcome:examples[0]}))}</div>
    <div class="ev-footer">Local search · ${records.length} mechanism records · ${rules.length} guide entries. Matches are leads for verification. <button class="text-link" onclick="Evidence.guide()">Read Cooper’s guide</button></div></section>`
@@ -275,7 +275,7 @@ const Evidence=(()=>{
   return `<section class="panel nc-quick"><div><h2>Onshape assembly</h2>
    <small>${esc(c.name)} · ${r.label} · ${r.count}/${r.total} checks closed</small></div>
    <div class="actions">${r.url?'<a href="'+esc(r.url)+'" class="btn" rel="noopener noreferrer" target="_blank">Open assembly</a>':''}
-    <button class="btn" onclick="tab('cad')">CAD handoff</button></div></section>`
+    <button class="btn teal" onclick="tab('cad')">CAD handoff</button></div></section>`
  }
  function cadText(job){
   return `BEAN 1833 · ${job}
@@ -680,7 +680,7 @@ const AgentRoute=(()=>{
   return '<details class="route-strip"><summary>Task evidence · '+must.length+' required · '+new Set(key).size+' matrix rules · '+count+' teams suggested'+(gap.length?' · '+gap.length+' to review':'')+'</summary>'+
    '<p>'+esc(g.library)+'</p>'+rows.map((a,i)=>{
     const prior=reviewed.find(c=>c.task_id===a.task);
-    return '<div><small>'+esc(a.priority[0].toUpperCase()+a.priority.slice(1))+' · map/work-'+(i+1)+'.json</small><br><b>'+esc(a.outcome)+'</b>'+
+    return '<div><small>'+esc(a.priority.toUpperCase())+' · map/work-'+(i+1)+'.json</small><br><b>'+esc(a.outcome)+'</b>'+
      '<p>'+(a.decision_rules.map(id=>'<a href="#tree/rule/'+id+'">'+esc(rules.get(id).when)+'</a>').join(' · ')||'No automatic match. Explain the search basis.')+'</p>'+
      (prior?trail(prior):dossier(a).leads.slice(0,2).map(r=>'<a href="#tree/'+encodeURIComponent(r.id)+'">'+esc(r.robot+' · '+r.title)+'</a>').join('<br>')||'No leads. Widen the search.')+'</div>'
    }).join('')+'</details>'

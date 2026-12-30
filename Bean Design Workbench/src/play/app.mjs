@@ -1266,7 +1266,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     if (!$("#stat").hidden)
       $("#stat").innerHTML =
         `${Math.round(fps)} fps · ${physicsHz} Hz physics · ${sim.physics.steps} steps &nbsp; #${seed}<br>${sim.bots.map((b) => short(b.i) + " &nbsp; " + b.action + " · " + Math.hypot(b.vx, b.vy).toFixed(1) + " m/s · " + b.mass.toFixed(1) + " kg · " + (key === "rebuilt" ? "push " + Math.round(b.pushN) + " N · " : "") + Math.round(b.effort || 0) + " N" + (b.slipping ? " · slip" : "") + " · " + b.omega.toFixed(2) + " rad/s · " + (b.measuredAlpha || 0).toFixed(1) + " rad/s² · " + b.inertia.toFixed(2) + " kg·m² · " + (b.inertia * b.omega).toFixed(1) + " N·m·s · " + Math.round(b.turnTorque || 0) + " N·m" + (b.pushLimited ? " · limited" : "")).join("<br>")}`;
-    $("#controls").style.color = pad ? "var(--action)" : "";
+    $("#controls").style.color = pad ? "#7ee6bb" : "";
     practice?.paint(playing, pad);
   }
   function winner() {

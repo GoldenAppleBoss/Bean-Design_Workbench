@@ -1,0 +1,261 @@
+counts and masses 376 5273.50751 374 5273.83789
+full dry 52135.495832 114.93909351252977 reserve 27.626717999999528
+csv sha256 4bbf054a49fbabb8fb8992950cc6e51e99514566d7eb354ead07ab9b4f11d8fa
+manifest sha256 2747fa28ef3fc95257707573efa11e093bacd79caff6581e4bb203f330ef7efa 58
+all patch solids valid, bounds agree within 0.00001 mm
+part 1 pinion screw [-2.25, -2.25, -44.95, 2.25, 2.25, -34.45] 74.52735809218923 density 7.850003206558244
+face inventory Counter({'PLANE': 10, 'CYLINDER': 2})
+plane -42.45 10.9955743 [-2.25, -2.25, -42.45, 2.25, 2.25, -42.45]
+plane -44.95 12.4402112 [-2.25, -2.25, -44.95, 2.25, 2.25, -44.95]
+plane -34.45 4.9087385 [-1.25, -1.25, -34.45, 1.25, 1.25, -34.45]
+plane -43.65 3.4641016 [-1.154701, -1.0, -43.65, 1.154701, 1.0, -43.65]
+cyl 1 pinion screw 0.0 -0.0 2.25 -44.95 -42.45
+cyl 1 pinion screw 0.0 -0.0 1.25 -42.45 -34.45
+part 1 pinion washer [-3.0, -3.0, -42.45, 3.0, 3.0, -41.95] 11.274390635570374 density 7.849648185932557
+face inventory Counter({'CYLINDER': 2, 'PLANE': 2})
+plane -41.95 22.5487813 [-3.0, -3.0, -41.95, 3.0, 3.0, -41.95]
+plane -42.45 22.5487813 [-3.0, -3.0, -42.45, 3.0, 3.0, -42.45]
+cyl 1 pinion washer 0.0 -0.0 3.0 -42.45 -41.95
+cyl 1 pinion washer 0.0 -0.0 1.35 -42.45 -41.95
+part 1 output axle [-7.95, -7.95, -41.75, 7.95, 7.95, 38.94248] 9142.42631280398 density 2.8100002254347745
+face inventory Counter({'PLANE': 19, 'CYLINDER': 16})
+plane -26.19248 62.1219839 [-7.95, -7.95, -26.19248, 7.95, 7.95, -26.19248]
+plane -26.95 177.8614542 [-7.95, -7.95, -26.95, 7.95, 7.95, -26.95]
+plane 38.94248 123.8681551 [-6.865, -6.325, 38.94248, 6.865, 6.325, 38.94248]
+plane -41.75 15.7863169 [-2.614474, -2.622579, -41.75, 2.614474, 2.622579, -41.75]
+plane 28.14248 4.0133846 [-2.0, -2.0, 28.14248, 2.0, 2.0, 28.14248]
+plane -31.95 4.9087385 [-1.25, -1.25, -31.95, 1.25, 1.25, -31.95]
+plane 26.14248 8.552986 [-1.65, -1.65, 26.14248, 1.65, 1.65, 26.14248]
+cyl 1 output axle 0.0 0.0 7.95 -26.95 -26.19248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl 1 output axle 0.0 -0.0 2.0 28.14248 38.94248
+cyl 1 output axle 0.0 0.0 1.25 -41.75 -31.95
+cyl 1 output axle 0.0 -0.0 1.65 26.14248 28.14248
+part 1 flywheel screw [-8.0, -8.0, 29.14248, 8.0, 8.0, 41.84248] 652.9424594158112 density 7.850002593775085
+face inventory Counter({'PLANE': 10, 'CYLINDER': 2})
+plane 41.84248 193.2677012 [-8.0, -8.0, 41.84248, 8.0, 8.0, 41.84248]
+plane 39.14248 188.4955592 [-8.0, -8.0, 39.14248, 8.0, 8.0, 39.14248]
+plane 39.84248 7.7942286 [-1.732051, -1.5, 39.84248, 1.732051, 1.5, 39.84248]
+plane 29.14248 12.5663706 [-2.0, -2.0, 29.14248, 2.0, 2.0, 29.14248]
+cyl 1 flywheel screw -0.0 0.0 8.0 39.14248 41.84248
+cyl 1 flywheel screw -0.0 0.0 2.0 29.14248 39.14248
+part 1 stepped hub [-46.603675, 3.725, -46.25, -27.553675, 22.775, -26.95] 777.3773455044461 density 2.8099995615160442
+part 1 motor rail [-16.0, -15.0, -26.19375, 29.409687, 39.5, -19.84375] 10367.699669207681 density 2.7000000861463285
+cyl 1 motor rail 0.0 -0.0 12.4 -20.6375 -19.84375
+cyl 1 motor rail 18.0 6.0 1.5 -25.39375 -19.84375
+cyl 1 motor rail -8.0 21.75 4.5 -26.19375 -19.84375
+cyl 1 motor rail -3.0 34.0 1.5 -25.39375 -19.84375
+cyl 1 motor rail 5.5 21.75 6.0 -26.19375 -19.84375
+cyl 1 motor rail 19.0 21.75 4.5 -26.19375 -19.84375
+cyl 1 motor rail 17.5 34.0 1.5 -26.19375 -19.84375
+cyl 1 motor rail 0.0 -0.0 11.125 -26.19375 -20.6375
+cyl 1 motor rail 18.0 6.0 3.19 -26.19375 -25.39375
+cyl 1 motor rail -3.0 34.0 3.19 -26.19375 -25.39375
+part 1 servo carrier [-78.078675, -4.95, -57.05, 23.0, 39.5, -53.875] 8718.026157424405 density 2.6999999283041958
+cyl 1 servo carrier -71.88127 8.25 1.5 -57.05 -53.875
+cyl 1 servo carrier 0.0 -0.0 4.0 -57.05 -53.875
+cyl 1 servo carrier 18.0 6.0 3.19 -54.675 -53.875
+cyl 1 servo carrier -22.38127 8.25 1.5 -57.05 -53.875
+cyl 1 servo carrier -3.0 15.0 10.5 -57.05 -53.875
+cyl 1 servo carrier -71.88127 18.25 1.5 -57.05 -53.875
+cyl 1 servo carrier -62.0 31.5 5.0 -57.05 -53.875
+cyl 1 servo carrier -48.0 31.5 5.0 -57.05 -53.875
+cyl 1 servo carrier -34.0 31.5 5.0 -57.05 -53.875
+cyl 1 servo carrier -22.38127 18.25 1.5 -57.05 -53.875
+cyl 1 servo carrier 12.0 21.0 5.5 -57.05 -53.875
+cyl 1 servo carrier -20.0 31.5 5.0 -57.05 -53.875
+cyl 1 servo carrier -3.0 34.0 3.19 -54.675 -53.875
+cyl 1 servo carrier 17.5 34.0 1.65 -57.05 -53.875
+cyl 1 servo carrier 18.0 6.0 1.65 -57.05 -54.675
+cyl 1 servo carrier -3.0 34.0 1.65 -57.05 -54.675
+part 1 column 1 [-6.175, 30.825, -54.675, 0.175, 37.175, -25.39375] 676.8721519753469 density 2.699992893290967
+cyl 1 column 1 -3.0 34.0 3.175 -54.675 -25.39375
+cyl 1 column 1 -3.0 34.0 1.65 -54.675 -25.39375
+part 1 column 2 [14.325, 30.825, -53.875, 20.675, 37.175, -26.19375] 639.8861816646343 density 2.6999957953545652
+cyl 1 column 2 17.5 34.0 3.175 -53.875 -26.19375
+cyl 1 column 2 17.5 34.0 1.65 -53.875 -26.19375
+part 1 column 3 [14.825, 2.825, -54.675, 21.175, 9.175, -25.39375] 676.8721519753468 density 2.6999928932909674
+cyl 1 column 3 18.0 6.0 3.175 -54.675 -25.39375
+cyl 1 column 3 18.0 6.0 1.65 -54.675 -25.39375
+part 1 column screw 1 [-5.75, 31.25, -60.05, -0.25, 36.75, -21.05] 317.35426716993027 density 7.849996857505773
+cyl 1 column screw 1 -3.0 34.0 2.75 -60.05 -57.05
+cyl 1 column screw 1 -3.0 34.0 1.5 -57.05 -21.05
+part 1 REV UltraSpeed [-74.131268, 3.17459, -86.3, -20.131268, 23.32541, -42.75] 26328.322433749636 density 2.2789146612352127
+cyl 1 REV UltraSpeed -22.38127 18.25 2.25 -59.868945 -57.05
+cyl 1 REV UltraSpeed -22.38127 18.25 2.25 -59.824727 -57.05
+cyl 1 REV UltraSpeed -22.38127 8.25 2.25 -59.870685 -57.05
+cyl 1 REV UltraSpeed -22.38127 8.25 2.25 -59.824727 -57.05
+cyl 1 REV UltraSpeed -71.88127 18.25 2.25 -59.824727 -57.05
+cyl 1 REV UltraSpeed -71.88127 18.25 2.25 -59.870685 -57.05
+cyl 1 REV UltraSpeed -71.88127 8.25 2.25 -59.824727 -57.05
+cyl 1 REV UltraSpeed -71.88127 8.25 2.25 -59.868945 -57.05
+cyl 1 REV UltraSpeed -71.88127 8.25 2.25 -59.870685 -57.05
+cyl 1 REV UltraSpeed -71.88127 18.25 2.25 -59.868945 -57.05
+cyl 1 REV UltraSpeed -72.63127 21.15 1.5 -59.88 -57.05
+cyl 1 REV UltraSpeed -72.63127 5.35 1.5 -59.88 -57.05
+cyl 1 REV UltraSpeed -22.38127 8.25 2.25 -59.868945 -57.05
+cyl 1 REV UltraSpeed -22.38127 18.25 2.25 -59.870685 -57.05
+cyl 1 REV UltraSpeed -21.63127 21.15 1.5 -59.88 -57.05
+cyl 1 REV UltraSpeed -21.63127 5.35 1.5 -59.88 -57.05
+interface 1 pinion screw pinion washer gap 0.0 overlap 0 seat 10.17876
+interface 1 pinion washer 15T output gap 0.0 overlap 0 seat 6.270437
+interface 1 pinion washer output axle gap 0.2 overlap 0 seat 0
+interface 1 pinion screw output axle gap 0.0 overlap 0 seat 0
+interface 1 output axle 15T output gap 0.0 overlap 0 seat 39.283766
+interface 1 flywheel screw output axle gap 0.0 overlap 0 seat 0
+interface 1 flywheel screw outboard bearing gap 0.0 overlap 0 seat 32.166276
+interface 1 pinion washer servo carrier gap 11.46868 overlap 0 seat 0
+interface 1 column 1 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface 1 column 1 motor rail gap 0.0 overlap 0 seat 23.116231
+interface 1 column 1 column screw 1 gap 0.15 overlap 0 seat 0
+interface 1 column screw 1 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface 1 column screw 1 motor rail gap 0.0 overlap 0 seat 0
+interface 1 column 2 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface 1 column 2 motor rail gap 0.0 overlap 0 seat 23.116231
+interface 1 column 2 column screw 2 gap 0.15 overlap 0 seat 0
+interface 1 column screw 2 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface 1 column screw 2 motor rail gap 0.0 overlap 0 seat 0
+interface 1 column 3 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface 1 column 3 motor rail gap 0.0 overlap 0 seat 23.116231
+interface 1 column 3 column screw 3 gap 0.15 overlap 0 seat 0
+interface 1 column screw 3 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface 1 column screw 3 motor rail gap 0.0 overlap 0 seat 0
+part -1 pinion screw [-2.25, -2.25, -44.95, 2.25, 2.25, -34.45] 74.52735809218923 density 7.850003206558244
+face inventory Counter({'PLANE': 10, 'CYLINDER': 2})
+plane -42.45 10.9955743 [-2.25, -2.25, -42.45, 2.25, 2.25, -42.45]
+plane -44.95 12.4402112 [-2.25, -2.25, -44.95, 2.25, 2.25, -44.95]
+plane -34.45 4.9087385 [-1.25, -1.25, -34.45, 1.25, 1.25, -34.45]
+plane -43.65 3.4641016 [-1.154701, -1.0, -43.65, 1.154701, 1.0, -43.65]
+cyl -1 pinion screw 0.0 0.0 2.25 -44.95 -42.45
+cyl -1 pinion screw 0.0 0.0 1.25 -42.45 -34.45
+part -1 pinion washer [-3.0, -3.0, -42.45, 3.0, 3.0, -41.95] 11.274390635570374 density 7.849648185932557
+face inventory Counter({'CYLINDER': 2, 'PLANE': 2})
+plane -41.95 22.5487813 [-3.0, -3.0, -41.95, 3.0, 3.0, -41.95]
+plane -42.45 22.5487813 [-3.0, -3.0, -42.45, 3.0, 3.0, -42.45]
+cyl -1 pinion washer 0.0 0.0 3.0 -42.45 -41.95
+cyl -1 pinion washer 0.0 0.0 1.35 -42.45 -41.95
+part -1 output axle [-7.95, -7.95, -41.75, 7.95, 7.95, 38.94248] 9142.42631280487 density 2.8100002254345013
+face inventory Counter({'PLANE': 19, 'CYLINDER': 16})
+plane -26.19248 62.1219839 [-7.95, -7.95, -26.19248, 7.95, 7.95, -26.19248]
+plane -26.95 177.8614542 [-7.95, -7.95, -26.95, 7.95, 7.95, -26.95]
+plane 38.94248 123.8681551 [-6.865, -6.325, 38.94248, 6.865, 6.325, 38.94248]
+plane -41.75 15.7863169 [-2.625, -2.541832, -41.75, 2.625, 2.541832, -41.75]
+plane 28.14248 4.0133846 [-2.0, -2.0, 28.14248, 2.0, 2.0, 28.14248]
+plane -31.95 4.9087385 [-1.25, -1.25, -31.95, 1.25, 1.25, -31.95]
+plane 26.14248 8.552986 [-1.65, -1.65, 26.14248, 1.65, 1.65, 26.14248]
+cyl -1 output axle 0.0 0.0 7.95 -26.95 -26.19248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 6.865 -26.19248 38.94248
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.625 -41.75 -26.95
+cyl -1 output axle 0.0 0.0 2.0 28.14248 38.94248
+cyl -1 output axle 0.0 0.0 1.25 -41.75 -31.95
+cyl -1 output axle 0.0 0.0 1.65 26.14248 28.14248
+part -1 flywheel screw [-8.0, -8.0, 29.14248, 8.0, 8.0, 41.84248] 652.9424594158595 density 7.850002593774503
+face inventory Counter({'PLANE': 10, 'CYLINDER': 2})
+plane 41.84248 193.2677012 [-8.0, -8.0, 41.84248, 8.0, 8.0, 41.84248]
+plane 39.14248 188.4955592 [-8.0, -8.0, 39.14248, 8.0, 8.0, 39.14248]
+plane 39.84248 7.7942286 [-1.732051, -1.5, 39.84248, 1.732051, 1.5, 39.84248]
+plane 29.14248 12.5663706 [-2.0, -2.0, 29.14248, 2.0, 2.0, 29.14248]
+cyl -1 flywheel screw -0.0 0.0 8.0 39.14248 41.84248
+cyl -1 flywheel screw -0.0 0.0 2.0 29.14248 39.14248
+part -1 stepped hub [-46.603675, -22.775, -46.25, -27.553675, -3.725, -26.95] 777.3773455044544 density 2.809999561516014
+part -1 motor rail [-16.0, -39.5, -26.19375, 29.409687, 15.0, -19.84375] 10367.699669207681 density 2.7000000861463285
+cyl -1 motor rail -3.0 -34.0 1.5 -25.39375 -19.84375
+cyl -1 motor rail -8.0 -21.75 4.5 -26.19375 -19.84375
+cyl -1 motor rail 17.5 -34.0 1.5 -26.19375 -19.84375
+cyl -1 motor rail 5.5 -21.75 6.0 -26.19375 -19.84375
+cyl -1 motor rail 19.0 -21.75 4.5 -26.19375 -19.84375
+cyl -1 motor rail 0.0 0.0 12.4 -20.6375 -19.84375
+cyl -1 motor rail 18.0 -6.0 1.5 -25.39375 -19.84375
+cyl -1 motor rail -3.0 -34.0 3.19 -26.19375 -25.39375
+cyl -1 motor rail 0.0 0.0 11.125 -26.19375 -20.6375
+cyl -1 motor rail 18.0 -6.0 3.19 -26.19375 -25.39375
+part -1 servo carrier [-78.078675, -39.5, -57.05, 23.0, 4.95, -53.875] 8718.0261574244 density 2.6999999283041975
+cyl -1 servo carrier -62.0 -31.5 5.0 -57.05 -53.875
+cyl -1 servo carrier -48.0 -31.5 5.0 -57.05 -53.875
+cyl -1 servo carrier -34.0 -31.5 5.0 -57.05 -53.875
+cyl -1 servo carrier -71.88127 -18.25 1.5 -57.05 -53.875
+cyl -1 servo carrier -3.0 -34.0 3.19 -54.675 -53.875
+cyl -1 servo carrier -20.0 -31.5 5.0 -57.05 -53.875
+cyl -1 servo carrier 17.5 -34.0 1.65 -57.05 -53.875
+cyl -1 servo carrier -22.38127 -18.25 1.5 -57.05 -53.875
+cyl -1 servo carrier 12.0 -21.0 5.5 -57.05 -53.875
+cyl -1 servo carrier -71.88127 -8.25 1.5 -57.05 -53.875
+cyl -1 servo carrier -3.0 -15.0 10.5 -57.05 -53.875
+cyl -1 servo carrier -22.38127 -8.25 1.5 -57.05 -53.875
+cyl -1 servo carrier 18.0 -6.0 3.19 -54.675 -53.875
+cyl -1 servo carrier 0.0 0.0 4.0 -57.05 -53.875
+cyl -1 servo carrier -3.0 -34.0 1.65 -57.05 -54.675
+cyl -1 servo carrier 18.0 -6.0 1.65 -57.05 -54.675
+part -1 column 1 [-6.175, -37.175, -54.675, 0.175, -30.825, -25.39375] 676.8721519753469 density 2.699992893290967
+cyl -1 column 1 -3.0 -34.0 3.175 -54.675 -25.39375
+cyl -1 column 1 -3.0 -34.0 1.65 -54.675 -25.39375
+part -1 column 2 [14.325, -37.175, -53.875, 20.675, -30.825, -26.19375] 639.886181664634 density 2.699995795354566
+cyl -1 column 2 17.5 -34.0 3.175 -53.875 -26.19375
+cyl -1 column 2 17.5 -34.0 1.65 -53.875 -26.19375
+part -1 column 3 [14.825, -9.175, -54.675, 21.175, -2.825, -25.39375] 676.8721519753468 density 2.6999928932909674
+cyl -1 column 3 18.0 -6.0 3.175 -54.675 -25.39375
+cyl -1 column 3 18.0 -6.0 1.65 -54.675 -25.39375
+part -1 column screw 1 [-5.75, -36.75, -60.05, -0.25, -31.25, -21.05] 317.35426716993027 density 7.849996857505773
+cyl -1 column screw 1 -3.0 -34.0 2.75 -60.05 -57.05
+cyl -1 column screw 1 -3.0 -34.0 1.5 -57.05 -21.05
+part -1 REV UltraSpeed [-74.131268, -23.32541, -86.3, -20.131268, -3.17459, -42.75] 26328.322433749654 density 2.278914661235211
+cyl -1 REV UltraSpeed -22.38127 -8.25 2.25 -59.868945 -57.05
+cyl -1 REV UltraSpeed -22.38127 -8.25 2.25 -59.824727 -57.05
+cyl -1 REV UltraSpeed -22.38127 -18.25 2.25 -59.870685 -57.05
+cyl -1 REV UltraSpeed -22.38127 -18.25 2.25 -59.824727 -57.05
+cyl -1 REV UltraSpeed -71.88127 -8.25 2.25 -59.824727 -57.05
+cyl -1 REV UltraSpeed -71.88127 -8.25 2.25 -59.870685 -57.05
+cyl -1 REV UltraSpeed -71.88127 -18.25 2.25 -59.824727 -57.05
+cyl -1 REV UltraSpeed -71.88127 -18.25 2.25 -59.868945 -57.05
+cyl -1 REV UltraSpeed -71.88127 -18.25 2.25 -59.870685 -57.05
+cyl -1 REV UltraSpeed -71.88127 -8.25 2.25 -59.868945 -57.05
+cyl -1 REV UltraSpeed -72.63127 -5.35 1.5 -59.88 -57.05
+cyl -1 REV UltraSpeed -72.63127 -21.15 1.5 -59.88 -57.05
+cyl -1 REV UltraSpeed -22.38127 -18.25 2.25 -59.868945 -57.05
+cyl -1 REV UltraSpeed -22.38127 -8.25 2.25 -59.870685 -57.05
+cyl -1 REV UltraSpeed -21.63127 -5.35 1.5 -59.88 -57.05
+cyl -1 REV UltraSpeed -21.63127 -21.15 1.5 -59.88 -57.05
+interface -1 pinion screw pinion washer gap 0.0 overlap 0 seat 10.17876
+interface -1 pinion washer 15T output gap 0.0 overlap 0 seat 6.270437
+interface -1 pinion washer output axle gap 0.2 overlap 0 seat 0
+interface -1 pinion screw output axle gap 0.0 overlap 0 seat 0
+interface -1 output axle 15T output gap 0.0 overlap 0 seat 39.283766
+interface -1 flywheel screw output axle gap 0.0 overlap 0 seat 0
+interface -1 flywheel screw outboard bearing gap 0.0 overlap 0 seat 32.166276
+interface -1 pinion washer servo carrier gap 11.46868 overlap 0 seat 0
+interface -1 column 1 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface -1 column 1 motor rail gap 0.0 overlap 0 seat 23.116231
+interface -1 column 1 column screw 1 gap 0.15 overlap 0 seat 0
+interface -1 column screw 1 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface -1 column screw 1 motor rail gap 0.0 overlap 0 seat 0
+interface -1 column 2 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface -1 column 2 motor rail gap 0.0 overlap 0 seat 23.116231
+interface -1 column 2 column screw 2 gap 0.15 overlap 0 seat 0
+interface -1 column screw 2 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface -1 column screw 2 motor rail gap 0.0 overlap 0 seat 0
+interface -1 column 3 servo carrier gap 0.0 overlap 0 seat 23.116231
+interface -1 column 3 motor rail gap 0.0 overlap 0 seat 23.116231
+interface -1 column 3 column screw 3 gap 0.15 overlap 0 seat 0
+interface -1 column screw 3 servo carrier gap 0.0 overlap 0 seat 15.205308
+interface -1 column screw 3 motor rail gap 0.0 overlap 0 seat 0
