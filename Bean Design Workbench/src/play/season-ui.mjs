@@ -28,12 +28,14 @@ function start(){
   }
   const benchURL=document.querySelector("[data-bench]").dataset.bench;
   const trials={...defaults};
-  const cacheKey=id=>"bean.cubes.1."+benchURL+"."+id;
+  $("game").value="rebuilt";
+  const cacheKey=id=>"bean.cubes.2."+benchURL+"."+id;
   for(const id of Object.keys(models))try{
     const rows=JSON.parse(localStorage.getItem(cacheKey(id)));
     if(rows?.length&&rows.every(t=>t.id===id&&Number.isFinite(t.hits)&&Number.isFinite(t.auto))&&fit(id,rows))trials[id]=rows;
   }catch{}
   function measure(id,done){
+    if(id==="strata"){hint();return}
     const n=+$("trials").value;
     $("cancel").hidden=$("progress").hidden=false;$("run").disabled=true;
     $("progress").max=3*n;$("progress").value=0;
@@ -67,6 +69,9 @@ function start(){
     $("compare").onchange=hint;hint();
   }
   function hint(){
+    const blocked=$("design").value==="strata";
+    $("run").disabled=$("measure").disabled=blocked;
+    if(blocked){$("status").textContent="Onyx is blocked until score, rank and winning alliance accuracy each reach 99% on REBUILT.";return}
     const pending=[$("design").value,$("compare").value].some(id=>id&&!trials[id]);
     $("run").textContent=pending?"Test cubes & forecast →":"Run forecast →";
     if(pending)$("status").textContent="First run includes physical cube matches. Allow several minutes. Results are reused.";
@@ -79,6 +84,7 @@ function start(){
       if(field==="compare")$(field).add(new Option("No comparison",""));
       for(const [id,m] of Object.entries(models))if(m.game===key)$(field).add(new Option(m.name,id));
     }
+    if(key==="rebuilt")$("design").value="clover";
     choose();
   }
   $("game").onchange=game;$("design").onchange=()=>choose();game();
@@ -92,9 +98,9 @@ function start(){
     stop();$("status").textContent="Settings changed. Run to update the forecast.";
     $("results").hidden=true;$("export").disabled=true;
   }
-  $("tools").oninput=changed;$("cancel").onclick=changed;
+  $("tools").oninput=()=>{changed();hint()};$("cancel").onclick=changed;
   $("tools").onsubmit=e=>{
-    e.preventDefault();changed();
+    e.preventDefault();changed();if($("design").value==="strata"){hint();return}
     const c={};
     for(const key of ["game","design","compare","strategy"])c[key]=$(key).value;
     for(const key of ["first","second","runs","rounds","seed","skill","pressure","uncertainty","travel"])c[key]=+$(key).value;
@@ -131,7 +137,7 @@ function start(){
     const {config:c,primary:p,comparison:b,delta,grid,stats}=result;
     const who=models[c.design].name,other=models[c.compare]?.name;
     $("headline").textContent=who+" · "+games[c.game];
-    $("sample").textContent=c.runs.toLocaleString()+" seasons · Scenario estimate";
+    $("sample").textContent=c.runs.toLocaleString()+" seasons · 1,000 fast matches · Unvalidated";
     const labels=["Week "+c.first,"Week "+c.second,"DCMP"];
     const metrics=[["Reach DCMP",pct(p.odds),p.events[2].runs+" of "+c.runs+" seasons"],
       ["District rank","#"+p.rank.median,"Middle 80% · "+band(p.rank)],
@@ -155,7 +161,7 @@ function start(){
       page.innerHTML='<h3>Qualification scenarios · Week '+c.first+'</h3><div class="actions"><label>Pressure on BEAN<select id="press"><option value="0">No defense</option><option value="0.55">Moderate</option><option value="1">Strong</option></select></label><label>Show<select id="metric"><option value="win">Win probability</option><option value="pieces">BEAN pieces</option><option value="points">BEAN points</option><option value="rp">Alliance RP</option></select></label></div>'+
         '<p>Rows show the strength of each partner. Columns show the strength of each opponent. P90 means near the top of the district.</p>'+
         table(["Partners ↓ / Opponents →",...levels.map(q=>"P"+q*100)],levels.map(q=>["P"+q*100,...cells.filter(x=>x.allies===q).map(x=>'<b style="background:rgba(27,151,173,'+(.04+.4*x[metric]/ceiling)+')">'+(metric==="win"?pct(x.win):fmt(x[metric],2))+'</b>')]))+
-        '<p>400 trials per cell. The opposing defender gives up 58% of its cycle time when guarding BEAN. Both partner robots play offense. These controlled scenarios are separate from the season draws.</p>';
+        '<p>1,000 six-robot matches in total. Each cell contains 13–14 matches. Partner roles vary. Treat small differences cautiously. Export data includes the individual draws.</p>';
       $("press").value=pressure;$("metric").value=metric;
       $("press").onchange=e=>{pressure=+e.target.value;render();$("press").focus()};
       $("metric").onchange=e=>{metric=e.target.value;render();$("metric").focus()};
@@ -175,14 +181,14 @@ function start(){
         }));
     }
     if(tab===4){
-      page.innerHTML='<h3>One test robot · five 86 cm cubes</h3><p>Two partners and three opponents use game-specific action controllers with simplified collision bodies. The first opponent either cycles or defends at 3 or 5 m/s. Other cubes cycle at 4 m/s. Guard time counts frames targeting the test robot. It can be zero. Near means within 1.05 m during teleop.</p>'+
-      Object.entries(c.trials).map(([id,rows])=>'<h3>'+models[id].name+'</h3>'+table(["Seed","Opponent","Auto","Hits","Points","Climb","Guard s","Near s","Five cube hits"],rows.map(t=>[t.seed,t.pressure===0?"Score":t.pressure===1?"Strong":"Moderate",t.auto,t.hits,t.points,t.exit?"Yes":"No",fmt(t.guard/60),fmt(t.near/60),t.others.join(" / ")]))).join("");
+      page.innerHTML='<h3>One test robot · five 86 cm cubes</h3><p>Two partners and three opponents use game-specific action controllers with simplified collision bodies. The opposing station cycles or defends with a 3 or 5 m/s speed limit. Partners cycle, flex or defend. Each block varies stations, driver levels and autonomous plans. Clover uses STEP bumper dimensions with assumed capacity, feed and drive rates. Guard time counts frames targeting the test robot. It can be zero. Near means within 1.05 m during teleop.</p>'+
+      Object.entries(c.trials).map(([id,rows])=>'<h3>'+models[id].name+'</h3>'+table(["Seed","Station","Openings","Roles","Levels","Opponent","Auto","Hits","Points","Climb","Guard s","Near s","Five cube hits"],rows.map(t=>[t.seed,t.station+1,t.opening.join(" / "),t.roles.join(" · "),t.levels.join(" / "),t.pressure===0?"Score":t.pressure===1?"Strong":"Moderate",t.auto,t.hits,t.points,t.exit?"Yes":"No",fmt(t.guard/60),fmt(t.near/60),t.others.join(" / ")]))).join("");
     }
     if(tab===5){
       page.innerHTML='<h3>From a robot to a district</h3><p>We measure auto and average successful teleop output in three cube scenarios. Resampling matched seeds and interpolating between their outputs sets the defensive slowdown. Climb uses the pooled success rate. Cycle time and batch size are equivalent rates. The actual mechanism timing, opponents, reliability and driver decisions remain uncertain.</p>'+
         '<p>Each historical EPA becomes a local percentile. Each 2025 appearance weighs 0.55 and 2026 weighs 1. Add half a median observation and 12% of the year-over-year change. Less history increases uncertainty. One strength draw persists for the season with weekly development and event noise. BEAN has a separate pace draw and assumed 82nd-percentile placement skill.</p>'+
         '<p>Each team visits twice. We shuffle the 2026 fields, balance qualification counts and exclude surrogate credit. The weakest scorer may defend the fastest scorer. The model estimates Crystal placements, sorting, coop and endgame bonuses. Other games use approximate piece and RP equivalents. These are scenario rules, including the mapping from historical strength to scoring.</p>'+
-        '<p>Eight captains draft by projected output, then play double elimination with best-of-three finals. Estimated district points include rank (4–22), selection and playoff wins. Top '+seats+' advance without awards or automatic bids. The middle 80% describes simulated outcomes under these assumptions. More runs reduce sampling noise, with no guarantee of predictive accuracy.</p>'+
+        '<p>Eight captains draft by projected output, then play double elimination with best-of-three finals. Each alliance has a 6% assumed chance of needing a backup. Estimated district points include rank (4–22), selection and playoff wins. Top '+seats+' advance without awards or automatic bids. The middle 80% describes simulated outcomes under these assumptions. More runs reduce sampling noise, with no guarantee of predictive accuracy.</p>'+
         '<p>Historical event samples · '+sources.join(" · ")+'</p><a href="https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/src/play/pch.json" target="_blank" rel="noopener">View the event data ↗</a>';
     }
   }

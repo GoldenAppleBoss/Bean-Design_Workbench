@@ -3,11 +3,14 @@ import { Match, library } from "./engine.mjs";
 import { teach } from "./ghost.mjs";
 self.onmessage = async ({ data }) => {
   if (data.bench) {
-    const rows=[];
     try {
-      for(let i=0;i<data.n;i++) for(const p of [0,.55,1]){
-        const role=p===0?"Five scorers":p===1?"Strong defense":"Moderate defense";
-        rows.push(trial(data.bench,1833+i,p,f=>self.postMessage({completed:rows.length+f,role})));
+      if(data.bench==="strata")throw Error("Onyx forecast blocked pending REBUILT validation.");
+      const rows=[];
+      for(let i=0;i<3*data.n;i++){
+        const block=Math.floor(i/3),p=[0,.55,1][i%3];
+        const role=p===0?"Scoring opponent":p===1?"Strong defense":"Moderate defense";
+        const row=trial(data.bench,1833+block*7919,p,f=>self.postMessage({completed:i+f,role}),block);
+        rows.push({...row,index:i});
       }
       self.postMessage({rows});
     } catch(e){self.postMessage({error:e.message})}

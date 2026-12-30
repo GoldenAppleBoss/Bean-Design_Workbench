@@ -12,18 +12,22 @@ for(let w=1;w<=5;w++){
  }
  for(const t of a)assert.equal(seen.get(t),12);
 }
-assert.equal(defaults.strata.length,18);
-assert.equal(fit("strata",defaults.strata).samples[0].tele,68/6);
-assert.throws(()=>forecast({game:"reef",design:"manta"}),/cube/);
-const a=forecast({runs:50,compare:"strata"});
+const a=forecast({runs:50,compare:"clover"});
+assert.equal(a.fast.length,1000);
+assert(a.fast.every(r=>r.production.length===6));
+assert.equal(new Set(a.fast.map(r=>r.opening.join())).size,64);
+assert.equal(new Set(a.fast.map(r=>r.station)).size,3);
+assert.equal(new Set(a.fast.map(r=>r.style)).size,3);
+assert(a.fast.some(r=>r.roles.includes("Defend")));
 assert.deepEqual(a.rows,a.other);
 assert.deepEqual(a.rows,forecast({runs:50}).rows);
 assert.equal(a.grid.length,75);
-assert(a.grid[12].pieces>a.grid[62].pieces);
-const altered=defaults.strata.map(t=>({...t,hits:t.pressure===1?t.auto:t.hits}));
-const b=forecast({runs:50,trials:{strata:altered}});
+assert.equal(a.grid.reduce((s,t)=>s+t.n,0),1000);
+assert.throws(()=>forecast({game:"crystal",design:"strata",trials:{strata:[{}]}}),/blocked/);
+const altered=defaults.clover.map(t=>({...t,hits:t.pressure===1?t.auto:t.hits}));
+const b=forecast({runs:50,trials:{clover:altered}});
 assert(b.grid[62].pieces<a.grid[62].pieces);
 assert.equal(a.grid[12].pieces,b.grid[12].pieces);
 assert.equal(a.stats[1833].n,1200);
 assert.equal(a.primary.events[2].runs,a.rows.filter(r=>r.qual).length);
-console.log("Cube response, paired schedules, championship entry and historical coverage passed.");
+console.log("Matched pressures, six-robot roles, all opening pairs, exactly 1,000 matches, Onyx gate and paired seasons passed.");

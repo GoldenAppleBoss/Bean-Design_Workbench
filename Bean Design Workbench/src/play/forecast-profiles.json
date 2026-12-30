@@ -1,6 +1,6 @@
 {
   "strata": {
-    "name": "Onyx v27 · Preview",
+    "name": "Onyx v27 Â· Preview",
     "game": "crystal",
     "speed": 4.978,
     "cap": 1,
@@ -35,7 +35,7 @@
     "type": "seed"
   },
   "bioturret-fixed": {
-    "name": "BioTurret R2 · Fixed",
+    "name": "BioTurret R2 Â· Fixed",
     "game": "beforecore",
     "speed": 4.511,
     "cap": 2,
@@ -98,7 +98,7 @@
     "type": "bubble"
   },
   "chopshop": {
-    "name": "254 · CHOPSHOP",
+    "name": "254 Â· CHOPSHOP",
     "game": "heist",
     "speed": 3.3528,
     "cap": 4,
@@ -133,7 +133,7 @@
     "type": "fuel"
   },
   "manta": {
-    "name": "6328 · Manta",
+    "name": "6328 Â· Manta",
     "game": "reef",
     "speed": 5.081,
     "cap": 1,
@@ -147,7 +147,7 @@
     "type": "coral"
   },
   "darwin": {
-    "name": "6328 · Darwin",
+    "name": "6328 Â· Darwin",
     "game": "rebuilt",
     "speed": 5.081,
     "cap": 36,
@@ -161,14 +161,14 @@
     "type": "fuel"
   },
   "remy": {
-    "name": "8324 · Remy",
+    "name": "8324 Â· Remy",
     "game": "rebuilt",
     "speed": 4.915,
     "cap": 32,
     "type": "fuel"
   },
   "note": {
-    "name": "8324 · 16th Note (practice)",
+    "name": "8324 Â· 16th Note (practice)",
     "game": "rebuilt",
     "speed": 3.712,
     "cap": 1,
@@ -217,143 +217,150 @@
     "type": "fuel"
   },
   "citrus25": {
-    "name": "1678 · SubLime · Beta",
+    "name": "1678 Â· SubLime Â· Beta",
     "game": "reef",
     "speed": 5.91,
     "cap": 1,
     "type": "coral"
   },
   "baja25": {
-    "name": "3467 · Baja",
+    "name": "3467 Â· Baja",
     "game": "reef",
     "speed": 4.49,
     "cap": 1,
     "type": "coral"
   },
   "op25": {
-    "name": "2056 · Lightning",
+    "name": "2056 Â· Lightning",
     "game": "reef",
     "speed": 4.572,
     "cap": 1,
     "type": "coral"
   },
   "spectre": {
-    "name": "2910 · Spectre",
+    "name": "2910 Â· Spectre",
     "game": "reef",
     "speed": 4.8,
     "cap": 1,
     "type": "coral"
   },
   "aurelia": {
-    "name": "1323 · Aurelia",
+    "name": "1323 Â· Aurelia",
     "game": "reef",
     "speed": 4.907,
     "cap": 1,
     "type": "coral"
   },
   "firefly": {
-    "name": "118 · Firefly",
+    "name": "118 Â· Firefly",
     "game": "reef",
     "speed": 4.68,
     "cap": 1,
     "type": "coral"
   },
   "bread25": {
-    "name": "5940 · Taiyaki",
+    "name": "5940 Â· Taiyaki",
     "game": "reef",
     "speed": 4.88,
     "cap": 1,
     "type": "coral"
   },
   "undertow": {
-    "name": "254 · Undertow",
+    "name": "254 Â· Undertow",
     "game": "reef",
     "speed": 4.023,
     "cap": 1,
     "type": "coral"
   },
   "daisy25": {
-    "name": "341 · Miss Daisy XXIII",
+    "name": "341 Â· Miss Daisy XXIII",
     "game": "reef",
     "speed": 4.77,
     "cap": 1,
     "type": "coral"
   },
   "vortex25": {
-    "name": "4946 · Vortex",
+    "name": "4946 Â· Vortex",
     "game": "reef",
     "speed": 4.69,
     "cap": 1,
     "type": "coral"
   },
   "citrus26": {
-    "name": "1678 · Limestone · Comp",
+    "name": "1678 Â· Limestone Â· Comp",
     "game": "rebuilt",
     "speed": 4.39,
     "cap": 78,
     "type": "fuel"
   },
   "windup26": {
-    "name": "3467 · Perry the Platypus",
+    "name": "3467 Â· Perry the Platypus",
     "game": "rebuilt",
     "speed": 5.334,
     "cap": 60,
     "type": "fuel"
   },
   "ripcurrent": {
-    "name": "4414 · Ripcurrent",
+    "name": "4414 Â· Ripcurrent",
     "game": "rebuilt",
     "speed": 4.76,
     "cap": 100,
     "type": "fuel"
   },
   "poofs26": {
-    "name": "254 · Overload",
+    "name": "254 Â· Overload",
     "game": "rebuilt",
     "speed": 3.81,
     "cap": 70,
     "type": "fuel"
   },
   "op26": {
-    "name": "2056 · Desperate Measures",
+    "name": "2056 Â· Desperate Measures",
     "game": "rebuilt",
     "speed": 4.572,
     "cap": 62,
     "type": "fuel"
   },
   "reblitz": {
-    "name": "2910 · RE-BLITZ",
+    "name": "2910 Â· RE-BLITZ",
     "game": "rebuilt",
     "speed": 4.8,
     "cap": 55,
     "type": "fuel"
   },
   "omega26": {
-    "name": "9470 · Alpha Omega",
+    "name": "9470 Â· Alpha Omega",
     "game": "rebuilt",
     "speed": 4.65,
     "cap": 49,
     "type": "fuel"
   },
   "downpour": {
-    "name": "6800 · Downpour · DCMP",
+    "name": "6800 Â· Downpour Â· DCMP",
     "game": "rebuilt",
     "speed": 4.71,
     "cap": 75,
     "type": "fuel"
   },
   "bear26": {
-    "name": "2046 · Bearricade Mk.II",
+    "name": "2046 Â· Bearricade Mk.II",
     "game": "rebuilt",
     "speed": 4.52,
     "cap": 78,
     "type": "fuel"
   },
   "cyclone": {
-    "name": "1987 · Cyclone",
+    "name": "1987 Â· Cyclone",
     "game": "rebuilt",
     "speed": 4.8,
     "cap": 55,
+    "type": "fuel"
+  },
+  "clover": {
+    "name": "Clover · proxy",
+    "game": "rebuilt",
+    "speed": 4.8,
+    "cap": 38,
     "type": "fuel"
   }
 }

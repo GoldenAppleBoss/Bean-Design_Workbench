@@ -12,8 +12,8 @@ Choose **Test a concept**. The 27 in frame looks fine at full travel. Select **P
 
 | Frame length | At full travel | Peak reach | Margin with 0.50 in allowance |
 | --- | ---: | ---: | ---: |
-| 27 in | 5.05 in | 8.30 in | −1.80 in |
-| 30 in | 3.55 in | 6.80 in | −0.30 in |
+| 27 in | 5.05 in | 8.30 in | âˆ’1.80 in |
+| 30 in | 3.55 in | 6.80 in | âˆ’0.30 in |
 | 31 in | 3.05 in | 6.30 in | +0.20 in |
 
 The exercise uses a sample 7 in extension limit measured from the frame, excluding bumpers. Positive margin means room remains. **Download study** saves the sample data as JSON. **Open in Studio** adds an editable copy at peak reach. Check contacts, loads, the complete motion and the applicable game rules separately.
@@ -57,7 +57,7 @@ Open **Playground**, pick a game and select a station button in the lineup or us
 - **Physics on** uses detailed mechanism and game-piece solvers. Use it to investigate a design.
 - **Physics off** keeps live driving, six-robot matches, practice, scoring and the referee. Chassis contacts run at 60 Hz. Mechanisms use timed animation and game pieces follow simplified paths. Rebounds, indirect contacts and handling are approximate. CAD studies use animated poses or recorded trajectories. Simulation works in either mode. Use Field replays to review recorded matches.
 
-A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robots’ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
+A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robotsâ€™ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
 
 Set the starting match camera, robot labels and performance overlay in Playground preferences. The inspector shares its view and playback defaults with Settings. Studio units, appearance and reduced interface motion are also adjustable. **Restore defaults** preserves saved robots, design runs and lineups.
 
@@ -65,16 +65,20 @@ Set the starting match camera, robot labels and performance overlay in Playgroun
 
 Choose **How it works** to start an agent brief. Supply the official manual and team constraints, export the task ZIP, and import the response into the same run. Review the baseline and priorities before asking for detailed CAD. Install [bean-better-cad](https://github.com/GoldenAppleBoss/bean-better-cad) separately in Codex for the engineering workflow.
 
-The Workbench keeps saved work in the current browser. Export a backup before changing devices. Use **Help → Welcome** to return to the examples or **Start guided tour** to follow the full workflow.
+The Workbench keeps saved work in the current browser. Export a backup before changing devices. Use **Help â†’ Welcome** to return to the examples or **Start guided tour** to follow the full workflow.
 
-[Workbench documentation](Bean%20Design%20Workbench/README.md) · [CAD evidence and independent review](Bean%20Design%20Workbench/CAD-EVIDENCE.md)
+[Workbench documentation](Bean%20Design%20Workbench/README.md) Â· [CAD evidence and independent review](Bean%20Design%20Workbench/CAD-EVIDENCE.md)
 
-## Forecast a PCH season
+## Experimental PCH forecasts
 
-Open **Simulation**, select the game and design, then choose two visits and run the forecast. Onyx includes 18 physical Crystal Caverns matches. Other designs run a one-time physical benchmark, even with animated driving enabled. Each seed tests five scoring cubes and then replaces one scorer with a moderate or strong defender. Trial results stay in this browser and can be replaced under Robot performance. The cubes use generic game action templates for scoring and defense. No future team is assigned CAD.
+Simulation starts with the REBUILT Clover proxy. The supplied STEP bumper foam extends to ±468.85 mm laterally and ±392.65 mm longitudinally. The standard fuel solver uses assumed 38-piece capacity, 16 pieces per second aggregate feed and 4.8 m/s drive speed. The [team reveal](https://www.chiefdelphi.com/t/team-bean-1833-2026-robot-reveal-clover/516306) documents the linked four-lane shooter. Individual lane dynamics have not been validated.
 
-Review **Cube trials** for raw outcomes, **Matchups** for partner and opposition percentiles and **Compare** for the same qualification schedules across designs. Choose the same robot to compare edited performance against its tested baseline. Export JSON to keep the inputs, history, raw trials and season outcomes.
+Clover includes 134 physical seed blocks with three opposing policies per block. The first opponent across from the tested station cycles or defends under moderate and strong settings. Review Cube trials for observed guard duration. A faster defender may spend less time actually defending. Retesting replaces browser calibration for that robot.
 
-These are hypothetical 2027 scenarios. Two seasons of local EPA percentiles inform strength draws, with 2026 field sizes, assumed development, approximate scoring and a points-only DCMP cutoff. Interpret differences against the same assumptions. More simulations cannot resolve uncertainty about next season.
+Each design uses exactly 1,000 fast six-robot calibration matches, split across 75 matchup cells. The export includes the draw, physical seed, station order, controller roles, skill levels, autonomous openings and piece production. Event projections use the resulting distributions. Seasons are a separate sample size.
 
-From the Workbench source directory run `node src/play/forecast-checks.mjs` for regression checks. Run `node src/play/forecast-benchmark.mjs` to reproduce the Onyx reference on stdout. Retest when changing the robot, field or controllers.
+### Validation status
+
+Onyx forecasting is blocked. The 99% thresholds apply separately to exact alliance scores, exact post-qualification ranks and complete event winner lists. The 2026 PCH backtest failed all three. Scores, ranks, and winner results from the event being evaluated are excluded from its prediction inputs. The historical evaluator conditions on actual schedules. The forward simulation samples possible schedules and team strengths. Awarded backups are counted in the evaluation. A 6% pre-playoff substitution probability per alliance is a scenario assumption.
+
+Run `node src/play/forecast-checks.mjs` in the Workbench source directory. The optional command `node src/play/forecast-benchmark.mjs` reproduces the expensive Clover physics sample on stdout. For a historical check, run `node src/play/backtest26.mjs events.json src/play/clover-physics.json report.json`. Supply a chronologically ordered object keyed by 2026 PCH event ID with fields source, quals (six station numbers then red and blue scores), ranks (team numbers in order), winner (all awarded teams, starters first) and final (winning final lineup). Use all six events. Review the report before any gate change.

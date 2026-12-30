@@ -2,9 +2,9 @@
 import history from "./pch.json" with {type:"json"};
 import catalog from "./forecast-profiles.json" with {type:"json"};
 export const games={crystal:"Crystal Caverns",beforecore:"beforeCore",heist:"Hero Heist",rebuilt:"REBUILT",reef:"REEFSCAPE"};
-import reference from "./forecast-reference.json" with {type:"json"};
+import reference from "./clover-physics.json" with {type:"json"};
 export const models=Object.fromEntries(Object.entries(catalog).filter(([id])=>id!=="sounder"));
-export const defaults={strata:reference};
+export const defaults={clover:reference};
 const seconds=g=>g==="heist"?100:g==="rebuilt"?110:g==="crystal"?120:115;
 export function fit(id,rows){
  if(!rows?.length)return null;
@@ -26,7 +26,7 @@ const {min,max,round,floor,sqrt}=Math;
 const clip=x=>min(1,max(0,x));
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const mean=a=>sum(a)/a.length;
-function stream(seed){
+export function stream(seed){
   return ()=>{seed=(seed+0x6D2B79F5)|0;let z=Math.imul(seed^seed>>>15,seed|1);
     z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296};
 }
@@ -62,7 +62,7 @@ export const priors=(()=>{
 })();
 const roster=priors.filter(t=>t.weeks.length===2);
 export const seats=history[2026][5].numbers.length;
-export const base={game:"crystal",design:"strata",first:2,second:5,seed:1833,rounds:12,runs:500,
+export const base={game:"rebuilt",design:"clover",first:2,second:5,seed:1833,rounds:12,runs:500,
   pressure:.45,skill:1,uncertainty:1,travel:true,compare:"",strategy:"balanced"};
 export function profile(id,rows=defaults[id]){
   if(rows?.length)return fit(id,rows).profile;
@@ -79,7 +79,7 @@ function ability(game,q){
   }[game];
   return {auto,batch,cycle,accuracy,exit,uptime:.79+.19*q};
 }
-function team(c,num,q){
+export function team(c,num,q){
   const bean=num===1833;
   return {num,q,...(bean?c.robot:ability(c.game,q)),pace:bean?c.skill:1};
 }
@@ -152,8 +152,8 @@ function scoreSide(side,own,opp,c,r){
     const starts=stochastic(b.auto,r);
     const curve=b.num===1833&&c.fit?.samples;
     const scenario=r();
-    const factor=curve?response(curve,defense,scenario)/max(.01,curve[0].tele):1/(1+.58*defense);
-    const rush=clip(b.accuracy-(curve?0:.12*defense));
+    const factor=c.calibrating&&b.num===1833?1:curve?response(curve,defense,scenario)/max(.01,curve[0].tele):1/(1+.58*defense);
+    const rush=clip(b.accuracy-(curve||c.calibrating&&b.num===1833?0:.12*defense));
     const effort=i===own.defender&&own.press>0?.42:1;
     const attempts=stochastic(tele*b.pace*b.form*effort*factor/b.cycle,r);
     const mu=attempts*b.batch*rush;
@@ -186,7 +186,7 @@ function scoreSide(side,own,opp,c,r){
       initial=3*a;points=initial+3*n+bonus;
     }
     auto+=initial;score+=points;end+=bonus;pieces+=total;
-    results.push({points,pieces:total,defense,active:alive});
+    results.push({auto:a,tele:n,points,pieces:total,defense,active:alive});
   }
   // Approximate color balance by drawing four available colors. Only
   // complete matched sets can earn sorting points.
@@ -202,6 +202,12 @@ function match(c,six,week,seed,forced){
   const r=stream(seed),a=six.slice(0,3),b=six.slice(3);
   const red=tactics(a,c,r),blue=tactics(b,c,r,forced);
   if(forced!==undefined)red.target=0;
+  if(c.calibrating){
+    blue.defender=0;
+    red.defender=a.findIndex((b,i)=>i>0&&b.role==="Defend");
+    if(red.defender<0)red.defender=a.findIndex((b,i)=>i>0&&b.role==="Flex"&&r()<.4);
+    red.press=red.defender<0?0:.35+.65*a[red.defender].q;
+  }
   const x=scoreSide(a,red,blue,c,stream(seed^654321)),y=scoreSide(b,blue,red,c,stream(seed^987654));
   if(c.game==="crystal"){
     x.score+=y.coop;y.score+=x.coop;
@@ -224,12 +230,13 @@ function prep(b,w,c,r){
   b.rate=b.batch*b.accuracy*b.pace*b.form/b.cycle;
   b.rp=b.wins=b.points=b.pieces=b.defended=0;
 }
-function event(c,field,w,seed){
+export function event(c,field,w,seed,review){
   const r=stream(seed);
   for(const b of field)prep(b,w,c,r);
-  const draws=schedule(field,c.rounds,r);
+  const draws=review?.draws??schedule(field,c.rounds,r);
   for(const [i,six] of draws.entries()){
     const sides=match(c,six,w,seed+7919*i);
+    if(review)review.scores.push(sides.map(s=>s.score));
     for(let j=0;j<(six.credit??6);j++){
       const t=six[j],s=sides[floor(j/3)],u=s.results[j%3];
       t.rp+=s.rp;t.wins+=s.win;t.points+=u.points;t.pieces+=u.pieces;
@@ -246,10 +253,21 @@ function event(c,field,w,seed){
   }
   for(let i=0;i<8;i++){alliances.push([pool.shift()]);draft(i)}
   for(let i=7;i>=0;i--)draft(i);
+  // Estimated roster risk. Keep the original draft for selection credit.
+  // Draw separately so a substitution never changes qualification draws.
+  const risk=stream(seed^0x13579),reserves=pool.slice(),active=alliances.map(a=>a.slice());
+  const replacements=[];
+  for(let i=0;i<active.length;i++){
+    if(reserves.length&&risk()<.06){
+      const sub=reserves.shift();
+      active[i][floor(risk()*3)]=sub;
+      replacements[i]=sub;
+    }
+  }
   const wins=Array(8).fill(0);
   let k=0;
   function duel(a,b){
-    const [x,y]=match(c,alliances[a].concat(alliances[b]),w,seed+1000003+7919*k++);
+    const [x,y]=match(c,active[a].concat(active[b]),w,seed+1000003+7919*k++);
     const order=x.win||x.tie&&r()<.5?[a,b]:[b,a];
     wins[order[0]]++;return order;
   }
@@ -258,6 +276,10 @@ function event(c,field,w,seed){
   const [s]=duel(l,u),[v]=duel(n,p),[f,y]=duel(o,q),[z]=duel(s,v),[other]=duel(z,y);
   const first=duel(f,other)[0],second=duel(f,other)[0];
   const champ=first===second?first:duel(f,other)[0];
+  if(review){
+    review.original=alliances[champ].map(t=>t.num);
+    review.winner=replacements[champ]?[...review.original,replacements[champ].num]:review.original;
+  }
   let result=null;
   for(const t of field){
     const idx=alliances.findIndex(a=>a.includes(t));
@@ -265,7 +287,7 @@ function event(c,field,w,seed){
     t.dp+=dp*(w===6?3:1);
     if(t.num===1833)result={rank:t.rank,rp:t.rp/c.rounds,win:t.wins/c.rounds,
       points:t.points/c.rounds,pieces:t.pieces/c.rounds,defended:t.defended/c.rounds,
-      captain:+(alliances[idx]?.[0]===t),title:+(idx===champ),dp};
+      captain:+(alliances[idx]?.[0]===t),title:+(idx===champ||replacements[champ]===t),dp};
   }
   return result;
 }
@@ -301,33 +323,80 @@ export function report(rows){
   return {odds:mean(rows.map(r=>r.qual)),dp:summary(rows,"dp"),rank:summary(rows,"rank"),
     events:[0,1,2].map(i=>aggregate(rows.map(s=>s.events[i]).filter(Boolean)))};
 }
-// Controlled qualifications isolate opposition and partners from event selection.
-export function grid(c){
-  const cells=[];
-  for(const pressure of [0,.55,1])for(const allies of [.1,.3,.5,.7,.9])for(const opponents of [.1,.3,.5,.7,.9]){
-    let wins=0,pieces=0,rp=0,points=0;
-    const trials=400;
-    for(let k=0;k<trials;k++){
-      const seed=c.seed+k*31991,r=stream(seed);
-      const six=[.82,allies,allies,opponents,opponents,opponents].map((q,i)=>{
-        const t=team(c,i?i:1833,clip(q+.06*noise(r)));
-        t.drift=0;prep(t,c.first,c,r);return t;
-      });
-      const [s]=match({...c,pressure:0},six,c.first,seed,pressure);
-      wins+=s.win;pieces+=s.results[0].pieces;rp+=s.rp;points+=s.results[0].points;
-    }
-    cells.push({pressure,allies,opponents,win:wins/trials,pieces:pieces/trials,rp:rp/trials,points:points/trials});
-  }
-  return cells;
+// One stratified 1,000-match batch. Sample intact six-robot controller
+// assignments so autonomous output and subsequent cycles remain coupled.
+export function benchmark(c){
+ const physical=c.trials[c.design];
+ const groups=[0,.55,1].map(p=>physical.filter(t=>t.pressure===p));
+ if(!groups[0].length||groups.some(a=>a.length!==groups[0].length))throw Error("Complete matched calibration blocks first.");
+ for(let i=0;i<groups[0].length;i++)for(const a of groups){
+   const t=a[i];
+   if(t.id!==c.design||t.seed!==groups[0][i].seed||t.roles.length!==6||t.levels.length!==6||t.others.length!==5||
+      t.hits<t.auto||!Number.isFinite(t.hits)||!Number.isFinite(t.auto))throw Error("Invalid calibration block.");
+ }
+ const fast=[],cells=[],levels=[.1,.3,.5,.7,.9],r=stream(c.seed);
+ const baseline=fit(c.design,physical).profile;
+ // Matched pressure conditions share a physical seed, except the last draw.
+ const blocks=Array.from({length:334},()=>floor(r()*groups[0].length));
+ for(let i=0;i<1000;i++){
+   const k=floor(i/3),p=i%3,pressure=[0,.55,1][p];
+   const allies=levels[floor(k/5)%5],opponents=levels[k%5];
+   const t=groups[p][blocks[k]],seed=(c.seed+7919*k)>>>0,draw=stream(seed);
+   const order=[t.station,...[0,1,2].filter(j=>j!==t.station),3+t.station,...[3,4,5].filter(j=>j!==3+t.station)];
+   const style=["Conservative","Standard","Aggressive"][floor(draw()*3)];
+   const pace={Conservative:.91,Standard:1,Aggressive:1.09}[style];
+   const lineup=order.map((j,z)=>{
+     const q=z===0?.82:clip((z<3?allies:opponents)+.055*(t.levels[j]-1.5)+.04*noise(draw));
+     const b=team(c,z||1833,q);
+     b.role=t.roles[j];b.drift=0;
+     if(z===0){
+       // Preserve the sampled autonomous result and the observed net
+       // teleop rate. Apply only explicit edits and driving variation.
+       b.auto=t.auto*c.robot.auto/max(.001,baseline.auto);
+       if(!baseline.auto)b.auto=c.robot.auto;
+       b.pace*=pace*(t.hits-t.auto)/max(.001,seconds(c.game)*baseline.batch*baseline.accuracy/baseline.cycle);
+     }else{
+       // Other robots are strength draws. Use their measured station
+       // action (cycle, flex or defend) to assign the traffic policy.
+       b.pace*=.85+.1*t.levels[j];
+     }
+     prep(b,c.first,c,draw);
+     return b;
+   });
+   const opts={...c,fit:null,calibrating:true,pressure:0};
+   const [red,blue]=match(opts,lineup,c.first,seed,pressure);
+   const u=red.results[0];
+   fast.push({index:i,seed,block:t.seed,pressure,allies,opponents,style,station:t.station,
+     opening:t.opening,roles:t.roles,levels:t.levels,order,red:red.score,blue:blue.score,
+     pieces:u.pieces,tele:u.tele,auto:u.auto,active:u.active,points:u.points,rp:red.rp,win:red.win,
+     production:[...red.results,...blue.results].map(o=>o.pieces)});
+ }
+ for(const pressure of [0,.55,1])for(const allies of levels)for(const opponents of levels){
+  const a=fast.filter(t=>t.pressure===pressure&&t.allies===allies&&t.opponents===opponents);
+  cells.push({pressure,allies,opponents,n:a.length,...Object.fromEntries(["win","pieces","rp","points"].map(key=>[key,mean(a.map(t=>t[key]))]))});
+ }
+ return {fast,cells};
+}
+// Do not double-count driver pace or robot downtime. The empirical shape
+// within each pressure bin is normalized to the physical reference mean.
+export function prepare(c){
+ const {fast,cells}=benchmark(c);
+ c.fit=fit(c.design,c.trials[c.design]);
+ for(const [i,p] of [0,.55,1].entries()){
+  const a=fast.filter(t=>t.pressure===p&&t.active).map(t=>t.tele);
+  const sample=c.fit.samples[i];
+  if(a.length&&mean(a)>0){const scale=sample.tele/mean(a);sample.observations=a.map(x=>x*scale)}
+ }
+ return {fast,cells};
 }
 export function forecast(config,progress=()=>{}){
   const c={...base,...config};
   if(!models[c.design]||models[c.design].game!==c.game||c.compare&&models[c.compare]?.game!==c.game||
     ![c.runs,c.first,c.second,c.rounds,c.seed].every(Number.isInteger)||c.first<1||c.second>5||c.first>=c.second||
     c.runs<1||c.runs>10000||c.rounds<6||c.rounds>24)throw Error("Check the game, robot, visit order and season count.");
+  if([c.design,c.compare].includes("strata"))throw Error("Onyx blocked. REBUILT validation has not passed 99% on all three measures.");
   c.trials??=defaults;
   if(!c.trials[c.design]?.length||c.compare&&!c.trials[c.compare]?.length)throw Error("Run the cube trials for each design first.");
-  c.fit=fit(c.design,c.trials[c.design]);
   c.robot={...profile(c.design,c.trials[c.design]),...c.robot};
   for(const [k,v] of Object.entries(c.robot)){
     if(!Number.isFinite(v)||v<0||v>({cycle:120,auto:80,batch:100}[k]??1))throw Error("Invalid robot input: "+k);
@@ -335,6 +404,7 @@ export function forecast(config,progress=()=>{}){
   if(c.robot.cycle<1||c.robot.batch<=0||c.robot.batch>models[c.design].cap)
     throw Error("Check cycle time and capacity ("+models[c.design].cap+" pieces per load).");
   const alt=c.compare?{...c,design:c.compare,fit:fit(c.compare,c.trials[c.compare]),robot:profile(c.compare,c.trials[c.compare])}:null;
+  const batch=prepare(c),paired=alt?prepare(alt):null;
   const rows=[],other=[],delta=[],stats={};
   for(let i=0;i<c.runs;i++){
     const row=simulate(c,i,stats);rows.push(row);
@@ -346,5 +416,5 @@ export function forecast(config,progress=()=>{}){
   }
   return {config:c,stats,primary:report(rows),comparison:alt?report(other):null,
     delta:alt?{dp:summary(delta,"dp"),qual:summary(delta,"qual"),ahead:mean(delta.map(d=>+(d.dp>0)))}:null,
-    grid:grid(c),rows,other};
+    grid:batch.cells,fast:batch.fast,paired:paired?.fast,rows,other};
 }

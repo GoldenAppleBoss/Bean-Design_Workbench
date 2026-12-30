@@ -4,7 +4,7 @@
 <body><main>
 <header><div class="top"><div><small>TEAM BEAN 1833 &nbsp; / &nbsp; PEACHTREE DISTRICT</small>
 <h1>2027 season forecast</h1></div><div class="actions"><a href="?replay=1" target="_blank" rel="noopener">Field replays ↗</a><button id="export" disabled>Export data ↓</button></div></div>
-<p>Test a design against changing partners, opposition and schedules. Each season plays five district events and a championship.</p></header>
+<p>Each run tests 1,000 six-robot matchups before projecting PCH seasons. REBUILT validation fell below 99%. Onyx is blocked.</p></header>
 <form id="tools">
 <div class="inputs">
 <label>Game scenario<select id="game"></select></label>
@@ -12,10 +12,10 @@
 <label>Compare with<select id="compare"></select></label>
 <label>First visit<select id="first"></select></label>
 <label>Second visit<select id="second"></select></label>
-<label>Seasons<input type="number" min="1" max="10000" value="500" required id="runs"></label>
+<label>Seasons<input type="number" min="1" max="10000" value="1000" required id="runs"></label>
 </div>
 <details id="tune"><summary>Robot performance &amp; field assumptions</summary>
-<p id="basis"></p><div class="actions"><label>Seeds per pressure<select id="trials"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label><button type="button" id="measure">Retest robot against cubes</button></div>
+<p id="basis"></p><div class="actions"><label>Physics seeds per pressure<select id="trials"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label><button type="button" id="measure">Retest robot against cubes</button></div>
 <div class="inputs">
 <label>Auto pieces<input id="auto" type="number" step="any" min="0" max="80" required></label>
 <label>Seconds per cycle<input id="cycle" type="number" step="any" min="1" max="120" required></label>
@@ -39,5 +39,5 @@
 <nav id="tabs" aria-label="Forecast results"></nav>
 <section id="page"></section></section>
 </main>
-<script type="module" src="launch.js?v=0d3e2520a3a5" data-bench="series.js?v=7303b73f65bb" data-interactive data-replay="animation.js?v=23f850dad955" data-live="season.js?v=9157c2a78552"></script>
+<script type="module" src="launch.js?v=0d3e2520a3a5" data-bench="series.js?v=2856a10cb90d" data-interactive data-replay="animation.js?v=23f850dad955" data-live="season.js?v=9e43f3455eb9"></script>
 </body></html>
