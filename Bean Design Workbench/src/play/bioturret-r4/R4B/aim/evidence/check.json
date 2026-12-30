@@ -1,7 +1,7 @@
 {
  "initial": {
   "drive": "0.000 m/s",
-  "head": "66.2°",
+  "head": "58.6°",
   "lead": "—",
   "rpm": "0 / 0",
   "delay": "—",
@@ -9,29 +9,29 @@
   "msg": "Press Z to prepare",
   "flight": "Hub to port 4.62 m · 170 g"
  },
- "bundle": "237e1d29e09ecc6110a7dd04675eff5efc88c43efab745fb487a7374c172fd05",
+ "bundle": "db16155ab35e78900848c467148b6dd35a527856c671bb03d3ba56e870a07ce6",
  "cases": [
   {
    "test": "lead",
    "drive": "2.175 m/s",
-   "head": "9.7°",
-   "lead": "22.9°",
-   "rpm": "1459 / 1998",
-   "delay": "1779 ms",
-   "margin": "126 mm",
+   "head": "11.8°",
+   "lead": "23.0°",
+   "rpm": "1458 / 1998",
+   "delay": "1821 ms",
+   "margin": "128 mm",
    "msg": "Scored",
-   "flight": "Fed at 2.175 m/s · Flight 491 ms · 1.46 m high"
+   "flight": "Fed at 2.175 m/s · Flight 493 ms · 1.46 m high"
   },
   {
    "test": "direct",
    "drive": "2.175 m/s",
    "head": "-11.2°",
    "lead": "0.0°",
-   "rpm": "1452 / 1995",
+   "rpm": "1459 / 1998",
    "delay": "1821 ms",
-   "margin": "-2 mm",
+   "margin": "-3 mm",
    "msg": "Miss",
-   "flight": "Fed at 2.175 m/s · Flight 434 ms · 1.49 m high"
+   "flight": "Fed at 2.175 m/s · Flight 433 ms · 1.49 m high"
   }
  ]
 }

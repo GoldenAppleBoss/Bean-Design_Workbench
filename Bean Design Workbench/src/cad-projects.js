@@ -7,7 +7,7 @@ const CadProjects=(()=>{
  const projects=[
   ['strata','BEAN Onyx v27','Crystal Caverns','Inspect the dual Limelight 4 mounts, review the four intake rollers and export the complete solid assembly.','strata',3697],
   ['biobean','BioBean v6.7','beforeCore','Rigid 2910 intake with recessed guides, a fixed receiver and two metered Seed pockets.','biobean',2171],
-  ['bioturret','BioTurret R4F','beforeCore','Pick up two Seeds and fire both on the move. Inspect the compact intake, independent receiver, Barn climber and rotating shooter.','bioturret',2472],
+  ['bioturret','BioTurret R4F','beforeCore','Pick up two Seeds and fire both on the move. Inspect the compact intake, independent receiver, Barn climber and rotating shooter.','bioturret',2479],
   ['summit','Lowline Summit H','Hero Heist','R2 intake with a Kraken X44 divider, twin REV guide servos and a covered six-Bubble magazine.','summit',1237],
   ['h2','Lowline H2','Hero Heist','Shared six-ball hopper and twin-mast medium climb.','h2',625],
   ['capture','Lowline C2','Hero Heist','Dual lanes, ball retention and a medium climb.','c2',548],

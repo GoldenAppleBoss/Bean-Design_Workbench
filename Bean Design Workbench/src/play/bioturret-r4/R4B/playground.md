@@ -33,25 +33,25 @@ The [72 trials](audit/full-speed.json) combine both alliances, 170 and 200 g, in
 
 The [roller head](host/light/revision/README.md) retains the 2910 pivot, nose and kicker layout. The moving bank ends at E. Lowline's independent feed layout informed the break before the stationary receiver. The rear index belts remain behind this gap. No scissor, moving transfer bridge or exposed transport belt spans the intake. Side timing belts only transmit torque between pulleys. The five roller stations replace the long belted upper surface.
 
-The 2,400 Hz pickup solver uses gravity, contact forces, available motor torque, shaft inertia and chassis acceleration. Two Seeds can contact each other. The model uses two compliant bodies in series with a 0.6 friction assumption. Peak combined modeled indentation was 6.35 mm and peak pair force was 33.9 N. The logged center-line support gap is a conservative projection, separate from the nearest surface estimate used by the contact solver. These are estimates, not measured foam properties. The [single and queue sweep](audit/pickup.json) includes 252 individual entries across seven speeds and 24 queue cases. The slowest single took 3.82 s including recovery. Bench-check transfer timing, wet or worn foam, current limits, support stiffness and belt tension.
+The 2,400 Hz pickup solver uses gravity, contact forces, available motor torque, shaft inertia and chassis acceleration. Two Seeds can contact each other. The model uses two compliant bodies in series with a 0.6 friction assumption. Peak combined modeled indentation was 6.54 mm and peak pair force was 34.7 N. The logged center-line support gap is a conservative projection, separate from the nearest surface estimate used by the contact solver. These are estimates, not measured foam properties. The [single and queue sweep](audit/pickup.json) includes 252 individual entries across seven speeds and 24 queue cases. The slowest single took 3.82 s including recovery. Bench-check transfer timing, wet or worn foam, current limits, support stiffness and belt tension.
 
 ## Driving and release
 
 | Test | Simulated result |
 |---|---|
-| [Half speed](audit/half-speed.json) | 248/248 shots at 2.175 m/s. Both alliances, straight and S-turn paths, 170 through 200 g in 1 g steps. Minimum rim margin 23.77 mm. Longest exit interval 1.921 s. |
-| [Turning and approach](audit/motion.json) | 84/84 across 42 pairs. Smallest modeled rim margin 9.02 mm. This grid uses varying speeds. |
+| [Half speed](audit/half-speed.json) | 248/248 shots at 2.175 m/s. Both alliances, straight and S-turn paths, 170 through 200 g in 1 g steps. Minimum rim margin 11.74 mm. Longest exit interval 1.920 s. |
+| [Turning and approach](audit/motion.json) | 84/84 across 42 pairs. Smallest modeled rim margin 7.22 mm. This grid uses varying speeds. |
 | [Heading sweep](headings.csv) | 1,444 hits from 722 pairs with Inspector frames across −180° to +180° on Red and Blue. Lane speed 0.62 m/s. |
 | [Traffic](audit/defense.json) | 20 hits across 12 runs. Two blocked runs withheld both releases. |
 | [Full-field tests](audit/field.log) | Two 9,360-tick six-robot matches. Check the log for actual misses. |
 | [Driver controls](audit/controls.log) | Full stick remains available. An accepted command does not guarantee a clear release. |
 | [Browser](audit/browser.json) | Default BioTurret pickup, half-speed pass, Inspector replay and five individual heading selections. |
 
-The immediate reversal test clears the bore by 4.93 and 5.02 mm on a stick step. The disturbed shots miss and return to the field. The controller can brake and reseat only while the lower grips still control the Seed. It cannot predict a later turn. The [delayed reversal probe](audit/reversals.json) covers step and ramp inputs delayed by zero through eight frames. Steps delayed by 1, 2, 3, 5 and 6 frames can still contact the bore. No command clipping or collision suppression is used. The probe exits nonzero for these unresolved cases.
+The [original timing sweep](audit/original-reversals.json) found five bore collisions. With [passive guides](audit/release-guides.md), the [delayed reversal probe](audit/reversals.json) clears the bore on both shots at every tested step and ramp delay from zero to eight frames. A denser clearance check gives 1.26 mm minimum. All 36 disturbed shots missed the Silo. The driver still has full translation and steering authority.
 
 ## Reproduce from src/play
 
-Use Node 22.12 or later and the Playground dependencies. Each heading sweep writes a new folder. Run the additional delayed stress probe separately with `node r4reversal-probe.mjs`.
+Use Node 22.12 or later and the Playground dependencies. Each heading sweep writes a new folder. Run the delayed regression separately with `node r4reversal-probe.mjs`.
 
 ```sh
 node r4crossing-checks.mjs

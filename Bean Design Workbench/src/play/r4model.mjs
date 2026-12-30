@@ -310,9 +310,9 @@ function split(model, team, inspect) {
     ids.push(id);
   }
   if (
-    ids.length !== 2472 ||
-    new Set(ids).size !== 2472 ||
-    Math.abs(dry - 50634.191915) > 0.01
+    ids.length !== 2479 ||
+    new Set(ids).size !== 2479 ||
+    Math.abs(dry - 50711.628125) > 0.01
   )
     throw Error("Incorrect R4F inventory");
   const meshes = [];
@@ -373,7 +373,7 @@ async function assembly(bin, inspect) {
   const [host, module, panels] = await Promise.all(
     [
       [inspect ? "host" : "lite", "match", 1754],
-      [file, inspect ? "R4B powered feed" : "R4B match", 682],
+      [file, inspect ? "R4B powered feed" : "R4B match", 689],
       ["panels", "R4B sponsor fit", 36],
     ].map(async ([name, stage, n]) =>
       decode(await bin("bioturret-r4/" + name), stage, n),
@@ -382,7 +382,7 @@ async function assembly(bin, inspect) {
   const source = { ...host.source, ...module.source, ...panels.source };
   for (const [key, digest] of Object.entries({
     "frame.step.gz": "a03ce03f6bf0a627",
-    "B-yaw.step": "5f7e66d7809049e7",
+    "B-yaw.step": "1420b8fc4a6d7290",
     "B-fixed.step": "2116c867168d3863",
     "drive.step": "0f4ef7aa6566de6a",
     "R4B-sponsors.step": "172814202ba7afcc",

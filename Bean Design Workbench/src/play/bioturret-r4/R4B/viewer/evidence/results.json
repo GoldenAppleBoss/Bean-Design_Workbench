@@ -1,12 +1,12 @@
 {
- "module": "1a972cbcaa90c0c5d3192712a83434028077890a06e51f08e977f86d0ce4bab0",
+ "module": "a1344b1e7a9079f0b82ade6b4249f2c4b56cdee48c133631d72e5f102f9e2bd8",
  "js": "7785fe6195ddb7a41230f887b653eaf2b6bc132afaf97e4a56510ddac51eb4ab",
  "css": "1ea172ab362de25162dbe5480bee7535e0213912f7f24faf43f8a96dd7893fa9",
  "host": "a6ca9eb1d4a65ae0b390c1896844fc6f031af3aec6d5cb811e4b32d14064f536",
- "total": "2,472",
+ "total": "2,479",
  "cad": "All parts verified. Decompress the .gz file before importing the STEP.",
  "degrees": 361,
- "tower": "649",
+ "tower": "656",
  "yaws": [
   "-60.0°",
   "42.0°"
@@ -19,5 +19,5 @@
   "seam": "At 1350 ms, 2D capture switches to 3D contact. The next 1300 ms of powered grip lowers the center 5.51 mm.",
   "digest": "e4099cbe258ec9828035b7e6c7c295c51f3d6f08e2bc8ac32b194b8a57d018aa"
  },
- "html": "521f73739519402e75344ebfd55fa58269b0c8e70e524e677b7c49b44f283b25"
+ "html": "d95fb35ddccb592da57ebed5ddccc1cba5fe0da59a5fc4301571aecb76b1ef35"
 }

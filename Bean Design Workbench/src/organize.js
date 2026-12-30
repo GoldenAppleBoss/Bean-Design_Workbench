@@ -318,7 +318,7 @@ const Hub=(()=>{
     <p>Follow the Seeds through the shorter intake, then watch the turret lead the Silo through both shots. The receiver can reload without returning the shooter to home.</p>
     <div class="hf-actions"><a class="hub-action" href="play/index.html?game=beforecore&amp;robot=bioturret-r4" target="_blank" rel="noopener">Playground ↗</a><a class="hub-action" href="play/bioturret-r4/index.html" target="_blank" rel="noopener">Assembly ↗</a></div></div>
     <button class="hf-stage" aria-label="Inspect BioTurret R4F" onclick="tab('cad-bioturret')">${pic('bioturret')}</button></section>
-   <dl class="bio-metrics"><div><dt>Estimated dry</dt><dd>114.69 lb</dd></div><div><dt>Seed mass</dt><dd>170–200 g</dd></div><div><dt>Chassis heading</dt><dd>−180° to +180°</dd></div><div><dt>Parts</dt><dd>2,472</dd></div></dl>
+   <dl class="bio-metrics"><div><dt>Estimated dry</dt><dd>114.86 lb</dd></div><div><dt>Seed mass</dt><dd>170–200 g</dd></div><div><dt>Chassis heading</dt><dd>−180° to +180°</dd></div><div><dt>Parts</dt><dd>2,479</dd></div></dl>
    <div class="cad-links">${actions(current)}</div>
    <section class="bio-notes"><div><h2>Test a crossing</h2><p>The half-speed simulation holds a 2.175 m/s crossing through release. Select Two Seeds to try different starting headings. Foam, traction and grip sensing still need bench tests.</p><div class="cad-links"><a class="hub-action" href="play/bioturret-r4/moving/index.html" target="_blank" rel="noopener">Compare aim ↗</a></div></div>
    <div><h2>R2 archive</h2><p>Compare the earlier turret and fixed shooter. These runs use the original R2 intake and launcher.</p><div class="cad-links">${actions(mine.filter(c=>!current.includes(c)))}</div></div></section>

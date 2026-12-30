@@ -223,7 +223,7 @@ export function families(Hub, Studio, lib, state) {
     id: "bioturret-r4",
     label: "BioTurret R4F",
     description: "Rotating transfer and shooter with a two-Seed exercise and moving Silo shots.",
-    count: 2472,
+    count: 2479,
     project: "bioturret",
     clips: Hub.clips.filter(c=>c[4]==="bioturret"&&c[1]==="BioTurret R4F"),
     src: projectCover("bioturret-r4"),

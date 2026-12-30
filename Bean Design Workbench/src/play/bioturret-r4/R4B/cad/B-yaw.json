@@ -6437,6 +6437,125 @@
    ],
    "solids": 1,
    "group": "head"
+  },
+  "Release toe": {
+   "name": "Release toe",
+   "source": "6061 tube 12 x 1 mm",
+   "connection": "Both toe stays",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 9.33053,
+   "limits": [
+    -233.19755685927115,
+    -142.69639960229688,
+    450.0,
+    -132.54413681433294,
+    -122.37070095807127,
+    462.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port toe stay": {
+   "name": "Port toe stay",
+   "source": "6061 1/8 inch",
+   "connection": "Miter 4 outside face",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 9.79565,
+   "limits": [
+    -236.44509953072065,
+    -155.06565059508364,
+    449.5,
+    -231.17705724688565,
+    -129.7419924320533,
+    519.9783819223275
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port lateral guide": {
+   "name": "Port lateral guide",
+   "source": "6061 tube 12 x 1 mm",
+   "connection": "Port top stay",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 18.84767,
+   "limits": [
+    -284.1314306543582,
+    3.995117610659392,
+    497.0,
+    -272.1314306543582,
+    15.995117610659392,
+    699.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Port top stay": {
+   "name": "Port top stay",
+   "source": "6061 4 mm",
+   "connection": "Miter 1 inlet face",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 5.40952,
+   "limits": [
+    -285.692625572431,
+    -20.71492685276879,
+    699.0,
+    -268.62637252883763,
+    17.556312528732132,
+    703.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard toe stay": {
+   "name": "Starboard toe stay",
+   "source": "6061 1/8 inch",
+   "connection": "Miter 4 outside face",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 9.79565,
+   "limits": [
+    -133.63194877765304,
+    -146.43218910927197,
+    449.5,
+    -128.36390649381806,
+    -121.10853094624167,
+    519.9783819223275
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard lateral guide": {
+   "name": "Starboard lateral guide",
+   "source": "6061 tube 12 x 1 mm",
+   "connection": "Starboard top stay",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 18.84767,
+   "limits": [
+    -118.7136160189405,
+    17.885639603823755,
+    497.0,
+    -106.7136160189405,
+    29.885639603823755,
+    699.0
+   ],
+   "solids": 1,
+   "group": "head"
+  },
+  "Starboard top stay": {
+   "name": "Starboard top stay",
+   "source": "6061 4 mm",
+   "connection": "Miter 7 inlet face",
+   "kind": "Cut stock and TIG at seat. Dry low-friction finish on contact surface",
+   "g": 5.40952,
+   "limits": [
+    -120.27481093701323,
+    -6.824404859604428,
+    699.0,
+    -103.20855789341994,
+    31.446834521896495,
+    703.0
+   ],
+   "solids": 1,
+   "group": "head"
   }
  }
 }

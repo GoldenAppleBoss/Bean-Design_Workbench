@@ -233,7 +233,8 @@ export function accept(h, b, seed) {
   h.reactionEstimate = w ? { samples: w.n, mass: est, scatter: std } : null;
   // Keep the same power limit when the guide must push a full-width offset.
   h.lowHandoff = abs(seed.y) > 0.003;
-  s.dur = h.lowHandoff ? 0.625 : C.setup.dur;
+  // Close offset Seeds over 600 ms to settle pitch before the aiming window.
+  s.dur = h.lowHandoff ? 0.6 : C.setup.dur;
   s.M[0].v = seed.east;
   s.M[1].v = seed.west;
   if (seed.mass != null) s.mass = seed.mass;

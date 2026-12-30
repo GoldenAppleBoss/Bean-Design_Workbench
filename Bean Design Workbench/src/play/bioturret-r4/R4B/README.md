@@ -1,6 +1,6 @@
 # BioTurret R4F
 
-**Simulation prototype.** The model comes to **114.689 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 141 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
+**Simulation prototype.** The model comes to **114.860 lb dry** with both sponsor panels, the Barn climber and 20 high-current branches. The remaining 63 g is smaller than realistic uncertainty in the wiring and fastening allowance. Weigh the assembled machine before committing to a competition layout.
 
 ![BioTurret assembly with printed Barn panels](viewer/evidence/full-assembly.png)
 
@@ -10,7 +10,7 @@ Open the [live R4F](../../../../dist/play/index.html?game=beforecore&robot=biotu
 
 ## Roller intake
 
-Select **Full-speed pickup** to test the two-Seed queue at 4.35 m/s. See [the five roller axes and vendor parts](host/light/revision/README.md), [fit review](host/light/revision/ty.md) and [live results and limits](playground.md). The R4B directory name stays stable for existing links. Late abrupt reversals can still foul the bore once feed is committed.
+Select **Full-speed pickup** to test the two-Seed queue at 4.35 m/s. See [the five roller axes and vendor parts](host/light/revision/README.md), [fit review](host/light/revision/ty.md) and [live results and limits](playground.md). The R4B directory name stays stable for existing links. [Passive release guides](audit/release-guides.md) keep the Seed clear in the delayed reversal tests. A full reversal after commitment can still miss the Silo.
 
 ## Transfer drive
 
@@ -20,7 +20,7 @@ Read the [independent fit review](audit/FINAL.md) and [installation notes](cad/r
 
 ## Engineering viewer
 
-Start the Workbench server and select **Playground → beforeCore → BioTurret R4F**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,472 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 15 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
+Start the Workbench server and select **Playground → beforeCore → BioTurret R4F**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,479 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 15 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
 
 In the assembly viewer, open **Shoot on the move** for a separate calibration trial. Drive east with D, press Z to prefire, then hold Space and keep moving. On an Xbox controller use the left stick, B and RT. Try the direct-aim control on the same crossing. R resets the trial. The [moving-shot model](aim/README.md) starts with one seated Seed. The separate replay shows a stationary transfer. The existing match robot and fixed-shooter fallback retain their earlier physics and geometry. The isolated calibration trial omits the match intake and Barn sequence.
 
@@ -55,7 +55,7 @@ The full travel of the viewer slider is separate from the set of actual firing a
 
 ## Mass and power
 
-The [verification ledger](verification.json) totals 50,634.192 g of modeled dry hardware, including 418.275 g of 1/16-inch polycarbonate sponsor panels and attachment allowances. Battery and bumpers are excluded. An additional 745 g covers power leads, 150 g covers CAN and low-current harnesses, 150 g covers feedback, 255 g covers security and finishing hardware, and 88 g covers two [REV Servo Hubs](https://www.revrobotics.com/rev-11-1855/). Hubs, wiring, sensing and strain relief are budgeted. Their installation and cable sweep still need physical layout.
+The [verification ledger](verification.json) totals 50,711.628 g of modeled dry hardware, including 418.275 g of 1/16-inch polycarbonate sponsor panels and attachment allowances. Battery and bumpers are excluded. An additional 745 g covers power leads, 150 g covers CAN and low-current harnesses, 150 g covers feedback, 255 g covers security and finishing hardware, and 88 g covers two [REV Servo Hubs](https://www.revrobotics.com/rev-11-1855/). Hubs, wiring, sensing and strain relief are budgeted. Their installation and cable sweep still need physical layout.
 
 | [REV PDH](https://www.revrobotics.com/rev-11-1850/) outputs | Proposed loads |
 |---|---|

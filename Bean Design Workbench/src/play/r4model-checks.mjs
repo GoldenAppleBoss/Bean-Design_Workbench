@@ -68,14 +68,14 @@ const ids = new Map();
 cad.traverse((m) => {
   for (const rec of m.userData.records || []) ids.set(rec.studyId, m);
 });
-assert.equal(ids.size, 2472);
-assert.equal(cad.userData.bio.occurrences, 2472);
-assert.equal(live.userData.bio.occurrences, 2472);
-assert.equal(live.userData.bio.triangles, 269727);
-assert.equal(cad.userData.bio.triangles, 2496955);
+assert.equal(ids.size, 2479);
+assert.equal(cad.userData.bio.occurrences, 2479);
+assert.equal(live.userData.bio.occurrences, 2479);
+assert.equal(live.userData.bio.triangles, 270183);
+assert.equal(cad.userData.bio.triangles, 2498091);
 assert(count(live) < 130);
-close(live.userData.bio.dryKg, 50.634191915);
-close(live.userData.bio.estimatedDryKg, 52.022191915);
+close(live.userData.bio.dryKg, 50.711628125);
+close(live.userData.bio.estimatedDryKg, 52.099628125);
 const tick = () => {
   for (const model of [cad, live]) {
     model.tick(b);

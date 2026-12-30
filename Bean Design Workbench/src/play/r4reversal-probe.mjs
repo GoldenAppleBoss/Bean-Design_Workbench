@@ -9,7 +9,7 @@ function probe(mode, frames) {
   slots[0].id = "bioturret-r4";
   const m = new Match("beforecore", slots, 1833, [], 1);
   try {
-    const { b, r, control } = lane(m);
+    const { b, r, control, ids } = lane(m);
     const h = r.h;
     let start;
     for (let i = 0; i < 850; ++i) {
@@ -24,6 +24,10 @@ function probe(mode, frames) {
       m.step(0, u);
       assert.equal(m.inventory(), 60);
       if (h.phase === "Fault" || (r.shots.length >= 2 && !m.flights.length)) break;
+    }
+    if (h.phase !== "Fault" && r.shots.length === 2) {
+      assert.deepEqual(r.shots.map(s => s.id), ids);
+      assert(r.shots.every(s => s.bits === 7 && s.bore > 0));
     }
     return {
       mode, frames, fault: h.phase === "Fault" ? h.reason : null,

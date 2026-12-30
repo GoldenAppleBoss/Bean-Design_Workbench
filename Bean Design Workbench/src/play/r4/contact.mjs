@@ -330,6 +330,13 @@ export function axial(s, p, h, ctl) {
     );
   }
   if (!s.gripOnly) {
+    // R4F passive guides. Head coordinates from cad/guides.py (metres).
+    // Tag 19 has zero surface drive. Its reactions load the yaw carrier.
+    for (const side of [-1, 1])
+      patch(-0.017, side * 0.083, 0.497, 0, 0, 1, 0.202, 0.006,
+        0, 19, 0, 0, 0, 0, 0.14);
+    patch(0.133, -0.05, 0.456, 0, 1, 0, 0.1, 0.006,
+      0, 19, 0, 0, 0, 0, 0.12);
     for (let j = -12; j <= 12; j++) {
       const t = (lim * j) / 12,
         rr = b * b * (1 - (t * t) / e);

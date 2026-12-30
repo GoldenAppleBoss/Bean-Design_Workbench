@@ -22,8 +22,8 @@ def build():
  dest=args.out or args.assets/'match.bin'
  assert source.resolve()!=dest.resolve()
  h,raw=read(source)
- assert h['stage']=='R4B powered feed' and len(h['items'])==682
- assert h['source']['B-yaw.step'].startswith('5f7e66d78090')
+ assert h['stage']=='R4B powered feed' and len(h['items'])==689
+ assert h['source']['B-yaw.step'].startswith('1420b8fc4a6d')
  bank,data=[],bytearray()
  for row in h['bank']:
   v,f=unpack(raw,row)
@@ -49,7 +49,7 @@ def build():
   assert len(tris)<=len(f)
  def count(m):return sum(m['bank'][r[-2]][2]//3 for r in m['items'])
  rest=sum(count(read(args.assets/(part+'.bin'))[0]) for part in ('host','panels'))
- print(json.dumps(dict(fullTriangles=rest+count(h),matchTriangles=rest+count(new),movingModuleMeshes=len(bank),
+ print(json.dumps(dict(fullTriangles=rest+count(h),matchTriangles=sum(count(read(args.assets/(part+'.bin'))[0]) for part in ('lite','panels'))+count(new),movingModuleMeshes=len(bank),
    byteCount=len(blob),sha256=hashlib.sha256(blob).hexdigest()),indent=2))
 
 if __name__=='__main__':build()

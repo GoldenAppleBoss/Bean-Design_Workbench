@@ -98,7 +98,7 @@ const projectCovers = versions.filter((v) =>
 assert.equal(projectCovers.length, 48);
 const r4 = listingVersion(data.bioturret, "mine", "R4F", library);
 assert.equal(r4.id, "bioturret-r4");
-assert.equal(r4.count, 2472);
+assert.equal(r4.count, 2479);
 assert.equal(data.bioturret.current.id, "bioturret-r4");
 assert.ok(r4.src.includes("/bioturret-r4.png?"));
 assert.equal(

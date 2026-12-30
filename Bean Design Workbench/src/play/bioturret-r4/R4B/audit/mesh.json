@@ -1,9 +1,9 @@
 {
  "version": "R4F",
- "parkFrames": 2472,
+ "parkFrames": 2479,
  "yawChecks": 361,
- "matchTriangles": 269727,
- "inspectionTriangles": 2496955,
+ "matchTriangles": 270183,
+ "inspectionTriangles": 2498091,
  "drawMeshes": 105,
  "sponsorCarriers": 2,
  "climbSamplesPerSide": 5,

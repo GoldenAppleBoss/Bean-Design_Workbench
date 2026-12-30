@@ -73,7 +73,7 @@ const k = (94.8 * Math.PI) / 180,
   [x, y] = arm.yaw;
 for (let i = 0; i < samples.length; i++)
   samples[i] += 0.388 * (x * (Math.cos(k) - 1) - y * Math.sin(k));
-if (Math.abs(empty - 63.4802599) > 0.001) throw Error("Reconcile R4F mass");
+if (Math.abs(empty - 63.5576961) > 0.001) throw Error("Reconcile R4F mass");
 fs.writeFileSync(
   path.join(__dirname, "r4drive.json"),
   JSON.stringify(

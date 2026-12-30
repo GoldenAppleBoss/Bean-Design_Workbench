@@ -7120,6 +7120,41 @@
       );
     }
     if (!s.gripOnly) {
+      for (const side of [-1, 1])
+        patch(
+          -0.017,
+          side * 0.083,
+          0.497,
+          0,
+          0,
+          1,
+          0.202,
+          6e-3,
+          0,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0.14
+        );
+      patch(
+        0.133,
+        -0.05,
+        0.456,
+        0,
+        1,
+        0,
+        0.1,
+        6e-3,
+        0,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0.12
+      );
       for (let j = -12; j <= 12; j++) {
         const t2 = lim * j / 12, rr = b * b * (1 - t2 * t2 / e);
         const station = L * (X + t2 * ux) + S * (Z - K.z + t2 * uz), ds = max3(0, D - 0.06435 - station, station - D + 0.058);
@@ -7548,7 +7583,7 @@
     h.light = w2?.n >= 10 && est > 0.16 && est <= 0.171 && std < 0.02;
     h.reactionEstimate = w2 ? { samples: w2.n, mass: est, scatter: std } : null;
     h.lowHandoff = abs5(seed.y) > 3e-3;
-    s.dur = h.lowHandoff ? 0.625 : calibration_default2.setup.dur;
+    s.dur = h.lowHandoff ? 0.6 : calibration_default2.setup.dur;
     s.M[0].v = seed.east;
     s.M[1].v = seed.west;
     if (seed.mass != null) s.mass = seed.mass;
