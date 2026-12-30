@@ -111,7 +111,8 @@ const Hub=(()=>{
  function assembly(id){
   const [,name,game,,,count]=projects.find(p=>p[0]===id),src='play/inspect.html?inspect='+({capture:'secure',reference:'dumper',lowline:'low'}[id]||id),step=cadFiles[id],clip=clips.find(c=>c[4]===id)
   const inspect=src
-  const get=exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
+  const practice=id==='reference'?'<a class="hub-action primary" href="#playground/rebuilt/dumper/practice">Driver practice</a>':''
+  const get=practice+exportLink(id,name)+(id==='lowline'?jump('summit','New Summit H'):id==='summit'?jump('summit-shot','Test pickup','play')+jump('summit-climb','Test climb','play'):'')
   $('#view').innerHTML=`<div class="hub hub-player cad-page">${head(name+' · CAD','<a class="hub-action" href="'+inspect+'" target="_blank" rel="noopener">Inspect CAD</a>'+get)}
   <iframe title="${name} interactive CAD" src="${src}" allowfullscreen></iframe>
   <div class="hub-foot"><p>${game} · ${intakes[id]?'The intake STEP covers the deployed subassembly. Use Faceted STEP in the inspector for the visible robot.':count?count+' bodies':'STEP + BOM'} · Concept geometry</p><div class="cad-links">${intakes[id]?archiveStep(id,name):''}<a class="hub-action" href="${src}" target="_blank" rel="noopener">Full window</a></div></div></div>`

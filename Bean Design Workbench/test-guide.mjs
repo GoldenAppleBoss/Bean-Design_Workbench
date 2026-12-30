@@ -100,6 +100,16 @@ const press = (key, ctrlKey = false) =>
     stopImmediatePropagation() {},
   });
 assert.equal(dlg.open, true, "The welcome opens once per visit");
+for (const action of ["pivot", "inspect-f3", "practice", "agent-steps", "welcome-start"])
+  assert(dlg.innerHTML.includes('data-do="' + action + '"'), action);
+for (const action of ["inspect-f3", "practice", "arm-open", "brief"]) {
+  const before = asked;
+  dlg.onclick({ target: { closest: () => ({ dataset: { do: action } }) } });
+  assert.equal(asked, before + 1);
+  assert.equal(dlg.open, true);
+  assert.equal(visits.length, 0);
+}
+asked = 0;
 press("Escape");
 start();
 assert.deepEqual(

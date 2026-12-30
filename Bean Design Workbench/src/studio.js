@@ -719,6 +719,46 @@ function editor(c){
  ${btn('Swap a mechanism','swap','wide')}${btn('Edit piece path','route','wide')}`
 }
 const worstExtension=s=>Math.max(s.front,s.rear,s.left,s.right);
+// The guide and the editable branch share the real Studio preset and Study inputs.
+// Previewing a length never reads or mutates the active concept.
+function pivotRun(lengthInches){
+ const c=preset(3);
+ c.frame[0]=lengthInches;
+ validate(c);
+ const settings={...StudyModel.defaults(),reach:7,tolerance:.25};
+ StudyModel.setInputs(c,settings);
+ c.note='The 7 in extension limit is a planning exercise. Check the game rules and loaded travel separately.';
+ const motion=StudyModel.motion(c,settings);
+ const station=sweep(c).stations.reduce((a,b)=>worstExtension(a)>=worstExtension(b)?a:b);
+ return {c,motion,station}
+}
+function pivotStudy(lengthInches){
+ const {c,motion,station}=pivotRun(lengthInches);
+ const extension=motion.checks[1],nominal=motion.tests[0],stress=motion.tests.at(-1);
+ // Side elevation in inches, with the frame center at X=0 and the floor at Z=0.
+ const project=t=>fixed(c,t).parts.map(b=>({
+  x:b.center[0]/inch,z:b.center[2]/inch,w:b.size[0]/inch,h:b.size[2]/inch,
+  angle:b.angles[1],shape:b.shape,label:b.label,role:b.role
+ }));
+ return {peak:extension.value,peakPose:station.pct,end:motion.samples.at(-1).reach,
+  limit:extension.limit,margin:extension.margin,allowance:stress.pad,stressMargin:stress.reach,
+  samples:motion.samples,parts:project(station.t),over:nominal.exceeds,contacts:motion.pairs,
+  pose:index=>project(index/(motion.samples.length-1))}
+}
+function openPivot(lengthInches){
+ if(board.list.length>=49){toast('Board full. Export and remove a concept before adding another.');return false}
+ let run;
+ try{run=pivotRun(lengthInches)}catch(e){toast(e.message);return false}
+ const {c,station}=run,baseName=c.name+' · '+lengthInches+' in frame';
+ const taken=new Set(board.list.map(v=>v.name.trim().toLowerCase()));
+ c.name=baseName;
+ for(let i=2;taken.has(c.name.toLowerCase());i++)c.name=baseName+' ('+i+')';
+ commit(()=>append(c),true);
+ if(cur()!==c)return false;
+ mode='design';traces=false;pose=station.pct;
+ cameraAt('side');tab('home');
+ return true
+}
 function checks(c){
  const {stations,peak,pairs}=sweep(c);
  const rows=[['Height','height'],['Lowest point','floor'],['Front','front'],['Rear','rear'],['Left','left'],['Right','right']];
@@ -1079,7 +1119,7 @@ document.addEventListener('keydown',e=>{
  if(cmd&&(k==='z'||k==='y')){e.preventDefault();history(e.shiftKey||k==='y')}
  else if(!cmd&&!e.altKey&&['d','f','c'].includes(k)){e.preventDefault();act({d:'fork',f:'fit',c:'compare'}[k])}
 });
-return {start,leave,act,edit,retired,preview,envelope,sweep,measure,transform,compare:()=>mode="compare",thumb,commit,append,choose,syncPath,agentBoard,attach,stats,preset,output,scad,validate,replaceRole,source,fixed,board:()=>board};
+return {start,leave,act,edit,retired,preview,envelope,sweep,measure,transform,compare:()=>mode="compare",thumb,commit,append,choose,syncPath,agentBoard,attach,stats,preset,pivotStudy,openPivot,output,scad,validate,replaceRole,source,fixed,board:()=>board};
 })();
 WB.brief.studio_mode=WB.brief.studio_mode||'board';
 const legacyCapture=captureBrief;

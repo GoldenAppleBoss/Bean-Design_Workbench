@@ -383,3 +383,49 @@ dialog:has(.coach){width:min(900px,96vw)}
 .trend{width:100px;height:28px}
 .coachEnd{justify-content:flex-end}.coachEnd button{flex:none}
 @media(max-width:600px){.fixes li{grid-template-columns:56px 1fr}.fixes em{grid-column:2}.coach .scrubber,#frs{flex-wrap:wrap}#frs>*{flex:1 1 28%}.coach #coachPage{overflow-x:auto}.coach td:first-child{white-space:nowrap}}
+
+/* Fixed Red 1 practice. Keep the whole field clear for the driver's view. */
+body.practice :is(#game,#cad,#autons,#panel,.transport,#report,#feed,#hint,#mechanics,#previewTools){display:none}
+.practice-id,.practice-link{font-size:13px;font-weight:500;color:var(--muted)}
+.practice-id b{color:var(--red)}
+.practice-link{text-decoration:none;padding:8px}
+.practice-link:hover{color:var(--ink);text-decoration:underline}
+#practiceScore{display:flex;align-items:center;gap:0;background:var(--glass);box-shadow:0 4px 18px #0004;border:1px solid #ffffff26;border-radius:11px;padding:9px 0}
+#practiceScore span{display:grid;gap:3px;min-width:105px;font-size:12px;font-weight:500;line-height:1.1;color:#c9d0da}
+#practiceScore span+span{border-left:1px solid var(--strong-line)}
+#practiceScore b{font-size:23px;color:var(--ink);letter-spacing:-.03em}
+#practiceScore #drillTime{color:var(--action)}
+#practiceScore.achieved #drillScore{color:var(--aqua)}
+#drill{display:grid;grid-template-columns:1fr auto;align-items:center;gap:13px 24px;padding:18px clamp(18px,3vw,50px) 16px;background:var(--paper);border-top:1px solid var(--line)}
+#drillTitle{font-size:clamp(18px,1.6vw,23px);letter-spacing:-.025em;line-height:1.23}
+#drillNote{color:var(--muted);font-size:14px;line-height:1.45;margin:5px 0 0}
+#drillActions,#drillKeys,#drillKeys span{display:flex;align-items:center;gap:9px}
+#drillActions button{height:41px;padding-inline:18px}
+#drillStart{min-width:148px;font-size:14px}
+#drillStart:disabled{background:var(--soft);color:var(--muted);opacity:1}
+#drillKeys{grid-column:1/-1;gap:9px clamp(12px,2.6vw,42px);flex-wrap:wrap;color:var(--muted);font-size:13px}
+#drillKeys kbd{padding:4px 8px;border:1px solid var(--strong-line);border-bottom-width:2px;border-radius:6px;font:600 12px/1.1 Inter,Arial,sans-serif;color:var(--ink);background:var(--soft)}
+@media(max-width:780px){
+ .practice-id{display:none}
+ #drill{padding:13px 16px;gap:10px}
+ #drillNote{font-size:13px}
+ #drillActions button{height:36px;padding-inline:10px}
+ #drillStart{min-width:100px}
+ #drillKeys{font-size:12px}
+ #drillKeys span:last-child{display:none}
+}
+@media(max-width:610px){
+ #drill{grid-template-columns:1fr;gap:9px}
+ #drillKeys{display:grid;grid-template-columns:1fr 1.25fr;grid-row:2}
+ #drillActions button{flex:1}
+ #practiceScore span{min-width:86px}
+ #practiceScore b{font-size:19px}
+ body.practice #upper,body.practice #display{top:78px}
+ .practice-link{font-size:12px;padding-inline:2px}
+ body.practice .title{margin:0}
+}
+@media(max-height:560px){
+ body.practice main{flex:1 0 235px}
+ #drill{padding:9px 14px}
+ #drillKeys{display:none}
+}

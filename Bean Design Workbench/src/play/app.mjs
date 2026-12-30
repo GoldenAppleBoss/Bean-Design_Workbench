@@ -4,6 +4,7 @@ import {
   startLane,
 } from "./r4ui.mjs";
 import { pairedEstimate } from "./summit-fire.mjs";
+import { wantsPractice, mountPractice, practiceOpening } from "./practice.mjs";
 import { touchDrive, caveHelp, caveReport, crystalHud } from "./cavern-ui.mjs";
 import { standing } from "./cavern.mjs";
 import { index, instance, populate, allowed } from "./registry.mjs";
@@ -98,6 +99,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     pressed = new Set(),
     queued = {};
   const touch = touchDrive(field, keys, pressed);
+  const quickPractice = wantsPractice(location.search);
+  let practice, sceneReady;
   let selection = "random",
     key = "heist",
     slots,
@@ -292,6 +295,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     refresh();
   }
   function toggle() {
+    if (quickPractice && !practice?.started) return;
     if (!sim.demo && !sim.r4Lane && sim.auton.errors.length) {
       toast(sim.auton.errors[0]);
       return;
@@ -389,7 +393,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       roster();
       const version = ++loadId;
       $("#hint").textContent = "Loading CAD…";
-      view.load(sim, custom[key]?.mesh, local).then(() => {
+      sceneReady = view.load(sim, custom[key]?.mesh, local).then(() => {
         if (version === loadId) hud();
       });
     } else {
@@ -523,6 +527,18 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     coached = null;
     slots = lineup(key);
     document.body.dataset.game = key;
+    if (quickPractice) {
+      // Use an independent lineup. Do not read or write the saved team setup.
+      seed = practiceOpening.seed;
+      selection = practiceOpening.selection;
+      player = view.seat = 0;
+      hopperFirst.checked = false;
+      setLabels(false);
+      camera("Follow");
+      lineupOpen(false);
+      reset();
+      return;
+    }
     try {
       let arr = JSON.parse(localStorage.getItem("bean.play." + key));
       if (
@@ -1251,6 +1267,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       $("#stat").innerHTML =
         `${Math.round(fps)} fps · ${physicsHz} Hz physics · ${sim.physics.steps} steps &nbsp; #${seed}<br>${sim.bots.map((b) => short(b.i) + " &nbsp; " + b.action + " · " + Math.hypot(b.vx, b.vy).toFixed(1) + " m/s · " + b.mass.toFixed(1) + " kg · " + (key === "rebuilt" ? "push " + Math.round(b.pushN) + " N · " : "") + Math.round(b.effort || 0) + " N" + (b.slipping ? " · slip" : "") + " · " + b.omega.toFixed(2) + " rad/s · " + (b.measuredAlpha || 0).toFixed(1) + " rad/s² · " + b.inertia.toFixed(2) + " kg·m² · " + (b.inertia * b.omega).toFixed(1) + " N·m·s · " + Math.round(b.turnTorque || 0) + " N·m" + (b.pushLimited ? " · limited" : "")).join("<br>")}`;
     $("#controls").style.color = pad ? "var(--action)" : "";
+    practice?.paint(playing, pad);
   }
   function winner() {
     let d = sim.total(0) - sim.total(1);
@@ -1674,6 +1691,10 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
   }
   window.addEventListener("keydown", (e) => {
     if (modal.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (quickPractice && e.target.tagName === "BUTTON" && e.code === "Space") {
+      if (e.repeat) e.preventDefault();
+      return;
+    }
     if (e.target.tagName === "SELECT" && e.code.startsWith("Arrow")) return;
     if (
       ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(
@@ -1720,7 +1741,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         $("#device").textContent = pad?.id || "Press a button on your gamepad";
     } else {
       if (u.pause && !prev.pause && !sim.done) toggle();
-      if (u.reset && !prev.reset) {
+      if (practice && u.reset && !prev.reset) practice.retry();
+      else if (u.reset && !prev.reset) {
         reset(false);
         toggle();
       }
@@ -1734,7 +1756,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         camera(c.options[(c.selectedIndex + 1) % c.length].value);
       }
       if (u.stats && !prev.stats) $("#stat").hidden = !$("#stat").hidden;
-      if (u.report && !prev.report) report();
+      if (!practice && u.report && !prev.report) report();
       if (u.gear) gear = [0, 0.42, 0.74, 1][u.gear];
       if (u.low !== prev.low) view.ease();
       if (playing) {
@@ -1760,6 +1782,11 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
           film?.tick(sim, player);
           if (race && sim.ticks % every === 0) runGhost();
           acc -= dt;
+          if (practice?.step()) {
+            pause();
+            view.dirty = true;
+            break;
+          }
           if (!steps && consumed && acc >= dt)
             action = {
               ...inputs(key, keys, touch.input(pad), view.heading || 0),
@@ -1807,6 +1834,22 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     }
     view = new Arena(field, toast);
     change();
+    if (quickPractice)
+      practice = mountPractice({
+        match: () => sim,
+        sceneReady,
+        toggle,
+        show,
+        replay() {
+          reset(false);
+          camera("Follow");
+        },
+        ready() {
+          view.dirty = view.snap = true;
+          clearInput();
+          refresh();
+        },
+      });
     if (new URLSearchParams(location.search).has("fixture")) {
       lineupOpen(false);
       toggle();

@@ -8,7 +8,7 @@
  ['projects','Robots & projects','Filter robots by game, then open a row for its design history and assembly.','Use New concept to start an editable design. My concepts returns to your saved work.','Why is a robot missing?','Clear the game filter. Look in My concepts for designs you made yourself.'],
  ['concepts','My concepts','Open a saved design to work on it in Studio.','Duplicate a design before testing changes. Export the copy before switching browsers.','Where are my edits?','Return in the same browser profile. A shared page address does not carry your local designs.'],
  ['animations','Animations','Choose a robot and a motion. Read the starting conditions before you play it.','Watch the handoff between mechanisms. Replay and change one available setting at a time.','Is every clip a simulation?','Some clips illustrate motion through poses. Look for reported physical inputs and measured results before drawing conclusions.'],
- ['playground','Playground','Choose a game, check both alliances and read the controls in the game window.','Start a match and focus the field before driving. Try a second match with a different partner.','Why are my keys doing nothing?','Close any menus, click inside the game and check the active control scheme.'],
+ ['playground','Playground','Search for Driver practice or choose it on Welcome for a 30-second Dumper F3 drill. For a full match, choose a game and check both alliances.','Choose Begin practice. Drive with WASD, hold F to collect and hold Space to shoot from the red zone. Retry to compare runs. For a match, focus the field before driving.','Why are my keys doing nothing?','Close any menus, click inside the game and check the active control scheme.'],
  ['beforecore','beforeCore','Open the game window and check the available teams and controls.','Play one match first. Change a single selection for a useful rematch.','How do I get back?','Exit fullscreen first, then choose Playground in the Workbench.'],
  ['simulation','Simulation','Choose the game and teams to test, then start a simulation.','Compare repeated outcomes with the same settings before changing the roster.','Why do results vary?','Match outcomes depend on the teams and simulated events. Use several trials and record the settings.'],
  ['rosters','Team rosters','Open the roster for the intended game and inspect the assigned robots.','Compare one changed slot at a time in Playground.','Why does a robot look different?','Check the active game and which model is assigned to the slot.'],
@@ -76,7 +76,7 @@
  }
  function help(id=current()){
   if(tour&&dlg.open)hide();selected=find(id)
-  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','CAD workshop')+button('here','This page')+button('overview','Welcome')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
+  mount('<header><h2 id="learn-title" tabindex="-1">Workbench help</h2>'+close+'</header><div class="learn-actions">'+button('start','Start full tour','learn-hot')+button('camera','CAD workshop')+button('pivot','Test a concept')+button('practice','Driver practice')+button('here','This page')+button('overview','Welcome')+'</div><input type="search" placeholder="Search pages and questions…" aria-label="Search pages and questions"><div class="learn-grid"><nav aria-label="Help topics"></nav><article></article></div>','library')
   const input=dlg.querySelector('input')
   input.oninput=()=>list(input.value)
   list('');article()
@@ -381,6 +381,28 @@
  dlg.onclick=e=>{
   const k=e.target.closest('button')?.dataset.do
   if(!k)return
+  if(k==='pivot')return pivotLab()
+  if(k==='agent-steps')return agentSteps()
+  if(k==='arm-save')return savePivot()
+  if(k.startsWith('frame-'))return updateFrame(Number(k.slice(6)))
+  if(k==='peak'||k==='deploy'||k==='stow'){
+   const p=pivot(frameLength)
+   return setPose(k==='peak'?peakIndex(p):k==='deploy'?p.samples.length-1:0)
+  }
+  if(['arm-open','practice','inspect-f3','runs-list','brief'].includes(k)){
+   if(!okToLeave())return
+   if(k==='arm-open'){
+    if(Studio.openPivot(frameLength))hide()
+    else alert('The concept could not be added. Check the board and available space in Studio.')
+    return
+   }
+   hide()
+   if(k==='practice'){
+    if(location.hash!=='#'+practicePath)location.hash=practicePath
+    return
+   }
+   return routeTo(k==='inspect-f3'?'cad-reference':k==='brief'?'create':'runs')
+  }
   if(k==='close')return hide()
   if(k==='welcome-start'){topic='';steps=overview;show(1);return}
   if(k==='help')return help()
@@ -413,21 +435,125 @@
  Workbench.help=launch.onclick=()=>{if(document.body.classList.contains('menu-open'))Workbench.menu();help()}
  q('#wb-help').innerHTML=Workbench.glyph('help')+'<span>Help & tutorials</span>'
  q('#wb-help').setAttribute('aria-label','Help and tutorials')
- // Open once per document, without changing the requested page or saved work.
+ // The welcome is a launcher. Only Open in Studio changes the user's board.
+ const arrow='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+ const skillLink='<a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad on GitHub<i class="ic ic-out" aria-hidden="true"></i></a>'
+ const mast=label=>'<header><small><img src="'+(q('.bean-brand img')?.getAttribute?.('src')||'')+'" alt="">'+label+'</small>'+close+'</header>'
+ const practicePath='playground/rebuilt/dumper/practice'
+ const okToLeave=()=>!unsaved()||confirm('Leave this page? Unsaved robot details will be lost.')
+ const previewCache=new Map()
+ function pivot(length){
+  if(!previewCache.has(length))previewCache.set(length,Studio.pivotStudy(length))
+  return previewCache.get(length)
+ }
  function welcome(){
-  mount('<header><small>Team 1833</small>'+close+'</header>'+
-   '<div class="welcome-copy" tabindex="0" aria-label="Workbench overview">'+
-   '<h2 id="learn-title" tabindex="-1">Go from a game manual to a robot your team can test</h2>'+
-   '<p class="welcome-lead">The Bean Design Workbench is where FIRST Robotics Competition students, mentors and strategy leads inspect, test and review robot concepts.</p>'+
+  const card=(key,image,title,detail)=>button(key,
+   '<span class="wb-photo" aria-hidden="true">'+image+'</span><span class="wb-desc"><strong>'+title+arrow+'</strong><span>'+detail+'</span></span>','wb-path')
+  const image=(src)=>'<img alt="" src="'+src+'" decoding="async">'
+  const cover='assets/robots/covers/dumper-full.png'+(typeof COVER_REVISIONS==='undefined'?'':'?v='+COVER_REVISIONS['dumper-full'])
+  mount(mast('Team 1833 &nbsp; / &nbsp; FRC')+
+   '<div class="welcome-copy">'+
+   '<h2 id="learn-title" tabindex="-1">Welcome to the Bean Design Workbench</h2>'+
+   '<p class="welcome-lead">For FRC students and mentors. Test a design idea, explore a robot in 3D or get behind the controls.</p>'+
    '<div class="welcome-features">'+
-   '<div>'+art('orbit')+'<h3>Inspect real robots</h3><p>Open a CAD assembly, isolate parts and check how mechanisms fit together.</p></div>'+
-   '<div>'+art('intro')+'<h3>Test an idea</h3><p>Follow a game piece in motion, try a match in Playground or compare alliance lineups.</p></div>'+
-   '<div>'+art('read')+'<h3>Compare designs</h3><p>Explore team references, branch a concept in Studio and record evidence for your decisions.</p></div></div>'+
-   '<div class="welcome-work"><h3>Work with an agent</h3>'+
-   '<p>In <b>Agent</b>, start a brief with the official manual and your team’s constraints. Download the task ZIP, attach it in ChatGPT and import the reply into the same run. Review priorities before asking the agent to refine geometry and select vendor parts.</p>'+
-   '<p>Using Codex? The <a href="https://github.com/GoldenAppleBoss/bean-better-cad" target="_blank" rel="noopener noreferrer">bean-better-cad skill on GitHub<i class="ic ic-out" aria-hidden="true"></i></a> guides CAD iterations, measurements, simulation checks and independent review. Install it separately for agent-assisted CAD work.</p></div>'+
-   '<p class="welcome-tip">The guided tour starts with Lowline Summit H. You can skip any step or open Help for a tour of the current page.</p></div>'+
+   card('pivot','<span id="arm-preview"></span>','Test a concept','Change the frame length and catch a clearance issue mid-swing.')+
+   card('inspect-f3',image(cover),'Inspect CAD','Orbit Dumper F3, isolate parts and measure the intake.')+
+   card('practice',image('assets/practice-red1.png'),'Driver practice','Take the controls of Dumper F3 and score 5 fuel in 30 seconds.')+
+   '</div><div class="welcome-work">'+art('change')+'<div><b>Design with an agent</b>'+
+   '<p>Start with the game manual. Review priorities, then use the Codex skill to check geometry and simulations. '+skillLink+'</p></div>'+
+   button('agent-steps','How it works')+'</div></div>'+
    '<footer>'+button('close','Skip tour')+button('help','Browse Help')+button('welcome-start','Start guided tour','learn-hot')+'</footer>','welcome')
+  if(typeof Studio!=='undefined'&&Studio.pivotStudy)dlg.querySelector('#arm-preview').innerHTML=sideView(pivot(27),27,null,true)
+ }
+ function agentSteps(){
+  mount(mast('Agent workflow')+'<div class="welcome-copy">'+
+   '<h2 id="learn-title" tabindex="-1">From a game manual to a CAD review</h2>'+
+   '<p class="welcome-lead">The Workbench keeps the decisions. You choose when to send a task to your agent.</p>'+
+   '<ol class="wb-process">'+
+   '<li><b>Set the constraints</b><p>Open a new brief with the official manual, team resources and binding limits. Let the agent compare strategies before sharing a preferred mechanism.</p></li>'+
+   '<li><b>Review the baseline together</b><p>Download the task ZIP, attach it in ChatGPT and import the reply into the same run. Approve the priorities before moving on.</p></li>'+
+   '<li><b>Check the design against real geometry</b><p>For Codex, install the separate skill from '+skillLink+'. Follow the task queue through reference robots, layout, detailed geometry and vendor parts. Require measurements, simulation results and independent review before release.</p></li></ol></div>'+
+   '<footer>'+button('overview','Back')+button('runs-list','Saved runs')+button('brief','New game brief','learn-hot')+'</footer>','welcome')
+ }
+ // Draw the very same boxes, cylinders and rotations used by Studio in its XZ view.
+ function sideView(data,length,index,small=false){
+  const parts=index==null?data.parts:data.pose(index)
+  const limit=length/2+data.limit
+  const draw=(b,ghost=false)=>{
+   const roller=b.shape==='roller',r=b.w/2,hand=b.label==='Hand plate'
+   const color=ghost?'none':b.role==='score'||hand?(roller?'#11293a':hand?'#ff8054':'#ffd1b7'):roller?'#102737':'#6d9aac'
+   const outline=ghost?'#96c6d7':b.role==='score'?'#ffab7a':'#b8deea'
+   const shape=roller?'<circle r="'+r+'"/><circle r="'+r*.4+'" fill="'+outline+'"/>':
+    '<rect x="'+(-r)+'" y="'+(-b.h/2)+'" width="'+b.w+'" height="'+b.h+'" rx=".22"/>'
+   return '<g transform="translate('+b.x+' '+(-b.z)+') rotate('+b.angle+')" fill="'+color+'" stroke="'+outline+'" stroke-width=".16">'+shape+'</g>'
+  }
+  const tip=pose=>pose.filter(b=>b.label==='Hand plate'||b.label==='Arm beam').map(b=>draw(b,true)).join('')
+  const front=length/2
+  return '<svg viewBox="'+(small?'-24 -29 52 33':'-22 -38 51 44')+'" aria-hidden="true">'+
+   '<g stroke="#a4ccdc" stroke-width=".12"><path d="M-21 0H28M'+front+' 2V-29" stroke-dasharray=".55 .5"/>'+
+   '<path d="M-21 .2H28M'+(-front)+' 2v3m0-1.5h'+length+'m0-1.5v3"/></g>'+
+   '<g stroke-dasharray=".65 .55" opacity=".67">'+tip(data.pose(0))+tip(data.pose(data.samples.length-1))+'</g>'+
+   '<path d="M'+limit+' -35V1" stroke="#ff865c" stroke-width=".23" stroke-dasharray=".7 .5"/>'+
+   parts.filter(b=>b.role!=='bumper'&&b.shape!=='roller').map(b=>draw(b)).join('')+
+   parts.filter(b=>b.shape==='roller').map(b=>draw(b)).join('')+
+   (small?'':'<g font-family="Inter,system-ui" font-size="2.2" font-weight="600"><text x="'+(limit-.6)+'" y="-35" text-anchor="end" fill="#ffa582">Limit</text><rect x="-5.5" y="1.4" width="11" height="4.1" rx=".5" fill="#11293a"/><text x="0" y="4.2" text-anchor="middle" fill="#def4ff">'+length+' in</text></g>')+'</svg>'
+ }
+ const inches=n=>Math.abs(n).toFixed(2)+' in'
+ let frameLength=27
+ function pivotLab(){
+  frameLength=27
+  mount(mast('Concept Studio &nbsp; / &nbsp; Pivot arm')+
+   '<div class="welcome-copy"><h2 id="learn-title" tabindex="-1">Will the arm clear the limit?</h2>'+
+   '<p class="welcome-lead">Change the frame length, then drag the slider to check the arm through its full swing.</p>'+
+   '<div class="pivot-lab"><div class="pivot-visual"><div id="arm-drawing"></div>'+
+   '<div class="pivot-scrub"><label for="arm-travel">Travel</label><input id="arm-travel" type="range" min="0" step="1"><output id="arm-read" for="arm-travel"></output></div>'+
+   '<div class="pivot-poses">'+button('stow','Stow')+button('peak','Peak reach')+button('deploy','Full travel')+'</div></div>'+
+   '<div class="pivot-results"><strong>Frame length</strong><div class="pivot-frames" role="group" aria-label="Frame length">'+
+   [27,30,31].map(n=>button('frame-'+n,n+' in')).join('')+'</div>'+
+   '<div id="arm-findings" aria-live="polite"></div></div></div>'+
+   '<p class="pivot-note">The 7 in limit is illustrative. Extension is measured from the frame, excluding bumpers. Open an editable copy in Studio to review possible contacts.</p></div>'+
+   '<footer>'+button('overview','Back')+button('arm-save','Download study')+button('arm-open','Open in Studio','learn-hot')+'</footer>','welcome')
+  const input=dlg.querySelector('#arm-travel')
+  input.oninput=()=>setPose(Number(input.value))
+  updateFrame(27)
+ }
+ function setPose(index){
+  const data=pivot(frameLength),at=data.samples[index],input=dlg.querySelector('#arm-travel')
+  input.value=index
+  input.setAttribute('aria-valuetext',Math.round(at.pct)+'% travel, '+inches(at.reach)+' extension')
+  dlg.querySelector('#arm-read').textContent=Math.round(at.pct)+'% · '+inches(at.reach)
+  dlg.querySelector('#arm-drawing').innerHTML=sideView(data,frameLength,index)
+  dlg.querySelectorAll('.pivot-poses button').forEach((b,i)=>b.setAttribute('aria-pressed',String(index===[0,peakIndex(data),data.samples.length-1][i])))
+ }
+ const peakIndex=data=>Math.round(data.peakPose*(data.samples.length-1)/100)
+ function updateFrame(n){
+  frameLength=n
+  const p=pivot(n),input=dlg.querySelector('#arm-travel')
+  const initial=!input.hasAttribute('max')
+  input.max=p.samples.length-1
+  dlg.querySelectorAll('.pivot-frames button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do==='frame-'+n)))
+  const row=(name,v)=>'<div><span>'+name+'</span><strong>'+v+'</strong></div>'
+  const result=p.margin<0?'The arm clears at full travel and exceeds the limit at '+p.over+' of '+p.samples.length+' positions.':
+   p.stressMargin<0?'All '+p.samples.length+' positions clear. A '+inches(p.allowance)+' allowance puts the arm '+inches(p.stressMargin)+' over.':
+   'All '+p.samples.length+' positions clear with '+inches(p.stressMargin)+' to spare after the '+inches(p.allowance)+' allowance.'
+  dlg.querySelector('#arm-findings').innerHTML='<div class="pivot-table">'+
+   row('At full travel',inches(p.end))+row('Peak at '+Math.round(p.peakPose)+'% travel',inches(p.peak))+
+   row('Against '+p.limit+' in limit',inches(p.margin)+(p.margin<0?' over':' clear'))+
+   '</div><p data-status="'+(p.margin<0?'over':p.stressMargin<0?'tight':'clear')+'">'+result+'</p>'
+  setPose(initial?peakIndex(p):Number(input.value))
+ }
+ function savePivot(){
+  const p=pivot(frameLength)
+  const file={study:'Pivot arm · concept only',units:'inches, degrees, percent travel',
+   frameLength,limit:p.limit,allowance:p.allowance,peak:p.peak,peakTravelPercent:p.peakPose,
+   fullTravel:p.end,margin:p.margin,marginWithAllowance:p.stressMargin,positionsOver:p.over,
+   possibleContactPairs:p.contacts,samples:p.samples,sideProjectionAtPeak:p.parts,
+   review:'Use bean-better-cad for an existing concept review. Check the travel between samples, mounts, loads, contacts and current game rules against the actual assembly. This sample is a planning exercise, with no CAD approval or simulated performance claim.'}
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}))
+  link.download='Pivot-arm-'+frameLength+'in-study.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
  }
  welcome()
 })()

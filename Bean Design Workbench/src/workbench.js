@@ -302,10 +302,12 @@ const Workbench = (() => {
       });
   }
   function playScreen() {
-    const [, game, id] = location.hash.split("/");
+    const [, game, id, mode] = location.hash.split("/");
     const params = new URLSearchParams();
     if (game) params.set("game", game);
     if (id) params.set("robot", id);
+    if (mode === "practice" && game === "rebuilt" && id === "dumper")
+      params.set("practice", "1");
     const frame = document.createElement("iframe");
     frame.className = "bean-playground";
     frame.title = "Playground";
@@ -534,6 +536,9 @@ const Workbench = (() => {
         .filter(([k]) => k !== "run")
         .map(([k, label]) => item(label, "Tool", () => visit(k), k)),
       item("Agent", "Workspace", () => tab("runs"), "runs"),
+      item("Driver practice", "Dumper F3 · 30 seconds", () => {
+        location.hash = "playground/rebuilt/dumper/practice";
+      }, "playground"),
       item("3v3 captaincy", "Hero Heist", () => Heist.open(), "heist"),
       item("Mechanism search", "Archive", () => Desk.go("sources"), "search"),
       item(
