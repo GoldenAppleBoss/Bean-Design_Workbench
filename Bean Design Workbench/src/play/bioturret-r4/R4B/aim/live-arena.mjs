@@ -19,7 +19,8 @@ export function allowed(x,y){
  return true
 }
 export function reset({mass=.17,manual=false,preload=true}={}){
- const b={x:0,y:0,a:-PI/2,vx:0,vy:0,ax:0,ay:0,alpha:0,omega:0,age:1/60}
+ // Leave room to reach half speed before the Silo crossing.
+ const b={x:-1.2,y:0,a:-PI/2,vx:0,vy:0,ax:0,ay:0,alpha:0,omega:0,age:1/60}
  const h=mount(b,{mass,manual})
  // Reuse the calibrated terminal state of a centered lower feed. Pass the
  // local coordinates through the same inertial handoff as a field pickup.
@@ -36,7 +37,7 @@ export function reset({mass=.17,manual=false,preload=true}={}){
 }
 export function control(w,{x=0,y=0,yaw=0,prime=false,trigger=false,accel=4.2,fast=false}={}){
  const b=w.b,h=w.h
- const top=fast?3:1.8,l=max(1,hypot(x,y))
+ const top=fast?4.35:2.175,l=max(1,hypot(x,y))
  const dx=top*x/l-b.vx,dy=top*y/l-b.vy
  const gain=min(1/dt,accel/max(1e-8,hypot(dx,dy)))
  b.ax=gain*dx;b.ay=gain*dy

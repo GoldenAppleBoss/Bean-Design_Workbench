@@ -1,6 +1,6 @@
 // Match UI only. The lane and the inspector use the same Match.step as a driver.
-import { lane } from "./r4practice.mjs";
-export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Collection starts the wheels and aims the empty head. Hold feed to shoot while driving or turning. Release feed for full steering and sprint speed.</p>
+import { crossing } from "./r4practice.mjs";
+export const controls = `<p>Take a station after autonomous. The turret tracks the selected Silo independently of the chassis. Collection starts the wheels and aims the empty head. Hold feed to shoot while driving or turning. Drive and turn freely. Feed waits for a clear shot. Run two Seeds demonstrates a 50% speed pass.</p>
 <table><tr><th>Action</th><th>Xbox</th><th>Keyboard</th></tr>
 <tr><td>Drive and turn</td><td>Sticks</td><td>WASD · J/L</td></tr>
 <tr><td>Collect up to two Seeds</td><td>Hold LT</td><td>Hold F</td></tr>
@@ -39,7 +39,7 @@ export function summary(b) {
   ].join(" · ");
 }
 export function startLane(sim, slot) {
-  const run = lane(sim, { slot }),
+  const run = crossing(sim, slot),
     { b, r } = run;
   const step = sim.step.bind(sim);
   function result() {
@@ -49,7 +49,7 @@ export function startLane(sim, slot) {
       r.shots
         .map(
           (q, i) =>
-            "Seed " + (i + 1) + " at " + q.exitSpeed.toFixed(2) + " m/s",
+            "Seed " + (i + 1) + " at " + q.exitSpeed.toFixed(3) + " m/s",
         )
         .join(" · ")
     );

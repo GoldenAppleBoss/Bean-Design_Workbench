@@ -29,7 +29,21 @@ const limits = { head: { a: 10, w: 3.5 }, grip: { a: 15, w: 3 } };
 const approachLimit = 2.24;
 const touchdown = 0.04,
   traction = 0.15875 * 20 * 0.55;
-function servo(name, target, dt, alpha, disabled) {
+// During a committed feed the two drives must brake together. At high
+// yaw acceleration, ask both motors for the inertial acceleration the
+// heavier head can sustain. Neither carrier is kinematically constrained.
+function bridge(h, alpha) {
+  if (!h.fire || !alpha) return null;
+  const head = h.head,
+    e = h.headTarget - head.q;
+  const { a, w } = limits.head;
+  const v = Math.sign(e) * min(w, sqrt(2 * a * 0.85 * abs(e)), 38 * abs(e));
+  const demand = alpha + cap(120 * (v - head.v), a);
+  const available = min(traction, yaw(head.v, demand)) - 0.06;
+  const delivered = cap(demand, max(0, available) / inertia.head);
+  return abs(delivered - demand) > 1e-8 ? delivered : null;
+}
+function servo(name, target, dt, alpha, disabled, common = null) {
   const a = limits[name.kind].a,
     w = limits[name.kind].w;
   const e = target - name.q;
@@ -48,7 +62,7 @@ function servo(name, target, dt, alpha, disabled) {
     name.q * name.v > 0;
   const requested = over
     ? -Math.sign(name.v) * traction
-    : J * (acc + alpha) + damping;
+    : J * (common ?? acc + alpha) + damping;
   name.torque = disabled
     ? 0
     : cap(requested, min(traction, yaw(name.v, requested)));
@@ -210,9 +224,21 @@ export function accept(h, b, seed) {
   if (seed.mass != null) s.mass = seed.mass;
   h.p = p;
   h.gripGoal = 0;
+  // A centered broadside Seed already has two settled contacts in the
+  // powered grip. Begin rotation as the unloaded alignment guides close.
+  h.earlyTurn =
+    (h.shots > 0 || abs(b.omega) > 0.045) &&
+    !h.lowHandoff &&
+    seed.settled >= 0.06 &&
+    (seed.mask & 24) === 24 &&
+    abs(seed.y) < 0.0015 &&
+    abs(seed.vy) < 0.025 &&
+    abs(seed.yaw) < 0.025 &&
+    abs(seed.omega) < 0.12;
   h.closing = 0;
   h.t = 0;
   h.n = 0;
+  h.trimAfter = 0;
   h.canLoad = false;
   h.plan = null;
   h.fire = null;
@@ -336,29 +362,37 @@ export function recommend(h, b, g, command) {
   if (h.plan?.g !== g) h.plan = null;
   if (!h.plan && t + 1e-7 >= h.attempt) {
     h.attempt = t + 0.05;
+    // With dual contact confirmed before guide closure the axes have
+    // already been accelerating together. Reserve 120 ms to settle.
+    // Only the search time changes. All measured release gates still apply.
+    // Only spend the extra compute when a coarse search interval
+    // moves the robot by more than a Seed radius.
+    const concurrent =
+      h.earlyTurn && h.shots > 0 && hypot(b.vx, b.vy) * 0.05 > s.b;
     let preferExtraSettle = true;
     const feasible = (k, d) => {
       if (!nearest(k, b, h)) return false;
       const gripFinal = gripTarget(k.heading, grip.q);
       const delay = max(
         travelTime(head, k.heading),
-        travelTime(grip, gripFinal) + max(0, s.dur - t),
+        travelTime(grip, gripFinal) + (h.earlyTurn ? 0 : max(0, s.dur - t)),
         capSpeed(s, k) / 13000,
       );
       // A large broadside-to-end-on reorientation takes a tilted tip over
       // the fixed bank. Allow the held Seed time to settle before drawing down.
       const settle =
-        abs(sin(gripFinal)) > 0.84
+        abs(sin(gripFinal)) > 0.84 &&
+        (abs(p.pitch) > 0.018 || abs(p.spin) > 0.06 || abs(b.omega) < 0.045)
           ? s.dur +
             (preferExtraSettle && abs(sin(gripFinal)) > 0.95 ? 1.55 : 1.2)
           : 0;
-      return d + 1e-7 >= max(delay + 0.15, settle - t);
+      return d + 1e-7 >= max(delay + (concurrent ? 0.12 : 0.15), settle - t);
     };
     // Reject short-lived grazing opportunities at the high error bound.
     const cfg = {
-      start: max(0.16, s.dur + 0.16 - t),
+      start: max(0.16, s.dur + (concurrent ? 0.12 : 0.16) - t),
       end: 2.15,
-      step: 0.05,
+      step: concurrent ? 1 / 60 : 0.05,
       reserve: max(0.06, touchdown + dynamicGuard),
     };
     let k = search(b, g, C.rows, feasible, cfg);
@@ -383,8 +417,41 @@ export function recommend(h, b, g, command) {
     passive();
     return invalidate(h, "No window");
   }
-  const k = h.plan,
-    remain = max(0, k.at - t);
+  const remain = max(0, h.plan.at - t);
+  if (
+    !h.manual &&
+    abs(b.omega) > 0.045 &&
+    remain > 0.24 &&
+    remain < 0.6 &&
+    t >= (h.trimAfter ?? 0)
+  ) {
+    h.trimAfter = t + 0.1;
+    const pose = advance(b, remain);
+    const better = solve(pose, g, C.rows, {
+      reserve: max(
+        touchdown + dynamicGuard,
+        confirm(pose, g, h.row, h.plan.heading) + 0.014,
+      ),
+    });
+    if (better && nearest(better, b, h)) {
+      const next = gripTarget(better.heading, grip.q);
+      if (
+        max(
+          travelTime(head, better.heading),
+          travelTime(grip, next),
+          capSpeed(s, better) / 13000,
+        ) +
+          0.15 <=
+        remain
+      ) {
+        h.plan = { ...better, g, at: h.plan.at };
+        h.headTarget = better.heading;
+        h.gripGoal = next;
+        h.row = better.row;
+      }
+    }
+  }
+  const k = h.plan;
   const reserve = confirm(advance(b, remain), g, h.row, k.heading);
   h.reserve = reserve;
   // Recheck the measured motion at every command tick. While turning,
@@ -584,13 +651,17 @@ function tick(h, b, dt) {
   // When the cable stop precludes co-turning, let the upper cross first.
   // Draw down for upper clearance, then lift over the final fixed shaft.
   const crossing = h.headTarget < -PI / 2 + 0.015;
-  servo(head, h.headTarget, dt, b.alpha ?? 0, h.disabled);
+  const common = bridge(h, b.alpha ?? 0);
+  servo(head, h.headTarget, dt, b.alpha ?? 0, h.disabled, common);
   servo(
     grip,
-    h.closing < s.dur - 1e-9 || (crossing && head.q > -0.45) ? 0 : h.gripGoal,
+    (!h.earlyTurn && h.closing < s.dur - 1e-9) || (crossing && head.q > -0.45)
+      ? 0
+      : h.gripGoal,
     dt,
     b.alpha ?? 0,
     h.disabled,
+    common,
   );
   h.twist[0] = max(h.twist[0], abs(head.q));
   h.twist[1] = max(h.twist[1], abs(grip.q));
@@ -610,7 +681,7 @@ function tick(h, b, dt) {
     ctrl.next = Math.round(p.z * 2000) / 2000;
     const draw = h.plan && h.plan.at - t <= C.setup.span;
     const raise =
-      !draw && h.plan && t >= s.dur
+      !draw && h.plan && (h.earlyTurn || t >= s.dur)
         ? crossing && head.q - grip.q > -0.58
           ? -0.0035
           : 0.0025 * min(1, abs(grip.q) / 0.45)
@@ -625,7 +696,9 @@ function tick(h, b, dt) {
       (C.setup.ref - 0.395) * low +
       raise -
       (draw ? C.setup.draw : 0);
-    const upperRisk = h.lowHandoff && abs(sin(head.q - grip.q)) < 0.86;
+    const upperRisk =
+      (h.lowHandoff || (!draw && abs(p.pitch) > 0.075)) &&
+      abs(sin(head.q - grip.q)) < 0.86;
     const err =
       (upperRisk
         ? max(0.391, prior - 0.09 * max(0, abs(p.pitch) - 0.075))

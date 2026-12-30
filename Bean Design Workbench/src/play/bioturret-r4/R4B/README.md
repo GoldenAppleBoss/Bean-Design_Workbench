@@ -6,7 +6,7 @@
 
 ## Match play
 
-Open the [live R4B](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** drives a fresh match sequence. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) records the same simulation for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
+Open the [live R4B](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** collects two floor Seeds and fires at 2.175 m/s. Replay the [half-speed crossing](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=crossing) to see both exits. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) also offers the 0.62 m/s sweep for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
 
 ## Transfer drive
 
@@ -38,7 +38,7 @@ The angular lead calculation uses the offset pivot, robot velocity, estimated re
 | [Bench sweep](feed/rotated-tests.mjs) | 1,444 releases. The receiver uses the shorter symmetric turn for each integer heading from −180° through +180°. |
 | [Driving sweep](aim/trace2/crossings.csv) | 1,444/1,444 crossings at 1.2 m/s. Every integer chassis heading, both masses and both layer cases. Minimum rim clearance 79.08 mm. Minimum upper and lower roller gaps during hold were 5.28 and 2.33 mm. |
 | [Moving offsets](aim/trace2/offset-turn.json) | 24 forward, 24 reverse and 240 extra 3° samples scored. All eight direct-aim controls missed. |
-| [Chrome trial](aim/evidence/check.json) | 1.8 m/s with 19.2° lead scored by 135 mm. Direct aim missed by 2 mm. |
+| [Chrome trial](aim/evidence/check.json) | 2.175 m/s with 23.0° lead scored with 128 mm clearance. Direct aim missed by 3 mm. |
 | [Viewer](viewer/evidence/results.json) | 361 slider angles rendered. Selection, section, mobile layout, transfer replay and STEP reconstruction passed. |
 | [Assembly references](cad/references-final.json) | 2,437 occurrences including six assembly nodes. No duplicate or unresolved definitions. STEP inventories counted 401 fixed and 569 yaw solids. |
 | [Deployed yaw sweep](audit/orbits.json) | Circular mesh bands against the chassis and other stage, open guides, rolling interfaces excluded. Clipping the two flagged miters to the intake motor height leaves over 5 mm. This screen excludes collisions within a rigid group. |

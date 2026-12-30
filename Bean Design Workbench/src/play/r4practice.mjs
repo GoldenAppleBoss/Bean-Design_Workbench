@@ -72,12 +72,41 @@ export function lane(
     const v = b.mouth === 1 ? forward : 0;
     return {
       intake: !cross,
-      x: (cross ? side * speed : c * v) / b.speed,
-      y: cross ? 0 : (s * v) / b.speed,
+      x: (cross ? side * speed : c * v) / b.m.speed,
+      y: cross ? 0 : (s * v) / b.m.speed,
       hood: cross,
       score: cross,
       special: count++ === 0 || (blue && count === 2),
     };
   }
   return { b, r, ids, control };
+}
+
+// A driver trace for the half-speed test, separate from live controls.
+// Only the initial lane setup places bodies. Feed stays pressed through
+// both shots. The optional lane change rotates the stick at constant throw.
+export function crossing(m, slot = 0, weave = false) {
+  const b = m.bots[slot],
+    side = b.team === 1 ? -1 : 1;
+  const run = lane(m, {
+    slot,
+    speed: b.m.speed / 2,
+    degrees: side === 1 ? 17 : -163,
+    dx: -3.94,
+    dy: -1.24,
+  });
+  let start;
+  function control() {
+    const u = run.control();
+    if (!u.score) return u;
+    const clock = run.r.h.clock;
+    start ??= clock;
+    const t = (clock - start - 1.965) / 0.635;
+    const steer = weave && t >= 0 && t <= 1 ? -45 * sin(t * 2 * PI) : 0;
+    const angle = ((20 + steer) * PI) / 180;
+    u.x = side * 0.5 * cos(angle);
+    u.y = side * 0.5 * sin(angle);
+    return u;
+  }
+  return { ...run, control };
 }

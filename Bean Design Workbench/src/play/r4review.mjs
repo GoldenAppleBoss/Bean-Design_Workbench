@@ -1,7 +1,7 @@
 // R4B CAD transport. Run a fresh Playground match for each selected heading,
 // then sample immutable copies of the match state without advancing on seek.
 import { Match, lineup } from "./engine.mjs";
-import { lane } from "./r4practice.mjs";
+import { crossing, lane } from "./r4practice.mjs";
 import { parkYaw, rotationFor } from "./r4/launcher.mjs";
 import { barnPose } from "./bio-barn.mjs";
 import { Quaternion, Euler } from "three";
@@ -151,7 +151,8 @@ export function recordLane(degrees, slot = 0) {
   slots[slot].id = "bioturret-r4";
   const m = new Match("beforecore", slots, 1833, [], 1);
   try {
-    const { b, r, ids, control } = lane(m, { degrees, slot });
+    const { b, r, ids, control } =
+      degrees === null ? crossing(m, slot) : lane(m, { degrees, slot });
     const frames = [snapshot(m, b, ids)];
     const phases = [];
     let phase;
@@ -196,7 +197,9 @@ export function recordLane(degrees, slot = 0) {
       b.hits +
       " of 2 hits. " +
       (b.hits === 2
-        ? "Both shots used the same turret controller."
+        ? "Release speeds in m/s — " +
+          r.shots.map((q) => q.exitSpeed.toFixed(3)).join(" and ") +
+          "."
         : r.h.reason);
     return {
       frames,
@@ -236,7 +239,7 @@ export function r4Review(b) {
     },
     readout() {
       return [
-        ["Speed", frame.speed.toFixed(2) + " m/s"],
+        ["Speed", frame.speed.toFixed(3) + " m/s"],
         ["Launcher", (b.turretYaw / rad).toFixed(1) + "°"],
         ["Held", String(frame.held)],
         ["Hits", frame.hits + "/2"],
@@ -248,6 +251,19 @@ export function r4Review(b) {
       "The two-Seed run records the Playground lane from the floor to the Silo at 60 Hz. The camera follows the chassis. Change the starting heading to rerun the match. Intake folding and the Barn climb are unloaded motion previews.",
     runs: [
       pair,
+      {
+        ...pair,
+        id: "crossing",
+        r4Lane: false,
+        seedTest: false,
+        title: "Two Seeds at half speed",
+        stepsFor() {
+          return record(null).phases;
+        },
+        sample(t) {
+          return pair.sample(t, { angle: null });
+        },
+      },
       {
         id: "fold",
         title: "Intake fold",

@@ -1,6 +1,6 @@
 # BioTurret R4B moving shot
 
-Open [the driver trial](../../../../../dist/play/bioturret-r4/moving/index.html). Hold D to drive east, tap Z to prefire and hold Space to request a feed. Maintain a steady speed through release. Select Direct control and repeat to see the effect of removing lead. WASD drives, J/L turns, Shift increases speed and R resets. The corresponding Xbox inputs are left stick, right stick, B to prefire, RT to feed and Y to reset.
+Open [the driver trial](../../../../../dist/play/bioturret-r4/moving/index.html). Hold D to drive east, tap Z to prefire and hold Space to request a feed. Maintain a steady speed through release. Select Direct control and repeat to see the effect of removing lead. WASD drives, J/L turns, Shift increases the drive setting from 2.175 to 4.35 m/s and R resets. The corresponding Xbox inputs are left stick, right stick, B to prefire, RT to feed and Y to reset.
 
 The trial uses one preloaded Seed on a schematic Before Core field. It starts at the terminal state of a simulated lower feed, integrates 0.50 s of jaw closure, then hands the live state to the driver. Acceleration and rotation continue acting on the held piece. Pressing feed never reinitializes the Seed. The driver chooses the path. There is no automatic pickup, return-to-home, opponent avoidance or multi-Seed sequence in this bench.
 
@@ -24,7 +24,7 @@ The [live exercise](live-arena.mjs) initializes one Seed for [the current launch
 | [Moving offsets](trace2/offset.json) | 24 hits at ±5, ±10 and ±18 mm, both masses and layers at 1.2 m/s. Minimum lower separation 1.16 mm. Peak jaw load 9.29 N and power 0.543 W. |
 | [Reverse and angular offsets](trace2/offset-turn.json) | 24 hits crossing at −2 m/s and 240 hits at 1.2 m/s with ±10 mm at 3° intervals for 200 g L1. The latter has only 0.739 mm minimum modeled lower clearance. |
 | [Controls](trace2/report.json) | 16 hits on stationary and translating cases through 3 m/s. Eight direct-aim controls missed. The two-mass drive tests also missed without lead. |
-| [Chrome keyboard run](evidence/check.json) | Leading scored at 1.80 m/s with 147 mm margin. Direct aiming missed. Manual timing can change the selected shot. |
+| [Chrome keyboard run](evidence/check.json) | Leading scored at 2.175 m/s with 128 mm margin. Direct aiming missed. Manual timing can change the selected shot. |
 | [Acceleration](trace2/acceleration.json) | Both masses scored after a seated 4.2 m/s² ramp and a separate 1.2 m/s² ramp after ready. Starting the first ramp before seating tripped clearance protection. |
 
 The 6 V REV drive model uses 0.549 N·m stall, 24.35 rad/s free speed, 2.9 A stall and estimated 90% transmission efficiency. Two 3-inch yaw tires run at 4.167:1. A modeled 20 N preload and 0.55 friction cap the delivered torque at 1.746 N·m before motor droop. In the heading sweep the peak commanded head and grip torques were 1.260 and 0.735 N·m. Peak estimated current was 9.48 A for the two yaw and four transfer drives only.

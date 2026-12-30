@@ -95,14 +95,14 @@ function draw(){
  }
  const set=(id,str)=>{if(el(id).textContent!==str)el(id).textContent=str}
  const degrees=x=>(x*180/PI).toFixed(1)+'°'
- set('drive',hypot(b.vx,b.vy).toFixed(2)+' m/s')
+ set('drive',hypot(b.vx,b.vy).toFixed(3)+' m/s')
  const aim=h.fire??h.lastFire??h.plan
  set('head',degrees(h.head.q));set('lead',aim?degrees(aim.lead):'—')
  set('delay',w.rtDelay?Math.round(1e3*w.rtDelay)+' ms':'—')
  set('margin',Number.isFinite(w.flight?.margin)?Math.floor(w.flight.margin*1000)+' mm':'—')
  set('rpm',[1,0].map(i=>Math.round(h.s.motors[i].w*30/PI)).join(' / '))
  set('msg',h.reason)
- set('flight',w.flight?'Fed at '+hypot(h.lastFire.pose.vx,h.lastFire.pose.vy).toFixed(2)+' m/s · Flight '+Math.round(w.flight.age*1000)+' ms · '+w.flight.z.toFixed(2)+' m high':'Hub to port '+reach.toFixed(2)+' m · '+Math.round(1e3*w.mass)+' g')
+ set('flight',w.flight?'Fed at '+hypot(h.lastFire.pose.vx,h.lastFire.pose.vy).toFixed(3)+' m/s · Flight '+Math.round(w.flight.age*1000)+' ms · '+w.flight.z.toFixed(2)+' m high':'Hub to port '+reach.toFixed(2)+' m · '+Math.round(1e3*w.mass)+' g')
  el('arm').classList.toggle('on',primed)
  el('led').classList.toggle('ready',h.ready||w.result==='hit')
 }

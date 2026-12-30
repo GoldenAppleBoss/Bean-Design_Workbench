@@ -359,11 +359,40 @@ function integrate(s, ctl, out) {
   if (s.activeGrip) sensor(s, lead);
   const candidate = lead?.z > 0.364 && lead.x < 0 ? second : lead;
   const queue = !open || (!!second && candidate === second);
+  // While still collecting, register the leading Seed on the powered bed.
+  // Keep the pair separated during the transition from pickup to strafe.
+  // Release by elapsed belt time, independent of chassis commands or aim.
+  if (
+    ctl.intake &&
+    !queue &&
+    candidate &&
+    candidate.x < 0.38 &&
+    candidate.x > 0.11 &&
+    !s.activeGrip
+  )
+    candidate.indexTime ??= s.time;
+  const settle =
+    !queue && candidate && !s.activeGrip && s.time - candidate.indexTime < 0.35;
   let target = ctl.intake ? 4.65 / F : 0;
   if (candidate) {
-    const distance = candidate.x - 0.159;
+    // Advance only the independent belts while the empty jaw returns.
+    // Keep the grip drives with the turret until it is open and aligned.
+    const recovering =
+      queue &&
+      !second &&
+      !ctl.reverse &&
+      !s.disabled &&
+      ctl.recoveryGrip &&
+      abs(candidate.yaw) < 0.15 &&
+      abs(candidate.y) < 0.012;
+    const nearZero =
+      recovering &&
+      abs(ctl.recoveryGrip.q) < 0.165 &&
+      abs(ctl.recoveryGrip.v) < 2.4;
+    const stop = !recovering ? 0.159 : nearZero ? -0.127 : 0.058;
+    const distance = candidate.x - stop;
     if (candidate.x > 0.38) target = 4.65 / F;
-    else if (queue)
+    else if (queue || settle)
       target =
         clip(distance * 15, -0.4, min(3.25, sqrt(max(0, 40 * distance)))) / F;
     else target = min(3.25, sqrt(F * F + 40 * max(0, candidate.x - 0.115))) / F;

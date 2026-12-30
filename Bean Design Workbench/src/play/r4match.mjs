@@ -117,11 +117,12 @@ function solve(f, duration, bars) {
 function release(match, b, f, remaining) {
   const { h, shots } = b.r4,
     id = f.fieldId;
+  const atExit = chassis(b, dt - remaining - f.remaining);
   const record = {
     id,
     time: h.clock - f.remaining,
     speed: hypot(h.lastFire.pose.vx, h.lastFire.pose.vy),
-    exitSpeed: hypot(b.vx, b.vy),
+    exitSpeed: hypot(atExit.vx, atExit.vy),
     heading: f.heading,
     feedYaw: h.lastFire.heading,
     angularSpeed: h.lastFire.pose.omega,
@@ -344,16 +345,12 @@ export class R4Match extends TurretMatch {
       r.trigger = !!u.score && !r.reverse;
       b.collecting = !!u.intake && !u.fold && b.load < 2;
       b.mouthTo = b.collecting || r.reverse ? 1 : 0;
-      const v = (b.speed * (u.speed ?? 1)) / max(1, hypot(u.x || 0, u.y || 0));
+      // Station speed scales the AI. A human gets the robot rating at every station.
+      const v =
+        (b.m.speed * (u.speed ?? 1)) / max(1, hypot(u.x || 0, u.y || 0));
       b.requestX = (u.x || 0) * v;
       b.requestY = (u.y || 0) * v;
-      // While requesting a shot, meter a full stick (or digital J/L) to
-      // a trackable turn rate. Releasing feed restores full evasive yaw.
-      // Never clamp measured speed, including rotation from contact.
-      const turn = u.turn || 0;
-      const steering = r.follow?.steering ?? 0.095;
-      b.stickRate =
-        r.trigger && b.load ? max(-steering, min(steering, turn)) : turn;
+      b.stickRate = u.turn || 0;
       if (u.special) r.side = r.side === 1 ? -1 : r.side === -1 ? 0 : 1;
     } else if (b.load) {
       const { p } = this.goal(b, false, false);
@@ -431,57 +428,32 @@ export class R4Match extends TurretMatch {
         return hypot(x + t * v, y + t * w) < reach + 0.035;
       })
     );
-    if (!r.trigger || !b.load) r.pressure = 0;
-    if (r.traffic) {
-      r.pressure = (r.pressure || 0) + dt;
-      r.trigger = false;
-    }
+    // A sliding bumper can briefly leave the projected contact box.
+    // Require six clear ticks before committing. Never brake the chassis.
+    if (r.traffic) r.safeAfter = h.clock + 0.1;
+    if (r.traffic || h.clock < (r.safeAfter ?? 0)) r.trigger = false;
     if (r.pickup.seeds.some((p) => p.x > 0.28)) b.mouthTo = 1;
-    // Limit commanded driving speed, never the measured speed or the Seed.
-    // Plan a rolling second shot from the live velocity across the port.
-    // Only pace a held pair. Letting go, reversing or retargeting gives
-    // steering back immediately. The drive still has to brake under load.
-    const pace = r.follow;
-    if (
-      pace &&
-      (!b.live ||
-        !u.score ||
-        r.reverse ||
-        !b.load ||
-        pace.g !== r.target ||
-        b.requestX * pace.x + b.requestY * pace.y < 0)
-    )
-      r.follow = null;
-    const maxDrive = r.reverse
-      ? 0.25
-      : b.mouthTo
-        ? b.mouth === 1
-          ? 1.15
-          : 0.65
-        : !b.live || u.score || h.fire
-          ? (r.follow?.limit ?? 1.8)
-          : b.speed;
-    const k = min(1, maxDrive / max(1e-9, hypot(b.requestX, b.requestY)));
-    b.requestX *= k;
-    b.requestY *= k;
-    if (b.load) {
-      const dx = b.requestX - b.vx,
-        dy = b.requestY - b.vy;
-      const gain = min(1, (dt * 2.2) / max(1e-9, hypot(dx, dy)));
-      b.requestX = b.vx + gain * dx;
-      b.requestY = b.vy + gain * dy;
-    }
-    // The swerve can yaw faster than either rotating stage. After a shot
-    // let the empty head brake away from a cable stop before a sharp turn.
-    // Limit only the commanded motion, never actual angular velocity.
-    if (!b.load && (!r.prime || !b.collecting)) {
-      const spare =
-        PI - max(abs(h.head.q), abs(h.grip.q), abs(h.head.q - h.grip.q));
-      const factor = min(1, max(0, (spare - 0.42) / 0.6));
-      if (b.stickRate != null) b.stickRate *= factor;
-      else if (factor < 1)
-        b.requestYaw =
-          Math.sign(b.requestYaw) * min(abs(b.requestYaw), 0.45 * factor);
+    // Only the autonomous route planner chooses a cruise speed. Driver
+    // commands go directly to the shared finite-force swerve dynamics.
+    if (!b.live) {
+      const cruise = b.mouthTo ? (b.mouth === 1 ? 1.15 : 0.65) : 1.8;
+      const k = min(1, cruise / max(1e-9, hypot(b.requestX, b.requestY)));
+      b.requestX *= k;
+      b.requestY *= k;
+      if (b.load) {
+        const dx = b.requestX - b.vx,
+          dy = b.requestY - b.vy;
+        const gain = min(1, (dt * 2.2) / max(1e-9, hypot(dx, dy)));
+        b.requestX = b.vx + gain * dx;
+        b.requestY = b.vy + gain * dy;
+      } else if (!r.prime || !b.collecting) {
+        const spare =
+          PI - max(abs(h.head.q), abs(h.grip.q), abs(h.head.q - h.grip.q));
+        const factor = min(1, max(0, (spare - 0.42) / 0.6));
+        if (factor < 1)
+          b.requestYaw =
+            Math.sign(b.requestYaw) * min(abs(b.requestYaw), 0.45 * factor);
+      }
     }
     const next = travel(r.intake, b.mouthTo, dt / 0.9);
     const blocked =
@@ -526,6 +498,7 @@ export class R4Match extends TurretMatch {
         const active = pickup.activeGrip;
         const { received, ejected } = stepPickup(pickup, sub, {
           canLoad: h.canLoad && !disabled,
+          recoveryGrip: !h.p && h.openTime != null && !r.park ? h.grip : null,
           intake: !disabled && b.mouth === 1 && !!b.mouthTo,
           reverse: !disabled && r.reverse,
           disabled,
@@ -550,39 +523,6 @@ export class R4Match extends TurretMatch {
         });
         if (f) {
           release(this, b, f, (1 - i) * sub);
-          if (
-            b.live &&
-            r.trigger &&
-            pickup.seeds.length &&
-            (hypot(b.vx, b.vy) > 1.15 || abs(b.omega) > 0.18)
-          ) {
-            const g = r.target,
-              nx = -sin(g.normal),
-              ny = cos(g.normal);
-            const lateral = (b.x - g.x) * nx + (b.y - g.y) * ny;
-            const cross = b.vx * nx + b.vy * ny;
-            // Budget the reload and lead interval, leaving roughly one
-            // metre of lateral offset at the far side of the aperture.
-            const distance = 0.9 - Math.sign(cross) * lateral;
-            const factor = min(
-              1,
-              max(0, distance) / max(0.001, 2.8 * abs(cross)),
-            );
-            // A delayed pair or a fast crossing has less room for the
-            // re-opening receiver. Retain translational control and just
-            // trim the yaw demand for that pair after sustained pressure.
-            const delayed = r.pressure > 0.25;
-            const speed = hypot(b.vx, b.vy);
-            const floor = delayed || speed > 1.15 ? 0.45 : 0.65;
-            r.follow = {
-              g,
-              x: b.vx,
-              y: b.vy,
-              steering: delayed ? 0.045 : 0.055,
-              limit: min(1.8, max(floor, speed * factor)),
-            };
-            r.pressure = 0;
-          }
           if (!pickup.seeds.length) {
             b.cycles++;
             b.batch = false;
