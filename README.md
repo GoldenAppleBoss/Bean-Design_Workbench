@@ -54,8 +54,8 @@ Open **Settings** from the gear in the top bar or the welcome screen. Changes sa
 
 Open **Playground**, pick a game and select a station button in the lineup or use the **Watch AI** menu. Click **Start match**. Your robot follows its autonomous route before you take over in teleop. Open **Controls** for the selected game. For a short drill, choose **Driver practice** from Welcome or Settings.
 
-- **Physics on** uses detailed mechanism and game-piece solvers. Use it to investigate a design or run new season projections.
-- **Physics off** keeps live driving, six-robot matches, practice, scoring and the referee. Chassis contacts run at 60 Hz. Mechanisms use timed animation and game pieces follow simplified paths. Rebounds, indirect contacts and handling are approximate. CAD studies use animated poses or recorded trajectories. The separate **Simulation** page plays eight saved field runs across five games. **Drive match** opens Playground with the selected robot.
+- **Physics on** uses detailed mechanism and game-piece solvers. Use it to investigate a design.
+- **Physics off** keeps live driving, six-robot matches, practice, scoring and the referee. Chassis contacts run at 60 Hz. Mechanisms use timed animation and game pieces follow simplified paths. Rebounds, indirect contacts and handling are approximate. CAD studies use animated poses or recorded trajectories. Simulation works in either mode. Use Field replays to review recorded matches.
 
 A hold warning appears after 1.5 seconds of continuous restraint. The same popup shows the time remaining before the game's call. Move at least 6 ft (1.83 m) away, measured between the nearest points on the two robots’ bumpers. The clearing countdown starts only once you leave that zone. Stay out for 1.5 seconds. Crossing back in cancels the partial clear and resumes the hold count.
 
@@ -68,3 +68,13 @@ Choose **How it works** to start an agent brief. Supply the official manual and 
 The Workbench keeps saved work in the current browser. Export a backup before changing devices. Use **Help → Welcome** to return to the examples or **Start guided tour** to follow the full workflow.
 
 [Workbench documentation](Bean%20Design%20Workbench/README.md) · [CAD evidence and independent review](Bean%20Design%20Workbench/CAD-EVIDENCE.md)
+
+## Forecast a PCH season
+
+Open **Simulation**, select the game and design, then choose two visits and run the forecast. Onyx includes 18 physical Crystal Caverns matches. Other designs run a one-time physical benchmark, even with animated driving enabled. Each seed tests five scoring cubes and then replaces one scorer with a moderate or strong defender. Trial results stay in this browser and can be replaced under Robot performance. The cubes use generic game action templates for scoring and defense. No future team is assigned CAD.
+
+Review **Cube trials** for raw outcomes, **Matchups** for partner and opposition percentiles and **Compare** for the same qualification schedules across designs. Choose the same robot to compare edited performance against its tested baseline. Export JSON to keep the inputs, history, raw trials and season outcomes.
+
+These are hypothetical 2027 scenarios. Two seasons of local EPA percentiles inform strength draws, with 2026 field sizes, assumed development, approximate scoring and a points-only DCMP cutoff. Interpret differences against the same assumptions. More simulations cannot resolve uncertainty about next season.
+
+From the Workbench source directory run `node src/play/forecast-checks.mjs` for regression checks. Run `node src/play/forecast-benchmark.mjs` to reproduce the Onyx reference on stdout. Retest when changing the robot, field or controllers.

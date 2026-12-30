@@ -1,0 +1,359 @@
+{
+  "strata": {
+    "name": "Onyx v27 · Preview",
+    "game": "crystal",
+    "speed": 4.978,
+    "cap": 1,
+    "type": "crystal"
+  },
+  "sounder": {
+    "name": "Sounder",
+    "game": "crystal",
+    "speed": 4.77,
+    "cap": 1,
+    "type": "crystal"
+  },
+  "biobean": {
+    "name": "BioBean v6.7",
+    "game": "beforecore",
+    "speed": 4.511,
+    "cap": 2,
+    "type": "seed"
+  },
+  "bioturret-r4": {
+    "name": "BioTurret R4F",
+    "game": "beforecore",
+    "speed": 4.35,
+    "cap": 2,
+    "type": "seed"
+  },
+  "bioturret": {
+    "name": "BioTurret R2",
+    "game": "beforecore",
+    "speed": 4.511,
+    "cap": 2,
+    "type": "seed"
+  },
+  "bioturret-fixed": {
+    "name": "BioTurret R2 · Fixed",
+    "game": "beforecore",
+    "speed": 4.511,
+    "cap": 2,
+    "type": "seed"
+  },
+  "summit": {
+    "name": "Lowline Summit H",
+    "game": "heist",
+    "speed": 4.978,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "h2": {
+    "name": "Lowline H2",
+    "game": "heist",
+    "speed": 4.874,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "hopper": {
+    "name": "Lowline H",
+    "game": "heist",
+    "speed": 5.289,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "secure": {
+    "name": "Lowline C2",
+    "game": "heist",
+    "speed": 4.77,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "climb": {
+    "name": "Lowline C",
+    "game": "heist",
+    "speed": 4.666,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "park": {
+    "name": "Lowline S",
+    "game": "heist",
+    "speed": 5.081,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "low": {
+    "name": "Lowline",
+    "game": "heist",
+    "speed": 5.081,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "relay": {
+    "name": "Relay",
+    "game": "heist",
+    "speed": 4.459,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "chopshop": {
+    "name": "254 · CHOPSHOP",
+    "game": "heist",
+    "speed": 3.3528,
+    "cap": 4,
+    "type": "bubble"
+  },
+  "mystic": {
+    "name": "Mystic",
+    "game": "heist",
+    "speed": 4.459,
+    "cap": 6,
+    "type": "bubble"
+  },
+  "captain": {
+    "name": "Commander",
+    "game": "heist",
+    "speed": 3.837,
+    "cap": 3,
+    "type": "panel"
+  },
+  "hybrid": {
+    "name": "Gadgeteer",
+    "game": "heist",
+    "speed": 4.615,
+    "cap": 4,
+    "type": "bubble"
+  },
+  "dumper": {
+    "name": "Dumper F3",
+    "game": "rebuilt",
+    "speed": 4.572,
+    "cap": 52,
+    "type": "fuel"
+  },
+  "manta": {
+    "name": "6328 · Manta",
+    "game": "reef",
+    "speed": 5.081,
+    "cap": 1,
+    "type": "coral"
+  },
+  "kit25": {
+    "name": "2025 KitBot",
+    "game": "reef",
+    "speed": 3.422,
+    "cap": 1,
+    "type": "coral"
+  },
+  "darwin": {
+    "name": "6328 · Darwin",
+    "game": "rebuilt",
+    "speed": 5.081,
+    "cap": 36,
+    "type": "fuel"
+  },
+  "kit26": {
+    "name": "2026 KitBot",
+    "game": "rebuilt",
+    "speed": 3.474,
+    "cap": 15,
+    "type": "fuel"
+  },
+  "remy": {
+    "name": "8324 · Remy",
+    "game": "rebuilt",
+    "speed": 4.915,
+    "cap": 32,
+    "type": "fuel"
+  },
+  "note": {
+    "name": "8324 · 16th Note (practice)",
+    "game": "rebuilt",
+    "speed": 3.712,
+    "cap": 1,
+    "type": "fuel"
+  },
+  "coral": {
+    "name": "Coral specialist",
+    "game": "reef",
+    "speed": 4.77,
+    "cap": 1,
+    "type": "coral"
+  },
+  "algae": {
+    "name": "Algae specialist",
+    "game": "reef",
+    "speed": 4.77,
+    "cap": 1,
+    "type": "algae"
+  },
+  "flex": {
+    "name": "All-rounder",
+    "game": "reef",
+    "speed": 4.563,
+    "cap": 1,
+    "type": "coral"
+  },
+  "shooter": {
+    "name": "Turret bot",
+    "game": "rebuilt",
+    "speed": 4.666,
+    "cap": 23,
+    "type": "fuel"
+  },
+  "runner": {
+    "name": "Cycler",
+    "game": "rebuilt",
+    "speed": 5.081,
+    "cap": 32,
+    "type": "fuel"
+  },
+  "tower": {
+    "name": "Climb specialist",
+    "game": "rebuilt",
+    "speed": 4.459,
+    "cap": 12,
+    "type": "fuel"
+  },
+  "citrus25": {
+    "name": "1678 · SubLime · Beta",
+    "game": "reef",
+    "speed": 5.91,
+    "cap": 1,
+    "type": "coral"
+  },
+  "baja25": {
+    "name": "3467 · Baja",
+    "game": "reef",
+    "speed": 4.49,
+    "cap": 1,
+    "type": "coral"
+  },
+  "op25": {
+    "name": "2056 · Lightning",
+    "game": "reef",
+    "speed": 4.572,
+    "cap": 1,
+    "type": "coral"
+  },
+  "spectre": {
+    "name": "2910 · Spectre",
+    "game": "reef",
+    "speed": 4.8,
+    "cap": 1,
+    "type": "coral"
+  },
+  "aurelia": {
+    "name": "1323 · Aurelia",
+    "game": "reef",
+    "speed": 4.907,
+    "cap": 1,
+    "type": "coral"
+  },
+  "firefly": {
+    "name": "118 · Firefly",
+    "game": "reef",
+    "speed": 4.68,
+    "cap": 1,
+    "type": "coral"
+  },
+  "bread25": {
+    "name": "5940 · Taiyaki",
+    "game": "reef",
+    "speed": 4.88,
+    "cap": 1,
+    "type": "coral"
+  },
+  "undertow": {
+    "name": "254 · Undertow",
+    "game": "reef",
+    "speed": 4.023,
+    "cap": 1,
+    "type": "coral"
+  },
+  "daisy25": {
+    "name": "341 · Miss Daisy XXIII",
+    "game": "reef",
+    "speed": 4.77,
+    "cap": 1,
+    "type": "coral"
+  },
+  "vortex25": {
+    "name": "4946 · Vortex",
+    "game": "reef",
+    "speed": 4.69,
+    "cap": 1,
+    "type": "coral"
+  },
+  "citrus26": {
+    "name": "1678 · Limestone · Comp",
+    "game": "rebuilt",
+    "speed": 4.39,
+    "cap": 78,
+    "type": "fuel"
+  },
+  "windup26": {
+    "name": "3467 · Perry the Platypus",
+    "game": "rebuilt",
+    "speed": 5.334,
+    "cap": 60,
+    "type": "fuel"
+  },
+  "ripcurrent": {
+    "name": "4414 · Ripcurrent",
+    "game": "rebuilt",
+    "speed": 4.76,
+    "cap": 100,
+    "type": "fuel"
+  },
+  "poofs26": {
+    "name": "254 · Overload",
+    "game": "rebuilt",
+    "speed": 3.81,
+    "cap": 70,
+    "type": "fuel"
+  },
+  "op26": {
+    "name": "2056 · Desperate Measures",
+    "game": "rebuilt",
+    "speed": 4.572,
+    "cap": 62,
+    "type": "fuel"
+  },
+  "reblitz": {
+    "name": "2910 · RE-BLITZ",
+    "game": "rebuilt",
+    "speed": 4.8,
+    "cap": 55,
+    "type": "fuel"
+  },
+  "omega26": {
+    "name": "9470 · Alpha Omega",
+    "game": "rebuilt",
+    "speed": 4.65,
+    "cap": 49,
+    "type": "fuel"
+  },
+  "downpour": {
+    "name": "6800 · Downpour · DCMP",
+    "game": "rebuilt",
+    "speed": 4.71,
+    "cap": 75,
+    "type": "fuel"
+  },
+  "bear26": {
+    "name": "2046 · Bearricade Mk.II",
+    "game": "rebuilt",
+    "speed": 4.52,
+    "cap": 78,
+    "type": "fuel"
+  },
+  "cyclone": {
+    "name": "1987 · Cyclone",
+    "game": "rebuilt",
+    "speed": 4.8,
+    "cap": 55,
+    "type": "fuel"
+  }
+}

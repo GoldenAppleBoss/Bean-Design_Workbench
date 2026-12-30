@@ -113,7 +113,7 @@ export function mountAnimation() {
   document.body.innerHTML = '<style>'+styles+'</style>'+`
     <div class="replay">
       <div class="bar">
-        <div><strong>Field replay</strong><small>Recorded motion · Physics off</small></div>
+        <div><strong>Field replay</strong><small>Recorded motion</small></div>
         <select id="recording" aria-label="Recording"></select>
         <a class="settings" id="drive" href="index.html">Drive match</a>
         <a class="settings" id="open-settings" href="../#settings">Settings</a>
@@ -232,7 +232,7 @@ export function mountAnimation() {
     $("drawing").setAttribute("aria-label", title(clip) + ". Overhead replay of six robots. Gold markers show groups of pieces and flights.");
     $("note").textContent = (fallback ? "Showing a sample lineup. " : "") +
       "Gold dots show groups of pieces and flights. " +
-      (simulation ? "Turn on physics for new season projections. Open Playground to drive in either mode." : "Open Playground to drive and score.");
+      (simulation ? "Open Simulation for season forecasts. Open Playground to drive in either mode." : "Open Playground to drive and score.");
     render();
   }
   $("recording").onchange = e => {

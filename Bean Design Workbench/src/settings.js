@@ -68,8 +68,8 @@ const WorkbenchSettings = (() => {
     const shadow=profile.shadows?profile.shadowSize+" px match shadows":"Match shadows off";
     host.querySelector("#pref-detail").textContent="CAD "+profile.cadPixelRatio+"×  ·  Field "+profile.pixelRatio+"×  ·  "+shadow+"  ·  Antialiasing "+(profile.antialias?"on":"off");
     host.querySelector("#pref-mode").textContent=p.physics?
-      "Drive with simulated mechanisms, test CAD motion and run new season simulations.":
-      "Drive full matches and practice with animated mechanisms. CAD uses animated poses and the season simulator shows recorded matches.";
+      "Drive with simulated mechanisms, test CAD motion and forecast seasons.":
+      "Drive full matches and practice with animated mechanisms. CAD uses animated poses and season forecasts remain available.";
     host.querySelector("#pref-mode-link").textContent="Open driver practice →";
   }
   function render() {

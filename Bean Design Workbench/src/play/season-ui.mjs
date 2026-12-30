@@ -1,805 +1,190 @@
-import { library, games } from "./engine.mjs";
-import { mean, physical, season, norms, bonuses } from "./season.mjs";
-if (typeof document === "undefined") {
-  self.onmessage = async ({ data: f }) => {
-    try {
-      postMessage({ sides: physical(f) });
-    } catch (e) {
-      postMessage({ error: e.message });
-    }
+import {games,models,priors,profile,forecast,sources,seats,defaults,fit} from "./forecast.mjs";
+
+if(typeof document==="undefined"){
+  self.onmessage=({data})=>{
+    try{postMessage({result:forecast(data,n=>postMessage({n}))})}
+    catch(error){postMessage({error:error.message})}
   };
-} else init();
-function init() {
-  // The embedded schedule follows the workbench, even while a job is running.
-  try {
-    const root = parent.document.documentElement;
-    const matchTheme = () => {
-      document.documentElement.dataset.theme =
-        root.dataset.theme || localStorage.getItem("bean.theme.v2") || "dark";
-    };
-    matchTheme();
-    if (parent !== window)
-      new MutationObserver(matchTheme).observe(root, {
-        attributes: true,
-        attributeFilter: ["data-theme"],
-      });
-  } catch {
-    document.documentElement.dataset.theme = "dark";
+}else queueMicrotask(start);
+
+const fmt=(x,d=1)=>Number(x).toFixed(d);
+const pct=x=>fmt(x*100,1)+"%";
+const signed=x=>(x>0?"+":"")+fmt(x);
+const avg=(r,key,d=1)=>r[key]?fmt(r[key].mean,d):"—";
+const band=r=>r?r.lo+"–"+r.hi:"—";
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>"<th>"+h+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>"<td>"+cell+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
+const $=id=>document.getElementById(id);
+const inputs=["auto","batch","cycle","accuracy","exit","uptime"];
+const rates=["accuracy","exit","uptime"];
+const titles=["Season","Matchups","Compare","Team history","Cube trials","Model"];
+function start(){
+  const theme=()=>document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||localStorage.getItem("bean.theme.v2")||"dark";
+  try{theme();if(parent!==window)new MutationObserver(theme).observe(parent.document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch{}
+  let worker,result,tab=0,metric="win",pressure=.55;
+  for(const [id,name] of Object.entries(games))$("game").add(new Option(name,id));
+  for(const key of ["first","second"]){
+    for(let i=1;i<=5;i++)$(key).add(new Option("Week "+i,i));
+    $(key).value=key==="first"?2:5;
   }
-  const $ = (s) => document.getElementById(s),
-    ids = ["game", "design", "first", "second", "seed", "rounds", "skill"];
-  const text = (s) =>
-    String(s)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;");
-  const n = (x) => Number(x).toFixed(1),
-    pct = (x) => Math.round(x * 100) + "%";
-  const options = (rows) =>
-    rows
-      .map(([id, name]) => `<option value="${id}">${text(name)}</option>`)
-      .join("");
-  const designs = (game) =>
-    Object.values(library)
-      .filter((m) => m.game === game)
-      .map((m) => [m.id, m.name]);
-  const fields = () =>
-    Object.fromEntries(
-      ids.map((k) => [
-        k,
-        k === "game" || k === "design" ? $(k).value : +$(k).value,
-      ]),
-    );
-  const save = (k, v) => {
-    try {
-      localStorage.setItem("bean.season." + k, JSON.stringify(v));
-    } catch {
-      $("notice").textContent =
-        "Browser storage is full. Export before leaving.";
-    }
-  };
-  const read = (k, d) => {
-    try {
-      return JSON.parse(localStorage.getItem("bean.season." + k)) ?? d;
-    } catch {
-      return d;
-    }
-  };
-  const cities = {
-    gagai: "Gainesville",
-    gagwi: "Gwinnett",
-    gasta: "Statesboro",
-    gadal: "Dalton",
-    gaalb: "Albany",
-    gacol: "Columbus",
-    gacmp: "District Championship",
-  };
-  function calibration() {
-    if (!["reef", "rebuilt"].includes(config.game)) return "";
-    const fmt = (a, b, d = 1) =>
-      a.toFixed(d) + " / <b>" + b.toFixed(d) + "</b>";
-    const p90 = (a) => a.sort((a, b) => a - b)[Math.floor(0.9 * a.length)];
-    const rows = norms(config.game).map(({ event, quals }, i) => {
-      const matches = state.events[i].matches.filter((f) => !f.pair);
-      const sides = matches.flatMap((f) => f.sides);
-      const ref = quals.filter((q) => q[2] != null);
-      const share = (k) =>
-        fmt(
-          mean(quals.map((q) => +!!(q[5] & (1 << k)))) * 100,
-          mean(sides.map((a) => +a.tasks[k])) * 100,
-        ) + "%";
-      return row(
-        [
-          '<a target="_blank" rel="noopener" href="https://www.thebluealliance.com/event/' +
-            event +
-            '">' +
-            event +
-            "</a>",
-          quals.length / 2 + " / <b>" + matches.length + "</b>",
-          fmt(mean(quals.map((q) => q[1])), mean(sides.map((a) => a.score))),
-          fmt(p90(quals.map((q) => q[1])), p90(sides.map((a) => a.score))),
-          fmt(mean(ref.map((q) => q[2])), mean(sides.map((a) => a.auto))),
-          fmt(
-            mean(
-              quals.map(
-                (q) => q[6] + [1, 2, 4].filter((bit) => bit & q[5]).length,
-              ),
-            ),
-            mean(sides.map((a) => a.rp)),
-            2,
-          ),
-          ...[0, 1, 2].map(share),
-        ],
-        i === week - 1 ? "focus" : "",
-      );
-    });
-    return panel(
-      "Qualification results · Historical / Simulated",
-      "<p>Each cell shows the published result followed by <b>this schedule</b>. Select an event to check its scores on The Blue Alliance. The last three columns show the share of alliances earning each bonus.</p>" +
-        table(
-          "Event|Matches|Mean score|90th pct.|Auto|RP avg|" +
-            bonuses[config.game].join("|"),
-          rows,
-        ) +
-        "<p>These are alliance averages, including projected and completed physics matches. The baseline uses completed PCH qualifications, with playoffs modeled separately. Missing scoring breakdowns are excluded from the auto mean. The historical column includes the original team 1833. In REBUILT, substituting a different robot can change the event average.</p>",
-    );
-  }
-  const tabs = [
-    "Overview",
-    "Rankings",
-    "Matches",
-    "Alliances",
-    "Playoffs",
-    "District",
-    "Compare",
-    "Calibration",
-  ];
-  let config,
-    cache,
-    state,
-    week,
-    tab = "Overview",
-    focus = 1833,
-    filter = "all",
-    compare,
-    busy = false,
-    worker,
-    queue,
-    historyKey;
-  const model = (id) => text(library[id].name);
-  const name = (w) => cities[norms(config.game)[w - 1].event.slice(4)];
-  const event = () => state.events[week - 1],
-    team = (id) => state.teams.find((t) => t.num === id);
-  const title = (w) => (w === 6 ? "PCH" : "Week " + w) + " · " + name(w);
-  const num = (id) =>
-    `<button class="link ${id === 1833 ? "bean" : ""}" data-team="${id}">${id === 1833 ? "1833" : id}</button>`;
-  const row = (a, cls = "") =>
-    `<tr class="${cls}">${a.map((v) => `<td>${v}</td>`).join("")}</tr>`;
-  const table = (labels, rows) =>
-    `<div class="scroll"><table><thead><tr>${labels
-      .split("|")
-      .map((h) => `<th>${h}</th>`)
-      .join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-  const panel = (h, b) => `<div class="panel"><h2>${h}</h2>${b}</div>`;
-  const metrics = (list) =>
-    `<div class="metrics">${list.map(([k, v]) => `<div class="metric"><small>${k}</small><strong>${v}</strong></div>`).join("")}</div>`;
-  const meter = (x) =>
-    `<span class="track"><i style="width:${pct(x)}"></i></span>${pct(x)}`;
-  const record = (r) => [r.won, r.lost, r.tied].join("–");
-  const summary = (r) => [
-    r.rank,
-    num(r.n),
-    r.avg.toFixed(2),
-    record(r),
-    n(r.epa),
-  ];
-  function leaderboard(e, limit) {
-    return table(
-      "Rank|Team|RP avg|W–L–T|Sim EPA" +
-        (limit
-          ? ""
-          : "|Auto avg|End avg|" +
-            bonuses[config.game].join("|") +
-            "|Alliance|Pts"),
-      e.ranks
-        .filter((r) => !limit || r.rank <= 6 || r.n === 1833)
-        .map((r) =>
-          row(
-            [
-              ...summary(r),
-              ...(limit
-                ? []
-                : [
-                    n(r.auto / config.rounds),
-                    n(r.end / config.rounds),
-                    ...r.bonus,
-                    r.alliance || "—",
-                    r.dp,
-                  ]),
-            ],
-            r.n === 1833 ? "focus" : "",
-          ),
-        ),
-    );
-  }
-  function chart(t) {
-    const series = t.profile.map((p) => p.epa),
-      base = norms(config.game).map(
-        (o) =>
-          mean(o.sample.map((x) => x[0])) *
-          (config.game === "beforecore"
-            ? 0.45
-            : config.game === "heist"
-              ? 1.1
-              : 1),
-      );
-    const top =
-      Math.ceil(
-        Math.max(...series, ...base, ...t.played.map((r) => r.epa)) / 10,
-      ) * 10;
-    const x = (i) => 38 + 78 * i,
-      y = (v) => 156 - (v / top) * 135;
-    const line = (a, color) =>
-      `<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" points="${a.map((p, i) => x(i) + "," + y(p)).join(" ")}"/>`;
-    return `<svg viewBox="0 0 458 194" role="img" aria-label="Weekly EPA forecast against the district mean and simulated results">
-  ${[0, 0.5, 1].map((i) => `<path d="M38 ${y(i * top)}H448" stroke="#dfe7f0"/><text x="4" y="${4 + y(i * top)}" font-size="11" fill="#506681">${i * top}</text>`).join("")}
-  ${line(base, "#98aabe")}${line(series, "#0d8069")}
-  ${series.map((p, i) => `<text x="${x(i)}" y="180" font-size="11" fill="#506681" text-anchor="middle">${i === 5 ? "DCMP" : "W" + (i + 1)}</text><circle cx="${x(i)}" cy="${y(p)}" r="4" fill="#0d8069"/>`).join("")}
-  ${t.played.map((r) => `<circle cx="${x(r.w - 1)}" cy="${y(r.epa)}" r="5" fill="#2b6bd5" stroke="white"><title>${n(r.epa)} pts</title></circle>`).join("")}</svg>
-  <small>Green · output forecast &nbsp; Gray · field mean &nbsp; Blue · simulated contribution</small>`;
-  }
-  function matchList(list) {
-    return table(
-      "Match|Red alliance|Blue alliance|Red|Blue|RP|Source|Review",
-      list.map((f) => {
-        const side = (i) =>
-          f.nums
-            .slice(i, i + 3)
-            .map(
-              (n) =>
-                num(n) +
-                (f.surrogates.includes(n)
-                  ? '<sup title="Surrogate · no ranking credit">S</sup>'
-                  : ""),
-            )
-            .join(" ");
-        const score = (i) =>
-          `<span class="${i ? "blue" : "red"}">${f.win === i ? "<b>" : ""}${f.sides[i].score}${f.win === i ? "</b>" : ""}</span>`;
-        return row(
-          [
-            `<button class="link" data-detail="${f.label}">${f.label}</button>` +
-              (f.pair ? " · " + f.pair.join(" v ") : ""),
-            side(0),
-            side(3),
-            score(0),
-            score(1),
-            f.pair ? "—" : f.sides.map((a) => a.rp).join(" / "),
-            f.physics ? '<span class="tag">Physics</span>' : "Estimate",
-            `<button class="link" data-watch="${f.label}">Watch</button> ${f.physics ? "" : '<button class="link" data-one="' + f.label + '">Run</button>'}`,
-          ],
-          f.nums.includes(1833) ? "focus" : "",
-        );
-      }),
-    );
-  }
-  function designPanel(f) {
-    const side = f.sides.find((a) => a.design);
-    if (!side) return "";
-    const d = side.design,
-      m = library[config.design];
-    return panel(
-      "1833 · " + model(m.id) + " · projected fuel cycles",
-      metrics([
-        ["Capacity", m.cap],
-        ["Peak BPS", m.rate],
-        ["Attempted", d.attempts],
-        ["Fuel scored", d.fuel],
-        ["Tower", d.end],
-        ["Contribution", d.points],
-      ]) +
-        table(
-          "Window|Release at|Fuel sent|Scored",
-          d.bursts.map((b) => row([b.phase, n(b.at) + " s", b.count, b.made])),
-        ) +
-        "<p>Times use elapsed match seconds. Each cycle includes travel, pickup, alignment and release. Run the match to replace this estimate with field physics.</p>",
-    );
-  }
-  function detail(f) {
-    const stats = f.sides.map((a, i) =>
-      row([
-        i ? "Blue" : "Red",
-        a.score,
-        a.foul || 0,
-        a.auto,
-        a.end,
-        ...(config.game === "reef"
-          ? [a.levels.join(" / "), a.processor]
-          : config.game === "rebuilt"
-            ? [a.fuel]
-            : []),
-        ...a.tasks.map((x) => (f.pair ? "—" : x ? '<i class="ic ic-check" role="img" aria-label="Earned"></i>' : "–")),
-        f.pair ? "—" : a.rp,
-      ]),
-    );
-    return (
-      panel(
-        title(week) +
-          " · " +
-          f.label +
-          " / " +
-          (f.physics ? "Playground result" : "Estimate"),
-        matchList([f]) +
-          table(
-            "Alliance|Total|Fouls|Auto|End" +
-              (config.game === "reef"
-                ? "|L1 / L2 / L3 / L4|Processor"
-                : config.game === "rebuilt"
-                  ? "|Fuel"
-                  : "") +
-              "|" +
-              bonuses[config.game].join("|") +
-              "|RP",
-            stats,
-          ) +
-          table(
-            "Station|Team|Robot|Driver|Auto|Output",
-            f.slots.map((s, i) =>
-              row([
-                (i < 3 ? "Red " : "Blue ") + ((i % 3) + 1),
-                num(s.number),
-                model(s.id),
-                pct(s.driver.skill),
-                pct(s.driver.auto) +
-                  (s.driver.routine ? " · " + s.driver.routine : ""),
-                f.sides[Math.floor(i / 3)].pts[i % 3],
-              ]),
-            ),
-          ) +
-          `<p>Seed ${f.seed} · Autonomous plans ${[f.selection]
-            .flat()
-            .map((x) => x + 1)
-            .join(" / ")}</p>`,
-      ) + designPanel(f)
-    );
-  }
-  function profile(t) {
-    return panel(
-      t.name + " / " + t.num + " · " + model(t.id),
-      table(
-        "Visit|Rank|Record|RP avg|Sim EPA|Pick|District pts",
-        t.played.map((r) =>
-          row([
-            `<button data-week="${r.w}" class="link">${title(r.w)}</button>`,
-            r.rank,
-            record(r),
-            r.avg.toFixed(2),
-            n(r.epa),
-            r.alliance || "—",
-            r.dp,
-          ]),
-        ),
-      ) +
-        table(
-          "Week|Driver|Auto skill|Forecast|Auto pts|Endgame prior",
-          t.profile.map((p, i) =>
-            row(
-              [
-                i + 1,
-                meter(p.skill),
-                meter(p.auto),
-                n(p.epa),
-                n(p.opening),
-                n(p.end),
-              ],
-              i === week - 1 ? "focus" : "",
-            ),
-          ),
-        ),
-    );
-  }
-  function compareView() {
-    const other = { ...config, design: compare },
-      b = season(other, read(JSON.stringify(other), {}));
-    const line = (t, events) =>
-      t.played.map((r) =>
-        row([
-          model(t.id),
-          title(r.w),
-          r.rank,
-          record(r),
-          n(r.epa),
-          r.avg.toFixed(2),
-          r.alliance || "—",
-          r.dp,
-          events[r.w - 1].matches.filter(
-            (m) => !m.pair && m.nums.includes(1833) && m.physics,
-          ).length +
-            "/" +
-            config.rounds,
-        ]),
-      );
-    return panel(
-      "Matched schedules",
-      `<div class="actions"><b>${model(config.design)}</b> vs <select id="other" aria-label="Compare robot">${options(designs(config.game))}</select><button id="swap">Use second design</button></div><p>The seed, driver, attendance and qualification partners stay fixed. Each design earns its own draft and playoff path. Physics counts show how many BEAN qualifications have been run in Playground.</p>` +
-        table("Design|Event|Rank|Record|Sim EPA|RP avg|Alliance|DP|Physics", [
-          ...line(state.teams[0], state.events),
-          ...line(b.teams[0], b.events),
-        ]),
-    );
-  }
-  function fieldInfo(e) {
-    if (!["reef", "rebuilt"].includes(config.game)) return "";
-    const ref = norms(config.game)[e.w - 1];
-    const same =
-      e.entrants.length === ref.numbers.length &&
-      e.entrants.every((n) => ref.numbers.includes(n));
-    const name = same
-      ? "Historical PCH roster"
-      : e.w === 6
-        ? "Simulated championship qualifiers"
-        : "PCH roster with adjusted visits";
-    const m = library[config.design];
-    const modelInfo =
-      config.game === "rebuilt"
-        ? "<b>1833 · " +
-          model(m.id) +
-          "</b> &nbsp; " +
-          m.cap +
-          " fuel · " +
-          m.rate +
-          " peak BPS · " +
-          m.speed +
-          " m/s &nbsp; · &nbsp; "
-        : "";
-    return (
-      "<p>" +
-      modelInfo +
-      '<a target="_blank" rel="noopener" href="https://www.thebluealliance.com/event/' +
-      ref.event +
-      '">' +
-      name +
-      "</a> · Randomized schedule</p>"
-    );
-  }
-  function show() {
-    const e = event(),
-      bean = state.teams[0],
-      r = e.ranks.find((r) => r.n === 1833),
-      done = e.matches.filter((m) => m.physics).length;
-    $("weeks").innerHTML = state.events
-      .map(
-        ({ w, entrants }) =>
-          `<button data-week="${w}" class="${week === w ? "on" : ""}"><small>${w < 6 ? "Week " + w : "DCMP"}</small>${name(w)}<span>${entrants.includes(1833) ? "BEAN plays" : "&nbsp;"}</span></button>`,
-      )
-      .join("");
-    $("event").textContent = title(week);
-    $("source").textContent =
-      e.entrants.length +
-      " teams · " +
-      done +
-      "/" +
-      e.matches.length +
-      " matches run in physics · remaining results projected";
-    $("tabs").innerHTML = tabs
-      .map(
-        (t) =>
-          `<button data-tab="${t}" aria-pressed="${tab === t}" class="${tab === t ? "on" : ""}">${t}</button>`,
-      )
-      .join("");
-    let html = "";
-    if (tab === "Overview") {
-      html =
-        fieldInfo(e) +
-        metrics([
-          ["BEAN rank", r ? "#" + r.rank : "Away"],
-          ["RP average", r ? r.avg.toFixed(2) : "—"],
-          ["Sim EPA", r ? n(r.epa) : "—"],
-          ["Record", r ? record(r) : "—"],
-          ["Winning alliance", "#" + e.champion],
-          ["District points", bean.dp],
-        ]) +
-        '<div class="grid">' +
-        panel("BEAN 1833 · " + model(bean.id), chart(bean)) +
-        panel("Event leaders", leaderboard(e, true)) +
-        "</div>" +
-        profile(bean);
-    } else if (tab === "Rankings")
-      html = panel("Qualification standings", leaderboard(e));
-    else if (tab === "Matches" || tab === "Playoffs") {
-      const playoffs = tab === "Playoffs";
-      const list = e.matches.filter(
-        (m) =>
-          !!m.pair === playoffs &&
-          (filter === "all" || m.nums.includes(+filter)),
-      );
-      html = panel(
-        playoffs
-          ? "Double elimination · finals best of three"
-          : "Qualification schedule",
-        `<select aria-label="Filter by team" id="filter">${options([
-          ["all", "All teams"],
-          [1833, "BEAN 1833"],
-          ...e.entrants
-            .filter((x) => x !== 1833)
-            .sort((a, b) => a - b)
-            .map((i) => [i, "Team " + i]),
-        ])}</select>` +
-          (list.length
-            ? matchList(list)
-            : "<p>This team has no matches here.</p>"),
-      );
-    } else if (tab === "Alliances")
-      html = panel(
-        "Alliance selection",
-        table(
-          "Seed|Captain|First pick|Second pick|Finish",
-          e.alliances.map((a, i) =>
-            row(
-              [
-                i + 1,
-                ...a.map(num),
-                i + 1 === e.champion
-                  ? "Winner"
-                  : e.matches.at(-1).pair.includes(i + 1)
-                    ? "Finalist"
-                    : "—",
-              ],
-              a.includes(1833) ? "focus" : "",
-            ),
-          ),
-        ) +
-          "<p>Captains select by simulated output, historical strength and autonomous production. The second round reverses pick order.</p>",
-      );
-    else if (tab === "District")
-      html = panel(
-        "PCH standings · projected district points",
-        table(
-          "Rank|Team|Model|Weeks|W1|W2|W3|W4|W5|DCMP|Points",
-          state.teams
-            .slice()
-            .sort((a, b) => b.dp - a.dp)
-            .map((t, i) =>
-              row(
-                [
-                  i + 1,
-                  num(t.num),
-                  model(t.id),
-                  t.weeks.join(" / "),
-                  ...[1, 2, 3, 4, 5, 6].map(
-                    (w) => t.played.find((r) => r.w === w)?.dp ?? "—",
-                  ),
-                  t.dp,
-                ],
-                t.num === 1833 ? "focus" : "",
-              ),
-            ),
-        ),
-      );
-    else if (tab === "Compare") html = compareView();
-    else if (tab === "Team") {
-      const t = team(focus);
-      html =
-        profile(t) +
-        panel(
-          "Team matches · " + name(week),
-          matchList(e.matches.filter((f) => f.nums.includes(focus))),
-        );
-    } else if (tab === "Detail")
-      html = detail(e.matches.find((f) => f.label === focus) || e.matches[0]);
-    else
-      html =
-        calibration() +
-        panel(
-          "Weekly inputs · Statbotics / Popcorn Penguins",
-          table(
-            "Event|Entries|Mean EPA|Peak EPA|Auto mean|Teleop mean|Endgame mean|RP avg",
-            norms(config.game).map(({ event, sample }) =>
-              row([
-                `<a target="_blank" rel="noopener" href="https://api-statbotics.popcornpenguins.com/v3/team_events?event=${event}&amp;limit=1000">${event}</a>`,
-                sample.length,
-                n(mean(sample.map((r) => r[0]))),
-                n(sample.at(-1)[0]),
-                ...[1, 2, 3, 4].map((i) => n(mean(sample.map((r) => r[i])))),
-              ]),
-            ),
-          ) +
-            `<p>Historical team and match results come from <a target="_blank" rel="noopener" href="https://statbotics.popcornpenguins.com/teams">Statbotics</a>. For REBUILT and REEFSCAPE, actual team numbers follow their PCH event entries. Generic robots represent other teams with their own event EPA. Teams at events they did not attend use their relative district strength.</p>
-   <p>${["reef", "rebuilt"].includes(config.game) ? (config.game === "rebuilt" ? "The selected robot cycles independently of historical EPA. Capacity, peak feed rate, speed, driver skill, travel, estimated pickup time, accuracy and hub windows determine its output. Partners use two shares of a comparable alliance. Historical alliances containing 1833 are excluded from the sampling pool." : "Estimates sample scoring components from alliances of similar strength and adjust for BEAN’s design.") : "This custom game uses scaled 2026 strength profiles and a separate scoring model."} Physics matches record individual scoring actions. Sim EPA excludes opponent penalties and is a qualification average, separate from Statbotics EPA. Watch starts a new Playground run.</p>
-   <p>Qualification schedules are randomized. Changing BEAN’s visits swaps attendance with other district teams. The top 45 qualify for DCMP. S marks a surrogate appearance without ranking credit. District points approximate rank, draft and wins, tripled at DCMP. No awards or substitutes. Playoff ties use auto, then endgame, then a seeded draw. RP uses 3 per win, 1 per tie, plus game bonuses.</p>
-   <p>${config.game === "reef" ? "All enabled robots leave plus autonomous coral, five coral on each level (three levels with two processor algae per alliance), 14 barge points or an awarded bonus." : config.game === "rebuilt" ? "100 active fuel (240 at DCMP), 360 active fuel, 50 tower points." : config.game === "heist" ? "Custom model using REBUILT priors scaled by 1.10. Bonus targets of 22 auto, 100 non-climb and 70 endgame points." : "Custom model using REBUILT priors scaled by 0.45. Bonus targets of 12 auto, 62 non-climb and 20 endgame points."}</p>`,
-        );
-    $("page").innerHTML = html;
-    if ($("filter")) {
-      $("filter").value = filter;
-      $("filter").onchange = () => {
-        filter = $("filter").value;
-        show();
-      };
-    }
-    if ($("other")) {
-      $("other").value = compare;
-      $("other").onchange = () => {
-        compare = $("other").value;
-        show();
-      };
-      $("swap").onclick = () => {
-        if (!busy) {
-          $("design").value = compare;
-          apply();
+  const benchURL=document.querySelector("[data-bench]").dataset.bench;
+  const trials={...defaults};
+  const cacheKey=id=>"bean.cubes.1."+benchURL+"."+id;
+  for(const id of Object.keys(models))try{
+    const rows=JSON.parse(localStorage.getItem(cacheKey(id)));
+    if(rows?.length&&rows.every(t=>t.id===id&&Number.isFinite(t.hits)&&Number.isFinite(t.auto))&&fit(id,rows))trials[id]=rows;
+  }catch{}
+  function measure(id,done){
+    const n=+$("trials").value;
+    $("cancel").hidden=$("progress").hidden=false;$("run").disabled=true;
+    $("progress").max=3*n;$("progress").value=0;
+    $("status").textContent="Loading "+models[id].name+" for "+3*n+" physical trials. This one-time test can take minutes.";
+    function fail(msg){stop();$("status").textContent=msg||"Cube test failed. Check the match engine."}
+    try{
+      worker=new Worker(benchURL,{type:"module"});
+      worker.onerror=e=>fail(e.message);
+      worker.onmessage=({data})=>{
+        if(data.error)return fail(data.error);
+        if(data.ready){worker.postMessage({bench:id,n});return}
+        if(data.rows){
+          stop();trials[id]=data.rows;
+          try{localStorage.setItem(cacheKey(id),JSON.stringify(data.rows))}catch{}
+          if(id===$("design").value)choose(true);
+          done();return;
         }
+        $("progress").value=data.completed;
+        $("status").textContent=models[id].name+" · Cube match "+Math.min(3*n,1+Math.floor(data.completed))+" of "+3*n+" · "+data.role;
       };
+    }catch(e){fail(e.message)}
+  }
+  $("measure").onclick=()=>{changed();measure($("design").value,()=>$("tools").requestSubmit())};
+  function choose(keep=false){
+    const id=$("design").value,p=profile(id,trials[id]);
+    for(const key of inputs)$(key).value=+fmt(p[key]*(rates.includes(key)?100:1),6);
+    $("batch").max=models[id].cap;
+    $("basis").textContent=trials[id]?trials[id].length+" physical matches with five cubes. Retesting replaces these inputs.":"Run once to measure this robot against five cubes. The initial test can take minutes. It fills in the inputs below.";
+    for(const k of inputs){$(k).disabled=!trials[id];if(!trials[id])$(k).value=""}
+    if(!keep)$("compare").value="";
+    $("compare").onchange=hint;hint();
+  }
+  function hint(){
+    const pending=[$("design").value,$("compare").value].some(id=>id&&!trials[id]);
+    $("run").textContent=pending?"Test cubes & forecast →":"Run forecast →";
+    if(pending)$("status").textContent="First run includes physical cube matches. Allow several minutes. Results are reused.";
+  }
+  function game(){
+    const key=$("game").value;
+    $("coop").hidden=key!=="crystal";
+    for(const field of ["design","compare"]){
+      $(field).replaceChildren();
+      if(field==="compare")$(field).add(new Option("No comparison",""));
+      for(const [id,m] of Object.entries(models))if(m.game===key)$(field).add(new Option(m.name,id));
+    }
+    choose();
+  }
+  $("game").onchange=game;$("design").onchange=()=>choose();game();
+  $("tabs").innerHTML=titles.map((s,i)=>'<button data-tab="'+i+'">'+s+'</button>').join("");
+  $("tabs").onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;render()}};
+  function stop(){
+    worker?.terminate();worker=null;$("progress").hidden=true;$("cancel").hidden=true;
+    $("run").disabled=false;
+  }
+  function changed(){
+    stop();$("status").textContent="Settings changed. Run to update the forecast.";
+    $("results").hidden=true;$("export").disabled=true;
+  }
+  $("tools").oninput=changed;$("cancel").onclick=changed;
+  $("tools").onsubmit=e=>{
+    e.preventDefault();changed();
+    const c={};
+    for(const key of ["game","design","compare","strategy"])c[key]=$(key).value;
+    for(const key of ["first","second","runs","rounds","seed","skill","pressure","uncertainty","travel"])c[key]=+$(key).value;
+    if(c.first>=c.second){$("status").textContent="Choose a second visit after the first.";return}
+    const ids=[c.design,c.compare].filter(Boolean);
+    const pending=ids.find(id=>!trials[id]);
+    if(pending)return measure(pending,()=>$("tools").requestSubmit());
+    c.trials=Object.fromEntries(ids.map(id=>[id,trials[id]]));
+    c.robot=Object.fromEntries(inputs.map(k=>[k,+$(k).value/(rates.includes(k)?100:1)]));
+    const initial=profile(c.design,trials[c.design]);
+    for(const k of inputs)if(Math.abs(c.robot[k]-initial[k])<.000001)c.robot[k]=initial[k];
+    const begin=performance.now();
+    $("progress").max=c.runs;$("progress").value=0;$("status").textContent="Drawing teams and schedules…";
+    $("cancel").hidden=$("progress").hidden=false;$("run").disabled=true;
+    function fail(m){stop();$("status").textContent=m}
+    try{
+      worker=new Worker(import.meta.url,{type:"module"});
+      worker.onerror=e=>fail(e.message||"Cannot load the forecast worker. Check your connection.");
+      worker.onmessage=({data})=>{
+        if(data.error)return fail(data.error);
+        if(data.n!=null){$("progress").value=data.n;$("status").textContent=data.n+" of "+c.runs+" seasons";return}
+        stop();result=data.result;$("results").hidden=false;$("export").disabled=false;
+        $("status").textContent="Completed in "+fmt((performance.now()-begin)/1000,2)+" s · Seed "+c.seed+" · Statistical forecast";
+        tab=0;render();
+      };
+      worker.postMessage(c);
+    }catch(e){fail(e.message)}
+  };
+  $("export").onclick=()=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify({model:"PCH forecast 1",build:import.meta.url.split("?")[1],sources,priors,...result})],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="BEAN-2027-"+result.config.design+"-"+result.config.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  };
+  function render(){
+    const {config:c,primary:p,comparison:b,delta,grid,stats}=result;
+    const who=models[c.design].name,other=models[c.compare]?.name;
+    $("headline").textContent=who+" · "+games[c.game];
+    $("sample").textContent=c.runs.toLocaleString()+" seasons · Scenario estimate";
+    const labels=["Week "+c.first,"Week "+c.second,"DCMP"];
+    const metrics=[["Reach DCMP",pct(p.odds),p.events[2].runs+" of "+c.runs+" seasons"],
+      ["District rank","#"+p.rank.median,"Middle 80% · "+band(p.rank)],
+      ["District points",fmt(p.dp.mean),"Before DCMP · "+band(p.dp)],
+      ["Win DCMP",pct((p.events[2].title?.mean||0)*p.odds),"Across all seasons"]];
+    $("metrics").innerHTML=metrics.map(([label,value,note])=>'<div><span>'+label+'</span><strong>'+value+'</strong><span>'+note+'</span></div>').join("");
+    [...$("tabs").children].forEach((el,i)=>el.setAttribute("aria-pressed",String(i===tab)));
+    const page=$("page");
+    if(tab===0){
+      const rows=p.events.map((e,i)=>[labels[i],e.runs,e.rank?"#"+e.rank.median:"—",band(e.rank),avg(e,"pieces"),avg(e,"points"),avg(e,"rp",2),...["win","captain","title"].map(k=>e[k]?pct(e[k].mean):"—")]);
+      const counts=Array.from({length:15},(_,i)=>result.rows.filter(x=>Math.floor((x.rank-1)/5)===i).length);
+      page.innerHTML='<h3>Event outlook</h3>'+table(["Visit","Entries","Rank","10–90%","Pieces","Points","RP","Win","Captain","Title"],rows)+
+        '<p>Median qualification rank and middle 80% of finishes. Pieces and points are BEAN averages per qualification. DCMP results include only seasons that qualified.</p>'+
+        '<h3>District finish after both visits</h3><div class="bars">'+counts.map((v,i)=>'<div title="Ranks '+(i*5+1)+'–'+(i*5+5)+' · '+v+' seasons"><small>'+ (v?fmt(v/c.runs*100,0)+"%":"")+'</small><i style="height:'+v/Math.max(...counts)*84+'px"></i><span>'+(i*5+1)+'</span></div>').join("")+'</div>'+
+        '<p>Each bar covers five ranks, starting at the number below it. Top '+seats+' advance in this points-only scenario. Awards, automatic bids and future registration changes are excluded.</p>'+
+        '<p class="note">2027 teams and rules are unknown. This is a what-if forecast using the selected game and historical PCH strengths. Change assumptions to see how robust the result is.</p>';
+    }
+    if(tab===1){
+      const levels=[.1,.3,.5,.7,.9];
+      const cells=grid.filter(x=>x.pressure===pressure),ceiling=metric==="win"?1:Math.max(1,...grid.map(x=>x[metric]));
+      page.innerHTML='<h3>Qualification scenarios · Week '+c.first+'</h3><div class="actions"><label>Pressure on BEAN<select id="press"><option value="0">No defense</option><option value="0.55">Moderate</option><option value="1">Strong</option></select></label><label>Show<select id="metric"><option value="win">Win probability</option><option value="pieces">BEAN pieces</option><option value="points">BEAN points</option><option value="rp">Alliance RP</option></select></label></div>'+
+        '<p>Rows show the strength of each partner. Columns show the strength of each opponent. P90 means near the top of the district.</p>'+
+        table(["Partners ↓ / Opponents →",...levels.map(q=>"P"+q*100)],levels.map(q=>["P"+q*100,...cells.filter(x=>x.allies===q).map(x=>'<b style="background:rgba(27,151,173,'+(.04+.4*x[metric]/ceiling)+')">'+(metric==="win"?pct(x.win):fmt(x[metric],2))+'</b>')]))+
+        '<p>400 trials per cell. The opposing defender gives up 58% of its cycle time when guarding BEAN. Both partner robots play offense. These controlled scenarios are separate from the season draws.</p>';
+      $("press").value=pressure;$("metric").value=metric;
+      $("press").onchange=e=>{pressure=+e.target.value;render();$("press").focus()};
+      $("metric").onchange=e=>{metric=e.target.value;render();$("metric").focus()};
+    }
+    if(tab===2){
+      if(!b){page.innerHTML="<p>Select a comparison robot above and run again.</p>";return}
+      page.innerHTML='<h3>Paired schedules</h3>'+table(["Measure",who,other+" · defaults"],[
+        ["Reach DCMP",pct(p.odds),pct(b.odds)],["Mean district points",fmt(p.dp.mean),fmt(b.dp.mean)],
+        ...labels.flatMap((l,i)=>["rank","win","pieces","rp","captain","title"].map(k=>[l+" · "+k,...[p,b].map(t=>{const v=t.events[i][k];return !v?"—":["win","captain","title"].includes(k)?pct(v.mean):fmt(v.mean,2)})]))])+
+        '<p class="note">BEAN earned more district points in '+pct(delta.ahead)+' of pairs. Mean difference '+signed(delta.dp.mean)+' points (middle 80% '+band(delta.dp)+'). DCMP qualification changed by '+signed(delta.qual.mean*100)+' percentage points.</p><p>Both designs face the same qualifier fields, draws and seeds. Drafts, playoffs and DCMP fields can diverge. Rows here show means. Championship averages are conditional on entry.</p>';
+    }
+
+    if(tab===3){
+      page.innerHTML='<h3>PCH · Historical strength and simulated qualifications</h3><p>Historical columns show mean within-event EPA percentile. Strength is the starting estimate before random variation. BEAN uses the selected robot. Missing entries indicate no sample or no visit in the field template.</p>'+
+        table(["Team","2025","2026","Strength","Points","Pieces","RP"],[...priors].sort((a,b)=>b.q-a.q).map(t=>{
+          const a=stats[t.num];return [t.num,...[t.prev,t.last].map(v=>v==null?"—":pct(v)),t.num===1833?"Robot":pct(t.q),...["points","pieces","rp"].map(k=>a?fmt(a[k]/a.n,2):"—")];
+        }));
+    }
+    if(tab===4){
+      page.innerHTML='<h3>One test robot · five 86 cm cubes</h3><p>Two partners and three opponents use game-specific action controllers with simplified collision bodies. The first opponent either cycles or defends at 3 or 5 m/s. Other cubes cycle at 4 m/s. Guard time counts frames targeting the test robot. It can be zero. Near means within 1.05 m during teleop.</p>'+
+      Object.entries(c.trials).map(([id,rows])=>'<h3>'+models[id].name+'</h3>'+table(["Seed","Opponent","Auto","Hits","Points","Climb","Guard s","Near s","Five cube hits"],rows.map(t=>[t.seed,t.pressure===0?"Score":t.pressure===1?"Strong":"Moderate",t.auto,t.hits,t.points,t.exit?"Yes":"No",fmt(t.guard/60),fmt(t.near/60),t.others.join(" / ")]))).join("");
+    }
+    if(tab===5){
+      page.innerHTML='<h3>From a robot to a district</h3><p>We measure auto and average successful teleop output in three cube scenarios. Resampling matched seeds and interpolating between their outputs sets the defensive slowdown. Climb uses the pooled success rate. Cycle time and batch size are equivalent rates. The actual mechanism timing, opponents, reliability and driver decisions remain uncertain.</p>'+
+        '<p>Each historical EPA becomes a local percentile. Each 2025 appearance weighs 0.55 and 2026 weighs 1. Add half a median observation and 12% of the year-over-year change. Less history increases uncertainty. One strength draw persists for the season with weekly development and event noise. BEAN has a separate pace draw and assumed 82nd-percentile placement skill.</p>'+
+        '<p>Each team visits twice. We shuffle the 2026 fields, balance qualification counts and exclude surrogate credit. The weakest scorer may defend the fastest scorer. The model estimates Crystal placements, sorting, coop and endgame bonuses. Other games use approximate piece and RP equivalents. These are scenario rules, including the mapping from historical strength to scoring.</p>'+
+        '<p>Eight captains draft by projected output, then play double elimination with best-of-three finals. Estimated district points include rank (4–22), selection and playoff wins. Top '+seats+' advance without awards or automatic bids. The middle 80% describes simulated outcomes under these assumptions. More runs reduce sampling noise, with no guarantee of predictive accuracy.</p>'+
+        '<p>Historical event samples · '+sources.join(" · ")+'</p><a href="https://github.com/GoldenAppleBoss/Bean-Design_Workbench/blob/main/Bean%20Design%20Workbench/src/play/pch.json" target="_blank" rel="noopener">View the event data ↗</a>';
     }
   }
-  function update() {
-    state = season(config, cache);
-    show();
-  }
-  function apply() {
-    if (busy) return;
-    const next = fields();
-    if (!next.design || next.first >= next.second) {
-      $("notice").textContent =
-        "Choose an earlier first visit and a later second visit.";
-      return;
-    }
-    const old = config?.design;
-    config = next;
-    historyKey = JSON.stringify(config);
-    save("last", config);
-    cache = read(historyKey, {});
-    compare =
-      (library[old]?.game === config.game && old !== config.design
-        ? old
-        : designs(config.game).find(([id]) => id !== config.design)?.[0]) ||
-      config.design;
-    week = config.first;
-    tab = "Overview";
-    filter = "all";
-    update();
-    $("notice").textContent =
-      "Projected season ready. Run matches to replace estimates with Playground results. Full-season physics can take hours. Progress saves after each match.";
-  }
-  function lock(active) {
-    busy = active;
-    for (const el of document.querySelectorAll(
-      "#tools input,#tools select,#tools button,[data-run],#fresh",
-    ))
-      el.disabled = active;
-    $("stop").hidden = $("progress").hidden = !active;
-  }
-  function stop(note) {
-    worker?.terminate();
-    worker = null;
-    lock(false);
-    update();
-    $("notice").textContent = note;
-  }
-  function run(scope, one) {
-    if (busy) return;
-    if (JSON.stringify(fields()) !== historyKey) {
-      $("notice").textContent =
-        "Apply the changed settings with Project season first.";
-      return;
-    }
-    const w = week;
-    if (scope === "bean" && !event().entrants.includes(1833)) {
-      $("notice").textContent = "BEAN is away this week. Pick a BEAN event.";
-      return;
-    }
-    lock(true);
-    worker = new Worker(import.meta.url, { type: "module" });
-    worker.onerror = (e) =>
-      stop(e.message || "Worker failed. Results retained.");
-    let current,
-      count = 0;
-    function next() {
-      const events = scope === "season" ? state.events : [state.events[w - 1]];
-      const list = events
-        .flatMap((e) => e.matches)
-        .filter((f) =>
-          one
-            ? f.label === one
-            : scope !== "bean" || (!f.pair && f.nums.includes(1833)),
-        );
-      current = list.find((f) => !cache[f.key]);
-      if (!current) {
-        stop(
-          "Completed " +
-            count +
-            " new matches. Saved physics results are reused on the same schedule.",
-        );
-        return;
-      }
-      $("progress").max = list.length;
-      $("progress").value = list.filter((f) => cache[f.key]).length;
-      $("notice").textContent =
-        "Running " +
-        title(current.w) +
-        " / " +
-        current.label +
-        " in Playground · " +
-        $("progress").value +
-        " of " +
-        list.length +
-        " complete. Pause to resume later.";
-      worker.postMessage(current);
-    }
-    worker.onmessage = ({ data }) => {
-      if (data.error) {
-        stop(data.error + " · Previous results saved.");
-        return;
-      }
-      cache[current.key] = data.sides;
-      count++;
-      save(historyKey, cache);
-      update();
-      next();
-    };
-    next();
-  }
-  $("stop").onclick = () =>
-    stop("Paused. Use the same Run button to continue.");
-  $("game").onchange = () => {
-    $("design").innerHTML = options(designs($("game").value));
-  };
-  for (const id of ["first", "second"])
-    $(id).innerHTML = options([1, 2, 3, 4, 5].map((i) => [i, "Week " + i]));
-  $("first").value = 2;
-  $("second").value = 5;
-  const last = read("last", null);
-  const restore = (id) => {
-    const field = $(id);
-    if (last?.[id] == null) return;
-    const value = String(last[id]);
-    if (field.options && ![...field.options].some((o) => o.value === value))
-      return;
-    field.value = value;
-  };
-  restore("game");
-  $("game").onchange();
-  for (const id of ids) restore(id);
-  $("tools").onsubmit = (e) => {
-    e.preventDefault();
-    apply();
-  };
-  $("fresh").onclick = () => {
-    $("seed").value = Math.floor(4294967294 * Math.random()) + 1;
-    apply();
-  };
-  $("export").onclick = () => {
-    const a = document.createElement("a");
-    a.download = "PCH-" + config.design + "-" + config.seed + ".json";
-    a.href = URL.createObjectURL(
-      new Blob([JSON.stringify({ config, ...state })], {
-        type: "application/json",
-      }),
-    );
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-  $("close").onclick = () => $("watch").close();
-  $("watch").onclose = () => {
-    $("screen").replaceChildren();
-    sessionStorage.removeItem("bean.fixture");
-  };
-  document.addEventListener("click", (ev) => {
-    const d = ev.target.closest("button")?.dataset;
-    if (!d) return;
-    if (d.run || d.one) {
-      run(d.run, d.one);
-      return;
-    }
-    if (d.watch) {
-      const f = event().matches.find((m) => m.label === d.watch);
-      sessionStorage.setItem("bean.fixture", JSON.stringify(f));
-      $("watchTitle").textContent =
-        title(week) +
-        " · " +
-        f.label +
-        " · Red " +
-        f.nums.slice(0, 3).join(" / ") +
-        " · Blue " +
-        f.nums.slice(3).join(" / ");
-      $("screen").innerHTML =
-        `<iframe title="Playground match" allow="gamepad;fullscreen" src="index.html?game=${config.game}&amp;fixture=1"></iframe>`;
-      $("watch").showModal();
-      return;
-    }
-    if (d.week) {
-      week = +d.week;
-      filter = "all";
-      if (tab === "Detail") tab = "Matches";
-    } else if (d.team) {
-      tab = "Team";
-      focus = +d.team;
-    } else if (d.detail) {
-      tab = "Detail";
-      focus = d.detail;
-    } else if (d.tab) {
-      tab = d.tab;
-      filter = "all";
-    } else return;
-    show();
-  });
-  apply();
+  $("tools").requestSubmit();
 }

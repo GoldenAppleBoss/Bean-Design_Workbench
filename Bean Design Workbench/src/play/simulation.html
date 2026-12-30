@@ -1,25 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEAN · Simulation</title>
-<link rel="stylesheet" href="season.css"></head><body>
-<header>
-<div class="headline"><div><span class="kicker">BEAN 1833 &nbsp; / &nbsp; PEACHTREE DISTRICT</span><h1>Season simulation</h1></div>
-<div class="actions"><button id="export">Export results</button><button id="fresh">New schedule</button></div></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Season forecast · Team BEAN 1833</title><link rel="stylesheet" href="season.css"></head>
+<body><main>
+<header><div class="top"><div><small>TEAM BEAN 1833 &nbsp; / &nbsp; PEACHTREE DISTRICT</small>
+<h1>2027 season forecast</h1></div><div class="actions"><a href="?replay=1" target="_blank" rel="noopener">Field replays ↗</a><button id="export" disabled>Export data ↓</button></div></div>
+<p>Test a design against changing partners, opposition and schedules. Each season plays five district events and a championship.</p></header>
 <form id="tools">
-<label>Game<select id="game"><option value="rebuilt">2026 · REBUILT</option><option value="reef">2025 · REEFSCAPE</option><option value="heist">Hero Heist</option><option value="beforecore">beforeCore</option></select></label>
-<label class="wide">BEAN design<select id="design"></select></label>
-<label>Visit 1<select id="first"></select></label><label>Visit 2<select id="second"></select></label>
-<label>Seed<input id="seed" type="number" min="1" max="4294967295" value="1833" required></label>
-<label>Quals / team<select id="rounds"><option>6</option><option>8</option><option>10</option><option selected>12</option></select></label>
-<label>Driver<select id="skill"><option value="0.2">Rookie</option><option value="0.5">Regular</option><option value="0.75" selected>Expert</option><option value="0.95">Elite</option></select></label>
-<button class="primary">Project season</button></form></header>
-<main>
-<div id="notice" role="status">Loading district data…</div>
-<div id="weeks" class="actions"></div>
-<div class="row runbar"><div><strong id="event"></strong><small id="source"></small></div>
-<div class="actions"><button data-run="bean">Run BEAN quals</button><button data-run="event">Run event</button><button class="primary" data-run="season">Run season in Playground</button><button id="stop" hidden>Pause</button></div></div>
-<progress id="progress" hidden></progress>
-<nav id="tabs" aria-label="Season views"></nav>
-<section id="page"></section>
+<div class="inputs">
+<label>Game scenario<select id="game"></select></label>
+<label>BEAN robot<select id="design"></select></label>
+<label>Compare with<select id="compare"></select></label>
+<label>First visit<select id="first"></select></label>
+<label>Second visit<select id="second"></select></label>
+<label>Seasons<input type="number" min="1" max="10000" value="500" required id="runs"></label>
+</div>
+<details id="tune"><summary>Robot performance &amp; field assumptions</summary>
+<p id="basis"></p><div class="actions"><label>Seeds per pressure<select id="trials"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label><button type="button" id="measure">Retest robot against cubes</button></div>
+<div class="inputs">
+<label>Auto pieces<input id="auto" type="number" step="any" min="0" max="80" required></label>
+<label>Seconds per cycle<input id="cycle" type="number" step="any" min="1" max="120" required></label>
+<label>Pieces per cycle<input id="batch" type="number" step="any" min=".1" max="100" required></label>
+<label>Output retained %<input id="accuracy" type="number" min="0" max="100" step="any" required></label>
+<label>Climb success %<input id="exit" type="number" min="0" max="100" step="any" required></label>
+<label>Uptime %<input id="uptime" type="number" min="0" max="100" step="any" required></label>
+<label>Defense frequency<select id="pressure"><option value="0">Never</option><option value=".25">25%</option><option value=".45" selected>45%</option><option value=".75">75%</option><option value="1">Always</option></select></label>
+<label>Driver pace<select id="skill"><option value="0.8">Developing</option><option value="1" selected>Standard</option><option value="1.12">Fast</option></select></label>
+<label>Team uncertainty<select id="uncertainty"><option value=".5">Lower</option><option value="1" selected>Standard</option><option value="1.5">Higher</option></select></label>
+<label>Event fields<select id="travel"><option value="1">Shuffle visits</option><option value="0">2026 template</option></select></label>
+<label>Quals per team<select id="rounds"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option></select></label>
+<label>Random seed<input id="seed" type="number" min="1" max="2147483647" value="1833" required></label>
+<label id="coop">Crystal strategy<select id="strategy"><option value="balanced">Pursue coop RP</option><option value="score">Prioritize scoring</option></select></label>
+</div><p>Cycle time represents effective throughput, including misses. Output retained applies an extra reduction. Robot inputs apply to the primary design. Compare with the same robot to test edits against its defaults. Both use the same driver pace and field settings.</p></details>
+<div class="run"><span id="status" role="status"></span><button type="button" id="cancel" hidden>Stop</button><button id="run" class="primary">Run forecast →</button></div>
+<progress id="progress" hidden></progress></form>
+<section id="results" hidden>
+<div class="top"><h2 id="headline"></h2><span class="badge" id="sample"></span></div>
+<div id="metrics"></div>
+<nav id="tabs" aria-label="Forecast results"></nav>
+<section id="page"></section></section>
 </main>
-<dialog id="watch"><div class="row"><strong id="watchTitle"></strong><button id="close">Close replay</button></div><div id="screen"></div></dialog>
-<script type="module" src="launch.js" data-replay="animation.js" data-live="season.js"></script></body></html>
+<script type="module" src="launch.js" data-bench="series.js" data-interactive data-replay="animation.js" data-live="season.js"></script>
+</body></html>

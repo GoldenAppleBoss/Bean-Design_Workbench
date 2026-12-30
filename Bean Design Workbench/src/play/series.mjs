@@ -1,6 +1,18 @@
+import { trial } from "./forecast-trial.mjs";
 import { Match, library } from "./engine.mjs";
 import { teach } from "./ghost.mjs";
 self.onmessage = async ({ data }) => {
+  if (data.bench) {
+    const rows=[];
+    try {
+      for(let i=0;i<data.n;i++) for(const p of [0,.55,1]){
+        const role=p===0?"Five scorers":p===1?"Strong defense":"Moderate defense";
+        rows.push(trial(data.bench,1833+i,p,f=>self.postMessage({completed:rows.length+f,role})));
+      }
+      self.postMessage({rows});
+    } catch(e){self.postMessage({error:e.message})}
+    return;
+  }
   if (data.teach) {
     try {
       const taught = await teach(data.teach, (fraction) =>

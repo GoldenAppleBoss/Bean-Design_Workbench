@@ -20,7 +20,7 @@
 | Agent, studies, Studio and library | Check navigation, filters, primary actions and focus in both themes. Model controls should remain readable over dense geometry. |
 | Playground | Select a seat, start a match and let auto finish. Drive with physics off, operate a mechanism and complete the match. Pause, inspect a call and start a rematch. Only setup uses the revised lineup palette. The live clock and score blocks retain their original styling. |
 | Referee | A passing bump must not start a warning. After 90 continuous control ticks of restraint, check the countdown to the next game-specific call. Move outside the six-foot bumper gap. Re-enter after 89 ticks and check that the clear resets. Stay out for 90 ticks to finish clearing. Pausing freezes the count. |
-| Season simulator | With physics off, select a saved run and a robot. Drive match should open the selected model on its field. Enable physics to compute a new season. |
+| Season simulator | In either motion mode, check Week 2 and Week 5, conditional DCMP results, cube trials and matched comparisons. Confirm Stop cancels a fresh test and Field replays opens saved matches. |
 
 ## Regression checks
 

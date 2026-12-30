@@ -276,6 +276,7 @@ fs.writeFileSync(
     .replace('launch.js"', "launch.js?v=" + id("launch.js") + '"')
     .replace('animation.js"', "animation.js?v=" + id("animation.js") + '"')
     .replace('season.css"', "season.css?v=" + id("season.css") + '"')
+    .replace('series.js"', "series.js?v=" + id("series.js") + '"')
     .replace('season.js"', "season.js?v=" + id("season.js") + '"'),
 );
 const oc = path.dirname(require.resolve("occt-import-js")) + "/";

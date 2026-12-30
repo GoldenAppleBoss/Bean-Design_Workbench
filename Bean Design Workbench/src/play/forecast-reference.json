@@ -1,0 +1,344 @@
+[
+  {
+    "id": "strata",
+    "seed": 1833,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 13,
+    "tries": 13,
+    "points": 49,
+    "exit": false,
+    "guard": 0,
+    "near": 58,
+    "others": [
+      14,
+      12,
+      13,
+      12,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1833,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 9,
+    "tries": 9,
+    "points": 52,
+    "exit": true,
+    "guard": 3136,
+    "near": 2366,
+    "others": [
+      14,
+      7,
+      2,
+      11,
+      10
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1833,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 8,
+    "tries": 8,
+    "points": 32,
+    "exit": false,
+    "guard": 3324,
+    "near": 1471,
+    "others": [
+      7,
+      13,
+      2,
+      14,
+      15
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1834,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 12,
+    "tries": 12,
+    "points": 64,
+    "exit": true,
+    "guard": 0,
+    "near": 84,
+    "others": [
+      12,
+      13,
+      13,
+      12,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1834,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 12,
+    "tries": 12,
+    "points": 63,
+    "exit": true,
+    "guard": 820,
+    "near": 397,
+    "others": [
+      11,
+      6,
+      2,
+      14,
+      11
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1834,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 5,
+    "tries": 5,
+    "points": 41,
+    "exit": true,
+    "guard": 5259,
+    "near": 2856,
+    "others": [
+      13,
+      11,
+      2,
+      13,
+      15
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1835,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 14,
+    "tries": 14,
+    "points": 51,
+    "exit": false,
+    "guard": 0,
+    "near": 24,
+    "others": [
+      12,
+      13,
+      14,
+      13,
+      12
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1835,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 14,
+    "tries": 14,
+    "points": 53,
+    "exit": false,
+    "guard": 1259,
+    "near": 746,
+    "others": [
+      11,
+      6,
+      2,
+      12,
+      10
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1835,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 10,
+    "tries": 10,
+    "points": 60,
+    "exit": true,
+    "guard": 3044,
+    "near": 1735,
+    "others": [
+      11,
+      9,
+      2,
+      13,
+      14
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1836,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 13,
+    "tries": 13,
+    "points": 47,
+    "exit": false,
+    "guard": 0,
+    "near": 44,
+    "others": [
+      13,
+      12,
+      13,
+      14,
+      11
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1836,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 5,
+    "tries": 5,
+    "points": 41,
+    "exit": true,
+    "guard": 5468,
+    "near": 2610,
+    "others": [
+      12,
+      11,
+      2,
+      14,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1836,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 7,
+    "tries": 7,
+    "points": 49,
+    "exit": true,
+    "guard": 2596,
+    "near": 1815,
+    "others": [
+      7,
+      12,
+      2,
+      15,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1837,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 14,
+    "tries": 14,
+    "points": 52,
+    "exit": false,
+    "guard": 0,
+    "near": 86,
+    "others": [
+      13,
+      11,
+      13,
+      14,
+      11
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1837,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 7,
+    "tries": 7,
+    "points": 28,
+    "exit": false,
+    "guard": 4178,
+    "near": 1283,
+    "others": [
+      8,
+      6,
+      2,
+      14,
+      14
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1837,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 7,
+    "tries": 7,
+    "points": 47,
+    "exit": true,
+    "guard": 4143,
+    "near": 2905,
+    "others": [
+      12,
+      10,
+      2,
+      14,
+      12
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1838,
+    "pressure": 0,
+    "auto": 2,
+    "hits": 14,
+    "tries": 14,
+    "points": 52,
+    "exit": false,
+    "guard": 0,
+    "near": 61,
+    "others": [
+      13,
+      11,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1838,
+    "pressure": 0.55,
+    "auto": 2,
+    "hits": 12,
+    "tries": 12,
+    "points": 46,
+    "exit": false,
+    "guard": 1830,
+    "near": 1557,
+    "others": [
+      12,
+      7,
+      2,
+      14,
+      13
+    ]
+  },
+  {
+    "id": "strata",
+    "seed": 1838,
+    "pressure": 1,
+    "auto": 2,
+    "hits": 10,
+    "tries": 10,
+    "points": 36,
+    "exit": false,
+    "guard": 2383,
+    "near": 1672,
+    "others": [
+      10,
+      6,
+      2,
+      13,
+      10
+    ]
+  }
+]

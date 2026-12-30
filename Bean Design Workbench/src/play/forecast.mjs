@@ -1,0 +1,350 @@
+// Fast conditional forecasts. No scene, solver, cached matches or remote data.
+import history from "./pch.json" with {type:"json"};
+import catalog from "./forecast-profiles.json" with {type:"json"};
+export const games={crystal:"Crystal Caverns",beforecore:"beforeCore",heist:"Hero Heist",rebuilt:"REBUILT",reef:"REEFSCAPE"};
+import reference from "./forecast-reference.json" with {type:"json"};
+export const models=Object.fromEntries(Object.entries(catalog).filter(([id])=>id!=="sounder"));
+export const defaults={strata:reference};
+const seconds=g=>g==="heist"?100:g==="rebuilt"?110:g==="crystal"?120:115;
+export function fit(id,rows){
+ if(!rows?.length)return null;
+ const samples=[0,.55,1].map(p=>{
+  const a=rows.filter(t=>t.pressure===p&&t.id===id);
+  if(!a.length||a.some(t=>!Number.isFinite(t.hits)||!Number.isFinite(t.auto)||t.hits<t.auto))throw Error("Incomplete cube trials");
+  return {observations:a.map(t=>t.hits-t.auto),tele:mean(a.map(t=>t.hits-t.auto)),auto:mean(a.map(t=>t.auto)),exit:mean(a.map(t=>+t.exit))};
+ });
+ const open=samples[0],batch=min(models[id].cap,max(1,open.tele/10));
+ const cycle=min(120,seconds(models[id].game)*batch/max(.01,open.tele));
+ return {samples,profile:{auto:open.auto,batch,cycle,accuracy:min(1,open.tele*cycle/batch/seconds(models[id].game)),exit:mean(rows.map(t=>+t.exit)),uptime:.96}};
+}
+function response(samples,p,u){
+ const k=p<=.55?0:1,t=k?(p-.55)/.45:p/.55;
+ const draw=({observations:a})=>a[floor(a.length*u)];
+ return (1-t)*draw(samples[k])+t*draw(samples[k+1]);
+}
+const {min,max,round,floor,sqrt}=Math;
+const clip=x=>min(1,max(0,x));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const mean=a=>sum(a)/a.length;
+function stream(seed){
+  return ()=>{seed=(seed+0x6D2B79F5)|0;let z=Math.imul(seed^seed>>>15,seed|1);
+    z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296};
+}
+const noise=r=>(r()+r()+r()+r()-2)*Math.sqrt(3);
+function shuffle(a,r){
+  for(let i=a.length-1;i>0;i--){const j=floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+// Each historical event contributes a within-event EPA percentile.
+// DCMP is selected on strength. Never fit a second time on that field.
+export const sources=Object.values(history).flatMap(y=>y.slice(0,5).map(e=>e.event));
+export const priors=(()=>{
+  const map=new Map();
+  for(const y of [2025,2026]) for(const [i,e] of history[y].slice(0,5).entries()){
+    e.numbers.forEach((num,k)=>{
+      if(!map.has(num))map.set(num,{num,visits:[],weeks:[]});
+      const t=map.get(num),epa=e.sample[k][0];
+      const q=mean(e.sample.map(x=>x[0]<epa?1:x[0]===epa?.5:0));
+      t.visits.push({year:y,event:e.event,epa,q});
+      if(y===2026)t.weeks.push(i+1);
+    });
+  }
+  return [...map.values()].map(t=>{
+    const past=t.visits.filter(e=>e.year===2025),recent=t.visits.filter(e=>e.year===2026);
+    const avg=a=>a.length?mean(a.map(x=>x.q)):null;
+    const prev=avg(past),last=avg(recent);
+    // Half a neutral observation of shrinkage. Limit trend extrapolation.
+    const w=.55*past.length+recent.length;
+    const trend=prev==null||last==null?0:last-prev;
+    const q=clip((.25+.55*(prev||0)*past.length+(last||0)*recent.length)/(w+.5)+.12*trend);
+    return {...t,prev,last,q,sd:.21/sqrt(w)+.11*Math.abs(trend)};
+  });
+})();
+const roster=priors.filter(t=>t.weeks.length===2);
+export const seats=history[2026][5].numbers.length;
+export const base={game:"crystal",design:"strata",first:2,second:5,seed:1833,rounds:12,runs:500,
+  pressure:.45,skill:1,uncertainty:1,travel:true,compare:"",strategy:"balanced"};
+export function profile(id,rows=defaults[id]){
+  if(rows?.length)return fit(id,rows).profile;
+  return {auto:0,batch:1,cycle:10,accuracy:1,exit:0,uptime:.96};
+}
+// A draw is a field of uncertain teams, not an assignment of future robots.
+function ability(game,q){
+  const [auto,batch,cycle,accuracy,exit]={
+    crystal:[.25+1.75*q,1,18-10*q,.64+.33*q,.08+.69*q],
+    beforecore:[5*q,1+.75*q,15-10*q,.45+.42*q,.12+.7*q],
+    rebuilt:[25*q*q,9+37*q*q,31-15*q,.38+.48*q,.12+.65*q],
+    reef:[1.8*q,1,23-14*q,.48+.49*q,.1+.73*q],
+    heist:[3*q,2+3*q,26-12*q,.46+.44*q,.09+.68*q]
+  }[game];
+  return {auto,batch,cycle,accuracy,exit,uptime:.79+.19*q};
+}
+function team(c,num,q){
+  const bean=num===1833;
+  return {num,q,...(bean?c.robot:ability(c.game,q)),pace:bean?c.skill:1};
+}
+export function drawField(c,r){
+  const field=new Map();
+  for(const t of roster){
+    const q=clip(t.q+noise(r)*t.sd*c.uncertainty);
+    const drift=noise(r)*.026*c.uncertainty;
+    field.set(t.num,{...team(c,t.num,t.num===1833?.82:q),weeks:[...t.weeks],drift});
+  }
+  const bean=field.get(1833);
+  // One common robot deviation per season, shared across both visits.
+  bean.pace*=max(.55,1+noise(r)*.115*c.uncertainty);
+  const others=[...field.values()].filter(t=>t.num!==1833);
+  for(const add of [c.first,c.second]){
+    if(bean.weeks.includes(add))continue;
+    const drop=bean.weeks.find(w=>w!==c.first&&w!==c.second);
+    const donor=others.find(t=>t.weeks.includes(add)&&!t.weeks.includes(drop));
+    donor.weeks[donor.weeks.indexOf(add)]=drop;
+    bean.weeks[bean.weeks.indexOf(drop)]=add;
+  }
+  // Degree-preserving swaps keep two visits and the original field sizes.
+  if(c.travel)for(let k=0;k<others.length*3;k++){
+    const a=others[floor(r()*others.length)].weeks,b=others[floor(r()*others.length)].weeks;
+    const i=floor(r()*2),j=floor(r()*2);
+    if(!a.includes(b[j])&&!b.includes(a[i]))[a[i],b[j]]=[b[j],a[i]];
+  }
+  return field;
+}
+// Shuffled rounds with carry, no duplicate team in a match. Final surplus
+// seats are surrogates with no extra qualification credit.
+export function schedule(teams,count,r){
+  const out=[],queue=[];
+  for(let i=0;i<count;i++){
+    const order=shuffle(teams.slice(),r);
+    queue.push(...order.filter(t=>!queue.includes(t)),...order.filter(t=>queue.includes(t)));
+    while(queue.length>=6)out.push(queue.splice(0,6));
+  }
+  if(queue.length){
+    const credit=queue.length;
+    const extra=shuffle(teams.filter(t=>!queue.includes(t)&&t.num!==1833),r);
+    queue.push(...extra.slice(0,6-credit));queue.credit=credit;out.push(queue);
+  }
+  return out;
+}
+
+// Defense costs the defender time. Most pressure lands on the highest
+// throughput scorer. Draws for both alliances precede scoring.
+function tactics(side,c,r,forced){
+  let defender=0,target=0;
+  for(let i=1;i<3;i++){
+    if(side[i].rate<side[defender].rate)defender=i;
+    if(side[i].rate>side[target].rate)target=i;
+  }
+  const attempt=r(),strength=.35+.65*side[defender].q;
+  const press=forced??(attempt<c.pressure?strength:0);
+  return {defender,target,press};
+}
+const stochastic=(x,r)=>floor(max(0,x)+r());
+function scoreSide(side,own,opp,c,r){
+  const g=c.game,crystal=g==="crystal",reef=g==="reef",fuel=g==="rebuilt",seed=g==="beforecore";
+  let move=0,coop=0,match=0,levels=0,slots=0,gem=0,auto=0,end=0,score=0,pieces=0;
+  const tele=seconds(g);
+  const results=[];
+  for(let i=0;i<3;i++){
+    const b=side[i],focus=i===own.target?1:.2;
+    const defense=opp.press*focus;
+    const alive=r()<b.uptime;
+    const leave=r()<.81+.18*b.q&&alive;
+    const starts=stochastic(b.auto,r);
+    const curve=b.num===1833&&c.fit?.samples;
+    const scenario=r();
+    const factor=curve?response(curve,defense,scenario)/max(.01,curve[0].tele):1/(1+.58*defense);
+    const rush=clip(b.accuracy-(curve?0:.12*defense));
+    const effort=i===own.defender&&own.press>0?.42:1;
+    const attempts=stochastic(tele*b.pace*b.form*effort*factor/b.cycle,r);
+    const mu=attempts*b.batch*rush;
+    const made=stochastic(min(attempts*b.batch,max(0,mu+noise(r)*sqrt(mu*(1-rush)))),r);
+    const a=alive?starts:0,n=alive?made:0,total=a+n;
+    const climb=r()<b.exit&&alive;
+    const good=stochastic(total*(.57+.39*b.q),r);
+    const high=stochastic(total*(.22+.65*b.q),r);
+    const opening=leave?2:0;
+    let bonus=climb?(crystal?20:seed?10:fuel?20:reef?12:30):0;
+    let initial=0,points=0;
+    if(crystal){
+      const give=c.strategy==="score"&&b.num===1833?0:min(n,max(0,2-coop));
+      coop+=give;
+      const count=min(total-give,48-slots);
+      const matching=min(count,round(good*count/max(1,total)));
+      const upper=min(24-levels,round(high*count/max(1,total)));
+      slots+=count;levels+=upper;match+=matching;
+      move+=opening+bonus;
+      initial=opening+min(count,a)*4;
+      points=opening+bonus+2*count+matching+upper+min(a,count);
+      if(r()<.45*b.q&&alive&&!climb)gem=i+1;
+    }else if(fuel){
+      initial=a;points=total+bonus;
+    }else if(reef){
+      initial=opening+6*a;points=initial+4*n+bonus;
+    }else if(seed){
+      initial=opening+2*a;points=initial+n+bonus;
+    }else{
+      initial=3*a;points=initial+3*n+bonus;
+    }
+    auto+=initial;score+=points;end+=bonus;pieces+=total;
+    results.push({points,pieces:total,defense,active:alive});
+  }
+  // Approximate color balance by drawing four available colors. Only
+  // complete matched sets can earn sorting points.
+  let sort=0;
+  if(crystal&&match>=16){
+    const colors=[0,0,0,0];
+    for(let j=0;j<match;j++)colors[floor(r()*4)]++;
+    sort=min(2,floor(min(...colors)/4));
+  }
+  return {results,score,auto,end,pieces,coop,move,sort,gem};
+}
+function match(c,six,week,seed,forced){
+  const r=stream(seed),a=six.slice(0,3),b=six.slice(3);
+  const red=tactics(a,c,r),blue=tactics(b,c,r,forced);
+  if(forced!==undefined)red.target=0;
+  const x=scoreSide(a,red,blue,c,stream(seed^654321)),y=scoreSide(b,blue,red,c,stream(seed^987654));
+  if(c.game==="crystal"){
+    x.score+=y.coop;y.score+=x.coop;
+    const leader=x.coop!==y.coop?(x.coop<y.coop?x:y):x.score!==y.score?(x.score>y.score?x:y):r()<.5?x:y;
+    if(leader.gem){leader.score+=30;leader.results[leader.gem-1].points+=30}
+  }
+  for(const [s,t] of [[x,y],[y,x]]){
+    s.win=+(s.score>t.score);s.tie=+(s.score===t.score);
+    const bonus=c.game==="crystal"?s.sort+(s.coop>=2)+(s.move>=26):
+      c.game==="rebuilt"?(s.pieces>=(week===6?240:100))+(s.pieces>=360)+(s.end>=50):
+      c.game==="beforecore"?(s.auto>=25)+(s.pieces>=50)+(s.end>=14):
+      c.game==="reef"?(s.auto>=12)+(s.pieces>=20)+(s.end>=14):
+      (s.auto>=22)+(s.score-s.end>=100)+(s.end>=70);
+    s.rp=bonus+(c.game==="crystal"?s.win:3*s.win+s.tie);
+  }
+  return [x,y];
+}
+function prep(b,w,c,r){
+  b.form=max(.5,1+(w-2)*(.027+b.drift)+.065*noise(r)*c.uncertainty);
+  b.rate=b.batch*b.accuracy*b.pace*b.form/b.cycle;
+  b.rp=b.wins=b.points=b.pieces=b.defended=0;
+}
+function event(c,field,w,seed){
+  const r=stream(seed);
+  for(const b of field)prep(b,w,c,r);
+  const draws=schedule(field,c.rounds,r);
+  for(const [i,six] of draws.entries()){
+    const sides=match(c,six,w,seed+7919*i);
+    for(let j=0;j<(six.credit??6);j++){
+      const t=six[j],s=sides[floor(j/3)],u=s.results[j%3];
+      t.rp+=s.rp;t.wins+=s.win;t.points+=u.points;t.pieces+=u.pieces;
+      if(u.defense>.2)t.defended++;
+    }
+  }
+  const pool=shuffle(field.slice(),r).sort((a,b)=>b.rp-a.rp||b.points-a.points);
+  pool.forEach((t,i)=>{t.rank=i+1;t.pick=t.points/c.rounds});
+  const alliances=[];
+  function draft(i){
+    let k=0;
+    for(let j=1;j<pool.length;j++)if(pool[j].pick>pool[k].pick)k=j;
+    alliances[i].push(pool.splice(k,1)[0]);
+  }
+  for(let i=0;i<8;i++){alliances.push([pool.shift()]);draft(i)}
+  for(let i=7;i>=0;i--)draft(i);
+  const wins=Array(8).fill(0);
+  let k=0;
+  function duel(a,b){
+    const [x,y]=match(c,alliances[a].concat(alliances[b]),w,seed+1000003+7919*k++);
+    const order=x.win||x.tie&&r()<.5?[a,b]:[b,a];
+    wins[order[0]]++;return order;
+  }
+  const [a,e]=duel(0,7),[b,g]=duel(3,4),[d,h]=duel(1,6),[j,k2]=duel(2,5);
+  const [l]=duel(e,g),[n]=duel(h,k2),[o,p]=duel(a,b),[q,u]=duel(d,j);
+  const [s]=duel(l,u),[v]=duel(n,p),[f,y]=duel(o,q),[z]=duel(s,v),[other]=duel(z,y);
+  const first=duel(f,other)[0],second=duel(f,other)[0];
+  const champ=first===second?first:duel(f,other)[0];
+  let result=null;
+  for(const t of field){
+    const idx=alliances.findIndex(a=>a.includes(t));
+    const dp=round(22-18*(t.rank-1)/(field.length-1))+(idx<0?0:16-idx+min(30,5*wins[idx]));
+    t.dp+=dp*(w===6?3:1);
+    if(t.num===1833)result={rank:t.rank,rp:t.rp/c.rounds,win:t.wins/c.rounds,
+      points:t.points/c.rounds,pieces:t.pieces/c.rounds,defended:t.defended/c.rounds,
+      captain:+(alliances[idx]?.[0]===t),title:+(idx===champ),dp};
+  }
+  return result;
+}
+
+export function simulate(c,index,stats){
+  const seed=(c.seed+Math.imul(index+1,0x9e3779b9))>>>0,r=stream(seed);
+  const teams=[...drawField(c,r).values()];
+  const bean=teams.find(t=>t.num===1833);
+  for(const t of teams)t.dp=0;
+  const events=[];
+  for(let w=1;w<=5;w++){
+    const result=event(c,teams.filter(t=>t.weeks.includes(w)),w,seed+w*65537);
+    if(result)events.push(result);
+    if(stats)for(const t of teams)if(t.weeks.includes(w)){
+      const row=stats[t.num]??={n:0,points:0,pieces:0,rp:0};
+      row.n+=c.rounds;row.points+=t.points;row.pieces+=t.pieces;row.rp+=t.rp;
+    }
+  }
+  const ranked=shuffle(teams,r).sort((a,b)=>b.dp-a.dp);
+  const rank=ranked.indexOf(bean)+1,qual=rank<=seats,dp=bean.dp;
+  const dcmp=event(c,ranked.slice(0,seats),6,seed+6*65537);
+  return {seed,rank,dp,qual:+qual,events:[...events,dcmp]};
+}
+function summary(rows,key){
+  const nums=rows.map(r=>r[key]).sort((a,b)=>a-b);
+  if(!nums.length)return null;
+  return {mean:mean(nums),lo:nums[floor(nums.length*.1)],median:nums[floor(nums.length*.5)],hi:nums[floor(nums.length*.9)]};
+}
+function aggregate(rows){
+  return {runs:rows.length,...Object.fromEntries(["rank","rp","win","points","pieces","defended","captain","title","dp"].map(k=>[k,summary(rows,k)]))};
+}
+export function report(rows){
+  return {odds:mean(rows.map(r=>r.qual)),dp:summary(rows,"dp"),rank:summary(rows,"rank"),
+    events:[0,1,2].map(i=>aggregate(rows.map(s=>s.events[i]).filter(Boolean)))};
+}
+// Controlled qualifications isolate opposition and partners from event selection.
+export function grid(c){
+  const cells=[];
+  for(const pressure of [0,.55,1])for(const allies of [.1,.3,.5,.7,.9])for(const opponents of [.1,.3,.5,.7,.9]){
+    let wins=0,pieces=0,rp=0,points=0;
+    const trials=400;
+    for(let k=0;k<trials;k++){
+      const seed=c.seed+k*31991,r=stream(seed);
+      const six=[.82,allies,allies,opponents,opponents,opponents].map((q,i)=>{
+        const t=team(c,i?i:1833,clip(q+.06*noise(r)));
+        t.drift=0;prep(t,c.first,c,r);return t;
+      });
+      const [s]=match({...c,pressure:0},six,c.first,seed,pressure);
+      wins+=s.win;pieces+=s.results[0].pieces;rp+=s.rp;points+=s.results[0].points;
+    }
+    cells.push({pressure,allies,opponents,win:wins/trials,pieces:pieces/trials,rp:rp/trials,points:points/trials});
+  }
+  return cells;
+}
+export function forecast(config,progress=()=>{}){
+  const c={...base,...config};
+  if(!models[c.design]||models[c.design].game!==c.game||c.compare&&models[c.compare]?.game!==c.game||
+    ![c.runs,c.first,c.second,c.rounds,c.seed].every(Number.isInteger)||c.first<1||c.second>5||c.first>=c.second||
+    c.runs<1||c.runs>10000||c.rounds<6||c.rounds>24)throw Error("Check the game, robot, visit order and season count.");
+  c.trials??=defaults;
+  if(!c.trials[c.design]?.length||c.compare&&!c.trials[c.compare]?.length)throw Error("Run the cube trials for each design first.");
+  c.fit=fit(c.design,c.trials[c.design]);
+  c.robot={...profile(c.design,c.trials[c.design]),...c.robot};
+  for(const [k,v] of Object.entries(c.robot)){
+    if(!Number.isFinite(v)||v<0||v>({cycle:120,auto:80,batch:100}[k]??1))throw Error("Invalid robot input: "+k);
+  }
+  if(c.robot.cycle<1||c.robot.batch<=0||c.robot.batch>models[c.design].cap)
+    throw Error("Check cycle time and capacity ("+models[c.design].cap+" pieces per load).");
+  const alt=c.compare?{...c,design:c.compare,fit:fit(c.compare,c.trials[c.compare]),robot:profile(c.compare,c.trials[c.compare])}:null;
+  const rows=[],other=[],delta=[],stats={};
+  for(let i=0;i<c.runs;i++){
+    const row=simulate(c,i,stats);rows.push(row);
+    if(alt){
+      const b=simulate(alt,i);other.push(b);
+      delta.push({dp:row.dp-b.dp,qual:row.qual-b.qual});
+    }
+    if(i%20===0)progress(i);
+  }
+  return {config:c,stats,primary:report(rows),comparison:alt?report(other):null,
+    delta:alt?{dp:summary(delta,"dp"),qual:summary(delta,"qual"),ahead:mean(delta.map(d=>+(d.dp>0)))}:null,
+    grid:grid(c),rows,other};
+}

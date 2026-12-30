@@ -26,7 +26,7 @@ const driver = read("dist/play/simulation.html")
   .split('id="skill">')[1]
   .split("</select>")[0];
 const values = [...driver.matchAll(/value="([^"]+)"/g)].map((m) => m[1]);
-assert.deepEqual(values, [0.2, 0.5, 0.75, 0.95].map(String));
+assert.deepEqual(values, [0.8, 1, 1.12].map(String));
 const families = new Set([
   "lowline",
   "relay",
