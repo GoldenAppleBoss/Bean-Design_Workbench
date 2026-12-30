@@ -1,3 +1,8 @@
+import {
+  controls as r4Controls,
+  summary as r4Summary,
+  startLane,
+} from "./r4ui.mjs";
 import { pairedEstimate } from "./summit-fire.mjs";
 import { touchDrive, caveHelp, caveReport, crystalHud } from "./cavern-ui.mjs";
 import { standing } from "./cavern.mjs";
@@ -268,7 +273,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       (playing
         ? "Pause"
         : sim.done
-          ? sim.demo
+          ? sim.demo || sim.r4Lane
             ? "Replay"
             : "Rematch"
           : sim.t
@@ -277,8 +282,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       "</span>";
     for (let el of $$(".seat select")) el.disabled = playing;
     $("#rate").disabled = player >= 0;
-    $("#batch").disabled = !!sim.auton.errors.length || !!sim.demo;
-    $("#start").disabled = !sim.demo && !!sim.auton.errors.length;
+    $("#batch").disabled = !!sim.auton.errors.length || !!sim.demo || !!sim.r4Lane;
+    $("#start").disabled = !sim.demo && !sim.r4Lane && !!sim.auton.errors.length;
     hud();
   }
   function pause() {
@@ -287,7 +292,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     refresh();
   }
   function toggle() {
-    if (!sim.demo && sim.auton.errors.length) {
+    if (!sim.demo && !sim.r4Lane && sim.auton.errors.length) {
       toast(sim.auton.errors[0]);
       return;
     }
@@ -296,6 +301,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       return;
     }
     if (sim.done) {
+      const priorLane = sim.r4Lane;
       const preview = !!sim.demo,
         cycle = !!sim.cycle,
         high = sim.trial
@@ -304,7 +310,8 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             ? "summit"
             : !!sim.demo?.dock?.highExit;
       reset(false);
-      if (cycle) sim.previewMechanisms(view.seat);
+      if (priorLane) startLane(sim, priorLane.slot);
+      else if (cycle) sim.previewMechanisms(view.seat);
       else if (preview) sim.previewClimb(view.seat, high);
     }
     if (!sim.ticks && !sim.demo) film = new Film();
@@ -606,6 +613,17 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
     field.focus({ preventScroll: true });
   };
   $("#game").onchange = change;
+  $("#r4Pair").onclick = () => {
+    if (sim.r4Lane) {
+      reset(false);
+      return;
+    }
+    if (playing || player >= 0 || sim.t || !sim.bots[view.seat]?.r4) return;
+    startLane(sim, view.seat);
+    view.dirty = view.snap = true;
+    lineupOpen(false);
+    toggle();
+  };
   $("#runMechanisms").onclick = () => {
     if (playing || sim.t || sim.demo) return;
     sim.previewMechanisms(view.seat);
@@ -1009,7 +1027,16 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             ? " · 1 panel held"
             : "");
     }
-    if (selected.r2 && !meters.hidden && !selected.engaged) {
+    if (
+      selected.r4 &&
+      !selected.engaged &&
+      !sim.disabled &&
+      (mode === "Mechanism" || player >= 0 || sim.r4Lane)
+    ) {
+      meters.hidden = false;
+      meters.textContent =
+        sim.r4Lane && sim.done ? sim.r4Lane.result() : r4Summary(selected);
+    } else if (selected.r2 && !meters.hidden && !selected.engaged) {
       const deg = (v) => Math.round((v * 180) / Math.PI) + "°";
       const target = selected.fixed
         ? "Fixed"
@@ -1040,6 +1067,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             : "Rear " + (4 + selected.deploy * 33).toFixed(0) + "°");
     if (
       key === "beforecore" &&
+      !selected.r4 &&
       !selected.r2 &&
       !meters.hidden &&
       !selected.engaged &&
@@ -1063,6 +1091,16 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       }
     }
     const demo = !!sim.demo;
+    const trial = $("#r4Pair");
+    trial.hidden =
+      !sim.r4Lane &&
+      (demo || !seat.r4 || player >= 0 || playing || !!sim.t || mode !== "Mechanism");
+    trial.textContent = sim.r4Lane ? "Exit two-Seed run" : "Run two Seeds";
+    if (sim.r4Lane) {
+      hint = sim.done
+        ? "Two-Seed run · " + sim.r4Lane.result()
+        : "Two-Seed run · " + seat.hits + " scored · " + seat.action;
+    }
     $("#climbDemo").hidden =
       !demo &&
       (player >= 0 ||
@@ -1091,8 +1129,11 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       : !$("#highDemo").hidden
         ? "Low climb"
         : "Preview climb";
-    $("#track").disabled = $("#cam").disabled = $("#player").disabled = demo;
-    $("#feed").hidden = demo || !$("#climbDemo").hidden;
+    $("#track").disabled =
+      $("#cam").disabled =
+      $("#player").disabled =
+        demo || !!sim.r4Lane;
+    $("#feed").hidden = demo || !trial.hidden || !$("#climbDemo").hidden;
     $("#hud").hidden = demo;
     if (demo) {
       hint =
@@ -1202,7 +1243,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       else if (selected.type === "coral" && selected.set === 1 && selected.load)
         h.textContent = "L1 · strafe along the trough · RT to dispense";
     }
-    $("#live").textContent = sim.done ? winner() : "";
+    $("#live").textContent = sim.done && !sim.r4Lane ? winner() : "";
     if (key === "beforecore" && sim.ticks >= 9180 && !sim.done)
       $("#hint").textContent =
         "Assessing the Barn · " + Math.ceil(sim.remainingDelay) + " s";
@@ -1232,6 +1273,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       );
     if (key === "beforecore") {
       const active = sim.bots[player < 0 ? view.seat : player];
+      if (active?.r4) return show("BioTurret R4B controls", r4Controls);
       if (active?.r2)
         return show("BioTurret R2 controls", r2Controls(active.fixed));
       return show("beforeCore controls", bioControls);
@@ -1321,6 +1363,12 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
             : key === "beforecore"
               ? {
                   bank: sim.bank,
+                  r4b: sim.r4Bots?.map((b) => ({
+                    station: b.i,
+                    shots: b.r4.shots,
+                    events: b.r4.events,
+                    transport: b.r4.pickup.events,
+                  })),
                   returns: sim.returns,
                   leaves: sim.leave,
                   supply: sim.supply,
@@ -1505,6 +1553,10 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
   $("#project").onclick = () => {
     const id = slots[player >= 0 ? player : view.seat]?.id || slots[0].id;
     if (playing) pause();
+    if (id === "bioturret-r4") {
+      window.open("./bioturret-r4/index.html", "_blank", "noopener");
+      return;
+    }
     if (parent === window)
       location.assign("../#projects/inspect/" + encodeURIComponent(id));
     else parent.postMessage({ type: "bean-robot", id }, location.origin);
@@ -1677,7 +1729,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         view.flip = 1 - view.flip;
         view.ease();
       }
-      if (!sim.demo && u.next && !prev.next) {
+      if (!sim.demo && !sim.r4Lane && u.next && !prev.next) {
         let c = $("#cam");
         camera(c.options[(c.selectedIndex + 1) % c.length].value);
       }
@@ -1688,7 +1740,12 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
       if (playing) {
         acc += elapsed * (player >= 0 ? 1 : +$("#rate").value);
         let action = { ...u, speed: gear };
-        const pulse = key === "crystal" ? ["set"] : taps;
+        const pulse =
+          key === "crystal"
+            ? ["set"]
+            : sim.bots[player]?.r4
+              ? [...taps, "hood"]
+              : taps;
         for (let k of pulse) {
           if (u[k] && u[k] !== prev[k]) queued[k] = u[k];
           action[k] = queued[k] || 0;
@@ -1720,7 +1777,7 @@ if (document.getElementById("motions") && document.getElementById("tree")) {
         if (sim.done) {
           pause();
           view.dirty = true;
-          if (!sim.demo) pendingReport = sim;
+          if (!sim.demo && !sim.r4Lane) pendingReport = sim;
           if (film?.held.some(Boolean)) saveFilm();
         }
       }

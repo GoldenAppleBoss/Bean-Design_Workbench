@@ -914,14 +914,19 @@ export class BeforeCore {
         { g, b } = f;
       f.trail.push([f.x, f.y, f.z]);
       if (f.trail.length > 13) f.trail.shift();
-      const state = stepShot(f, dt, this.imported);
+      const state = (f.integrate || stepShot)(f, dt, this.imported);
       if (state === "flight") continue;
       this.flights.splice(i, 1);
       if (state === "miss") {
         b.misses++;
         this.log(b, "Miss · in play");
         const q = this.drop(f.x, f.y, f.z, f.vx, f.vy, f.vz, b.team);
-        q.q = yawQuat(f.rotation);
+        q.q = f.integrate ? f.q : yawQuat(f.rotation);
+        if (f.integrate) {
+          q.id = f.id;
+          const [x, y, z] = f.angularVelocity;
+          q.body.setAngvel({ x, y, z }, true);
+        }
         q.body.setRotation(q.q, true);
         q.body.enableCcd(true);
         continue;

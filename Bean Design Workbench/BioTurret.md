@@ -1,8 +1,10 @@
 # BioTurret R4B
 
-Select **beforeCore** in Playground, then open **BioTurret R4B** in the header. The [assembly viewer](dist/play/bioturret-r4/index.html) includes the sponsor kit, native STEP download and a recorded transfer. **Shoot on the move** opens a [single-Seed driving trial](dist/play/bioturret-r4/moving/index.html). Use the running Workbench server for both pages.
+Open **Playground → BioTurret R4B → Run two Seeds**. The [practice lane](dist/play/index.html?game=beforecore&robot=bioturret-r4) starts empty. Watch the intake collect two floor Seeds and the turret fire across the field while the chassis moves. Open [CAD Inspector](dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) to change the starting heading or scrub the mechanism. Use the running Workbench server for both.
 
-See [R4B design, tests and limits](src/play/bioturret-r4/R4B/README.md). The existing match and fixed-shooter configurations remain available below.
+To drive, exit the run, choose the R4B station and start the match. After autonomous, hold **F / LT** to collect, press **Z / B** to prefire and hold **Space / RT** to request both shots. **X / RB** cycles north, south and nearest. Wait for a steady crossing and a clear shooting window.
+
+[Match results and limits](src/play/bioturret-r4/R4B/playground.md) · [Design and tests](src/play/bioturret-r4/R4B/README.md) · [Assembly and STEP](dist/play/bioturret-r4/index.html) · [Single-Seed driving trial](dist/play/bioturret-r4/moving/index.html)
 
 ---
 

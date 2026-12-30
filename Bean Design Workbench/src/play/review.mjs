@@ -1,3 +1,4 @@
+import { r4Review, manualR4 } from "./r4review.mjs";
 import { clamp } from "./math.mjs";
 import { isR2, turretReview } from "./bioturret-review.mjs";
 import { simulation } from "./simulation.mjs";
@@ -15,6 +16,10 @@ import { fuelProof } from "./fuel-detail.mjs";
 import { otherProof } from "./other-detail.mjs";
 import { f3 } from "./dumper-f3.mjs";
 const evidence = {
+  "bioturret-r4": [
+    null,
+    "BioTurret R4B. The motion review uses the same match controller as Playground. Foam contact, launch and flight remain estimates.",
+  ],
   op26: [
     null,
     "The turret, feeder and hood are reconstructed from OP’s drawing package.",
@@ -49,6 +54,7 @@ export const frameTime = (n, length) =>
   clamp(Math.round(n) / reviewHz, 0, length);
 export function profile(b) {
   if (b.m.upload || b.m.id === "op25") return null;
+  if (b.m.id === "bioturret-r4") return r4Review(b);
   if (isR2(b)) return turretReview(b);
   return b.chop
     ? chopReview(b)
@@ -59,6 +65,7 @@ export function profile(b) {
         : studyReview(b);
 }
 export function manualPose(b, p, spin = {}) {
+  if (b.m.id === "bioturret-r4") return manualR4(b, p, spin);
   const d = p.drive * rad,
     f = p.intake / 100;
   if (isR2(b)) {
@@ -274,7 +281,7 @@ export function playerPieces(scene, contactFuel = false) {
       }
       mesh.position.set(...p.pos);
       if (p.type === "fuel") shapeFuel(mesh.geometry, p.patches);
-      mesh.rotation.set(...(p.rotation || [0, 0, 0]), "ZYX");
+      mesh.rotation.set(...(p.rotation || [0, 0, 0]), p.rotationOrder || "ZYX");
       mesh.scale.set(...(p.scale || [1, 1, 1]));
       mesh.visible = true;
     }
@@ -349,7 +356,7 @@ export function installReview({
     hoodIndex: caseValue("hoodIndex", hoods, 0),
     offsetMm: caseValue("offsetMm", offsets, 0),
     gapMm: caseValue("gapMm", spacings, 2480),
-    angle: heading(params.get("angle") ?? 90),
+    angle: heading(params.get("angle") ?? (id === "bioturret-r4" ? 0 : 90)),
     level: 4,
     entry: 0.7,
     count: id === "note" ? 1 : 3,
@@ -424,6 +431,14 @@ export function installReview({
       primer: b.primer,
       pods: b.pods,
     });
+  if (id === "bioturret-r4") {
+    Object.assign(before, {
+      pods: b.pods,
+      r4: b.r4,
+      shuttleYaw: b.shuttleYaw,
+      trackTravel: b.trackTravel,
+    });
+  }
   if (id === "bioturret") {
     before.pods = b.pods;
     const modes = data.runs.find((r) => r.motionModes)?.motionModes || [];
@@ -441,23 +456,30 @@ export function installReview({
     ]),
   );
   const controls =
-    b.m.game === "crystal"
-      ? [["roller", "Intake"]]
-      : b.m.game === "beforecore"
-        ? [
-            ["roller", "Intake"],
-            ["index", "Magazine"],
-            ["meter", "Rear meter"],
-            ["rotor", "Shooter"],
-          ]
-        : id === "captain"
-          ? []
-          : [
+    id === "bioturret-r4"
+      ? [
+          ["roller", "Intake"],
+          ["index", "Bend"],
+          ["meter", "Receiver"],
+          ["rotor", "Shooter"],
+        ]
+      : b.m.game === "crystal"
+        ? [["roller", "Intake"]]
+        : b.m.game === "beforecore"
+          ? [
               ["roller", "Intake"],
-              ["belt", b.chop ? "Upfeed" : "Transfer"],
-              ["rotor", reef ? "Tool rollers" : "Shooter"],
-              ...(b.chop ? [["wrist", "Panel rollers"]] : []),
-            ];
+              ["index", "Magazine"],
+              ["meter", "Rear meter"],
+              ["rotor", "Shooter"],
+            ]
+          : id === "captain"
+            ? []
+            : [
+                ["roller", "Intake"],
+                ["belt", b.chop ? "Upfeed" : "Transfer"],
+                ["rotor", reef ? "Tool rollers" : "Shooter"],
+                ...(b.chop ? [["wrist", "Panel rollers"]] : []),
+              ];
   const [detailURL, detailNote] =
     id === "biobean" && b.bioRevision === 2
       ? [
@@ -882,7 +904,8 @@ export function installReview({
       turret: b.turretYaw / rad,
       hood: (b.remy ? 74 : 90) - b.hoodAngle / rad,
     };
-    if (isR2(b)) {
+    if (id === "bioturret-r4") current.guide = 1000 * b.r4.h.s.open;
+    if (isR2(b) || id === "bioturret-r4") {
       current.shuttle = b.shuttleYaw / rad;
       current.drive = (b.rollerAngle / rad) % 360;
     }
@@ -1163,7 +1186,8 @@ export function installReview({
         masses.map((g) => [g, g + " g"]),
       );
     if (run.azimuth) option("angle", "Shooter heading", headings);
-    if (run.motionModes) {
+    if (run.r4Lane) option("angle", "Chassis heading", headings);
+    else if (run.motionModes) {
       option("mode", "Drive path", run.motionModes);
       option("chassis", "Chassis heading", headings);
       seedMass();

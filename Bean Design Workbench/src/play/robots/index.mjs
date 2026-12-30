@@ -46,7 +46,7 @@ const order =
   mystic captain hybrid dumper manta kit25 darwin kit26 remy note coral algae
   flex shooter runner tower citrus25 baja25 op25 spectre aurelia firefly bread25
   undertow daisy25 vortex25 citrus26 windup26 ripcurrent poofs26 op26 reblitz
-  omega26 downpour bear26 cyclone`.split(/\s+/);
+  omega26 downpour bear26 cyclone bioturret-r4`.split(/\s+/);
 export const robots = Object.fromEntries(order.map((id) => [id, all[id]]));
 // An uploaded robot runs on the mechanism of the robot it was based on.
 export const robotSpec = (m) => robots[m.mechanism || m.id];

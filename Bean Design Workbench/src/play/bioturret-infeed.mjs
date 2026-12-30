@@ -285,7 +285,7 @@ export function infeed(p,dt,ctl={}){
   else p.inHeadLoad+=q.shear*q.rate
  }
  for(const q of [l,pick(u,pick(i0,p0)),t,w,pick(m,mu2)]){
-  apply(s,q,1,(q===t?(ctl.tieMu??.015):q===w?.1:.30)*mu,q.rate*(q.index===4||q.index===5?index:speed))
+  apply(s,q,1,(q===t?(ctl.tieMu??.015):q===w?.1:.30)*mu,q.rate*(q.index===4||q.index===5?(ctl.lowerIndex??index):speed))
   low+=q.N
   if(q.index===4||q.index===5)p.inLowerLoad+=q.shear*q.rate
   else p.inKickerLoad+=q.shear*q.rate

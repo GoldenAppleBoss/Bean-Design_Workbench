@@ -6,6 +6,7 @@ import { startCycle, stepCycle } from "./chop-cycle.mjs";
 import { dispense } from "./reef-play.mjs";
 import { instance } from "./registry.mjs";
 import { shareLanes, driverLane } from "./traffic.mjs";
+import { R4Match, isR4 } from "./r4match.mjs";
 import { BeforeCore } from "./beforecore.mjs";
 import { TurretMatch, isBioTurret } from "./bioturret-match.mjs";
 import { officials, tally } from "./referee.mjs";
@@ -56,7 +57,8 @@ export class Match {
   ) {
     if (key === "beforecore") {
       const turret = ({ id }) => isBioTurret(library[id]?.mechanism || id);
-      return new (slots.some(turret) ? TurretMatch : BeforeCore)(
+      const live = slots.some(({ id }) => isR4(library[id]?.mechanism || id));
+      return new (live ? R4Match : slots.some(turret) ? TurretMatch : BeforeCore)(
         games[key],
         slots,
         library,

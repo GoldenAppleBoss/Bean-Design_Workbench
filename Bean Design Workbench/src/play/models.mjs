@@ -137,7 +137,11 @@ async function bin(id) {
         const bytes = new Uint8Array(await r.arrayBuffer());
         // Some servers send Content-Encoding: gzip and the browser unwraps the file.
         const plain = new TextDecoder().decode(bytes.subarray(0, 4));
-        if (id.startsWith("bioturret-r2") && plain === "BTR2") return bytes;
+        if (
+          plain === "BTR2" &&
+          (id.startsWith("bioturret-r2") || id.startsWith("bioturret-r4/"))
+        )
+          return bytes;
         if (bio && bytes[0] === 123) return bytes;
         if (bio && (bytes[0] !== 31 || bytes[1] !== 139))
           throw Error(id + ".bin did not contain a model");
@@ -805,6 +809,7 @@ function accessory(b, root, steps) {
   }
 }
 import { chopshop } from "./chopshop.mjs";
+import { r4Robot } from "./r4model.mjs";
 import { bioTurretRobot } from "./bioturret-model.mjs";
 // Builders by the model named in robots/. Each returns the robot's group.
 const builders = {
@@ -848,6 +853,8 @@ export async function robot(b, local, crystalMatch = false) {
   if (model === "sounder") return strata(b, skin, colors, chassis.inspect);
   if (model === "biobean")
     return beanRobot(b, bin, skin, colors, chassis.inspect || b.fullCAD);
+  if (model === "bioturret-r4")
+    return r4Robot(b, bin, skin, colors, chassis.inspect || b.fullCAD);
   if (model === "bioturret")
     return bioTurretRobot(b, bin, skin, colors, chassis.inspect || b.fullCAD);
   const updates = [],

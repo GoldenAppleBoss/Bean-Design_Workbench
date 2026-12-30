@@ -6,7 +6,7 @@
  <div class="title"><span class="mark" data-icon="field"></span><h1>Playground</h1></div>
  <select id="game" aria-label="Game"><option value="heist">Hero Heist</option><option value="crystal">Crystal Caverns</option><option value="beforecore">beforeCore · 7691</option><option value="reef">2025 · REEFSCAPE</option><option value="rebuilt">2026 · REBUILT</option></select>
  <div class="spacer"></div>
- <a class="r4b" href="./bioturret-r4/index.html" target="_blank" rel="noopener" title="Open BioTurret R4B CAD and moving shot trial">BioTurret R4B<i class="ic ic-out" aria-hidden="true"></i></a>
+ <a class="r4b" href="./index.html?game=beforecore&amp;robot=bioturret-r4" target="_blank" rel="noopener" title="Open BioTurret R4B in Playground">BioTurret R4B<i class="ic ic-out" aria-hidden="true"></i></a>
  <button id="autons" aria-label="Autonomous routes" title="Autonomous routes">Autos</button>
  <button id="cad" title="Import field or robot CAD" aria-label="Import CAD" data-icon="upload"><span>Import CAD</span></button>
  <button id="controls" title="Controls" aria-label="Controls" data-icon="pad"><span>Controls</span></button>
@@ -28,7 +28,7 @@
   <div id="upper"><select id="cam" aria-label="Camera"><option>Broadcast</option><option>Top</option><option>Orbit</option><option>Mechanism</option><option>Follow</option><option>Chase</option><option>Driver</option></select>
   <select id="track" aria-label="Follow station" hidden></select></div>
   <div id="display"><button id="section" aria-pressed="true" title="Show the internal feed path" hidden>Cutaway</button><button id="stepFrame" title="Advance one control frame (two physics steps)" aria-label="Step one frame" hidden>+1f</button><button id="tags" title="Robot labels" aria-label="Robot labels" aria-pressed="true" data-icon="tag"></button><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="focus"></button></div>
-  <div id="previewTools"><button id="runMechanisms" title="Floor pickup, bubble shot, panel delivery and suction climb" hidden>Run mechanisms</button><button id="trioDemo" hidden>Three Onyx</button><button id="summitDemo" hidden>Traversal</button><button id="highDemo" hidden>Low to High</button><button id="climbDemo" hidden>Preview climb</button></div><div id="feed"></div>
+  <div id="previewTools"><button id="r4Pair" title="Two floor pickups and moving Silo shots" hidden>Run two Seeds</button><button id="runMechanisms" title="Floor pickup, bubble shot, panel delivery and suction climb" hidden>Run mechanisms</button><button id="trioDemo" hidden>Three Onyx</button><button id="summitDemo" hidden>Traversal</button><button id="highDemo" hidden>Low to High</button><button id="climbDemo" hidden>Preview climb</button></div><div id="feed"></div>
   <div id="stat" hidden></div>
   <div id="toast" role="status" hidden></div>
   <div id="mechanics" hidden></div>
@@ -56,5 +56,5 @@
  <div class="footer"><span id="source"></span><div class="spacer"></div><button id="inspectCad">Inspect CAD</button><button id="project">Robot page</button><button id="rosters">Rosters</button><button id="drivers">AI drivers</button><button id="models">Robot specs</button><button id="referee">Referee</button><button id="batch">Run series</button><button id="about">Rules &amp; models</button></div>
 </aside>
 <dialog id="modal"><div class="dtop"><h2></h2><button id="close" aria-label="Close" data-icon="close"></button></div><article></article></dialog>
-<script type="module" src="play.js?v=cee15483d3bb"></script>
+<script type="module" src="play.js?v=2a96d26a5f0e"></script>
 </body></html>

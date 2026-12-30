@@ -109,6 +109,7 @@ export async function inspect() {
     light = id === "op25",
     year = light ? 25 : 26;
   const bio = id === "biobean",
+    r4 = id === "bioturret-r4",
     r2 = id === "bioturret" || id === "bioturret-fixed";
   // The original self-contained package embeds only the v3 asset.
   const revision =
@@ -341,6 +342,17 @@ export async function inspect() {
         "</p>" +
         links;
   }
+  if (r4) {
+    const { occurrences, estimatedDryKg } = root.userData.bioTurret;
+    $("#sources").innerHTML =
+      "<p>BioTurret R4B · " +
+      occurrences.toLocaleString("en-US") +
+      " parts · " +
+      (estimatedDryKg / 0.45359237).toFixed(2) +
+      " lb estimated dry. Run two Seeds through the Playground practice lane from any starting heading.</p>" +
+      link("bioturret-r4/index.html", "Assembly and STEP download");
+    $("#find").placeholder = "Find a part, SKU or material";
+  }
   if (r2) {
     $("#sources").innerHTML =
       "<p>BioTurret R2 · " +
@@ -380,6 +392,13 @@ export async function inspect() {
         "No linked reference",
       ].map((t) => new Option(t)),
     );
+  } else if (r4) {
+    $("#filter").replaceChildren(
+      ...["All model parts", "Catalog and supplier CAD", "Other parts"].map(
+        (t) => new Option(t),
+      ),
+    );
+    $("#colour").options[2].disabled = true;
   } else if (!op)
     for (const i of [1, 2, 4, 5, 6]) $("#filter").options[i].disabled = true;
   const projectKey = {
@@ -451,7 +470,14 @@ export async function inspect() {
       () => a.click(),
       "Download the deployed intake subassembly (.step.gz)",
     );
-  } else if (projectKey && !window.BIO_LOCAL)
+  } else if (r4)
+    button(
+      "#tools",
+      "Native STEP",
+      () => window.open("bioturret-r4/index.html", "_blank", "noopener"),
+      "Open the assembly viewer to download the native STEP",
+    );
+  else if (projectKey && !window.BIO_LOCAL)
     button("#tools", "Export STEP", (e) =>
       BeanStep.project(
         legacySummit ? "summit-legacy" : projectKey,
@@ -626,13 +652,15 @@ export async function inspect() {
             : r.box
               ? "Block"
               : "Profile";
-      const bought = r2
-        ? r.origin?.startsWith("supplier")
-        : summit
-          ? !!r.review?.[2]
-          : /^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(
-              obj.name,
-            ) && !code;
+      const bought =
+        r2 || r4
+          ? r.origin?.startsWith("supplier") ||
+            (r4 && (r.origin === "catalog" || r.origin === "vendor assembly"))
+          : summit
+            ? !!r.review?.[2]
+            : /^wheel$|^upper$|^lower$|^pickup$|^feed$|Powered star|^grip$|^Powered roller$/.test(
+                obj.name,
+              ) && !code;
       const dims =
         r.size && !r.holes && !r.profile
           ? r.size.map(Math.abs)
@@ -697,7 +725,7 @@ export async function inspect() {
       }
       p.label = summit
         ? name
-        : (dumper || r2) && r.studyId
+        : (dumper || r2 || r4) && r.studyId
           ? name + " · " + r.studyId
           : (code ? code + " · " : "") +
             name +
@@ -718,7 +746,7 @@ export async function inspect() {
     }
   }
   if (!parts.length) throw Error("No visible solids in this revision.");
-  if (id === "biobean" || r2) {
+  if (id === "biobean" || r2 || r4) {
     const ramp = (root.userData.ramp = new T.Group());
     const deck = new T.Mesh(
       new T.BoxGeometry(1.27, 1.35, 0.016),
@@ -765,6 +793,17 @@ export async function inspect() {
       intake: 100,
       ...(id === "bioturret" ? { turret: 0, shuttle: 0 } : {}),
     });
+  if (r4) {
+    delete defaults.hood;
+    Object.assign(defaults, {
+      leg: 0,
+      tread: 0,
+      intake: 100,
+      turret: 94.8,
+      shuttle: 0,
+      guide: 146,
+    });
+  }
   if (id === "strata" || id === "sounder")
     Object.assign(defaults, { sequence: 0, traverse: 0 });
   const program = file || summit ? null : profile(b);
@@ -1218,11 +1257,15 @@ export async function inspect() {
       arm: ["Wrist", -78, 88, 1, "°"],
       elevator: ["Lift travel", 0, 62.36, 0.01, "″"],
     });
-  if (r2)
+  if (r2 || r4)
     Object.assign(config, {
       turret: ["Shooter heading", -180, 180, 1, "°"],
       shuttle: ["Transfer heading", -180, 180, 1, "°"],
     });
+  if (r4) {
+    config.guide = ["Guide half-gap", 127, 146, 0.1, " mm"];
+    config.turret[3] = 0.1;
+  }
   if (program && b.m.game === "rebuilt" && !b.turret)
     config.hood = ["Launch angle", 35, b.remy ? 74 : 90, 0.5, "°"];
   if (dumper)
@@ -1496,7 +1539,7 @@ export async function inspect() {
     const data =
       mounted && $("#filter").value === "installed-intake"
         ? parts.filter((p) => p.r.installedIntake)
-        : summit
+        : summit || r4
           ? k === 0
             ? parts
             : parts.filter((p) => (k === 1 ? p.bought : !p.bought))
@@ -1535,6 +1578,8 @@ export async function inspect() {
           p.r?.review?.[1],
           p.r?.sku,
           p.r?.studyId,
+          r4 ? p.r?.supplier : "",
+          r4 ? p.r?.reference : "",
           p.r?.installedIntake && intakeKey === "lowline" ? "Intake R2" : "",
           p.supplier,
           p.native,
@@ -1660,7 +1705,7 @@ export async function inspect() {
       if (p.supplier) html += link(p.supplier, "Supplier");
       if (p.native) html += link(p.native, "FRCDesign");
     }
-    if (r2 && p)
+    if ((r2 || r4) && p)
       html +=
         "<p>" +
         esc(p.r.origin) +

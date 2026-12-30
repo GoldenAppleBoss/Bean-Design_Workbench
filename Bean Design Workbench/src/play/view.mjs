@@ -1,3 +1,4 @@
+import { r4HeldSeeds } from "./r4model.mjs";
 import { mountedMatch } from "./intake-rig.mjs";
 import "../cad-finish.js";
 import { caveItems, hand } from "./cavern-view.mjs";
@@ -838,23 +839,37 @@ export class Arena {
               : [0, 0, stow(0), 0]),
         );
       }
-      if (b.r2) {
-        for (const p of b.r2.seeds) {
+      if (b.r4 || b.r2) {
+        for (const p of b.r4 ? r4HeldSeeds(b) : b.r2.seeds) {
           vec
             .set(p.x, p.y, p.z)
             .applyQuaternion(body.quaternion)
             .add(body.position);
-          this.item(
-            "seed",
-            b.team,
-            vec.x,
-            vec.y,
-            vec.z,
-            1,
-            b.a + p.yaw,
-            0,
-            p.theta + pose.pitch,
-          );
+          if (b.r4)
+            this.item(
+              "seed",
+              b.team,
+              vec.x,
+              vec.y,
+              vec.z,
+              1,
+              0,
+              0,
+              0,
+              p.q.premultiply(body.quaternion),
+            );
+          else
+            this.item(
+              "seed",
+              b.team,
+              vec.x,
+              vec.y,
+              vec.z,
+              1,
+              b.a + p.yaw,
+              0,
+              p.theta + pose.pitch,
+            );
         }
       } else if (b.type === "seed") {
         for (let i = 0; i < b.load; i++) {

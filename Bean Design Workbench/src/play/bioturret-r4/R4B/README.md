@@ -4,11 +4,15 @@
 
 ![BioTurret assembly with printed Barn panels](viewer/evidence/full-assembly.png)
 
-## Open it
+## Match play
+
+Open the [live R4B](../../../../dist/play/index.html?game=beforecore&robot=bioturret-r4) on the Workbench server. **Run two Seeds** drives a fresh match sequence. The [Inspector](../../../../dist/play/inspect.html?inspect=bioturret-r4&run=pair&angle=0) records the same simulation for a selected chassis heading. See [driver controls, test results and limitations](playground.md).
+
+## Engineering viewer
 
 Start the Workbench server and select **Playground → beforeCore → BioTurret R4B**. The [reviewer](../../../../dist/play/bioturret-r4/index.html) loads 2,401 parts. Inspect a part, cut a section, adjust either yaw stage or turn on the bench replay. **Download STEP** checks all 14 files before saving the compressed assembly. Decompress it before importing. A checkout can also produce the STEP with Python 3.11 or later by running `python restore.py` here. Allow about 2 GB of scratch space.
 
-Open **Shoot on the move**. Drive east with D, press Z to prefire, then hold Space and keep moving. On an Xbox controller use the left stick, B and RT. Try the direct-aim control on the same crossing. R resets the trial. The [moving-shot model](aim/README.md) starts with one seated Seed. The separate replay shows a stationary transfer. The existing match robot and fixed-shooter fallback retain their earlier physics and geometry. This revision does not simulate a match-length sequence of pickups or a loaded climb.
+In the assembly viewer, open **Shoot on the move** for a separate calibration trial. Drive east with D, press Z to prefire, then hold Space and keep moving. On an Xbox controller use the left stick, B and RT. Try the direct-aim control on the same crossing. R resets the trial. The [moving-shot model](aim/README.md) starts with one seated Seed. The separate replay shows a stationary transfer. The existing match robot and fixed-shooter fallback retain their earlier physics and geometry. The isolated calibration trial omits the match intake and Barn sequence.
 
 ## Why this arrangement
 
@@ -55,4 +59,3 @@ Each 6 V hub gets three [REV UltraSpeed units and one Balanced unit](https://www
 ## Repeat the tests
 
 Use Python 3.11+ and current Node with JSON import attributes. Run `python verify.py` to check the published fixtures and CAD chunks. In a scratch copy, run `python feed/capture_tests.py drive`, `node feed/rotated-tests.mjs` and `node feed/replay.mjs` in that order. From the aim directory run the [moving trials](aim/README.md). The viewer test requires Chrome and a current Node with WebSocket. Use `node viewer/test.cjs` after serving assets are present. The delivered STEP is the complete exchange model. CAD construction scripts record the design operations and refer to the original workstation's vendor and donor geometry caches. Those caches are not part of the simulation tests or the STEP download.
-

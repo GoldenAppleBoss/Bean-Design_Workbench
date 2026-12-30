@@ -2,8 +2,10 @@
 import continuousMass from './floor-mass.json' with {type:'json'}
 import {balance} from './dumper-balance.mjs'
 import {grip} from './teams.mjs'
-import r2Spec from './bioturret-drive.json' with {type:'json'}
+import live from './r4drive.json' with {type:'json'}
+import legacy from './bioturret-drive.json' with {type:'json'}
 import {robots,robotSpec} from './robots/index.mjs'
+const r2Spec={...legacy,'bioturret-r4':live}
 const bio=robots.biobean.drive
 // Unloaded yaw inertia (kg·m²) from the BioBean v5.4 CAD part masses and their transformed
 // centers at 10% travel intervals. The pickup reaches farthest before touchdown.
@@ -107,7 +109,7 @@ export function syncPayload(b){
   // Parallel-axis shift about the displaced (-184,0) mm bearing center.
   for(const group of ['yaw','feed']){
    const a=(group==='yaw'?b.turretYaw:b.shuttleYaw)||0,[x,y]=r2.arm[group]
-   inertia-=.368*(x*(cos(a)-1)-y*sin(a))
+   inertia-=(r2===live?.388:.368)*(x*(cos(a)-1)-y*sin(a))
   }
  }else if(b.type==='seed')inertia=b.deploy?yawInertia(pitchI,b.deploy):yawInertia(pickupI,extension)
  let reach=b.type==='panel'?.17:b.type==='coral'?.22+lift*.132:b.type==='algae'?.36:.19
@@ -116,8 +118,8 @@ export function syncPayload(b){
   inertia+=carriageShift(t,x)
   reach=x
  }
- if(r2&&b.r2){
-  for(const p of b.r2.seeds)inertia+=pieceKg.seed*(p.x*p.x+p.y*p.y+(.127**2+.07366**2)/5)
+ if(r2&&(b.r4||b.r2)){
+  for(const p of (b.r4||b.r2).seeds)inertia+=pieceKg.seed*(p.x*p.x+p.y*p.y+(.127**2+.07366**2)/5)
  }else if(b.type==='fuel'&&b.cargo?.length===b.load){
   for(const c of b.cargo){
    const x=c.ball?.x??c.park?.[0]??.16,y=c.ball?.y??c.park?.[1]??.14
@@ -187,7 +189,7 @@ export function driveForces(b,slope,dt,yawError=b.requestYaw){
  const raised=onyx&&b.job&&['low','high','gem','jewel','slot'].includes(b.job.mode)
  // F3 budgeted CG at rest, deployed empty and at the 36-piece load.
  const ride=r2Spec[b.m.id]
- const height=ride?((yawInertia(ride.rise,b.mouth)*b.empty+(b.r2?.seeds||[]).reduce((m,p)=>m+pieceKg.seed*p.z,0))/b.mass):b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(yawInertia(balance.height,cap(b.deploy,0,1))+balance.loadedRise*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
+ const height=ride?((yawInertia(ride.rise,b.mouth)*b.empty+((b.r4||b.r2)?.seeds||[]).reduce((m,p)=>m+pieceKg.seed*p.z,0))/b.mass):b.type==='seed'?yawInertia(bioHeight[b.deploy?1:0],cap(b.deploy||b.mouth||0,1)):b.f3?(yawInertia(balance.height,cap(b.deploy,0,1))+balance.loadedRise*b.load/36)*.0254:onyx?.208+(raised?.108*Math.sin(PI*b.job.t):b.gem?.036:0):b.m.game==='reef'?.312+.127*Math.max(b.ma?.travel||0,(b.elevator||.49)-.49):b.type==='panel'?.354:.241
  let tx=cap(height*((b.ax||0)*c+(b.ay||0)*s)/(G*u),.47)
  let ty=cap(height*((b.ay||0)*c-(b.ax||0)*s)/(G*w),.47)
  const grip=b.mu*(slope?.73:1)*(raised?1-.74*Math.sin(PI*b.job.t):1),tip=cap((height-.315)*1.44,.26)
